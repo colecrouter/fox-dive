@@ -1,0 +1,15 @@
+{
+	"id": "cart-functionality",
+	"name": "Cart Functionality",
+	"category": "implementation",
+	"kind": "implementation",
+	"requires": ["shopify"],
+	"checks": [
+		{
+			"key": "shopifyCart",
+			"builtin": "shopifyCart",
+			"weight": 3,
+			"reason": "Cart form targeting a Shopify route."
+		}
+	]
+}

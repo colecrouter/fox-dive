@@ -1,0 +1,16 @@
+{
+	"name": "@fox-dive/cli",
+	"version": "0.1.0",
+	"private": true,
+	"bin": {
+		"fox-dive": "./index.mjs"
+	},
+	"type": "module",
+	"dependencies": {
+		"@fox-dive/engine": "0.1.0",
+		"@fox-dive/parser": "0.1.0",
+		"@fox-dive/technologies": "0.1.0",
+		"@fox-dive/testing": "0.1.0",
+		"jsdom": "^31.3.0"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"id": "astro",
+	"name": "Astro",
+	"category": "framework",
+	"website": "https://astro.build/",
+	"checks": [
+		{
+			"key": "astroMeta",
+			"selector": "meta[name=\"generator\"][content^=\"Astro \" i]",
+			"weight": 3,
+			"direct": true,
+			"reason": "Astro generator metadata."
+		},
+		{
+			"key": "astroIsland",
+			"selector": "astro-island[component-url]",
+			"weight": 3,
+			"direct": true,
+			"reason": "Astro island with component metadata."
+		},
+		{
+			"key": "astroScope",
+			"builtin": "astroScope",
+			"weight": 2,
+			"reason": "Astro scoped style attribute."
+		}
+	]
+}

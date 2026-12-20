@@ -1,0 +1,32 @@
+{
+	"id": "solid",
+	"name": "Solid",
+	"category": "framework",
+	"website": "https://www.solidjs.com/",
+	"checks": [
+		{
+			"key": "hydrationKey",
+			"selector": "[data-hk],[_hk]",
+			"weight": 1,
+			"reason": "Hydration key on a rendered element."
+		},
+		{
+			"key": "solidBootstrap",
+			"builtin": "solidBootstrap",
+			"weight": 2,
+			"reason": "Solid hydration bootstrap."
+		},
+		{
+			"key": "solidDelegation",
+			"builtin": "solidDelegation",
+			"weight": 1,
+			"reason": "DOM Expressions delegation registry."
+		},
+		{
+			"key": "solidHandler",
+			"builtin": "solidHandler",
+			"weight": 2,
+			"reason": "Delegated event binding on a rendered element."
+		}
+	]
+}

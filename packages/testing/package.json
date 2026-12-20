@@ -1,0 +1,11 @@
+{
+	"name": "@fox-dive/testing",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.mjs",
+	"dependencies": {
+		"@fox-dive/browser": "0.1.0",
+		"@fox-dive/technologies": "0.1.0"
+	}
+}

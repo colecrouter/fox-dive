@@ -1,0 +1,461 @@
+{
+  "All": [
+    {
+      "label": "Package name",
+      "tp": 38,
+      "n": 88,
+      "fp": 20,
+      "neg": 284
+    },
+    {
+      "label": "Strings",
+      "tp": 60,
+      "n": 88,
+      "fp": 16,
+      "neg": 284
+    },
+    {
+      "label": "Property names",
+      "tp": 66,
+      "n": 88,
+      "fp": 32,
+      "neg": 284
+    },
+    {
+      "label": "Function structure",
+      "tp": 65,
+      "n": 88,
+      "fp": 4,
+      "neg": 284
+    },
+    {
+      "label": "Two of three",
+      "tp": 63,
+      "n": 88,
+      "fp": 16,
+      "neg": 284
+    },
+    {
+      "label": "Curated",
+      "tp": 62,
+      "n": 88,
+      "fp": 0,
+      "neg": 284
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 66,
+      "n": 88,
+      "fp": 0,
+      "neg": 284
+    }
+  ],
+  "esbuild": [
+    {
+      "label": "Package name",
+      "tp": 9,
+      "n": 22,
+      "fp": 5,
+      "neg": 71
+    },
+    {
+      "label": "Strings",
+      "tp": 15,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Property names",
+      "tp": 16,
+      "n": 22,
+      "fp": 8,
+      "neg": 71
+    },
+    {
+      "label": "Function structure",
+      "tp": 18,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Two of three",
+      "tp": 16,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Curated",
+      "tp": 15,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 16,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    }
+  ],
+  "Vite": [
+    {
+      "label": "Package name",
+      "tp": 9,
+      "n": 22,
+      "fp": 5,
+      "neg": 71
+    },
+    {
+      "label": "Strings",
+      "tp": 14,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Property names",
+      "tp": 16,
+      "n": 22,
+      "fp": 8,
+      "neg": 71
+    },
+    {
+      "label": "Function structure",
+      "tp": 16,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Two of three",
+      "tp": 15,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Curated",
+      "tp": 15,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 16,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    }
+  ],
+  "webpack": [
+    {
+      "label": "Package name",
+      "tp": 11,
+      "n": 22,
+      "fp": 5,
+      "neg": 71
+    },
+    {
+      "label": "Strings",
+      "tp": 16,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Property names",
+      "tp": 18,
+      "n": 22,
+      "fp": 8,
+      "neg": 71
+    },
+    {
+      "label": "Function structure",
+      "tp": 16,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Two of three",
+      "tp": 16,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Curated",
+      "tp": 17,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 18,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    }
+  ],
+  "SWC": [
+    {
+      "label": "Package name",
+      "tp": 9,
+      "n": 22,
+      "fp": 5,
+      "neg": 71
+    },
+    {
+      "label": "Strings",
+      "tp": 15,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Property names",
+      "tp": 16,
+      "n": 22,
+      "fp": 8,
+      "neg": 71
+    },
+    {
+      "label": "Function structure",
+      "tp": 15,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Two of three",
+      "tp": 16,
+      "n": 22,
+      "fp": 4,
+      "neg": 71
+    },
+    {
+      "label": "Curated",
+      "tp": 15,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 16,
+      "n": 22,
+      "fp": 0,
+      "neg": 71
+    }
+  ],
+  "rxjs": [
+    {
+      "label": "Package name",
+      "tp": 0,
+      "n": 36,
+      "fp": 4,
+      "neg": 88
+    },
+    {
+      "label": "Strings",
+      "tp": 24,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    },
+    {
+      "label": "Property names",
+      "tp": 28,
+      "n": 36,
+      "fp": 8,
+      "neg": 88
+    },
+    {
+      "label": "Function structure",
+      "tp": 27,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    },
+    {
+      "label": "Two of three",
+      "tp": 27,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    },
+    {
+      "label": "Curated",
+      "tp": 28,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 28,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    }
+  ],
+  "effect": [
+    {
+      "label": "Package name",
+      "tp": 22,
+      "n": 36,
+      "fp": 12,
+      "neg": 88
+    },
+    {
+      "label": "Strings",
+      "tp": 20,
+      "n": 36,
+      "fp": 8,
+      "neg": 88
+    },
+    {
+      "label": "Property names",
+      "tp": 22,
+      "n": 36,
+      "fp": 16,
+      "neg": 88
+    },
+    {
+      "label": "Function structure",
+      "tp": 22,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    },
+    {
+      "label": "Two of three",
+      "tp": 20,
+      "n": 36,
+      "fp": 8,
+      "neg": 88
+    },
+    {
+      "label": "Curated",
+      "tp": 22,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 22,
+      "n": 36,
+      "fp": 0,
+      "neg": 88
+    }
+  ],
+  "jquery": [
+    {
+      "label": "Package name",
+      "tp": 16,
+      "n": 16,
+      "fp": 4,
+      "neg": 108
+    },
+    {
+      "label": "Strings",
+      "tp": 16,
+      "n": 16,
+      "fp": 8,
+      "neg": 108
+    },
+    {
+      "label": "Property names",
+      "tp": 16,
+      "n": 16,
+      "fp": 8,
+      "neg": 108
+    },
+    {
+      "label": "Function structure",
+      "tp": 16,
+      "n": 16,
+      "fp": 4,
+      "neg": 108
+    },
+    {
+      "label": "Two of three",
+      "tp": 16,
+      "n": 16,
+      "fp": 8,
+      "neg": 108
+    },
+    {
+      "label": "Curated",
+      "tp": 12,
+      "n": 16,
+      "fp": 0,
+      "neg": 108
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 16,
+      "n": 16,
+      "fp": 0,
+      "neg": 108
+    }
+  ],
+  "Later": [
+    {
+      "label": "Package name",
+      "tp": 6,
+      "n": 20,
+      "fp": 8,
+      "neg": 100
+    },
+    {
+      "label": "Strings",
+      "tp": 10,
+      "n": 20,
+      "fp": 8,
+      "neg": 100
+    },
+    {
+      "label": "Property names",
+      "tp": 14,
+      "n": 20,
+      "fp": 16,
+      "neg": 100
+    },
+    {
+      "label": "Function structure",
+      "tp": 16,
+      "n": 20,
+      "fp": 3,
+      "neg": 100
+    },
+    {
+      "label": "Two of three",
+      "tp": 13,
+      "n": 20,
+      "fp": 8,
+      "neg": 100
+    },
+    {
+      "label": "Curated",
+      "tp": 10,
+      "n": 20,
+      "fp": 0,
+      "neg": 100
+    },
+    {
+      "label": "Revised jQuery*",
+      "tp": 14,
+      "n": 20,
+      "fp": 0,
+      "neg": 100
+    }
+  ]
+}

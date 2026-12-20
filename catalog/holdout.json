@@ -1,0 +1,1311 @@
+[
+  {
+    "id": "axios",
+    "version": "1.21.0",
+    "truth": [
+      "axios"
+    ],
+    "before": [
+      "axios"
+    ],
+    "after": [
+      "axios"
+    ]
+  },
+  {
+    "id": "ky",
+    "version": "2.1.0",
+    "truth": [
+      "ky"
+    ],
+    "before": [
+      "ky"
+    ],
+    "after": [
+      "ky"
+    ]
+  },
+  {
+    "id": "nanoid",
+    "version": "6.0.0",
+    "truth": [
+      "nanoid"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "uuid",
+    "version": "14.0.1",
+    "truth": [
+      "uuid"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "fast-deep-equal",
+    "version": "3.1.1",
+    "truth": [
+      "fast-deep-equal"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "fast-xml-parser",
+    "version": "5.12.0",
+    "truth": [
+      "fast-xml-parser"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "date-fns",
+    "version": "4.2.1",
+    "truth": [
+      "date-fns"
+    ],
+    "before": [
+      "date-fns"
+    ],
+    "after": [
+      "date-fns"
+    ]
+  },
+  {
+    "id": "luxon",
+    "version": "3.7.1",
+    "truth": [
+      "luxon"
+    ],
+    "before": [
+      "luxon"
+    ],
+    "after": [
+      "luxon"
+    ]
+  },
+  {
+    "id": "moment",
+    "version": "2.30.0",
+    "truth": [
+      "moment"
+    ],
+    "before": [
+      "moment"
+    ],
+    "after": [
+      "moment"
+    ]
+  },
+  {
+    "id": "numeral",
+    "version": "2.0.4",
+    "truth": [
+      "numeral"
+    ],
+    "before": [
+      "numeral"
+    ],
+    "after": [
+      "numeral"
+    ]
+  },
+  {
+    "id": "marked",
+    "version": "18.4.1",
+    "truth": [
+      "marked"
+    ],
+    "before": [
+      "marked"
+    ],
+    "after": [
+      "marked"
+    ]
+  },
+  {
+    "id": "markdown-it",
+    "version": "15.1.0",
+    "truth": [
+      "markdown-it"
+    ],
+    "before": [
+      "markdown-it"
+    ],
+    "after": [
+      "markdown-it"
+    ]
+  },
+  {
+    "id": "highlight.js",
+    "version": "11.11.2",
+    "truth": [
+      "highlight.js"
+    ],
+    "before": [
+      "highlight.js"
+    ],
+    "after": [
+      "highlight.js"
+    ]
+  },
+  {
+    "id": "prismjs",
+    "version": "1.28.0",
+    "truth": [
+      "prismjs"
+    ],
+    "before": [
+      "prismjs"
+    ],
+    "after": [
+      "prismjs"
+    ]
+  },
+  {
+    "id": "dompurify",
+    "version": "3.5.0",
+    "truth": [
+      "dompurify"
+    ],
+    "before": [
+      "dompurify"
+    ],
+    "after": [
+      "dompurify"
+    ]
+  },
+  {
+    "id": "sanitize-html",
+    "version": "2.18.1",
+    "truth": [
+      "nanoid",
+      "dayjs",
+      "sanitize-html"
+    ],
+    "before": [
+      "dayjs",
+      "sanitize-html"
+    ],
+    "after": [
+      "dayjs",
+      "sanitize-html"
+    ]
+  },
+  {
+    "id": "papaparse",
+    "version": "5.7.1",
+    "truth": [
+      "papaparse"
+    ],
+    "before": [
+      "papaparse"
+    ],
+    "after": [
+      "papaparse"
+    ]
+  },
+  {
+    "id": "yaml",
+    "version": "2.9.0",
+    "truth": [
+      "yaml"
+    ],
+    "before": [
+      "yaml"
+    ],
+    "after": [
+      "yaml"
+    ]
+  },
+  {
+    "id": "pako",
+    "version": "3.0.1",
+    "truth": [
+      "pako"
+    ],
+    "before": [
+      "pako"
+    ],
+    "after": [
+      "pako"
+    ]
+  },
+  {
+    "id": "fflate",
+    "version": "0.8.3",
+    "truth": [
+      "fflate"
+    ],
+    "before": [
+      "fflate"
+    ],
+    "after": [
+      "fflate"
+    ]
+  },
+  {
+    "id": "jszip",
+    "version": "3.10.1",
+    "truth": [
+      "jszip"
+    ],
+    "before": [
+      "jszip"
+    ],
+    "after": [
+      "jszip"
+    ]
+  },
+  {
+    "id": "qs",
+    "version": "6.17.1",
+    "truth": [
+      "qs"
+    ],
+    "before": [
+      "qs"
+    ],
+    "after": [
+      "qs"
+    ]
+  },
+  {
+    "id": "superjson",
+    "version": "2.2.6",
+    "truth": [
+      "superjson"
+    ],
+    "before": [
+      "superjson"
+    ],
+    "after": [
+      "superjson"
+    ]
+  },
+  {
+    "id": "msgpackr",
+    "version": "2.1.3",
+    "truth": [
+      "msgpackr"
+    ],
+    "before": [
+      "msgpackr"
+    ],
+    "after": [
+      "msgpackr"
+    ]
+  },
+  {
+    "id": "immer",
+    "version": "11.2.14",
+    "truth": [
+      "immer"
+    ],
+    "before": [
+      "immer"
+    ],
+    "after": [
+      "immer"
+    ]
+  },
+  {
+    "id": "reselect",
+    "version": "5.1.1",
+    "truth": [
+      "reselect"
+    ],
+    "before": [],
+    "after": [
+      "reselect"
+    ]
+  },
+  {
+    "id": "redux",
+    "version": "4.2.0",
+    "truth": [
+      "redux"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "lodash-es",
+    "version": "4.18.0",
+    "truth": [
+      "lodash-es"
+    ],
+    "before": [
+      "lodash-es"
+    ],
+    "after": [
+      "family:Lodash"
+    ]
+  },
+  {
+    "id": "ramda",
+    "version": "0.31.2",
+    "truth": [
+      "ramda"
+    ],
+    "before": [
+      "ramda"
+    ],
+    "after": [
+      "ramda"
+    ]
+  },
+  {
+    "id": "zod",
+    "version": "4.6.6",
+    "truth": [
+      "zod"
+    ],
+    "before": [
+      "zod"
+    ],
+    "after": [
+      "zod"
+    ]
+  },
+  {
+    "id": "yup",
+    "version": "1.7.0",
+    "truth": [
+      "yup"
+    ],
+    "before": [
+      "yup"
+    ],
+    "after": [
+      "yup"
+    ]
+  },
+  {
+    "id": "valibot",
+    "version": "1.4.2",
+    "truth": [
+      "valibot"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "ajv",
+    "version": "8.17.1",
+    "truth": [
+      "ajv",
+      "fast-deep-equal"
+    ],
+    "before": [
+      "ajv"
+    ],
+    "after": [
+      "ajv"
+    ]
+  },
+  {
+    "id": "joi",
+    "version": "18.3.1",
+    "truth": [
+      "joi"
+    ],
+    "before": [
+      "joi"
+    ],
+    "after": [
+      "joi"
+    ]
+  },
+  {
+    "id": "xstate",
+    "version": "5.33.4",
+    "truth": [
+      "xstate"
+    ],
+    "before": [
+      "xstate"
+    ],
+    "after": [
+      "xstate"
+    ]
+  },
+  {
+    "id": "preact",
+    "version": "11.1.1",
+    "truth": [
+      "preact"
+    ],
+    "before": [
+      "preact"
+    ],
+    "after": [
+      "preact"
+    ]
+  },
+  {
+    "id": "dayjs",
+    "version": "1.11.22",
+    "truth": [
+      "dayjs"
+    ],
+    "before": [
+      "dayjs"
+    ],
+    "after": [
+      "dayjs"
+    ]
+  },
+  {
+    "id": "mitt",
+    "version": "2.1.0",
+    "truth": [
+      "mitt"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "events",
+    "version": "3.1.0",
+    "truth": [
+      "events"
+    ],
+    "before": [
+      "events"
+    ],
+    "after": [
+      "events"
+    ]
+  },
+  {
+    "id": "eventemitter3",
+    "version": "5.0.2",
+    "truth": [
+      "eventemitter3"
+    ],
+    "before": [
+      "eventemitter3"
+    ],
+    "after": [
+      "eventemitter3"
+    ]
+  },
+  {
+    "id": "decimal.js",
+    "version": "10.4.3",
+    "truth": [
+      "decimal.js"
+    ],
+    "before": [
+      "decimal.js"
+    ],
+    "after": [
+      "decimal.js"
+    ]
+  },
+  {
+    "id": "big.js",
+    "version": "6.2.2",
+    "truth": [
+      "big.js"
+    ],
+    "before": [
+      "big.js"
+    ],
+    "after": [
+      "big.js"
+    ]
+  },
+  {
+    "id": "chroma-js",
+    "version": "3.1.4",
+    "truth": [
+      "chroma-js"
+    ],
+    "before": [
+      "chroma-js"
+    ],
+    "after": [
+      "chroma-js"
+    ]
+  },
+  {
+    "id": "d3-array",
+    "version": "3.2.4",
+    "truth": [
+      "d3-array"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "d3-scale",
+    "version": "4.0.1",
+    "truth": [
+      "d3-array",
+      "d3-scale"
+    ],
+    "before": [
+      "d3-array",
+      "d3-scale"
+    ],
+    "after": [
+      "d3-array",
+      "d3-scale"
+    ]
+  },
+  {
+    "id": "d3-color",
+    "version": "3.1.0",
+    "truth": [
+      "d3-color"
+    ],
+    "before": [
+      "d3-color"
+    ],
+    "after": [
+      "d3-color"
+    ]
+  },
+  {
+    "id": "three",
+    "version": "0.186.0",
+    "truth": [
+      "three"
+    ],
+    "before": [
+      "three"
+    ],
+    "after": [
+      "three"
+    ]
+  },
+  {
+    "id": "gl-matrix",
+    "version": "3.4.3",
+    "truth": [
+      "gl-matrix"
+    ],
+    "before": [
+      "gl-matrix"
+    ],
+    "after": [
+      "gl-matrix"
+    ]
+  },
+  {
+    "id": "localforage",
+    "version": "1.8.1",
+    "truth": [
+      "localforage"
+    ],
+    "before": [
+      "jszip",
+      "localforage"
+    ],
+    "after": [
+      "jszip",
+      "localforage"
+    ]
+  },
+  {
+    "id": "idb",
+    "version": "8.0.2",
+    "truth": [
+      "idb"
+    ],
+    "before": [
+      "idb"
+    ],
+    "after": [
+      "idb"
+    ]
+  },
+  {
+    "id": "dexie",
+    "version": "4.4.6",
+    "truth": [
+      "dexie"
+    ],
+    "before": [
+      "dexie"
+    ],
+    "after": [
+      "dexie"
+    ]
+  },
+  {
+    "id": "lit",
+    "version": "3.3.2",
+    "truth": [
+      "lit-html",
+      "lit-element"
+    ],
+    "before": [
+      "lit-html"
+    ],
+    "after": [
+      "lit-html"
+    ]
+  },
+  {
+    "id": "htm",
+    "version": "3.1.0",
+    "truth": [
+      "htm"
+    ],
+    "before": [
+      "htm"
+    ],
+    "after": [
+      "htm"
+    ]
+  },
+  {
+    "id": "rxjs",
+    "version": "7.8.1",
+    "truth": [
+      "rxjs"
+    ],
+    "before": [
+      "rxjs"
+    ],
+    "after": [
+      "rxjs"
+    ]
+  },
+  {
+    "id": "effect",
+    "version": "4.2.0",
+    "truth": [
+      "effect"
+    ],
+    "before": [
+      "effect"
+    ],
+    "after": [
+      "effect"
+    ]
+  },
+  {
+    "id": "jquery",
+    "version": "3.8.0",
+    "truth": [
+      "jquery"
+    ],
+    "before": [
+      "jquery"
+    ],
+    "after": [
+      "jquery"
+    ]
+  },
+  {
+    "id": "@angular/core",
+    "version": "22.3.3",
+    "truth": [
+      "@angular/core",
+      "rxjs"
+    ],
+    "before": [
+      "@angular/core",
+      "rxjs"
+    ],
+    "after": [
+      "@angular/core",
+      "rxjs"
+    ]
+  },
+  {
+    "id": "vue",
+    "version": "3.5.47",
+    "truth": [
+      "vue"
+    ],
+    "before": [
+      "vue"
+    ],
+    "after": [
+      "vue"
+    ]
+  },
+  {
+    "id": "svelte",
+    "version": "5.61.0",
+    "truth": [
+      "svelte"
+    ],
+    "before": [
+      "svelte"
+    ],
+    "after": [
+      "svelte"
+    ]
+  },
+  {
+    "id": "solid-js",
+    "version": "2.0.3",
+    "truth": [
+      "solid-js"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "@tanstack/query-core",
+    "version": "5.108.8",
+    "truth": [
+      "@tanstack/query-core"
+    ],
+    "before": [
+      "@tanstack/query-core"
+    ],
+    "after": [
+      "@tanstack/query-core"
+    ]
+  },
+  {
+    "id": "zustand",
+    "version": "5.0.15",
+    "truth": [
+      "react",
+      "zustand"
+    ],
+    "before": [
+      "zustand",
+      "react"
+    ],
+    "after": [
+      "zustand",
+      "react"
+    ]
+  },
+  {
+    "id": "mobx",
+    "version": "7.1.7",
+    "truth": [
+      "mobx"
+    ],
+    "before": [
+      "mobx"
+    ],
+    "after": [
+      "mobx"
+    ]
+  },
+  {
+    "id": "@reduxjs/toolkit",
+    "version": "2.14.0",
+    "truth": [
+      "redux",
+      "redux-thunk",
+      "@reduxjs/toolkit"
+    ],
+    "before": [
+      "redux"
+    ],
+    "after": [
+      "redux"
+    ]
+  },
+  {
+    "id": "react",
+    "version": "19.3.0",
+    "truth": [
+      "react"
+    ],
+    "before": [
+      "react"
+    ],
+    "after": [
+      "react"
+    ]
+  },
+  {
+    "id": "react-dom",
+    "version": "19.3.0",
+    "truth": [
+      "react",
+      "react-dom"
+    ],
+    "before": [
+      "react",
+      "react-dom"
+    ],
+    "after": [
+      "react",
+      "react-dom"
+    ]
+  },
+  {
+    "id": "jotai",
+    "version": "3.0.1",
+    "truth": [
+      "react",
+      "jotai"
+    ],
+    "before": [
+      "jotai",
+      "react"
+    ],
+    "after": [
+      "jotai",
+      "react"
+    ]
+  },
+  {
+    "id": "@sentry/browser",
+    "version": "11.26.0",
+    "truth": [
+      "@sentry/browser"
+    ],
+    "before": [
+      "@sentry/browser"
+    ],
+    "after": [
+      "@sentry/browser"
+    ]
+  },
+  {
+    "id": "@bugsnag/js",
+    "version": "8.10.0",
+    "truth": [
+      "@bugsnag/js"
+    ],
+    "before": [],
+    "after": [
+      "runtime:@bugsnag/browser"
+    ]
+  },
+  {
+    "id": "core-js",
+    "version": "3.50.0",
+    "truth": [
+      "core-js"
+    ],
+    "before": [
+      "core-js"
+    ],
+    "after": [
+      "core-js",
+      "family:core-js"
+    ]
+  },
+  {
+    "id": "redux-thunk",
+    "version": "3.0.0",
+    "truth": [
+      "redux-thunk"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "react-redux",
+    "version": "9.3.1",
+    "truth": [
+      "react",
+      "react-redux"
+    ],
+    "before": [
+      "react"
+    ],
+    "after": [
+      "react"
+    ]
+  },
+  {
+    "id": "@tanstack/react-query",
+    "version": "5.108.8",
+    "truth": [
+      "react",
+      "@tanstack/react-query",
+      "@tanstack/query-core"
+    ],
+    "before": [
+      "@tanstack/query-core",
+      "react"
+    ],
+    "after": [
+      "@tanstack/query-core",
+      "react"
+    ]
+  },
+  {
+    "id": "@preact/signals",
+    "version": "2.11.3",
+    "truth": [
+      "preact",
+      "@preact/signals-core",
+      "@preact/signals"
+    ],
+    "before": [
+      "@preact/signals",
+      "@preact/signals-core",
+      "preact"
+    ],
+    "after": [
+      "@preact/signals",
+      "@preact/signals-core",
+      "preact"
+    ]
+  },
+  {
+    "id": "@preact/signals-core",
+    "version": "1.14.4",
+    "truth": [
+      "@preact/signals-core"
+    ],
+    "before": [
+      "@preact/signals-core"
+    ],
+    "after": [
+      "@preact/signals-core"
+    ]
+  },
+  {
+    "id": "lit-html",
+    "version": "3.3.2",
+    "truth": [
+      "lit-html"
+    ],
+    "before": [
+      "lit-html"
+    ],
+    "after": [
+      "lit-html"
+    ]
+  },
+  {
+    "id": "lit-element",
+    "version": "4.2.1",
+    "truth": [
+      "lit-html",
+      "lit-element"
+    ],
+    "before": [
+      "lit-html"
+    ],
+    "after": [
+      "lit-html"
+    ]
+  },
+  {
+    "id": "@vueuse/core",
+    "version": "14.4.0",
+    "truth": [
+      "vue",
+      "@vueuse/core"
+    ],
+    "before": [
+      "@vueuse/core",
+      "vue"
+    ],
+    "after": [
+      "@vueuse/core",
+      "vue"
+    ]
+  },
+  {
+    "id": "pinia",
+    "version": "4.1.0",
+    "truth": [
+      "vue",
+      "pinia"
+    ],
+    "before": [
+      "pinia",
+      "vue"
+    ],
+    "after": [
+      "pinia",
+      "vue"
+    ]
+  },
+  {
+    "id": "react-router",
+    "version": "8.5.4",
+    "truth": [
+      "react",
+      "react-router"
+    ],
+    "before": [
+      "react",
+      "react-router"
+    ],
+    "after": [
+      "react",
+      "react-router"
+    ]
+  },
+  {
+    "id": "swr",
+    "version": "2.5.0",
+    "truth": [
+      "react",
+      "swr"
+    ],
+    "before": [
+      "react",
+      "swr"
+    ],
+    "after": [
+      "react",
+      "swr"
+    ]
+  },
+  {
+    "id": "formik",
+    "version": "2.4.8",
+    "truth": [
+      "react",
+      "lodash-es",
+      "formik"
+    ],
+    "before": [
+      "formik",
+      "lodash-es",
+      "react"
+    ],
+    "after": [
+      "family:Lodash",
+      "formik",
+      "react"
+    ]
+  },
+  {
+    "id": "react-hook-form",
+    "version": "7.92.0",
+    "truth": [
+      "react",
+      "react-hook-form"
+    ],
+    "before": [
+      "react",
+      "react-hook-form"
+    ],
+    "after": [
+      "react",
+      "react-hook-form"
+    ]
+  },
+  {
+    "id": "@floating-ui/dom",
+    "version": "1.8.0",
+    "truth": [
+      "@floating-ui/dom"
+    ],
+    "before": [
+      "@floating-ui/dom"
+    ],
+    "after": [
+      "@floating-ui/dom"
+    ]
+  },
+  {
+    "id": "d3-selection",
+    "version": "2.0.0",
+    "truth": [
+      "d3-selection"
+    ],
+    "before": [
+      "d3-selection"
+    ],
+    "after": [
+      "d3-selection"
+    ]
+  },
+  {
+    "id": "d3-interpolate",
+    "version": "3.0.0",
+    "truth": [
+      "d3-color",
+      "d3-interpolate"
+    ],
+    "before": [
+      "d3-color",
+      "d3-interpolate"
+    ],
+    "after": [
+      "d3-color",
+      "d3-interpolate"
+    ]
+  },
+  {
+    "id": "d3-shape",
+    "version": "3.2.0",
+    "truth": [
+      "d3-shape",
+      "d3-path"
+    ],
+    "before": [
+      "d3-path",
+      "d3-shape"
+    ],
+    "after": [
+      "d3-path",
+      "d3-shape"
+    ]
+  },
+  {
+    "id": "d3-time",
+    "version": "3.1.0",
+    "truth": [
+      "d3-time"
+    ],
+    "before": [
+      "d3-time"
+    ],
+    "after": [
+      "d3-time"
+    ]
+  },
+  {
+    "id": "d3-format",
+    "version": "3.1.2",
+    "truth": [
+      "d3-format"
+    ],
+    "before": [
+      "d3-format"
+    ],
+    "after": [
+      "d3-format"
+    ]
+  },
+  {
+    "id": "d3-ease",
+    "version": "3.0.0",
+    "truth": [
+      "d3-ease"
+    ],
+    "before": [],
+    "after": []
+  },
+  {
+    "id": "d3-path",
+    "version": "3.1.0",
+    "truth": [
+      "d3-path"
+    ],
+    "before": [
+      "d3-path"
+    ],
+    "after": [
+      "d3-path"
+    ]
+  },
+  {
+    "id": "culori",
+    "version": "4.0.0",
+    "truth": [
+      "culori"
+    ],
+    "before": [
+      "culori"
+    ],
+    "after": [
+      "culori"
+    ]
+  },
+  {
+    "id": "gsap",
+    "version": "3.15.0",
+    "truth": [
+      "gsap"
+    ],
+    "before": [
+      "gsap"
+    ],
+    "after": [
+      "gsap"
+    ]
+  },
+  {
+    "id": "animejs",
+    "version": "5.0.0",
+    "truth": [
+      "animejs"
+    ],
+    "before": [
+      "animejs"
+    ],
+    "after": [
+      "animejs"
+    ]
+  },
+  {
+    "id": "motion",
+    "version": "15.0.1",
+    "truth": [],
+    "before": [],
+    "after": [
+      "runtime:motion-dom"
+    ]
+  },
+  {
+    "id": "canvas-confetti",
+    "version": "1.9.3",
+    "truth": [
+      "canvas-confetti"
+    ],
+    "before": [
+      "canvas-confetti"
+    ],
+    "after": [
+      "canvas-confetti"
+    ]
+  },
+  {
+    "id": "clsx",
+    "version": "2.1.0",
+    "truth": [
+      "clsx"
+    ],
+    "before": [
+      "clsx"
+    ],
+    "after": [
+      "clsx"
+    ]
+  },
+  {
+    "id": "classnames",
+    "version": "2.5.0",
+    "truth": [
+      "classnames"
+    ],
+    "before": [
+      "classnames"
+    ],
+    "after": [
+      "classnames"
+    ]
+  },
+  {
+    "id": "tailwind-merge",
+    "version": "3.7.2",
+    "truth": [
+      "tailwind-merge"
+    ],
+    "before": [
+      "tailwind-merge"
+    ],
+    "after": [
+      "tailwind-merge"
+    ]
+  },
+  {
+    "id": "@floating-ui/core",
+    "version": "1.8.0",
+    "truth": [
+      "@floating-ui/core"
+    ],
+    "before": [],
+    "after": []
+  }
+]

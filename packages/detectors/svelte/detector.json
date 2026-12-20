@@ -1,0 +1,15 @@
+{
+	"id": "svelte",
+	"name": "Svelte",
+	"category": "framework",
+	"website": "https://svelte.dev/",
+	"review": 1,
+	"checks": [
+		{
+			"key": "scoped",
+			"builtin": "scoped",
+			"weight": 1,
+			"reason": "A rendered element has a Svelte-style scoped class."
+		}
+	]
+}

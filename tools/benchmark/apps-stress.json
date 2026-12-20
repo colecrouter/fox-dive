@@ -1,0 +1,94 @@
+[
+	{
+		"name": "vue",
+		"lazy": false,
+		"included": ["@vue/shared", "@vue/reactivity", "@vue/runtime-core", "@vue/runtime-dom"],
+		"observed": [["Vue", "Confirmed match"]],
+		"unexpected": [],
+		"timing": [167, 69, 21],
+		"coverage": "1 of 1 scripts"
+	},
+	{
+		"name": "vue",
+		"lazy": true,
+		"included": [
+			"@vue/shared",
+			"@vue/reactivity",
+			"@vue/runtime-core",
+			"@vue/runtime-dom",
+			"tslib",
+			"rxjs"
+		],
+		"observed": [
+			["RxJS", "Confirmed match"],
+			["Vue", "Confirmed match"]
+		],
+		"unexpected": [],
+		"timing": [57, 40, 17],
+		"coverage": "2 of 2 scripts"
+	},
+	{
+		"name": "react",
+		"lazy": false,
+		"included": ["scheduler", "react", "react-dom"],
+		"observed": [
+			["React", "Confirmed match"],
+			["React DOM", "Confirmed match"]
+		],
+		"unexpected": [],
+		"timing": [177, 67, 33],
+		"coverage": "2 of 2 scripts"
+	},
+	{
+		"name": "react",
+		"lazy": true,
+		"included": ["scheduler", "react", "react-dom", "tslib", "rxjs"],
+		"observed": [
+			["React", "Confirmed match"],
+			["React DOM", "Confirmed match"],
+			["RxJS", "Confirmed match"]
+		],
+		"unexpected": [],
+		"timing": [75, 42, 33],
+		"coverage": "3 of 3 scripts"
+	},
+	{
+		"name": "solid",
+		"lazy": false,
+		"included": ["solid1"],
+		"observed": [["Solid", "Probable"]],
+		"unexpected": [],
+		"timing": [147, 51, 12],
+		"coverage": "1 of 1 scripts"
+	},
+	{
+		"name": "solid",
+		"lazy": true,
+		"included": ["solid1", "tslib", "rxjs"],
+		"observed": [
+			["RxJS", "Confirmed match"],
+			["Solid", "Probable"]
+		],
+		"unexpected": [],
+		"timing": [59, 45, 15],
+		"coverage": "2 of 2 scripts"
+	},
+	{
+		"name": "vanilla",
+		"lazy": false,
+		"included": [],
+		"observed": [],
+		"unexpected": [],
+		"timing": [138, 52, 8],
+		"coverage": "1 of 1 scripts"
+	},
+	{
+		"name": "vanilla",
+		"lazy": true,
+		"included": ["tslib", "rxjs"],
+		"observed": [["RxJS", "Confirmed match"]],
+		"unexpected": [],
+		"timing": [73, 53, 20],
+		"coverage": "2 of 2 scripts"
+	}
+]

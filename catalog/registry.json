@@ -1,0 +1,758 @@
+{
+  "axios": {
+    "id": "axios",
+    "train": "default",
+    "test": "Axios",
+    "min": 2,
+    "hashes": 525
+  },
+  "ky": {
+    "id": "ky",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 231
+  },
+  "nanoid": {
+    "id": "nanoid",
+    "train": "nanoid",
+    "test": "customAlphabet",
+    "min": 2,
+    "references": [
+      "nanoid3"
+    ],
+    "hashes": 24
+  },
+  "uuid": {
+    "id": "uuid",
+    "train": "v4",
+    "test": "v7",
+    "min": 2,
+    "hashes": 58
+  },
+  "fast-deep-equal": {
+    "id": "fast-deep-equal",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 6
+  },
+  "fast-xml-parser": {
+    "id": "fast-xml-parser",
+    "train": "XMLParser",
+    "test": "XMLBuilder",
+    "min": 2,
+    "hashes": 130
+  },
+  "date-fns": {
+    "id": "date-fns",
+    "train": "format",
+    "test": "differenceInDays",
+    "min": 2,
+    "hashes": 552
+  },
+  "luxon": {
+    "id": "luxon",
+    "train": "DateTime",
+    "test": "Duration",
+    "min": 2,
+    "hashes": 511
+  },
+  "moment": {
+    "id": "moment",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 468
+  },
+  "numeral": {
+    "id": "numeral",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 94
+  },
+  "marked": {
+    "id": "marked",
+    "train": "marked",
+    "test": "Lexer",
+    "min": 2,
+    "hashes": 206
+  },
+  "markdown-it": {
+    "id": "markdown-it",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 324
+  },
+  "highlight.js": {
+    "id": "highlight.js",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 1256
+  },
+  "prismjs": {
+    "id": "prismjs",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 91
+  },
+  "dompurify": {
+    "id": "dompurify",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 202
+  },
+  "sanitize-html": {
+    "id": "sanitize-html",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 104
+  },
+  "papaparse": {
+    "id": "papaparse",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 118
+  },
+  "yaml": {
+    "id": "yaml",
+    "train": "parse",
+    "test": "stringify",
+    "min": 2,
+    "hashes": 604
+  },
+  "pako": {
+    "id": "pako",
+    "train": "deflate",
+    "test": "inflate",
+    "min": 2,
+    "hashes": 187
+  },
+  "fflate": {
+    "id": "fflate",
+    "train": "zipSync",
+    "test": "unzipSync",
+    "min": 2,
+    "hashes": 322
+  },
+  "jszip": {
+    "id": "jszip",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 573
+  },
+  "qs": {
+    "id": "qs",
+    "train": "parse",
+    "test": "stringify",
+    "min": 2,
+    "hashes": 135
+  },
+  "superjson": {
+    "id": "superjson",
+    "train": "stringify",
+    "test": "parse",
+    "min": 2,
+    "hashes": 114
+  },
+  "msgpackr": {
+    "id": "msgpackr",
+    "train": "pack",
+    "test": "unpack",
+    "min": 2,
+    "hashes": 246
+  },
+  "immer": {
+    "id": "immer",
+    "train": "produce",
+    "test": "createDraft",
+    "min": 2,
+    "hashes": 233
+  },
+  "reselect": {
+    "id": "reselect",
+    "train": "createSelector",
+    "test": "lruMemoize",
+    "min": 2,
+    "references": [
+      "reselect4"
+    ],
+    "hashes": 79
+  },
+  "redux": {
+    "id": "redux",
+    "train": "createStore",
+    "test": "combineReducers",
+    "min": 2,
+    "references": [
+      "redux4"
+    ],
+    "hashes": 94
+  },
+  "lodash-es": {
+    "id": "lodash-es",
+    "train": "debounce",
+    "test": "cloneDeep",
+    "min": 2,
+    "family": "Lodash",
+    "familyOnly": true,
+    "siblings": [
+      "lodash",
+      "lodash.debounce",
+      "lodash.isequal"
+    ],
+    "hashes": 0
+  },
+  "ramda": {
+    "id": "ramda",
+    "train": "pipe",
+    "test": "groupBy",
+    "min": 2,
+    "hashes": 533
+  },
+  "zod": {
+    "id": "zod",
+    "train": "object",
+    "test": "string",
+    "min": 2,
+    "hashes": 1669
+  },
+  "yup": {
+    "id": "yup",
+    "train": "object",
+    "test": "number",
+    "min": 2,
+    "hashes": 396
+  },
+  "valibot": {
+    "id": "valibot",
+    "train": "object",
+    "test": "safeParse",
+    "min": 2,
+    "hashes": 864
+  },
+  "ajv": {
+    "id": "ajv",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 986
+  },
+  "joi": {
+    "id": "joi",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 836
+  },
+  "xstate": {
+    "id": "xstate",
+    "train": "createMachine",
+    "test": "createActor",
+    "min": 2,
+    "hashes": 457
+  },
+  "preact": {
+    "id": "preact",
+    "train": "render",
+    "test": "createContext",
+    "min": 2,
+    "references": [
+      "preact10"
+    ],
+    "hashes": 107
+  },
+  "dayjs": {
+    "id": "dayjs",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 51
+  },
+  "mitt": {
+    "id": "mitt",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 3
+  },
+  "events": {
+    "id": "events",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 51
+  },
+  "eventemitter3": {
+    "id": "eventemitter3",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 22
+  },
+  "decimal.js": {
+    "id": "decimal.js",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 186
+  },
+  "big.js": {
+    "id": "big.js",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 61
+  },
+  "chroma-js": {
+    "id": "chroma-js",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 320
+  },
+  "d3-array": {
+    "id": "d3-array",
+    "train": "mean",
+    "test": "extent",
+    "min": 2,
+    "hashes": 214
+  },
+  "d3-scale": {
+    "id": "d3-scale",
+    "train": "scaleLinear",
+    "test": "scaleBand",
+    "min": 2,
+    "hashes": 171
+  },
+  "d3-color": {
+    "id": "d3-color",
+    "train": "rgb",
+    "test": "hsl",
+    "min": 2,
+    "hashes": 52
+  },
+  "three": {
+    "id": "three",
+    "train": "Mesh",
+    "test": "Vector3",
+    "min": 2,
+    "hashes": 3281
+  },
+  "gl-matrix": {
+    "id": "gl-matrix",
+    "train": "mat4",
+    "test": "vec3",
+    "min": 2,
+    "hashes": 549
+  },
+  "localforage": {
+    "id": "localforage",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 492
+  },
+  "idb": {
+    "id": "idb",
+    "train": "openDB",
+    "test": "deleteDB",
+    "min": 2,
+    "hashes": 41
+  },
+  "dexie": {
+    "id": "dexie",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 1151
+  },
+  "lit": {
+    "id": "lit",
+    "train": "html",
+    "test": "LitElement",
+    "min": 2,
+    "runtime": "lit-html",
+    "hashes": 0
+  },
+  "htm": {
+    "id": "htm",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 11
+  },
+  "rxjs": {
+    "id": "rxjs",
+    "train": "of",
+    "test": "Subject",
+    "min": 2,
+    "shape": "RxJS",
+    "hashes": 1057
+  },
+  "effect": {
+    "id": "effect",
+    "train": "Effect",
+    "test": "Schema",
+    "min": 2,
+    "shape": "Effect",
+    "hashes": 8790
+  },
+  "jquery": {
+    "id": "jquery",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 795
+  },
+  "@angular/core": {
+    "id": "@angular/core",
+    "train": "signal",
+    "test": "computed",
+    "min": 2,
+    "hashes": 3220
+  },
+  "vue": {
+    "id": "vue",
+    "train": "createApp",
+    "test": "ref",
+    "min": 2,
+    "hashes": 1250
+  },
+  "svelte": {
+    "id": "svelte",
+    "train": "mount",
+    "test": "onMount",
+    "min": 2,
+    "references": [
+      "svelte/internal",
+      "svelte"
+    ],
+    "current": [
+      "svelte/internal/client"
+    ],
+    "page": [
+      "scoped-class",
+      "effect-runtime"
+    ],
+    "hashes": 2022
+  },
+  "solid-js": {
+    "id": "solid-js",
+    "train": "createMemo",
+    "test": "createSignal",
+    "min": 2,
+    "runtime": "@solidjs/signals",
+    "hashes": 277
+  },
+  "@tanstack/query-core": {
+    "id": "@tanstack/query-core",
+    "train": "QueryClient",
+    "test": "QueryObserver",
+    "min": 2,
+    "hashes": 405
+  },
+  "zustand": {
+    "id": "zustand",
+    "train": "createStore",
+    "test": "create",
+    "min": 2,
+    "shape": "Zustand",
+    "hashes": 9
+  },
+  "mobx": {
+    "id": "mobx",
+    "train": "observable",
+    "test": "autorun",
+    "min": 2,
+    "hashes": 544
+  },
+  "@reduxjs/toolkit": {
+    "id": "@reduxjs/toolkit",
+    "train": "createSlice",
+    "test": "configureStore",
+    "min": 2,
+    "shape": "Toolkit",
+    "hashes": 353
+  },
+  "react": {
+    "id": "react",
+    "train": "useState",
+    "test": "createElement",
+    "min": 2,
+    "references": [
+      "react",
+      "react17"
+    ],
+    "family": "React",
+    "hashes": 89
+  },
+  "react-dom": {
+    "id": "react-dom",
+    "train": "createPortal",
+    "test": "flushSync",
+    "min": 2,
+    "references": [
+      "react-dom",
+      "react-dom/client",
+      "reactdom17"
+    ],
+    "family": "React",
+    "hashes": 1300
+  },
+  "jotai": {
+    "id": "jotai",
+    "train": "atom",
+    "test": "useAtom",
+    "min": 2,
+    "hashes": 94
+  },
+  "@sentry/browser": {
+    "id": "@sentry/browser",
+    "train": "init",
+    "test": "browserTracingIntegration",
+    "min": 2,
+    "hashes": 556
+  },
+  "@bugsnag/js": {
+    "id": "@bugsnag/js",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "runtime": "@bugsnag/browser",
+    "hashes": 0
+  },
+  "core-js": {
+    "id": "core-js",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "family": "core-js",
+    "siblings": [
+      "core-js-pure"
+    ],
+    "hashes": 859
+  },
+  "redux-thunk": {
+    "id": "redux-thunk",
+    "train": "thunk",
+    "test": "withExtraArgument",
+    "min": 2,
+    "hashes": 1
+  },
+  "react-redux": {
+    "id": "react-redux",
+    "train": "Provider",
+    "test": "useSelector",
+    "min": 2,
+    "hashes": 120
+  },
+  "@tanstack/react-query": {
+    "id": "@tanstack/react-query",
+    "train": "useQuery",
+    "test": "useMutation",
+    "min": 2,
+    "hashes": 53
+  },
+  "@preact/signals": {
+    "id": "@preact/signals",
+    "train": "signal",
+    "test": "useSignal",
+    "min": 2,
+    "hashes": 52
+  },
+  "@preact/signals-core": {
+    "id": "@preact/signals-core",
+    "train": "signal",
+    "test": "computed",
+    "min": 2,
+    "hashes": 98
+  },
+  "lit-html": {
+    "id": "lit-html",
+    "train": "html",
+    "test": "render",
+    "min": 2,
+    "hashes": 45
+  },
+  "lit-element": {
+    "id": "lit-element",
+    "train": "LitElement",
+    "test": "LitElement",
+    "min": 2,
+    "hashes": 1
+  },
+  "@vueuse/core": {
+    "id": "@vueuse/core",
+    "train": "useMouse",
+    "test": "useStorage",
+    "min": 2,
+    "hashes": 1218
+  },
+  "pinia": {
+    "id": "pinia",
+    "train": "createPinia",
+    "test": "defineStore",
+    "min": 2,
+    "hashes": 186
+  },
+  "react-router": {
+    "id": "react-router",
+    "train": "createBrowserRouter",
+    "test": "Link",
+    "min": 2,
+    "hashes": 1521
+  },
+  "swr": {
+    "id": "swr",
+    "train": "default",
+    "test": "mutate",
+    "min": 2,
+    "hashes": 117
+  },
+  "formik": {
+    "id": "formik",
+    "train": "Formik",
+    "test": "useFormik",
+    "min": 2,
+    "hashes": 236
+  },
+  "react-hook-form": {
+    "id": "react-hook-form",
+    "train": "useForm",
+    "test": "Controller",
+    "min": 2,
+    "hashes": 385
+  },
+  "@floating-ui/dom": {
+    "id": "@floating-ui/dom",
+    "train": "computePosition",
+    "test": "autoUpdate",
+    "min": 2,
+    "hashes": 64
+  },
+  "d3-selection": {
+    "id": "d3-selection",
+    "train": "select",
+    "test": "selectAll",
+    "min": 2,
+    "hashes": 136
+  },
+  "d3-interpolate": {
+    "id": "d3-interpolate",
+    "train": "interpolate",
+    "test": "interpolateRgb",
+    "min": 2,
+    "hashes": 115
+  },
+  "d3-shape": {
+    "id": "d3-shape",
+    "train": "line",
+    "test": "arc",
+    "min": 2,
+    "hashes": 241
+  },
+  "d3-time": {
+    "id": "d3-time",
+    "train": "timeDay",
+    "test": "timeWeek",
+    "min": 2,
+    "hashes": 48
+  },
+  "d3-format": {
+    "id": "d3-format",
+    "train": "format",
+    "test": "formatPrefix",
+    "min": 2,
+    "hashes": 37
+  },
+  "d3-ease": {
+    "id": "d3-ease",
+    "train": "easeLinear",
+    "test": "easeBounce",
+    "min": 2,
+    "hashes": 32
+  },
+  "d3-path": {
+    "id": "d3-path",
+    "train": "path",
+    "test": "path",
+    "min": 2,
+    "hashes": 24
+  },
+  "culori": {
+    "id": "culori",
+    "train": "converter",
+    "test": "formatHex",
+    "min": 2,
+    "hashes": 531
+  },
+  "gsap": {
+    "id": "gsap",
+    "train": "gsap",
+    "test": "gsap",
+    "min": 2,
+    "hashes": 570
+  },
+  "animejs": {
+    "id": "animejs",
+    "train": "animate",
+    "test": "createTimeline",
+    "min": 2,
+    "hashes": 790
+  },
+  "motion": {
+    "id": "motion",
+    "train": "animate",
+    "test": "spring",
+    "min": 2,
+    "runtime": "framer-motion",
+    "hashes": 0
+  },
+  "canvas-confetti": {
+    "id": "canvas-confetti",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 84
+  },
+  "clsx": {
+    "id": "clsx",
+    "train": "clsx",
+    "test": "default",
+    "min": 2,
+    "references": [
+      "clsx1"
+    ],
+    "hashes": 7
+  },
+  "classnames": {
+    "id": "classnames",
+    "train": "default",
+    "test": "default",
+    "min": 2,
+    "hashes": 12
+  },
+  "tailwind-merge": {
+    "id": "tailwind-merge",
+    "train": "twMerge",
+    "test": "extendTailwindMerge",
+    "min": 2,
+    "hashes": 83
+  },
+  "@floating-ui/core": {
+    "id": "@floating-ui/core",
+    "train": "computePosition",
+    "test": "flip",
+    "min": 2,
+    "hashes": 69
+  }
+}

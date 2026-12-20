@@ -1,0 +1,1502 @@
+{
+  "@angular/core": {
+    "versions": [
+      "22.3.4",
+      "22.2.7"
+    ],
+    "train": "signal",
+    "test": "computed",
+    "all": 3373,
+    "owned": 3221,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "@bugsnag/js": {
+    "versions": [
+      "9.1.0",
+      "9.0.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 535,
+    "owned": 0,
+    "selected": 0,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect re-exports"
+  },
+  "@floating-ui/core": {
+    "versions": [
+      "1.8.1",
+      "1.7.5"
+    ],
+    "train": "computePosition",
+    "test": "flip",
+    "all": 90,
+    "owned": 69,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "@floating-ui/dom": {
+    "versions": [
+      "1.8.1",
+      "1.7.6"
+    ],
+    "train": "computePosition",
+    "test": "autoUpdate",
+    "all": 180,
+    "owned": 64,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "@preact/signals": {
+    "versions": [
+      "2.12.0",
+      "2.11.4"
+    ],
+    "train": "signal",
+    "test": "useSignal",
+    "all": 225,
+    "owned": 52,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "@preact/signals-core": {
+    "versions": [
+      "1.15.0",
+      "1.14.5"
+    ],
+    "train": "signal",
+    "test": "computed",
+    "all": 101,
+    "owned": 98,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "@reduxjs/toolkit": {
+    "versions": [
+      "2.16.0",
+      "2.15.0"
+    ],
+    "train": "createSlice",
+    "test": "configureStore",
+    "all": 576,
+    "owned": 353,
+    "selected": 24,
+    "shape": "Toolkit",
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "@sentry/browser": {
+    "versions": [
+      "11.28.0",
+      "11.27.0"
+    ],
+    "train": "init",
+    "test": "browserTracingIntegration",
+    "all": 3668,
+    "owned": 556,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "@tanstack/query-core": {
+    "versions": [
+      "5.108.9",
+      "5.107.2"
+    ],
+    "train": "QueryClient",
+    "test": "QueryObserver",
+    "all": 408,
+    "owned": 405,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "@tanstack/react-query": {
+    "versions": [
+      "5.108.9",
+      "5.107.2"
+    ],
+    "train": "useQuery",
+    "test": "useMutation",
+    "all": 526,
+    "owned": 53,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "@vueuse/core": {
+    "versions": [
+      "15.1.0",
+      "15.0.0"
+    ],
+    "train": "useMouse",
+    "test": "useStorage",
+    "all": 1961,
+    "owned": 1218,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "ajv": {
+    "versions": [
+      "8.20.0",
+      "8.18.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 1128,
+    "owned": 986,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "animejs": {
+    "versions": [
+      "5.1.0",
+      "5.0.1"
+    ],
+    "train": "animate",
+    "test": "createTimeline",
+    "all": 793,
+    "owned": 790,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "axios": {
+    "versions": [
+      "1.22.0",
+      "1.21.1"
+    ],
+    "train": "default",
+    "test": "Axios",
+    "all": 528,
+    "owned": 525,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "big.js": {
+    "versions": [
+      "7.0.1",
+      "7.0.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 64,
+    "owned": 61,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "canvas-confetti": {
+    "versions": [
+      "1.9.4",
+      "1.8.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 87,
+    "owned": 84,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "chroma-js": {
+    "versions": [
+      "3.3.0",
+      "3.2.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 323,
+    "owned": 320,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "classnames": {
+    "versions": [
+      "2.5.1",
+      "2.4.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 24,
+    "owned": 12,
+    "selected": 12,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "clsx": {
+    "versions": [
+      "2.1.1",
+      "2.0.1"
+    ],
+    "train": "clsx",
+    "test": "default",
+    "all": 7,
+    "owned": 4,
+    "selected": 4,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "core-js": {
+    "versions": [
+      "3.52.0",
+      "3.51.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 4186,
+    "owned": 4171,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "culori": {
+    "versions": [
+      "4.0.2",
+      "4.0.1"
+    ],
+    "train": "converter",
+    "test": "formatHex",
+    "all": 535,
+    "owned": 531,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "d3-array": {
+    "versions": [
+      "3.2.5",
+      "3.1.6"
+    ],
+    "train": "mean",
+    "test": "extent",
+    "all": 218,
+    "owned": 214,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "d3-color": {
+    "versions": [
+      "3.1.1",
+      "3.0.1"
+    ],
+    "train": "rgb",
+    "test": "hsl",
+    "all": 55,
+    "owned": 52,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "d3-ease": {
+    "versions": [
+      "3.0.2",
+      "3.0.1"
+    ],
+    "train": "easeLinear",
+    "test": "easeBounce",
+    "all": 35,
+    "owned": 32,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "d3-format": {
+    "versions": [
+      "3.1.3",
+      "3.0.1"
+    ],
+    "train": "format",
+    "test": "formatPrefix",
+    "all": 40,
+    "owned": 37,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "d3-interpolate": {
+    "versions": [
+      "3.0.2",
+      "3.0.1"
+    ],
+    "train": "interpolate",
+    "test": "interpolateRgb",
+    "all": 173,
+    "owned": 115,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "d3-path": {
+    "versions": [
+      "3.1.1",
+      "3.0.1"
+    ],
+    "train": "path",
+    "test": "path",
+    "all": 27,
+    "owned": 24,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "d3-scale": {
+    "versions": [
+      "4.0.3",
+      "4.0.2"
+    ],
+    "train": "scaleLinear",
+    "test": "scaleBand",
+    "all": 581,
+    "owned": 171,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "d3-selection": {
+    "versions": [
+      "3.0.1",
+      "3.0.0"
+    ],
+    "train": "select",
+    "test": "selectAll",
+    "all": 139,
+    "owned": 136,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "d3-shape": {
+    "versions": [
+      "3.2.1",
+      "3.1.0"
+    ],
+    "train": "line",
+    "test": "arc",
+    "all": 268,
+    "owned": 241,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "d3-time": {
+    "versions": [
+      "3.1.1",
+      "3.0.0"
+    ],
+    "train": "timeDay",
+    "test": "timeWeek",
+    "all": 98,
+    "owned": 48,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "date-fns": {
+    "versions": [
+      "4.4.0",
+      "4.3.0"
+    ],
+    "train": "format",
+    "test": "differenceInDays",
+    "all": 555,
+    "owned": 552,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "dayjs": {
+    "versions": [
+      "1.11.23",
+      "1.10.8"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 63,
+    "owned": 51,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "decimal.js": {
+    "versions": [
+      "10.6.0",
+      "10.5.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 189,
+    "owned": 186,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "dexie": {
+    "versions": [
+      "4.4.7",
+      "4.3.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 1177,
+    "owned": 1157,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "dompurify": {
+    "versions": [
+      "3.5.1",
+      "3.4.18"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 205,
+    "owned": 202,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "effect": {
+    "versions": [
+      "4.2.1",
+      "4.1.7"
+    ],
+    "train": "Effect",
+    "test": "Schema",
+    "all": 8794,
+    "owned": 8790,
+    "selected": 24,
+    "shape": "Effect",
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "eventemitter3": {
+    "versions": [
+      "5.0.4",
+      "5.0.3"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 34,
+    "owned": 22,
+    "selected": 22,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "events": {
+    "versions": [
+      "3.3.0",
+      "3.2.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 63,
+    "owned": 51,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "fast-deep-equal": {
+    "versions": [
+      "3.1.3",
+      "3.0.1"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 18,
+    "owned": 6,
+    "selected": 6,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "fast-xml-parser": {
+    "versions": [
+      "5.12.1",
+      "5.11.2"
+    ],
+    "train": "XMLParser",
+    "test": "XMLBuilder",
+    "all": 360,
+    "owned": 130,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "fflate": {
+    "versions": [
+      "0.8.4",
+      "0.7.5"
+    ],
+    "train": "zipSync",
+    "test": "unzipSync",
+    "all": 325,
+    "owned": 322,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "formik": {
+    "versions": [
+      "2.4.9",
+      "2.3.3"
+    ],
+    "train": "Formik",
+    "test": "useFormik",
+    "all": 466,
+    "owned": 238,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "gl-matrix": {
+    "versions": [
+      "3.4.4",
+      "3.3.0"
+    ],
+    "train": "mat4",
+    "test": "vec3",
+    "all": 552,
+    "owned": 549,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "gsap": {
+    "versions": [
+      "3.15.1",
+      "3.14.2"
+    ],
+    "train": "gsap",
+    "test": "gsap",
+    "all": 573,
+    "owned": 570,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "highlight.js": {
+    "versions": [
+      "11.13.0",
+      "11.12.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 1269,
+    "owned": 1256,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "htm": {
+    "versions": [
+      "3.1.1",
+      "3.0.4"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 14,
+    "owned": 11,
+    "selected": 11,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "idb": {
+    "versions": [
+      "8.0.4",
+      "8.0.3"
+    ],
+    "train": "openDB",
+    "test": "deleteDB",
+    "all": 44,
+    "owned": 41,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "immer": {
+    "versions": [
+      "11.2.15",
+      "11.1.23"
+    ],
+    "train": "produce",
+    "test": "createDraft",
+    "all": 238,
+    "owned": 233,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "joi": {
+    "versions": [
+      "18.3.2",
+      "18.2.9"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 848,
+    "owned": 836,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "jotai": {
+    "versions": [
+      "3.1.0",
+      "3.0.2"
+    ],
+    "train": "atom",
+    "test": "useAtom",
+    "all": 156,
+    "owned": 94,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "jquery": {
+    "versions": [
+      "4.1.0",
+      "4.0.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 798,
+    "owned": 795,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "jszip": {
+    "versions": [
+      "3.10.2",
+      "3.9.1"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 623,
+    "owned": 573,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "ky": {
+    "versions": [
+      "2.3.0",
+      "2.2.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 234,
+    "owned": 231,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "lit": {
+    "versions": [
+      "3.3.3",
+      "3.2.1"
+    ],
+    "train": "html",
+    "test": "LitElement",
+    "all": 115,
+    "owned": 0,
+    "selected": 0,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 0,
+    "route": "inspect re-exports"
+  },
+  "lit-element": {
+    "versions": [
+      "4.2.2",
+      "4.1.1"
+    ],
+    "train": "LitElement",
+    "test": "LitElement",
+    "all": 115,
+    "owned": 1,
+    "selected": 1,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "lit-html": {
+    "versions": [
+      "3.3.3",
+      "3.2.1"
+    ],
+    "train": "html",
+    "test": "render",
+    "all": 48,
+    "owned": 45,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "localforage": {
+    "versions": [
+      "1.10.0",
+      "1.9.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 530,
+    "owned": 492,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "lodash-es": {
+    "versions": [
+      "4.18.1",
+      "4.17.23"
+    ],
+    "train": "debounce",
+    "test": "cloneDeep",
+    "all": 851,
+    "owned": 848,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "luxon": {
+    "versions": [
+      "3.7.2",
+      "3.6.1"
+    ],
+    "train": "DateTime",
+    "test": "Duration",
+    "all": 515,
+    "owned": 511,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "markdown-it": {
+    "versions": [
+      "15.1.1",
+      "15.0.3"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 480,
+    "owned": 327,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "marked": {
+    "versions": [
+      "18.4.2",
+      "18.3.0"
+    ],
+    "train": "marked",
+    "test": "Lexer",
+    "all": 209,
+    "owned": 206,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "mitt": {
+    "versions": [
+      "3.0.1",
+      "3.0.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 6,
+    "owned": 3,
+    "selected": 3,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "mobx": {
+    "versions": [
+      "7.1.8",
+      "7.0.6"
+    ],
+    "train": "observable",
+    "test": "autorun",
+    "all": 547,
+    "owned": 544,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "moment": {
+    "versions": [
+      "2.31.0",
+      "2.30.1"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 483,
+    "owned": 468,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "motion": {
+    "versions": [
+      "15.0.3",
+      "15.0.2"
+    ],
+    "train": "animate",
+    "test": "spring",
+    "all": 1770,
+    "owned": 0,
+    "selected": 0,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 0,
+    "route": "inspect re-exports"
+  },
+  "msgpackr": {
+    "versions": [
+      "2.1.4",
+      "2.0.6"
+    ],
+    "train": "pack",
+    "test": "unpack",
+    "all": 249,
+    "owned": 246,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "nanoid": {
+    "versions": [
+      "6.0.2",
+      "6.0.1"
+    ],
+    "train": "nanoid",
+    "test": "customAlphabet",
+    "all": 15,
+    "owned": 12,
+    "selected": 12,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "numeral": {
+    "versions": [
+      "2.0.6",
+      "2.0.5"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 106,
+    "owned": 94,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "pako": {
+    "versions": [
+      "3.0.3",
+      "3.0.2"
+    ],
+    "train": "deflate",
+    "test": "inflate",
+    "all": 203,
+    "owned": 187,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "papaparse": {
+    "versions": [
+      "5.7.2",
+      "5.6.1"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 130,
+    "owned": 118,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "pinia": {
+    "versions": [
+      "4.1.1",
+      "4.0.3"
+    ],
+    "train": "createPinia",
+    "test": "defineStore",
+    "all": 835,
+    "owned": 186,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "preact": {
+    "versions": [
+      "11.3.0",
+      "11.2.0"
+    ],
+    "train": "render",
+    "test": "createContext",
+    "all": 60,
+    "owned": 55,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "prismjs": {
+    "versions": [
+      "1.30.0",
+      "1.29.0"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 103,
+    "owned": 91,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "qs": {
+    "versions": [
+      "6.17.2",
+      "6.16.3"
+    ],
+    "train": "parse",
+    "test": "stringify",
+    "all": 350,
+    "owned": 135,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "ramda": {
+    "versions": [
+      "0.32.0",
+      "0.31.3"
+    ],
+    "train": "pipe",
+    "test": "groupBy",
+    "all": 539,
+    "owned": 533,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "react": {
+    "versions": [
+      "19.3.1",
+      "19.2.9"
+    ],
+    "train": "useState",
+    "test": "createElement",
+    "all": 61,
+    "owned": 48,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "react-dom": {
+    "versions": [
+      "19.3.1",
+      "19.2.9"
+    ],
+    "train": "createPortal",
+    "test": "flushSync",
+    "all": 92,
+    "owned": 31,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "react-hook-form": {
+    "versions": [
+      "7.94.0",
+      "7.93.0"
+    ],
+    "train": "useForm",
+    "test": "Controller",
+    "all": 446,
+    "owned": 385,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "react-redux": {
+    "versions": [
+      "9.3.2",
+      "9.2.0"
+    ],
+    "train": "Provider",
+    "test": "useSelector",
+    "all": 181,
+    "owned": 120,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "react-router": {
+    "versions": [
+      "8.5.5",
+      "8.4.0"
+    ],
+    "train": "createBrowserRouter",
+    "test": "Link",
+    "all": 1599,
+    "owned": 1521,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "redux": {
+    "versions": [
+      "5.0.1",
+      "5.0.0"
+    ],
+    "train": "createStore",
+    "test": "combineReducers",
+    "all": 53,
+    "owned": 50,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "redux-thunk": {
+    "versions": [
+      "3.1.0",
+      "3.0.1"
+    ],
+    "train": "thunk",
+    "test": "withExtraArgument",
+    "all": 4,
+    "owned": 1,
+    "selected": 1,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "reselect": {
+    "versions": [
+      "5.3.0",
+      "5.2.0"
+    ],
+    "train": "createSelector",
+    "test": "lruMemoize",
+    "all": 44,
+    "owned": 41,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "rxjs": {
+    "versions": [
+      "7.8.2",
+      "7.7.0"
+    ],
+    "train": "of",
+    "test": "Subject",
+    "all": 1114,
+    "owned": 1057,
+    "selected": 24,
+    "shape": "RxJS",
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "sanitize-html": {
+    "versions": [
+      "2.19.0",
+      "2.18.2"
+    ],
+    "train": "default",
+    "test": "default",
+    "all": 1217,
+    "owned": 104,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "solid-js": {
+    "versions": [
+      "2.0.5",
+      "2.0.4"
+    ],
+    "train": "createMemo",
+    "test": "createSignal",
+    "all": 1591,
+    "owned": 277,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "superjson": {
+    "versions": [
+      "2.2.7",
+      "2.1.0"
+    ],
+    "train": "stringify",
+    "test": "parse",
+    "all": 136,
+    "owned": 114,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 0,
+    "emitted": 3,
+    "route": "inspect API coverage"
+  },
+  "svelte": {
+    "versions": [
+      "5.62.0",
+      "5.61.1"
+    ],
+    "train": "mount",
+    "test": "onMount",
+    "all": 620,
+    "owned": 616,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "swr": {
+    "versions": [
+      "2.5.1",
+      "2.4.2"
+    ],
+    "train": "default",
+    "test": "mutate",
+    "all": 195,
+    "owned": 117,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "tailwind-merge": {
+    "versions": [
+      "3.7.3",
+      "3.6.0"
+    ],
+    "train": "twMerge",
+    "test": "extendTailwindMerge",
+    "all": 87,
+    "owned": 84,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "three": {
+    "versions": [
+      "0.187.0",
+      "0.186.1"
+    ],
+    "train": "Mesh",
+    "test": "Vector3",
+    "all": 3284,
+    "owned": 3281,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "uuid": {
+    "versions": [
+      "14.0.3",
+      "14.0.2"
+    ],
+    "train": "v4",
+    "test": "v7",
+    "all": 61,
+    "owned": 58,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "valibot": {
+    "versions": [
+      "1.6.0",
+      "1.5.0"
+    ],
+    "train": "object",
+    "test": "safeParse",
+    "all": 867,
+    "owned": 864,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 1,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "vue": {
+    "versions": [
+      "3.5.48",
+      "3.4.38"
+    ],
+    "train": "createApp",
+    "test": "ref",
+    "all": 1255,
+    "owned": 1250,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 2,
+    "emitted": 3,
+    "route": "toolchain-sensitive"
+  },
+  "xstate": {
+    "versions": [
+      "5.33.5",
+      "5.32.6"
+    ],
+    "train": "createMachine",
+    "test": "createActor",
+    "all": 460,
+    "owned": 457,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "yaml": {
+    "versions": [
+      "2.9.1",
+      "2.8.4"
+    ],
+    "train": "parse",
+    "test": "stringify",
+    "all": 607,
+    "owned": 604,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "yup": {
+    "versions": [
+      "1.7.1",
+      "1.6.1"
+    ],
+    "train": "object",
+    "test": "number",
+    "all": 456,
+    "owned": 396,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "zod": {
+    "versions": [
+      "4.6.7",
+      "4.5.4"
+    ],
+    "train": "object",
+    "test": "string",
+    "all": 1672,
+    "owned": 1669,
+    "selected": 24,
+    "shape": null,
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  },
+  "zustand": {
+    "versions": [
+      "5.1.0",
+      "5.0.16"
+    ],
+    "train": "createStore",
+    "test": "create",
+    "all": 70,
+    "owned": 9,
+    "selected": 9,
+    "shape": "Zustand",
+    "olderHits": 3,
+    "emitted": 3,
+    "route": "portable"
+  }
+}

@@ -1,0 +1,259 @@
+[
+  {
+    "repo": "angular/angular",
+    "url": "https://angular.dev",
+    "name": "Angular",
+    "dep": "@angular/core",
+    "version": "workspace:*",
+    "source": "https://raw.githubusercontent.com/angular/angular/main/adev/package.json"
+  },
+  {
+    "repo": "angular/components",
+    "url": "https://material.angular.dev",
+    "name": "Angular",
+    "dep": "@angular/core",
+    "version": "catalog:",
+    "source": "https://raw.githubusercontent.com/angular/components/main/package.json"
+  },
+  {
+    "repo": "biomejs/website",
+    "url": "https://biomejs.dev",
+    "name": "Astro",
+    "dep": "astro",
+    "version": "7.4.14",
+    "source": "https://raw.githubusercontent.com/biomejs/website/main/package.json"
+  },
+  {
+    "repo": "element-plus/element-plus",
+    "url": "https://element-plus.org",
+    "name": "VitePress",
+    "dep": "vitepress",
+    "version": "^2.0.0-alpha.21",
+    "source": "https://raw.githubusercontent.com/element-plus/element-plus/dev/docs/package.json"
+  },
+  {
+    "repo": "elk-zone/elk",
+    "url": "https://elk.zone",
+    "name": "Nuxt",
+    "dep": "nuxt",
+    "version": "^4.4.2",
+    "source": "https://raw.githubusercontent.com/elk-zone/elk/main/package.json"
+  },
+  {
+    "repo": "excalidraw/excalidraw",
+    "url": "https://excalidraw.com",
+    "name": "React",
+    "dep": "react",
+    "version": "19.0.0",
+    "source": "https://raw.githubusercontent.com/excalidraw/excalidraw/master/excalidraw-app/package.json"
+  },
+  {
+    "repo": "facebook/docusaurus",
+    "url": "https://docusaurus.io",
+    "name": "Docusaurus",
+    "dep": "@docusaurus/core",
+    "version": "workspace:*",
+    "source": "https://raw.githubusercontent.com/facebook/docusaurus/main/website/package.json"
+  },
+  {
+    "repo": "facebook/react-native-website",
+    "url": "https://reactnative.dev",
+    "name": "Docusaurus",
+    "dep": "@docusaurus/core",
+    "version": "3.10.2",
+    "source": "https://raw.githubusercontent.com/facebook/react-native-website/main/website/package.json"
+  },
+  {
+    "repo": "hoppscotch/hoppscotch",
+    "url": "https://hoppscotch.io",
+    "name": "Vue",
+    "dep": "vue",
+    "version": "3.5.41",
+    "source": "https://raw.githubusercontent.com/hoppscotch/hoppscotch/main/packages/hoppscotch-common/package.json"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "url": "https://bits-ui.com",
+    "name": "SvelteKit",
+    "dep": "@sveltejs/kit",
+    "version": "catalog:",
+    "source": "https://raw.githubusercontent.com/huntabyte/bits-ui/main/docs/package.json"
+  },
+  {
+    "repo": "nodejs/nodejs.org",
+    "url": "https://nodejs.org",
+    "name": "Next.js",
+    "dep": "next",
+    "version": "catalog:",
+    "source": "https://raw.githubusercontent.com/nodejs/nodejs.org/main/apps/site/package.json"
+  },
+  {
+    "repo": "nuxt/content",
+    "url": "https://content.nuxt.com",
+    "name": "Nuxt",
+    "dep": "nuxt",
+    "version": "^4.7.1",
+    "source": "https://raw.githubusercontent.com/nuxt/content/main/docs/package.json"
+  },
+  {
+    "repo": "nuxt/nuxt.com",
+    "url": "https://nuxt.com",
+    "name": "Nuxt",
+    "dep": "nuxt",
+    "version": "^4.7.1",
+    "source": "https://raw.githubusercontent.com/nuxt/nuxt.com/main/package.json"
+  },
+  {
+    "repo": "nuxt/ui",
+    "url": "https://ui.nuxt.com",
+    "name": "Nuxt",
+    "dep": "nuxt",
+    "version": "catalog:",
+    "source": "https://raw.githubusercontent.com/nuxt/ui/v4/docs/package.json"
+  },
+  {
+    "repo": "preactjs/preact-www",
+    "url": "https://preactjs.com",
+    "name": "preact",
+    "dep": "preact",
+    "version": "11.2.0",
+    "source": "https://raw.githubusercontent.com/preactjs/preact-www/master/package.json"
+  },
+  {
+    "repo": "qwikDev/qwik",
+    "url": "https://qwik.dev",
+    "name": "Qwik",
+    "dep": "@qwik.dev/core",
+    "version": "workspace:*",
+    "source": "https://raw.githubusercontent.com/qwikDev/qwik/main/packages/docs/package.json"
+  },
+  {
+    "repo": "reduxjs/redux",
+    "url": "https://redux.js.org",
+    "name": "Docusaurus",
+    "dep": "@docusaurus/core",
+    "version": "3.10.2",
+    "source": "https://raw.githubusercontent.com/reduxjs/redux/master/website/package.json"
+  },
+  {
+    "repo": "shadcn-ui/ui",
+    "url": "https://ui.shadcn.com",
+    "name": "Next.js",
+    "dep": "next",
+    "version": "16.4.5",
+    "source": "https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/package.json"
+  },
+  {
+    "repo": "solidjs/solid-docs",
+    "url": "https://docs.solidjs.com/",
+    "name": "Solid",
+    "dep": "solid-js",
+    "version": "1.9.14",
+    "source": "https://raw.githubusercontent.com/solidjs/solid-docs/main/package.json"
+  },
+  {
+    "repo": "solidjs/solid-site",
+    "url": "https://www.solidjs.com",
+    "name": "Solid",
+    "dep": "solid-js",
+    "version": "2.0.5",
+    "source": "https://raw.githubusercontent.com/solidjs/solid-site/main/package.json"
+  },
+  {
+    "repo": "svelteuidev/svelteui",
+    "url": "https://svelteui.dev",
+    "name": "SvelteKit",
+    "dep": "@sveltejs/kit",
+    "version": "1.16.3",
+    "source": "https://raw.githubusercontent.com/svelteuidev/svelteui/main/apps/docs/package.json"
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss.com",
+    "url": "https://tailwindcss.com",
+    "name": "Next.js",
+    "dep": "next",
+    "version": "16.2.6",
+    "source": "https://raw.githubusercontent.com/tailwindlabs/tailwindcss.com/main/package.json"
+  },
+  {
+    "repo": "tauri-apps/tauri-docs",
+    "url": "https://tauri.app",
+    "name": "Astro",
+    "dep": "astro",
+    "version": "7.4.14",
+    "source": "https://raw.githubusercontent.com/tauri-apps/tauri-docs/v2/package.json"
+  },
+  {
+    "repo": "tldraw/tldraw",
+    "url": "https://tldraw.dev",
+    "name": "Next.js",
+    "dep": "next",
+    "version": "^16.3.0",
+    "source": "https://raw.githubusercontent.com/tldraw/tldraw/main/apps/docs/package.json"
+  },
+  {
+    "repo": "vitejs/vite",
+    "url": "http://vite.dev",
+    "name": "VitePress",
+    "dep": "vitepress",
+    "version": "^2.0.0-alpha.21",
+    "source": "https://raw.githubusercontent.com/vitejs/vite/main/docs/package.json"
+  },
+  {
+    "repo": "vitest-dev/vitest",
+    "url": "https://vitest.dev",
+    "name": "VitePress",
+    "dep": "vitepress",
+    "version": "2.0.0-alpha.21",
+    "source": "https://raw.githubusercontent.com/vitest-dev/vitest/main/docs/package.json"
+  },
+  {
+    "repo": "vuejs/pinia",
+    "url": "https://pinia.vuejs.org",
+    "name": "VitePress",
+    "dep": "vitepress",
+    "version": "1.6.4",
+    "source": "https://raw.githubusercontent.com/vuejs/pinia/v4/packages/docs/package.json"
+  },
+  {
+    "repo": "vuejs/router",
+    "url": "https://router.vuejs.org/",
+    "name": "VitePress",
+    "dep": "vitepress",
+    "version": "2.0.0-alpha.21",
+    "source": "https://raw.githubusercontent.com/vuejs/router/main/packages/docs/package.json"
+  },
+  {
+    "repo": "vuetifyjs/vuetify",
+    "url": "https://vuetifyjs.com",
+    "name": "Vue",
+    "dep": "vue",
+    "version": "catalog:",
+    "source": "https://raw.githubusercontent.com/vuetifyjs/vuetify/master/packages/docs/package.json"
+  },
+  {
+    "repo": "withastro/astro.build",
+    "url": "https://astro.build",
+    "name": "Astro",
+    "dep": "astro",
+    "version": "^7.5.1",
+    "source": "https://raw.githubusercontent.com/withastro/astro.build/main/package.json"
+  },
+  {
+    "repo": "withastro/docs",
+    "url": "https://docs.astro.build/",
+    "name": "Astro",
+    "dep": "astro",
+    "version": "^7.4.2",
+    "source": "https://raw.githubusercontent.com/withastro/docs/main/package.json",
+    "landing": "https://docs.astro.build/en/getting-started/"
+  },
+  {
+    "repo": "withastro/starlight",
+    "url": "https://starlight.astro.build",
+    "name": "Astro",
+    "dep": "astro",
+    "version": "^7.3.6",
+    "source": "https://raw.githubusercontent.com/withastro/starlight/main/docs/package.json"
+  }
+]

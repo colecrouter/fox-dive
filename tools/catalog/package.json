@@ -1,0 +1,10 @@
+{
+	"name": "@fox-dive/catalog",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@fox-dive/detectors": "0.1.0",
+		"jsdom": "^31.3.0"
+	}
+}

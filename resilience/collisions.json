@@ -1,0 +1,48 @@
+[
+  {
+    "app": "Redoc",
+    "file": "bundles/redoc.standalone.js",
+    "source": "webpack://Redoc/node_modules/clsx/dist/clsx.mjs",
+    "offset": 763420,
+    "hash": "37a2d92c3629c242ee572399",
+    "nodes": 89,
+    "props": [
+      "isArray",
+      "length"
+    ]
+  },
+  {
+    "app": "Redoc",
+    "file": "bundles/redoc.standalone.js",
+    "source": "webpack://Redoc/node_modules/clsx/dist/clsx.mjs",
+    "offset": 763670,
+    "hash": "da739806defbeacf2bf09f81",
+    "nodes": 46,
+    "props": [
+      "length"
+    ]
+  },
+  {
+    "app": "slash-admin",
+    "file": "index-_mfzqjtW.js",
+    "source": "../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs",
+    "offset": 507605,
+    "hash": "7ffbaf97e03edf087e7cdad5",
+    "nodes": 89,
+    "props": [
+      "isArray",
+      "length"
+    ]
+  },
+  {
+    "app": "slash-admin",
+    "file": "index-_mfzqjtW.js",
+    "source": "../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs",
+    "offset": 507848,
+    "hash": "da739806defbeacf2bf09f81",
+    "nodes": 46,
+    "props": [
+      "length"
+    ]
+  }
+]

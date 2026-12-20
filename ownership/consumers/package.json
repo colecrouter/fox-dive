@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "dependencies": {
+    "@apollo/client": "4.3.12",
+    "@effect-atom/atom": "0.7.1",
+    "@effect/cluster": "0.60.2",
+    "@effect/experimental": "0.61.1",
+    "@effect/platform": "0.97.2",
+    "@effect/rpc": "0.76.2",
+    "@effect/schema": "0.75.5",
+    "@effect/sql": "0.52.1",
+    "@stomp/rx-stomp": "2.4.0",
+    "@stomp/stompjs": "7.5.0",
+    "@typed/fx": "1.32.0",
+    "@uploadthing/shared": "7.1.10",
+    "effect": "3.22.6",
+    "graphql": "17.1.0",
+    "observable-hooks": "4.2.4",
+    "react": "19.3.1",
+    "redux": "5.0.1",
+    "redux-observable": "3.0.0-rc.3",
+    "rxjs": "7.8.2"
+  }
+}

@@ -1,0 +1,3301 @@
+[
+  {
+    "id": "catalog-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.031688000000031025,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Vue"
+    ],
+    "ms": 37.012854000000004
+  },
+  {
+    "id": "catalog-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.006572000000033995,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Vue"
+    ],
+    "ms": 19.663284999999973
+  },
+  {
+    "id": "catalog-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0035849999999868487,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Vue"
+    ],
+    "ms": 8.744191
+  },
+  {
+    "id": "catalog-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005091000000021495,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Vue"
+    ],
+    "ms": 10.840870999999993
+  },
+  {
+    "id": "checkout-esbuild",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 5.117300999999998,
+    "bytes": 293,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 30.649062999999984
+  },
+  {
+    "id": "checkout-SWC",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.9929010000000176,
+    "bytes": 300,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 26.426626
+  },
+  {
+    "id": "checkout-Vite",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 1.1786290000000008,
+    "bytes": 287,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 17.245402000000013
+  },
+  {
+    "id": "checkout-webpack",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.6694669999999974,
+    "bytes": 310,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 17.003870000000006
+  },
+  {
+    "id": "backoffice-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004516000000023723,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Svelte"
+    ],
+    "ms": 16.981636000000037
+  },
+  {
+    "id": "backoffice-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0069229999999151914,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Svelte"
+    ],
+    "ms": 16.859876000000042
+  },
+  {
+    "id": "backoffice-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0036210000000096443,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Svelte"
+    ],
+    "ms": 7.287697999999978
+  },
+  {
+    "id": "backoffice-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0042180000000371365,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Svelte"
+    ],
+    "ms": 10.784419000000014
+  },
+  {
+    "id": "orders-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0040859999999725005,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 24.888682000000017
+  },
+  {
+    "id": "orders-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004985000000033324,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 26.25242499999996
+  },
+  {
+    "id": "orders-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.003904999999917891,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 17.010987999999998
+  },
+  {
+    "id": "orders-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.00409100000001672,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 17.89292899999998
+  },
+  {
+    "id": "billing-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005059000000017022,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 43.82770700000003
+  },
+  {
+    "id": "billing-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.010319000000038159,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 45.55158899999998
+  },
+  {
+    "id": "billing-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005047999999987951,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 32.736172999999894
+  },
+  {
+    "id": "billing-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005502000000092266,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 49.45480199999997
+  },
+  {
+    "id": "queue-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.003768000000036409,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 16.65286500000002
+  },
+  {
+    "id": "queue-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0035980000000108703,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 17.550204000000008
+  },
+  {
+    "id": "queue-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002895000000080472,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 8.211328000000094
+  },
+  {
+    "id": "queue-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002401000000077147,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 9.892548000000033
+  },
+  {
+    "id": "inventory-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0030679999999847496,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.463919999999916
+  },
+  {
+    "id": "inventory-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0033640000000332293,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.732360999999969
+  },
+  {
+    "id": "inventory-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0021509999999125284,
+    "bytes": 0,
+    "hits": [],
+    "ms": 5.2258529999999155
+  },
+  {
+    "id": "inventory-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0019509999999627325,
+    "bytes": 0,
+    "hits": [],
+    "ms": 6.002566000000002
+  },
+  {
+    "id": "archive-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0034950000000435466,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 12.52791400000001
+  },
+  {
+    "id": "archive-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002807000000188964,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 12.88149199999998
+  },
+  {
+    "id": "archive-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.001763999999866428,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 4.298188000000096
+  },
+  {
+    "id": "archive-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0025819999999612264,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 4.4944490000000314
+  },
+  {
+    "id": "invoices-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0034010000000535,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Svelte"
+    ],
+    "ms": 16.120830999999953
+  },
+  {
+    "id": "invoices-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0034570000001394874,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Svelte"
+    ],
+    "ms": 16.350029999999947
+  },
+  {
+    "id": "invoices-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0018409999998993953,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Svelte"
+    ],
+    "ms": 6.676300999999967
+  },
+  {
+    "id": "invoices-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0027710000000524815,
+    "bytes": 0,
+    "hits": [
+      "Query",
+      "Svelte"
+    ],
+    "ms": 9.636117000000013
+  },
+  {
+    "id": "history-esbuild",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.6724970000000212,
+    "bytes": 293,
+    "hits": [
+      "Vue",
+      "Zustand"
+    ],
+    "ms": 16.017138000000045
+  },
+  {
+    "id": "history-SWC",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.7036030000000437,
+    "bytes": 300,
+    "hits": [
+      "Vue",
+      "Zustand"
+    ],
+    "ms": 17.69366500000001
+  },
+  {
+    "id": "history-Vite",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.6291520000000901,
+    "bytes": 287,
+    "hits": [
+      "Vue",
+      "Zustand"
+    ],
+    "ms": 7.8699830000000475
+  },
+  {
+    "id": "history-webpack",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.5255339999998796,
+    "bytes": 310,
+    "hits": [
+      "Vue",
+      "Zustand"
+    ],
+    "ms": 9.442690999999968
+  },
+  {
+    "id": "stats-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005709000000138076,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 14.145097999999962
+  },
+  {
+    "id": "stats-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004322999999999411,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 14.290397999999982
+  },
+  {
+    "id": "stats-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.001903000000083921,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 5.718694000000028
+  },
+  {
+    "id": "stats-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004718000000025313,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 6.973651000000018
+  },
+  {
+    "id": "warehouse-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004473000000075444,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 13.94529399999999
+  },
+  {
+    "id": "warehouse-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004149000000097658,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 14.900224000000094
+  },
+  {
+    "id": "warehouse-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002538999999956104,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 5.310105000000021
+  },
+  {
+    "id": "warehouse-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0036280000000488144,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 5.691129000000046
+  },
+  {
+    "id": "ledger-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.010907999999972162,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "jQuery"
+    ],
+    "ms": 20.43192799999997
+  },
+  {
+    "id": "ledger-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005919000000062624,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "jQuery"
+    ],
+    "ms": 21.346034999999915
+  },
+  {
+    "id": "ledger-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004191999999989093,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "jQuery"
+    ],
+    "ms": 12.468883000000005
+  },
+  {
+    "id": "ledger-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0049710000000686705,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "jQuery"
+    ],
+    "ms": 13.113376000000017
+  },
+  {
+    "id": "events-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005993999999986954,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 24.85848999999996
+  },
+  {
+    "id": "events-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004616000000055465,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 25.591934000000037
+  },
+  {
+    "id": "events-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.02716499999996813,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 16.57179099999985
+  },
+  {
+    "id": "events-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004558999999972002,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 17.008460999999897
+  },
+  {
+    "id": "signals-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0032559999999648426,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.520472000000154
+  },
+  {
+    "id": "signals-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.003287000000000262,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.725824000000102
+  },
+  {
+    "id": "signals-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002207999999882304,
+    "bytes": 0,
+    "hits": [],
+    "ms": 5.259754999999814
+  },
+  {
+    "id": "signals-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.001706000000012864,
+    "bytes": 0,
+    "hits": [],
+    "ms": 6.199550000000045
+  },
+  {
+    "id": "redux-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002880999999888445,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.863644999999906
+  },
+  {
+    "id": "redux-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0024559999999382853,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.37061800000015
+  },
+  {
+    "id": "redux-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0012610000001131993,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.814624999999978
+  },
+  {
+    "id": "redux-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002950999999711712,
+    "bytes": 0,
+    "hits": [],
+    "ms": 5.375293000000056
+  },
+  {
+    "id": "mimic-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004406000000244603,
+    "bytes": 0,
+    "hits": [],
+    "ms": 23.581322
+  },
+  {
+    "id": "mimic-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.005200000000058935,
+    "bytes": 0,
+    "hits": [],
+    "ms": 24.790240999999924
+  },
+  {
+    "id": "mimic-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.003827000000001135,
+    "bytes": 0,
+    "hits": [],
+    "ms": 15.80246000000011
+  },
+  {
+    "id": "mimic-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004098999999769148,
+    "bytes": 0,
+    "hits": [],
+    "ms": 15.886408000000074
+  },
+  {
+    "id": "plain-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0032570000000760047,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.845196999999871
+  },
+  {
+    "id": "plain-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.003427999999757958,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.19364399999995
+  },
+  {
+    "id": "plain-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0013710000002902234,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.653337000000192
+  },
+  {
+    "id": "plain-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.001277999999729218,
+    "bytes": 0,
+    "hits": [],
+    "ms": 6.054354999999987
+  },
+  {
+    "id": "alternate-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.00927799999999479,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.181692999999996
+  },
+  {
+    "id": "alternate-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0024699999999029387,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.26591499999995
+  },
+  {
+    "id": "alternate-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0024589999998170242,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.8366000000000895
+  },
+  {
+    "id": "alternate-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0008999999997740815,
+    "bytes": 0,
+    "hits": [],
+    "ms": 5.011609999999791
+  },
+  {
+    "id": "control-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002436999999872569,
+    "bytes": 0,
+    "hits": [],
+    "ms": 11.90779899999984
+  },
+  {
+    "id": "control-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0028279999999085703,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.400475000000142
+  },
+  {
+    "id": "control-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0013530000001082954,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.1476950000001125
+  },
+  {
+    "id": "control-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0009909999998853891,
+    "bytes": 0,
+    "hits": [],
+    "ms": 3.8691339999998036
+  },
+  {
+    "id": "bound-store-esbuild",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.6486410000002252,
+    "bytes": 293,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 24.179917999999816
+  },
+  {
+    "id": "bound-store-SWC",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.5530149999999594,
+    "bytes": 300,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 25.36611599999992
+  },
+  {
+    "id": "bound-store-Vite",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.5450110000001587,
+    "bytes": 287,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 16.172518000000082
+  },
+  {
+    "id": "bound-store-webpack",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.4833320000000185,
+    "bytes": 310,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 16.237898000000087
+  },
+  {
+    "id": "persisted-esbuild",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.4277150000000347,
+    "bytes": 293,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 12.652503999999908
+  },
+  {
+    "id": "persisted-SWC",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.4095199999999295,
+    "bytes": 300,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 12.894939000000022
+  },
+  {
+    "id": "persisted-Vite",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.4058340000001408,
+    "bytes": 287,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 4.677621000000045
+  },
+  {
+    "id": "persisted-webpack",
+    "group": "prior",
+    "scope": true,
+    "scopeMs": 0.3524049999998624,
+    "bytes": 310,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 4.4067079999999805
+  },
+  {
+    "id": "reducers-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002314999999725842,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 12.85634499999992
+  },
+  {
+    "id": "reducers-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0026050000001305307,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 13.572493000000122
+  },
+  {
+    "id": "reducers-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.001190999999835185,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 5.044002000000091
+  },
+  {
+    "id": "reducers-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004516999999850668,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 5.316340000000082
+  },
+  {
+    "id": "client-cache-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0059739999999237625,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Query"
+    ],
+    "ms": 14.57058700000016
+  },
+  {
+    "id": "client-cache-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0017499999999017746,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Query"
+    ],
+    "ms": 14.833075000000008
+  },
+  {
+    "id": "client-cache-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0007849999999507418,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Query"
+    ],
+    "ms": 6.51280799999995
+  },
+  {
+    "id": "client-cache-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0008239999999659631,
+    "bytes": 0,
+    "hits": [
+      "MobX",
+      "Query"
+    ],
+    "ms": 7.330026999999973
+  },
+  {
+    "id": "computed-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0019970000000739674,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 22.488203999999996
+  },
+  {
+    "id": "computed-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002628999999842563,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 23.813313000000107
+  },
+  {
+    "id": "computed-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.000569000000041342,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 5.6160610000001725
+  },
+  {
+    "id": "computed-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0010520000000724394,
+    "bytes": 0,
+    "hits": [
+      "Angular",
+      "RxJS"
+    ],
+    "ms": 6.472431999999799
+  },
+  {
+    "id": "composition-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.00197400000001835,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 15.628975000000082
+  },
+  {
+    "id": "composition-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002191000000038912,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 17.574319999999943
+  },
+  {
+    "id": "composition-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0012679999999818392,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 7.5649969999999485
+  },
+  {
+    "id": "composition-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0020350000002054003,
+    "bytes": 0,
+    "hits": [
+      "Effect",
+      "Vue"
+    ],
+    "ms": 9.433530999999903
+  },
+  {
+    "id": "reactive-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0022620000002007146,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.549627999999984
+  },
+  {
+    "id": "reactive-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002154000000018641,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.759330999999975
+  },
+  {
+    "id": "reactive-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0007969999999204447,
+    "bytes": 0,
+    "hits": [],
+    "ms": 5.339609999999993
+  },
+  {
+    "id": "reactive-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0007270000000971777,
+    "bytes": 0,
+    "hits": [],
+    "ms": 6.114183000000139
+  },
+  {
+    "id": "writable-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0012809999998353305,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 12.511105999999927
+  },
+  {
+    "id": "writable-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0012440000000424334,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.876981999999998
+  },
+  {
+    "id": "writable-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0004989999999907013,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.2898750000001655
+  },
+  {
+    "id": "writable-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002339000000119995,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.343312999999853
+  },
+  {
+    "id": "small-dom-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.004879999999957363,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 17.839176999999836
+  },
+  {
+    "id": "small-dom-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.009848000000147294,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 17.896064000000024
+  },
+  {
+    "id": "small-dom-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.002631000000064887,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 9.63731400000006
+  },
+  {
+    "id": "small-dom-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0032450000001063017,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 9.4290289999999
+  },
+  {
+    "id": "clone-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.014123999999810621,
+    "bytes": 330,
+    "hits": [],
+    "ms": 12.219073000000208
+  },
+  {
+    "id": "clone-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.01452900000003865,
+    "bytes": 312,
+    "hits": [],
+    "ms": 12.451377999999977
+  },
+  {
+    "id": "clone-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.018029000000069573,
+    "bytes": 330,
+    "hits": [],
+    "ms": 4.074569999999994
+  },
+  {
+    "id": "clone-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.009230999999772393,
+    "bytes": 326,
+    "hits": [],
+    "ms": 4.116101999999955
+  },
+  {
+    "id": "state-machine-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0010780000000067957,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.791238000000021
+  },
+  {
+    "id": "state-machine-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0014730000000326982,
+    "bytes": 0,
+    "hits": [],
+    "ms": 13.36553200000003
+  },
+  {
+    "id": "state-machine-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0006520000001728476,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.887895999999955
+  },
+  {
+    "id": "state-machine-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0006239999997887935,
+    "bytes": 0,
+    "hits": [],
+    "ms": 5.246376999999939
+  },
+  {
+    "id": "labels-esbuild",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.001318000000082975,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.043615000000045
+  },
+  {
+    "id": "labels-SWC",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0009600000000773434,
+    "bytes": 0,
+    "hits": [],
+    "ms": 12.449271999999837
+  },
+  {
+    "id": "labels-Vite",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0005120000000715663,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.057145999999875
+  },
+  {
+    "id": "labels-webpack",
+    "group": "prior",
+    "scope": false,
+    "scopeMs": 0.0005020000000968139,
+    "bytes": 0,
+    "hits": [],
+    "ms": 3.9363210000001345
+  },
+  {
+    "id": "rxjs0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0001859999999851425,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 1.069644000000153
+  },
+  {
+    "id": "rxjs0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00019300000008115603,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 1.056329999999889
+  },
+  {
+    "id": "rxjs0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0001720000000204891,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.773399000000154
+  },
+  {
+    "id": "rxjs2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002610000001368462,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.9641080000001239
+  },
+  {
+    "id": "rxjs2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00028199999997013947,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 1.04381699999999
+  },
+  {
+    "id": "rxjs2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00018800000020746666,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.7613330000001497
+  },
+  {
+    "id": "rxjs4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00022800000010647636,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.7038550000002033
+  },
+  {
+    "id": "rxjs4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00014700000019729487,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.6699879999998757
+  },
+  {
+    "id": "rxjs4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00012700000002041634,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.5115189999999075
+  },
+  {
+    "id": "rxjs5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00016399999981331348,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.693648999999823
+  },
+  {
+    "id": "rxjs5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00016399999981331348,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.687778999999864
+  },
+  {
+    "id": "rxjs5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00013699999999516876,
+    "bytes": 0,
+    "hits": [
+      "RxJS"
+    ],
+    "ms": 0.50640199999998
+  },
+  {
+    "id": "effect0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002660000000105356,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 1.5255489999999554
+  },
+  {
+    "id": "effect0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0001989999998386338,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 1.371009999999842
+  },
+  {
+    "id": "effect0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0004500000000007276,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 0.9043599999999969
+  },
+  {
+    "id": "effect2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00040100000001075387,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 6.833364000000074
+  },
+  {
+    "id": "effect2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0008350000000518776,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 6.489978999999948
+  },
+  {
+    "id": "effect2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.001320999999961714,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 4.1672869999999875
+  },
+  {
+    "id": "effect4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00036100000011174416,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 6.572913999999855
+  },
+  {
+    "id": "effect4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007909999999355932,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 6.403144000000111
+  },
+  {
+    "id": "effect4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007000000000516593,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 3.9081469999998717
+  },
+  {
+    "id": "effect5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0007239999999910651,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 6.60654999999997
+  },
+  {
+    "id": "effect5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0006200000000262662,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 6.222884000000022
+  },
+  {
+    "id": "effect5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0006339999999909196,
+    "bytes": 0,
+    "hits": [
+      "Effect"
+    ],
+    "ms": 3.9147989999999027
+  },
+  {
+    "id": "jquery0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0009310000000368746,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 8.110639999999876
+  },
+  {
+    "id": "jquery0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0018270000000484288,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 8.226022999999941
+  },
+  {
+    "id": "jquery0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007920000000467553,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 6.906676000000061
+  },
+  {
+    "id": "jquery2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0014830000000074506,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 8.445756999999958
+  },
+  {
+    "id": "jquery2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0014499999999770807,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 8.590075999999954
+  },
+  {
+    "id": "jquery2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007289999998647545,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 7.210947000000033
+  },
+  {
+    "id": "jquery4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0006550000000515865,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 7.917300999999952
+  },
+  {
+    "id": "jquery4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00037899999983892485,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 7.93836599999986
+  },
+  {
+    "id": "jquery4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007149999999001011,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 6.808767999999873
+  },
+  {
+    "id": "jquery5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0007259999999860156,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 8.192058999999972
+  },
+  {
+    "id": "jquery5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0004720000001725566,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 8.205171999999948
+  },
+  {
+    "id": "jquery5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0012930000000324071,
+    "bytes": 0,
+    "hits": [
+      "jQuery"
+    ],
+    "ms": 7.3248389999998835
+  },
+  {
+    "id": "angular0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0006730000000061409,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 12.70936000000006
+  },
+  {
+    "id": "angular0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0016920000002755842,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 14.257090999999718
+  },
+  {
+    "id": "angular0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0005280000000311702,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 1.3861799999999675
+  },
+  {
+    "id": "angular2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0009839999997893756,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 12.798639000000094
+  },
+  {
+    "id": "angular2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.002019999999902211,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 14.03403500000013
+  },
+  {
+    "id": "angular2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.001152000000274711,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 8.788128000000142
+  },
+  {
+    "id": "angular4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007489999998142594,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 11.438404999999875
+  },
+  {
+    "id": "angular4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0011060000001634762,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 11.42684300000019
+  },
+  {
+    "id": "angular4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.000758000000132597,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 7.598626999999851
+  },
+  {
+    "id": "angular5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.001396999999997206,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 11.407596000000012
+  },
+  {
+    "id": "angular5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0013290000001688895,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 11.713114000000132
+  },
+  {
+    "id": "angular5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0009310000000368746,
+    "bytes": 0,
+    "hits": [
+      "Angular"
+    ],
+    "ms": 8.175936000000092
+  },
+  {
+    "id": "vue0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0006509999998343119,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 3.861731999999847
+  },
+  {
+    "id": "vue0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00040599999965706957,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 4.38307900000018
+  },
+  {
+    "id": "vue0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0008790000001681619,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 3.120664999999917
+  },
+  {
+    "id": "vue2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0100879999999961,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 4.842559000000165
+  },
+  {
+    "id": "vue2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0009360000003653113,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 5.462107999999716
+  },
+  {
+    "id": "vue2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0008870000001479639,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 3.0092720000002373
+  },
+  {
+    "id": "vue4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0004460000000108266,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 4.28928999999971
+  },
+  {
+    "id": "vue4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0010079999997287814,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 5.130606000000171
+  },
+  {
+    "id": "vue4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0004460000000108266,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 2.490705000000162
+  },
+  {
+    "id": "vue5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0008920000000216532,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 4.773302999999942
+  },
+  {
+    "id": "vue5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0008219999999710126,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 5.088494999999966
+  },
+  {
+    "id": "vue5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0005850000002283195,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 2.6519859999998516
+  },
+  {
+    "id": "svelte0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.000367999999980384,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.835356000000047
+  },
+  {
+    "id": "svelte0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0003000000001520675,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.4242659999999887
+  },
+  {
+    "id": "svelte0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00042900000016743434,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.1283300000000054
+  },
+  {
+    "id": "svelte2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00035399999978835694,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.4054059999998572
+  },
+  {
+    "id": "svelte2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002509999999347201,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 0.847805999999764
+  },
+  {
+    "id": "svelte2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.000244999999722495,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 0.49850599999990663
+  },
+  {
+    "id": "svelte4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0005750000000261934,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.2670540000003712
+  },
+  {
+    "id": "svelte4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0003120000001217704,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 0.9325109999999768
+  },
+  {
+    "id": "svelte4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00021400000014182297,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 0.44310799999993833
+  },
+  {
+    "id": "svelte5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0004389999999148131,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.9987290000003668
+  },
+  {
+    "id": "svelte5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0002730000001065491,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 1.132767000000058
+  },
+  {
+    "id": "svelte5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0002509999999347201,
+    "bytes": 0,
+    "hits": [
+      "Svelte"
+    ],
+    "ms": 0.5117960000002313
+  },
+  {
+    "id": "solid0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007819999996172555,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.947095999999874
+  },
+  {
+    "id": "solid0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.001303999999890948,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.9732829999998103
+  },
+  {
+    "id": "solid0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002949999998236308,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.1557370000000446
+  },
+  {
+    "id": "solid2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00021800000013172394,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.44606500000008964
+  },
+  {
+    "id": "solid2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00012300000025788904,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.38477800000009665
+  },
+  {
+    "id": "solid2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0001320000001214794,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.2691749999999047
+  },
+  {
+    "id": "solid4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00010999999994965037,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.4597900000003392
+  },
+  {
+    "id": "solid4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00013900000021749293,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.3721980000000258
+  },
+  {
+    "id": "solid4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00011399999993955134,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.2628270000000157
+  },
+  {
+    "id": "solid5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00012999999989915523,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.41557600000032835
+  },
+  {
+    "id": "solid5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00011399999993955134,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.3627959999998893
+  },
+  {
+    "id": "solid5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00012700000024779,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 0.2540760000001683
+  },
+  {
+    "id": "query0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0004500000000007276,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.3091899999999441
+  },
+  {
+    "id": "query0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00038700000004610047,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.3310700000001816
+  },
+  {
+    "id": "query0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0001990000000660075,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 0.9439029999998638
+  },
+  {
+    "id": "query2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002540000000408327,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.1247789999997622
+  },
+  {
+    "id": "query2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002389999999650172,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.1133239999999205
+  },
+  {
+    "id": "query2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00031300000000555883,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 0.8568930000001274
+  },
+  {
+    "id": "query4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00022599999965677853,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.2941329999998743
+  },
+  {
+    "id": "query4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002490000001671433,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.2717929999998887
+  },
+  {
+    "id": "query4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002419999996163824,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 0.9345980000002783
+  },
+  {
+    "id": "query5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00027000000000043656,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.3360380000003715
+  },
+  {
+    "id": "query5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0002639999997882114,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 1.316653999999744
+  },
+  {
+    "id": "query5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00022600000011152588,
+    "bytes": 0,
+    "hits": [
+      "Query"
+    ],
+    "ms": 0.9074409999998352
+  },
+  {
+    "id": "zustand0-esbuild",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.3417349999999715,
+    "bytes": 293,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.3966690000002018
+  },
+  {
+    "id": "zustand0-SWC",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.27243799999996554,
+    "bytes": 300,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.3261729999999261
+  },
+  {
+    "id": "zustand0-Vite",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.31478999999990265,
+    "bytes": 287,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.3598099999999249
+  },
+  {
+    "id": "zustand2-esbuild",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.6632340000001022,
+    "bytes": 574,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.7282620000000861
+  },
+  {
+    "id": "zustand2-SWC",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.37542100000018763,
+    "bytes": 581,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.45292799999970157
+  },
+  {
+    "id": "zustand2-Vite",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.31498899999996866,
+    "bytes": 311,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.36287099999981365
+  },
+  {
+    "id": "zustand4-esbuild",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.2905719999998837,
+    "bytes": 538,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.350926999999956
+  },
+  {
+    "id": "zustand4-SWC",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.29517000000032567,
+    "bytes": 547,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.35398899999972855
+  },
+  {
+    "id": "zustand4-Vite",
+    "group": "training",
+    "scope": true,
+    "scopeMs": 0.26967899999999645,
+    "bytes": 281,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.32005800000024465
+  },
+  {
+    "id": "zustand5-esbuild",
+    "group": "fresh",
+    "scope": true,
+    "scopeMs": 0.2950919999998405,
+    "bytes": 574,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.35909200000014607
+  },
+  {
+    "id": "zustand5-SWC",
+    "group": "fresh",
+    "scope": true,
+    "scopeMs": 0.25903699999980745,
+    "bytes": 581,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.33773500000006607
+  },
+  {
+    "id": "zustand5-Vite",
+    "group": "fresh",
+    "scope": true,
+    "scopeMs": 0.26103299999977025,
+    "bytes": 311,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 0.30493699999988166
+  },
+  {
+    "id": "mobx0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00028599999996004044,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.086641000000327
+  },
+  {
+    "id": "mobx0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0004229999999552092,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.0025540000001456
+  },
+  {
+    "id": "mobx0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00024699999994481914,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 1.3494810000001962
+  },
+  {
+    "id": "mobx2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0007299999997485429,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 3.0501350000004095
+  },
+  {
+    "id": "mobx2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0005700000001525041,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.9677959999999075
+  },
+  {
+    "id": "mobx2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002509999999347201,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.11878999999999
+  },
+  {
+    "id": "mobx4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00044699999989461503,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.8247780000001512
+  },
+  {
+    "id": "mobx4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0003889999998136773,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.844532000000072
+  },
+  {
+    "id": "mobx4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0003280000000813743,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 1.9905909999997675
+  },
+  {
+    "id": "mobx5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00046300000030896626,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.8283580000002075
+  },
+  {
+    "id": "mobx5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0004220000000714208,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.864462000000003
+  },
+  {
+    "id": "mobx5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00024400000029345392,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 2.0134750000001986
+  },
+  {
+    "id": "toolkit0-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.00024400000029345392,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.2819349999999758
+  },
+  {
+    "id": "toolkit0-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002569999996921979,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.161555000000135
+  },
+  {
+    "id": "toolkit0-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0003430000001571898,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 0.8208330000002206
+  },
+  {
+    "id": "toolkit2-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.000262999999904423,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.4771150000001398
+  },
+  {
+    "id": "toolkit2-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002519999998185085,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.3859170000000631
+  },
+  {
+    "id": "toolkit2-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002540000000408327,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 0.9737560000003214
+  },
+  {
+    "id": "toolkit4-esbuild",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002679999997781124,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.3399480000002768
+  },
+  {
+    "id": "toolkit4-SWC",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0002549999999246211,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.380261000000246
+  },
+  {
+    "id": "toolkit4-Vite",
+    "group": "training",
+    "scope": false,
+    "scopeMs": 0.0008379999999306165,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 0.9924310000001242
+  },
+  {
+    "id": "toolkit5-esbuild",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00029600000016216654,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.7563829999999143
+  },
+  {
+    "id": "toolkit5-SWC",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.0002839999997377163,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.7509109999996326
+  },
+  {
+    "id": "toolkit5-Vite",
+    "group": "fresh",
+    "scope": false,
+    "scopeMs": 0.00027000000000043656,
+    "bytes": 0,
+    "hits": [
+      "Toolkit"
+    ],
+    "ms": 1.2826420000001235
+  },
+  {
+    "id": "functional-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00017800000023271423,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.23603200000025026
+  },
+  {
+    "id": "functional-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0001229999998031417,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.15434899999991103
+  },
+  {
+    "id": "functional-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00013099999978294363,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.20913400000017646
+  },
+  {
+    "id": "functional-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00010400000019217259,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.19785000000001673
+  },
+  {
+    "id": "schema-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0013020000001233711,
+    "bytes": 0,
+    "hits": [],
+    "ms": 16.114056999999775
+  },
+  {
+    "id": "schema-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0005449999998745625,
+    "bytes": 0,
+    "hits": [],
+    "ms": 3.0045970000001034
+  },
+  {
+    "id": "schema-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.008720999999695778,
+    "bytes": 0,
+    "hits": [],
+    "ms": 4.626228999999967
+  },
+  {
+    "id": "schema-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0009270000000469736,
+    "bytes": 0,
+    "hits": [],
+    "ms": 16.1978509999999
+  },
+  {
+    "id": "actor-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0002919999997175182,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.6111620000001494
+  },
+  {
+    "id": "actor-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00014299999975264654,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.37197699999978795
+  },
+  {
+    "id": "actor-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00018599999975776882,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.5213490000001002
+  },
+  {
+    "id": "actor-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00016200000027311035,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.4899319999999534
+  },
+  {
+    "id": "ui-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00019700000029843068,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.7329740000000129
+  },
+  {
+    "id": "ui-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00022600000011152588,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.5312680000001819
+  },
+  {
+    "id": "ui-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00031300000000555883,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.7400880000000143
+  },
+  {
+    "id": "ui-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00028100000008635106,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.7831949999999779
+  },
+  {
+    "id": "decoy-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.000105000000075961,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.05645299999969211
+  },
+  {
+    "id": "decoy-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00047099999983402085,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.01726700000017445
+  },
+  {
+    "id": "decoy-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00016400000004068715,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.008068999999977677
+  },
+  {
+    "id": "decoy-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00016300000015689875,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.005096999999750551
+  },
+  {
+    "id": "lookalike-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00019599999995989492,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.014791000000059285
+  },
+  {
+    "id": "lookalike-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00018199999976786785,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.008238000000346801
+  },
+  {
+    "id": "lookalike-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00017099999968195334,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.011441000000104395
+  },
+  {
+    "id": "lookalike-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00016200000027311035,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.00583100000039849
+  },
+  {
+    "id": "cash-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0004619999999704305,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.551253000000088
+  },
+  {
+    "id": "cash-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00036599999975805986,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.2739219999998568
+  },
+  {
+    "id": "cash-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0003629999996519473,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.5292059999997036
+  },
+  {
+    "id": "cash-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.000533999999788648,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.5337770000001
+  },
+  {
+    "id": "signals-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00029999999969732016,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.3326569999999265
+  },
+  {
+    "id": "signals-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00024699999994481914,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.22296499999993102
+  },
+  {
+    "id": "signals-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0003400000000510772,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.33180700000002616
+  },
+  {
+    "id": "signals-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00026900000011664815,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.3147389999999177
+  },
+  {
+    "id": "fp-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0006829999997535197,
+    "bytes": 0,
+    "hits": [],
+    "ms": 2.1566240000001926
+  },
+  {
+    "id": "fp-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0003700000002027082,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.4674100000002
+  },
+  {
+    "id": "fp-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00036100000033911783,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.9459069999998064
+  },
+  {
+    "id": "fp-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00037400000019260915,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.989720000000034
+  },
+  {
+    "id": "other-stream-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0007260000002133893,
+    "bytes": 0,
+    "hits": [],
+    "ms": 2.109016000000338
+  },
+  {
+    "id": "other-stream-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0006399999997483974,
+    "bytes": 0,
+    "hits": [],
+    "ms": 1.333172999999988
+  },
+  {
+    "id": "other-stream-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00038900000026842463,
+    "bytes": 0,
+    "hits": [],
+    "ms": 2.5904679999998734
+  },
+  {
+    "id": "other-stream-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0004909999997835257,
+    "bytes": 0,
+    "hits": [],
+    "ms": 2.0488539999996647
+  },
+  {
+    "id": "plain-esbuild",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00027199999976801337,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.023633000000245374
+  },
+  {
+    "id": "plain-Vite",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.02085800000031668,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.026168999999754305
+  },
+  {
+    "id": "plain-webpack",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.00018699999964155722,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.006130000000212021
+  },
+  {
+    "id": "plain-SWC",
+    "group": "negatives",
+    "scope": false,
+    "scopeMs": 0.0001440000000911823,
+    "bytes": 0,
+    "hits": [],
+    "ms": 0.00461700000005294
+  },
+  {
+    "id": "GraphiQL",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.002879000000120868,
+    "bytes": 0,
+    "hits": [],
+    "ms": 96.51279400000021
+  },
+  {
+    "id": "Swagger UI",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.0033629999998083804,
+    "bytes": 0,
+    "hits": [],
+    "ms": 115.81097600000021
+  },
+  {
+    "id": "Swagger Editor",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.0030679999999847496,
+    "bytes": 0,
+    "hits": [],
+    "ms": 187.07698299999993
+  },
+  {
+    "id": "Redoc",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.0030169999999998254,
+    "bytes": 0,
+    "hits": [
+      "MobX"
+    ],
+    "ms": 62.193487000000005
+  },
+  {
+    "id": "Scalar",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.0028030000003127498,
+    "bytes": 0,
+    "hits": [
+      "Vue"
+    ],
+    "ms": 237.28805199999988
+  },
+  {
+    "id": "rrweb Player",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.0022109999999884167,
+    "bytes": 0,
+    "hits": [],
+    "ms": 18.212008000000424
+  },
+  {
+    "id": "TanStack Query Devtools",
+    "group": "external",
+    "scope": false,
+    "scopeMs": 0.0023460000002160086,
+    "bytes": 0,
+    "hits": [
+      "Solid"
+    ],
+    "ms": 12.23664000000008
+  },
+  {
+    "id": "playground-macos",
+    "group": "external",
+    "scope": true,
+    "scopeMs": 0.5347899999997026,
+    "bytes": 584,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 53.227270999999746
+  },
+  {
+    "id": "slash-admin",
+    "group": "external",
+    "scope": true,
+    "scopeMs": 0.40507899999465735,
+    "bytes": 327,
+    "hits": [
+      "Query",
+      "Zustand"
+    ],
+    "ms": 225.183403
+  },
+  {
+    "id": "tela",
+    "group": "external",
+    "scope": true,
+    "scopeMs": 0.40863999999965017,
+    "bytes": 287,
+    "hits": [
+      "Zustand"
+    ],
+    "ms": 52.13624499999969
+  }
+]

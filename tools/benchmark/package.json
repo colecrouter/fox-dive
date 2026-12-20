@@ -1,0 +1,14 @@
+{
+	"name": "@fox-dive/benchmark",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@fox-dive/catalog": "0.1.0",
+		"@fox-dive/engine": "0.1.0",
+		"@fox-dive/parser": "0.1.0",
+		"@fox-dive/testing": "0.1.0",
+		"esbuild": "^0.28.2",
+		"jsdom": "^31.3.0"
+	}
+}

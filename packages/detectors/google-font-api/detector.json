@@ -1,0 +1,15 @@
+{
+	"id": "google-font-api",
+	"name": "Google Font API",
+	"category": "service",
+	"checks": [
+		{
+			"key": "fonts",
+			"hosts": ["fonts.googleapis.com"],
+			"tag": "stylesheet",
+			"weight": 3,
+			"direct": true,
+			"reason": "Google Fonts stylesheet."
+		}
+	]
+}

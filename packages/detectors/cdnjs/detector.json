@@ -1,0 +1,15 @@
+{
+	"id": "cdnjs",
+	"name": "cdnjs",
+	"category": "service",
+	"checks": [
+		{
+			"key": "cdnjs",
+			"hosts": ["cdnjs.cloudflare.com"],
+			"tag": "resource",
+			"weight": 3,
+			"direct": true,
+			"reason": "cdnjs asset."
+		}
+	]
+}

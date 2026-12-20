@@ -1,0 +1,13 @@
+{
+	"id": "jquery",
+	"name": "jQuery",
+	"category": "library",
+	"checks": [
+		{
+			"key": "jqueryGlobal",
+			"builtin": "jqueryGlobal",
+			"weight": 3,
+			"reason": "jQuery global binding."
+		}
+	]
+}

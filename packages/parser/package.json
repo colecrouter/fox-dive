@@ -1,0 +1,10 @@
+{
+	"name": "@fox-dive/parser",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": "./index.mjs",
+	"dependencies": {
+		"@fox-dive/fingerprints": "0.1.0"
+	}
+}

@@ -1,0 +1,1154 @@
+[
+  {
+    "app": "catalog",
+    "tool": "esbuild",
+    "bytes": 552122,
+    "parsing": 41.81120800000008,
+    "walkAndHash": 54.53191199999992,
+    "match": 1.7376359999998385,
+    "total": 98.08075599999984
+  },
+  {
+    "app": "catalog",
+    "tool": "SWC",
+    "bytes": 478754,
+    "parsing": 43.31823099999974,
+    "walkAndHash": 58.326394000000164,
+    "match": 1.0920970000001944,
+    "total": 102.7367220000001
+  },
+  {
+    "app": "catalog",
+    "tool": "Vite",
+    "bytes": 180361,
+    "parsing": 19.270019000000048,
+    "walkAndHash": 25.624264999999923,
+    "match": 0.8106050000001233,
+    "total": 45.704889000000094
+  },
+  {
+    "app": "catalog",
+    "tool": "webpack",
+    "bytes": 186082,
+    "parsing": 27.290014999999585,
+    "walkAndHash": 35.55368200000021,
+    "match": 0.8072360000001026,
+    "total": 63.650932999999895
+  },
+  {
+    "app": "checkout",
+    "tool": "esbuild",
+    "bytes": 683907,
+    "parsing": 58.10439799999995,
+    "walkAndHash": 79.7915939999998,
+    "match": 1.158936000000267,
+    "total": 139.05492800000002
+  },
+  {
+    "app": "checkout",
+    "tool": "SWC",
+    "bytes": 610679,
+    "parsing": 47.48203600000079,
+    "walkAndHash": 93.10681699999895,
+    "match": 1.1145810000002712,
+    "total": 141.70343400000002
+  },
+  {
+    "app": "checkout",
+    "tool": "Vite",
+    "bytes": 310802,
+    "parsing": 28.945202000000336,
+    "walkAndHash": 68.91339499999958,
+    "match": 0.8262450000001991,
+    "total": 98.68484200000012
+  },
+  {
+    "app": "checkout",
+    "tool": "webpack",
+    "bytes": 313875,
+    "parsing": 27.63520299999982,
+    "walkAndHash": 56.593178999999964,
+    "match": 0.9453200000002653,
+    "total": 85.17370200000005
+  },
+  {
+    "app": "backoffice",
+    "tool": "esbuild",
+    "bytes": 570362,
+    "parsing": 38.732518999999684,
+    "walkAndHash": 50.73582300000044,
+    "match": 1.307130999999572,
+    "total": 90.77547299999969
+  },
+  {
+    "app": "backoffice",
+    "tool": "SWC",
+    "bytes": 479253,
+    "parsing": 36.585549999999785,
+    "walkAndHash": 60.18591200000037,
+    "match": 1.2136959999997998,
+    "total": 97.98515799999996
+  },
+  {
+    "app": "backoffice",
+    "tool": "Vite",
+    "bytes": 166976,
+    "parsing": 16.332985000000463,
+    "walkAndHash": 22.833419999999478,
+    "match": 0.7397490000003017,
+    "total": 39.90615400000024
+  },
+  {
+    "app": "backoffice",
+    "tool": "webpack",
+    "bytes": 199040,
+    "parsing": 20.007235999999466,
+    "walkAndHash": 37.82734300000084,
+    "match": 0.6375939999998081,
+    "total": 58.47217300000011
+  },
+  {
+    "app": "orders",
+    "tool": "esbuild",
+    "bytes": 706305,
+    "parsing": 47.67449800000031,
+    "walkAndHash": 85.36393899999939,
+    "match": 1.023145999999997,
+    "total": 134.0615829999997
+  },
+  {
+    "app": "orders",
+    "tool": "SWC",
+    "bytes": 631655,
+    "parsing": 47.90428400000019,
+    "walkAndHash": 89.81311899999946,
+    "match": 1.0495780000001105,
+    "total": 138.76698099999976
+  },
+  {
+    "app": "orders",
+    "tool": "Vite",
+    "bytes": 332317,
+    "parsing": 28.964574999999513,
+    "walkAndHash": 60.634207000000515,
+    "match": 0.7022509999997055,
+    "total": 90.30103299999973
+  },
+  {
+    "app": "orders",
+    "tool": "webpack",
+    "bytes": 335483,
+    "parsing": 29.035783999999694,
+    "walkAndHash": 63.510887000000366,
+    "match": 0.9633979999998701,
+    "total": 93.51006899999993
+  },
+  {
+    "app": "billing",
+    "tool": "esbuild",
+    "bytes": 1434994,
+    "parsing": 121.67116499999975,
+    "walkAndHash": 127.78367800000024,
+    "match": 2.0069329999996626,
+    "total": 251.46177599999965
+  },
+  {
+    "app": "billing",
+    "tool": "SWC",
+    "bytes": 1314673,
+    "parsing": 108.87639200000012,
+    "walkAndHash": 160.55049899999995,
+    "match": 2.011297000000013,
+    "total": 271.4381880000001
+  },
+  {
+    "app": "billing",
+    "tool": "Vite",
+    "bytes": 1019388,
+    "parsing": 97.97577200000069,
+    "walkAndHash": 94.92802999999913,
+    "match": 1.3864599999997154,
+    "total": 194.29026199999953
+  },
+  {
+    "app": "billing",
+    "tool": "webpack",
+    "bytes": 1067354,
+    "parsing": 78.79934700000103,
+    "walkAndHash": 191.84673999999904,
+    "match": 1.837086000000454,
+    "total": 272.48317300000053
+  },
+  {
+    "app": "queue",
+    "tool": "esbuild",
+    "bytes": 557529,
+    "parsing": 35.860953000001246,
+    "walkAndHash": 52.61677199999849,
+    "match": 0.9724810000006983,
+    "total": 89.45020600000043
+  },
+  {
+    "app": "queue",
+    "tool": "SWC",
+    "bytes": 478243,
+    "parsing": 34.80661400000008,
+    "walkAndHash": 64.63776699999926,
+    "match": 1.3770080000003873,
+    "total": 100.82138899999973
+  },
+  {
+    "app": "queue",
+    "tool": "Vite",
+    "bytes": 179674,
+    "parsing": 19.35006500000054,
+    "walkAndHash": 28.23124000000007,
+    "match": 0.7178859999994529,
+    "total": 48.299191000000064
+  },
+  {
+    "app": "queue",
+    "tool": "webpack",
+    "bytes": 187480,
+    "parsing": 17.3998959999999,
+    "walkAndHash": 35.000669999999445,
+    "match": 0.7394870000007359,
+    "total": 53.14005300000008
+  },
+  {
+    "app": "inventory",
+    "tool": "esbuild",
+    "bytes": 486310,
+    "parsing": 34.73439999999937,
+    "walkAndHash": 41.40339500000027,
+    "match": 0.9370749999998225,
+    "total": 77.07486999999946
+  },
+  {
+    "app": "inventory",
+    "tool": "SWC",
+    "bytes": 408939,
+    "parsing": 26.866377000000284,
+    "walkAndHash": 47.29864499999985,
+    "match": 0.7599499999996624,
+    "total": 74.9249719999998
+  },
+  {
+    "app": "inventory",
+    "tool": "Vite",
+    "bytes": 111825,
+    "parsing": 10.533915000000889,
+    "walkAndHash": 16.296010999999453,
+    "match": 0.5514539999994668,
+    "total": 27.381379999999808
+  },
+  {
+    "app": "inventory",
+    "tool": "webpack",
+    "bytes": 117812,
+    "parsing": 11.00208399999974,
+    "walkAndHash": 20.00109800000064,
+    "match": 0.5638619999999719,
+    "total": 31.56704400000035
+  },
+  {
+    "app": "archive",
+    "tool": "esbuild",
+    "bytes": 468725,
+    "parsing": 29.65737799999988,
+    "walkAndHash": 38.78254399999969,
+    "match": 0.9754579999998896,
+    "total": 69.41537999999946
+  },
+  {
+    "app": "archive",
+    "tool": "SWC",
+    "bytes": 396469,
+    "parsing": 25.83688699999948,
+    "walkAndHash": 42.234465000000455,
+    "match": 0.9871519999996963,
+    "total": 69.05850399999963
+  },
+  {
+    "app": "archive",
+    "tool": "Vite",
+    "bytes": 98193,
+    "parsing": 9.975862000000234,
+    "walkAndHash": 15.384790999999495,
+    "match": 0.5152570000000196,
+    "total": 25.87590999999975
+  },
+  {
+    "app": "archive",
+    "tool": "webpack",
+    "bytes": 100169,
+    "parsing": 8.56988100000035,
+    "walkAndHash": 14.824873999999909,
+    "match": 0.5115719999994326,
+    "total": 23.906326999999692
+  },
+  {
+    "app": "invoices",
+    "tool": "esbuild",
+    "bytes": 553293,
+    "parsing": 34.39275499999985,
+    "walkAndHash": 51.180003999999826,
+    "match": 0.87916099999984,
+    "total": 86.45191999999952
+  },
+  {
+    "app": "invoices",
+    "tool": "SWC",
+    "bytes": 462622,
+    "parsing": 31.507674999999836,
+    "walkAndHash": 52.83015299999988,
+    "match": 1.4992649999994683,
+    "total": 85.83709299999919
+  },
+  {
+    "app": "invoices",
+    "tool": "Vite",
+    "bytes": 151345,
+    "parsing": 15.195308000000296,
+    "walkAndHash": 21.284905999999864,
+    "match": 0.5544550000004165,
+    "total": 37.03466900000058
+  },
+  {
+    "app": "invoices",
+    "tool": "webpack",
+    "bytes": 181985,
+    "parsing": 16.684244999999464,
+    "walkAndHash": 32.66895000000113,
+    "match": 0.6963639999994484,
+    "total": 50.049559000000045
+  },
+  {
+    "app": "history",
+    "tool": "esbuild",
+    "bytes": 527437,
+    "parsing": 33.76832999999988,
+    "walkAndHash": 50.1217459999998,
+    "match": 0.9768990000002304,
+    "total": 84.86697499999991
+  },
+  {
+    "app": "history",
+    "tool": "SWC",
+    "bytes": 454405,
+    "parsing": 31.671430000000328,
+    "walkAndHash": 58.089490000000296,
+    "match": 0.9176579999993919,
+    "total": 90.67857800000002
+  },
+  {
+    "app": "history",
+    "tool": "Vite",
+    "bytes": 155785,
+    "parsing": 15.440162999999302,
+    "walkAndHash": 22.992026000000806,
+    "match": 0.6799409999994168,
+    "total": 39.112129999999524
+  },
+  {
+    "app": "history",
+    "tool": "webpack",
+    "bytes": 161505,
+    "parsing": 15.473606999998992,
+    "walkAndHash": 30.291542000000845,
+    "match": 0.7014450000006036,
+    "total": 46.46659400000044
+  },
+  {
+    "app": "stats",
+    "tool": "esbuild",
+    "bytes": 504244,
+    "parsing": 35.618719000000056,
+    "walkAndHash": 41.961097000000336,
+    "match": 0.9544470000000729,
+    "total": 78.53426300000046
+  },
+  {
+    "app": "stats",
+    "tool": "SWC",
+    "bytes": 432292,
+    "parsing": 28.531294999999773,
+    "walkAndHash": 49.67306399999961,
+    "match": 0.8106270000007498,
+    "total": 79.01498600000014
+  },
+  {
+    "app": "stats",
+    "tool": "Vite",
+    "bytes": 133029,
+    "parsing": 11.648755000000165,
+    "walkAndHash": 17.159592999999404,
+    "match": 0.597222999999758,
+    "total": 29.405570999999327
+  },
+  {
+    "app": "stats",
+    "tool": "webpack",
+    "bytes": 135873,
+    "parsing": 11.501688999999715,
+    "walkAndHash": 20.543252000000393,
+    "match": 0.6395830000001297,
+    "total": 32.68452400000024
+  },
+  {
+    "app": "warehouse",
+    "tool": "esbuild",
+    "bytes": 485007,
+    "parsing": 30.079549000000043,
+    "walkAndHash": 40.71842799999922,
+    "match": 0.9637970000003406,
+    "total": 71.7617739999996
+  },
+  {
+    "app": "warehouse",
+    "tool": "SWC",
+    "bytes": 412573,
+    "parsing": 30.200614000001224,
+    "walkAndHash": 50.77787399999852,
+    "match": 0.7802799999999479,
+    "total": 81.75876799999969
+  },
+  {
+    "app": "warehouse",
+    "tool": "Vite",
+    "bytes": 114552,
+    "parsing": 12.102092999999513,
+    "walkAndHash": 16.600242999999864,
+    "match": 0.5658760000005714,
+    "total": 29.26821199999995
+  },
+  {
+    "app": "warehouse",
+    "tool": "webpack",
+    "bytes": 115897,
+    "parsing": 10.188891000000694,
+    "walkAndHash": 18.494017999999414,
+    "match": 0.5404559999997218,
+    "total": 29.22336499999983
+  },
+  {
+    "app": "ledger",
+    "tool": "esbuild",
+    "bytes": 580606,
+    "parsing": 38.53177200000118,
+    "walkAndHash": 70.19581199999902,
+    "match": 1.0962890000000698,
+    "total": 109.82387300000028
+  },
+  {
+    "app": "ledger",
+    "tool": "SWC",
+    "bytes": 501889,
+    "parsing": 38.36239999999998,
+    "walkAndHash": 75.96872699999949,
+    "match": 1.024065000000519,
+    "total": 115.35519199999999
+  },
+  {
+    "app": "ledger",
+    "tool": "Vite",
+    "bytes": 203426,
+    "parsing": 18.160487000001012,
+    "walkAndHash": 45.2761079999982,
+    "match": 0.7899219999999332,
+    "total": 64.22651699999915
+  },
+  {
+    "app": "ledger",
+    "tool": "webpack",
+    "bytes": 206978,
+    "parsing": 17.884092000001147,
+    "walkAndHash": 57.02061099999901,
+    "match": 0.8123259999993024,
+    "total": 75.71702899999946
+  },
+  {
+    "app": "events",
+    "tool": "esbuild",
+    "bytes": 700122,
+    "parsing": 45.82830699999977,
+    "walkAndHash": 85.20809199999985,
+    "match": 0.9174700000003213,
+    "total": 131.95386899999994
+  },
+  {
+    "app": "events",
+    "tool": "SWC",
+    "bytes": 623580,
+    "parsing": 46.440504999999575,
+    "walkAndHash": 91.9277490000004,
+    "match": 1.1502680000003238,
+    "total": 139.5185220000003
+  },
+  {
+    "app": "events",
+    "tool": "Vite",
+    "bytes": 324843,
+    "parsing": 28.580033000001094,
+    "walkAndHash": 61.38999199999853,
+    "match": 0.7299229999998715,
+    "total": 90.6999479999995
+  },
+  {
+    "app": "events",
+    "tool": "webpack",
+    "bytes": 330634,
+    "parsing": 27.34405599999991,
+    "walkAndHash": 61.4133010000005,
+    "match": 0.898326000000452,
+    "total": 89.65568300000086
+  },
+  {
+    "app": "signals",
+    "tool": "esbuild",
+    "bytes": 486257,
+    "parsing": 31.011544999999387,
+    "walkAndHash": 40.83766199999991,
+    "match": 0.8862080000008064,
+    "total": 72.7354150000001
+  },
+  {
+    "app": "signals",
+    "tool": "SWC",
+    "bytes": 408795,
+    "parsing": 26.71814799999811,
+    "walkAndHash": 47.44872200000191,
+    "match": 0.7694409999994605,
+    "total": 74.93631099999948
+  },
+  {
+    "app": "signals",
+    "tool": "Vite",
+    "bytes": 111794,
+    "parsing": 11.62865899999997,
+    "walkAndHash": 16.424810000000434,
+    "match": 0.48539199999959237,
+    "total": 28.538860999999997
+  },
+  {
+    "app": "signals",
+    "tool": "webpack",
+    "bytes": 120608,
+    "parsing": 11.763466999998855,
+    "walkAndHash": 21.145997000001444,
+    "match": 0.5056150000000343,
+    "total": 33.41507900000033
+  },
+  {
+    "app": "redux",
+    "tool": "esbuild",
+    "bytes": 479658,
+    "parsing": 28.941964999999982,
+    "walkAndHash": 42.05943400000069,
+    "match": 1.0421900000001187,
+    "total": 72.0435890000008
+  },
+  {
+    "app": "redux",
+    "tool": "SWC",
+    "bytes": 407886,
+    "parsing": 27.646201000000474,
+    "walkAndHash": 44.266938999999184,
+    "match": 1.004468000000088,
+    "total": 72.91760799999975
+  },
+  {
+    "app": "redux",
+    "tool": "Vite",
+    "bytes": 109601,
+    "parsing": 10.972376000001532,
+    "walkAndHash": 15.510771999998724,
+    "match": 0.5140780000001541,
+    "total": 26.99722600000041
+  },
+  {
+    "app": "redux",
+    "tool": "webpack",
+    "bytes": 110952,
+    "parsing": 9.930669000000307,
+    "walkAndHash": 16.83519400000023,
+    "match": 0.5404300000000148,
+    "total": 27.30629300000055
+  },
+  {
+    "app": "mimic",
+    "tool": "esbuild",
+    "bytes": 683578,
+    "parsing": 47.352264999999534,
+    "walkAndHash": 80.736589000001,
+    "match": 1.1065470000003188,
+    "total": 129.19540100000086
+  },
+  {
+    "app": "mimic",
+    "tool": "SWC",
+    "bytes": 610358,
+    "parsing": 44.6398279999994,
+    "walkAndHash": 85.87233099999958,
+    "match": 1.1068250000007538,
+    "total": 131.61898399999973
+  },
+  {
+    "app": "mimic",
+    "tool": "Vite",
+    "bytes": 310488,
+    "parsing": 28.659763999999996,
+    "walkAndHash": 59.727076999999554,
+    "match": 0.6475070000014966,
+    "total": 89.03434800000105
+  },
+  {
+    "app": "mimic",
+    "tool": "webpack",
+    "bytes": 313337,
+    "parsing": 26.221041999999215,
+    "walkAndHash": 56.89532000000145,
+    "match": 1.108965999999782,
+    "total": 84.22532800000045
+  },
+  {
+    "app": "plain",
+    "tool": "esbuild",
+    "bytes": 480740,
+    "parsing": 28.360373999999865,
+    "walkAndHash": 41.980429999999615,
+    "match": 0.8853930000004766,
+    "total": 71.22619699999996
+  },
+  {
+    "app": "plain",
+    "tool": "SWC",
+    "bytes": 407506,
+    "parsing": 26.20242600000165,
+    "walkAndHash": 42.53128099999776,
+    "match": 1.0646210000013525,
+    "total": 69.79832800000077
+  },
+  {
+    "app": "plain",
+    "tool": "Vite",
+    "bytes": 109353,
+    "parsing": 10.863980000000083,
+    "walkAndHash": 14.983071999999083,
+    "match": 0.48344300000098883,
+    "total": 26.330495000000155
+  },
+  {
+    "app": "plain",
+    "tool": "webpack",
+    "bytes": 111451,
+    "parsing": 9.397460000000137,
+    "walkAndHash": 22.691618000000744,
+    "match": 0.574771999999939,
+    "total": 32.66385000000082
+  },
+  {
+    "app": "alternate",
+    "tool": "esbuild",
+    "bytes": 477881,
+    "parsing": 27.592383000001064,
+    "walkAndHash": 39.17977999999857,
+    "match": 0.9371119999996154,
+    "total": 67.70927499999925
+  },
+  {
+    "app": "alternate",
+    "tool": "SWC",
+    "bytes": 406434,
+    "parsing": 28.010352999999668,
+    "walkAndHash": 44.11174200000096,
+    "match": 0.9148850000001403,
+    "total": 73.03698000000077
+  },
+  {
+    "app": "alternate",
+    "tool": "Vite",
+    "bytes": 107990,
+    "parsing": 10.021913000000495,
+    "walkAndHash": 15.40920399999959,
+    "match": 0.5033809999986261,
+    "total": 25.93449799999871
+  },
+  {
+    "app": "alternate",
+    "tool": "webpack",
+    "bytes": 108871,
+    "parsing": 9.628989000000729,
+    "walkAndHash": 17.00721599999997,
+    "match": 0.5196959999993851,
+    "total": 27.155901000000085
+  },
+  {
+    "app": "control",
+    "tool": "esbuild",
+    "bytes": 462420,
+    "parsing": 27.599452000002202,
+    "walkAndHash": 38.305490999997346,
+    "match": 1.0962589999999182,
+    "total": 67.00120199999947
+  },
+  {
+    "app": "control",
+    "tool": "SWC",
+    "bytes": 391206,
+    "parsing": 25.74525100000028,
+    "walkAndHash": 45.91691399999945,
+    "match": 0.7295440000016242,
+    "total": 72.39170900000136
+  },
+  {
+    "app": "control",
+    "tool": "Vite",
+    "bytes": 92790,
+    "parsing": 8.179188999998587,
+    "walkAndHash": 12.949727000001076,
+    "match": 0.4945320000006177,
+    "total": 21.62344800000028
+  },
+  {
+    "app": "control",
+    "tool": "webpack",
+    "bytes": 93511,
+    "parsing": 7.852610999998433,
+    "walkAndHash": 13.269705000000613,
+    "match": 0.46214099999997416,
+    "total": 21.58445699999902
+  },
+  {
+    "app": "bound-store",
+    "tool": "esbuild",
+    "bytes": 684069,
+    "parsing": 45.93030100000033,
+    "walkAndHash": 79.39260099999956,
+    "match": 1.1136520000000019,
+    "total": 126.43655399999989
+  },
+  {
+    "app": "bound-store",
+    "tool": "SWC",
+    "bytes": 610779,
+    "parsing": 43.665555000001405,
+    "walkAndHash": 86.00991199999771,
+    "match": 1.108712999999625,
+    "total": 130.78417999999874
+  },
+  {
+    "app": "bound-store",
+    "tool": "Vite",
+    "bytes": 310898,
+    "parsing": 26.482034999999087,
+    "walkAndHash": 57.45965100000103,
+    "match": 0.7378380000009201,
+    "total": 84.67952400000104
+  },
+  {
+    "app": "bound-store",
+    "tool": "webpack",
+    "bytes": 313818,
+    "parsing": 25.538500999997268,
+    "walkAndHash": 56.90446300000258,
+    "match": 0.9946569999992789,
+    "total": 83.43762099999913
+  },
+  {
+    "app": "persisted",
+    "tool": "esbuild",
+    "bytes": 463096,
+    "parsing": 25.8757050000022,
+    "walkAndHash": 39.61857299999792,
+    "match": 0.8975880000016332,
+    "total": 66.39186600000176
+  },
+  {
+    "app": "persisted",
+    "tool": "SWC",
+    "bytes": 391906,
+    "parsing": 24.586449999998877,
+    "walkAndHash": 41.056666000000405,
+    "match": 0.9754940000002534,
+    "total": 66.61860999999953
+  },
+  {
+    "app": "persisted",
+    "tool": "Vite",
+    "bytes": 93452,
+    "parsing": 9.184241000000839,
+    "walkAndHash": 13.958748999999443,
+    "match": 0.5364260000005743,
+    "total": 23.679416000000856
+  },
+  {
+    "app": "persisted",
+    "tool": "webpack",
+    "bytes": 94261,
+    "parsing": 8.222013999999035,
+    "walkAndHash": 13.312136000002283,
+    "match": 0.5401849999998376,
+    "total": 22.074335000001156
+  },
+  {
+    "app": "reducers",
+    "tool": "esbuild",
+    "bytes": 481777,
+    "parsing": 28.47331999999733,
+    "walkAndHash": 40.240121000002546,
+    "match": 0.9919300000001385,
+    "total": 69.70537100000001
+  },
+  {
+    "app": "reducers",
+    "tool": "SWC",
+    "bytes": 409617,
+    "parsing": 28.03089,
+    "walkAndHash": 45.14725399999952,
+    "match": 1.0121130000006815,
+    "total": 74.1902570000002
+  },
+  {
+    "app": "reducers",
+    "tool": "Vite",
+    "bytes": 111437,
+    "parsing": 10.095616999999038,
+    "walkAndHash": 15.859771999999793,
+    "match": 0.5652330000011716,
+    "total": 26.520622000000003
+  },
+  {
+    "app": "reducers",
+    "tool": "webpack",
+    "bytes": 112740,
+    "parsing": 9.885626000001139,
+    "walkAndHash": 17.733186999997997,
+    "match": 0.5609660000009171,
+    "total": 28.179779000000053
+  },
+  {
+    "app": "client-cache",
+    "tool": "esbuild",
+    "bytes": 528678,
+    "parsing": 34.95983999999953,
+    "walkAndHash": 46.7012450000002,
+    "match": 1.0359840000000986,
+    "total": 82.69706899999983
+  },
+  {
+    "app": "client-cache",
+    "tool": "SWC",
+    "bytes": 456220,
+    "parsing": 30.61504100000093,
+    "walkAndHash": 50.94503799999984,
+    "match": 0.962772999999288,
+    "total": 82.52285200000006
+  },
+  {
+    "app": "client-cache",
+    "tool": "Vite",
+    "bytes": 157416,
+    "parsing": 13.34707999999955,
+    "walkAndHash": 20.46059400000013,
+    "match": 0.703960000000734,
+    "total": 34.51163400000041
+  },
+  {
+    "app": "client-cache",
+    "tool": "webpack",
+    "bytes": 160242,
+    "parsing": 13.428900000000795,
+    "walkAndHash": 26.058136999999988,
+    "match": 0.7463669999997364,
+    "total": 40.23340400000052
+  },
+  {
+    "app": "computed",
+    "tool": "esbuild",
+    "bytes": 745589,
+    "parsing": 55.98892699999851,
+    "walkAndHash": 69.42822900000283,
+    "match": 1.5737549999994371,
+    "total": 126.99091100000078
+  },
+  {
+    "app": "computed",
+    "tool": "SWC",
+    "bytes": 646733,
+    "parsing": 49.73760599999878,
+    "walkAndHash": 76.94785700000102,
+    "match": 1.4848350000011123,
+    "total": 128.1702980000009
+  },
+  {
+    "app": "computed",
+    "tool": "Vite",
+    "bytes": 130943,
+    "parsing": 11.499035000000731,
+    "walkAndHash": 19.613584999999148,
+    "match": 0.5826639999995677,
+    "total": 31.695283999999447
+  },
+  {
+    "app": "computed",
+    "tool": "webpack",
+    "bytes": 134538,
+    "parsing": 11.463715999998385,
+    "walkAndHash": 22.789448000001357,
+    "match": 0.6904240000003483,
+    "total": 34.94358800000009
+  },
+  {
+    "app": "composition",
+    "tool": "esbuild",
+    "bytes": 541192,
+    "parsing": 36.36845800000083,
+    "walkAndHash": 53.10408300000017,
+    "match": 1.0529329999990296,
+    "total": 90.52547400000003
+  },
+  {
+    "app": "composition",
+    "tool": "SWC",
+    "bytes": 466089,
+    "parsing": 36.145048000000315,
+    "walkAndHash": 63.48745299999973,
+    "match": 0.951256000000285,
+    "total": 100.58375700000033
+  },
+  {
+    "app": "composition",
+    "tool": "Vite",
+    "bytes": 163882,
+    "parsing": 15.946593999999095,
+    "walkAndHash": 23.56782700000076,
+    "match": 0.7211329999990994,
+    "total": 40.235553999998956
+  },
+  {
+    "app": "composition",
+    "tool": "webpack",
+    "bytes": 170425,
+    "parsing": 15.789388999999574,
+    "walkAndHash": 32.14786400000048,
+    "match": 0.6606510000001435,
+    "total": 48.5979040000002
+  },
+  {
+    "app": "reactive",
+    "tool": "esbuild",
+    "bytes": 486251,
+    "parsing": 30.134080999998332,
+    "walkAndHash": 41.18481000000247,
+    "match": 0.9586139999992156,
+    "total": 72.27750500000002
+  },
+  {
+    "app": "reactive",
+    "tool": "SWC",
+    "bytes": 408872,
+    "parsing": 27.663883999999598,
+    "walkAndHash": 46.98614799999996,
+    "match": 0.8208959999992658,
+    "total": 75.47092799999882
+  },
+  {
+    "app": "reactive",
+    "tool": "Vite",
+    "bytes": 111784,
+    "parsing": 10.549751999998989,
+    "walkAndHash": 16.362866999999824,
+    "match": 0.501021000000037,
+    "total": 27.41363999999885
+  },
+  {
+    "app": "reactive",
+    "tool": "webpack",
+    "bytes": 117731,
+    "parsing": 10.815079999998488,
+    "walkAndHash": 20.018025000001217,
+    "match": 0.4967369999994844,
+    "total": 31.32984199999919
+  },
+  {
+    "app": "writable",
+    "tool": "esbuild",
+    "bytes": 464130,
+    "parsing": 25.94659600000159,
+    "walkAndHash": 40.18695899999875,
+    "match": 0.8335109999989072,
+    "total": 66.96706599999925
+  },
+  {
+    "app": "writable",
+    "tool": "SWC",
+    "bytes": 392681,
+    "parsing": 24.65042000000176,
+    "walkAndHash": 40.985844999997425,
+    "match": 0.8816240000014659,
+    "total": 66.51788900000065
+  },
+  {
+    "app": "writable",
+    "tool": "Vite",
+    "bytes": 94064,
+    "parsing": 15.289700999999695,
+    "walkAndHash": 14.333640000000742,
+    "match": 0.5104080000000977,
+    "total": 30.133749000000535
+  },
+  {
+    "app": "writable",
+    "tool": "webpack",
+    "bytes": 95848,
+    "parsing": 8.119667000000845,
+    "walkAndHash": 13.386884999999893,
+    "match": 0.493532000000414,
+    "total": 22.000084000001152
+  },
+  {
+    "app": "small-dom",
+    "tool": "esbuild",
+    "bytes": 532427,
+    "parsing": 32.193397000000914,
+    "walkAndHash": 63.55902999999853,
+    "match": 0.863203999999314,
+    "total": 96.61563099999876
+  },
+  {
+    "app": "small-dom",
+    "tool": "SWC",
+    "bytes": 460522,
+    "parsing": 34.77905400000054,
+    "walkAndHash": 66.14198399999987,
+    "match": 1.1706479999993462,
+    "total": 102.09168599999975
+  },
+  {
+    "app": "small-dom",
+    "tool": "Vite",
+    "bytes": 161998,
+    "parsing": 14.529984000000695,
+    "walkAndHash": 37.87018799999896,
+    "match": 0.7644000000000233,
+    "total": 53.16457199999968
+  },
+  {
+    "app": "small-dom",
+    "tool": "webpack",
+    "bytes": 163359,
+    "parsing": 14.192767999998978,
+    "walkAndHash": 37.032232999999906,
+    "match": 0.7161890000006679,
+    "total": 51.94118999999955
+  },
+  {
+    "app": "clone",
+    "tool": "esbuild",
+    "bytes": 462628,
+    "parsing": 26.342359000002034,
+    "walkAndHash": 40.222915999996985,
+    "match": 0.8225450000009005,
+    "total": 67.38781999999992
+  },
+  {
+    "app": "clone",
+    "tool": "SWC",
+    "bytes": 391414,
+    "parsing": 24.627565999999206,
+    "walkAndHash": 41.66316000000006,
+    "match": 1.0197059999991325,
+    "total": 67.3104319999984
+  },
+  {
+    "app": "clone",
+    "tool": "Vite",
+    "bytes": 92998,
+    "parsing": 9.655366000000868,
+    "walkAndHash": 12.952407999999195,
+    "match": 0.4500930000012886,
+    "total": 23.05786700000135
+  },
+  {
+    "app": "clone",
+    "tool": "webpack",
+    "bytes": 93721,
+    "parsing": 7.9551269999992655,
+    "walkAndHash": 13.36168600000019,
+    "match": 0.5472150000005058,
+    "total": 21.864027999999962
+  },
+  {
+    "app": "state-machine",
+    "tool": "esbuild",
+    "bytes": 484396,
+    "parsing": 29.838348000001133,
+    "walkAndHash": 41.21894599999905,
+    "match": 1.1011010000001988,
+    "total": 72.15839500000038
+  },
+  {
+    "app": "state-machine",
+    "tool": "SWC",
+    "bytes": 412650,
+    "parsing": 30.463685000000623,
+    "walkAndHash": 45.079884000000675,
+    "match": 1.004998999998861,
+    "total": 76.54856800000016
+  },
+  {
+    "app": "state-machine",
+    "tool": "Vite",
+    "bytes": 114483,
+    "parsing": 10.155109999999695,
+    "walkAndHash": 16.00112199999967,
+    "match": 0.5173419999991893,
+    "total": 26.673573999998553
+  },
+  {
+    "app": "state-machine",
+    "tool": "webpack",
+    "bytes": 115805,
+    "parsing": 9.856018000000404,
+    "walkAndHash": 17.537050000000818,
+    "match": 0.5242559999987861,
+    "total": 27.917324000000008
+  },
+  {
+    "app": "labels",
+    "tool": "esbuild",
+    "bytes": 462609,
+    "parsing": 27.62430299999869,
+    "walkAndHash": 37.02170500000102,
+    "match": 0.8648030000003928,
+    "total": 65.5108110000001
+  },
+  {
+    "app": "labels",
+    "tool": "SWC",
+    "bytes": 391399,
+    "parsing": 24.931988000002093,
+    "walkAndHash": 45.12797799999862,
+    "match": 0.7480539999996836,
+    "total": 70.8080200000004
+  },
+  {
+    "app": "labels",
+    "tool": "Vite",
+    "bytes": 92979,
+    "parsing": 8.513729999998759,
+    "walkAndHash": 13.169020000001183,
+    "match": 0.5201130000004923,
+    "total": 22.202863000000434
+  },
+  {
+    "app": "labels",
+    "tool": "webpack",
+    "bytes": 93700,
+    "parsing": 8.200394999999844,
+    "walkAndHash": 13.173111000000063,
+    "match": 0.46230499999910535,
+    "total": 21.835810999999012
+  }
+]

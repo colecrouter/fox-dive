@@ -1,0 +1,4 @@
+{
+	"positive": ["<link rel=\"modulepreload\" href=\"/_app/immutable/chunks/a.js\">"],
+	"negative": ["<main>SvelteKit</main>"]
+}

@@ -1,0 +1,14 @@
+{
+	"id": "open-graph",
+	"name": "Open Graph",
+	"category": "implementation",
+	"kind": "implementation",
+	"checks": [
+		{
+			"key": "openGraph",
+			"selector": "meta[property^=\"og:\"]",
+			"weight": 3,
+			"reason": "Open Graph metadata."
+		}
+	]
+}

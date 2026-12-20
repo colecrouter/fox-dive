@@ -1,0 +1,14 @@
+{
+	"id": "smile",
+	"name": "Smile",
+	"category": "service",
+	"checks": [
+		{
+			"key": "smile",
+			"hosts": ["cdn.sweettooth.io", "cdn.smile.io"],
+			"tag": "script",
+			"weight": 3,
+			"reason": "Smile widget script."
+		}
+	]
+}

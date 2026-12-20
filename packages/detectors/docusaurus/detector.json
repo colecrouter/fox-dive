@@ -1,0 +1,16 @@
+{
+	"id": "docusaurus",
+	"name": "Docusaurus",
+	"category": "framework",
+	"website": "https://docusaurus.io/",
+	"implies": ["react"],
+	"checks": [
+		{
+			"key": "docusaurusMeta",
+			"selector": "meta[name=\"generator\"][content^=\"Docusaurus \" i]",
+			"weight": 3,
+			"direct": true,
+			"reason": "Docusaurus generator metadata."
+		}
+	]
+}

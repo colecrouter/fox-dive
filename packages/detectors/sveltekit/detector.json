@@ -1,0 +1,30 @@
+{
+	"id": "sveltekit",
+	"name": "SvelteKit",
+	"category": "framework",
+	"website": "https://svelte.dev/docs/kit",
+	"description": "Application framework for Svelte.",
+	"implies": ["svelte"],
+	"checks": [
+		{
+			"key": "generator",
+			"selector": "meta[name=\"generator\"][content=\"SvelteKit\" i]",
+			"weight": 3,
+			"direct": true,
+			"reason": "SvelteKit generator metadata."
+		},
+		{
+			"key": "preload",
+			"selector": "body[data-sveltekit-preload-data],a[data-sveltekit-preload-data]",
+			"weight": 1,
+			"reason": "SvelteKit preload attribute."
+		},
+		{
+			"key": "kitAsset",
+			"contains": "/_app/immutable/",
+			"weight": 3,
+			"direct": true,
+			"reason": "Resource path contains /_app/immutable/."
+		}
+	]
+}

@@ -1,0 +1,107 @@
+import { engine } from "../../packages/parser/index.mjs";
+import { inspect } from "../../packages/engine/index.mjs";
+const clock = () => performance.now();
+async function load(name) {
+	const r = await fetch(new URL(name, import.meta.url));
+	if (!r.ok) throw Error("Missing engine resource");
+	return new Uint8Array(await r.arrayBuffer());
+}
+let ready;
+async function acquire(scripts) {
+	const limit = 12 * 1024 * 1024;
+	let remaining = 32 * 1024 * 1024,
+		next = 0;
+	const deadline = clock() + 15000;
+	for (const item of scripts)
+		if (item.code) {
+			item.bytes = new TextEncoder().encode(item.code).length;
+			remaining -= item.bytes;
+		}
+	async function nextScript() {
+		while (next < scripts.length) {
+			const item = scripts[next++];
+			if (!item.url) continue;
+			if (remaining <= 0) {
+				item.error = "Scan size limit";
+				continue;
+			}
+			if (clock() >= deadline) {
+				item.error = "Scan time limit";
+				continue;
+			}
+			const controller = new AbortController();
+			const timer = setTimeout(() => controller.abort(), Math.min(6000, deadline - clock()));
+			try {
+				const response = await fetch(item.url, {
+					credentials: "omit",
+					cache: "force-cache",
+					redirect: "error",
+					referrerPolicy: "no-referrer",
+					signal: controller.signal,
+				});
+				if (!response.ok || !response.body) {
+					item.error = "HTTP " + response.status;
+					continue;
+				}
+				const type = response.headers.get("content-type") || "";
+				if (/^(text\/html|application\/(json|xml)|image\/|audio\/|video\/)/i.test(type)) {
+					item.error = "Non-script response";
+					continue;
+				}
+				const reader = response.body.getReader(),
+					decoder = new TextDecoder();
+				let size = 0,
+					code = "";
+				while (true) {
+					const { value, done } = await reader.read();
+					if (done) break;
+					size += value.length;
+					remaining -= value.length;
+					if (size > limit || remaining < 0) {
+						item.error = size > limit ? "Script size limit" : "Scan size limit";
+						break;
+					}
+					code += decoder.decode(value, { stream: true });
+				}
+				if (!item.error) {
+					item.code = code + decoder.decode();
+					item.bytes = size;
+				}
+			} catch {
+				item.error = controller.signal.aborted ? "Timed out" : "Blocked or unavailable";
+			} finally {
+				clearTimeout(timer);
+				controller.abort();
+			}
+		}
+	}
+	await Promise.all(Array.from({ length: 6 }, nextScript));
+}
+self.onmessage = async ({ data: { scripts, page } }) => {
+	try {
+		const start = clock();
+		ready ??= Promise.all([load("engine.wasm"), load("db.bin"), load("signals.json")]).then(
+			([wasm, db, signals]) => engine(wasm, db, JSON.parse(new TextDecoder().decode(signals))),
+		);
+		const [scan, acquisition] = await Promise.all([
+			ready,
+			acquire(scripts).then(() => clock() - start),
+		]);
+		const acquired = clock();
+		self.postMessage({ stage: "Analyzing JavaScript" });
+		const findings = inspect(scan, scripts, page);
+		self.postMessage({
+			findings,
+			acquisition,
+			analysis: clock() - acquired,
+			scripts: scripts.map(({ label, error, bytes }) => ({
+				label,
+				error,
+				bytes,
+			})),
+		});
+	} catch {
+		ready = null;
+		self.postMessage({ error: "Analysis failed. Try scanning again." });
+	}
+};

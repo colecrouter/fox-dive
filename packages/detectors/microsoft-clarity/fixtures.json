@@ -1,0 +1,4 @@
+{
+	"positive": ["<script src=\"https://www.clarity.ms/tag/a\"></script>"],
+	"negative": ["<script src=\"https://www.clarity.ms.invalid/a\"></script>"]
+}

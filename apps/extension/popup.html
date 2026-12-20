@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+	<meta charset="utf-8" />
+	<title>Fox Dive</title>
+	<link rel="stylesheet" href="popup.css" />
+	<header>
+		<img width="32" height="32" alt="" src="icon32.png" /><strong>Fox Dive</strong
+		><button id="again">Rescan</button>
+	</header>
+	<main>
+		<div id="host"></div>
+		<h1 id="status" role="status">Reading this tab…</h1>
+		<section id="content" hidden>
+			<div id="metrics"></div>
+			<div id="results"></div>
+			<details id="implementation" hidden>
+				<summary id="implementationCount"></summary>
+				<div id="observations"></div>
+			</details>
+			<div id="note"></div>
+			<details id="coverage">
+				<summary id="count"></summary>
+				<div id="files"></div>
+			</details>
+		</section>
+	</main>
+	<footer>Local analysis · Main frame only · No scan history</footer>
+	<script type="module" src="popup.mjs"></script>
+</html>

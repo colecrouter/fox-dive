@@ -1,0 +1,148 @@
+[
+  {
+    "id": "@apollo/client@4.3.12",
+    "kind": "local",
+    "hash": "3e1836af5479efd2e0aa91fc4a1ce4b781c8df61adc025e3ae146b5a9eef9de4",
+    "bytes": 212807,
+    "evidence": {
+      "RxJS": {
+        "7.8.2": 25305
+      }
+    }
+  },
+  {
+    "id": "@stomp/rx-stomp@2.4.0",
+    "kind": "local",
+    "hash": "f48cbed5e7f55f0e6e17dc547be026bc2e8ab449af088cf74e270d3e62696a13",
+    "bytes": 45294,
+    "evidence": {
+      "RxJS": {
+        "7.8.2": 15473
+      }
+    }
+  },
+  {
+    "id": "observable-hooks@4.2.4",
+    "kind": "local",
+    "hash": "1e227921d52b0ca9dcd2b8480081f25eac5b216347d213f243f86c3d79e192a6",
+    "bytes": 31827,
+    "evidence": {
+      "RxJS": {
+        "7.8.2": 14327
+      }
+    }
+  },
+  {
+    "id": "redux-observable@3.0.0-rc.3",
+    "kind": "local",
+    "hash": "20b6f8c84581ba37199fe7faadb5aad85b775f88c5fce080c67a0aed7ac3e252",
+    "bytes": 24969,
+    "evidence": {
+      "RxJS": {
+        "7.8.2": 18943
+      }
+    }
+  },
+  {
+    "id": "@uploadthing/shared@7.1.10",
+    "kind": "local",
+    "hash": "bd00e6280ee3ceddb09bcfcb4410e13547468f14f51ffa2dfb84ac2781873937",
+    "bytes": 105377,
+    "evidence": {
+      "Effect": {
+        "3.17.7": 23730
+      }
+    }
+  },
+  {
+    "id": "@effect-atom/atom@0.7.1",
+    "kind": "local",
+    "hash": "b1120be8284cb9419f12fd9f1a50c4205222952ea4cea12e5a990c786d7d1a9e",
+    "bytes": 337906,
+    "evidence": {
+      "Effect": {
+        "3.22.6": 271290
+      }
+    }
+  },
+  {
+    "id": "@typed/fx@1.32.0",
+    "kind": "local",
+    "hash": "2dd6fca97dc7786abe2b55ba07e24e6c6b31cfd92ca207bfb1c1f394326914b4",
+    "bytes": 532146,
+    "evidence": {
+      "Effect": {
+        "3.22.6": 240468
+      }
+    }
+  },
+  {
+    "id": "@effect/schema@0.75.5",
+    "kind": "local",
+    "hash": "798cbb5f4e6682c4b8e49e9b36e45c4603b000043fcdedc473896ee4fbe3a1d7",
+    "bytes": 438449,
+    "evidence": {
+      "Effect": {
+        "3.22.6": 156801
+      }
+    }
+  },
+  {
+    "id": "clsx@2.1.1",
+    "kind": "local",
+    "hash": "de8b1ff18f84e3109a71885b04715ee08ec6c746d8875279729642e2aef639b8",
+    "bytes": 526,
+    "evidence": {}
+  },
+  {
+    "id": "immer@11.2.15",
+    "kind": "local",
+    "hash": "d3d718ed57d37054a16639a88e3bd5b2b741f2585a3907b26775d208436ca403",
+    "bytes": 21937,
+    "evidence": {}
+  },
+  {
+    "id": "redux@5.0.1",
+    "kind": "local",
+    "hash": "9fade5aad6b24b5727ccbf980daaf8dc8b7b2991ea614a7812f0374b6d241349",
+    "bytes": 3455,
+    "evidence": {}
+  },
+  {
+    "id": "tslib@2.9.1",
+    "kind": "local",
+    "hash": "9e29b06249349e5b03a81823e2bc6695661c9bf9684d561982dde6b66f95c4ef",
+    "bytes": 11489,
+    "evidence": {}
+  },
+  {
+    "id": "reselect@5.3.0",
+    "kind": "local",
+    "hash": "2b5d9411af6b9ff799e177a119b8c77604f31d52d33cf3024da0b041e08b71ae",
+    "bytes": 4811,
+    "evidence": {}
+  },
+  {
+    "id": "@solidjs/signals@2.0.5",
+    "kind": "local",
+    "hash": "dd8a85c5b2798fb9cf949ef61ca677501a7c4652c6b81cc4d10618274227a6a1",
+    "bytes": 115266,
+    "evidence": {}
+  },
+  {
+    "id": "effect-language-service-0.87.5",
+    "kind": "published",
+    "hash": "67c1f8108ce5aeadd51c190aee0afb7d0a9b19fe86bb8064ce7222426c83020b",
+    "bytes": 885334,
+    "evidence": {
+      "Effect": "../../../node_modules/.pnpm/effect@4.0.5/node_modules/effect/src/Pipeable.ts"
+    }
+  },
+  {
+    "id": "polkadot-api-17.0.2",
+    "kind": "unscored",
+    "hash": "9f035d2ca8ef5a93ab7eceb939cd0c6cce01a2162a374d1830dc0cbe82249bcc",
+    "bytes": 788690,
+    "evidence": {}
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "repo": "CorentinTh/it-tools",
+    "url": "https://it-tools.tech",
+    "name": "Vue",
+    "dep": "vue",
+    "version": "^3.3.4",
+    "source": "https://raw.githubusercontent.com/CorentinTh/it-tools/main/package.json"
+  },
+  {
+    "repo": "GoogleChromeLabs/squoosh",
+    "url": "https://squoosh.app",
+    "name": "preact",
+    "dep": "preact",
+    "version": "^10.5.5",
+    "source": "https://raw.githubusercontent.com/GoogleChromeLabs/squoosh/dev/package.json"
+  },
+  {
+    "repo": "HuggingFace/chat-ui",
+    "url": "https://huggingface.co/chat",
+    "name": "SvelteKit",
+    "dep": "@sveltejs/kit",
+    "version": "^2.52.2",
+    "source": "https://raw.githubusercontent.com/HuggingFace/chat-ui/main/package.json"
+  },
+  {
+    "repo": "antfu/what-time",
+    "url": "https://time.antfu.me/",
+    "name": "Vue",
+    "dep": "vue",
+    "version": "^3.2.36",
+    "source": "https://raw.githubusercontent.com/antfu/what-time/main/package.json"
+  },
+  {
+    "repo": "bastienwirtz/homer",
+    "url": "https://homer-demo.netlify.app/",
+    "name": "Vue",
+    "dep": "vue",
+    "version": "^3.5.47",
+    "source": "https://raw.githubusercontent.com/bastienwirtz/homer/main/package.json"
+  },
+  {
+    "repo": "carbon-app/carbon",
+    "url": "https://carbon.now.sh",
+    "name": "Next.js",
+    "dep": "next",
+    "version": "^12.1.6",
+    "source": "https://raw.githubusercontent.com/carbon-app/carbon/main/package.json"
+  },
+  {
+    "repo": "facebook/jest",
+    "url": "https://jestjs.io",
+    "name": "Docusaurus",
+    "dep": "@docusaurus/core",
+    "version": "^3.0.0",
+    "source": "https://raw.githubusercontent.com/facebook/jest/main/website/package.json"
+  },
+  {
+    "repo": "monkeytypegame/monkeytype",
+    "url": "https://monkeytype.com/",
+    "name": "Solid",
+    "dep": "solid-js",
+    "version": "1.9.13",
+    "source": "https://raw.githubusercontent.com/monkeytypegame/monkeytype/master/frontend/package.json"
+  },
+  {
+    "repo": "pomber/git-history",
+    "url": "https://githistory.xyz/",
+    "name": "React",
+    "dep": "react",
+    "version": "^16.8.4",
+    "source": "https://raw.githubusercontent.com/pomber/git-history/master/package.json"
+  },
+  {
+    "repo": "prettier/prettier",
+    "url": "https://prettier.io",
+    "name": "Docusaurus",
+    "dep": "@docusaurus/core",
+    "version": "3.10.2",
+    "source": "https://raw.githubusercontent.com/prettier/prettier/main/website/package.json"
+  },
+  {
+    "repo": "raycast/ray-so",
+    "url": "https://ray.so",
+    "name": "Next.js",
+    "dep": "next",
+    "version": "16.4.6",
+    "source": "https://raw.githubusercontent.com/raycast/ray-so/main/package.json"
+  },
+  {
+    "repo": "solidjs/solid-playground",
+    "url": "https://playground.solidjs.com",
+    "name": "Solid",
+    "dep": "solid-js",
+    "version": "2.0.4",
+    "source": "https://raw.githubusercontent.com/solidjs/solid-playground/main/packages/playground/package.json"
+  },
+  {
+    "repo": "taniarascia/takenote",
+    "url": "https://takenote.dev",
+    "name": "React",
+    "dep": "react",
+    "version": "^16.14.0",
+    "source": "https://raw.githubusercontent.com/taniarascia/takenote/master/package.json"
+  },
+  {
+    "repo": "vuejs/repl",
+    "url": "https://repl-vuejs.vercel.app",
+    "name": "Vue",
+    "dep": "vue",
+    "version": "^3.5.18",
+    "source": "https://raw.githubusercontent.com/vuejs/repl/main/package.json"
+  },
+  {
+    "repo": "FlatMapIO/shadcn-music-qwik",
+    "url": "https://shadcn-music-qwik.pages.dev/",
+    "name": "Qwik",
+    "dep": "@builder.io/qwik",
+    "version": "^1.1.4",
+    "source": "https://raw.githubusercontent.com/FlatMapIO/shadcn-music-qwik/master/package.json"
+  },
+  {
+    "repo": "vendurehq/storefront-qwik-starter",
+    "url": "https://qwik-storefront.vendure.io",
+    "name": "Qwik",
+    "dep": "@qwik.dev/core",
+    "version": "2.0.0-beta.16",
+    "source": "https://raw.githubusercontent.com/vendurehq/storefront-qwik-starter/main/package.json"
+  }
+]
