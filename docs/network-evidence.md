@@ -81,3 +81,26 @@ Even the visible Server field can come from an upstream. A proxy that forwards i
 ### Development replay
 
 The original Cloudflare and Vercel cases retained 6/6 positives with 0/10 target control matches. On an expanded set frozen before writing the rules, including a new CloudFront draft, coverage went from 7/28 to 28/28 with 0/26 target control matches. Counts include related synthetic variations and the same layered document scored for two targets. The proxy experiment checks forwarding behavior separately. Live provider coverage and independent accuracy remain unverified.
+
+## Phase 5.3 — additional delivery providers
+
+The four entries below use the same optional document reload and offline JSON input. Each reports Probable. None identifies an origin location, a compute provider behind a proxy or the order of intermediaries.
+
+| Entry | Document evidence | Limitation |
+| --- | --- | --- |
+| [Fastly](../catalog/technologies/f/fastly/notes.md) | Matching lists of cache nodes, states and counts | Nonstandard node names, stripped fields or long chains can be missed |
+| [Akamai](../catalog/technologies/a/akamai/notes.md) | Server equals AkamaiGHost | An origin banner can pass through instead |
+| [Netlify](../catalog/technologies/n/netlify/notes.md) | Server equals Netlify | An embedded Netlify asset is insufficient |
+| [Railway](../catalog/technologies/r/railway/notes.md) | Server equals railway-edge | The edge can answer without reaching an application |
+
+[Fastly shielding](https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/) can add entries to all three lists. The [matcher](evidence.md) accepts a single node or an aligned list. A generic cache hit, a Varnish server declaration or a lone node name cannot trigger the rule. The following simulated input exercises two nodes. Node names and counts are discarded after matching.
+
+```json
+{
+  "X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+  "X-Cache": "HIT, HIT",
+  "X-Cache-Hits": "1, 7"
+}
+```
+
+Development replay on 21 December 2026 matched 12/12 positives with 0/21 target control matches. The cases are controlled variations, including cross-provider and partial declarations. The Akamai and Railway references include error responses. Only successful document reloads qualify in the extension. Replaying the declarations on a local successful response checks collector behavior but cannot establish how often real deployments expose them. Managed deployments and independent accuracy remain untested.

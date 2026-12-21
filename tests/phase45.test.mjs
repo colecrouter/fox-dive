@@ -225,3 +225,50 @@ test("CLI reports forwarded cache declarations without inferring a hidden platfo
 	assert.deepEqual(scan({ "X-Cache": "Miss from cloudfront" }), ["amazon-cloudfront"]);
 	assert.deepEqual(scan({ "X-Cache": "HIT" }), []);
 });
+
+test("Fastly cache chains require aligned fields and expose only a boolean", () => {
+	const field = { responseHeader: { cacheChain: "fastly" } };
+	const plan = make([field]);
+	const data = {
+		"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+		"X-Cache": "HIT, MISS",
+		"X-Cache-Hits": "2, 0",
+	};
+	const check = (changes) => responseSignals(plan, selectedHeaders({ ...data, ...changes }));
+	assert.deepEqual(check({}), { item0: true });
+	for (const key of Object.keys(data)) {
+		assert.deepEqual(check({ [key]: "" }), {});
+		assert.deepEqual(check({ [key.toLowerCase()]: data[key] }), {});
+	}
+	assert.deepEqual(check({ "X-Served-By": "cache-jfk1041-LAX, cache-ord1720-ORD" }), {});
+	assert.deepEqual(check({ "X-Cache": "HIT" }), {});
+	assert.deepEqual(check({ "X-Cache-Hits": "2, -1" }), {});
+	assert.throws(() => make([field, field]));
+	assert.throws(() => make([{ ...field, direct: true }]));
+	assert.throws(() => make([{ responseHeader: { cacheChain: "unknown" } }]));
+});
+
+test("CLI identifies shielded delivery without emitting cache identifiers", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-shield-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "response.json");
+	writeFileSync(
+		file,
+		JSON.stringify({
+			Server: "Netlify",
+			"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+			"X-Cache": "HIT, HIT",
+			"X-Cache-Hits": "1, 7",
+		}),
+	);
+	const report = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
+		encoding: "utf8",
+	});
+	assert.doesNotMatch(report, /cache-jfk|cache-ord|HIT, HIT/);
+	assert.deepEqual(
+		JSON.parse(report)
+			.findings.map((hit) => hit.id)
+			.sort(),
+		["fastly", "netlify"],
+	);
+});

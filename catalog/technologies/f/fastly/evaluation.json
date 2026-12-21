@@ -1,0 +1,90 @@
+[
+  {
+    "pattern": "single cache hit",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-jfk1041-JFK",
+      "x-cache": "HIT",
+      "x-cache-hits": "4"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "forwarded application miss",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-ord1720-ORD",
+      "x-cache": "MISS",
+      "x-cache-hits": "0",
+      "x-powered-by": "Express"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "shielded response",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-jfk1041-JFK, cache-ord1720-ORD",
+      "x-cache": "HIT, HIT",
+      "x-cache-hits": "1, 7"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "generic varnish",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "Varnish",
+      "x-cache": "HIT",
+      "x-cache-hits": "1"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "missing count",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-jfk1041-JFK",
+      "x-cache": "MISS"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "truncated list",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-jfk1041-JFK",
+      "x-cache": "HIT, HIT",
+      "x-cache-hits": "1, 2"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "custom name",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-website",
+      "x-cache": "HIT",
+      "x-cache-hits": "2"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "different CDN",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-jfk1041-JFK",
+      "x-cache": "Miss from cloudfront",
+      "x-cache-hits": "0"
+    },
+    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  }
+]

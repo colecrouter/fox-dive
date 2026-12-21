@@ -1,0 +1,11 @@
+{
+  "name": "Netlify",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://www.netlify.com/",
+  "status": "supported"
+}

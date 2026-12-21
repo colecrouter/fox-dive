@@ -1,0 +1,11 @@
+{
+  "name": "Railway",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://railway.com/",
+  "status": "supported"
+}

@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "fastlyCacheChain": true
+    },
+    {
+      "fastlyCacheChain": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Fastly\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

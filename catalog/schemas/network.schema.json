@@ -39,8 +39,12 @@
 			"responseHeader": {
 				"type": "object",
 				"additionalProperties": false,
-				"required": ["name", "equals"],
+				"oneOf": [
+					{ "required": ["name", "equals"], "not": { "required": ["cacheChain"] } },
+					{ "required": ["cacheChain"], "maxProperties": 1 }
+				],
 				"properties": {
+					"cacheChain": { "const": "fastly" },
 					"name": {
 						"enum": [
 							"server",

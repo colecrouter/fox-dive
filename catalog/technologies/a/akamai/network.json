@@ -1,0 +1,11 @@
+[
+  {
+    "key": "akamaiDeclaration",
+    "weight": 3,
+    "reason": "Document Server field declares Akamai delivery.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "akamaighost"
+    }
+  }
+]

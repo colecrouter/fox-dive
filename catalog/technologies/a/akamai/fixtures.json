@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "akamaiDeclaration": true
+    },
+    {
+      "akamaiDeclaration": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"AkamaiGHost\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

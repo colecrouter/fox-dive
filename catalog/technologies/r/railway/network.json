@@ -1,0 +1,11 @@
+[
+  {
+    "key": "railwayDeclaration",
+    "weight": 3,
+    "reason": "Document Server field declares Railway delivery.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "railway-edge"
+    }
+  }
+]

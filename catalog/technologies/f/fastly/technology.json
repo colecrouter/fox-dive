@@ -1,0 +1,11 @@
+{
+  "name": "Fastly",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "website": "https://www.fastly.com/",
+  "status": "supported"
+}

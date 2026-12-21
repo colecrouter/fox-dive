@@ -6,14 +6,51 @@ export const responseFields = [
 	"cf-cache-status",
 	"x-vercel-cache",
 	"x-cache",
+	"x-served-by",
+	"x-cache-hits",
 ];
+
+function single(headers, name) {
+	const matches = headers.filter((h) => h.name?.toLowerCase() === name);
+	if (matches.length !== 1) return;
+	const value = matches[0].value;
+	if (typeof value === "string" && value.length <= 256 && !/[\r\n]/.test(value))
+		return value.trim().toLowerCase();
+}
+
+// Shielded responses can carry one aligned entry per cache node.
+function fastlyChain(headers) {
+	const list = (name) =>
+		single(headers, name)
+			?.split(",")
+			.map((s) => s.trim());
+	const nodes = list("x-served-by");
+	const states = list("x-cache");
+	const hits = list("x-cache-hits");
+	return (
+		nodes &&
+		nodes.length <= 4 &&
+		states?.length === nodes.length &&
+		hits?.length === nodes.length &&
+		nodes.every(
+			(node, i) =>
+				/^cache-([a-z]{3})[0-9]{1,10}-\1$/.test(node) &&
+				/^(hit|miss)$/.test(states[i]) &&
+				/^\d{1,16}$/.test(hits[i]),
+		)
+	);
+}
+
 export function responseSignals(plan, headers) {
 	const signals = {};
 	for (const check of plan.responseHeaders ?? []) {
+		if (check.cacheChain === "fastly") {
+			if (fastlyChain(headers)) signals[check.key] = true;
+			continue;
+		}
 		if (!responseFields.includes(check.name)) continue;
-		const matches = headers.filter((h) => h.name?.toLowerCase() === check.name);
-		if (matches.length !== 1 || typeof matches[0].value !== "string") continue;
-		const value = matches[0].value.trim().toLowerCase();
+		const value = single(headers, check.name);
+		if (!value) continue;
 		// Accept only one product with a numeric release and optional distribution label.
 		if (
 			(Array.isArray(check.equals) ? check.equals.includes(value) : value === check.equals) ||

@@ -1,0 +1,11 @@
+{
+  "name": "Akamai",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "website": "https://www.akamai.com/",
+  "status": "supported"
+}

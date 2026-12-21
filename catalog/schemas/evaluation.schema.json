@@ -62,7 +62,9 @@
 								"x-nextjs-cache",
 								"cf-cache-status",
 								"x-vercel-cache",
-								"x-cache"
+								"x-cache",
+								"x-served-by",
+								"x-cache-hits"
 							]
 						},
 						"additionalProperties": {

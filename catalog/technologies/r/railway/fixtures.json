@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "railwayDeclaration": true
+    },
+    {
+      "railwayDeclaration": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"railway-edge\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

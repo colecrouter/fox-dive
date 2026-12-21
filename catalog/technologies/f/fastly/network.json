@@ -1,0 +1,10 @@
+[
+  {
+    "key": "fastlyCacheChain",
+    "weight": 3,
+    "reason": "Document cache nodes, states and hit counts match the Fastly format.",
+    "responseHeader": {
+      "cacheChain": "fastly"
+    }
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "pattern": "edge response",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "railway-edge"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "forwarded application",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "RAILWAY-EDGE",
+      "x-powered-by": "Express"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "layered cache",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": " railway-edge ",
+      "x-cache": "Hit from cloudfront"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "similar product",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "railway-edge-other"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "multiple values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "railway-edge, nginx"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "railway-edge"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "origin banner only",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx",
+      "x-cache": "HIT"
+    },
+    "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  }
+]

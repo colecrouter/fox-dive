@@ -1,0 +1,11 @@
+[
+  {
+    "key": "netlifyDeclaration",
+    "weight": 3,
+    "reason": "Document Server field declares Netlify delivery.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "netlify"
+    }
+  }
+]

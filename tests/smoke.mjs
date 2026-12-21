@@ -122,11 +122,14 @@ const cli = JSON.parse(
 );
 assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed match"));
 assert.equal(cli.scripts.length, 1);
+let delivery = {
+	Server: "Cloudflare",
+	"CF-Cache-Status": "DYNAMIC",
+	"X-Vercel-Cache": "PRERENDER",
+};
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
-	res.setHeader("Server", "Cloudflare");
-	res.setHeader("CF-Cache-Status", "DYNAMIC");
-	res.setHeader("X-Vercel-Cache", "PRERENDER");
+	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
 	res.setHeader("X-Powered-By", "Next.js");
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	res.end(
@@ -177,8 +180,29 @@ try {
 				assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
 				assert.match(deep, /Vercel\nProbable/);
 				assert.match(deep, /Document response headers checked/);
+				delivery = {
+					Server: "Netlify",
+					"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+					"X-Cache": "HIT, HIT",
+					"X-Cache-Hits": "1, 7",
+				};
+				await popup.evaluate('document.getElementById("deep").click()', true);
+				const layered = await popup.report();
+				assert.match(layered, /Fastly\nProbable/);
+				assert.match(layered, /Netlify\nProbable/);
+				assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
+				for (const [banner, provider] of [
+					["AkamaiGHost", "Akamai"],
+					["railway-edge", "Railway"],
+				]) {
+					delivery = { Server: banner };
+					await popup.evaluate('document.getElementById("deep").click()', true);
+					const fresh = await popup.report();
+					assert.ok(fresh.includes(provider + "\nProbable"));
+					assert.doesNotMatch(fresh, /Fastly|Netlify/);
+				}
 				await popup.evaluate('document.getElementById("again").click()');
-				assert.doesNotMatch(await popup.report(), /Next\.js|Vercel|Cloudflare/);
+				assert.doesNotMatch(await popup.report(), /Next\.js|Vercel|Cloudflare|Railway/);
 			}
 			console.log(name + " toolbar passed");
 		} finally {

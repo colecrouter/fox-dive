@@ -1,0 +1,14 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Controlled document replay only. Missing or rewritten fields can hide delivery."
+  },
+  "timing": {
+    "status": "not applicable",
+    "reason": "An asset URL identifies a separate response."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "A distinctive group could help when a proxy rewrites headers. No isolated provider timing example verified."
+  }
+}

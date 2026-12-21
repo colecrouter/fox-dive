@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "netlifyDeclaration": true
+    },
+    {
+      "netlifyDeclaration": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Netlify\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

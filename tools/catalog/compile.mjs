@@ -152,6 +152,18 @@ export function compile(entries) {
 				if (probe || runtime) continue;
 				assert(pkg || !(assets || distributions || files), id + " package options require package");
 				if (responseHeader) {
+					if ("cacheChain" in responseHeader) {
+						const { cacheChain } = responseHeader;
+						assert(
+							cacheChain === "fastly" && Object.keys(responseHeader).length === 1 && !c.direct,
+							id + " invalid cache chain",
+						);
+						const sig = JSON.stringify(["cacheChain", cacheChain]);
+						assert(!signatures.has(sig), id + " duplicate cache chain");
+						signatures.set(sig, id);
+						(plan.responseHeaders ??= []).push({ key, cacheChain });
+						continue;
+					}
 					const { name, equals, allowVersion } = responseHeader;
 					if (allowVersion !== undefined)
 						assert(
