@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "pinia",
+      "name": "pinia",
+      "version": "4.1.1",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/pinia/-/pinia-4.1.1.tgz",
+      "integrity": "sha512-ChgJwWN8iY/HDE2RISf+DXwmmjGhi9D6r6H5hcoesQmqoQQO34ufiwUN0kNT6NGM0DlQMlPdVWo+wnbTQG+Z/A=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "pinia",
+      "name": "pinia",
+      "version": "4.0.3",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/pinia/-/pinia-4.0.3.tgz",
+      "integrity": "sha512-XMQqpvjgG7LMqVhhFUzKLT4KEbsYbfZZ0CZU9PgdFm1O2VKBmIkykL8+SfNhOaT7sR0wT6BEgKT0YNDYWgmVRA=="
+    }
+  ]
+}

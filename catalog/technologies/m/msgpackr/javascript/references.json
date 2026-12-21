@@ -1,0 +1,6 @@
+{
+  "package": "msgpackr",
+  "exports": [
+    "pack"
+  ]
+}

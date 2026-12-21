@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<meta name=\"Generator\" content=\"Wix.com Website Builder\">"
+  ],
+  "negative": [
+    "<meta name=\"description\" content=\"Wix.com Website Builder\">",
+    "<meta name=\"generator\" content=\"Wix.com Website BuilderLike\">"
+  ]
+}

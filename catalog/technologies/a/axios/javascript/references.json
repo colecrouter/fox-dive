@@ -1,0 +1,6 @@
+{
+  "package": "axios",
+  "exports": [
+    "default"
+  ]
+}

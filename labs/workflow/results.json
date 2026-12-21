@@ -1,0 +1,1429 @@
+{
+  "gates": {
+    "coverage": true,
+    "recall": false,
+    "precision": false,
+    "baselineRegression": true
+  },
+  "thresholds": {
+    "recall": 0.9,
+    "precision": 0.99,
+    "slowdown": 0.1
+  },
+  "coverage": [
+    "bootstrap",
+    "tailwindcss",
+    "element-plus",
+    "angularjs",
+    "maplibre-gl-js",
+    "monaco-editor",
+    "google-tag-manager",
+    "hotjar",
+    "wordpress",
+    "rxjs",
+    "effect",
+    "zustand"
+  ],
+  "excluded": 0,
+  "baselineReplay": {
+    "version": "8823759383c95e36",
+    "assets": "ae60df3f0069b23f71c48b582f43ebeb0fb856b1e088252fbb9841c46843a8cb",
+    "corpus": "f6f0d7b772957390da3f96600d84c933f515fee54489cf7f199920ff8086064c",
+    "summary": {
+      "hits": 17,
+      "positives": 36,
+      "recall": 0.4722222222222222,
+      "negatives": 36,
+      "falsePositives": 0,
+      "confirmed": 15,
+      "wrongConfirmed": 0,
+      "lower95": 0.7961107336956521
+    },
+    "rows": [
+      {
+        "id": "bootstrap",
+        "pattern": "Open dialog",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Responsive navbar",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Legacy panel",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Bulma dialog",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "DaisyUI button",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Application startup module",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "State variants",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Responsive card",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Compiled transforms",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Bootstrap utilities",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Tachyons layout",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Utility framework directory",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Loading button",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Text field",
+        "expected": true,
+        "level": "Probable",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Data grid",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Element UI 2 input",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Ant button",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Ant Design"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Spanish site navigation",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Repeated list",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Edited field",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Bound title",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Current Angular forms",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Angular"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Vue binding",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Vue"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Archived syntax example",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Interactive canvas",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Zoom controls",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Anchored popup",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Mapbox canvas",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Mapbox GL JS"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Leaflet panel",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Native SDK credit",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Editor shell",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "AMD editor bundle",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Diff panel",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Ace editor",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Ace"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "CodeMirror theme",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "CodeMirror"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Generic AMD loader",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Container script",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Fallback iframe with scripting off",
+        "expected": true,
+        "level": "Probable",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Custom layer request",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "GA4 direct tag",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Google Analytics"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Ads direct request",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Tag manager help link",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Inserted tracker",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Modules fetch",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Storage iframe",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Privacy link",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Consent placeholder",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Other replay service",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Generator metadata",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Block library stylesheet",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Theme and body classes",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "External blog link",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Drupal generator",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Drupal"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Imported image only",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "rxjs (timer, switchMap, takeUntil)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "rxjs/ajax (ajax)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "rxjs (ReplaySubject, shareReplay)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "eventemitter3 (EventEmitter)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "eventemitter3"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "mobx (observable, reaction)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "MobX"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "svelte/store (writable, derived)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Svelte"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "effect/Stream (fromIterable, map, runCollect)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "effect/Effect (tryPromise, retry, timeout)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "effect/HashMap (empty, set, get)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "rxjs (from, map, lastValueFrom)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "RxJS"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "ky (default as ky)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "ky"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "immer (enableMapSet, produce)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "immer"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "zustand/react (useStore)",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [
+          "React"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "zustand/middleware (devtools)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "zustand/traditional (createWithEqualityFn)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [
+          "React"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "react-redux (useStore, useSelector)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "React",
+          "react-redux"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "@reduxjs/toolkit (configureStore)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "redux",
+          "Toolkit"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "jotai/vanilla (createStore)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "jotai"
+        ],
+        "environment": "bundle"
+      }
+    ]
+  },
+  "holdout": {
+    "version": "8823759383c95e36",
+    "assets": "ae60df3f0069b23f71c48b582f43ebeb0fb856b1e088252fbb9841c46843a8cb",
+    "corpus": "0fec6b70a2c07c11c8a58691d5372a859f3f118f68616ffa0110e113e1bb891a",
+    "summary": {
+      "hits": 16,
+      "positives": 36,
+      "recall": 0.4444444444444444,
+      "negatives": 36,
+      "falsePositives": 0,
+      "confirmed": 13,
+      "wrongConfirmed": 0,
+      "lower95": 0.7718981569447084
+    },
+    "rows": [
+      {
+        "id": "bootstrap",
+        "pattern": "Accordion toggle",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Legacy input group",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Legacy panel",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Responsive product grid",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Interactive link",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Clamped preview",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Enabled switch",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Pagination",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Read-only rating",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Repeated names",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Validated field",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Conditional banner",
+        "expected": true,
+        "level": "Probable",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Marker popup",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Navigation control",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Scale bar",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Workbench editor",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "AMD text editor",
+        "expected": true,
+        "level": "Probable",
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Diff view",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Custom event layer",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Container iframe",
+        "expected": true,
+        "level": "Probable",
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "First party container",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Trait update",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Feedback event",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Virtual route",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Latest articles",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "REST discovery",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Comment thread",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Bulma alert",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "Foundation accordion",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "bootstrap",
+        "pattern": "UIkit dropdown",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "UIkit"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Tachyons utilities",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "Bootstrap utilities",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "tailwindcss",
+        "pattern": "UnoCSS grid",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Vue 2 Element switch",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Quasar rating",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "element-plus",
+        "pattern": "Vuetify pagination",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Modern Angular",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Angular"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Vue list",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "angularjs",
+        "pattern": "Knockout conditional",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Mapbox buttons",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "Leaflet popup",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "maplibre-gl-js",
+        "pattern": "OpenLayers scale",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "CodeMirror lines",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "CodeMirror"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Ace text",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "monaco-editor",
+        "pattern": "Monaco font",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Google tag event",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Matomo container",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "google-tag-manager",
+        "pattern": "Analytics pageview",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Clarity event",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Privacy disclosure",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "hotjar",
+        "pattern": "Mouseflow recording",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "resource timing"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Ghost post",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Ghost"
+        ],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Drupal listing",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "wordpress",
+        "pattern": "Jekyll archive",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [],
+        "environment": "markup"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "rxjs (firstValueFrom, timeout)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "rxjs/webSocket (webSocket)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "rxjs (merge, scan, startWith)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "events (EventEmitter)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "events"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "solid-js (from, createSignal)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "@solidjs/signals"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "rxjs",
+        "pattern": "xstate (fromObservable, createActor)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "xstate"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "effect/Layer (succeed, mergeAll, build)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "effect/Effect (gen, runSync, sync)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "effect/Result (fail, succeed, match)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "xstate (setup, fromPromise, assign)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "xstate"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "redux (compose, applyMiddleware)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "redux"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "effect",
+        "pattern": "yup (mixed, lazy, ValidationError)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "yup"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "zustand/middleware (subscribeWithSelector)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "zustand/react/shallow (useShallow)",
+        "expected": true,
+        "level": null,
+        "issue": "unmatched",
+        "other": [
+          "React"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "zustand (createStore, useStore)",
+        "expected": true,
+        "level": "Confirmed match",
+        "issue": null,
+        "other": [
+          "React"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "@tanstack/query-core (QueryObserver)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "Query"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "react-redux (shallowEqual)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "React",
+          "react-redux"
+        ],
+        "environment": "bundle"
+      },
+      {
+        "id": "zustand",
+        "pattern": "mobx (makeAutoObservable, autorun)",
+        "expected": false,
+        "level": null,
+        "issue": null,
+        "other": [
+          "MobX"
+        ],
+        "environment": "bundle"
+      }
+    ]
+  }
+}

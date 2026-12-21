@@ -1,0 +1,15 @@
+{
+  "name": "Ember.js",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "ui",
+    "rendering",
+    "ssr"
+  ],
+  "description": "Framework for component-based web applications.",
+  "website": "https://emberjs.com/"
+}

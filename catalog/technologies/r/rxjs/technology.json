@@ -1,0 +1,12 @@
+{
+  "name": "RxJS",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "reactivity"
+  ],
+  "package": "rxjs",
+  "structuralReason": "The same observable constructor links lift, subscribe and subscription delegation."
+}

@@ -1,0 +1,6 @@
+{
+  "package": "prismjs",
+  "exports": [
+    "default"
+  ]
+}

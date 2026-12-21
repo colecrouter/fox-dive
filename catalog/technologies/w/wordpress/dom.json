@@ -1,0 +1,15 @@
+[
+  {
+    "selector": "meta[name=\"generator\" i][content=\"WordPress\" i],meta[name=\"generator\" i][content^=\"WordPress \" i]",
+    "reason": "The generator meta tag names WordPress.",
+    "key": "svcWordpress0",
+    "weight": 3,
+    "direct": true
+  },
+  {
+    "selector": "link[rel~=\"stylesheet\" i][id$=\"-css\"][href^=\"/wp-content/themes/\"]:is([href$=\"/style.css\"],[href*=\"/style.css?\"])",
+    "reason": "A theme's style.css uses the WordPress theme directory and stylesheet handle convention.",
+    "key": "wordpressThemeStyle",
+    "weight": 3
+  }
+]

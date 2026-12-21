@@ -1,0 +1,11 @@
+{
+  "name": "eventemitter3",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "events"
+  ],
+  "package": "eventemitter3"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "key": "tailwindcssPage0",
+    "hosts": [
+      "cdn.tailwindcss.com"
+    ],
+    "tag": "script",
+    "weight": 3,
+    "reason": "Tailwind Play CDN script.",
+    "direct": true
+  },
+  {
+    "key": "tailwindcssPage1",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "prefix": "/npm/@tailwindcss/browser@",
+    "weight": 3,
+    "reason": "Tailwind browser package on jsDelivr.",
+    "direct": true
+  }
+]

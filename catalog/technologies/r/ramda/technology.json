@@ -1,0 +1,11 @@
+{
+  "name": "ramda",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "utilities"
+  ],
+  "package": "ramda"
+}

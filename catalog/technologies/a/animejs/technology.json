@@ -1,0 +1,11 @@
+{
+  "name": "animejs",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "package": "animejs",
+  "label": "Anime.js"
+}

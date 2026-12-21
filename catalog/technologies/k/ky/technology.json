@@ -1,0 +1,11 @@
+{
+  "name": "ky",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "http"
+  ],
+  "package": "ky"
+}

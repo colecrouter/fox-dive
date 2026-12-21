@@ -1,0 +1,11 @@
+{
+  "name": "Jekyll",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg"
+  ],
+  "description": "Static site generator for Markdown and Liquid templates.",
+  "website": "https://jekyllrb.com/"
+}

@@ -1,29 +1,11 @@
-import { technologies, version } from "../technologies/index.mjs";
+import { technologies, version } from "@fox-dive/technologies";
 import { mergePage } from "./rules.mjs";
-const descriptions = {
-	Svelte: "Svelte effect diagnostics and reaction properties occur together.",
-	RxJS: "The same observable constructor links lift, subscribe and subscription delegation.",
-	Effect: "The Effect brand, variance record and iterator occur together.",
-	Zustand: "State reads, writes and listener notifications share lexical bindings.",
-	Toolkit: "The slice reducer and initial-state getter use the same reducer binding.",
-};
+const labels = Object.fromEntries(
+	Object.entries(technologies)
+		.filter(([, d]) => d.package)
+		.map(([name, d]) => [d.package, name]),
+);
 export function inspect(scan, scripts, page = {}) {
-	const labels = {
-		rxjs: "RxJS",
-		effect: "Effect",
-		zustand: "Zustand",
-		"@reduxjs/toolkit": "Toolkit",
-		"solid-js": "Solid",
-		svelte: "Svelte",
-		vue: "Vue",
-		jquery: "jQuery",
-		react: "React",
-		"react-dom": "React DOM",
-		"@angular/core": "Angular",
-		"@tanstack/query-core": "Query",
-		mobx: "MobX",
-	};
-	const packageIds = new Map(Object.entries(labels).map(([id, label]) => [label, id]));
 	const records = new Map();
 	function record(name) {
 		if (!records.has(name))
@@ -73,6 +55,9 @@ export function inspect(scan, scripts, page = {}) {
 		const exact = runtime ? r.base.size >= 8 : r.base.size >= 2 || r.expanded.size >= 8;
 		if (!exact && !r.shape) continue;
 		const why = [];
+		const sourcePackage = technologies[r.name]?.package;
+		if (sourcePackage && sourcePackage !== r.name && (r.base.size || r.expanded.size))
+			why.push("Reference package: " + sourcePackage + ".");
 		if (r.base.size)
 			why.push(
 				r.base.size +
@@ -84,9 +69,16 @@ export function inspect(scan, scripts, page = {}) {
 			);
 		if (r.expanded.size)
 			why.push(r.expanded.size + " expanded fingerprints (threshold 8, may overlap base).");
-		if (r.shape) why.push(descriptions[r.name]);
+		if (r.shape)
+			why.push(technologies[r.name]?.structuralReason ?? "Structural JavaScript signature.");
 		findings.push({
 			name: r.name,
+			signals: [
+				...(r.base.size || r.expanded.size
+					? [{ key: "fingerprint", channels: ["javascript"] }]
+					: []),
+				...(r.shape ? [{ key: "structural", channels: ["javascript"] }] : []),
+			],
 			level: runtime ? "Runtime only" : exact ? "Confirmed match" : "Probable",
 			why,
 			files: [...r.files],
@@ -95,6 +87,7 @@ export function inspect(scan, scripts, page = {}) {
 	if (hint && !findings.some((x) => x.name === "Solid"))
 		findings.push({
 			name: "Solid",
+			signals: [{ key: "structural", channels: ["javascript"] }],
 			level: "Probable",
 			why: [
 				"The signals runtime and a memo forwarding wrapper occur in the same script. Other libraries can produce this pattern.",
@@ -116,12 +109,17 @@ export function inspect(scan, scripts, page = {}) {
 	for (const f of findings) {
 		const meta = technologies[f.name];
 		f.id =
-			meta?.id ??
-			(f.level === "Family only"
-				? "family:" + f.name.slice(0, -7)
-				: "npm:" + (packageIds.get(f.name) ?? f.name));
-		f.category = meta?.category ?? "library";
+			meta?.id ?? (f.level === "Family only" ? "family:" + f.name.slice(0, -7) : "npm:" + f.name);
+		f.layers = meta?.layers ?? [];
+		f.functions = meta?.functions ?? [];
+		f.relationships = meta?.relationships ?? {};
+		f.signals ??= [];
+		for (const key of f.pageKeys ?? [])
+			f.signals.push({ key, channels: meta?.observability.page[key] ?? [] });
+		delete f.pageKeys;
 		f.catalogVersion = version;
 	}
 	return findings.sort((a, b) => a.level.localeCompare(b.level) || a.name.localeCompare(b.name));
 }
+
+export { products } from "./products.mjs";

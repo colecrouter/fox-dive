@@ -1,12 +1,50 @@
 // Runs in the page world. Only return booleans, avoid invoking application getters.
-export function runtime() {
+export function runtime(checks = []) {
 	const result = {};
 	const owns = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
-	if (owns(window, "Shopify")) result.shopifyGlobal = true;
-	if (typeof Object.getOwnPropertyDescriptor(window, "jQuery")?.value === "function")
-		result.jqueryGlobal = true;
-	if (owns(window, "_$HY")) result.solidBootstrap = true;
-	const delegated = owns(document, "_$DX_DELEGATE");
+	// Each dynamic step resolves one sibling data property on the current object.
+	// Never coerce page objects to keys or call an accessor. Proxy traps may throw.
+	function matches(check) {
+		const path = check.path ?? [];
+		if (path.length > 12) return false;
+		let value = window;
+		for (const step of [check.global, ...path]) {
+			if (value === null || !["object", "function"].includes(typeof value)) return false;
+			let name = step;
+			if (typeof step !== "string") {
+				const key = Object.getOwnPropertyDescriptor(value, step.keyFrom);
+				if (
+					!key ||
+					!owns(key, "value") ||
+					typeof key.value !== "string" ||
+					!key.value ||
+					key.value.length > 128
+				)
+					return false;
+				name = key.value;
+			}
+			const descriptor = Object.getOwnPropertyDescriptor(value, name);
+			if (!descriptor) return false;
+			if (!owns(descriptor, "value"))
+				return !path.length && !check.type && !owns(check, "equals") && !check.startsWith;
+			value = descriptor.value;
+		}
+		if (check.type && (value === null || typeof value !== check.type)) return false;
+		if (owns(check, "equals") && value !== check.equals) return false;
+		return !check.startsWith || (typeof value === "string" && value.startsWith(check.startsWith));
+	}
+	const elementChecks = [];
+	for (const { key, runtime } of checks) {
+		if (runtime.requiresDocument && !owns(document, runtime.requiresDocument)) continue;
+		if (runtime.global) {
+			try {
+				if (matches(runtime)) result[key] = true;
+			} catch {
+				// An inaccessible object must not discard unrelated evidence.
+			}
+		} else elementChecks.push({ key, runtime });
+	}
+	if (!elementChecks.length) return result;
 	const nodes = document.getElementsByTagName("*");
 	// Include mount points below long navigation trees and sample late widgets.
 	const sample = new Set(
@@ -18,26 +56,16 @@ export function runtime() {
 	for (let i = nodes.length - 1; i >= 400; i -= Math.ceil((nodes.length - 400) / 100))
 		sample.add(nodes[i]);
 	for (const el of sample) {
-		if (
-			delegated &&
-			!result.solidHandler &&
-			Object.getOwnPropertyNames(el).some((k) =>
-				/^\$\$(click|input|keydown|mousedown|pointerdown|touchstart)$/.test(k),
-			)
-		) {
-			result.solidDelegation = true;
-			result.solidHandler = true;
+		let names;
+		for (const { key, runtime } of elementChecks) {
+			if (result[key]) continue;
+			if (runtime.element?.some((name) => owns(el, name))) result[key] = true;
+			if (runtime.elementPrefixes) {
+				names ??= Object.getOwnPropertyNames(el);
+				if (names.some((name) => runtime.elementPrefixes.some((prefix) => name.startsWith(prefix))))
+					result[key] = true;
+			}
 		}
-		if (owns(el, "__vue_app__") || owns(el, "__vueParentComponent") || owns(el, "__vue__"))
-			result.vueMount = true;
-		if (owns(el, "__ngContext__")) result.angularContext = true;
-		if (
-			!result.reactMount &&
-			Object.getOwnPropertyNames(el).some((k) =>
-				/^__react(Fiber|Container|InternalInstance)\$/.test(k),
-			)
-		)
-			result.reactMount = true;
 	}
 	return result;
 }

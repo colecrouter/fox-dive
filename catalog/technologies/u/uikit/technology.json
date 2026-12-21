@@ -1,0 +1,12 @@
+{
+  "name": "UIkit",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "CSS framework for responsive interfaces.",
+  "website": "https://getuikit.com/"
+}

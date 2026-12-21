@@ -1,0 +1,6 @@
+{
+  "package": "react-redux",
+  "exports": [
+    "Provider"
+  ]
+}

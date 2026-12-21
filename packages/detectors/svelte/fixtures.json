@@ -1,4 +1,0 @@
-{
-	"positive": ["<p class=\"svelte-123abc\">"],
-	"negative": ["<main>Svelte</main>"]
-}

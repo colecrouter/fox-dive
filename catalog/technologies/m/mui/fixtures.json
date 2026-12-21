@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<button class=\"MuiButtonBase-root css-13\">",
+    "<p class=\"MuiTypography-root\">"
+  ],
+  "negative": [
+    "<div class=\"MuiBox-root\">",
+    "<button class=\"MuiButtonBase-root-example\">"
+  ]
+}

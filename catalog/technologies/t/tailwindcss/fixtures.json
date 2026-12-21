@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.tailwindcss.com\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>",
+    "<style type=\"text/tailwindcss\"></style>",
+    "<style>*{--tw-ring-color:blue;--tw-ring-offset-color:white;--tw-ring-offset-width:0px;--tw-ring-shadow:none;--tw-border-spacing-x:0;--tw-border-spacing-y:0;}</style>",
+    "<style>*{--tw-ring-color:blue;--tw-ring-offset-color:white;--tw-ring-offset-width:0px;--tw-ring-shadow:none;--tw-inset-ring-color:red;--tw-inset-ring-shadow:none;}</style>"
+  ],
+  "negative": [
+    "<div class=\"flex px-4 bg-slate-500 dark:bg-white\">",
+    "<script src=\"https://cdn.tailwindcss.com.example.org\"></script>",
+    "<style>*{--tw-ring-color:blue;--tw-ring-offset-color:white;--tw-ring-offset-width:0px;--tw-ring-shadow:none;--tw-ring-offset-opacity:1;--tw-ring-opacity:1;}</style>",
+    "<style>*{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-inset-ring-color:red;--tw-inset-ring-shadow:none;}</style>",
+    "<div class=\"grid md:grid-cols-2 dark:text-white group-hover:underline\"></div>"
+  ]
+}

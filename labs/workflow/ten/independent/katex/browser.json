@@ -1,0 +1,25 @@
+[
+  {
+    "pattern": "accessible math only",
+    "expected": true,
+    "package": "katex",
+    "html": "<article></article>",
+    "entry": "import {renderToString} from 'katex';root.firstChild.innerHTML=renderToString('x^2+y^2',{output:'mathml',displayMode:true})",
+    "ready": "article math msup"
+  },
+  {
+    "pattern": "inline preview with macro",
+    "expected": true,
+    "package": "katex",
+    "html": "<button>Preview</button><output></output>",
+    "entry": "import k from 'katex';root.firstChild.onclick=()=>k.render('\\\\pair',root.querySelector('output'),{macros:{'\\\\pair':'a+b'},output:'html'})",
+    "ready": "output span:has-text(\"a\")",
+    "click": "button"
+  },
+  {
+    "pattern": "handwritten fraction",
+    "html": "<math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>",
+    "ready": "math mfrac mi",
+    "expected": false
+  }
+]

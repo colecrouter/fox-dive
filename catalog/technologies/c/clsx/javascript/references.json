@@ -1,0 +1,9 @@
+{
+  "package": "clsx",
+  "exports": [
+    "clsx"
+  ],
+  "references": [
+    "clsx1"
+  ]
+}

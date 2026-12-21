@@ -1,0 +1,15 @@
+[
+  {
+    "key": "vuetifyPage0",
+    "selector": ".v-application .v-application__wrap",
+    "weight": 3,
+    "reason": "Vuetify application wrapper.",
+    "direct": true
+  },
+  {
+    "key": "vuetifyPage1",
+    "selector": ".v-btn .v-btn__content,.v-card .v-card__text,.v-field .v-field__input",
+    "weight": 3,
+    "reason": "Vuetify component structure."
+  }
+]

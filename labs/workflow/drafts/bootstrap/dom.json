@@ -1,0 +1,27 @@
+[
+  {
+    "key": "bootstrapPage0",
+    "selector": "[data-bs-toggle],[data-bs-dismiss],[data-bs-ride]",
+    "weight": 3,
+    "reason": "Bootstrap component behavior attribute.",
+    "direct": true
+  },
+  {
+    "key": "bootstrapStylesheet",
+    "selector": "link[rel~=\"stylesheet\"]:is([href=\"bootstrap.css\"],[href=\"bootstrap.min.css\"],[href$=\"/bootstrap.css\"],[href$=\"/bootstrap.min.css\"]):not([href*=\"//unpkg.com/bootstrap@\"],[href*=\"?\"],[href*=\"#\"],[href*=\"//cdn.jsdelivr.net/npm/bootstrap@\"])",
+    "weight": 3,
+    "reason": "Bootstrap distribution stylesheet filename."
+  },
+  {
+    "key": "bootstrapInputGroup",
+    "selector": ".input-group > .form-control + button.btn[class*=\"btn-\"]",
+    "weight": 3,
+    "reason": "Bootstrap grouped form control with adjacent button variant."
+  },
+  {
+    "key": "bootstrapControl",
+    "selector": ".custom-control.custom-switch > input.custom-control-input[type=\"checkbox\"] + label.custom-control-label",
+    "weight": 3,
+    "reason": "Bootstrap 4 custom switch with checkbox and label."
+  }
+]

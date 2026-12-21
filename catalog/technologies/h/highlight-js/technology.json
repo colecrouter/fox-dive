@@ -1,0 +1,14 @@
+{
+  "name": "highlight.js",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "rendering",
+    "syntax-highlighting"
+  ],
+  "package": "highlight.js",
+  "label": "Highlight.js"
+}

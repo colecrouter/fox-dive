@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://www.google.com/recaptcha/api.js?render=explicit\"></script>",
+    "<script src=\"https://www.recaptcha.net/recaptcha/api.js?render=explicit\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://www.google.com.invalid/recaptcha/api.js?render=explicit\"></script>",
+    "<script src=\"https://www.google.com/other.js?path=/recaptcha/api.js?render=explicit\"></script>",
+    "<link rel=\"preload\" href=\"https://www.google.com/recaptcha/api.js?render=explicit\">",
+    "<script src=\"https://www.google.com/maps/api/js\"></script>"
+  ]
+}

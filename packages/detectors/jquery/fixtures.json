@@ -1,8 +1,0 @@
-{
-	"positive": [
-		{
-			"jqueryGlobal": true
-		}
-	],
-	"negative": ["<main>jQuery</main>"]
-}

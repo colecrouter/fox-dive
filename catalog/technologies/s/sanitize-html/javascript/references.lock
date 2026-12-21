@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "sanitize-html",
+      "name": "sanitize-html",
+      "version": "2.19.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/sanitize-html/-/sanitize-html-2.19.0.tgz",
+      "integrity": "sha512-CUjy2wAlFkmPZ3R3oXDHBlKi6wRjvxnA8eb/uoU3Z78t3q+9MQfTS9EjcFZZ/J6ezHcP2ckGsngneYzCcwuh3Q=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "sanitize-html",
+      "name": "sanitize-html",
+      "version": "2.18.2",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/sanitize-html/-/sanitize-html-2.18.2.tgz",
+      "integrity": "sha512-LTQVNHBeKB5qIae9x2J2Fw68ORnES++8vzYaG7DFT8P4GVCJFeHffHnRUzf5Mrxfx+4GweIvMRqkBPHHodaVNg=="
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "axios",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "http"
+  ],
+  "package": "axios"
+}

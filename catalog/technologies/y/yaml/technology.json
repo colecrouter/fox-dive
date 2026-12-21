@@ -1,0 +1,13 @@
+{
+  "name": "yaml",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "parsing",
+    "serialization"
+  ],
+  "package": "yaml"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "bootstrapPage1",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "stylesheet",
+    "prefix": "/npm/bootstrap@",
+    "weight": 3,
+    "reason": "Bootstrap CDN stylesheet.",
+    "direct": true
+  },
+  {
+    "key": "bootstrapPage2",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "prefix": "/npm/bootstrap@",
+    "weight": 3,
+    "reason": "Bootstrap CDN script.",
+    "direct": true
+  }
+]

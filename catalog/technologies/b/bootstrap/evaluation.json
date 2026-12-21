@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "removed loader",
+    "source": "https://unpkg.com/bootstrap@4.6.2/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "stylesheet via link",
+    "source": "https://unpkg.com/bootstrap@4.6.2/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/bootstrap@4.6.2/dist/css/bootstrap.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated host",
+    "source": "https://unpkg.com/bootstrap@4.6.2/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling package",
+    "source": "https://unpkg.com/bootstrap@4.6.2/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/bootstrap-tools@4.6.2/dist/js/bootstrap.bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query value",
+    "source": "https://unpkg.com/bootstrap@4.6.2/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/other?url=https://unpkg.com/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

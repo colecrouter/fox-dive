@@ -1,0 +1,1004 @@
+{
+  "split": "baseline",
+  "version": "379d0d468bdc66e9",
+  "assets": "a9e8ae022efdc4bbe812a032854afd535170f0f23d79d46b041c699b16c1cc54",
+  "corpus": "f6f0d7b772957390da3f96600d84c933f515fee54489cf7f199920ff8086064c",
+  "summary": {
+    "hits": 13,
+    "positives": 36,
+    "recall": 0.3611111111111111,
+    "negatives": 36,
+    "falsePositives": 0,
+    "confirmed": 13,
+    "wrongConfirmed": 0,
+    "lower95": 0.7718981569447084
+  },
+  "byId": {
+    "bootstrap": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    },
+    "tailwindcss": {
+      "hits": 0,
+      "positives": 3,
+      "recall": 0,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 0,
+      "wrongConfirmed": 0,
+      "lower95": null
+    },
+    "element-plus": {
+      "hits": 0,
+      "positives": 3,
+      "recall": 0,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 0,
+      "wrongConfirmed": 0,
+      "lower95": null
+    },
+    "angularjs": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    },
+    "maplibre-gl-js": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    },
+    "monaco-editor": {
+      "hits": 0,
+      "positives": 3,
+      "recall": 0,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 0,
+      "wrongConfirmed": 0,
+      "lower95": null
+    },
+    "google-tag-manager": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    },
+    "hotjar": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    },
+    "wordpress": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    },
+    "rxjs": {
+      "hits": 3,
+      "positives": 3,
+      "recall": 1,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 3,
+      "wrongConfirmed": 0,
+      "lower95": 0.4384939195509822
+    },
+    "effect": {
+      "hits": 3,
+      "positives": 3,
+      "recall": 1,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 3,
+      "wrongConfirmed": 0,
+      "lower95": 0.4384939195509822
+    },
+    "zustand": {
+      "hits": 1,
+      "positives": 3,
+      "recall": 0.3333333333333333,
+      "negatives": 3,
+      "falsePositives": 0,
+      "confirmed": 1,
+      "wrongConfirmed": 0,
+      "lower95": 0.20654329147389294
+    }
+  },
+  "byEnvironment": {
+    "markup": {
+      "hits": 6,
+      "positives": 23,
+      "recall": 0.2608695652173913,
+      "negatives": 25,
+      "falsePositives": 0,
+      "confirmed": 6,
+      "wrongConfirmed": 0,
+      "lower95": 0.6096569663469354
+    },
+    "resource timing": {
+      "hits": 0,
+      "positives": 4,
+      "recall": 0,
+      "negatives": 2,
+      "falsePositives": 0,
+      "confirmed": 0,
+      "wrongConfirmed": 0,
+      "lower95": null
+    },
+    "bundle": {
+      "hits": 7,
+      "positives": 9,
+      "recall": 0.7777777777777778,
+      "negatives": 9,
+      "falsePositives": 0,
+      "confirmed": 7,
+      "wrongConfirmed": 0,
+      "lower95": 0.6456611570247934
+    }
+  },
+  "rows": [
+    {
+      "id": "bootstrap",
+      "pattern": "Open dialog",
+      "expected": true,
+      "environment": "markup",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "b77cf439ac45329328c0c06fe580d2df2ab70ec70535ca6bd505424dc0725b28"
+    },
+    {
+      "id": "bootstrap",
+      "pattern": "Responsive navbar",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "8fa8e2c03fe2981f62bbd0a0a88f5b87d88289420e81e16cb534782db11ed08d"
+    },
+    {
+      "id": "bootstrap",
+      "pattern": "Legacy panel",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "6e0c8b30645352531362bade41439764c279676c7a4d7c8ac95fc407b6b3314b"
+    },
+    {
+      "id": "bootstrap",
+      "pattern": "Bulma dialog",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "fa61e8d60a93511dd0f503ad763bcc703ea979c7f888e3b71b1dc4a4f942cdc2"
+    },
+    {
+      "id": "bootstrap",
+      "pattern": "DaisyUI button",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "822e26bc36a530f71c2d077c0598b63200f55ebfae46209033b7cc9832363228"
+    },
+    {
+      "id": "bootstrap",
+      "pattern": "Application startup module",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "0df853b97801bd58d94459cae735f211e0fd99d272ed816f210be968216ac4c8"
+    },
+    {
+      "id": "tailwindcss",
+      "pattern": "State variants",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "be9e326160de7ee961797299436de41472f0120a9f19934b4535186856f65e8d"
+    },
+    {
+      "id": "tailwindcss",
+      "pattern": "Responsive card",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "9390f2e5a92c34e97232ab6fc78dbef00fb2bbb7ff68ff1b536452c6d4b2a41b"
+    },
+    {
+      "id": "tailwindcss",
+      "pattern": "Compiled transforms",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "a5d62a98ced09a0d8520eae04eb847ca6cc5e9b4f9869d89a42e0589a6f62744"
+    },
+    {
+      "id": "tailwindcss",
+      "pattern": "Bootstrap utilities",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "9de814fe6df3f3eadf18015f5b24cffd21ccd3f87fa24b4bb37a442f32c78d76"
+    },
+    {
+      "id": "tailwindcss",
+      "pattern": "Tachyons layout",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "26e0aad35d0453b41ae595d9ad521db3efb3998daf6a619ce8b558cf54e203cc"
+    },
+    {
+      "id": "tailwindcss",
+      "pattern": "Utility framework directory",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "d3d11a50fb1771f33525dc8c6184b5eb689432ba478ede65cb845a5190a14530"
+    },
+    {
+      "id": "element-plus",
+      "pattern": "Loading button",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "5bf0430788e332fc36e6eb87d3e5e7cc9abdcda6ac1481690062811b83c72db8"
+    },
+    {
+      "id": "element-plus",
+      "pattern": "Text field",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "830a52aaf0a13b67711431f570c5eb549e30d187475ea9dc89cb9b8015fdc577"
+    },
+    {
+      "id": "element-plus",
+      "pattern": "Data grid",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "b330f7d0c1d7deff425081f75f3afb965b77625228f43990511e8e53923fb0a5"
+    },
+    {
+      "id": "element-plus",
+      "pattern": "Element UI 2 input",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "b10bc4b25797b8bfd0a680f9fc2328409d48e23f40ce3c0f6c663dcc03547f0a"
+    },
+    {
+      "id": "element-plus",
+      "pattern": "Ant button",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Ant Design"
+      ],
+      "signature": "eb67a8d234a6bd15f65fc8fb1b78ba6b47beaf2963cd231f7643ca56b871fbb7"
+    },
+    {
+      "id": "element-plus",
+      "pattern": "Spanish site navigation",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "00bbe68327a93e2beacc0e4774de1b2523e1030d5b8e7100c93232e8a5669709"
+    },
+    {
+      "id": "angularjs",
+      "pattern": "Repeated list",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "77c53b3e9f35218ed82675113c8c1f3e13e5342d16f8779c31daf9e19d844d76"
+    },
+    {
+      "id": "angularjs",
+      "pattern": "Edited field",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "5f4327cf54158c90d57954f1a38a7701245f7d629878e1503df368ab973fa3dc"
+    },
+    {
+      "id": "angularjs",
+      "pattern": "Bound title",
+      "expected": true,
+      "environment": "markup",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "a6aa1ede358cc4d1ddda7812831ab7fb92ca78802f37d8f2c8dfdfc95566149d"
+    },
+    {
+      "id": "angularjs",
+      "pattern": "Current Angular forms",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Angular"
+      ],
+      "signature": "6f8d1ce619fb93ccce0de681eb54c27724d21f9898dc9dac5af68d465d09db6d"
+    },
+    {
+      "id": "angularjs",
+      "pattern": "Vue binding",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Vue"
+      ],
+      "signature": "05615d8aa14eaad8e92a8e6e7f3c372c8aeca1978837a554d3a8dd3940425a97"
+    },
+    {
+      "id": "angularjs",
+      "pattern": "Archived syntax example",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "ecb429c6603930842e8acfa14d4e21d088011537d81a2fbc7825556b609c76ce"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "pattern": "Interactive canvas",
+      "expected": true,
+      "environment": "markup",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "7b45eba4d84e4919882f52d6d4ffbfd6bf51873516f2e5bb5ca61984d917191a"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "pattern": "Zoom controls",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "d30ead824a0d08392ef0bcaaab2742efcfc06a0e75755d51602d989c23e471f4"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "pattern": "Anchored popup",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "b222d7865e39f5d64e84a7adda23f3acad6c6432a5507ed8bbc2e39ed312f553"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "pattern": "Mapbox canvas",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Mapbox GL JS"
+      ],
+      "signature": "99487bd8d80e697aa5efc41a8fbfde4864a86d4effe1814c90b2dd0e6b07cc4c"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "pattern": "Leaflet panel",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "8c0021429f3bb30fef33a78bfdf738e9c06f229229f585c6db9582410e5f05b6"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "pattern": "Native SDK credit",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "4b69385555128c93b5162e30dc8f2aaad554bf24bb5f5ca7a90a10bc86fb82a5"
+    },
+    {
+      "id": "monaco-editor",
+      "pattern": "Editor shell",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "56638f8fc3131b994eea2b5c56dd3a385a702fdf2df724950cb9c800cfa54882"
+    },
+    {
+      "id": "monaco-editor",
+      "pattern": "AMD editor bundle",
+      "expected": true,
+      "environment": "resource timing",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "e12beb756b010cebac2198a10fab3c80d0aa48594c17d62a180013daa280038c"
+    },
+    {
+      "id": "monaco-editor",
+      "pattern": "Diff panel",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "6e2646f0284264a8e64d9cb752e79bffc120c14a96f06f9631ffffebfda29bf8"
+    },
+    {
+      "id": "monaco-editor",
+      "pattern": "Ace editor",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Ace"
+      ],
+      "signature": "d31551a53d42a4a97bd16d2805199be2e658fdc9d8635f21f2ded0bc313e82fe"
+    },
+    {
+      "id": "monaco-editor",
+      "pattern": "CodeMirror theme",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "CodeMirror"
+      ],
+      "signature": "54d68d92de6cf63305f837a88581b263b8db40c30b267570abdf2ec5b3b3854e"
+    },
+    {
+      "id": "monaco-editor",
+      "pattern": "Generic AMD loader",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "96e2cb7f247288f97b1dabb9976e48bc05a746f42712aa46b09a158374b807ab"
+    },
+    {
+      "id": "google-tag-manager",
+      "pattern": "Container script",
+      "expected": true,
+      "environment": "markup",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "9a9b831debc60f0ff8d6bb7ea51ad9bc31bc3de4d8c1a5240bc2761fbc9c035c"
+    },
+    {
+      "id": "google-tag-manager",
+      "pattern": "Fallback iframe with scripting off",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "b479fed848cbda07a5e10090871bd3a4c03bc4fae30fefd185c3bbfb066cb9cc"
+    },
+    {
+      "id": "google-tag-manager",
+      "pattern": "Custom layer request",
+      "expected": true,
+      "environment": "resource timing",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "38e129e9069446fb3b4f159575c19106b051aa35e1eee49e0891061acdf83422"
+    },
+    {
+      "id": "google-tag-manager",
+      "pattern": "GA4 direct tag",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Google Analytics"
+      ],
+      "signature": "66f24d60191c565063f62829054a38364bd2b8b9b1661ea10b95a9b938e4749c"
+    },
+    {
+      "id": "google-tag-manager",
+      "pattern": "Ads direct request",
+      "expected": false,
+      "environment": "resource timing",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "25d2e4eecc194bdf8af53c4a2028fd3f240d918d9e9ebb7e7fa2bad8114ad2c4"
+    },
+    {
+      "id": "google-tag-manager",
+      "pattern": "Tag manager help link",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "9d2b9665338c07fc4d00be028bb43a464d13f7b16e9904df1a437f841d360bb6"
+    },
+    {
+      "id": "hotjar",
+      "pattern": "Inserted tracker",
+      "expected": true,
+      "environment": "markup",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "951004aed4bdda8bd63e74b425189e6527bab35835426ba850e392a9f0b98523"
+    },
+    {
+      "id": "hotjar",
+      "pattern": "Modules fetch",
+      "expected": true,
+      "environment": "resource timing",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "7b28038767c1397f40e8eca29f50c695db61bfb6ff02a3ebe3e1b438470e9ae1"
+    },
+    {
+      "id": "hotjar",
+      "pattern": "Storage iframe",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "08b6239d5bf2ca272c03242d6e4a81b40acbef30de28ef67c1c915d3a4a6871d"
+    },
+    {
+      "id": "hotjar",
+      "pattern": "Privacy link",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "879058786b4956bb0b16c65abdefa5708052ea2480ff3e0ae2774503d9630d58"
+    },
+    {
+      "id": "hotjar",
+      "pattern": "Consent placeholder",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "116bdf99030ad9f8515c7a7607a582b4a26e780c892e0ddc5304a3a45760328f"
+    },
+    {
+      "id": "hotjar",
+      "pattern": "Other replay service",
+      "expected": false,
+      "environment": "resource timing",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "155bc77713d44f58ed5ff22d8fd6adbdc1b8c4a556d069357a95a851c6511347"
+    },
+    {
+      "id": "wordpress",
+      "pattern": "Generator metadata",
+      "expected": true,
+      "environment": "markup",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "bc50879a86c5fe381817ac76d5a510bf91f9c0b60623d21a2798f48667323bc1"
+    },
+    {
+      "id": "wordpress",
+      "pattern": "Block library stylesheet",
+      "expected": true,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "2945d774cfd0450b73afb810592931fe5deb492e398a36566d600e046bd905b5"
+    },
+    {
+      "id": "wordpress",
+      "pattern": "Theme and body classes",
+      "expected": true,
+      "environment": "resource timing",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "0df4438b412dd6c3e5687fdeead1f72f7e783d5ab8f294d66288ea6edb4bac2d"
+    },
+    {
+      "id": "wordpress",
+      "pattern": "External blog link",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "dabfac482806ac15a8ff47bcfdf6334eff4ac65613d33d73e2a42572e979665f"
+    },
+    {
+      "id": "wordpress",
+      "pattern": "Drupal generator",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Drupal"
+      ],
+      "signature": "89d234495917c599bf889dca213aab923051cba2cf9d121a861856c2386f20e1"
+    },
+    {
+      "id": "wordpress",
+      "pattern": "Imported image only",
+      "expected": false,
+      "environment": "markup",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [],
+      "signature": "5873c6c768de46140220de06ddce77309a72c6d5c66df9c68e4008e31fcb586c"
+    },
+    {
+      "id": "rxjs",
+      "pattern": "rxjs (timer, switchMap, takeUntil)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "1736ee94a6f9cadc8898da582d71e523ed8155ef52df0c4915f994dec82062d1"
+    },
+    {
+      "id": "rxjs",
+      "pattern": "rxjs/ajax (ajax)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "b8cefd9a72a8a1fa980766de7a84793d0fbbcd8972070f9b45c82fbf13040d45"
+    },
+    {
+      "id": "rxjs",
+      "pattern": "rxjs (ReplaySubject, shareReplay)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "10e3faa864b8bbb3504ce80329d002f2cff3be602f7f4c631168f68c796370ba"
+    },
+    {
+      "id": "rxjs",
+      "pattern": "eventemitter3 (EventEmitter)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "eventemitter3"
+      ],
+      "signature": "616d9328e71a6988117a5eeafda79f66effe9742465a5000a5065d6c9350092b"
+    },
+    {
+      "id": "rxjs",
+      "pattern": "mobx (observable, reaction)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "MobX"
+      ],
+      "signature": "1ac9283c1a2c9af052185d88693e0881e4464aca64a0a08c0c7efa9918aa77ef"
+    },
+    {
+      "id": "rxjs",
+      "pattern": "svelte/store (writable, derived)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "Svelte"
+      ],
+      "signature": "150fc0e4c62d6ef6341f2ad567e990c61ffe97860caebc0d2963c8d0939d5603"
+    },
+    {
+      "id": "effect",
+      "pattern": "effect/Stream (fromIterable, map, runCollect)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "50d67bb9b9ed22845c2cef4d2b6cf1799ef76e9a4b0028a7f27be1a0669a1e36"
+    },
+    {
+      "id": "effect",
+      "pattern": "effect/Effect (tryPromise, retry, timeout)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "382cfcc9e753c26c93624591488412008a345bcdce91f80a9eac126be344f93e"
+    },
+    {
+      "id": "effect",
+      "pattern": "effect/HashMap (empty, set, get)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [],
+      "signature": "ec671a221a31f124d8fb7601b5b821f71896ec57043d546f913d778d9f6412f4"
+    },
+    {
+      "id": "effect",
+      "pattern": "rxjs (from, map, lastValueFrom)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "RxJS"
+      ],
+      "signature": "ef074d9e3695a59853514a33491d7fa392c9bd612166fd853ba68a92e726e1f3"
+    },
+    {
+      "id": "effect",
+      "pattern": "ky (default as ky)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "ky"
+      ],
+      "signature": "5e4dc92e1dc816fe2c8c5165e162e5439c1c5bdd7fb0ce4a175e355e3e0872cd"
+    },
+    {
+      "id": "effect",
+      "pattern": "immer (enableMapSet, produce)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "immer"
+      ],
+      "signature": "b4095b1f8fd1727bf313e5dc11480dd184baaf523e800f812f8027fe59eb2a6d"
+    },
+    {
+      "id": "zustand",
+      "pattern": "zustand/react (useStore)",
+      "expected": true,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [
+        "React"
+      ],
+      "signature": "71e06d4fdedc389bdf81e9c55e715f6bddce7d49364b400d563adae3b645ee36"
+    },
+    {
+      "id": "zustand",
+      "pattern": "zustand/middleware (devtools)",
+      "expected": true,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": "unmatched",
+      "other": [],
+      "signature": "5b8f8c552eb2b56bb2dbf206e4ce1633167c2399bcae76d3e6dbed177d2a9055"
+    },
+    {
+      "id": "zustand",
+      "pattern": "zustand/traditional (createWithEqualityFn)",
+      "expected": true,
+      "environment": "bundle",
+      "level": "Confirmed match",
+      "matched": true,
+      "issue": null,
+      "other": [
+        "React"
+      ],
+      "signature": "6e59bff4ea4ef226faea54ba5dda17385b990757cce0c00c1898a9c3ae72e31c"
+    },
+    {
+      "id": "zustand",
+      "pattern": "react-redux (useStore, useSelector)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "React",
+        "react-redux"
+      ],
+      "signature": "c6790c4b289bf2722256781168459a1e097f693f0b5b9bcfd11ca1e1920ae387"
+    },
+    {
+      "id": "zustand",
+      "pattern": "@reduxjs/toolkit (configureStore)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "redux",
+        "Toolkit"
+      ],
+      "signature": "bf9575a486b9866c66f64abad03a3af1a5eb590f24b2efc38f359d3df54515a4"
+    },
+    {
+      "id": "zustand",
+      "pattern": "jotai/vanilla (createStore)",
+      "expected": false,
+      "environment": "bundle",
+      "level": null,
+      "matched": false,
+      "issue": null,
+      "other": [
+        "jotai"
+      ],
+      "signature": "bd6257f55645af85f90174199067a078f1d1dac32a40e586c0ce84e08041ac19"
+    }
+  ]
+}

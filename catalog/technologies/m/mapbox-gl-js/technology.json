@@ -1,0 +1,12 @@
+{
+  "name": "Mapbox GL JS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps",
+    "visualization"
+  ],
+  "description": "Interactive vector maps rendered with WebGL.",
+  "website": "https://docs.mapbox.com/mapbox-gl-js/"
+}

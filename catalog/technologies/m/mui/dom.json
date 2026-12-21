@@ -1,0 +1,8 @@
+[
+  {
+    "key": "muiPage0",
+    "selector": ".MuiButtonBase-root,.MuiTypography-root,.MuiContainer-root,.MuiAppBar-root,.MuiTextField-root,.MuiPaper-root",
+    "weight": 3,
+    "reason": "Material UI component root class."
+  }
+]

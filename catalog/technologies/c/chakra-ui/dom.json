@@ -1,0 +1,8 @@
+[
+  {
+    "key": "chakrauiPage0",
+    "selector": ".chakra-button,.chakra-stack,.chakra-container,.chakra-input,.chakra-heading,.chakra-menu__trigger",
+    "weight": 3,
+    "reason": "Chakra UI component class."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "zod",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "zod"
+}

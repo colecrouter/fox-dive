@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "effect",
+      "name": "effect",
+      "version": "4.2.1",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/effect/-/effect-4.2.1.tgz",
+      "integrity": "sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "effect",
+      "name": "effect",
+      "version": "4.1.7",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/effect/-/effect-4.1.7.tgz",
+      "integrity": "sha512-8QUe2XO3auHF5r7+bfIDWxyXlLA0sso4Sia1QYP+vrYA7qb3sq1u2eJmhyXGmKc8yZ+TY2SNxPozeMdyKmWing=="
+    }
+  ]
+}

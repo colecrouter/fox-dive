@@ -1,0 +1,13 @@
+# Tailwind CSS
+
+Reviewed [publisher site](https://tailwindcss.com/) and [reference](https://tailwindcss.com/docs/installation/play-cdn) on 2026-12-20. Fixtures are original examples of the relevant markup.
+
+Production CSS bundles can lack browser compilation signals. UnoCSS and other tools can reproduce utility classes.
+
+Icon candidate from the publisher's HTML is [here](https://tailwindcss.com/favicons/apple-touch-icon.png?v=4). No asset copied or rights assumed.
+
+## Development review, 2026-12-20 22:37:50 UTC
+
+Started at 3/6 positives and 0/4 false positives. All three misses have ambiguous attribution. Group hover, responsive grids and named peer variants survive copying and utility-compatible engines can interpret similar markup. Keep these as abstentions. Compiled CSS can supply stronger evidence. Compare [3.4.17 defaults](https://github.com/tailwindlabs/tailwindcss/blob/v3.4.17/src/corePlugins.js) and [4.1.0 utilities](https://github.com/tailwindlabs/tailwindcss/blob/v4.1.0/packages/tailwindcss/src/utilities.ts) with [Windi CSS 3.5.6](https://cdn.jsdelivr.net/npm/windicss@3.5.6/lib/index.js). Windi shares ring names, so require corroboration from border spacing or inset rings. Reduced declaration examples exercise readable CSS only. The [2.2.19 build](https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css) also has ring variables and can be missed. Partial builds, inaccessible sheets, custom prefixes and declarations present only in @property registrations can evade the collector.
+
+One iteration reached 5/8 and 0/7 false positives at 22:39:40 UTC. Both gains were authored CSS regressions. No original class-only misses recovered. Further attribution needs evidence of stylesheet origin or compiler output absent from these inputs. Focused fixtures passed with no secondary findings. The declaration checks activate the shared bounded CSS walk.

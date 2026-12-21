@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<span class=\"katex\"><span class=\"katex-mathml\"></span><span class=\"katex-html\"></span></span>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex-swap.css\">",
+    "<link rel=\"stylesheet\" href=\"/styles/katex-swap.css\"><script>const text = katex.renderToString(\"a\")</script>"
+  ],
+  "negative": [
+    "<span class=\"katex\"><span class=\"katex-html\"></span></span>",
+    "<p>KaTeX</p>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/katex@0.19.1/examples/demo.js\"></script>",
+    "<script>// katex.render(x, node)</script>",
+    "<link rel=\"stylesheet\" href=\"/styles/katex-swap.css\">",
+    "<link rel=\"stylesheet\" href=\"//cdn.jsdelivr.net.example/npm/katex/dist/katex-swap.css\"><script>// katex.render(x, node)</script>"
+  ]
+}

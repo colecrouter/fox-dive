@@ -1,0 +1,10 @@
+{
+  "name": "localforage",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "storage"
+  ],
+  "package": "localforage"
+}

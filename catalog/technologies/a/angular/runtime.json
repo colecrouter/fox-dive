@@ -1,0 +1,12 @@
+[
+  {
+    "key": "angularContext",
+    "weight": 2,
+    "reason": "Angular context binding.",
+    "runtime": {
+      "element": [
+        "__ngContext__"
+      ]
+    }
+  }
+]

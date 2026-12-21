@@ -1,0 +1,11 @@
+{
+  "name": "Stripe",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Online payment and checkout components.",
+  "website": "https://stripe.com"
+}

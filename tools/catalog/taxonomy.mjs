@@ -1,0 +1,14 @@
+import schema from "../../catalog/schemas/technology.schema.json" with { type: "json" };
+export const layers = schema.properties.layers.items.enum;
+
+// A check can be collected in multiple ways. The paths describe possibilities,
+// not proof that every source was observed during this scan.
+export function channelsFor(c) {
+	const channels = [];
+	if (c.selector || c.probe) channels.push("dom");
+	if (c.customPropertyPrefix) channels.push("css");
+	if (c.package || c.contains || (c.hosts && c.tag !== "request")) channels.push("resources");
+	if (c.package || c.tag === "request") channels.push("timing");
+	if (c.runtime) channels.push("runtime");
+	return channels;
+}

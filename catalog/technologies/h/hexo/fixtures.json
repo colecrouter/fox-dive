@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Hexo 8.1.2\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Hexoish 3\"><meta name=\"description\" content=\"Hexo 8.1.2\">",
+    "<p>Hexo</p>"
+  ]
+}

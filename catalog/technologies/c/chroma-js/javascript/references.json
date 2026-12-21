@@ -1,0 +1,6 @@
+{
+  "package": "chroma-js",
+  "exports": [
+    "default"
+  ]
+}

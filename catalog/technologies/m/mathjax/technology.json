@@ -1,0 +1,14 @@
+{
+  "name": "MathJax",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "rendering",
+    "math"
+  ],
+  "description": "Typesets mathematical expressions using browser or server rendering.",
+  "website": "https://www.mathjax.org/"
+}

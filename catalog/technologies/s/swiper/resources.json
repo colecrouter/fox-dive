@@ -1,0 +1,39 @@
+[
+  {
+    "key": "swiperDistribution",
+    "package": "swiper",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "swiper-bundle.min.js",
+      "swiper-bundle.js",
+      "swiper.min.js",
+      "swiper.js",
+      "swiper.mjs",
+      "swiper.min.mjs",
+      "swiper-bundle.mjs",
+      "swiper-bundle.min.mjs",
+      "swiper-element.js",
+      "swiper-element.min.js",
+      "swiper-element.mjs",
+      "swiper-element.min.mjs",
+      "swiper-element-bundle.js",
+      "swiper-element-bundle.min.js",
+      "swiper-element-bundle.mjs",
+      "swiper-element-bundle.min.mjs",
+      "swiper-bundle.min.css",
+      "swiper.css",
+      "swiper.min.css",
+      "swiper-bundle.css"
+    ],
+    "weight": 3,
+    "direct": true,
+    "reason": "Swiper distribution asset referenced or observed on a package CDN."
+  }
+]

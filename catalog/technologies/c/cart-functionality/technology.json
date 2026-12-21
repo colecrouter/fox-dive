@@ -1,0 +1,9 @@
+{
+  "name": "Cart Functionality",
+  "layers": [
+    "document"
+  ],
+  "functions": [
+    "commerce"
+  ]
+}

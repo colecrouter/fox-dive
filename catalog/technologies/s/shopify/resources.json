@@ -1,0 +1,17 @@
+[
+  {
+    "key": "shopifyCDN",
+    "hosts": [
+      "cdn.shopify.com"
+    ],
+    "tag": "resource",
+    "weight": 1,
+    "reason": "Shopify CDN resource."
+  },
+  {
+    "key": "shopifyAssets",
+    "contains": "/cdn/shop/",
+    "weight": 1,
+    "reason": "Storefront asset path."
+  }
+]

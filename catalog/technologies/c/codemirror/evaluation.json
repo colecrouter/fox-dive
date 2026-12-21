@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed editor loader",
+    "source": "Synthetic Resource Timing using @codemirror/view distribution paths",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@codemirror/view@6.44.3/dist/index.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated CDN mirror",
+    "source": "Synthetic Resource Timing using @codemirror/view distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example/npm/@codemirror/view@6.44.3/dist/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "data fetch",
+    "source": "Synthetic Resource Timing using @codemirror/view distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@codemirror/view@6.44.3/dist/index.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "unlisted example",
+    "source": "Synthetic Resource Timing using @codemirror/view distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@codemirror/view@6.44.3/demo.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

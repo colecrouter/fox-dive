@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "removed unpkg script",
+    "source": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/swiper@14.5.0/swiper-bundle.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "source": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "similar package",
+    "source": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/swiper-demo@14.5.0/swiper-bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "misleading query",
+    "source": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/demo.js?next=/swiper-bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "host suffix",
+    "source": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example/npm/swiper@14.5.0/swiper-bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed editor loader",
+    "source": "Synthetic Resource Timing using quill distribution paths",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated CDN mirror",
+    "source": "Synthetic Resource Timing using quill distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example/npm/quill@2.0.3/dist/quill.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "data fetch",
+    "source": "Synthetic Resource Timing using quill distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "unlisted example",
+    "source": "Synthetic Resource Timing using quill distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/quill@2.0.3/demo.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

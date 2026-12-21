@@ -1,0 +1,11 @@
+{
+  "name": "uuid",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "identifiers"
+  ],
+  "package": "uuid"
+}

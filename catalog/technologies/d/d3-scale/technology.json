@@ -1,0 +1,12 @@
+{
+  "name": "d3-scale",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "visualization"
+  ],
+  "package": "d3-scale",
+  "componentOf": "d3-array"
+}

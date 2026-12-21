@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "solid-js",
+      "name": "solid-js",
+      "version": "2.0.5",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/solid-js/-/solid-js-2.0.5.tgz",
+      "integrity": "sha512-NCckQA6aM+SJQqRJr8Cnb6l7xqKrwW1srq6Ebz09LH7cOFlj8lUxY9UmrnMjjzlPW2Ylq+hyyp+0f2hHyfN8lA=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "solid-js",
+      "name": "solid-js",
+      "version": "2.0.4",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/solid-js/-/solid-js-2.0.4.tgz",
+      "integrity": "sha512-RaBVDtzYGgQEAcMa9QgyT8UdzOayFgXJ1w1/f8vz7aoeF5tQDZwrHLfM1PDTIuprb8RdMWFGZwwyKCXtXEUX0w=="
+    }
+  ]
+}

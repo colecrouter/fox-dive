@@ -1,0 +1,6 @@
+{
+  "package": "markdown-it",
+  "exports": [
+    "default"
+  ]
+}

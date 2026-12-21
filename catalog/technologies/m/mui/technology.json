@@ -1,0 +1,12 @@
+{
+  "name": "Material UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Material Design component library for React.",
+  "website": "https://mui.com/"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Vuetify",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Material Design components for Vue.",
+  "website": "https://vuetifyjs.com/"
+}

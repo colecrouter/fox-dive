@@ -1,0 +1,11 @@
+{
+  "name": "classnames",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "package": "classnames"
+}

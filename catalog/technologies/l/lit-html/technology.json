@@ -1,0 +1,14 @@
+{
+  "name": "lit-html",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "ui",
+    "rendering",
+    "components"
+  ],
+  "package": "lit-html",
+  "componentOf": "lit"
+}

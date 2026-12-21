@@ -1,0 +1,17 @@
+[
+  {
+    "pattern": "alternate directive prefix",
+    "expected": true,
+    "package": "alpinejs",
+    "html": "<section a-data=\"{ open: false }\"><button a-on:click=\"open = true\">Show</button><output a-bind:class=\"open && 'active'\"></output></section>",
+    "entry": "import Alpine from 'alpinejs';Alpine.prefix('a-');Alpine.start()",
+    "ready": "output.active",
+    "click": "button"
+  },
+  {
+    "pattern": "similar markup",
+    "expected": false,
+    "html": "<section v-scope><output v-text=\"open\"></output></section>",
+    "ready": "#root"
+  }
+]

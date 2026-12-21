@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "mobx",
+      "name": "mobx",
+      "version": "7.1.8",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/mobx/-/mobx-7.1.8.tgz",
+      "integrity": "sha512-jKBLu8+6ok7eNuN4mmUT29VsSUnAsK+vNPzXF8uJ1qmlaiUGTgHo2CFGfRoNUsDhq5ctKVZhV0R3S7elrEDZww=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "mobx",
+      "name": "mobx",
+      "version": "7.0.6",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/mobx/-/mobx-7.0.6.tgz",
+      "integrity": "sha512-VJwjVS5K/rojqPSOoDYlXaYl38Lj+gDfLOFeJ/3Pbdh5ITbAO4ks9RgL0TeRI0bydRZ7b/7WrtPPb9Onuj/pcA=="
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "big.js",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "math"
+  ],
+  "package": "big.js"
+}

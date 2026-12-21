@@ -1,0 +1,11 @@
+{
+  "name": "msgpackr",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "serialization"
+  ],
+  "package": "msgpackr"
+}

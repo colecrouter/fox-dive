@@ -1,0 +1,28 @@
+[
+  {
+    "pattern": "locked build transcript",
+    "expected": true,
+    "package": "ace-builds",
+    "html": "<section id=\"script\" style=\"width:520px;height:180px\"></section>",
+    "entry": "import ace from 'ace-builds/src-min-noconflict/ace.js';const e=ace.edit('script',{readOnly:true,showGutter:false,wrap:true});e.setValue(\"Build started\\nJob completed\",-1)",
+    "ready": "#script .ace_line:has-text(\"Job completed\")"
+  },
+  {
+    "pattern": "interactive dark script template",
+    "expected": true,
+    "package": "ace-builds",
+    "html": "<button>New file</button><section id=\"script\" style=\"width:520px;height:180px\"></section>",
+    "entry": "import ace from 'ace-builds/src-noconflict/ace.js';import 'ace-builds/src-noconflict/theme-monokai.js';root.querySelector('button').onclick=()=>{const e=ace.edit('script');e.setTheme('ace/theme/monokai');e.session.insert({row:0,column:0},'print(42)')}",
+    "ready": "#script.ace-monokai .ace_line:has-text(\"print\")",
+    "click": "button"
+  },
+  {
+    "pattern": "validation query transaction",
+    "expected": false,
+    "package": "@codemirror/view",
+    "html": "<button>Apply</button><section id=\"script\" style=\"width:520px;height:180px\"></section>",
+    "entry": "import {EditorView,lineNumbers} from '@codemirror/view';const v=new EditorView({parent:document.querySelector('#script'),doc:'SELECT id',extensions:[lineNumbers()]});root.querySelector('button').onclick=()=>v.dispatch({changes:{from:9,insert:' FROM orders'}})",
+    "ready": "#script .cm-line:has-text(\"FROM orders\")",
+    "click": "button"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "key": "mathjaxMarkup",
+    "selector": "mjx-container[jax=\"CHTML\"] > mjx-math, mjx-container[jax=\"SVG\"] > svg",
+    "weight": 3,
+    "reason": "MathJax output container paired with its HTML or SVG renderer.",
+    "direct": true
+  }
+]

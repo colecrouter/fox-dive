@@ -1,0 +1,39 @@
+[
+  {
+    "key": "codemirrorDistribution",
+    "package": "@codemirror/view",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/index.js"
+    ],
+    "weight": 3,
+    "direct": true,
+    "reason": "CodeMirror distribution file referenced or observed on a package CDN (@codemirror/view)."
+  },
+  {
+    "key": "codemirrorPackage",
+    "package": "codemirror",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "lib/codemirror.js",
+      "lib/codemirror.css",
+      "dist/index.js"
+    ],
+    "weight": 3,
+    "direct": true,
+    "reason": "CodeMirror distribution file referenced or observed on a package CDN (codemirror)."
+  }
+]

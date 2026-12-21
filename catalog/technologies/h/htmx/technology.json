@@ -1,0 +1,12 @@
+{
+  "name": "htmx",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Adds server-driven interactions through HTML attributes.",
+  "website": "https://htmx.org/"
+}

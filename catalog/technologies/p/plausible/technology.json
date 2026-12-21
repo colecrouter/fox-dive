@@ -1,0 +1,11 @@
+{
+  "name": "Plausible Analytics",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Privacy-focused website analytics.",
+  "website": "https://plausible.io"
+}

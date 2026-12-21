@@ -1,5 +1,5 @@
-import { discover } from "../browser/discover.mjs";
-import { plan } from "../technologies/generated.mjs";
+import { discover } from "@fox-dive/browser/discover";
+import { plan } from "@fox-dive/technologies/generated";
 export function snapshot(window, config = plan) {
 	return discover(config, window.document, window.location, {
 		getEntriesByType: () => [],

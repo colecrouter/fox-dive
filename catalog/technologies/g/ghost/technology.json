@@ -1,0 +1,12 @@
+{
+  "name": "Ghost",
+  "layers": [
+    "content",
+    "server"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Publishing platform for newsletters and membership sites.",
+  "website": "https://ghost.org"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Judge.me",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "reviews"
+  ]
+}

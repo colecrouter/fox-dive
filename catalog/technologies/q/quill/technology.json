@@ -1,0 +1,11 @@
+{
+  "name": "Quill",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "editor"
+  ],
+  "description": "Rich text editor with a document model and configurable toolbar.",
+  "website": "https://quilljs.com/"
+}

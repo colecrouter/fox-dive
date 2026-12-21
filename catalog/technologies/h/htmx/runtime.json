@@ -1,0 +1,12 @@
+[
+  {
+    "key": "htmxMount",
+    "weight": 3,
+    "reason": "Internal htmx state on a processed node.",
+    "runtime": {
+      "element": [
+        "htmx-internal-data"
+      ]
+    }
+  }
+]

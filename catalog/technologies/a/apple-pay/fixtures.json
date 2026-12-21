@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js\"></script>",
+    "<script src=\"https://applepay.cdn-apple.com/jsapi/1.3.8/apple-pay-sdk.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://applepay.cdn-apple.com.invalid/jsapi/1.latest/apple-pay-sdk.js\"></script>",
+    "<script src=\"https://applepay.cdn-apple.com/other.js?path=/jsapi/1.latest/apple-pay-sdk.js\"></script>",
+    "<link rel=\"preload\" href=\"https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js\">",
+    "<script src=\"https://www.paypal.com/sdk/js?components=applepay\"></script>"
+  ]
+}

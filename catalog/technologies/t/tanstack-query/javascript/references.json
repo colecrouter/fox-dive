@@ -1,0 +1,6 @@
+{
+  "package": "@tanstack/query-core",
+  "exports": [
+    "QueryClient"
+  ]
+}

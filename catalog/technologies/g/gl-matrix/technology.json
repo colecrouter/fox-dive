@@ -1,0 +1,11 @@
+{
+  "name": "gl-matrix",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "math"
+  ],
+  "package": "gl-matrix"
+}

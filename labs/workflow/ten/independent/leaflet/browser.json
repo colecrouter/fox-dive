@@ -1,0 +1,31 @@
+[
+  {
+    "pattern": "indoor floor boundary",
+    "expected": true,
+    "package": "leaflet",
+    "html": "<div id=\"zone\" style=\"width:460px;height:300px\"></div>",
+    "entry": "import L from 'leaflet';const m=L.map('zone',{crs:L.CRS.Simple,attributionControl:false,zoomControl:false}).setView([25,25],1);L.rectangle([[5,5],[45,45]]).addTo(m)",
+    "ready": "#zone svg path[d]",
+    "stylesheet": {
+      "file": "dist/leaflet.css"
+    }
+  },
+  {
+    "pattern": "station details on demand",
+    "expected": true,
+    "package": "leaflet",
+    "html": "<button>Locate</button><div id=\"zone\" style=\"width:460px;height:300px\"></div>",
+    "entry": "import {map,popup} from 'leaflet';const m=map('zone').setView([51,1],8);root.querySelector('button').onclick=()=>popup().setLatLng(m.getCenter()).setContent('Station 7').openOn(m)",
+    "ready": "#zone .leaflet-popup-content:has-text(\"Station 7\")",
+    "click": "button",
+    "stylesheet": {
+      "file": "dist/leaflet.css"
+    }
+  },
+  {
+    "pattern": "static trail overview",
+    "html": "<div id=\"zone\" style=\"width:460px;height:300px\"><svg viewBox=\"0 0 460 300\"><path d=\"M20 40L80 90L210 40\" stroke=\"green\"/></svg><button aria-label=\"Zoom in\">+</button></div>",
+    "ready": "#zone svg path[d]",
+    "expected": false
+  }
+]

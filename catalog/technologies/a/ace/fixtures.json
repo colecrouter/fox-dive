@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<div class=\"ace_editor\"><div class=\"ace_scroller\"><div class=\"ace_content\"></div></div></div>",
+    "<script src=\"https://unpkg.com/ace-builds@1.45.2/src/ace.js\"></script>",
+    "<script src=\"/ace-builds/src-min-noconflict/ace.js\"></script>"
+  ],
+  "negative": [
+    "<div class=\"ace_editor\"><div class=\"ace_content\"></div></div>",
+    "<p>Ace</p>",
+    "<pre class=\"ace_editor\"><span class=\"ace_line\">x</span></pre>",
+    "<script>// Example: ace.edit('sample')</script>",
+    "<script src=\"https://unpkg.com/ace-builds-demo@1/src/ace.js\"></script>",
+    "<script src=\"/track?asset=/ace-builds@1.45.2/src/ace.js\"></script>"
+  ]
+}

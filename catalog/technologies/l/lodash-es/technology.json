@@ -1,0 +1,11 @@
+{
+  "name": "lodash-es",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "utilities"
+  ],
+  "package": "lodash-es"
+}

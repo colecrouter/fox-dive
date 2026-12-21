@@ -1,0 +1,6 @@
+{
+  "package": "rxjs",
+  "exports": [
+    "of"
+  ]
+}

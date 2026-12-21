@@ -1,0 +1,14 @@
+{
+  "name": "Sentry",
+  "layers": [
+    "client",
+    "integration"
+  ],
+  "functions": [
+    "monitoring",
+    "error-tracking"
+  ],
+  "package": "@sentry/browser",
+  "website": "https://sentry.io/",
+  "description": "Application monitoring and error tracking. SDK or loader evidence does not establish active event reporting."
+}

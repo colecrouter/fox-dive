@@ -1,0 +1,11 @@
+{
+  "name": "numeral",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "formatting"
+  ],
+  "package": "numeral"
+}

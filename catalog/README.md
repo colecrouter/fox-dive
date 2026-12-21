@@ -1,32 +1,76 @@
-# Fox Dive experimental catalog
+# Technology catalog
 
-Load catalog/unpacked from the Extensions page in Chromium with Developer mode enabled. Alternatively extract fox-dive-100.zip and load that directory. The compact build remains in extension/unpacked. Both use [the same acquisition and privacy model](../extension/README.md). The expanded build has the same name and icon. Disable the compact build when comparing them by hand.
+An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, for example [sveltekit](technologies/s/sveltekit/). The [schemas](schemas/) define the accepted data. Source discovery happens in [source.mjs](../tools/catalog/source.mjs).
 
-## Organization
+| Entry file | Meaning |
+| --- | --- |
+| technology.json | Required name, layers and functions. Optional description, HTTPS website, local icon filename, display label, npm package and structural reason |
+| dom.json | Array of CSS selector and document probe checks |
+| resources.json | Declared asset URLs or passive timing entries |
+| runtime.json | Live window and element binding checks |
+| css.json | Declared custom property checks |
+| detection.json | Optional review threshold, kind and relationships by ID |
+| javascript/ | [Structural modules](../docs/structural.md), [reference configuration, generated locks and reviewed fingerprints](../docs/fingerprints.md) |
+| fixtures.json | Positive and negative arrays of HTML strings or boolean signal maps for page checks |
+| notes.md | Research sources, caveats and examples |
 
-[Definitions](definitions.mjs) attach exceptions to the existing 100 API fixtures. [Compilation](compile.mjs) pools reference hashes, rejects ambiguous owners, builds helper and sibling references, and excludes evidence found in training builds without the target. [Registry](registry.json) records the decision inputs. The index uses two distinct hashes per package. The package definitions describe the semantic and page checks, which are still implemented in Rust and extension code. No user-supplied rule code is evaluated.
+Each page source accepts either a flat file or a directory with rules.json. Having both is invalid. [Plausible](technologies/p/plausible/resources.json) shows a hostname with a path prefix. [SvelteKit](technologies/s/sveltekit/) combines resources, DOM and an implication. [RxJS](technologies/r/rxjs/javascript/) combines structural and reference detection.
 
-Specific evidence stays separate from family matches and runtime hints. Lodash evidence produces a family label because standalone methods and lodash-es share code. Core-js has a shared pool with core-js-pure. BugSnag and Motion can expose their underlying runtime. The 100 targets have different levels of coverage. Six lack two exact package hashes (lodash-es, lit, @bugsnag/js, redux-thunk, lit-element and motion). A fingerprint match establishes a threshold, not package authorship.
+## Layers, functions and evidence
 
-The [GPL community Wappalyzer fork](https://github.com/enthec/webappanalyzer/blob/main/src/technologies/s.json) informed the separation of DOM signals and implied relationships. The implementation uses independently written checks. A hash-like scoped class alone is a review hint. A resource with /_app/immutable/ in its path or SvelteKit generator metadata confirms a SvelteKit match and implies Svelte. Custom paths, missing CSS and non-default class hashes can hide clues. The Svelte effect check combines diagnostic strings with property evidence extracted by Oxc. It does not execute effects or prove a major version.
+Each entry declares one or more layers and one or more functions in [technology.json](schemas/technology.schema.json). Order carries no priority. Layers describe where a technology can participate. Functions describe its purpose. A technology can support multiple deployment modes even when a scan observes only one signal.
 
-## Evaluation
+| Layer | Scope |
+| --- | --- |
+| client | Code or styles used in the browser |
+| server | Server applications and rendering |
+| network | Edge services and asset delivery |
+| infrastructure | Hosting and deployment platforms |
+| integration | Embedded services and external products |
+| build | Compilation, generation and other build steps |
+| content | Content management and commerce backends |
+| document | Document conventions, metadata and browser hints |
 
-Run the [100-package prerequisites](../hundred/README.md) first. From the root, use the locked inputs and Node 24.
+The schema defines the controlled layer list. Function tags are reusable lowercase slugs and the compiler inventories them automatically. Use an existing term when it fits. [Shopify](technologies/s/shopify/technology.json) spans content and infrastructure. [Open Graph](technologies/o/open-graph/technology.json) describes metadata and social sharing. Its implementation kind controls separate presentation. Accessibility can be a function on document features. Detecting such a feature would not establish compliance.
 
-```sh
-for dir in catalog/inputs catalog/kit catalog/holdout; do
-  npm ci --prefix "$dir" --ignore-scripts --legacy-peer-deps --no-audit --no-fund
-done
-mkdir -p generated/catalog
-npm run catalog
-npm run test:extension
-```
+Run `npm run catalog -- astro` for an entry's tags, relationships, checks and available evidence channels. [markdown-it](technologies/m/markdown-it/technology.json) can render Markdown at build time, on the server or in the browser. Its current detector observes JavaScript fingerprints. Attribution from server-rendered HTML is still an open research question. A rendering tag alone contributes no evidence.
 
-[Results](results.json) compare exact package predictions against the earlier hybrid policy over 620 existing cases. External projects informed rule changes. Missing source-map labels do not establish false positives. Family and runtime outputs are recorded separately. The historical score uses cached JavaScript features with the original four structural checks. DOM and the new Svelte diagnostic check are tested separately, outside these totals.
+### Relationship graph
 
-[Holdout](holdout.json) uses a third direct release per package with the same test export, esbuild and Terser. Versions are locked and distinct from the two benchmark versions. This tests version and toolchain variation, not new application behavior. Its reference labels use esbuild output metadata before Terser. Both policies predict JSZip on the localforage example. Neither fixes that ambiguity. The comparison covers exact hits and excludes broader labels.
+The compiler exposes outgoing edges on each technology as `relationships` keyed by type, with arrays of target IDs. Targets must exist. Inference and prerequisites cannot form cycles. Optional compatibility can be reciprocal.
 
-The page tests use prerendered Kit HTML with no JS input, isolated markup controls and 132 release fixtures without database hashes. The Chromium test loads a production-built Kit application and checks popup findings and evidence. It uses local scripts and the temporary activeTab permission. Browser acquisition includes modulepreload links observed in Resource Timing. These resources can be prefetched without execution.
+| Declaration | File | Effect |
+| --- | --- | --- |
+| implies | detection.json | A strong page match adds a probable finding for the target |
+| requires | detection.json | A page finding depends on strong evidence for every target |
+| excludes | detection.json | A strong target suppresses the conflicting page rule |
+| componentOf | technology.json | One parent groups related findings after scoring |
+| integratesWith | technology.json | Lists optional integrations without changing scores |
 
-See [framework and storefront tests](../frameworks/README.md) for the shared page rules and the STM Tuned coverage checklist.
+[Astro](technologies/a/astro/technology.json) can integrate with several renderers. Each needs its own evidence. [SvelteKit](technologies/s/sveltekit/detection.json) implies Svelte. Only the existing scoring relationships influence detection.
+
+## Page scoring
+
+Each check has a globally unique alphanumeric key beginning with a lowercase letter, a reason and a weight of 1, 2 or 3. Identical shared probes may reuse a key across entries. A key scores once per technology. A weight 3 check with direct set to true confirms a match. Other checks totaling at least 3 yield Probable. A review threshold of 1 or 2 exposes weaker evidence. Implementation entries report Observed. Avoid counting multiple views of the same resource as independent clues.
+
+Requires waits for strong findings, excludes suppresses conflicting candidates, and implies adds probable evidence for related entries. Existing bundle findings retain their file evidence. See the [scorer](../packages/engine/rules.mjs) and [evidence reference](../docs/evidence.md).
+
+For checks, review and commands see [Contributing](../CONTRIBUTING.md).
+
+[Evaluation examples](schemas/evaluation.schema.json) live in evaluation.json. They support HTML plus timing entries or a minified bundle recipe. See [focused evaluation](../docs/evaluation.md). Production checks run page examples and validate recipe syntax. Bundle execution requires the optional training dependencies.
+
+## Development evidence
+
+Optional [research.json](schemas/research.schema.json) records per-channel decisions and reasons. Optional [browser.json](schemas/browser.schema.json) describes trusted local application scenarios, including controls. Both live beside the technology's notes.md. Catalog loading validates their shape. Neither file ships in the detection plan. See [evaluation](../docs/evaluation.md#running-local-applications) for setup and the [Bootstrap scenarios](technologies/b/bootstrap/browser.json) for interaction and stylesheet examples.
+
+## Product names and component evidence
+
+The [product view](../packages/engine/products.mjs) groups findings after detection. Each entry defaults to its own product. A display label can expand an internal name such as Query to TanStack Query. The CLI retains raw findings for package-level analysis. Product evidence lists the original IDs, levels, reasons and script indexes.
+
+| Field in technology.json | Meaning | Example |
+| --- | --- | --- |
+| label | Public name for an existing detector | [VueUse](technologies/v/vueuse-core/technology.json) |
+| componentOf | ID of another entry that owns the shared display name and tags | [Floating UI DOM](technologies/f/floating-ui-dom/technology.json) |
+| productRuntimes | Explicit runtime package to product confidence mapping | [Motion](technologies/m/motion/technology.json) |
+
+A product reference resolves in one hop. A root ID identifies the group even if only an adapter matched. No root package is inferred. A runtime must already belong to the entry's reference configuration. Its strongest permitted product level is Probable. Shared utility evidence can stay Runtime only. Grouping keeps the strongest applicable level without adding votes. Package naming conventions and publisher scopes do not imply a product relationship.

@@ -1,0 +1,9 @@
+{
+  "package": "nanoid",
+  "exports": [
+    "nanoid"
+  ],
+  "references": [
+    "nanoid3"
+  ]
+}

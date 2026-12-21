@@ -1,0 +1,9 @@
+[
+  {
+    "key": "qwikContainer",
+    "selector": "[q\\:container][q\\:version]",
+    "weight": 3,
+    "direct": true,
+    "reason": "Qwik container and version on the same element."
+  }
+]

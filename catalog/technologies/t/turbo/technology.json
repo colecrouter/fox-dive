@@ -1,0 +1,12 @@
+{
+  "name": "Hotwire Turbo",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Enhances navigation and updates HTML fragments.",
+  "website": "https://turbo.hotwired.dev/"
+}

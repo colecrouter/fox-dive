@@ -1,0 +1,6 @@
+{
+  "package": "@preact/signals",
+  "exports": [
+    "signal"
+  ]
+}

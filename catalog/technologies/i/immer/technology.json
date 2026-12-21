@@ -1,0 +1,11 @@
+{
+  "name": "immer",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "immer"
+}

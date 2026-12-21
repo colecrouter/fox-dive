@@ -1,0 +1,11 @@
+{
+  "name": "Google Analytics",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Web traffic and audience analytics.",
+  "website": "https://marketingplatform.google.com/about/analytics/"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "priority",
+    "selector": "[fetchpriority=\"high\"],[fetchpriority=\"low\"]",
+    "weight": 3,
+    "reason": "Explicit resource fetch priority."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "Fathom Analytics",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Privacy-focused page and event analytics.",
+  "website": "https://usefathom.com"
+}

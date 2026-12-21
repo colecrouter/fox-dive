@@ -1,0 +1,12 @@
+{
+  "name": "d3-time",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "visualization"
+  ],
+  "package": "d3-time",
+  "componentOf": "d3-array"
+}

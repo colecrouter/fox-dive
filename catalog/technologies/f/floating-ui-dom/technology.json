@@ -1,0 +1,12 @@
+{
+  "name": "@floating-ui/dom",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "positioning"
+  ],
+  "package": "@floating-ui/dom",
+  "componentOf": "floating-ui-core"
+}

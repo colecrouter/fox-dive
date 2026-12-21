@@ -1,0 +1,9 @@
+[
+  {
+    "key": "tailwindcssPage2",
+    "selector": "style[type=\"text/tailwindcss\"]",
+    "weight": 3,
+    "reason": "Tailwind browser stylesheet.",
+    "direct": true
+  }
+]

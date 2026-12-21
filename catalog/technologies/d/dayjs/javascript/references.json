@@ -1,0 +1,6 @@
+{
+  "package": "dayjs",
+  "exports": [
+    "default"
+  ]
+}

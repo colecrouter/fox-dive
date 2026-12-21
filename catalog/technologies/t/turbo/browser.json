@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "stream update inside persistent element",
+    "expected": true,
+    "package": "@hotwired/turbo",
+    "html": "<div id=\"notice\" data-turbo-permanent></div>",
+    "entry": "import {renderStreamMessage} from '@hotwired/turbo';renderStreamMessage('<turbo-stream action=\"append\" target=\"notice\"><template><output>Saved</output></template></turbo-stream>')",
+    "ready": "#notice output"
+  },
+  {
+    "pattern": "similar markup",
+    "expected": false,
+    "html": "<div id=\"Turbo\" data-turbolinks-permanent></div>",
+    "ready": "#root"
+  }
+]

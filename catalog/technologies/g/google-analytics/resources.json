@@ -1,0 +1,13 @@
+[
+  {
+    "hosts": [
+      "www.google-analytics.com"
+    ],
+    "tag": "script",
+    "path": "/analytics.js",
+    "reason": "Google Analytics script on www.google-analytics.com at /analytics.js.",
+    "key": "svcGoogleAnalytics0",
+    "weight": 3,
+    "direct": true
+  }
+]

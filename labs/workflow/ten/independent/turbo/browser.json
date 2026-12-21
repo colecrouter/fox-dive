@@ -1,0 +1,41 @@
+[
+  {
+    "pattern": "Balance replacement stream",
+    "html": "<output id=\"balance\">0</output>",
+    "ready": "#balance:text-is(\"42\")",
+    "expected": true,
+    "entry": "import * as T from '@hotwired/turbo';T.renderStreamMessage('<turbo-stream action=\"update\" target=\"balance\"><template>42</template></turbo-stream>')",
+    "package": "@hotwired/turbo"
+  },
+  {
+    "pattern": "Opt in navigation for settings",
+    "html": "<a href=\"#prefs\" data-turbo=\"true\">Settings</a><article id=\"prefs\">Preferences</article>",
+    "ready": "article[data-linked]",
+    "expected": true,
+    "entry": "import * as T from '@hotwired/turbo';T.session.drive=false;if(T.session.elementIsNavigatable(root.querySelector('a')))root.querySelector('article').dataset.linked='yes'",
+    "package": "@hotwired/turbo"
+  },
+  {
+    "pattern": "Local disabled frame promotion",
+    "html": "<turbo-frame id=\"cart\" disabled>Order</turbo-frame>",
+    "ready": "turbo-frame:defined:not([disabled])",
+    "expected": true,
+    "entry": "import * as T from '@hotwired/turbo';customElements.whenDefined('turbo-frame').then(()=>{const cart=root.firstElementChild;if(cart instanceof T.FrameElement)cart.disabled=false})",
+    "package": "@hotwired/turbo"
+  },
+  {
+    "pattern": "Static server frame fallback",
+    "html": "<turbo-frame id=\"details\"><a href=\"#more\">More</a></turbo-frame><aside id=\"more\">More</aside>",
+    "ready": "aside:target",
+    "expected": false,
+    "click": "a"
+  },
+  {
+    "pattern": "Alternative boost links",
+    "html": "<nav hx-boost=\"true\"><a href=\"/news\">News</a></nav>",
+    "ready": "nav.ready",
+    "expected": false,
+    "entry": "import hx from 'htmx.org';hx.process(root);hx.addClass(root.firstElementChild,'ready')",
+    "package": "htmx.org"
+  }
+]

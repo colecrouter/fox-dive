@@ -1,0 +1,25 @@
+{
+  "positive": [
+    "<div id=\"el-popper-container-3\"></div><button class=\"el-button\">",
+    "<span class=\"el-tag\"><span class=\"el-tag__content\">",
+    "<div data-v-app><button aria-disabled=\"false\" class=\"el-button\"><span>Go</span></button></div>",
+    "<button class=\"el-button is-disabled\" ariadisabled=\"true\"><span>Cancel</span></button>",
+    "<div class=\"el-input\"><div class=\"el-input__wrapper is-focus\"><input class=\"el-input__inner\" type=\"password\"></div></div>",
+    "<script src=\"https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js?cache=1\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/element-plus@2.9.7/dist/index.css\">",
+    "<script src=\"https://unpkg.com/element-plus/dist/index.full.js\"></script>"
+  ],
+  "negative": [
+    "<button class=\"el-button el-button--primary\">",
+    "<div id=\"el-popper-container-test\">",
+    "<button class=\"el-button el-button--default\"><span>Go</span></button>",
+    "<div data-v-app><button class=\"el-button\"><span>Go</span></button></div>",
+    "<div class=\"el-input\"><input class=\"el-input__inner\"></div>",
+    "<button class=\"el-button\" aria-disabled=\"false\"><span>Edit</span></button>",
+    "<button class=\"el-button\" ariadisabled=\"true\"></button>",
+    "<script src=\"https://unpkg.com/element-plus-tools@2.9.7/dist/index.full.min.js\"></script>",
+    "<script src=\"https://unpkg.com/other?url=https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js\"></script>",
+    "<script src=\"https://unpkg.com/element-plus@5/examples/demo.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/element-plus@bad/dist/index.full.js\"></script>"
+  ]
+}

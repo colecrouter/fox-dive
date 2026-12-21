@@ -1,0 +1,13 @@
+{
+  "name": "@floating-ui/core",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "positioning"
+  ],
+  "package": "@floating-ui/core",
+  "label": "Floating UI",
+  "website": "https://floating-ui.com/"
+}

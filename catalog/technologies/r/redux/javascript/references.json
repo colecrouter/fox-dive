@@ -1,0 +1,9 @@
+{
+  "package": "redux",
+  "exports": [
+    "createStore"
+  ],
+  "references": [
+    "redux4"
+  ]
+}

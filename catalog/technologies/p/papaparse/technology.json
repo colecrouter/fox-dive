@@ -1,0 +1,14 @@
+{
+  "name": "papaparse",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "parsing",
+    "serialization"
+  ],
+  "package": "papaparse",
+  "label": "Papa Parse"
+}

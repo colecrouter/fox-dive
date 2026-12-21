@@ -1,0 +1,9 @@
+{
+  "name": "Priority Hints",
+  "layers": [
+    "document"
+  ],
+  "functions": [
+    "performance"
+  ]
+}

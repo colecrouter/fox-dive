@@ -1,4 +1,4 @@
-import { lookup } from "../fingerprints/index.mjs";
+import { lookup } from "@fox-dive/fingerprints";
 const enc = new TextEncoder(),
 	dec = new TextDecoder();
 export async function engine(bytes, db, signals, legacy) {
@@ -39,12 +39,20 @@ export async function engine(bytes, db, signals, legacy) {
 		const len = legacy ? w.finish(true) : w.hashes();
 		const data = JSON.parse(dec.decode(new Uint8Array(w.memory.buffer, w.output(), len)));
 		const hashes = legacy ? data.functions : data;
+		// The registry returns technology labels and two non-match evidence
+		// flags. Read the names before another WASM call reuses the output buffer.
+		const length = legacy ? 0 : w.shape_names();
+		const names = legacy
+			? []
+			: JSON.parse(dec.decode(new Uint8Array(w.memory.buffer, w.output(), length)));
+		const memoHint = names.includes("memoHint");
+		const svelteEffects = names.includes("svelteEffects");
 		const counts = {},
 			shapes = legacy
 				? store
 					? ["Zustand"]
 					: []
-				: ["RxJS", "Effect", "Zustand", "Toolkit"].filter((_, i) => w.shapes() & (1 << i));
+				: names.filter((name) => name !== "svelteEffects" && name !== "memoHint");
 		let signalCount = 0;
 		for (const hash of hashes) {
 			if (family.has(hash)) {
@@ -69,9 +77,9 @@ export async function engine(bytes, db, signals, legacy) {
 		return {
 			hits,
 			shapes,
-			svelteEffects: !legacy && Boolean(w.shapes() & 32),
-			memoHint: !legacy && Boolean(w.shapes() & 16),
-			solidReview: !!(!legacy && signalCount >= 8 && w.shapes() & 16 && !hits.includes("Solid")),
+			svelteEffects,
+			memoHint,
+			solidReview: !!(!legacy && signalCount >= 8 && memoHint && !hits.includes("Solid")),
 			signalCount,
 			signals: signalCount >= 8,
 			parseMs: parsed - start,

@@ -1,0 +1,10 @@
+{
+	"private": true,
+	"dependencies": {
+		"@jridgewell/trace-mapping": "0.3.31",
+		"@swc/core": "1.16.31",
+		"acorn": "8.19.2",
+		"acorn-walk": "8.3.5",
+		"esbuild": "0.28.2"
+	}
+}

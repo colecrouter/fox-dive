@@ -1,0 +1,8 @@
+[
+  {
+    "key": "reactLegacy",
+    "selector": "[data-reactroot]",
+    "weight": 2,
+    "reason": "Legacy React mount attribute."
+  }
+]

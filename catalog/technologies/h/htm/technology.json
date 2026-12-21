@@ -1,0 +1,11 @@
+{
+  "name": "htm",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "templating"
+  ],
+  "package": "htm"
+}

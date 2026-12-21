@@ -1,0 +1,25 @@
+[
+  {
+    "hosts": [
+      "static.hotjar.com"
+    ],
+    "tag": "script",
+    "prefix": "/c/hotjar-",
+    "reason": "Hotjar script on static.hotjar.com at /c/hotjar-*.",
+    "key": "svcHotjar0",
+    "weight": 3,
+    "direct": true
+  },
+  {
+    "hosts": [
+      "static.hotjar.com"
+    ],
+    "tag": "request",
+    "prefix": "/c/hotjar-",
+    "reason": "A script request targeted the Hotjar site loader.",
+    "key": "hotjarRequest",
+    "weight": 3,
+    "direct": true,
+    "initiator": "script"
+  }
+]

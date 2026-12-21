@@ -1,0 +1,12 @@
+{
+  "name": "moment",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "date-time"
+  ],
+  "package": "moment",
+  "label": "Moment.js"
+}

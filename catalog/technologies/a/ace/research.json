@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "The host env property is generic and nested env.editor cannot be tested. A namespaced binding could cover altered layouts."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No verified distinctive custom property prefix. A stable theme namespace could cover locally bundled styles without an editor."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Rendered applications exercise page evidence only. Bundle analysis might identify renamed local scripts before mounting."
+  }
+}

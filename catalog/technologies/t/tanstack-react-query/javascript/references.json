@@ -1,0 +1,6 @@
+{
+  "package": "@tanstack/react-query",
+  "exports": [
+    "useQuery"
+  ]
+}

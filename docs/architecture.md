@@ -1,0 +1,35 @@
+# Architecture
+
+One [catalog entry](../catalog/README.md) owns each technology's identity and detection knowledge. Acquisition depends on the application. A missing input is an unknown. The same technology can have page evidence, a structural detector, reference fingerprints or a combination.
+
+## Source to release
+
+1. [Catalog discovery](../tools/catalog/source.mjs) resolves entries and checks their JSON Schemas. The [compiler](../tools/catalog/compile.mjs) checks selectors, signal keys and relationships. It builds an acquisition plan, scoring rules and technology metadata. [Build](../tools/catalog/build.mjs) emits the generated module in packages/technologies/dist. The adjacent package exposes that data to consumers.
+2. [Cargo discovery](../crates/fingerprint/build.rs) registers catalog Rust modules. Oxc parsing and common binding helpers live in [the Rust crate](../crates/fingerprint/src/). The [parser adapter](../packages/parser/index.mjs) owns the WASM interface.
+3. [Fingerprint tooling](../tools/fingerprints/) reproduces the packed indexes from the catalog. Training is a separate, optional operation. [Fingerprint lookup](../packages/fingerprints/index.mjs) maps function keys back to reference groups.
+4. [Build orchestration](../tools/build.mjs) validates sources and snapshots, builds WASM and packages the apps with Vite+. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mjs) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
+
+## From evidence to a finding
+
+The [extension](../apps/extension/README.md) requests a main-frame scan on demand. The [collector](../packages/browser/discover.mjs) gathers scripts and boolean signals from the document, readable CSS rules and resource timing entries. A separate [runtime probe](../packages/browser/runtime.mjs) returns declared boolean signals. Page code can influence both. No continuous network monitoring runs.
+
+The worker analyzes available scripts with WASM. [The engine](../packages/engine/index.mjs) deduplicates function votes across files, records structural matches and preserves contributing file indexes. [Page scoring](../packages/engine/rules.mjs) merges evidence and resolves relationships. The generated metadata supplies names, layers, functions, outgoing relationships and per-signal observability. Catalog entries that formerly fell back to npm-prefixed IDs now use their catalog IDs. Shared family and runtime results can still lack an individual entry.
+
+The [CLI](../apps/cli/index.mjs) takes local HTML and JavaScript. The [playground](../apps/playground/) previews markup. Neither acquires live global bindings. [Testing](../packages/testing/) adapts simulated documents to the same collector.
+
+## Ownership
+
+| Location | Responsibility |
+| --- | --- |
+| catalog/ | Authored data, executable structural detectors, examples and research notes |
+| packages/ and crates/ | Shared browser, analysis, scoring and lookup capabilities |
+| apps/ | Acquisition environment, permissions, interaction and output |
+| tools/build.mjs | Release orchestration |
+| tools/catalog/ | Compilation, validation, scaffolding and draft inspection |
+| tools/fingerprints/ | Reference training, inspection, comparison and packing |
+| tests/ | Integration, browser and analyzer behavior |
+| labs/ | Research, archived experiments, performance measurements and independently installed evaluation suites |
+
+## Current limits
+
+The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. The compact index and Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS detection currently counts custom properties. HTTP headers, storage, request bodies and active network monitoring have no acquisition channel. Adding tags alone never enables those sources.

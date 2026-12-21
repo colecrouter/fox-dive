@@ -1,0 +1,36 @@
+[
+  {
+    "pattern": "html only",
+    "expected": true,
+    "html": "",
+    "ready": ".katex-strut",
+    "package": "katex",
+    "entry": "import katex from 'katex'; katex.render('x+1',root,{output:'html'})"
+  },
+  {
+    "pattern": "mathml only",
+    "expected": true,
+    "html": "",
+    "ready": "math annotation",
+    "package": "katex",
+    "entry": "import katex from 'katex'; katex.render('x+1',root,{output:'mathml'})"
+  },
+  {
+    "pattern": "removed CDN stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "katex",
+    "stylesheet": {
+      "file": "dist/katex-swap.min.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "similar markup",
+    "expected": false,
+    "html": "<math><semantics><mi>x</mi><annotation encoding=\"application/x-tex\">x</annotation></semantics></math>",
+    "ready": "math"
+  }
+]

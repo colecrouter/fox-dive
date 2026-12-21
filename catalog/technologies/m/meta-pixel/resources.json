@@ -1,0 +1,13 @@
+[
+  {
+    "hosts": [
+      "connect.facebook.net"
+    ],
+    "tag": "script",
+    "path": "/en_US/fbevents.js",
+    "reason": "Meta Pixel script on connect.facebook.net at /en_US/fbevents.js.",
+    "key": "svcMetaPixel0",
+    "weight": 3,
+    "direct": true
+  }
+]

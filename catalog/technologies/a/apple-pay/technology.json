@@ -1,0 +1,11 @@
+{
+  "name": "Apple Pay",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Wallet checkout integration for the web.",
+  "website": "https://developer.apple.com/apple-pay/"
+}

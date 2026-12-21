@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 import { readFileSync as read } from "node:fs";
 import { JSDOM, VirtualConsole } from "jsdom";
-import { engine } from "../../packages/parser/index.mjs";
-import { inspect } from "../../packages/engine/index.mjs";
-import { snapshot } from "../../packages/testing/index.mjs";
-import { version } from "../../packages/technologies/index.mjs";
+import { engine } from "@fox-dive/parser";
+import { inspect, products } from "@fox-dive/engine";
+import { snapshot } from "@fox-dive/testing";
+import { version } from "@fox-dive/technologies";
 const args = process.argv.slice(2);
 if (!args.length) throw Error("Provide an HTML file and/or local JavaScript files");
-const asset = (path) => read(new URL("../../" + path, import.meta.url));
+const asset = (path) => read(new URL("../assets/" + path, import.meta.url));
 const scan = await engine(
-	asset("native/engine.wasm"),
-	asset("catalog/catalog.bin"),
-	JSON.parse(asset("native/signals.json")),
+	asset("engine.wasm"),
+	asset("catalog.bin"),
+	JSON.parse(asset("signals.json")),
 );
 const scripts = [];
 let page;
@@ -40,6 +40,7 @@ console.log(
 		{
 			version,
 			findings,
+			products: products(findings),
 			scripts: scripts.map(({ label, error }) => ({ label, error })),
 		},
 		null,

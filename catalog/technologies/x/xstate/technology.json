@@ -1,0 +1,12 @@
+{
+  "name": "xstate",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "xstate",
+  "label": "XState"
+}

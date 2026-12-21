@@ -1,0 +1,15 @@
+{
+  "name": "Toolkit",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "label": "Redux Toolkit",
+  "website": "https://redux-toolkit.js.org/",
+  "package": "@reduxjs/toolkit",
+  "structuralReason": "The slice reducer and initial-state getter use the same reducer binding.",
+  "componentOf": "redux"
+}

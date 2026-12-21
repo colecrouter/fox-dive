@@ -1,0 +1,6 @@
+{
+  "package": "ramda",
+  "exports": [
+    "pipe"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "React",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "ui",
+    "rendering",
+    "ssr"
+  ],
+  "website": "https://react.dev/",
+  "package": "react"
+}

@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.judge.me/a\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.judge.me.invalid/a\"></script>"
+  ]
+}

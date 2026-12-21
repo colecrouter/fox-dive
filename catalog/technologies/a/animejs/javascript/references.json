@@ -1,0 +1,6 @@
+{
+  "package": "animejs",
+  "exports": [
+    "animate"
+  ]
+}

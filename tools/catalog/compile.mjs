@@ -1,27 +1,26 @@
+import { layers, channelsFor } from "./taxonomy.mjs";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-const builtins = new Set(
-	"angularContext angularScope astroScope shopifyCart jqueryGlobal nextFlight reactMount shopifyGlobal solidBootstrap solidDelegation solidHandler scoped vueMount".split(
-		" ",
-	),
-);
 const relations = ["requires", "implies", "excludes"];
 const checkFields =
-	"key weight direct reason selector hosts builtin contains tag path prefix".split(" ");
-const fields = "id name category description website icon kind review checks"
-	.split(" ")
-	.concat(relations);
+	"key weight direct reason selector hosts probe runtime contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
+		" ",
+	);
+const fields =
+	"id name layers functions javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review checks"
+		.split(" ")
+		.concat(relations);
 export function compile(entries) {
 	const byId = new Map(),
 		names = new Set(),
-		keys = new Set(),
+		keys = new Map(),
 		signatures = new Map();
 	const plan = { selectors: {}, hosts: Object.create(null), paths: [] };
 	const technologies = Object.create(null);
 	const dom = new JSDOM();
 	try {
 		for (const d of entries) {
-			const { id, name, category, website, icon, description, checks } = d;
+			const { id, name, website, icon, description, checks } = d;
 			assert(
 				Object.keys(d).every((k) => fields.includes(k)),
 				id + " unknown field",
@@ -37,9 +36,10 @@ export function compile(entries) {
 					!names.has(name.toLowerCase()),
 				id + " duplicate or empty name",
 			);
+			assert(d.layers?.length && d.layers.every((l) => layers.includes(l)), id + " invalid layer");
 			assert(
-				typeof category === "string" && /^[a-z][a-z-]*$/.test(category) && category,
-				id + " invalid category",
+				d.functions?.length && d.functions.every((f) => /^[a-z][a-z0-9-]*$/.test(f)),
+				id + " invalid function",
 			);
 			assert(!website || new URL(website).protocol === "https:", id + " invalid website");
 			assert(!icon || /^[a-z0-9-]+\.(svg|png)$/.test(icon), id + " invalid icon");
@@ -48,11 +48,53 @@ export function compile(entries) {
 			assert(d.review === undefined || [1, 2].includes(d.review));
 			byId.set(id, d);
 			names.add(name.toLowerCase());
-			technologies[name] = { id, category, website, description, icon };
-			assert(Array.isArray(checks) && checks.length, id + " missing checks");
+			technologies[name] = {
+				id,
+				layers: d.layers,
+				functions: d.functions,
+				relationships: Object.fromEntries(
+					[...relations, "integratesWith", "componentOf"]
+						.filter((k) => d[k])
+						.map((k) => [k, [].concat(d[k])]),
+				),
+				observability: {
+					page: Object.fromEntries(checks.map((c) => [c.key, channelsFor(c)])),
+					javascript: d.javascript ?? [],
+				},
+				website,
+				description,
+				icon,
+				label: d.label,
+
+				productRuntimes: d.productRuntimes,
+				package: d.package,
+				structuralReason: d.structuralReason,
+			};
+			assert(
+				Array.isArray(checks) && (checks.length || d.package || d.structuralReason),
+				id + " missing checks",
+			);
 			const local = new Set();
 			for (const c of checks) {
-				const { key, weight, selector, hosts, contains, builtin, tag, path, prefix } = c;
+				const {
+					package: pkg,
+					distributions,
+					assets,
+					files,
+					key,
+					weight,
+					selector,
+					hosts,
+					contains,
+					probe,
+					runtime,
+					customPropertyPrefix,
+					minimum,
+					initiator,
+					tag,
+					path,
+					prefix,
+				} = c;
 				assert(
 					Object.keys(c).every((k) => checkFields.includes(k)),
 					id + " unknown check field",
@@ -75,16 +117,77 @@ export function compile(entries) {
 					id + " direct checks require weight 3",
 				);
 				assert(
-					[selector, hosts, contains, builtin].filter(Boolean).length === 1,
+					[pkg, selector, hosts, contains, probe || runtime, customPropertyPrefix].filter(Boolean)
+						.length === 1,
 					id + " expected one source",
 				);
 				assert(hosts || (!tag && !path && !prefix), id + " host filter without hosts");
-				if (builtin) {
-					assert(key === builtin && builtins.has(key), id + " unknown builtin");
+				assert(!initiator || tag === "request", id + " initiator needs request");
+				assert(!minimum || customPropertyPrefix, id + " minimum needs CSS");
+				// Shared probes can contribute to different findings, never twice to one.
+				const binding = JSON.stringify({ probe, runtime });
+				if (keys.has(key)) {
+					assert(probe && keys.get(key) === binding, id + " duplicate signal " + key);
 					continue;
 				}
-				assert(!keys.has(key) && !builtins.has(key), id + " duplicate signal " + key);
-				keys.add(key);
+				keys.set(key, binding);
+				if (probe) (plan.probes ??= []).push({ key, probe });
+				if (runtime) (plan.runtime ??= []).push({ key, runtime });
+				if (probe || runtime) continue;
+				assert(pkg || !(assets || distributions || files), id + " package options require package");
+				if (pkg) {
+					assert(
+						/^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(pkg),
+						id + " invalid package",
+					);
+					assert(
+						Array.isArray(distributions) &&
+							distributions.length &&
+							Array.isArray(assets) &&
+							assets.length,
+						id + " missing CDN options",
+					);
+					if (files) {
+						assert(
+							Array.isArray(files) &&
+								files.length &&
+								files.every((file) =>
+									assets.includes(file.endsWith(".css") ? "stylesheet" : "script"),
+								),
+							id + " file outside enabled CDN asset kinds",
+						);
+						for (const asset of assets)
+							assert(
+								files.some((file) =>
+									asset === "stylesheet" ? file.endsWith(".css") : /\.m?js$/.test(file),
+								),
+								id + " CDN asset has no matching files",
+							);
+					}
+					const providers = { jsdelivr: ["cdn.jsdelivr.net", "/npm/"], unpkg: ["unpkg.com", "/"] };
+					const cdns = (plan.cdns ??= Object.create(null));
+					for (const dist of distributions) {
+						assert(Object.hasOwn(providers, dist), id + " unknown CDN");
+						const [host, root] = providers[dist];
+						const provider = (cdns[host] ??= { root, packages: Object.create(null) });
+						const record = (provider.packages[pkg] ??= {});
+						for (const asset of assets) {
+							assert(
+								["script", "stylesheet"].includes(asset) && !record[asset],
+								id + " invalid or duplicate CDN asset",
+							);
+							record[asset] = { key, files };
+						}
+					}
+					continue;
+				}
+				if (customPropertyPrefix) {
+					assert(
+						/^--[a-zA-Z0-9_-]+$/.test(customPropertyPrefix) &&
+							(minimum === undefined || (Number.isInteger(minimum) && minimum > 0)),
+					);
+					(plan.css ??= []).push({ key, customPropertyPrefix, minimum: minimum ?? 1 });
+				}
 				if (selector) {
 					assert(typeof selector === "string" && selector.length <= 256);
 					dom.window.document.querySelector(selector);
@@ -98,7 +201,7 @@ export function compile(entries) {
 					assert(
 						Array.isArray(hosts) &&
 							hosts.length &&
-							["script", "stylesheet", "resource"].includes(tag),
+							["script", "stylesheet", "resource", "request"].includes(tag),
 					);
 					assert(
 						!(path && prefix) &&
@@ -107,34 +210,54 @@ export function compile(entries) {
 					);
 					for (const h of hosts) {
 						assert(/^[a-z0-9.-]+\.[a-z]+$/.test(h));
-						(plan.hosts[h] ??= []).push({ key, tag, path, prefix });
+						if (tag !== "request") (plan.hosts[h] ??= []).push({ key, tag, path, prefix });
 					}
 				}
-				for (const value of hosts ?? [selector ?? contains]) {
-					const sig = JSON.stringify([value, tag, path, prefix]);
+				if (tag === "request") (plan.requests ??= []).push({ key, hosts, path, prefix, initiator });
+				for (const value of hosts ?? [selector ?? contains ?? customPropertyPrefix]) {
+					const sig = JSON.stringify([value, tag, path, prefix, initiator, minimum]);
 					assert(!signatures.has(sig), id + " duplicates " + signatures.get(sig));
 					signatures.set(sig, id);
 				}
 			}
 		}
-		const rules = entries.map((d) => {
-			const { name, checks, kind, review } = d;
-			const r = { name, kind, review, signals: {}, direct: [], reasons: {} };
-			for (const c of checks) {
-				r.signals[c.key] = c.weight;
-				r.reasons[c.key] = c.reason;
-				if (c.direct) r.direct.push(c.key);
+		const owners = new Set();
+		for (const d of entries) {
+			for (const k of [...relations, "integratesWith"])
+				for (const target of d[k] ?? [])
+					assert(byId.has(target) && target !== d.id, d.id + " invalid " + k + " " + target);
+			if (d.componentOf) {
+				const root = byId.get(d.componentOf);
+				assert(
+					root && !root.componentOf && !d.productRuntimes && root.kind === d.kind,
+					d.id + " invalid product root",
+				);
 			}
-			for (const k of relations)
-				if (d[k]) {
-					assert(Array.isArray(d[k]));
-					r[k] = d[k].map((id) => {
-						assert(byId.has(id) && id !== d.id, d.id + " invalid " + k + " " + id);
-						return byId.get(id).name;
-					});
+			for (const runtime of Object.keys(d.productRuntimes ?? {})) {
+				assert(!owners.has(runtime), "duplicate product runtime " + runtime);
+				owners.add(runtime);
+			}
+		}
+		const rules = entries
+			.filter((d) => d.checks.length)
+			.map((d) => {
+				const { name, checks, kind, review } = d;
+				const r = { name, kind, review, signals: {}, direct: [], reasons: {} };
+				for (const c of checks) {
+					r.signals[c.key] = c.weight;
+					r.reasons[c.key] = c.reason;
+					if (c.direct) r.direct.push(c.key);
 				}
-			return r;
-		});
+				for (const k of relations)
+					if (d[k]) {
+						assert(Array.isArray(d[k]));
+						r[k] = d[k].map((id) => {
+							assert(byId.has(id) && id !== d.id, d.id + " invalid " + k + " " + id);
+							return byId.get(id).name;
+						});
+					}
+				return r;
+			});
 		const done = new Set(),
 			active = new Set();
 		function visit(id) {
@@ -147,7 +270,13 @@ export function compile(entries) {
 			done.add(id);
 		}
 		for (const id of byId.keys()) visit(id);
-		return { plan, rules, technologies };
+		return {
+			plan,
+			rules,
+			technologies,
+			layers,
+			functions: [...new Set(entries.flatMap((d) => d.functions))].sort(),
+		};
 	} finally {
 		dom.window.close();
 	}

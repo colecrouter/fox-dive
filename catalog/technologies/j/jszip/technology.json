@@ -1,0 +1,12 @@
+{
+  "name": "jszip",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "compression"
+  ],
+  "package": "jszip",
+  "label": "JSZip"
+}

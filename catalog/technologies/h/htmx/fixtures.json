@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<button hx-get=\"/more\">",
+    "<form data-hx-post=\"/save\">",
+    "<body hx-ext=\"preload\"><div hx-boost=\"true\">",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/htmx.org@2/dist/htmx.esm.js\"></script>"
+  ],
+  "negative": [
+    "<div hx-target=\"test\">",
+    "<div hx-boost=\"false\">",
+    "<pre>hx-get=\"/more\"</pre>"
+  ]
+}

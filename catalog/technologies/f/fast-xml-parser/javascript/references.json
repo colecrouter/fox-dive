@@ -1,0 +1,6 @@
+{
+  "package": "fast-xml-parser",
+  "exports": [
+    "XMLParser"
+  ]
+}

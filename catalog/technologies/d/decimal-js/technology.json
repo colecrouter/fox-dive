@@ -1,0 +1,11 @@
+{
+  "name": "decimal.js",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "math"
+  ],
+  "package": "decimal.js"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "WordPress",
+  "layers": [
+    "content",
+    "server"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Content management and publishing platform.",
+  "website": "https://wordpress.org"
+}

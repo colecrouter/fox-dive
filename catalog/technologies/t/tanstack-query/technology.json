@@ -1,0 +1,14 @@
+{
+  "name": "Query",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "data-fetching",
+    "caching"
+  ],
+  "label": "TanStack Query",
+  "website": "https://tanstack.com/query",
+  "package": "@tanstack/query-core"
+}

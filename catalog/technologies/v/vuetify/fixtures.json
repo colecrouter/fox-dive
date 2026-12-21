@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div class=\"v-application\"><div class=\"v-application__wrap\">",
+    "<button class=\"v-btn\"><span class=\"v-btn__content\">"
+  ],
+  "negative": [
+    "<main class=\"v-application\">",
+    "<div class=\"v-btn__content\">"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "package": "reselect",
+  "exports": [
+    "createSelector"
+  ],
+  "references": [
+    "reselect4"
+  ]
+}

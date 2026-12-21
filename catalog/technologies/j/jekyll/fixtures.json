@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Jekyll v4.4.1\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Jekyllish 3\"><meta name=\"description\" content=\"Jekyll v4.4.1\">",
+    "<p>Jekyll</p>"
+  ]
+}

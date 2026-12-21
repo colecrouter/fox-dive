@@ -1,0 +1,11 @@
+{
+  "name": "Tailwind CSS",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "description": "Utility-first CSS framework.",
+  "website": "https://tailwindcss.com/"
+}

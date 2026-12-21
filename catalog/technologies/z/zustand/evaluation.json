@@ -1,0 +1,71 @@
+[
+  {
+    "expected": true,
+    "pattern": "zustand/vanilla (createStore)",
+    "bundle": {
+      "entry": "zustand/vanilla",
+      "exports": [
+        "createStore"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/zustand"
+  },
+  {
+    "expected": true,
+    "pattern": "zustand (create)",
+    "bundle": {
+      "entry": "zustand",
+      "exports": [
+        "create"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/zustand"
+  },
+  {
+    "expected": true,
+    "pattern": "zustand/middleware (persist, createJSONStorage)",
+    "bundle": {
+      "entry": "zustand/middleware",
+      "exports": [
+        "persist",
+        "createJSONStorage"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/zustand"
+  },
+  {
+    "expected": false,
+    "pattern": "redux (createStore)",
+    "bundle": {
+      "entry": "redux",
+      "exports": [
+        "createStore"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/redux"
+  },
+  {
+    "expected": false,
+    "pattern": "jotai (atom, useAtom)",
+    "bundle": {
+      "entry": "jotai",
+      "exports": [
+        "atom",
+        "useAtom"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/jotai"
+  },
+  {
+    "expected": false,
+    "pattern": "pinia (defineStore, createPinia)",
+    "bundle": {
+      "entry": "pinia",
+      "exports": [
+        "defineStore",
+        "createPinia"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/pinia"
+  }
+]

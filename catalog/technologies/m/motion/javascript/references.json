@@ -1,0 +1,11 @@
+{
+  "package": "motion",
+  "exports": [
+    "animate"
+  ],
+  "runtimes": [
+    "motion-dom",
+    "motion-utils",
+    "framer-motion"
+  ]
+}

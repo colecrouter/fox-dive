@@ -1,0 +1,173 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "array",
+	"minItems": 1,
+	"uniqueItems": true,
+	"items": {
+		"type": "object",
+		"additionalProperties": false,
+		"properties": {
+			"key": {
+				"type": "string",
+				"minLength": 1,
+				"pattern": "^[a-z][a-zA-Z0-9]*$"
+			},
+			"weight": {
+				"enum": [1, 2, 3]
+			},
+			"reason": {
+				"type": "string",
+				"minLength": 1
+			},
+			"direct": {
+				"const": true
+			},
+			"runtime": {
+				"oneOf": [
+					{
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"global": {
+								"type": "string",
+								"minLength": 1
+							},
+							"type": {
+								"enum": ["function", "object", "string", "number", "boolean"]
+							},
+							"path": {
+								"type": "array",
+								"minItems": 1,
+								"maxItems": 12,
+								"items": {
+									"oneOf": [
+										{
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 128
+										},
+										{
+											"type": "object",
+											"properties": {
+												"keyFrom": {
+													"type": "string",
+													"minLength": 1,
+													"maxLength": 128
+												}
+											},
+											"required": ["keyFrom"],
+											"additionalProperties": false
+										}
+									]
+								}
+							},
+							"equals": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "number"
+									},
+									{
+										"type": "boolean"
+									}
+								]
+							},
+							"startsWith": {
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 128
+							}
+						},
+						"required": ["global"],
+						"not": {
+							"required": ["equals", "startsWith"],
+							"properties": {
+								"equals": {},
+								"startsWith": {}
+							}
+						}
+					},
+					{
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"element": {
+								"type": "array",
+								"minItems": 1,
+								"uniqueItems": true,
+								"items": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"requiresDocument": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": ["element"]
+					},
+					{
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"elementPrefixes": {
+								"type": "array",
+								"minItems": 1,
+								"uniqueItems": true,
+								"items": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"requiresDocument": {
+								"type": "string",
+								"minLength": 1
+							}
+						},
+						"required": ["elementPrefixes"]
+					}
+				]
+			},
+			"probe": {
+				"oneOf": [
+					{
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"inlineAll": {
+								"type": "array",
+								"minItems": 1,
+								"uniqueItems": true,
+								"items": {
+									"type": "string",
+									"minLength": 1
+								}
+							}
+						},
+						"required": ["inlineAll"]
+					},
+					{
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"inlineAny": {
+								"type": "array",
+								"minItems": 1,
+								"uniqueItems": true,
+								"items": {
+									"type": "string",
+									"minLength": 1
+								}
+							}
+						},
+						"required": ["inlineAny"]
+					}
+				]
+			}
+		},
+		"required": ["key", "weight", "reason", "runtime"]
+	}
+}

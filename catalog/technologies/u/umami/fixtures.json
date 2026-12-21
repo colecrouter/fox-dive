@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://cloud.umami.is/script.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cloud.umami.is.invalid/script.js\"></script>",
+    "<script src=\"https://cloud.umami.is/other.js?path=/script.js\"></script>",
+    "<link rel=\"preload\" href=\"https://cloud.umami.is/script.js\">"
+  ]
+}

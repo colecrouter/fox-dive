@@ -1,0 +1,10 @@
+{
+  "name": "canvas-confetti",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "package": "canvas-confetti"
+}

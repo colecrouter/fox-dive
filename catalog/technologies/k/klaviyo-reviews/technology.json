@@ -1,0 +1,11 @@
+{
+  "name": "Klaviyo Reviews",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "reviews"
+  ],
+  "description": "Product ratings and customer review widgets.",
+  "website": "https://www.klaviyo.com"
+}

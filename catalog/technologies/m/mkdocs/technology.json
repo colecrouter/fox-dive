@@ -1,0 +1,12 @@
+{
+  "name": "MkDocs",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Static documentation generator for Markdown projects.",
+  "website": "https://www.mkdocs.org/"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "pattern": "removed loader",
+    "expected": true,
+    "source": "https://turbo.hotwired.dev/reference/attributes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@hotwired/turbo@8.0.23/dist/turbo.es2017-umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "lookalike package",
+    "expected": false,
+    "source": "https://turbo.hotwired.dev/reference/attributes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@hotwired/turbo-extra@8.0.23/dist/turbo.es2017-umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "host suffix",
+    "expected": false,
+    "source": "https://turbo.hotwired.dev/reference/attributes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.example/@hotwired/turbo@8.0.23/dist/turbo.es2017-umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch for inspection",
+    "expected": false,
+    "source": "https://turbo.hotwired.dev/reference/attributes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@hotwired/turbo@8.0.23/dist/turbo.es2017-umd.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "query reference",
+    "expected": false,
+    "source": "https://turbo.hotwired.dev/reference/attributes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/other/index.js?src=https://unpkg.com/@hotwired/turbo@8.0.23/dist/turbo.es2017-umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated file",
+    "expected": false,
+    "source": "https://turbo.hotwired.dev/reference/attributes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@hotwired/turbo@8.0.23/dist/plugin.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

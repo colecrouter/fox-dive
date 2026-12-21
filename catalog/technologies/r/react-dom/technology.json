@@ -1,0 +1,12 @@
+{
+  "name": "React DOM",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "rendering",
+    "hydration"
+  ],
+  "package": "react-dom"
+}

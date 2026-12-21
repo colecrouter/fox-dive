@@ -1,0 +1,12 @@
+{
+  "name": "Quasar",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Vue framework for responsive multi-platform applications.",
+  "website": "https://quasar.dev/"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "superjson",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "serialization"
+  ],
+  "package": "superjson"
+}

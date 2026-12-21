@@ -1,0 +1,11 @@
+[
+  {
+    "key": "judge",
+    "hosts": [
+      "cdn.judge.me"
+    ],
+    "tag": "script",
+    "weight": 3,
+    "reason": "Judge.me script host."
+  }
+]

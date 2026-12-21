@@ -1,0 +1,11 @@
+{
+  "name": "MobX",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "mobx"
+}

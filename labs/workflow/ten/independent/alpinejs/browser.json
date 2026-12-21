@@ -1,0 +1,42 @@
+[
+  {
+    "pattern": "Shopping cart totals",
+    "html": "<section x-data=\"{qty:1}\"><button @click=\"qty++\">Add</button><output x-text=\"qty*12\"></output></section>",
+    "ready": "output:text-is(\"24\")",
+    "expected": true,
+    "entry": "import A from 'alpinejs';A.start()",
+    "package": "alpinejs",
+    "click": "button"
+  },
+  {
+    "pattern": "Custom prefix for product filters",
+    "html": "<div ui-data=\"{sale:true}\"><template ui-if=\"sale\"><strong>Discount</strong></template></div>",
+    "ready": "div > strong",
+    "expected": true,
+    "entry": "import A from 'alpinejs';A.prefix('ui-');A.start()",
+    "package": "alpinejs"
+  },
+  {
+    "pattern": "Store driven connectivity badge",
+    "html": "<aside x-data><span :class=\"$store.net.online?'online':'offline'\"></span></aside>",
+    "ready": "span.online",
+    "expected": true,
+    "entry": "import A from 'alpinejs';A.store('net',{online:navigator.onLine});A.start()",
+    "package": "alpinejs"
+  },
+  {
+    "pattern": "Vue disclosure",
+    "html": "<button @click=\"shown=true\">Expand</button><p v-if=\"shown\">Details</p>",
+    "ready": "p:text-is(\"Details\")",
+    "expected": false,
+    "entry": "import {createApp} from 'vue/dist/vue.esm-bundler.js';createApp({data:()=>({shown:false})}).mount(root)",
+    "package": "vue",
+    "click": "button"
+  },
+  {
+    "pattern": "Custom element binds data attribute",
+    "html": "<x-product x-data=\"37\"></x-product><script>customElements.define('x-product',class extends HTMLElement {connectedCallback(){this.textContent=this.getAttribute('x-data')}})</script>",
+    "ready": "x-product:text-is(\"37\")",
+    "expected": false
+  }
+]

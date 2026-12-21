@@ -1,0 +1,14 @@
+{
+  "name": "KaTeX",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "rendering",
+    "math"
+  ],
+  "description": "Typesets mathematical expressions in HTML and MathML.",
+  "website": "https://katex.org/"
+}

@@ -1,0 +1,6 @@
+{
+  "package": "canvas-confetti",
+  "exports": [
+    "default"
+  ]
+}

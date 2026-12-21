@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Gatsby 4.24.6\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Gatsbyish 3\"><meta name=\"description\" content=\"Gatsby 4.24.6\">",
+    "<p>Gatsby</p>"
+  ]
+}

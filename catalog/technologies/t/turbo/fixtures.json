@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<turbo-frame id=\"sidebar\"></turbo-frame>",
+    "<turbo-stream action=\"replace\"></turbo-stream>",
+    "<a data-turbo-frame=\"menu\">",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/@hotwired/turbo@8/dist/turbo.es2017-esm.js\"></script>"
+  ],
+  "negative": [
+    "<form data-turbo=\"false\">",
+    "<turbo-frame-example id=\"example\">",
+    "<div id=\"app\" data-turbo-permanent></div>",
+    "<button data-turbo-method=\"start\"></button>"
+  ]
+}

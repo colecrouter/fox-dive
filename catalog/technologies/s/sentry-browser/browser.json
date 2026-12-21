@@ -1,0 +1,76 @@
+[
+  {
+    "pattern": "disabled SDK",
+    "expected": true,
+    "package": "@sentry/browser",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {init} from '@sentry/browser';if (init({enabled:false,defaultIntegrations:false})) root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "browser breadcrumbs",
+    "expected": true,
+    "package": "@sentry/browser",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {breadcrumbsIntegration} from '@sentry/browser';if (breadcrumbsIntegration().name) root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "shared scope only",
+    "expected": false,
+    "package": "@sentry/core",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {Scope} from '@sentry/core';if (new Scope().getScopeData()) root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "client @sentry/react",
+    "expected": true,
+    "package": "@sentry/react",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {init} from '@sentry/react';if(init({enabled:false}))root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "client sentry-v8",
+    "expected": true,
+    "package": "sentry-v8",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {init} from 'sentry-v8';if(init({enabled:false}))root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "client @sentry/browser",
+    "expected": true,
+    "package": "@sentry/browser",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {init} from '@sentry/browser';if(init({enabled:false}))root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "core user context only",
+    "expected": false,
+    "package": "@sentry/core",
+    "html": "",
+    "ready": "#root[data-ready]",
+    "entry": "import {setUser,getIsolationScope} from '@sentry/core';setUser({id:'demo'});if(getIsolationScope().getUser().id)root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "loader API shape",
+    "expected": true,
+    "html": "<script>window.Sentry={captureException(){},onLoad(){}}</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "partial API",
+    "expected": false,
+    "html": "<script>window.Sentry={captureException(){}}</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "accessor trap",
+    "expected": false,
+    "html": "<script>window.Sentry={get captureException(){throw Error(\"unsafe read\")},onLoad(){}}</script>",
+    "ready": "#root"
+  }
+]

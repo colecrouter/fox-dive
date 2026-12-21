@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://unpkg.com/@sentry/browser@10.22.0/build/npm/esm/index.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/@sentry/browser@11.28.0/build/npm/esm/dev/index.js?module\"></script>",
+    "<script type=\"module\" src=\"https://unpkg.com/@sentry/react@10.22.0/build/esm/index.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://unpkg.com/@sentry/browser-utils@11/build/npm/esm/prod/index.js\"></script>",
+    "<script src=\"https://example.org/?url=unpkg.com/@sentry/browser/build/npm/esm/index.js\"></script>",
+    "<script>window.Sentry = {};window.__SENTRY__ = {}</script>",
+    "<script src=\"https://unpkg.com/@sentry/react-example@10/build/esm/index.js\"></script>"
+  ]
+}

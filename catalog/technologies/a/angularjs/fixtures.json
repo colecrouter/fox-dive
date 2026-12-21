@@ -1,0 +1,19 @@
+{
+  "positive": [
+    "<html ng-app=\"demo\">",
+    "<main data-ng-controller=\"Main\"><input ng-model=\"value\">",
+    "<main class=\"ng-scope\"><p ng-bind=\"x\" class=\"ng-binding\"></p></main>",
+    "<button ng-repeat=\"item in items\" ng-click=\"choose(item)\"></button>",
+    "<section data-ng-repeat=\"p in people\"><input data-ng-model=\"p.name\"></section>",
+    "<main x-ng-app=\"inventory\"></main>"
+  ],
+  "negative": [
+    "<main ng-version=\"20\"><input ng-model=\"demo\">",
+    "<div ng-controller=\"Main\">",
+    "<main class=\"ng-scope\"><p ng-bind=\"x\"></p></main>",
+    "<p class=\"ng-binding\" ng-bind=\"x\">",
+    "<li ng-repeat=\"item in items\">{{item}}</li><input ng-model=\"filter\">",
+    "<button ng-click=\"save()\" ng-model=\"saved\"></button>",
+    "<div *ngFor=\"let row of rows\"><input [(ngModel)]=\"row.name\"></div>"
+  ]
+}

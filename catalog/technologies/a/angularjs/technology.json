@@ -1,0 +1,12 @@
+{
+  "name": "AngularJS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Legacy JavaScript framework for declarative templates.",
+  "website": "https://angularjs.org/"
+}

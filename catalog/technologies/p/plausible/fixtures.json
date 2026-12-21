@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://plausible.io/js/pa-EXAMPLE.js\"></script>",
+    "<script src=\"https://plausible.io/js/script.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://plausible.io.invalid/js/pa-EXAMPLE.js\"></script>",
+    "<script src=\"https://plausible.io/other.js?path=/js/pa-EXAMPLE.js\"></script>",
+    "<link rel=\"preload\" href=\"https://plausible.io/js/pa-EXAMPLE.js\">"
+  ]
+}

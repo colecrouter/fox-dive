@@ -1,0 +1,296 @@
+[
+  {
+    "id": "statsig",
+    "source": [
+      "https://docs.statsig.com/client/javascript-sdk",
+      "https://docs.statsig.com/client/html-snippet"
+    ],
+    "positive": [
+      "<script src=\"https://cdn.jsdelivr.net/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js\" data-client-key=\"client-example\"></script>",
+      "<script type=\"module\">import {StatsigClient} from '@statsig/js-client'; const client = new StatsigClient(\"client-example\",{userID:\"guest\"}); await client.initializeAsync();</script>"
+    ],
+    "negative": [
+      "<a href=\"https://docs.statsig.com/client/javascript-sdk\">Statsig integration</a>",
+      "<script src=\"/stats/significance.js\"></script><span id=\"statsig\">p = .05</span>"
+    ]
+  },
+  {
+    "id": "hotjar",
+    "source": [
+      "https://stackoverflow.com/questions/40528159/debugging-and-tracking-hotjar-data",
+      "https://altamedia.co/blog/what-are-heat-maps-amp-session-recordings-and-how-to-use-them"
+    ],
+    "positive": [
+      "<script>window._hjSettings={hjid:1234567,hjsv:6};const tag=document.createElement('script');tag.src='https://static.hotjar.com/c/hotjar-'+_hjSettings.hjid+'.js?sv='+_hjSettings.hjsv;document.head.appendChild(tag)</script>",
+      "<script>hj('event', 'checkout_opened');</script>"
+    ],
+    "negative": [
+      "<a href=\"https://www.hotjar.com/privacy/\">Hotjar privacy</a>",
+      "<script>const hj = new Date().getHours();</script>"
+    ]
+  },
+  {
+    "id": "mixpanel",
+    "source": [
+      "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript"
+    ],
+    "positive": [
+      "<script src=\"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\"></script>",
+      "<script type=\"module\">import mixpanel from 'mixpanel-browser'; mixpanel.init('example',{autocapture:true}); mixpanel.track('Opened cart');</script>"
+    ],
+    "negative": [
+      "<a href=\"https://mixpanel.com/\">Mixpanel</a>",
+      "<button id=\"mixpanel\" onclick=\"openMixer()\">Mix panel</button>"
+    ]
+  },
+  {
+    "id": "cloudflare-web-analytics",
+    "source": [
+      "https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/"
+    ],
+    "positive": [
+      "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\":\"00000000000000000000000000000001\"}'></script>",
+      "<script src=\"https://static.cloudflareinsights.com/beacon.min.js?token=00000000000000000000000000000002&amp;spa=false\" defer></script>"
+    ],
+    "negative": [
+      "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script>",
+      "<script src=\"/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js\"></script>"
+    ]
+  },
+  {
+    "id": "google-tag-manager",
+    "source": [
+      "https://developers.google.com/tag-platform/tag-manager/protocol-relative-url"
+    ],
+    "positive": [
+      "<script>window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const container=document.createElement('script');container.src='https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE';document.head.appendChild(container)</script>",
+      "<noscript><iframe height=\"0\" width=\"0\" src=\"//www.googletagmanager.com/ns.html?id=GTM-EXAMPLE\"></iframe></noscript>"
+    ],
+    "negative": [
+      "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-0123456789\"></script>",
+      "<script>window.dataLayer = [{currency:'CAD'}];</script>"
+    ]
+  },
+  {
+    "id": "google-analytics",
+    "source": [
+      "https://developers.google.com/tag-platform/devguides/gtag-integration",
+      "https://developers.google.com/funding-choices/samples?hl=en"
+    ],
+    "positive": [
+      "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-0123456789\"></script><script>gtag('config','G-0123456789')</script>",
+      "<script async src='https://www.google-analytics.com/analytics.js'></script><script>ga('create','UA-00000000-1','auto');ga('send','pageview')</script>"
+    ],
+    "negative": [
+      "<script src=\"https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE\"></script>",
+      "<script async src=\"https://www.googletagmanager.com/gtag/js?id=AW-123456789\"></script><script>gtag('config','AW-123456789')</script>"
+    ]
+  },
+  {
+    "id": "plausible",
+    "source": [
+      "https://plausible.io/docs/proxy/guides/apache",
+      "https://plausible.io/blog/track-404-errors"
+    ],
+    "positive": [
+      "<script async src=\"https://plausible.io/js/pa-EXAMPLE123456.js\"></script>",
+      "<script defer data-domain=\"news.example.org\" src=\"https://plausible.io/js/script.js\"></script>"
+    ],
+    "negative": [
+      "<a href=\"https://plausible.io/example.org\">Public stats</a>",
+      "<script data-domain=\"example.org\" src=\"/scripts/cookie-policy.js\"></script>"
+    ]
+  },
+  {
+    "id": "fathom",
+    "source": [
+      "https://usefathom.com/features/how-fathom-analytics-works",
+      "https://usefathom.com/features/event-tracking"
+    ],
+    "positive": [
+      "<script src=\"https://cdn.usefathom.com/script.js\" data-site=\"EXAMPLES\" defer></script>",
+      "<button onclick=\"fathom.trackEvent('Request demo')\">Demo</button>"
+    ],
+    "negative": [
+      "<a href=\"https://fathom.video\">Fathom meeting notes</a>",
+      "<script data-site=\"EXAMPLES\" src=\"/theme.js\"></script>"
+    ]
+  },
+  {
+    "id": "umami",
+    "source": [
+      "https://docs.umami.is/docs/tags",
+      "https://umami.is/blog/umami-cloud-error-tracking-integrations"
+    ],
+    "positive": [
+      "<script defer src=\"https://cloud.umami.is/script.js\" data-website-id=\"00000000-0000-4000-8000-000000000001\"></script>",
+      "<script defer src=\"https://metrics.example.org/script.js\" data-tag=\"variant-a\" data-website-id=\"00000000-0000-4000-8000-000000000002\"></script>"
+    ],
+    "negative": [
+      "<article class=\"umami\">Umami seasoning</article>",
+      "<div data-website-id=\"456\">Manage this website</div>"
+    ]
+  },
+  {
+    "id": "meta-pixel",
+    "source": [
+      "https://support.itseeze.com/support/solutions/articles/17000059591-integrating-with-meta-pixel"
+    ],
+    "positive": [
+      "<script>const pixel=document.createElement('script');pixel.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(pixel);fbq('init','123456789012345');fbq('track','PageView')</script>",
+      "<noscript><img width=\"1\" height=\"1\" src=\"https://www.facebook.com/tr?id=123456789012345&amp;ev=PageView&amp;noscript=1\"></noscript>"
+    ],
+    "negative": [
+      "<script async src=\"https://connect.facebook.net/en_US/sdk.js#xfbml=1\"></script>",
+      "<meta property=\"fb:app_id\" content=\"123456789012345\">"
+    ]
+  },
+  {
+    "id": "wordpress",
+    "source": [
+      "https://developer.wordpress.org/themes/core-concepts/main-stylesheet/",
+      "https://developer.wordpress.org/reference/functions/get_the_generator/"
+    ],
+    "positive": [
+      "<meta name=\"generator\" content=\"WordPress 6.7.2\" />",
+      "<link rel=\"stylesheet\" id=\"journal-css\" href=\"/wp-content/themes/journal/style.css?ver=1.2\">"
+    ],
+    "negative": [
+      "<a href=\"https://wordpress.org/themes/\">WordPress themes</a>",
+      "<p>Moved from WordPress in 2023.</p>"
+    ]
+  },
+  {
+    "id": "drupal",
+    "source": [
+      "https://www.drupal.org/node/2513818",
+      "https://api.drupal.org/api/drupal/includes%21common.inc/function/_drupal_default_html_head/7.x"
+    ],
+    "positive": [
+      "<script type=\"application/json\" data-drupal-selector=\"drupal-settings-json\">{\"path\":{\"baseUrl\":\"/\",\"currentPath\":\"node/24\"}}</script>",
+      "<meta name=\"Generator\" content=\"Drupal 7 (http://drupal.org)\" />"
+    ],
+    "negative": [
+      "<a href=\"https://www.drupal.org/project/drupal\">Download Drupal</a>",
+      "<script type=\"application/json\" id=\"settings-json\">{\"path\":{\"baseUrl\":\"/\"}}</script>"
+    ]
+  },
+  {
+    "id": "ghost",
+    "source": [
+      "https://forum.ghost.org/t/remove-generator-meta-tag/14955",
+      "https://github.com/RooCodeInc/sample-ghost/blob/main/apps/portal/README.md"
+    ],
+    "positive": [
+      "<meta name=\"generator\" content=\"Ghost 5.82\" />",
+      "<script defer src=\"https://unpkg.com/@tryghost/portal@latest/umd/portal.min.js\" data-ghost=\"https://journal.example.org\"></script>"
+    ],
+    "negative": [
+      "<button class=\"button ghost\">Cancel</button>",
+      "<a href=\"https://ghost.org/\">Ghost publishing platform</a>"
+    ]
+  },
+  {
+    "id": "webflow",
+    "source": [
+      "https://discourse.webflow.com/t/need-assistance-exporting-javascript-code-to-use-interactions-in-shopify/183346",
+      "https://discourse.webflow.com/t/data-wf-page-data-wfe-site-attributes/43700"
+    ],
+    "positive": [
+      "<html data-wf-page=\"650000000000000000000001\" data-wf-site=\"650000000000000000000002\"><body>News</body></html>",
+      "<link rel=\"stylesheet\" href=\"css/journal.webflow.css\"><script src=\"js/webflow.js\"></script>"
+    ],
+    "negative": [
+      "<a href=\"https://webflow.com/templates\">Webflow templates</a>",
+      "<div class=\"w-container\"><button class=\"w-button\">Save</button></div>"
+    ]
+  },
+  {
+    "id": "wix",
+    "source": [
+      "https://whogetsmydata.com/website/wix.com",
+      "https://www.hightidemarketing.com/blog/how-to-tell-if-a-website-is-custom-built"
+    ],
+    "positive": [
+      "<meta name=\"generator\" content=\"Wix.com Website Builder\">",
+      "<script defer src=\"https://static.parastorage.com/services/wix-thunderbolt/dist/main.12345678.bundle.min.js\"></script>"
+    ],
+    "negative": [
+      "<a href=\"https://www.wix.com/\">Build a Wix site</a>",
+      "<article data-tag=\"wix\">Wix migration</article>"
+    ]
+  },
+  {
+    "id": "mailchimp",
+    "source": [
+      "https://bugzilla.mozilla.org/show_bug.cgi?id=1490678"
+    ],
+    "positive": [
+      "<form action=\"https://newsletter.us7.list-manage.com/subscribe/post?u=0000000000000000000000000&amp;id=0000000000\" method=\"post\"><input name=\"EMAIL\" type=\"email\"></form>",
+      "<script type=\"text/javascript\" src=\"//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js\"></script>"
+    ],
+    "negative": [
+      "<form action=\"/subscribe/post\" method=\"post\"><input name=\"EMAIL\"></form>",
+      "<a href=\"https://mailchimp.com/resources/\">Mailchimp resources</a>"
+    ]
+  },
+  {
+    "id": "klaviyo-reviews",
+    "source": [
+      "https://help.klaviyo.com/hc/en-us/articles/26922347702939",
+      "https://help.klaviyo.com/hc/en-us/articles/22500017241883"
+    ],
+    "positive": [
+      "<div id=\"klaviyo-reviews-all\" data-id=\"all\"></div>",
+      "<div class=\"klaviyo-star-rating-widget\" data-id=\"14567\" data-product-title=\"Cup\" data-product-type=\"Home\"></div>"
+    ],
+    "negative": [
+      "<script async src=\"https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=ABCDEF\"></script>",
+      "<div class=\"klaviyo-form-ABCDEF\"></div><div class=\"star-rating-widget\">4 stars</div>"
+    ]
+  },
+  {
+    "id": "apple-pay",
+    "source": [
+      "https://developer.apple.com/documentation/applepayontheweb/displaying-apple-pay-buttons-using-javascript?changes=__7_1",
+      "https://developer.apple.com/documentation/applepayontheweb/applepaysession/canmakepayments?changes=_4"
+    ],
+    "positive": [
+      "<script src=\"https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js\"></script><apple-pay-button buttonstyle=\"black\" type=\"buy\" locale=\"en-US\"></apple-pay-button>",
+      "<script>if(window.ApplePaySession && ApplePaySession.canMakePayments()) document.querySelector('#wallet').hidden=false;</script>"
+    ],
+    "negative": [
+      "<a href=\"https://www.apple.com/apple-pay/\">Learn about Apple Pay</a>",
+      "<script src=\"https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js\"></script>"
+    ]
+  },
+  {
+    "id": "stripe",
+    "source": [
+      "https://docs.stripe.com/payments/checkout/migration?locale=ja-JP"
+    ],
+    "positive": [
+      "<script src=\"https://js.stripe.com/v3/\"></script><script>const checkout = Stripe('pk_test_example');</script>",
+      "<script async src=\"https://js.stripe.com/v3/buy-button.js\"></script><stripe-buy-button buy-button-id=\"buy_btn_example\" publishable-key=\"pk_test_example\"></stripe-buy-button>"
+    ],
+    "negative": [
+      "<a href=\"https://stripe.com/jobs\">Stripe careers</a>",
+      "<div class=\"stripe\"><img src=\"/img/stripe-pattern.svg\"></div>"
+    ]
+  },
+  {
+    "id": "recaptcha",
+    "source": [
+      "https://developers.google.com/recaptcha/docs/display",
+      "https://docs.cloud.google.com/recaptcha/docs/faq"
+    ],
+    "positive": [
+      "<script src=\"https://www.google.com/recaptcha/api.js\" async defer></script><div class=\"g-recaptcha\" data-sitekey=\"example\"></div>",
+      "<script src=\"https://www.recaptcha.net/recaptcha/enterprise.js?render=example\"></script>"
+    ],
+    "negative": [
+      "<script src=\"https://js.hcaptcha.com/1/api.js\" async defer></script><div class=\"h-captcha\" data-sitekey=\"example\"></div>",
+      "<a href=\"https://www.google.com/recaptcha/about/\">About reCAPTCHA</a>"
+    ]
+  }
+]

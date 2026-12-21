@@ -1,0 +1,11 @@
+{
+  "name": "Hexo",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg"
+  ],
+  "description": "Node.js framework for generating static blogs.",
+  "website": "https://hexo.io/"
+}

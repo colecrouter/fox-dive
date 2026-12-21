@@ -1,0 +1,6 @@
+{
+  "package": "fast-deep-equal",
+  "exports": [
+    "default"
+  ]
+}

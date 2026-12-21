@@ -1,0 +1,6 @@
+{
+  "package": "moment",
+  "exports": [
+    "default"
+  ]
+}

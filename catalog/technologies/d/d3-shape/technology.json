@@ -1,0 +1,12 @@
+{
+  "name": "d3-shape",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "visualization"
+  ],
+  "package": "d3-shape",
+  "componentOf": "d3-array"
+}

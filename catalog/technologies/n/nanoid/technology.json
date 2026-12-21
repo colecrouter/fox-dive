@@ -1,0 +1,11 @@
+{
+  "name": "nanoid",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "identifiers"
+  ],
+  "package": "nanoid"
+}

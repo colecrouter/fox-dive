@@ -1,0 +1,13 @@
+[
+  {
+    "hosts": [
+      "cdn.usefathom.com"
+    ],
+    "tag": "script",
+    "path": "/script.js",
+    "reason": "Fathom Analytics script on cdn.usefathom.com at /script.js.",
+    "key": "svcFathom0",
+    "weight": 3,
+    "direct": true
+  }
+]

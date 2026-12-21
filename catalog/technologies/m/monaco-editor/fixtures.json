@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<div class=\"monaco-editor\"><div class=\"overflow-guard\"><div class=\"view-lines\"></div></div></div>",
+    "<section class=\"monaco-editor\"><div class=\"overflow-guard\"><textarea class=\"inputarea\"></textarea></div></section>",
+    "<script src=\"https://unpkg.com/monaco-editor@0.58.0/min/vs/editor/editor.main.js\"></script>",
+    "<section id=\"code\"></section><script>const root = document.getElementById('code'); monaco.editor.create(root)</script>"
+  ],
+  "negative": [
+    "<div class=\"monaco-editor\"><div class=\"view-lines\"></div></div>",
+    "<p>Monaco Editor</p>",
+    "<div class=\"monaco-editor\"><textarea class=\"inputarea\"></textarea></div>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/other@1/min/vs/loader.js\"></script>",
+    "<script>monaco.editor.create(root)</script><script>document.getElementById(\"example\")</script>",
+    "<pre>monaco.editor.create(document.getElementById(\"code\"))</pre>"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "dexie",
+      "name": "dexie",
+      "version": "4.4.7",
+      "license": "Apache-2.0",
+      "resolved": "https://registry.npmjs.org/dexie/-/dexie-4.4.7.tgz",
+      "integrity": "sha512-wemFiCl3DTCnfzyqepUTX1ugbYbkTrw3aEZOG7YjAOUoEQB5g5PrEywPzk5JpbX/SxqQ9IvjUpxCDIEjoOWEfA=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "dexie",
+      "name": "dexie",
+      "version": "4.3.0",
+      "license": "Apache-2.0",
+      "resolved": "https://registry.npmjs.org/dexie/-/dexie-4.3.0.tgz",
+      "integrity": "sha512-5EeoQpJvMKHe6zWt/FSIIuRa3CWlZeIl6zKXt+Lz7BU6RoRRLgX9dZEynRfXrkLcldKYCBiz7xekTEylnie1Ug=="
+    }
+  ]
+}

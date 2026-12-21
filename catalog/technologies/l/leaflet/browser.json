@@ -1,0 +1,28 @@
+[
+  {
+    "pattern": "map without controls",
+    "expected": true,
+    "html": "",
+    "ready": ".leaflet-overlay-pane svg path",
+    "package": "leaflet",
+    "entry": "import {map, circleMarker} from 'leaflet'; const m=map(root,{zoomControl:false,attributionControl:false}).setView([0,0],4); circleMarker([0,0]).addTo(m)"
+  },
+  {
+    "pattern": "removed CDN stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "leaflet",
+    "stylesheet": {
+      "file": "dist/leaflet.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "similar markup",
+    "expected": false,
+    "html": "<div class=\"leaflet-container\"><canvas></canvas></div>",
+    "ready": "canvas"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "pako",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "compression"
+  ],
+  "package": "pako"
+}

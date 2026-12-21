@@ -3,7 +3,10 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"exports": "./index.mjs",
+	"exports": {
+		".": "./index.mjs",
+		"./rules": "./rules.mjs"
+	},
 	"dependencies": {
 		"@fox-dive/technologies": "0.1.0"
 	}

@@ -1,0 +1,11 @@
+{
+  "name": "ajv",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "ajv"
+}

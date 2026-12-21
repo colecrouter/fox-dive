@@ -1,0 +1,35 @@
+[
+  {
+    "key": "bootstrapDistribution",
+    "package": "bootstrap",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/js/bootstrap.js",
+      "dist/js/bootstrap.min.js",
+      "dist/js/bootstrap.bundle.js",
+      "dist/js/bootstrap.bundle.min.js",
+      "dist/js/bootstrap.esm.js",
+      "dist/js/bootstrap.esm.min.js",
+      "dist/css/bootstrap.css",
+      "dist/css/bootstrap.min.css",
+      "dist/css/bootstrap-grid.css",
+      "dist/css/bootstrap-grid.min.css",
+      "dist/css/bootstrap-reboot.css",
+      "dist/css/bootstrap-reboot.min.css",
+      "dist/css/bootstrap-utilities.css",
+      "dist/css/bootstrap-utilities.min.css",
+      "dist/css/bootstrap.rtl.css",
+      "dist/css/bootstrap.rtl.min.css"
+    ],
+    "weight": 3,
+    "reason": "Bootstrap distribution asset referenced or observed on a package CDN.",
+    "direct": true
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "Google Tag Manager",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "tag-management"
+  ],
+  "description": "Client-side marketing tag management.",
+  "website": "https://marketingplatform.google.com/about/tag-manager/"
+}

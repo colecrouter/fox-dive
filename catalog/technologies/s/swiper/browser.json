@@ -1,0 +1,36 @@
+[
+  {
+    "pattern": "custom element with shadow wrapper",
+    "expected": true,
+    "html": "<swiper-container><swiper-slide>A</swiper-slide><swiper-slide>B</swiper-slide></swiper-container>",
+    "ready": "[data-ready=yes]",
+    "package": "swiper",
+    "entry": "import {register} from 'swiper/element/bundle'; register(); if(root.firstChild.swiper?.initialized)root.dataset.ready='yes'"
+  },
+  {
+    "pattern": "vertical carousel",
+    "expected": true,
+    "html": "<div class=\"swiper-wrapper\"><div class=\"swiper-slide\">A</div></div>",
+    "ready": ".swiper-vertical .swiper-slide-active",
+    "package": "swiper",
+    "entry": "import Swiper from 'swiper'; new Swiper(root,{direction:'vertical',height:200,width:300})"
+  },
+  {
+    "pattern": "removed CDN stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "swiper",
+    "stylesheet": {
+      "file": "swiper-bundle.min.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "similar markup",
+    "expected": false,
+    "html": "<swiper-container><div class=\"swiper-slide\">Preview</div></swiper-container>",
+    "ready": "swiper-container"
+  }
+]

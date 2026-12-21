@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@preact/signals",
+      "name": "@preact/signals",
+      "version": "2.12.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@preact/signals/-/signals-2.12.0.tgz",
+      "integrity": "sha512-7WhK67IFwHdzpKZftNpzRZWMXq27+sJoP7MtlepdZAMB6UW2U2hQc7mJ5RbtbJem5zzd5EM4+MA/S7Nmu8iQig=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@preact/signals",
+      "name": "@preact/signals",
+      "version": "2.11.4",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@preact/signals/-/signals-2.11.4.tgz",
+      "integrity": "sha512-Rb+5RPo9gWSaHtzJeauhHxiC8KP/IF2DEPkHPEOGOnuy2wnJzRqyeLRankUCYd6ADqtxS6GnWGv6Ie343d8aYw=="
+    }
+  ]
+}

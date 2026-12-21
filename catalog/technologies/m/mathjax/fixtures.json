@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<mjx-container jax=\"CHTML\"><mjx-math></mjx-math></mjx-container>",
+    "<mjx-container jax=\"SVG\"><svg></svg></mjx-container>"
+  ],
+  "negative": [
+    "<mjx-container jax=\"CHTML\"><svg></svg></mjx-container>",
+    "<p>MathJax</p>"
+  ]
+}

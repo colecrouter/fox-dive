@@ -1,0 +1,6 @@
+{
+  "package": "@floating-ui/dom",
+  "exports": [
+    "computePosition"
+  ]
+}

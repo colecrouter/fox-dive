@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://static.hotjar.com/c/hotjar-123.js?sv=6\"></script>",
+    "<script>let h=window;h._hjSettings={hjid:730,hjsv:6,hjdebug:false};let s=document.createElement('script');s.src='https://static.hotjar.com/c/hotjar-'+h._hjSettings.hjid+'.js?sv='+h._hjSettings.hjsv;document.head.append(s)</script>"
+  ],
+  "negative": [
+    "<script src=\"https://static.hotjar.com.invalid/c/hotjar-123.js?sv=6\"></script>",
+    "<script src=\"https://static.hotjar.com/other.js?path=/c/hotjar-123.js?sv=6\"></script>",
+    "<link rel=\"preload\" href=\"https://static.hotjar.com/c/hotjar-123.js?sv=6\">",
+    "<script>function hj(type,value){console.log(type,value)}hj('event', 'local')</script>",
+    "<script>window._hjSettings={hjid:2,hjsv:6}</script>"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<i class=\"fa-solid fa-user\">",
+    "<i class=\"fas fa-home\">",
+    "<svg class=\"svg-inline--fa\" data-icon=\"user\" data-prefix=\"fas\"></svg>",
+    "<script src=\"https://kit.fontawesome.com/demo.js\"></script>",
+    "<span class=\"fa-brands fa-github\">"
+  ],
+  "negative": [
+    "<i class=\"fa-user\">",
+    "<i class=\"fa-solid\">",
+    "<i class=\"fa\">",
+    "<i class=\"fa-solid status\">"
+  ]
+}

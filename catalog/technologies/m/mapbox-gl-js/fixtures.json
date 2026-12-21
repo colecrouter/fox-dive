@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<div class=\"mapboxgl-map\"><div class=\"mapboxgl-canvas-container\"><canvas class=\"mapboxgl-canvas\"></canvas></div></div>",
+    "<div class=\"mapboxgl-marker mapboxgl-marker-anchor-center\"><svg></svg></div>"
+  ],
+  "negative": [
+    "<div class=\"mapboxgl-map\"><canvas class=\"mapboxgl-canvas\"></canvas></div>",
+    "<p>Mapbox GL JS</p>",
+    "<div class=\"mapboxgl-marker\"></div>",
+    "<div class=\"mapboxgl-marker\"><svg></svg></div>",
+    "<div class=\"maplibregl-marker mapboxgl-marker mapboxgl-marker-anchor-center\"><svg></svg></div>",
+    "<div class=\"mapboxgl-map maplibregl-map\"><div class=\"mapboxgl-canvas-container\"><canvas class=\"mapboxgl-canvas\"></canvas></div></div>"
+  ]
+}

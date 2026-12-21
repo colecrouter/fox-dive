@@ -1,0 +1,14 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "KaTeX typography lacks a distinctive cluster of declared custom properties. Renamed local CSS alone may be invisible."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "A katex global can be a named DOM element. Module imports and server rendering can omit the binding."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No trained reference or structural module for KaTeX in this page draft. An opaque bundle before rendering could be missed."
+  }
+}

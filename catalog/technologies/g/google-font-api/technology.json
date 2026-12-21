@@ -1,0 +1,10 @@
+{
+  "name": "Google Font API",
+  "layers": [
+    "network",
+    "integration"
+  ],
+  "functions": [
+    "fonts"
+  ]
+}

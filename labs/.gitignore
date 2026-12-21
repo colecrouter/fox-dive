@@ -1,0 +1,14 @@
+generated/
+catalog/kit/.svelte-kit/
+catalog/kit/build/
+frameworks/apps/next/.next/
+frameworks/apps/next/out/
+frameworks/apps/nuxt/.nuxt/
+frameworks/apps/nuxt/.output/
+frameworks/apps/astro/.astro/
+extension/unpacked/
+catalog/unpacked/
+native/engine.wasm
+catalog/catalog.bin
+ownership/reselected.bin
+native/signals.json

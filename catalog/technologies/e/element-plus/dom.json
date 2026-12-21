@@ -1,0 +1,32 @@
+[
+  {
+    "key": "elementplusPage0",
+    "selector": "[id^=\"el-popper-container-\"],.el-tooltip__trigger,.el-tag__content",
+    "weight": 2,
+    "reason": "Element Plus popper, tooltip or tag content marker."
+  },
+  {
+    "key": "elementplusPage1",
+    "selector": ".el-button,.el-icon,.el-tag,.el-card,.el-input",
+    "weight": 1,
+    "reason": "Element component class."
+  },
+  {
+    "key": "elementplusRendered",
+    "selector": "[data-v-app] button.el-button[aria-disabled] > span",
+    "weight": 3,
+    "reason": "Vue 3 app contains an Element button with accessibility state and a label."
+  },
+  {
+    "key": "elementplusInput",
+    "selector": ".el-input > .el-input__wrapper > input.el-input__inner",
+    "weight": 2,
+    "reason": "Element Plus input wrapper and native input."
+  },
+  {
+    "key": "elementplusSsrButton",
+    "selector": "button.el-button:is([ariadisabled=\"true\"],[ariadisabled=\"false\"]) > span",
+    "weight": 2,
+    "reason": "Element Plus server-rendered button state and label."
+  }
+]

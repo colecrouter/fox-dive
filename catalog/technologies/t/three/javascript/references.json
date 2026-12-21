@@ -1,0 +1,6 @@
+{
+  "package": "three",
+  "exports": [
+    "Mesh"
+  ]
+}

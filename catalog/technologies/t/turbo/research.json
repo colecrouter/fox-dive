@@ -1,0 +1,10 @@
+{
+  "css": {
+    "status": "not applicable",
+    "reason": "No required custom property namespace for these interactions. Optional application styles can be shared."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Rendered tests score page evidence only. Static analysis could identify a private bundle without surviving page markers."
+  }
+}

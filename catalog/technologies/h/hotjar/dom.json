@@ -1,0 +1,15 @@
+[
+  {
+    "probe": {
+      "inlineAll": [
+        "_hjSettings",
+        "hjid",
+        "hjsv",
+        "//static.hotjar.com/c/hotjar-"
+      ]
+    },
+    "reason": "Inline Hotjar loader with site and version settings.",
+    "key": "hotjarInline",
+    "weight": 3
+  }
+]

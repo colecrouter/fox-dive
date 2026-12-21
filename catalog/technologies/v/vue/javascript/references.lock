@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "vue",
+      "name": "vue",
+      "version": "3.5.48",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/vue/-/vue-3.5.48.tgz",
+      "integrity": "sha512-gKZNTRN5XnjUZsCxzP8FmJPh2CjeyQhigwnmCFugna0DrXhPFm6MQJvq2VBaE5sFcargITTOkpExdhUXzn6SOQ=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "vue",
+      "name": "vue",
+      "version": "3.4.38",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/vue/-/vue-3.4.38.tgz",
+      "integrity": "sha512-f0ZgN+mZ5KFgVv9wz0f4OgVKukoXtS3nwET4c2vLBGQR50aI8G0cqbFtLlX9Yiyg3LFGBitruPHt2PxwTduJEw=="
+    }
+  ]
+}

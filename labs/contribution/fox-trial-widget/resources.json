@@ -1,0 +1,13 @@
+[
+  {
+    "key": "foxTrialScript",
+    "hosts": [
+      "cdn.foxtrial.example"
+    ],
+    "tag": "script",
+    "prefix": "/widget/",
+    "weight": 3,
+    "direct": true,
+    "reason": "Script reference in the Fox Trial widget CDN directory."
+  }
+]

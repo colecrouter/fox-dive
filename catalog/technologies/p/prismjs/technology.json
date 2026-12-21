@@ -1,0 +1,14 @@
+{
+  "name": "prismjs",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "rendering",
+    "syntax-highlighting"
+  ],
+  "package": "prismjs",
+  "label": "Prism"
+}

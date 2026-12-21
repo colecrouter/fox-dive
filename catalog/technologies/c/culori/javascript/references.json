@@ -1,0 +1,6 @@
+{
+  "package": "culori",
+  "exports": [
+    "converter"
+  ]
+}

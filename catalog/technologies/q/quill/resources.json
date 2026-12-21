@@ -1,0 +1,24 @@
+[
+  {
+    "key": "quillDistribution",
+    "package": "quill",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/quill.js",
+      "dist/quill.core.js",
+      "dist/quill.snow.css",
+      "dist/quill.core.css",
+      "dist/quill.bubble.css"
+    ],
+    "weight": 3,
+    "direct": true,
+    "reason": "Quill distribution file referenced or observed on a package CDN (quill)."
+  }
+]

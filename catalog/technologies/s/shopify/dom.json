@@ -1,0 +1,23 @@
+[
+  {
+    "key": "shopifyMeta",
+    "selector": "meta[name=\"shopify-checkout-api-token\"],meta[name=\"shopify-digital-wallet\"]",
+    "weight": 3,
+    "direct": true,
+    "reason": "Shopify checkout metadata."
+  },
+  {
+    "key": "shopifySection",
+    "selector": "[id^=\"shopify-section-\"],.shopify-section",
+    "weight": 2,
+    "reason": "Shopify theme section."
+  },
+  {
+    "key": "shopifyCart",
+    "weight": 1,
+    "reason": "Cart form targeting a Shopify route.",
+    "probe": {
+      "cartForm": true
+    }
+  }
+]

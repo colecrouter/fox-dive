@@ -1,4 +1,0 @@
-{
-	"positive": ["<astro-island component-url=\"a\">"],
-	"negative": ["<main>Astro</main>"]
-}

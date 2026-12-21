@@ -1,0 +1,13 @@
+[
+  {
+    "hosts": [
+      "chimpstatic.com"
+    ],
+    "tag": "script",
+    "prefix": "/mcjs-connected/js/users/",
+    "reason": "Mailchimp script on chimpstatic.com at /mcjs-connected/js/users/*.",
+    "key": "svcMailchimp0",
+    "weight": 3,
+    "direct": true
+  }
+]

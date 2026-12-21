@@ -1,0 +1,36 @@
+[
+  {
+    "key": "sentryBrowserModule",
+    "package": "@sentry/browser",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "build/npm/esm/index.js",
+      "build/npm/esm/prod/index.js",
+      "build/npm/esm/dev/index.js"
+    ],
+    "weight": 3,
+    "reason": "Browser SDK package entry referenced or observed on an npm CDN."
+  },
+  {
+    "key": "sentryReactModule",
+    "package": "@sentry/react",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "build/esm/index.js"
+    ],
+    "weight": 3,
+    "reason": "Sentry React SDK entry referenced or observed on an npm CDN."
+  }
+]

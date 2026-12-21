@@ -1,0 +1,9 @@
+[
+  {
+    "key": "jekyllGenerator",
+    "selector": "meta[name=\"generator\" i][content^=\"Jekyll \" i]",
+    "weight": 3,
+    "reason": "Jekyll generator metadata.",
+    "direct": true
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "package": "lit",
+  "exports": [
+    "html"
+  ]
+}

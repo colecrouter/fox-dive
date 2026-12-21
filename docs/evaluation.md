@@ -1,0 +1,77 @@
+# Evaluating detection quality
+
+A technology's coverage and the strength of a particular finding answer different questions. A distinctive match can be reliable even if many other uses go unseen.
+
+## Evidence and responsibility
+
+- **Implemented** means the system can express and compile the rule.
+- **Tested** means observed behavior matches the development fixtures. Boolean fixtures exercise scoring directly. Markup fixtures additionally exercise collection. Neither executes a live application.
+- **Evaluated** means someone independent of implementation has supplied unseen examples and the frozen detector has been scored on them.
+- **Reviewed** records human judgment about the sample, limitations, attribution and acceptable tradeoffs. CI cannot supply this judgment.
+
+Separate rendered applications, inert HTML, passive requests and bundled JavaScript into identifiable cohorts. Record unavailable inputs and abstentions. Label targets before inspecting predictions. Include different usage patterns, near neighbors, versions and negative examples. Exclude duplicate development examples and inspect secondary findings. Once a result informs a change, that case becomes regression evidence.
+
+## Checks and benchmarks
+
+Production CI runs npm run verify. The optional npm run labs command uses [research prerequisites](../labs/README.md) to replay historical JavaScript and application behavior. The [pilot](../labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
+
+The pilot counts Probable and Confirmed for recall. Its confirmed precision check uses the lower endpoint of a two-sided 95% Wilson interval. Related examples can violate independence. Thresholds, sample design and changes to a frozen corpus warrant separate review. Current evidence falls short of the 90% recall and 99% precision-evidence targets. Expansion remains paused.
+
+The [contribution trial](../labs/contribution/README.md) records the independent page and structural authoring exercises.
+
+## Focused evaluation
+
+From the root use npm ci and npm run build. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `npm run evaluate -- bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Add `--json` and use npm run --silent for machine-readable output. Page rules compile from current source. Rebuild after changing WASM or reference assets.
+
+Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under npm run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. Example:
+
+```json
+[{"pattern":"late script","source":"https://example.org/docs","expected":true,"html":"","requests":[{"name":"https://example.org/sdk.js","initiatorType":"script"}]}]
+```
+
+The markup collector runs in jsdom without executing scripts. Bundle cases use independently minified exports with dependency retention checked by esbuild. Durations exclude fixture construction and are diagnostic only. A false positive is a strong finding for a negatively labeled target. Other findings require manual review.
+
+A bundle row replaces html and requests with `"bundle": {"entry": "zustand/middleware", "exports": ["persist", "createJSONStorage"]}`. Its technology metadata supplies the expected npm package. Negative rows select an actual alternative dependency. The runner rejects a recipe when emitted package membership disagrees with its label. See the [Zustand examples](../catalog/technologies/z/zustand/evaluation.json). The CLI evaluates available inputs and reports missing cases explicitly. The release gate remains a separate decision.
+
+## Comparing development cases
+
+Choose a new path once per trial. This example measures what the browser cases add to an existing set. To include existing browser cases in the fixed set, also use `--render` on the first command.
+
+```sh
+npm ci --prefix labs/pilot --legacy-peer-deps --ignore-scripts
+npx playwright install chromium
+mkdir -p labs/generated/research
+npm run evaluate -- bootstrap --freeze labs/generated/research/before.json
+npm run evaluate -- bootstrap --render --compare labs/generated/research/before.json
+```
+
+The first command that scores cases creates an exclusive snapshot of input digests, labels, outcomes and build identifiers. Keep this file across iterations. Comparison rejects edited snapshots, a different ID selection, missing or changed inputs and changed labels. It matches by content even after renaming a pattern. Browser identity includes built assets, package version, readiness and interaction settings. Keep the browser version stable as well. Checksums catch accidental drift. Independent review still owns labels, semantic duplication and the decision to replace a snapshot.
+
+Each fixed case is retained, recovered, unresolved or a regression. A regression exits nonzero, including a newly matched control. New cases have separate denominators and failures. Unresolved misses and new failures are reported for investigation. Changes between Probable and Confirmed appear in JSON. Review them separately. The development comparison has no effect on release thresholds.
+
+## Reading the research matrix
+
+For each target, the matrix counts examples where at least one check fired per channel. DOM includes inline text probes. Resources come from document URLs, timing from supplied or browser-recorded requests. One delivery can register in both. Runtime covers page-world bindings. JavaScript counts target matches on separate bundle inputs. These columns overlap. Control activations identify shared evidence even below the finding threshold. JSON includes check keys, per-case evidence, secondary findings and reasons.
+
+An observed positive takes precedence over a manual status. Other cells default to untested unless [research.json](../catalog/schemas/research.schema.json) explains what was investigated, unavailable or inapplicable. A blank cell is a research question. Look for an alternative usage that bypasses the strongest rule, even with perfect fixture results.
+
+## Running local applications
+
+Only run reviewed, trusted [browser recipes](../catalog/technologies/e/element-plus/browser.json). The optional flag executes HTML and bundled code. Each recipe gets a fresh Chromium context. The runner serves local assets at fixture URLs, blocks service workers and aborts other routed requests. CDN URLs are fulfilled from installed files. This is a test harness for trusted code. It does not measure live network behavior.
+
+The entry can import pilot dependencies and mount into `root`. The named package must contribute emitted bytes for script cases. A stylesheet can use a CDN URL and be removed after loading to isolate timing evidence. The runner optionally clicks, waits for the ready selector to be attached and records the live document, runtime and resource signals. Choose a state that proves the intended interaction completed. JSON includes the first 2,048 characters of body markup for diagnosis. The runner scores page evidence only. Use separate bundle recipes for static JS analysis. Review package attribution and controls manually. See the [first trial](../labs/workflow/rendered.md).
+
+## Investigating runtime evidence
+
+After the [local application setup](#comparing-development-cases), run from the repository root.
+
+```sh
+npm run evaluate -- sentry-browser --runtime-diff
+npm run --silent evaluate -- sentry-browser --runtime-diff --watch __SENTRY__ --json
+```
+
+This opt-in development mode implies `--render`. Each trusted recipe gets a fresh page. The first snapshot follows initial HTML and stylesheet setup, immediately before the application bundle. The second follows the optional click and ready selector. Inline setup in the initial HTML is already present at baseline. The CLI shows top-level changes. Each Chromium row in JSON has runtimeDiff.changes with path arrays, change kinds and types. Compare matching controls before promoting a path to a [runtime check](evidence.md#nested-runtime-checks).
+
+New and replaced globals are explored automatically. Use `--watch A,B` to compare properties on pre-existing objects mutated in place. Only `--values` includes short primitive samples in the diff. Even paths and fixture markup may contain sensitive data. Use synthetic local fixtures and review output before sharing. This diagnostic never ships to the extension.
+
+The walk skips accessors, function internals and repeated object identities. It explores up to twelve nested levels and 128 keys per object with a 4,096-entry traversal budget. Inspect truncated and skipped before interpreting absence. Aliases, short-lived changes and inaccessible objects can be missed. Proxy traps can run. A diff describes changes during a time window and cannot assign ownership by itself.

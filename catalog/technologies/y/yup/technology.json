@@ -1,0 +1,11 @@
+{
+  "name": "yup",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "yup"
+}

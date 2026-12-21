@@ -1,0 +1,15 @@
+{
+  "name": "Angular",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "ui",
+    "rendering",
+    "ssr"
+  ],
+  "website": "https://angular.dev/",
+  "package": "@angular/core"
+}

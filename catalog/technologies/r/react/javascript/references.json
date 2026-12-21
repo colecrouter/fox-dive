@@ -1,0 +1,11 @@
+{
+  "package": "react",
+  "exports": [
+    "useState"
+  ],
+  "references": [
+    "react",
+    "react17"
+  ],
+  "family": "React"
+}

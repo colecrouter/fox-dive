@@ -1,0 +1,6 @@
+{
+  "package": "immer",
+  "exports": [
+    "produce"
+  ]
+}

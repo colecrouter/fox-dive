@@ -1,0 +1,24 @@
+[
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "prefix": "/v3/",
+    "reason": "Stripe script on js.stripe.com at /v3/*.",
+    "key": "svcStripe0",
+    "weight": 3,
+    "direct": true
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/dahlia/stripe.js",
+    "reason": "The Dahlia release of Stripe.js is referenced.",
+    "key": "svcStripe1",
+    "weight": 3,
+    "direct": true
+  }
+]

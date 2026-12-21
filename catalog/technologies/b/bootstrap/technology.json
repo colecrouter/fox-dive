@@ -1,0 +1,13 @@
+{
+  "name": "Bootstrap",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components",
+    "styling"
+  ],
+  "description": "CSS toolkit with interactive components.",
+  "website": "https://getbootstrap.com/"
+}

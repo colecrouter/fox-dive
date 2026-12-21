@@ -1,0 +1,14 @@
+[
+  {
+    "key": "alpinejsPage0",
+    "selector": "[x-data]",
+    "weight": 2,
+    "reason": "Alpine-style component scope."
+  },
+  {
+    "key": "alpinejsPage1",
+    "selector": "[x-show],[x-text],[x-init],[x-bind],[x-ref],[x-for],[x-model]",
+    "weight": 1,
+    "reason": "Reactive Alpine directive."
+  }
+]

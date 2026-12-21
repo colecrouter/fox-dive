@@ -1,0 +1,9 @@
+[
+  {
+    "key": "hugoGenerator",
+    "selector": "meta[name=\"generator\" i][content^=\"Hugo \" i]",
+    "weight": 3,
+    "reason": "Hugo generator metadata.",
+    "direct": true
+  }
+]

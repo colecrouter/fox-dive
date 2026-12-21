@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@floating-ui/dom",
+      "name": "@floating-ui/dom",
+      "version": "1.8.1",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.1.tgz",
+      "integrity": "sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@floating-ui/dom",
+      "name": "@floating-ui/dom",
+      "version": "1.7.6",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.7.6.tgz",
+      "integrity": "sha512-9gZSAI5XM36880PPMm//9dfiEngYoC6Am2izES1FF406YFsjvyBMmeJ2g4SAju3xWwtuynNRFL2s9hgxpLI5SQ=="
+    }
+  ]
+}

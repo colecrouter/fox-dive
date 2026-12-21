@@ -1,0 +1,11 @@
+{
+  "name": "luxon",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "date-time"
+  ],
+  "package": "luxon"
+}

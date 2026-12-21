@@ -1,0 +1,10 @@
+{
+  "package": "core-js",
+  "exports": [
+    "default"
+  ],
+  "siblings": [
+    "core-js-pure"
+  ],
+  "family": "core-js"
+}

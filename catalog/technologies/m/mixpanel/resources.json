@@ -1,0 +1,13 @@
+[
+  {
+    "hosts": [
+      "cdn.mxpnl.com"
+    ],
+    "tag": "script",
+    "prefix": "/libs/mixpanel-",
+    "reason": "Mixpanel script on cdn.mxpnl.com at /libs/mixpanel-*.",
+    "key": "svcMixpanel0",
+    "weight": 3,
+    "direct": true
+  }
+]

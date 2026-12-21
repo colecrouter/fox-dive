@@ -1,0 +1,8 @@
+[
+  {
+    "key": "foxTrialMount",
+    "selector": "[data-foxtrial]",
+    "weight": 2,
+    "reason": "An element has the Fox Trial widget attribute."
+  }
+]

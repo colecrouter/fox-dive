@@ -1,0 +1,13 @@
+[
+  {
+    "key": "clarity",
+    "hosts": [
+      "www.clarity.ms"
+    ],
+    "tag": "script",
+    "prefix": "/tag/",
+    "weight": 3,
+    "direct": true,
+    "reason": "Clarity tracking script."
+  }
+]

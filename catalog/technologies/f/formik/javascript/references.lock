@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "formik",
+      "name": "formik",
+      "version": "2.4.9",
+      "license": "Apache-2.0",
+      "resolved": "https://registry.npmjs.org/formik/-/formik-2.4.9.tgz",
+      "integrity": "sha512-5nI94BMnlFDdQRBY4Sz39WkhxajZJ57Fzs8wVbtsQlm5ScKIR1QLYqv/ultBnobObtlUyxpxoLodpixrsf36Og=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "formik",
+      "name": "formik",
+      "version": "2.3.3",
+      "license": "Apache-2.0",
+      "resolved": "https://registry.npmjs.org/formik/-/formik-2.3.3.tgz",
+      "integrity": "sha512-rKfEMQ/pz6MwtVFKZOr2t+SLcRGKOc44e0KZRWujodTNDfoCllRrNreNyehJgxZv+sN3UZBWayqQsAUefSy9Bg=="
+    }
+  ]
+}

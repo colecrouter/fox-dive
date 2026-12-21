@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://www.google-analytics.com/analytics.js\"></script>",
+    "<script src=\"https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://www.google-analytics.com.invalid/analytics.js\"></script>",
+    "<script src=\"https://www.google-analytics.com/other.js?path=/analytics.js\"></script>",
+    "<link rel=\"preload\" href=\"https://www.google-analytics.com/analytics.js\">",
+    "<script src=\"https://www.googletagmanager.com/gtag/js?id=AW-EXAMPLE\"></script>",
+    "<script src=\"https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE\"></script>"
+  ]
+}

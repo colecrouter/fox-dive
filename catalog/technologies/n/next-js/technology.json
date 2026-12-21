@@ -1,0 +1,16 @@
+{
+  "name": "Next.js",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "framework",
+    "rendering",
+    "ssg",
+    "ssr",
+    "hydration"
+  ],
+  "website": "https://nextjs.org/"
+}

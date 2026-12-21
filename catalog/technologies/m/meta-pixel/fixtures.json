@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://connect.facebook.net/en_US/fbevents.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://connect.facebook.net.invalid/en_US/fbevents.js\"></script>",
+    "<script src=\"https://connect.facebook.net/other.js?path=/en_US/fbevents.js\"></script>",
+    "<link rel=\"preload\" href=\"https://connect.facebook.net/en_US/fbevents.js\">",
+    "<script src=\"https://connect.facebook.net/en_US/sdk.js\"></script>"
+  ]
+}

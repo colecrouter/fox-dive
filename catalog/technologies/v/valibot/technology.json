@@ -1,0 +1,11 @@
+{
+  "name": "valibot",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "valibot"
+}

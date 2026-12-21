@@ -1,0 +1,6 @@
+{
+  "package": "react-router",
+  "exports": [
+    "createBrowserRouter"
+  ]
+}

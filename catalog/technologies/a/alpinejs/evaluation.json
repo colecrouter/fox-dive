@@ -1,0 +1,86 @@
+[
+  {
+    "pattern": "removed loader",
+    "expected": true,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "lookalike package",
+    "expected": false,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/alpinejs-extra@3.17.6/dist/cdn.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "host suffix",
+    "expected": false,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.example/alpinejs@3.17.6/dist/cdn.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch for inspection",
+    "expected": false,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "query reference",
+    "expected": false,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/other/index.js?src=https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated file",
+    "expected": false,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/alpinejs@3.17.6/dist/plugin.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "floating version after removal",
+    "expected": true,
+    "source": "https://alpinejs.dev/essentials/installation",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

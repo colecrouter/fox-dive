@@ -1,0 +1,47 @@
+[
+  {
+    "pattern": "interactive collapse",
+    "expected": true,
+    "html": "<button data-bs-toggle=\"collapse\" data-bs-target=\"#info\">Details</button><div class=\"collapse\" id=\"info\">Info</div>",
+    "ready": "#info.show",
+    "package": "bootstrap",
+    "entry": "import Collapse from 'bootstrap/js/dist/collapse';new Collapse(document.querySelector('#info'),{toggle:false})",
+    "click": "button"
+  },
+  {
+    "pattern": "programmatic button",
+    "expected": true,
+    "html": "<button class=\"btn btn-primary\">Save</button>",
+    "ready": "button.active",
+    "package": "bootstrap",
+    "entry": "import Button from 'bootstrap/js/dist/button';new Button(root.firstChild).toggle()"
+  },
+  {
+    "pattern": "local theme",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "bootstrap",
+    "stylesheet": {
+      "file": "dist/css/bootstrap.min.css"
+    }
+  },
+  {
+    "pattern": "removed CDN stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "bootstrap",
+    "stylesheet": {
+      "file": "dist/css/bootstrap.min.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "native toggle",
+    "expected": false,
+    "html": "<button class=\"btn active\" aria-pressed=\"true\">Save</button>",
+    "ready": "button"
+  }
+]

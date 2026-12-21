@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "removed unpkg script",
+    "source": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "source": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "similar package",
+    "source": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/leaflet-demo@1.9.4/dist/leaflet.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "misleading query",
+    "source": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/demo.js?next=/dist/leaflet.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "host suffix",
+    "source": "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example/npm/leaflet@1.9.4/dist/leaflet.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

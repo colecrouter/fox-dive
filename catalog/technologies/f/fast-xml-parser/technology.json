@@ -1,0 +1,13 @@
+{
+  "name": "fast-xml-parser",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "parsing",
+    "serialization"
+  ],
+  "package": "fast-xml-parser"
+}

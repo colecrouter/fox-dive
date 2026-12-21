@@ -1,0 +1,11 @@
+{
+  "name": "pinia",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "pinia"
+}

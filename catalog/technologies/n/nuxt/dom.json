@@ -1,0 +1,15 @@
+[
+  {
+    "key": "nuxtData",
+    "selector": "script[data-nuxt-data],script#__NUXT_DATA__",
+    "weight": 3,
+    "direct": true,
+    "reason": "Nuxt payload metadata."
+  },
+  {
+    "key": "nuxtRoot",
+    "selector": "#__nuxt",
+    "weight": 1,
+    "reason": "Nuxt mount element."
+  }
+]

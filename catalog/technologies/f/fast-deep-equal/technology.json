@@ -1,0 +1,11 @@
+{
+  "name": "fast-deep-equal",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "utilities"
+  ],
+  "package": "fast-deep-equal"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "key": "monacoeditorMarkup",
+    "selector": ".monaco-editor .overflow-guard .view-lines",
+    "weight": 3,
+    "reason": "Monaco viewport with its overflow guard and text lines.",
+    "direct": true
+  },
+  {
+    "key": "monacoeditorScript",
+    "selector": "script:is([src^=\"https://cdn.jsdelivr.net/npm/monaco-editor@\"],[src^=\"https://unpkg.com/monaco-editor@\"]):is([src$=\"/min/vs/loader.js\"],[src$=\"/min/vs/editor/editor.main.js\"],[src$=\"/dev/vs/loader.js\"],[src$=\"/dev/vs/editor/editor.main.js\"])",
+    "weight": 3,
+    "reason": "Monaco Editor loader or editor entry referenced from a package CDN."
+  },
+  {
+    "key": "monacoeditorInput",
+    "selector": ".monaco-editor .overflow-guard textarea.inputarea",
+    "weight": 3,
+    "reason": "Monaco editor overflow guard with its textarea input."
+  },
+  {
+    "key": "monacoeditorInit",
+    "probe": {
+      "inlineAll": [
+        "monaco.editor.create(",
+        "document.getElementById("
+      ]
+    },
+    "weight": 3,
+    "reason": "Inline Monaco editor creation with a DOM lookup."
+  }
+]

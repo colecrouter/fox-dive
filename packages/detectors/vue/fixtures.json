@@ -1,4 +1,0 @@
-{
-	"positive": ["<main data-v-app>"],
-	"negative": ["<main>Vue</main>"]
-}

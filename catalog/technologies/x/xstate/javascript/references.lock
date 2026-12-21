@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "xstate",
+      "name": "xstate",
+      "version": "5.33.5",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/xstate/-/xstate-5.33.5.tgz",
+      "integrity": "sha512-i6lL5nZqAUo98TfvOsRETUJS9tlXfcmDuNuyZyNCIR8jIdVorqoMcce5pGyWwA6g2aagtWobCrMsNbd93xgjhg=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "xstate",
+      "name": "xstate",
+      "version": "5.32.6",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/xstate/-/xstate-5.32.6.tgz",
+      "integrity": "sha512-WfA8WNrh6r9osuGwVm+aIPM4jmMW2LKHV1Yv9thYpOtL4HVF/kobh95K/O8v2jDCpDmP2EoY+6uvuqHXCZ6ZLw=="
+    }
+  ]
+}

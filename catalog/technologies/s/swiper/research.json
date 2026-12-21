@@ -1,0 +1,14 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "Theme variables can appear in overrides without a Swiper installation. Local theme-only builds may escape detection."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "An element property named swiper can belong to another slider. Custom classes may hide initialized instances."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No trained reference or structural module for Swiper in this page draft. An opaque bundle before rendering could be missed."
+  }
+}

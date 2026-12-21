@@ -1,0 +1,10 @@
+{
+  "name": "formik",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "formik"
+}

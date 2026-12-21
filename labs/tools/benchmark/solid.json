@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://monkeytype.com/",
+    "runtime": {
+      "solidDelegation": true,
+      "solidHandler": true
+    }
+  },
+  {
+    "url": "https://playground.solidjs.com/",
+    "runtime": {}
+  }
+]

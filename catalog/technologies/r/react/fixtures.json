@@ -1,0 +1,10 @@
+{
+  "positive": [
+    {
+      "reactMount": true
+    }
+  ],
+  "negative": [
+    "<main>React</main>"
+  ]
+}

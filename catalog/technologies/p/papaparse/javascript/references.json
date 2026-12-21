@@ -1,0 +1,6 @@
+{
+  "package": "papaparse",
+  "exports": [
+    "default"
+  ]
+}

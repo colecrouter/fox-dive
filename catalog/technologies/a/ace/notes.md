@@ -1,0 +1,15 @@
+# Ace
+
+Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/ace-builds@1.39.0/src/ace.js) identifies the class or element vocabulary. Checks the attached renderer hierarchy. A source block styled as an Ace preview is insufficient.
+
+[Icon candidate](https://ace.c9.io/doc/site/images/favicon.ico) from the project site. Review rights before redistribution.
+
+## Development trial
+
+Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. One iteration with Chromium reached 3/4 fixed positives and 0/4 fixed false positives. Added 4/4 positives and 0/8 false positives. No regressions, control signals, secondary findings or new failures. These are development cases only.
+
+The [ace-builds package](https://www.npmjs.com/package/ace-builds) ships four src variants with ace.js. Chromium mounted 1.45.2 from the minified no-conflict build with a hidden gutter and read-only content. Ace Admin navigation and static highlighted lines do not establish editor use. A missing rule for root-relative ace-builds scripts accounted for one fixed miss. Exact distribution paths now give Probable because a site can reuse those filenames. Paths with query strings or arbitrary local prefixes still fall outside this selector.
+
+The remaining legacy-positive-2 is ambiguous attribution. Inline ace.edit text also occurs in comments and an unrelated object can implement edit. Reliable recovery needs binding-aware analysis or an observed mount.
+
+Package CDN checks restrict jsDelivr and unpkg to listed files. Synthetic timing covers a removed loader and rejects a fetch, a lookalike hostname and an example file. Neither declared URLs nor timing prove successful execution. Evicted requests, renamed bundles without a visible editor and shadow roots can escape detection. See research.json for runtime, stylesheet and bundle limitations.

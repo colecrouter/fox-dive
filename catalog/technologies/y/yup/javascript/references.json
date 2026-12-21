@@ -1,0 +1,6 @@
+{
+  "package": "yup",
+  "exports": [
+    "object"
+  ]
+}

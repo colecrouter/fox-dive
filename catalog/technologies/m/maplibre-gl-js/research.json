@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "status": "untested",
+    "reason": "No target binding check. A stable own property could identify a component without distinctive markup."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "The runner executes bundled code but does not score its AST. An owned bundle signature might cover programmatic usage."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "A standalone stylesheet may be unused. The current distribution rule requires script evidence."
+  }
+}

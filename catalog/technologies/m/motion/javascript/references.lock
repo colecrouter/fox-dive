@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "motion",
+      "name": "motion",
+      "version": "15.0.3",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/motion/-/motion-15.0.3.tgz",
+      "integrity": "sha512-TNEN/ALprlMM/uhPSZyTnf3volbuE383YZ2U54Vs46KMahPt6nUu6uE5/d/S3IkGgkFiF4Eo/x4bbgjP/8JBgQ=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "motion",
+      "name": "motion",
+      "version": "15.0.2",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/motion/-/motion-15.0.2.tgz",
+      "integrity": "sha512-rMvRwalAK0f36b/6QJKeGQIPTJrkqt54+Nf2bXsxouavWMt7T+bRvWe7k43do1S+GXYWINNHkOuAUGRNXF5fhg=="
+    }
+  ]
+}

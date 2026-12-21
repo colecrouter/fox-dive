@@ -1,0 +1,1 @@
+This unpublished example uses a fictional library and invented samples. It tests exact feature co-occurrence across the scan. Unrelated scripts could supply one feature each. Property mangling or removal of diagnostics could prevent detection. No real versions or deployments were assessed.

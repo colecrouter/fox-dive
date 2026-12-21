@@ -1,0 +1,15 @@
+# Monaco Editor
+
+Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.css) identifies the class or element vocabulary. Embedded VS Code surfaces can also render this editor. The signal cannot distinguish host products.
+
+This check inspects main-document markup. It cannot establish a JS bundle import, active execution or a version.
+
+No icon was verified.
+
+## Development trial
+
+Checked the [0.52.2 AMD loader](https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js) and local monaco-editor 0.58.0 distribution and editor view sources. Fixtures cover editor.main.js, guarded textarea and inline editor creation alongside the existing viewport. A generic loader.js or inputarea can belong to other software. Require the versioned package CDN prefix and specific loader or editor path, or the editor and guard ancestors for textarea evidence. The [playground](https://microsoft.github.io/monaco-editor/playground.html) illustrates the API.
+
+New findings are probable. Inline creation requires a DOM lookup in the same script. Comments or strings can match and the loader can be present without an editor. Aliases, query suffixes, private bundles and global-only installs may escape detection.
+
+2026-12-20 16:38:23–16:39:46 CST, development only. Initial 1/4 positives and 0/4 false positives. Three missing rules for guarded input, CDN loader and inline setup. After a shared selector compile error was resolved, one scored iteration reached 7/7 and 0/8 including added fixtures. No secondary hits. Focused fixtures passed. Stopped at development coverage.

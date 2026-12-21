@@ -1,0 +1,12 @@
+{
+  "name": "Leaflet",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps",
+    "visualization"
+  ],
+  "description": "Interactive maps with tile layers, markers and overlays.",
+  "website": "https://leafletjs.com/"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "loader removed after insertion",
+    "source": "https://registry.npmjs.org/@hotjar/browser/-/browser-1.0.7.tgz",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.hotjar.com/c/hotjar-7321.js?sv=6",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "prefetch only",
+    "source": "https://registry.npmjs.org/@hotjar/browser/-/browser-1.0.7.tgz",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.hotjar.com/c/hotjar-7321.js?sv=6",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

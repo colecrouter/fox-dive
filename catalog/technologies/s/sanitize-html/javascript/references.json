@@ -1,0 +1,6 @@
+{
+  "package": "sanitize-html",
+  "exports": [
+    "default"
+  ]
+}

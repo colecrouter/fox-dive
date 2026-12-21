@@ -1,0 +1,8 @@
+[
+  {
+    "key": "openGraph",
+    "selector": "meta[property^=\"og:\"]",
+    "weight": 3,
+    "reason": "Open Graph metadata."
+  }
+]

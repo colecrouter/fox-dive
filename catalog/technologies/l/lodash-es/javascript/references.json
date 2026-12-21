@@ -1,0 +1,13 @@
+{
+  "package": "lodash-es",
+  "exports": [
+    "debounce"
+  ],
+  "siblings": [
+    "lodash",
+    "lodash.debounce",
+    "lodash.isequal"
+  ],
+  "family": "Lodash",
+  "familyOnly": true
+}

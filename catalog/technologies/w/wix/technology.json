@@ -1,0 +1,14 @@
+{
+  "name": "Wix",
+  "layers": [
+    "content",
+    "infrastructure"
+  ],
+  "functions": [
+    "cms",
+    "hosting",
+    "site-builder"
+  ],
+  "description": "Hosted website builder and content management platform.",
+  "website": "https://www.wix.com"
+}

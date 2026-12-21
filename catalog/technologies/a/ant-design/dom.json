@@ -1,0 +1,8 @@
+[
+  {
+    "key": "antdesignPage0",
+    "selector": ".ant-btn.ant-btn-primary,.ant-btn.ant-btn-default,.ant-app .ant-row,.ant-form .ant-form-item,.ant-table-wrapper .ant-table",
+    "weight": 3,
+    "reason": "Ant Design component class combination."
+  }
+]

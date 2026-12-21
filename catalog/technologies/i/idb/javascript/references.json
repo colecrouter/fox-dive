@@ -1,0 +1,6 @@
+{
+  "package": "idb",
+  "exports": [
+    "openDB"
+  ]
+}

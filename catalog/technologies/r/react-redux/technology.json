@@ -1,0 +1,13 @@
+{
+  "name": "react-redux",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "react-redux",
+  "label": "React Redux",
+  "componentOf": "redux"
+}

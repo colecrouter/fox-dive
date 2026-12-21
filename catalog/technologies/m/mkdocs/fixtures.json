@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.8.2\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"MkDocsish 3\"><meta name=\"description\" content=\"mkdocs-1.6.1, mkdocs-material-9.8.2\">",
+    "<p>MkDocs</p>",
+    "<meta name=\"generator\" content=\"mkdocs-material-9.8.2\">"
+  ]
+}

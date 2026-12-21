@@ -1,0 +1,11 @@
+{
+  "name": "react-hook-form",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "react-hook-form",
+  "label": "React Hook Form"
+}

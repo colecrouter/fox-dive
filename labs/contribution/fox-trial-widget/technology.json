@@ -1,0 +1,10 @@
+{
+  "name": "Fox Trial Widget",
+  "description": "Fictional UI widget for offline detector tests.",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "widget"
+  ]
+}

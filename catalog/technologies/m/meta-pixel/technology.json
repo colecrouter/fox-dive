@@ -1,0 +1,11 @@
+{
+  "name": "Meta Pixel",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Meta advertising conversion measurement.",
+  "website": "https://www.facebook.com/business/tools/meta-pixel"
+}

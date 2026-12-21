@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<html _hk=\"1\"><script>window._$HY={completed:[]}</script>"
+  ],
+  "negative": [
+    "<main>Solid</main>"
+  ]
+}

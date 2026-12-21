@@ -1,0 +1,12 @@
+{
+  "name": "@preact/signals",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "reactivity"
+  ],
+  "package": "@preact/signals",
+  "componentOf": "preact-signals-core"
+}

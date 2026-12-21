@@ -1,0 +1,28 @@
+[
+  {
+    "pattern": "custom element gallery",
+    "expected": true,
+    "package": "swiper",
+    "html": "<swiper-container initial-slide=\"1\"><swiper-slide>Shop</swiper-slide><swiper-slide>Sale</swiper-slide></swiper-container>",
+    "entry": "import {register} from 'swiper/element/bundle';register()",
+    "ready": "swiper-slide.swiper-slide-active:has-text(\"Sale\")"
+  },
+  {
+    "pattern": "vertical news deck",
+    "expected": true,
+    "package": "swiper",
+    "html": "<button>Next</button><main style=\"height:180px\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\">Markets</div><div class=\"swiper-slide\">Weather</div></div></main>",
+    "entry": "import Swiper from 'swiper';const s=new Swiper('main',{direction:'vertical',speed:0});root.querySelector('button').onclick=()=>s.slideNext()",
+    "ready": "main .swiper-slide-active:has-text(\"Weather\")",
+    "click": "button",
+    "stylesheet": {
+      "file": "swiper.css"
+    }
+  },
+  {
+    "pattern": "native snapping gallery",
+    "html": "<section aria-roledescription=\"carousel\" style=\"display:flex;overflow:auto;scroll-snap-type:x mandatory\"><article style=\"scroll-snap-align:start;min-width:100%\">Top</article><article style=\"scroll-snap-align:start;min-width:100%\">Sale</article></section>",
+    "ready": "section article:nth-child(2)",
+    "expected": false
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<meta name=\"Generator\" content=\"WordPress 6.5\">",
+    "<script src=\"https://example.test/wp-includes/js/a.js\"></script><link rel=\"stylesheet\" href=\"/wp-content/themes/test/main.css\">",
+    "<link id=\"child-css\" rel=\"stylesheet\" href=\"/wp-content/themes/child/style.css\">",
+    "<meta name=\"generator\" content=\"WordPress\">"
+  ],
+  "negative": [
+    "<meta name=\"description\" content=\"WordPress 6.5\">",
+    "<meta name=\"generator\" content=\"WordPressLike\">",
+    "<script src=\"https://example.test/wp-content/widgets/app.js\"></script>",
+    "<link rel=\"stylesheet\" id=\"app-css\" href=\"/assets/app.css?file=/wp-content/themes/app/style.css\">",
+    "<link rel=\"preload\" id=\"app-css\" href=\"/wp-content/themes/app/style.css\">",
+    "<link rel=\"stylesheet\" href=\"/wp-content/themes/export/style.css\">"
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "angularVersion",
+    "selector": "[ng-version]",
+    "weight": 3,
+    "direct": true,
+    "reason": "Angular version attribute."
+  },
+  {
+    "key": "angularScope",
+    "weight": 1,
+    "reason": "Angular scoped style attribute.",
+    "probe": {
+      "attributePrefixes": [
+        "_nghost-",
+        "_ngcontent-"
+      ]
+    }
+  }
+]

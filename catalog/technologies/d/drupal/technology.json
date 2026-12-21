@@ -1,0 +1,12 @@
+{
+  "name": "Drupal",
+  "layers": [
+    "content",
+    "server"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Content management platform for structured websites.",
+  "website": "https://www.drupal.org"
+}

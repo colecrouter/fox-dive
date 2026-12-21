@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<div class=\"swiper-initialized\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.css\">"
+  ],
+  "negative": [
+    "<div class=\"swiper\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
+    "<p>Swiper</p>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/swiper@14.5.0/examples/demo.js\"></script>"
+  ]
+}

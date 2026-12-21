@@ -1,0 +1,12 @@
+{
+  "name": "Statsig",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags",
+    "experimentation"
+  ],
+  "description": "Feature flagging, experimentation and product analytics.",
+  "website": "https://statsig.com"
+}

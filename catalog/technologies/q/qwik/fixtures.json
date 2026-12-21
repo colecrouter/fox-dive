@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<main q:container=\"paused\" q:version=\"1\">"
+  ],
+  "negative": [
+    "<main>Qwik</main>"
+  ]
+}

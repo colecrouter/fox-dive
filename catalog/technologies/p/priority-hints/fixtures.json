@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<img fetchpriority=\"high\">"
+  ],
+  "negative": [
+    "<main>Priority Hints</main>"
+  ]
+}

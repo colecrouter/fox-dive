@@ -1,0 +1,88 @@
+[
+  {
+    "key": "bootstrapPage1",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "stylesheet",
+    "prefix": "/npm/bootstrap@",
+    "weight": 3,
+    "reason": "Bootstrap CDN stylesheet.",
+    "direct": true
+  },
+  {
+    "key": "bootstrapPage2",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "prefix": "/npm/bootstrap@",
+    "weight": 3,
+    "reason": "Bootstrap CDN script.",
+    "direct": true
+  },
+  {
+    "key": "bootstrapJsdelivrScriptTiming",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "prefix": "/npm/bootstrap@",
+    "weight": 3,
+    "tag": "request",
+    "initiator": "script",
+    "reason": "Observed script request for the versioned bootstrap package on cdn.jsdelivr.net."
+  },
+  {
+    "key": "bootstrapJsdelivrStyleTiming",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "prefix": "/npm/bootstrap@",
+    "weight": 3,
+    "tag": "request",
+    "initiator": "link",
+    "reason": "Observed link request for the versioned bootstrap package on cdn.jsdelivr.net."
+  },
+  {
+    "key": "bootstrapUnpkgScript",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "prefix": "/bootstrap@",
+    "weight": 3,
+    "tag": "script",
+    "reason": "Versioned bootstrap package script reference on unpkg.com."
+  },
+  {
+    "key": "bootstrapUnpkgScriptTiming",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "prefix": "/bootstrap@",
+    "weight": 3,
+    "tag": "request",
+    "initiator": "script",
+    "reason": "Observed script request for the versioned bootstrap package on unpkg.com."
+  },
+  {
+    "key": "bootstrapUnpkgStyle",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "prefix": "/bootstrap@",
+    "weight": 3,
+    "tag": "stylesheet",
+    "reason": "Versioned bootstrap package stylesheet reference on unpkg.com."
+  },
+  {
+    "key": "bootstrapUnpkgStyleTiming",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "prefix": "/bootstrap@",
+    "weight": 3,
+    "tag": "request",
+    "initiator": "link",
+    "reason": "Observed link request for the versioned bootstrap package on unpkg.com."
+  }
+]

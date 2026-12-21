@@ -1,0 +1,9 @@
+{
+  "name": "cdnjs",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ]
+}

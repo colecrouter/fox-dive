@@ -1,0 +1,206 @@
+[
+  {
+    "pattern": "@sentry/browser init",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "init"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/browser BrowserClient",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "BrowserClient"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/browser browserTracingIntegration",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "browserTracingIntegration"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/browser breadcrumbsIntegration",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "breadcrumbsIntegration"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/browser makeFetchTransport",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "makeFetchTransport"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/browser defaultStackParser",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "defaultStackParser"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/core captureException",
+    "expected": false,
+    "source": "npm @sentry/core",
+    "bundle": {
+      "entry": "@sentry/core",
+      "exports": [
+        "captureException"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/core initAndBind",
+    "expected": false,
+    "source": "npm @sentry/core",
+    "bundle": {
+      "entry": "@sentry/core",
+      "exports": [
+        "initAndBind"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/core Scope",
+    "expected": false,
+    "source": "npm @sentry/core",
+    "bundle": {
+      "entry": "@sentry/core",
+      "exports": [
+        "Scope"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/core createTransport",
+    "expected": false,
+    "source": "npm @sentry/core",
+    "bundle": {
+      "entry": "@sentry/core",
+      "exports": [
+        "createTransport"
+      ]
+    }
+  },
+  {
+    "pattern": "@sentry/core getClient",
+    "expected": false,
+    "source": "npm @sentry/core",
+    "bundle": {
+      "entry": "@sentry/core",
+      "exports": [
+        "getClient"
+      ]
+    }
+  },
+  {
+    "pattern": "@bugsnag/js default",
+    "expected": false,
+    "source": "npm @bugsnag/js",
+    "bundle": {
+      "entry": "@bugsnag/js",
+      "exports": [
+        "default"
+      ]
+    }
+  },
+  {
+    "pattern": "https://cdn.jsdelivr.net/npm/@sentry/browser@11.28.0/build/npm/esm/prod/index.js",
+    "expected": true,
+    "source": "synthetic timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@sentry/browser@11.28.0/build/npm/esm/prod/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "https://unpkg.com/@sentry/core@11.28.0/build/npm/esm/prod/index.js",
+    "expected": false,
+    "source": "synthetic timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@sentry/core@11.28.0/build/npm/esm/prod/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "https://o123.ingest.sentry.io/api/123/envelope/",
+    "expected": false,
+    "source": "synthetic timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o123.ingest.sentry.io/api/123/envelope/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "https://unpkg.com/@sentry/browser@11.28.0/examples/test.js",
+    "expected": false,
+    "source": "synthetic timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@sentry/browser@11.28.0/examples/test.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "expected": true,
+    "pattern": "React distribution script",
+    "html": "",
+    "source": "Synthetic timing based on @sentry/react 10.22.0 module entry",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@sentry/react@10.22.0/build/esm/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "expected": false,
+    "pattern": "React distribution fetch",
+    "html": "",
+    "source": "Synthetic timing based on @sentry/react 10.22.0 module entry",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@sentry/react@10.22.0/build/esm/index.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

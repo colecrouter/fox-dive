@@ -1,4 +1,4 @@
-import { rules } from "../technologies/generated.mjs";
+import { rules } from "@fox-dive/technologies/generated";
 export { rules };
 export function mergePage(findings, page, definitions = rules) {
 	const byName = new Map(findings.map((x) => [x.name, x]));
@@ -9,14 +9,15 @@ export function mergePage(findings, page, definitions = rules) {
 		if (score && (score >= (r.review ?? 3) || byName.has(r.name)))
 			eligible.set(r.name, { ...r, score, matched });
 	}
-	function add(name, level, why, kind = "technology") {
+	function add(name, level, why, kind = "technology", pageKeys = []) {
 		const f = byName.get(name);
 		if (f) {
 			if (level === "Confirmed match" || (f.level === "Review" && level === "Probable"))
 				f.level = level;
 			f.why.push(...why);
+			(f.pageKeys ??= []).push(...pageKeys);
 		} else {
-			const item = { name, level, why, kind, files: [] };
+			const item = { name, level, why, kind, pageKeys, files: [] };
 			findings.push(item);
 			byName.set(name, item);
 		}
@@ -46,6 +47,7 @@ export function mergePage(findings, page, definitions = rules) {
 							: "Review",
 				r.matched.map((k) => r.reasons?.[k] ?? k),
 				r.kind,
+				r.matched,
 			);
 			if (strong(r.name))
 				for (const parent of r.implies ?? [])

@@ -1,0 +1,6 @@
+{
+  "package": "eventemitter3",
+  "exports": [
+    "default"
+  ]
+}

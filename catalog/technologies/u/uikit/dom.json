@@ -1,0 +1,20 @@
+[
+  {
+    "key": "uikitPage0",
+    "selector": "[uk-grid],[uk-navbar],[uk-toggle],[uk-icon],[data-uk-grid],[data-uk-navbar]",
+    "weight": 3,
+    "reason": "UIkit component directive."
+  },
+  {
+    "key": "uikitPage1",
+    "selector": ".uk-button.uk-button-primary,.uk-button.uk-button-default,.uk-navbar-container .uk-navbar-left,.uk-section .uk-container",
+    "weight": 3,
+    "reason": "UIkit component class combination."
+  },
+  {
+    "key": "uikitRendered",
+    "selector": ".uk-alert[uk-alert],.uk-alert[data-uk-alert]",
+    "weight": 3,
+    "reason": "UIkit alert directive and initialized class on the same element."
+  }
+]

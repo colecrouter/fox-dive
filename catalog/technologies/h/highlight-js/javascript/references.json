@@ -1,0 +1,6 @@
+{
+  "package": "highlight.js",
+  "exports": [
+    "default"
+  ]
+}

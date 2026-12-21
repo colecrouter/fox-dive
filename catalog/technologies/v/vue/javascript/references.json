@@ -1,0 +1,12 @@
+{
+  "package": "vue",
+  "exports": [
+    "createApp"
+  ],
+  "ownerPackages": [
+    "@vue/runtime-dom",
+    "@vue/runtime-core",
+    "@vue/compiler-core",
+    "@vue/compiler-dom"
+  ]
+}

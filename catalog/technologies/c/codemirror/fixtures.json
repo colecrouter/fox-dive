@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<div class=\"cm-editor\"><div class=\"cm-scroller\"><div class=\"cm-content\"></div></div></div>",
+    "<script src=\"https://unpkg.com/@codemirror/view@6.44.3/dist/index.js\"></script>",
+    "<script src=\"/codemirror/lib/codemirror.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js\"></script>"
+  ],
+  "negative": [
+    "<div class=\"cm-editor\"><article class=\"cm-content\"></article></div>",
+    "<p>CodeMirror</p>",
+    "<div class=\"CodeMirror\"><pre class=\"CodeMirror-lines\">x</pre></div>",
+    "<script>// Example: CodeMirror.fromTextArea(input)</script>",
+    "<script src=\"https://unpkg.com/@codemirror/view-demo@1/dist/index.js\"></script>",
+    "<script src=\"/track?asset=/@codemirror/view@6.44.3/dist/index.js\"></script>"
+  ]
+}

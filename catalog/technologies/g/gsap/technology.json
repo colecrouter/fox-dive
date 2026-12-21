@@ -1,0 +1,11 @@
+{
+  "name": "gsap",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "package": "gsap",
+  "label": "GSAP"
+}

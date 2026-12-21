@@ -1,0 +1,23 @@
+[
+  {
+    "key": "elementplusDistribution",
+    "package": "element-plus",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/index.css",
+      "dist/index.full.js",
+      "dist/index.full.min.js",
+      "dist/index.full.mjs",
+      "dist/index.full.min.mjs"
+    ],
+    "weight": 3,
+    "reason": "Element Plus distribution asset referenced or observed on a package CDN."
+  }
+]

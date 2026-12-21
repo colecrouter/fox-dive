@@ -1,0 +1,6 @@
+{
+  "package": "uuid",
+  "exports": [
+    "v4"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Microsoft Clarity",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ]
+}

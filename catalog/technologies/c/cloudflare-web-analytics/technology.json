@@ -1,0 +1,11 @@
+{
+  "name": "Cloudflare Web Analytics",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Browser performance and traffic measurement.",
+  "website": "https://www.cloudflare.com/web-analytics/"
+}

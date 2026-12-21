@@ -1,0 +1,12 @@
+{
+  "name": "Swiper",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Touch-enabled slides and carousels.",
+  "website": "https://swiperjs.com/"
+}

@@ -1,5 +1,5 @@
-import { runtime } from "../../packages/browser/runtime.mjs";
-import { discover } from "../../packages/browser/discover.mjs";
+import { runtime } from "@fox-dive/browser/runtime";
+import { discover } from "@fox-dive/browser/discover";
 const el = (id) => document.getElementById(id);
 const node = (tag, text, cls = "") => {
 	const n = document.createElement(tag);
@@ -10,7 +10,7 @@ const node = (tag, text, cls = "") => {
 const ms = (n) => Math.round(n) + " ms";
 const bytes = (n) =>
 	n < 1000 ? n + " B" : n < 1e6 ? (n / 1e3).toFixed(1) + " kB" : (n / 1e6).toFixed(1) + " MB";
-import { technologies, plan } from "../../packages/technologies/index.mjs";
+import { technologies, plan } from "@fox-dive/technologies";
 let worker;
 function analyze(scripts, page) {
 	return new Promise((resolve, reject) => {
@@ -68,8 +68,9 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 		}),
 	);
 	el("results").replaceChildren();
+	const byId = new Map(Object.values(technologies).map((meta) => [meta.id, meta]));
 	for (const f of findings) {
-		const info = Object.hasOwn(technologies, f.name) ? technologies[f.name] : {};
+		const info = byId.get(f.id) ?? {};
 		const detail = node("details", ""),
 			summary = node("summary", info.label ?? f.name);
 		summary.append(node("span", f.level, "tag " + f.level.split(" ")[0].toLowerCase()));
@@ -135,30 +136,24 @@ async function scan() {
 			.catch(() => {
 				throw Error("This page does not allow script inspection.");
 			});
-		const { host, scripts, overflow, page } = frame.result;
+		const { host, scripts, overflow, page, coverage } = frame.result;
 		const [probe] = await chrome.scripting
 			.executeScript({
 				target: { tabId: tab.id, documentIds: [frame.documentId] },
 				world: "MAIN",
 				func: runtime,
+				args: [plan.runtime ?? []],
 			})
 			.catch(() => []);
-		for (const key of [
-			"reactMount",
-			"vueMount",
-			"angularContext",
-			"shopifyGlobal",
-			"jqueryGlobal",
-			"solidBootstrap",
-			"solidDelegation",
-			"solidHandler",
-		])
-			if (probe?.result?.[key] === true) page[key] = true;
+		// The page world is untrusted. Accept only requested boolean signals.
+		for (const { key } of plan.runtime ?? []) if (probe?.result?.[key] === true) page[key] = true;
 		el("host").textContent = host;
 		el("status").textContent = "Collecting " + scripts.length + " scripts…";
 		const discovery = performance.now() - start;
 		const report = await analyze(scripts, page);
 		render(report, overflow, discovery, performance.now() - start);
+		if (coverage?.css?.unreadable || coverage?.css?.truncated)
+			el("status").textContent += " · Partial stylesheet coverage";
 		if (!probe?.result) el("status").textContent += " · Runtime checks unavailable";
 	} catch (e) {
 		el("status").textContent = e.message;

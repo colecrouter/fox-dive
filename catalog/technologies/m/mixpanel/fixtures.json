@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.mxpnl.com.invalid/libs/mixpanel-2-latest.min.js\"></script>",
+    "<script src=\"https://cdn.mxpnl.com/other.js?path=/libs/mixpanel-2-latest.min.js\"></script>",
+    "<link rel=\"preload\" href=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\">"
+  ]
+}

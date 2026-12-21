@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<div id=\"klaviyo-product-reviews-wrapper\">",
+    "<div id=\"klaviyo-reviews-all\" data-id=\"123\">",
+    "<div class=\"klaviyo-star-rating-widget\" data-id=\"123\">",
+    "<div id=\"klaviyo-reviews-carousel-wrapper\">"
+  ],
+  "negative": [
+    "<script src=\"https://static.klaviyo.com/onsite/js/klaviyo.js\"></script>",
+    "<div class=\"klaviyo-star-rating-widget\">"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div class=\"q-layout q-layout--standard\">",
+    "<button class=\"q-btn\"><span class=\"q-btn__content\">"
+  ],
+  "negative": [
+    "<button class=\"q-btn\">",
+    "<main class=\"q-layout\">"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "d3-color",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "visualization"
+  ],
+  "package": "d3-color",
+  "componentOf": "d3-array"
+}

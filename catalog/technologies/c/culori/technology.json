@@ -1,0 +1,11 @@
+{
+  "name": "culori",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "color"
+  ],
+  "package": "culori"
+}

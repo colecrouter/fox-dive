@@ -1,0 +1,11 @@
+{
+  "name": "Shopify",
+  "layers": [
+    "content",
+    "infrastructure"
+  ],
+  "functions": [
+    "commerce",
+    "hosting"
+  ]
+}

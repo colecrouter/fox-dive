@@ -1,0 +1,10 @@
+[
+  {
+    "key": "shopifyGlobal",
+    "weight": 2,
+    "reason": "Shopify namespace.",
+    "runtime": {
+      "global": "Shopify"
+    }
+  }
+]

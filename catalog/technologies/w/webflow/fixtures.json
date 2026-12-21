@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta name=\"Generator\" content=\"Webflow\">",
+    "<html data-wf-page=\"123\" data-wf-site=\"abc\">"
+  ],
+  "negative": [
+    "<meta name=\"description\" content=\"Webflow\">",
+    "<meta name=\"generator\" content=\"WebflowLike\">",
+    "<html data-wf-site=\"abc\">"
+  ]
+}

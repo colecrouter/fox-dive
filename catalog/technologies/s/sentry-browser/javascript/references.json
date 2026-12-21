@@ -1,0 +1,6 @@
+{
+  "package": "@sentry/browser",
+  "exports": [
+    "init"
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "key": "gatsbyGenerator",
+    "selector": "meta[name=\"generator\" i][content^=\"Gatsby \" i]",
+    "weight": 3,
+    "reason": "Gatsby generator metadata.",
+    "direct": true
+  }
+]

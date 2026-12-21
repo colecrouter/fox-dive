@@ -1,0 +1,11 @@
+{
+  "name": "Umami",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Website analytics with cloud and self-hosted deployments.",
+  "website": "https://umami.is"
+}

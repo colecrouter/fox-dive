@@ -1,0 +1,11 @@
+{
+  "name": "qs",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "serialization"
+  ],
+  "package": "qs"
+}

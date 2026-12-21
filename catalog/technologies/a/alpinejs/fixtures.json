@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<div x-data=\"{}\"><span x-show=\"open\"></span></div>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/alpinejs@3/dist/module.esm.min.js\"></script>"
+  ],
+  "negative": [
+    "<div x-data=\"payload\">",
+    "<input x-model=\"label\">",
+    "<script src=\"https://cdn.jsdelivr.net/npm/alpinejs-extra@1/main.js\"></script>"
+  ]
+}

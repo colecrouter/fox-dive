@@ -1,0 +1,17 @@
+[
+  {
+    "pattern": "inline click handler",
+    "expected": true,
+    "package": "htmx.org",
+    "html": "<button hx-on:click=\"this.classList.add('active')\">Save</button>",
+    "entry": "import htmx from 'htmx.org';htmx.process(root)",
+    "ready": "button.active",
+    "click": "button"
+  },
+  {
+    "pattern": "similar markup",
+    "expected": false,
+    "html": "<button data-hx-on=\"click\">Save</button>",
+    "ready": "#root"
+  }
+]

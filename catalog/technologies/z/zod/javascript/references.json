@@ -1,0 +1,6 @@
+{
+  "package": "zod",
+  "exports": [
+    "object"
+  ]
+}

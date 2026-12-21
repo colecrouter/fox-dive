@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js?apikey=example\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.jsdelivr.net.invalid/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js?apikey=example\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/other.js?path=/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js?apikey=example\"></script>",
+    "<link rel=\"preload\" href=\"https://cdn.jsdelivr.net/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js?apikey=example\">",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@statsig/js-client-other@3/index.js\"></script>"
+  ]
+}

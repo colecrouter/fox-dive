@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
+    "<script src=\"https://static.cloudflareinsights.com/beacon.min.js/v1234\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://static.cloudflareinsights.com.invalid/beacon.min.js\"></script>",
+    "<script src=\"https://static.cloudflareinsights.com/other.js?path=/beacon.min.js\"></script>",
+    "<link rel=\"preload\" href=\"https://static.cloudflareinsights.com/beacon.min.js\">",
+    "<script src=\"https://static.cloudflareinsights.com/beacon.min.json\"></script>"
+  ]
+}

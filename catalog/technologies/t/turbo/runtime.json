@@ -1,0 +1,10 @@
+[
+  {
+    "key": "turboGlobal",
+    "weight": 1,
+    "reason": "Turbo global binding.",
+    "runtime": {
+      "global": "Turbo"
+    }
+  }
+]

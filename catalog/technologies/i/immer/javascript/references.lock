@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "immer",
+      "name": "immer",
+      "version": "11.2.15",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/immer/-/immer-11.2.15.tgz",
+      "integrity": "sha512-KbRz5Jw/RH4d3OYZrRLqoSLS6E7/8HP2MN31oxO9ZnLaWgEEHIyR7cByB+JbfTCrir4m3CYsP079x5FVYMN7ug=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "immer",
+      "name": "immer",
+      "version": "11.1.23",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/immer/-/immer-11.1.23.tgz",
+      "integrity": "sha512-mw7mCNPVpgyj59HLK7cWmrYothlnWHxOJ4cZpoxLAwBtwiB9HQpt7vu/g4PTlmijh+OU/E9YGZttemzj3OvM7A=="
+    }
+  ]
+}

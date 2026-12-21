@@ -1,0 +1,6 @@
+{
+  "package": "luxon",
+  "exports": [
+    "DateTime"
+  ]
+}

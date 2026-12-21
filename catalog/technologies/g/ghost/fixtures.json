@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<meta name=\"Generator\" content=\"Ghost 6.0\">"
+  ],
+  "negative": [
+    "<meta name=\"description\" content=\"Ghost 6.0\">",
+    "<meta name=\"generator\" content=\"GhostLike\">"
+  ]
+}

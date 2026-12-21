@@ -1,0 +1,9 @@
+[
+  {
+    "selector": "meta[name=\"generator\" i][content=\"Drupal\" i],meta[name=\"generator\" i][content^=\"Drupal \" i]",
+    "reason": "The generator meta tag names Drupal.",
+    "key": "svcDrupal0",
+    "weight": 3,
+    "direct": true
+  }
+]

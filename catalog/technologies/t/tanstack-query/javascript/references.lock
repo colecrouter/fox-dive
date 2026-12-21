@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@tanstack/query-core",
+      "name": "@tanstack/query-core",
+      "version": "5.108.9",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.108.9.tgz",
+      "integrity": "sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@tanstack/query-core",
+      "name": "@tanstack/query-core",
+      "version": "5.107.2",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.107.2.tgz",
+      "integrity": "sha512-npIQ9T9CpaEHgwCeqmazMtiBePlaSxfzt5qee2C8KLJnA9Kmiri0Rxls9bCdd0GXu9xCvdWA16t4GWP/bcOXbw=="
+    }
+  ]
+}

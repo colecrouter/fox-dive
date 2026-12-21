@@ -1,0 +1,6 @@
+{
+  "package": "qs",
+  "exports": [
+    "parse"
+  ]
+}

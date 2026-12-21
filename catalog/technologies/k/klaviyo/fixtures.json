@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<script src=\"https://static.klaviyo.com/a\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://static.klaviyo.com.invalid/a\"></script>"
+  ]
+}

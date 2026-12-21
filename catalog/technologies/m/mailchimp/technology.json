@@ -1,0 +1,11 @@
+{
+  "name": "Mailchimp",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Email marketing and connected-site integrations.",
+  "website": "https://mailchimp.com"
+}

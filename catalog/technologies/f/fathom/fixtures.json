@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.usefathom.com/script.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.usefathom.com.invalid/script.js\"></script>",
+    "<script src=\"https://cdn.usefathom.com/other.js?path=/script.js\"></script>",
+    "<link rel=\"preload\" href=\"https://cdn.usefathom.com/script.js\">"
+  ]
+}

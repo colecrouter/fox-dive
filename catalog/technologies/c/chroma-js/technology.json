@@ -1,0 +1,11 @@
+{
+  "name": "chroma-js",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "color"
+  ],
+  "package": "chroma-js"
+}

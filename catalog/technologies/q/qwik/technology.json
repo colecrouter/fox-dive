@@ -1,0 +1,14 @@
+{
+  "name": "Qwik",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "rendering",
+    "ssr",
+    "hydration"
+  ],
+  "website": "https://qwik.dev/"
+}

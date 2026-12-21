@@ -1,4 +1,0 @@
-{
-	"positive": ["<script src=\"https://www.paypal.com/sdk/js\"></script>"],
-	"negative": ["<script src=\"https://www.paypal.com.invalid/a\"></script>"]
-}

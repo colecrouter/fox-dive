@@ -1,0 +1,16 @@
+[
+  {
+    "selector": "meta[name=\"generator\" i][content=\"Webflow\" i]",
+    "reason": "The generator meta tag names Webflow.",
+    "key": "svcWebflow0",
+    "weight": 3,
+    "direct": true
+  },
+  {
+    "selector": "html[data-wf-page][data-wf-site]",
+    "reason": "The document root carries both Webflow page and site identifiers.",
+    "key": "svcWebflow1",
+    "weight": 3,
+    "direct": true
+  }
+]

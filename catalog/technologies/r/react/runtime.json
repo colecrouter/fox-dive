@@ -1,0 +1,15 @@
+[
+  {
+    "key": "reactMount",
+    "weight": 3,
+    "direct": true,
+    "reason": "React fiber or container on a rendered node.",
+    "runtime": {
+      "elementPrefixes": [
+        "__reactFiber$",
+        "__reactContainer$",
+        "__reactInternalInstance$"
+      ]
+    }
+  }
+]

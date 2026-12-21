@@ -1,0 +1,75 @@
+[
+  {
+    "expected": true,
+    "pattern": "rxjs (Observable, Subscription)",
+    "bundle": {
+      "entry": "rxjs",
+      "exports": [
+        "Observable",
+        "Subscription"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/rxjs"
+  },
+  {
+    "expected": true,
+    "pattern": "rxjs (fromEvent, debounceTime, distinctUntilChanged)",
+    "bundle": {
+      "entry": "rxjs",
+      "exports": [
+        "fromEvent",
+        "debounceTime",
+        "distinctUntilChanged"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/rxjs"
+  },
+  {
+    "expected": true,
+    "pattern": "rxjs (BehaviorSubject, combineLatest)",
+    "bundle": {
+      "entry": "rxjs",
+      "exports": [
+        "BehaviorSubject",
+        "combineLatest"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/rxjs"
+  },
+  {
+    "expected": false,
+    "pattern": "mitt (default as mitt)",
+    "bundle": {
+      "entry": "mitt",
+      "exports": [
+        "default as mitt"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/mitt"
+  },
+  {
+    "expected": false,
+    "pattern": "@preact/signals-core (signal, computed, effect)",
+    "bundle": {
+      "entry": "@preact/signals-core",
+      "exports": [
+        "signal",
+        "computed",
+        "effect"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/@preact/signals-core"
+  },
+  {
+    "expected": false,
+    "pattern": "lodash-es (debounce, throttle)",
+    "bundle": {
+      "entry": "lodash-es",
+      "exports": [
+        "debounce",
+        "throttle"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/lodash-es"
+  }
+]

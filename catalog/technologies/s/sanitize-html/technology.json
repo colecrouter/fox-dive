@@ -1,0 +1,11 @@
+{
+  "name": "sanitize-html",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "sanitization"
+  ],
+  "package": "sanitize-html"
+}

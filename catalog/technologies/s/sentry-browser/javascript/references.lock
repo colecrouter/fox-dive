@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@sentry/browser",
+      "name": "@sentry/browser",
+      "version": "11.28.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@sentry/browser/-/browser-11.28.0.tgz",
+      "integrity": "sha512-La2/5PsuLGPXgcAqzUGnp5W1eqItLIUVLGBMQQIpiJPHa6sapbFgqjD6nnuqBcsYfD4pAEuYEy9pjs6H38ZNXw=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@sentry/browser",
+      "name": "@sentry/browser",
+      "version": "11.27.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@sentry/browser/-/browser-11.27.0.tgz",
+      "integrity": "sha512-IcijOfXOpmZ9IMiGL53mwDFwqI1fvj1J1F9tgNpN57uo8jBryvN0tuLutiS0uNJ9ZOoeE9dHX6fLwVThggpyRw=="
+    }
+  ]
+}

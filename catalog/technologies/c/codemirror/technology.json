@@ -1,0 +1,11 @@
+{
+  "name": "CodeMirror",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "editor"
+  ],
+  "description": "Extensible browser code editor.",
+  "website": "https://codemirror.net/"
+}

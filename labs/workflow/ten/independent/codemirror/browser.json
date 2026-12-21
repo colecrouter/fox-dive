@@ -1,0 +1,27 @@
+[
+  {
+    "pattern": "validation query transaction",
+    "expected": true,
+    "package": "@codemirror/view",
+    "html": "<button>Apply</button><section id=\"script\" style=\"width:520px;height:180px\"></section>",
+    "entry": "import {EditorView,lineNumbers} from '@codemirror/view';const v=new EditorView({parent:document.querySelector('#script'),doc:'SELECT id',extensions:[lineNumbers()]});root.querySelector('button').onclick=()=>v.dispatch({changes:{from:9,insert:' FROM orders'}})",
+    "ready": "#script .cm-line:has-text(\"FROM orders\")",
+    "click": "button"
+  },
+  {
+    "pattern": "minimal wrapped note",
+    "expected": true,
+    "package": "codemirror",
+    "html": "<section id=\"script\" style=\"width:520px;height:180px\"></section>",
+    "entry": "import {EditorView,minimalSetup} from 'codemirror';new EditorView({parent:root.firstChild,doc:'Review draft',extensions:[minimalSetup,EditorView.lineWrapping,EditorView.editable.of(false)]})",
+    "ready": "[contenteditable=false] .cm-line:has-text(\"Review draft\")"
+  },
+  {
+    "pattern": "locked build transcript",
+    "expected": false,
+    "package": "ace-builds",
+    "html": "<section id=\"script\" style=\"width:520px;height:180px\"></section>",
+    "entry": "import ace from 'ace-builds/src-min-noconflict/ace.js';const e=ace.edit('script',{readOnly:true,showGutter:false,wrap:true});e.setValue(\"Build started\\nJob completed\",-1)",
+    "ready": "#script .ace_line:has-text(\"Job completed\")"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@bugsnag/js",
+      "name": "@bugsnag/js",
+      "version": "9.1.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@bugsnag/js/-/js-9.1.0.tgz",
+      "integrity": "sha512-4y0LIbnF/ej5tniAXptWNc73fGbuq0L8KV73vWcEu1IS+WZizmVmBNsU1f+I0p4OrdJPetenLlUy8/X6Bj9hRQ=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@bugsnag/js",
+      "name": "@bugsnag/js",
+      "version": "9.0.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@bugsnag/js/-/js-9.0.0.tgz",
+      "integrity": "sha512-XLFkeapRDDV+tlbSl792BnVchiRvX55s3QxL/Ph13CD+90h4riFG1+dYzfLgTeTwuz4Yi0FijDkI9A/zCkLnMg=="
+    }
+  ]
+}

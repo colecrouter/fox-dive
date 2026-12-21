@@ -1,0 +1,143 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "array",
+	"minItems": 1,
+	"uniqueItems": true,
+	"items": {
+		"oneOf": [
+			{
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"key": {
+						"type": "string",
+						"minLength": 1,
+						"pattern": "^[a-z][a-zA-Z0-9]*$"
+					},
+					"weight": {
+						"enum": [1, 2, 3]
+					},
+					"reason": {
+						"type": "string",
+						"minLength": 1
+					},
+					"direct": {
+						"const": true
+					},
+					"selector": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": ["key", "weight", "reason", "selector"]
+			},
+			{
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"key": {
+						"type": "string",
+						"minLength": 1,
+						"pattern": "^[a-z][a-zA-Z0-9]*$"
+					},
+					"weight": {
+						"enum": [1, 2, 3]
+					},
+					"reason": {
+						"type": "string",
+						"minLength": 1
+					},
+					"direct": {
+						"const": true
+					},
+					"probe": {
+						"oneOf": [
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"attributePrefixes": {
+										"type": "array",
+										"minItems": 1,
+										"uniqueItems": true,
+										"items": {
+											"type": "string",
+											"minLength": 1
+										}
+									}
+								},
+								"required": ["attributePrefixes"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"cartForm": {
+										"const": true
+									}
+								},
+								"required": ["cartForm"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"classPrefix": {
+										"type": "string",
+										"minLength": 1,
+										"pattern": "^[a-zA-Z0-9_-]+$"
+									},
+									"min": {
+										"type": "integer",
+										"minimum": 1
+									},
+									"max": {
+										"type": "integer",
+										"minimum": 1
+									},
+									"digit": {
+										"type": "boolean"
+									}
+								},
+								"required": ["classPrefix", "min", "max"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"inlineAll": {
+										"type": "array",
+										"minItems": 1,
+										"uniqueItems": true,
+										"items": {
+											"type": "string",
+											"minLength": 1
+										}
+									}
+								},
+								"required": ["inlineAll"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"inlineAny": {
+										"type": "array",
+										"minItems": 1,
+										"uniqueItems": true,
+										"items": {
+											"type": "string",
+											"minLength": 1
+										}
+									}
+								},
+								"required": ["inlineAny"]
+							}
+						]
+					}
+				},
+				"required": ["key", "weight", "reason", "probe"]
+			}
+		]
+	}
+}

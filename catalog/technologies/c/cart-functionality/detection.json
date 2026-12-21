@@ -1,0 +1,6 @@
+{
+  "kind": "implementation",
+  "requires": [
+    "shopify"
+  ]
+}

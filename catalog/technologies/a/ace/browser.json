@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "minified gutterless preview",
+    "expected": true,
+    "html": "",
+    "ready": ".ace_editor .ace_line",
+    "package": "ace-builds",
+    "entry": "import ace from 'ace-builds/src-min-noconflict/ace';root.style.height='150px';ace.edit(root,{value:'const x = 3',readOnly:true,showGutter:false})"
+  },
+  {
+    "pattern": "native editing surface",
+    "expected": false,
+    "html": "<div contenteditable=\"true\"><p>Text</p></div>",
+    "ready": "[contenteditable]"
+  }
+]

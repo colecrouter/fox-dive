@@ -1,4 +1,0 @@
-{
-	"positive": ["<main ng-version=\"22\">"],
-	"negative": ["<main>Angular</main>"]
-}

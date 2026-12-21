@@ -1,4 +1,0 @@
-{
-	"positive": ["<script src=\"https://cdnjs.cloudflare.com/a\"></script>"],
-	"negative": ["<script src=\"https://cdnjs.cloudflare.com.invalid/a\"></script>"]
-}

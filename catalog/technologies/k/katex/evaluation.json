@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "removed unpkg script",
+    "source": "https://cdn.jsdelivr.net/npm/katex@0.19.1/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/katex@0.19.1/dist/katex.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "source": "https://cdn.jsdelivr.net/npm/katex@0.19.1/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "similar package",
+    "source": "https://cdn.jsdelivr.net/npm/katex@0.19.1/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/katex-demo@0.19.1/dist/katex.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "misleading query",
+    "source": "https://cdn.jsdelivr.net/npm/katex@0.19.1/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/katex@0.19.1/demo.js?next=/dist/katex.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "host suffix",
+    "source": "https://cdn.jsdelivr.net/npm/katex@0.19.1/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example/npm/katex@0.19.1/dist/katex.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

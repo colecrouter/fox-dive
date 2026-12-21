@@ -1,0 +1,12 @@
+{
+  "name": "Element Plus",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Vue component library derived from Element UI.",
+  "website": "https://element-plus.org/"
+}

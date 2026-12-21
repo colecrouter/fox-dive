@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.foxtrial.example/widget/v1.js\"></script>",
+    "<div data-foxtrial></div><style>:root {--foxtrial-gap:1px; --foxtrial-size:12px}</style>",
+    "<script src=\"https://cdn.foxtrial.example/widget/2/module.js?v=2\"></script><div data-foxtrial></div>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.foxtrial.example/widgets/v1.js\"></script>",
+    "<script src=\"https://other.foxtrial.example/widget/v1.js\"></script>",
+    "<div data-foxtrial></div><style>:root {--foxtrial-gap:1px} body {--foxtrial-gap:2px}</style>",
+    "<style>:root {--foxtrial-gap:1px; --foxtrial-size:12px}</style>"
+  ]
+}

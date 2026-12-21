@@ -1,0 +1,14 @@
+{
+  "name": "lit-element",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "ui",
+    "rendering",
+    "components"
+  ],
+  "package": "lit-element",
+  "componentOf": "lit"
+}

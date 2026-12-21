@@ -1,0 +1,12 @@
+{
+  "package": "react-dom",
+  "exports": [
+    "createPortal"
+  ],
+  "references": [
+    "react-dom",
+    "react-dom/client",
+    "reactdom17"
+  ],
+  "family": "React"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "events",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "events"
+  ],
+  "package": "events"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "noneditable wrapped document",
+    "expected": true,
+    "html": "",
+    "ready": ".cm-content.cm-lineWrapping[contenteditable=false]",
+    "package": "@codemirror/view",
+    "entry": "import {EditorView} from '@codemirror/view';new EditorView({doc:'Title',parent:root,extensions:[EditorView.editable.of(false),EditorView.lineWrapping]})"
+  },
+  {
+    "pattern": "native editing surface",
+    "expected": false,
+    "html": "<div contenteditable=\"true\"><p>Text</p></div>",
+    "ready": "[contenteditable]"
+  }
+]

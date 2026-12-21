@@ -1,0 +1,21 @@
+[
+  {
+    "key": "htmxScript",
+    "weight": 3,
+    "reason": "Published htmx.org browser script.",
+    "package": "htmx.org",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/htmx.min.js",
+      "dist/htmx.js",
+      "dist/htmx.esm.js"
+    ],
+    "direct": true
+  }
+]

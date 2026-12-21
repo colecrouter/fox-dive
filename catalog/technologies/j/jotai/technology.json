@@ -1,0 +1,11 @@
+{
+  "name": "jotai",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "jotai"
+}

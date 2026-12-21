@@ -1,0 +1,12 @@
+{
+  "name": "dayjs",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "date-time"
+  ],
+  "package": "dayjs",
+  "label": "Day.js"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "read-only bubble theme",
+    "expected": true,
+    "html": "",
+    "ready": ".ql-bubble.ql-disabled > .ql-editor[contenteditable=false]",
+    "package": "quill",
+    "entry": "import Quill from 'quill';new Quill(root,{theme:'bubble',readOnly:true}).setText('Brief')"
+  },
+  {
+    "pattern": "native editing surface",
+    "expected": false,
+    "html": "<div contenteditable=\"true\"><p>Text</p></div>",
+    "ready": "[contenteditable]"
+  }
+]

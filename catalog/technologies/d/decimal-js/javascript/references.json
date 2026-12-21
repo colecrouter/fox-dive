@@ -1,0 +1,6 @@
+{
+  "package": "decimal.js",
+  "exports": [
+    "default"
+  ]
+}

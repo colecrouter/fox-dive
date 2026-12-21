@@ -1,0 +1,13 @@
+[
+  {
+    "key": "paypal",
+    "hosts": [
+      "www.paypal.com"
+    ],
+    "tag": "script",
+    "path": "/sdk/js",
+    "weight": 3,
+    "direct": true,
+    "reason": "PayPal SDK script."
+  }
+]

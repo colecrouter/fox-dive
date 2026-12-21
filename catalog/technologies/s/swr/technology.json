@@ -1,0 +1,13 @@
+{
+  "name": "swr",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "data-fetching",
+    "caching"
+  ],
+  "package": "swr",
+  "label": "SWR"
+}

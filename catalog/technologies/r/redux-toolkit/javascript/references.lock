@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@reduxjs/toolkit",
+      "name": "@reduxjs/toolkit",
+      "version": "2.16.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@reduxjs/toolkit/-/toolkit-2.16.0.tgz",
+      "integrity": "sha512-MZAZNNvsNJrMttw/+rfBhay3+/zxPZNmuK/lFmahE+SAJTemxW643i+USptYg69guUohrtUu/4/XXbocOxVFIA=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@reduxjs/toolkit",
+      "name": "@reduxjs/toolkit",
+      "version": "2.15.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@reduxjs/toolkit/-/toolkit-2.15.0.tgz",
+      "integrity": "sha512-tHrFdR/AAbhhnL0/D3Abu60mAeyRqMAaq3pMeIKWRFWpzZek9LbGKk9J2U+Cl43FixzEDaYKk3zUoK7sFl98FA=="
+    }
+  ]
+}

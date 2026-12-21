@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "Quill 2 stores instances in a private map. A global constructor could cover unmounted classic builds but is absent in module applications."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No verified distinctive custom property prefix. A stable theme namespace could cover locally bundled styles without an editor."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Rendered applications exercise page evidence only. Bundle analysis might identify renamed local scripts before mounting."
+  }
+}

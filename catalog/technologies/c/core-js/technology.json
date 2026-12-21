@@ -1,0 +1,11 @@
+{
+  "name": "core-js",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "polyfills"
+  ],
+  "package": "core-js"
+}

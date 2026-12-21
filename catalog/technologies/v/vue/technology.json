@@ -1,0 +1,15 @@
+{
+  "name": "Vue",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "ui",
+    "rendering",
+    "ssr"
+  ],
+  "website": "https://vuejs.org/",
+  "package": "vue"
+}

@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://chimpstatic.com/mcjs-connected/js/users/example/site.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://chimpstatic.com.invalid/mcjs-connected/js/users/example/site.js\"></script>",
+    "<script src=\"https://chimpstatic.com/other.js?path=/mcjs-connected/js/users/example/site.js\"></script>",
+    "<link rel=\"preload\" href=\"https://chimpstatic.com/mcjs-connected/js/users/example/site.js\">"
+  ]
+}

@@ -1,0 +1,200 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { runtime } from "@fox-dive/browser/runtime";
+import { discover } from "@fox-dive/browser/discover";
+import { compile } from "../tools/catalog/compile.mjs";
+
+const empty = { selectors: {}, hosts: {}, paths: [] };
+const css = [{ key: "theme", customPropertyPrefix: "--fox-", minimum: 2 }];
+const requests = [
+	{ key: "metric", hosts: ["metrics.example.org"], prefix: "/ping/", initiator: "fetch" },
+];
+function collect(plan, html = "", entries = [], configure = () => {}) {
+	const { window } = new JSDOM(html, { url: "https://example.org" });
+	try {
+		configure(window.document);
+		return discover({ ...empty, ...plan }, window.document, window.location, {
+			getEntriesByType: (type) => {
+				assert.equal(type, "resource");
+				return entries;
+			},
+		});
+	} finally {
+		window.close();
+	}
+}
+test("CSS signatures count distinct declarations across nested rules, not values or overrides", () => {
+	const example = "<style>:root {--fox-x: red} .a {--fox-x: blue; --Fox-y: var(--fox-z)}</style>";
+	assert.equal(collect({ css }, example).page.theme, undefined);
+	assert.equal(
+		collect({ css }, example + "<style>@media print {p {--fox-y:red}}</style>").page.theme,
+		true,
+	);
+});
+test("Unreadable sheets and truncated walks report incomplete coverage without suppressing other rules", () => {
+	const blocked = {
+		get cssRules() {
+			throw new Error("SecurityError");
+		},
+	};
+	const cyclic = {};
+	cyclic.cssRules = [cyclic];
+	const r = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
+		Object.defineProperty(doc, "adoptedStyleSheets", { value: [blocked, cyclic] });
+	});
+	assert.equal(r.page.theme, true);
+	assert.deepEqual(r.coverage.css, { unreadable: 1, truncated: true });
+	collect({}, "", [], (doc) =>
+		Object.defineProperty(doc, "styleSheets", {
+			get() {
+				throw new Error("not requested");
+			},
+		}),
+	);
+});
+test("Passive requests match host, path and initiator without retaining beacon URLs", () => {
+	const entries = [
+		"https://metrics.example.org.invalid/ping/a",
+		"https://metrics.example.org/?target=/ping/a",
+		"ftp://metrics.example.org/ping/a",
+		"invalid",
+	].map((name) => ({ name, initiatorType: "fetch" }));
+	const name = "https://metrics.example.org/ping/a?secret";
+	entries.push({ name, initiatorType: "img" });
+	assert.equal(
+		collect({ requests }, '<script src="' + name + '"></script>', entries).page.metric,
+		undefined,
+	);
+	entries.push({ name, initiatorType: "fetch" });
+	const result = collect({ requests }, "", entries);
+	assert.equal(result.page.metric, true);
+	assert.deepEqual(result.scripts, []);
+	assert.equal(JSON.stringify(result).includes("secret"), false);
+});
+test("Catalog checks compile to browser evidence with distinct resource and CSS signals", () => {
+	const checks = [...css, { ...requests[0], tag: "request" }].map((rule) => ({
+		...rule,
+		weight: 3,
+		reason: "Example evidence",
+	}));
+	const { plan } = compile([
+		{ id: "example", layers: ["client"], functions: ["ui"], name: "Example", checks },
+	]);
+	const result = collect(plan, "<style>body { --fox-a:red; --fox-b:blue }</style>", [
+		{ name: "https://metrics.example.org/ping/a", initiatorType: "fetch" },
+	]);
+	assert.equal(result.page.metric, true);
+	assert.equal(result.page.theme, true);
+});
+test("Probe parameters select evidence without relying on technology names", () => {
+	const probes = Object.entries({
+		prefix: { attributePrefixes: ["data-x-", "data-y-"] },
+		token: { classPrefix: "widget-", min: 3, max: 4, digit: true },
+		both: { inlineAll: ["one", "two"] },
+		either: { inlineAny: ["one", "two"] },
+		cart: { cartForm: true },
+	}).map(([key, probe]) => ({ key, probe }));
+	assert.deepEqual(
+		collect(
+			{ probes },
+			'<form action="/en-CA/cart/add.js" data-y-id class="other widget-a0bc"></form><script>one two</script>',
+		).page,
+		{ prefix: true, token: true, both: true, either: true, cart: true },
+	);
+	assert.deepEqual(
+		collect(
+			{ probes },
+			'<form action="https://other.example.org/cart" class="widget-abc xwidget-a1b widget-a1bcd widget-a1"></form><script>one</script><script>two</script>',
+		).page,
+		{ either: true },
+	);
+	assert.deepEqual(
+		collect(
+			{},
+			'<div data-astro-cid-123 class="svelte-abcde1"></div><form action="/cart"></form><script>self.__next_f.push()</script>',
+		).page,
+		{},
+	);
+});
+
+test("Runtime checks return only planned own bindings without invoking getters", () => {
+	const { window } = new JSDOM("<main></main>", { runScripts: "outside-only" });
+	try {
+		let called = false;
+		Object.defineProperty(window, "marker", {
+			get() {
+				called = true;
+				return () => {};
+			},
+		});
+		const el = window.document.querySelector("main");
+		el.widget$abc = true;
+		el.onFoo = () => {};
+		const checks = Object.entries({
+			exists: { global: "marker" },
+			typed: { global: "marker", type: "function" },
+			mount: { elementPrefixes: ["widget$"] },
+			paired: { element: ["onFoo"], requiresDocument: "delegate" },
+		}).map(([key, runtime]) => ({ key, runtime }));
+		const probe = window.eval("(" + runtime.toString() + ")");
+		assert.deepEqual({ ...probe(checks) }, { exists: true, mount: true });
+		window.document.delegate = true;
+		assert.equal(probe(checks).paired, true);
+		assert.equal(called, false);
+	} finally {
+		window.close();
+	}
+});
+
+test("CDN declarations share evidence across markup and timing and respect npm boundaries", () => {
+	const check = {
+		key: "cdnDemo",
+		weight: 2,
+		reason: "Demo package",
+		package: "@studio/demo",
+		distributions: ["unpkg", "jsdelivr"],
+		assets: ["script", "stylesheet"],
+	};
+	const make = (c) =>
+		compile([{ name: "Demo", id: "demo", layers: ["client"], functions: ["ui"], checks: [c] }])
+			.plan;
+	const plan = make(check);
+	const url = "https://cdn.jsdelivr.net/npm/@studio/demo@2.1.0-beta.2/dist/main.mjs?v=1#demo";
+	assert.deepEqual(
+		collect(plan, '<script type="module" src="' + url + '"></script>', [
+			{ name: url, initiatorType: "script" },
+		]).page,
+		{ cdnDemo: true },
+	);
+	assert(
+		collect(plan, '<link rel="stylesheet" href="https://unpkg.com/@studio/demo/theme.css">').page
+			.cdnDemo,
+	);
+	assert(collect(plan, "", [{ name: url, initiatorType: "script" }]).page.cdnDemo);
+	for (const bad of [
+		url.replace("demo@", "demo-lib@"),
+		url.replace("demo@", "demo@@"),
+		url.replace("2.1.0-beta.2", "2..4"),
+		url.replace(".net/", ".net.bad/"),
+		url.replace("/npm/", "/gh/"),
+		url.replace("main.mjs", "main.js.map"),
+		url.replace("main.mjs", "theme.css"),
+		url.replace("dist/", "dist%2F"),
+		"https://unpkg.com/other?asset=" + url,
+	]) {
+		assert(!collect(plan, '<script src="' + bad + '"></script>').page.cdnDemo, bad);
+	}
+	assert(
+		!collect(plan, '<script type="text/plain" src="' + url + '"></script>', [
+			{ name: url, initiatorType: "fetch" },
+		]).page.cdnDemo,
+	);
+	assert(
+		!collect(make({ ...check, files: ["other.js", "other.css"] }), "", [
+			{ name: url, initiatorType: "script" },
+		]).page.cdnDemo,
+	);
+	assert.throws(() => make({ ...check, distributions: ["other"] }));
+	assert.throws(() => make({ ...check, files: ["other.js"] }), /no matching files/);
+});

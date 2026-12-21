@@ -1,0 +1,17 @@
+{
+  "name": "motion",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "package": "motion",
+  "label": "Motion",
+  "website": "https://motion.dev/",
+  "productRuntimes": {
+    "motion-dom": "Probable",
+    "framer-motion": "Probable",
+    "motion-utils": "Runtime only"
+  }
+}

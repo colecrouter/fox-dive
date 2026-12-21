@@ -1,0 +1,6 @@
+{
+  "package": "jotai",
+  "exports": [
+    "atom"
+  ]
+}

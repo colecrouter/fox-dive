@@ -1,0 +1,9 @@
+{
+  "name": "Klaviyo",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ]
+}

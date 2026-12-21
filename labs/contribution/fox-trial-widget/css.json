@@ -1,0 +1,9 @@
+[
+  {
+    "key": "foxTrialTheme",
+    "customPropertyPrefix": "--foxtrial-",
+    "minimum": 2,
+    "weight": 1,
+    "reason": "At least two distinct Fox Trial theme properties are declared."
+  }
+]

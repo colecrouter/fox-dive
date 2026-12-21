@@ -1,0 +1,11 @@
+{
+  "name": "Monaco Editor",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "editor"
+  ],
+  "description": "Browser editor derived from Visual Studio Code.",
+  "website": "https://microsoft.github.io/monaco-editor/"
+}

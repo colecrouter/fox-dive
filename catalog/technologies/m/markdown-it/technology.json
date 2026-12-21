@@ -1,0 +1,13 @@
+{
+  "name": "markdown-it",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "markdown",
+    "rendering"
+  ],
+  "package": "markdown-it"
+}

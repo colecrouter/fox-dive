@@ -1,0 +1,10 @@
+{
+  "name": "idb",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "storage"
+  ],
+  "package": "idb"
+}

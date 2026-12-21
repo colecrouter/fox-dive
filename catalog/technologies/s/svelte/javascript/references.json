@@ -1,0 +1,13 @@
+{
+  "package": "svelte",
+  "exports": [
+    "mount"
+  ],
+  "references": [
+    "svelte/internal",
+    "svelte"
+  ],
+  "current": [
+    "svelte/internal/client"
+  ]
+}

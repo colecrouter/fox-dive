@@ -1,0 +1,11 @@
+{
+  "name": "clsx",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "package": "clsx"
+}

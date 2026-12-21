@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mapboxgljsMarkup",
+    "selector": ".mapboxgl-map:not(.maplibregl-map) .mapboxgl-canvas-container canvas.mapboxgl-canvas:not(.maplibregl-canvas)",
+    "weight": 3,
+    "reason": "Mapbox GL canvas in its map and canvas containers."
+  },
+  {
+    "key": "mapboxgljsRendered",
+    "selector": ".mapboxgl-marker:not(.maplibregl-marker)[class*=\"mapboxgl-marker-anchor-\"] > svg",
+    "weight": 3,
+    "reason": "Anchored mapboxgl marker with its default SVG."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "mitt",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "events"
+  ],
+  "package": "mitt"
+}

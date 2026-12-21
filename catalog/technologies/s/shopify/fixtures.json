@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<meta name=\"shopify-digital-wallet\">"
+  ],
+  "negative": [
+    "<main>Shopify</main>"
+  ]
+}

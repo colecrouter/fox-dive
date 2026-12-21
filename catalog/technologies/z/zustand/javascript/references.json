@@ -1,0 +1,12 @@
+{
+  "package": "zustand",
+  "exports": [
+    "createStore",
+    "create"
+  ],
+  "current": [
+    "zustand/middleware",
+    "zustand/vanilla",
+    "zustand/react"
+  ]
+}

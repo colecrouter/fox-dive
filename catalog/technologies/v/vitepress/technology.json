@@ -1,0 +1,12 @@
+{
+  "name": "VitePress",
+  "layers": [
+    "build",
+    "client"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "website": "https://vitepress.dev/"
+}

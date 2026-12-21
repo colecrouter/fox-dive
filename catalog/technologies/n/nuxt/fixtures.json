@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<script data-nuxt-data></script>"
+  ],
+  "negative": [
+    "<main>Nuxt</main>"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script src=\"https://www.googletagmanager.com/gtm.js?id=GTM-TEST\"></script>",
+    "<script>function load(i){layer.push({'gtm.start':Date.now()});let s=document.createElement('script');s.src='//www.googletagmanager.com/gtm.js?id='+i;document.head.append(s)}load('GTM-SHOP')</script>",
+    "<body><noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-SHOP\"></iframe></noscript>"
+  ],
+  "negative": [
+    "<script src=\"https://www.googletagmanager.com.invalid/gtm.js?id=GTM-TEST\"></script>",
+    "<script src=\"https://www.googletagmanager.com/other.js?path=/gtm.js?id=GTM-TEST\"></script>",
+    "<link rel=\"preload\" href=\"https://www.googletagmanager.com/gtm.js?id=GTM-TEST\">",
+    "<script src=\"https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE\"></script>",
+    "<iframe src=\"https://www.googletagmanager.com.invalid/ns.html?id=GTM-SHOP\"></iframe>",
+    "<script>dataLayer.push({'gtm.start':Date.now()})</script>"
+  ]
+}

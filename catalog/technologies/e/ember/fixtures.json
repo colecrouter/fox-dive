@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<a class=\"ember-view\" id=\"ember51\">",
+    "<meta name=\"my-app/config/environment\" content=\"%7B%22rootURL%22%3A%22%2F%22%7D\">"
+  ],
+  "negative": [
+    "<div id=\"ember7\">",
+    "<meta name=\"app/config/environment\" content=\"production\">"
+  ]
+}

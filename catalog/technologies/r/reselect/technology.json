@@ -1,0 +1,11 @@
+{
+  "name": "reselect",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "reselect"
+}

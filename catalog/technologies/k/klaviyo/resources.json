@@ -1,0 +1,11 @@
+[
+  {
+    "key": "klaviyo",
+    "hosts": [
+      "static.klaviyo.com"
+    ],
+    "tag": "script",
+    "weight": 3,
+    "reason": "Klaviyo script host."
+  }
+]

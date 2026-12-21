@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "@vueuse/core",
+      "name": "@vueuse/core",
+      "version": "15.1.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@vueuse/core/-/core-15.1.0.tgz",
+      "integrity": "sha512-OuZ5ecLw/sikX0HFjlJM/p/PkfL0567Ntfov9G0jYlw92QqZpPVikZOoB1Mpe4unZ+7E/QQ+uFpEgAjj2FYRbw=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "@vueuse/core",
+      "name": "@vueuse/core",
+      "version": "15.0.0",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/@vueuse/core/-/core-15.0.0.tgz",
+      "integrity": "sha512-Zv67h5mrk7YHDJsRObx+DXaCBz6RKBUpxqLesJ+3xZNPG6yuQs7ja7kg3veFrrouYLWAqydQ7CwGEbLVxB43Ng=="
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "jQuery",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "dom",
+    "utilities"
+  ],
+  "package": "jquery"
+}

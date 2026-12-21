@@ -1,0 +1,26 @@
+[
+  {
+    "key": "katexDistribution",
+    "package": "katex",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/katex.min.js",
+      "dist/katex.js",
+      "dist/katex.mjs",
+      "dist/katex-swap.min.css",
+      "dist/katex.css",
+      "dist/katex.min.css",
+      "dist/katex-swap.css"
+    ],
+    "weight": 3,
+    "direct": true,
+    "reason": "KaTeX distribution asset referenced or observed on a package CDN."
+  }
+]

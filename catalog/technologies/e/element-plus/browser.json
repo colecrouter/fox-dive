@@ -1,0 +1,49 @@
+[
+  {
+    "pattern": "ElInput",
+    "expected": true,
+    "html": "",
+    "ready": ".el-input__inner",
+    "package": "element-plus",
+    "entry": "import {createApp,h} from 'vue';import {ElInput} from 'element-plus';createApp({render:()=>h(ElInput)}).mount(root)"
+  },
+  {
+    "pattern": "ElSwitch",
+    "expected": true,
+    "html": "",
+    "ready": ".el-switch__core",
+    "package": "element-plus",
+    "entry": "import {createApp,h} from 'vue';import {ElSwitch} from 'element-plus';createApp({render:()=>h(ElSwitch)}).mount(root)"
+  },
+  {
+    "pattern": "ElRate",
+    "expected": true,
+    "html": "",
+    "ready": ".el-rate",
+    "package": "element-plus",
+    "entry": "import {createApp,h} from 'vue';import {ElRate} from 'element-plus';createApp({render:()=>h(ElRate)}).mount(root)"
+  },
+  {
+    "pattern": "removed CDN stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "element-plus",
+    "stylesheet": {
+      "file": "dist/index.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "Vue 2 predecessor",
+    "expected": false,
+    "html": "",
+    "ready": ".el-button",
+    "package": "element-ui",
+    "entry": "import Vue from 'vue';import Button from 'element-ui/lib/button';new Vue({render:h=>h(Button,'Save')}).$mount(root)",
+    "alias": {
+      "vue": "vue2"
+    }
+  }
+]

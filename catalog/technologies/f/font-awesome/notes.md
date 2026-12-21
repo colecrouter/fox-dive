@@ -1,0 +1,7 @@
+# Font Awesome
+
+Reviewed [publisher site](https://fontawesome.com/) and [reference](https://docs.fontawesome.com/web/add-icons/how-to/) on 2026-12-20. Fixtures are original examples of the relevant markup.
+
+The reference uses style and icon classes. SVG metadata and kit scripts supply stronger evidence than class conventions.
+
+Icon candidate from the publisher's HTML is [here](https://fontawesome.com/favicon.ico). No asset copied or rights assumed.

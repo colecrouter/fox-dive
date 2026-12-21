@@ -1,0 +1,6 @@
+{
+  "package": "fflate",
+  "exports": [
+    "zipSync"
+  ]
+}

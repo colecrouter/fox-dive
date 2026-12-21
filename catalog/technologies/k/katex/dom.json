@@ -1,0 +1,38 @@
+[
+  {
+    "key": "katexMarkup",
+    "selector": ".katex > .katex-mathml + .katex-html",
+    "weight": 3,
+    "reason": "Paired KaTeX MathML and HTML output.",
+    "direct": true
+  },
+  {
+    "key": "katexHtmlOnly",
+    "selector": ".katex > .katex-html[aria-hidden=\"true\"] > .katex-base > .katex-strut, .katex > .katex-html[aria-hidden=\"true\"] > .base > .strut",
+    "weight": 3,
+    "reason": "KaTeX HTML output with a typesetting strut."
+  },
+  {
+    "key": "katexMathOnly",
+    "selector": ".katex > math > semantics > annotation[encoding=\"application/x-tex\"]",
+    "weight": 3,
+    "reason": "KaTeX wrapper around MathML with a TeX source annotation."
+  },
+  {
+    "key": "katexSwap",
+    "selector": "link[rel~=\"stylesheet\"][href^=\"/\"]:not([href^=\"//\"])[href$=\"/katex-swap.min.css\"]:not([href*=\"?\"]):not([href*=\"#\"]), link[rel~=\"stylesheet\"][href^=\"/\"]:not([href^=\"//\"])[href$=\"/katex-swap.css\"]:not([href*=\"?\"]):not([href*=\"#\"])",
+    "weight": 2,
+    "reason": "KaTeX swap stylesheet filename."
+  },
+  {
+    "key": "katexRender",
+    "probe": {
+      "inlineAny": [
+        "katex.render(",
+        "katex.renderToString("
+      ]
+    },
+    "weight": 1,
+    "reason": "Inline script mentions a KaTeX renderer."
+  }
+]

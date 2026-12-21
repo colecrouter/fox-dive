@@ -1,0 +1,138 @@
+{
+  "vue": {
+    "exports": "createApp,h",
+    "include": [
+      "Vue"
+    ],
+    "exclude": []
+  },
+  "@vue/runtime-dom": {
+    "exports": "createApp",
+    "include": [
+      "Vue"
+    ],
+    "exclude": []
+  },
+  "@vue/reactivity": {
+    "exports": "reactive,ref,effect,computed",
+    "include": [],
+    "exclude": [
+      "Vue"
+    ]
+  },
+  "@vue/shared": {
+    "exports": "normalizeClass,normalizeStyle",
+    "include": [],
+    "exclude": [
+      "Vue"
+    ]
+  },
+  "alpinejs": {
+    "exports": "default",
+    "include": [],
+    "exclude": [
+      "Vue"
+    ]
+  },
+  "@bugsnag/js": {
+    "exports": "default",
+    "include": [
+      "Bugsnag"
+    ],
+    "exclude": [
+      "Sentry"
+    ]
+  },
+  "@bugsnag/browser": {
+    "exports": "default",
+    "include": [
+      "Bugsnag"
+    ],
+    "exclude": [
+      "Sentry"
+    ]
+  },
+  "@sentry/browser": {
+    "exports": "init",
+    "include": [
+      "Sentry"
+    ],
+    "exclude": [
+      "Bugsnag"
+    ]
+  },
+  "motion": {
+    "exports": "animate",
+    "include": [
+      "Motion"
+    ],
+    "exclude": []
+  },
+  "@floating-ui/core": {
+    "exports": "computePosition",
+    "include": [
+      "Floating UI"
+    ],
+    "exclude": []
+  },
+  "@floating-ui/dom": {
+    "exports": "computePosition,autoUpdate",
+    "include": [
+      "Floating UI"
+    ],
+    "exclude": []
+  },
+  "@preact/signals-core": {
+    "exports": "signal,effect,computed",
+    "include": [
+      "Preact Signals"
+    ],
+    "exclude": [
+      "Preact"
+    ]
+  },
+  "@preact/signals": {
+    "exports": "signal,useSignal",
+    "include": [
+      "Preact Signals"
+    ],
+    "exclude": []
+  },
+  "@tanstack/query-core": {
+    "exports": "QueryClient",
+    "include": [
+      "TanStack Query"
+    ],
+    "exclude": [
+      "React"
+    ]
+  },
+  "@tanstack/react-query": {
+    "exports": "useQuery,QueryClient",
+    "include": [
+      "TanStack Query"
+    ],
+    "exclude": []
+  },
+  "@vueuse/core": {
+    "exports": "useMouse,useStorage",
+    "include": [
+      "VueUse"
+    ],
+    "exclude": []
+  },
+  "react": {
+    "exports": "createElement",
+    "include": [
+      "React"
+    ],
+    "exclude": []
+  },
+  "redux": {
+    "exports": "createStore",
+    "include": [
+      "Redux"
+    ],
+    "exclude": []
+  }
+}

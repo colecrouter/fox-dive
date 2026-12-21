@@ -1,0 +1,15 @@
+{
+  "name": "preact",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "ui",
+    "rendering",
+    "ssr"
+  ],
+  "package": "preact",
+  "label": "Preact"
+}

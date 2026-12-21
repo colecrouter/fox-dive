@@ -1,0 +1,110 @@
+# Browser evidence
+
+The [collector](../packages/browser/discover.mjs) reads the main document once per scan. Its page output is a set of boolean signals keyed by the compiled checks. Missing signals can mean either no match or unavailable evidence. The [runtime probe](../packages/browser/runtime.mjs) runs separately in the page world and can fail independently.
+
+Each source file contains an array of checks. The same array can live in a source directory as `rules.json`. A signal contributes once even if many elements match. Distinct keys can still describe the same underlying resource, so their weights need review together.
+
+## DOM
+
+[DOM checks](../catalog/schemas/dom.schema.json) use a CSS selector or one of these probes.
+
+| Probe | Meaning |
+| --- | --- |
+| `attributePrefixes` | At least one attribute name starts with a listed prefix among the first 400 elements |
+| `classPrefix` | A whole class token has this prefix and a lowercase ASCII alphanumeric suffix between `min` and `max` characters inclusive. With `digit` true the suffix must contain a digit |
+| `cartForm` | A same-origin form action matches a cart or cart-add route with optional locale prefix |
+| `inlineAll`, `inlineAny` | One collected executable inline script contains all or any of the strings, respectively |
+
+Inline checks compare source text, including comments. The collector skips external script bodies for these checks and does not execute the scripts. A 300-item script cap and an inline budget of 2,097,152 UTF-16 code units limit coverage.
+
+## Stylesheets
+
+A [CSS check](../catalog/schemas/css.schema.json) counts distinct declared custom property names with a case-sensitive prefix. The default minimum is one.
+
+```json
+[
+  {
+    "key": "exampleTheme",
+    "customPropertyPrefix": "--example-ui-",
+    "minimum": 8,
+    "weight": 2,
+    "reason": "Several theme properties share the Example UI namespace."
+  }
+]
+```
+
+The collector walks readable document stylesheets and adopted stylesheets, including nested groups, only when CSS rules exist. A declaration in an inactive media query still counts. Repeated overrides of one name count once. Property values, references in values, inline style attributes, imported sub-sheets and shadow roots are outside this check.
+
+A depth limit of 32 and a combined budget of 100,000 sheets, rules and declarations bound the walk. The collector reports unreadable sheets and truncation under `coverage.css`. The extension flags partial coverage. Cross-origin rules can be inaccessible, and detached documents in the playground may expose no CSSOM. Local HTML fixtures use jsdom with inline style blocks.
+
+## Resource references and requests
+
+[Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A `contains` check looks for a path fragment followed by at least one further character.
+
+```json
+[
+  {
+    "key": "exampleBeacon",
+    "tag": "request",
+    "hosts": ["metrics.example.org"],
+    "prefix": "/collect/",
+    "initiator": "fetch",
+    "weight": 2,
+    "reason": "A fetch targeted the Example collection endpoint."
+  }
+]
+```
+
+A request check uses the current Resource Timing buffer. Hosts are exact lower-case hostnames. An optional `path` matches the full pathname, while `prefix` matches its beginning. The optional `initiator` matches the browser's initiator type exactly. The check ignores query strings and fragments and emits only a boolean. Existing script acquisition separately retains script URLs for analysis.
+
+Timing entries can be evicted or cleared. A match establishes neither successful delivery nor active use. No extra network requests or extension permissions are needed for this check. Offline scans and markup previews supply no timing entries. HTTP headers and bodies are outside its scope.
+
+## Runtime
+
+[Runtime checks](../catalog/schemas/runtime.schema.json) read own property descriptors on the window or look for exact names and prefixes on sampled elements. A global can require a data value of a given type. Element checks can require an own document property. The probe avoids calling application getters. Common mount points, the first 400 elements and up to 100 later elements form the sample. A runtime check may share a key with an inline probe in the same declaration, allowing either observation to raise one signal.
+
+Runtime results come from the page world and are untrusted. The popup accepts only true booleans for declared runtime keys. A matching name can be imitated and an absent one can be hidden. Live probes run in the extension and in explicitly rendered development applications.
+
+[Collector tests](../tests/evidence.test.mjs) exercise these boundaries with synthetic signals and controls.
+
+## Package CDN evidence
+
+A single resources.json check can cover markup and resource timing. The compiler indexes by host, npm package and asset kind. Each combination has one owner. The same key can fire only once, even for multiple files, hosts or observations.
+
+```json
+[
+  {
+    "key": "exampleCdn",
+    "package": "@studio/example",
+    "distributions": ["jsdelivr", "unpkg"],
+    "assets": ["script", "stylesheet"],
+    "files": ["dist/example.min.js", "dist/theme.css"],
+    "weight": 3,
+    "reason": "Example distribution asset on a package CDN."
+  }
+]
+```
+
+The package here identifies the URL path. It does not enroll the package in fingerprint training. The collector recognizes HTTP and HTTPS URLs under cdn.jsdelivr.net/npm/ and unpkg.com/ with optional numeric versions such as @5, @5.3 or @5.3.1 and optional prerelease suffixes. Queries and fragments are ignored. Aliases, version ranges, encoded separators, root imports without a filename and extensionless endpoints are unsupported. A path match cannot establish successful delivery or version authenticity.
+
+Scripts require an eligible script tag or script initiator and a .js or .mjs path. Stylesheets require a stylesheet reference or link initiator and a .css path. An observed link may include a preload. The optional files list limits both paths to exact package-relative files. Omission accepts any matching extension, including examples. Use a list for packages that ship unrelated files. Keep lookalike and wrong-kind controls. [MapLibre](../catalog/technologies/m/maplibre-gl-js/resources.json) deliberately excludes CSS alone.
+
+### Nested runtime checks
+
+A [Sentry rule](../catalog/technologies/s/sentry-browser/runtime.json) shows a versioned registry. With `"global": "SDK"`, a path of `[{"keyFrom":"version"}, "client", "name"]` follows the property named by SDK's own version string, then client and name. Each keyFrom reads from the current object. Paths allow up to twelve steps. Dynamic keys must be nonempty strings up to 128 characters.
+
+Only own data descriptors can be traversed. Accessors, inherited fields and failed descriptor reads do not satisfy a nested path. A plain global presence check still accepts an own accessor without calling it. Optional type tests accept function, object (excluding null), string, number or boolean. Use equals for a strict primitive comparison or startsWith for a literal string prefix. Proxy traps can execute during reflection. The production collector returns only boolean evidence. No arbitrary traversal or function calls are exposed in catalog data.
+
+## What a finding establishes
+
+Distinctive integration markup is evidence that the technology's conventions are present. For example, an htmx request directive or a Turbo frame can identify integration markup on a server-rendered page. Preserve a strong match when the pattern is distinctive. Document concrete lookalikes when found. Generic attributes or shared utilities need corroboration.
+
+Keep the claim tied to its source. Bundled code establishes code presence. A mounted component or registered client supports initialization. A recorded request supports a specific attempted interaction. None of these alone proves successful service delivery. The two historical inactive markup controls remain negative under their original execution labels. Future evaluations should label integration presence and observed activity separately before scoring.
+
+## Taxonomy and signal output
+
+The generated catalog exports `layers` and `functions` alongside `technologies`. These replace the previous category hierarchy. Consumers of `category` or `categories` should use the two arrays independently. Existing IDs stay stable. The former source field `product` is now `componentOf`. Product findings use the root's tags and retain component tags and signals in evidence.
+
+Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mjs) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, CSS covers property checks and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
+
+Findings list matched keys in `signals`. A signal's channels describe possible collection paths. A single CDN signal can list resources and timing while contributing only once. The development evaluator records the individual paths separately. A finding inferred solely through an implication can have an empty signal list. Its reason identifies the source technology.

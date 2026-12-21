@@ -1,0 +1,12 @@
+{
+  "name": "react-router",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "react-router",
+  "label": "React Router"
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "key": "scoped",
+    "weight": 1,
+    "reason": "A rendered element has a Svelte-style scoped class.",
+    "probe": {
+      "classPrefix": "svelte-",
+      "min": 5,
+      "max": 10,
+      "digit": true
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "Open Graph",
+  "layers": [
+    "document"
+  ],
+  "functions": [
+    "metadata",
+    "social-sharing"
+  ]
+}

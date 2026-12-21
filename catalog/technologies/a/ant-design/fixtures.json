@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<button class=\"ant-btn ant-btn-primary\">",
+    "<div class=\"ant-app\"><div class=\"ant-row\">"
+  ],
+  "negative": [
+    "<div class=\"ant-row\">",
+    "<button class=\"ant-btn\">"
+  ]
+}

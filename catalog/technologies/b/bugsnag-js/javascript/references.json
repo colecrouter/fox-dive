@@ -1,0 +1,9 @@
+{
+  "package": "@bugsnag/js",
+  "exports": [
+    "default"
+  ],
+  "runtimes": [
+    "@bugsnag/browser"
+  ]
+}

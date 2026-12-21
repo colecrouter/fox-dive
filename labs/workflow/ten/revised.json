@@ -1,0 +1,404 @@
+{
+  "version": "df614303e7e832cd",
+  "browser": "161.0.8219.4",
+  "summary": {
+    "hits": 19,
+    "positives": 24,
+    "recall": 0.7916666666666666,
+    "negatives": 14,
+    "falsePositives": 2,
+    "confirmed": 13,
+    "wrongConfirmed": 2,
+    "lower95": 0.5776482949136899
+  },
+  "rows": [
+    {
+      "id": "ace",
+      "pattern": "locked build transcript",
+      "expected": true,
+      "signature": "cfae15c5845ef39d5185f50e7ce1d7fb11a78a6a1df733f7b88dcf25074f8304",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "ace-builds@1.45.2"
+    },
+    {
+      "id": "ace",
+      "pattern": "interactive dark script template",
+      "expected": true,
+      "signature": "e7b176c713e32025355721c7a25c9db1a86a37bcc29832143beaa11b7c74877d",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "ace-builds@1.45.2"
+    },
+    {
+      "id": "ace",
+      "pattern": "validation query transaction",
+      "expected": false,
+      "signature": "9ee892c4b95b5930b3157d1a017a057a057a4039e573c5b44eb18f64a93807af",
+      "level": null,
+      "other": [
+        "CodeMirror"
+      ],
+      "issue": null,
+      "source": "@codemirror/view@6.44.3"
+    },
+    {
+      "id": "codemirror",
+      "pattern": "validation query transaction",
+      "expected": true,
+      "signature": "caaf5bc6bd35635851e73e3d182b9293f32743f5102d8bd1f68984b52c35d38e",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "@codemirror/view@6.44.3"
+    },
+    {
+      "id": "codemirror",
+      "pattern": "minimal wrapped note",
+      "expected": true,
+      "signature": "1960772a9a0b0b8d0622c84120fd483c791813ecaff4bdf7890bdf9c306d2d34",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "codemirror@6.0.2"
+    },
+    {
+      "id": "codemirror",
+      "pattern": "locked build transcript",
+      "expected": false,
+      "signature": "66ad60a76e3267005c6344311856806b1615505c7b1df62a9328b690670d7596",
+      "level": null,
+      "other": [
+        "Ace"
+      ],
+      "issue": null,
+      "source": "ace-builds@1.45.2"
+    },
+    {
+      "id": "quill",
+      "pattern": "published delta summary",
+      "expected": true,
+      "signature": "b36564f42f8d3e2a1dfdbd00bbf724d6104c4aa3bccaac8b9612ff60e122daf1",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "quill@2.0.3"
+    },
+    {
+      "id": "quill",
+      "pattern": "comment emphasis",
+      "expected": true,
+      "signature": "6c63c7919e3c71d30dad2f6e9d98bc8c0df17b754937a9fee031df3240ed1059",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "quill@2.0.3"
+    },
+    {
+      "id": "quill",
+      "pattern": "native rich message composer",
+      "expected": false,
+      "signature": "d4556757b0c0d8e9c7100d5c91f0e03cfcbf151584215746f197f2fb643d3b1f",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "control"
+    },
+    {
+      "id": "leaflet",
+      "pattern": "indoor floor boundary",
+      "expected": true,
+      "signature": "db153941ff95e611118431795f2eb02f045c2bf0598f22cab45d75ec0addee87",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "leaflet@1.9.4"
+    },
+    {
+      "id": "leaflet",
+      "pattern": "station details on demand",
+      "expected": true,
+      "signature": "3b296ec448f4a7739a7d85064df81b4d31f4cf8f804d3f26639d697746c2cc8a",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "leaflet@1.9.4"
+    },
+    {
+      "id": "leaflet",
+      "pattern": "static trail overview",
+      "expected": false,
+      "signature": "dc8f6a5a7fad540ce3b6bd2f08d961339ec7ba04a7517520df0fb8fc8fae0114",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "control"
+    },
+    {
+      "id": "swiper",
+      "pattern": "custom element gallery",
+      "expected": true,
+      "signature": "eb6a152b02f324dcdcc3e351031f5a3dd4f9bd260ee0767ade97e249336bcbc0",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "swiper@14.5.0"
+    },
+    {
+      "id": "swiper",
+      "pattern": "vertical news deck",
+      "expected": true,
+      "signature": "1aa6636906a1947104b9711a92068ca5dcf524e474b6a28603452b3ebbb09379",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "swiper@14.5.0"
+    },
+    {
+      "id": "swiper",
+      "pattern": "native snapping gallery",
+      "expected": false,
+      "signature": "95632a111b18994d37a139edd76b39979e661070aef4e4b5c438b00dc8b30115",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "control"
+    },
+    {
+      "id": "katex",
+      "pattern": "accessible math only",
+      "expected": true,
+      "signature": "cb05b16b13b2685ddd26b7b57021b63ec0a82f4e0c539e5238c1a9fca9892cb7",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "katex@0.19.1"
+    },
+    {
+      "id": "katex",
+      "pattern": "inline preview with macro",
+      "expected": true,
+      "signature": "acc5451ac2092c539e0edb68051ed3a8fc28752669f9f14f629176229cf3d48c",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "katex@0.19.1"
+    },
+    {
+      "id": "katex",
+      "pattern": "handwritten fraction",
+      "expected": false,
+      "signature": "69c0123c2487f103c27f43781d3dea1934df6e7738ea271b205fc030f59c2e1c",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "control"
+    },
+    {
+      "id": "alpinejs",
+      "pattern": "Shopping cart totals",
+      "expected": true,
+      "signature": "d253fe4184e2ea3a9802f3a54fba49bfb864bca005577904ef6338e957a2d586",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "alpinejs@3.17.6"
+    },
+    {
+      "id": "alpinejs",
+      "pattern": "Custom prefix for product filters",
+      "expected": true,
+      "signature": "bbc9e3c4ee0b14207020f35bdcc0d402ad6dca95137e15fcc21d7ad7008ac1ad",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "alpinejs@3.17.6"
+    },
+    {
+      "id": "alpinejs",
+      "pattern": "Store driven connectivity badge",
+      "expected": true,
+      "signature": "06f0ca5f967e993ba8a37fd8c15d4cc81a252589e4a12f9fba535756fc394b2d",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "alpinejs@3.17.6"
+    },
+    {
+      "id": "alpinejs",
+      "pattern": "Vue disclosure",
+      "expected": false,
+      "signature": "eec76ca0935ff003efd28e64832fc1adf146e12f7c1cf16e2399a976aa73fc8f",
+      "level": null,
+      "other": [
+        "Vue"
+      ],
+      "issue": null,
+      "source": "vue@3.5.48"
+    },
+    {
+      "id": "alpinejs",
+      "pattern": "Custom element binds data attribute",
+      "expected": false,
+      "signature": "91d3c06623231239ecdd5a9605ca80879305e76c2b0d22be61997076c41fa0f9",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "control"
+    },
+    {
+      "id": "htmx",
+      "pattern": "Infinite list local fragment append",
+      "expected": true,
+      "signature": "87062bc4e05aa4fb60a7090718fd0f087b09b4c9dcc7a4262ebd7e89e6e11e4f",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "htmx.org@2.0.11"
+    },
+    {
+      "id": "htmx",
+      "pattern": "Local notice dismissal",
+      "expected": true,
+      "signature": "9913e07037eb90add2cca0ead8a428de32594c614bae1d184b9d47b690d7cace",
+      "level": "Probable",
+      "other": [],
+      "issue": null,
+      "source": "htmx.org@2.0.11"
+    },
+    {
+      "id": "htmx",
+      "pattern": "Data attributes form serialization",
+      "expected": true,
+      "signature": "4980e6e92b512f79155eb195f2e3777b12208dfac19f3769f2c396deca8a3b42",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "htmx.org@2.0.11"
+    },
+    {
+      "id": "htmx",
+      "pattern": "Turbo local fragment",
+      "expected": false,
+      "signature": "fc6e4ca2ede2eba4404bdb895992a572ff5ffe579304df18362901e8b837b475",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "@hotwired/turbo@8.0.23"
+    },
+    {
+      "id": "htmx",
+      "pattern": "Server fallback link with inactive enhancement",
+      "expected": false,
+      "signature": "c5040a421a0909501c8a26476cc45d900908d804ec28ec528d3117a8bb91c1c3",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": "collision",
+      "source": "control"
+    },
+    {
+      "id": "turbo",
+      "pattern": "Balance replacement stream",
+      "expected": true,
+      "signature": "3f6998962ba055b9e11d6509899481314d31ed4d6cd8e5d878c0e09acb5b09a9",
+      "level": null,
+      "other": [],
+      "issue": "unmatched",
+      "source": "@hotwired/turbo@8.0.23"
+    },
+    {
+      "id": "turbo",
+      "pattern": "Opt in navigation for settings",
+      "expected": true,
+      "signature": "ba0fb32a630d2ec0ba0004d14365301a99d818b30e7e4e9bd9346403f7d55640",
+      "level": null,
+      "other": [],
+      "issue": "unmatched",
+      "source": "@hotwired/turbo@8.0.23"
+    },
+    {
+      "id": "turbo",
+      "pattern": "Local disabled frame promotion",
+      "expected": true,
+      "signature": "affcc22adb1990757cd4d543d294de8d1892e3de8d0dbde9520fd8c60b479eb8",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": null,
+      "source": "@hotwired/turbo@8.0.23"
+    },
+    {
+      "id": "turbo",
+      "pattern": "Static server frame fallback",
+      "expected": false,
+      "signature": "66be6c0d7e3f68ed783694012f8ff2da833772056c71496897123672fcf58e25",
+      "level": "Confirmed match",
+      "other": [],
+      "issue": "collision",
+      "source": "control"
+    },
+    {
+      "id": "turbo",
+      "pattern": "Alternative boost links",
+      "expected": false,
+      "signature": "d96fc8f47caf221113895c7a80e6674a7b82282228da150e64aa88f01e0de4f4",
+      "level": null,
+      "other": [
+        "htmx"
+      ],
+      "issue": null,
+      "source": "htmx.org@2.0.11"
+    },
+    {
+      "id": "sentry-browser",
+      "pattern": "Checkout failure processing",
+      "expected": true,
+      "signature": "02db5a248dfb752f44484136f6076875cc66560262386128c0ad5dfe91170fc1",
+      "level": null,
+      "other": [],
+      "issue": "unmatched",
+      "source": "@sentry/browser@10.22.0"
+    },
+    {
+      "id": "sentry-browser",
+      "pattern": "Manual browser client normalizes offline errors",
+      "expected": true,
+      "signature": "2d26ad8036cb545007cbd295676fbf9206dfab29ebfe2c5d345a784e4b674e9b",
+      "level": null,
+      "other": [],
+      "issue": "unmatched",
+      "source": "@sentry/browser@10.22.0"
+    },
+    {
+      "id": "sentry-browser",
+      "pattern": "Minimal telemetry with scoped release",
+      "expected": true,
+      "signature": "5afa23b1ec0e9e7a9190bf6351db759fb1273544d0b2703f6d6d0cf9e3779154",
+      "level": null,
+      "other": [],
+      "issue": "unmatched",
+      "source": "@sentry/browser@10.22.0"
+    },
+    {
+      "id": "sentry-browser",
+      "pattern": "Shared logger sets current user",
+      "expected": false,
+      "signature": "4e948507fc308f15167ad2e440e8a07cc78e0ae3409d7ad39d020c9a667a0e9d",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "@sentry/core@10.22.0"
+    },
+    {
+      "id": "sentry-browser",
+      "pattern": "Shared error enrichment uses isolated scope",
+      "expected": false,
+      "signature": "c1f10ded14ddb5be46d4e25253a6b11a5c25127868bf48a6feafd2717be76c12",
+      "level": null,
+      "other": [],
+      "issue": null,
+      "source": "@sentry/core@10.22.0"
+    }
+  ]
+}

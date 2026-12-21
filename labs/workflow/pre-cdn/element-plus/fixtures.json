@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<div id=\"el-popper-container-3\"></div><button class=\"el-button\">",
+    "<span class=\"el-tag\"><span class=\"el-tag__content\">",
+    "<div data-v-app><button aria-disabled=\"false\" class=\"el-button\"><span>Go</span></button></div>",
+    "<button class=\"el-button is-disabled\" ariadisabled=\"true\"><span>Cancel</span></button>",
+    "<div class=\"el-input\"><div class=\"el-input__wrapper is-focus\"><input class=\"el-input__inner\" type=\"password\"></div></div>"
+  ],
+  "negative": [
+    "<button class=\"el-button el-button--primary\">",
+    "<div id=\"el-popper-container-test\">",
+    "<button class=\"el-button el-button--default\"><span>Go</span></button>",
+    "<div data-v-app><button class=\"el-button\"><span>Go</span></button></div>",
+    "<div class=\"el-input\"><input class=\"el-input__inner\"></div>",
+    "<button class=\"el-button\" aria-disabled=\"false\"><span>Edit</span></button>",
+    "<button class=\"el-button\" ariadisabled=\"true\"></button>"
+  ]
+}

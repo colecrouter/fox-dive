@@ -1,0 +1,13 @@
+[
+  {
+    "hosts": [
+      "cloud.umami.is"
+    ],
+    "tag": "script",
+    "path": "/script.js",
+    "reason": "Umami script on cloud.umami.is at /script.js.",
+    "key": "svcUmami0",
+    "weight": 3,
+    "direct": true
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "package": "pinia",
+  "exports": [
+    "createPinia"
+  ]
+}

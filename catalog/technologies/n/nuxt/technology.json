@@ -1,0 +1,16 @@
+{
+  "name": "Nuxt",
+  "layers": [
+    "client",
+    "server",
+    "build"
+  ],
+  "functions": [
+    "framework",
+    "rendering",
+    "ssg",
+    "ssr",
+    "hydration"
+  ],
+  "website": "https://nuxt.com/"
+}

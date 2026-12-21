@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "loader removed after insertion",
+    "source": "https://developers.google.com/tag-platform/tag-manager/protocol-relative-url",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-STORE",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "prefetch only",
+    "source": "https://developers.google.com/tag-platform/tag-manager/protocol-relative-url",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-STORE",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

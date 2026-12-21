@@ -1,0 +1,12 @@
+{
+  "name": "Ant Design",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Design system with a component library for application interfaces.",
+  "website": "https://ant.design/"
+}

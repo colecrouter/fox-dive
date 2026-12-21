@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "input": "hundred/current",
+      "alias": "canvas-confetti",
+      "name": "canvas-confetti",
+      "version": "1.9.4",
+      "license": "ISC",
+      "resolved": "https://registry.npmjs.org/canvas-confetti/-/canvas-confetti-1.9.4.tgz",
+      "integrity": "sha512-yxQbJkAVrFXWNbTUjPqjF7G+g6pDotOUHGbkZq2NELZUMDpiJ85rIEazVb8GTaAptNW2miJAXbs1BtioA251Pw=="
+    },
+    {
+      "input": "hundred/older",
+      "alias": "canvas-confetti",
+      "name": "canvas-confetti",
+      "version": "1.8.0",
+      "license": "ISC",
+      "resolved": "https://registry.npmjs.org/canvas-confetti/-/canvas-confetti-1.8.0.tgz",
+      "integrity": "sha512-hR2b5nGhHoqxKUufuM0CM1KRT7H7tq3ni6xIjR9mX4ilgmheX3HOgkK1yZI1DzX7yJdmXZ4KGMZUlvfxVmu7+w=="
+    }
+  ]
+}

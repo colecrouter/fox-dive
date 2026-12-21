@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "Internal cmTile properties can track rendered nodes but depend on implementation and sampling. No demonstrated gain over intact views."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No verified distinctive custom property prefix. A stable theme namespace could cover locally bundled styles without an editor."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Rendered applications exercise page evidence only. Bundle analysis might identify renamed local scripts before mounting."
+  }
+}

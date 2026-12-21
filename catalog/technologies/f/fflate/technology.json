@@ -1,0 +1,11 @@
+{
+  "name": "fflate",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "compression"
+  ],
+  "package": "fflate"
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "expected": true,
+    "pattern": "effect/Effect (runPromise, succeed, flatMap)",
+    "bundle": {
+      "entry": "effect/Effect",
+      "exports": [
+        "runPromise",
+        "succeed",
+        "flatMap"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/effect"
+  },
+  {
+    "expected": true,
+    "pattern": "effect/Option (fromNullishOr, getOrElse)",
+    "bundle": {
+      "entry": "effect/Option",
+      "exports": [
+        "fromNullishOr",
+        "getOrElse"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/effect"
+  },
+  {
+    "expected": true,
+    "pattern": "effect/Schema (Struct, String, decodeUnknownSync)",
+    "bundle": {
+      "entry": "effect/Schema",
+      "exports": [
+        "Struct",
+        "String",
+        "decodeUnknownSync"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/effect"
+  },
+  {
+    "expected": false,
+    "pattern": "ramda (pipe, chain, otherwise)",
+    "bundle": {
+      "entry": "ramda",
+      "exports": [
+        "pipe",
+        "chain",
+        "otherwise"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/ramda"
+  },
+  {
+    "expected": false,
+    "pattern": "valibot (optional, parse, object)",
+    "bundle": {
+      "entry": "valibot",
+      "exports": [
+        "optional",
+        "parse",
+        "object"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/valibot"
+  },
+  {
+    "expected": false,
+    "pattern": "zod (object, string, safeParse)",
+    "bundle": {
+      "entry": "zod",
+      "exports": [
+        "object",
+        "string",
+        "safeParse"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/zod"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "tailwind-merge",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "package": "tailwind-merge"
+}

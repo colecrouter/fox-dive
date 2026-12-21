@@ -1,0 +1,8 @@
+[
+  {
+    "key": "quasarPage0",
+    "selector": ".q-layout.q-layout--standard,.q-layout .q-layout__section--marginal,.q-btn .q-btn__content,.q-field .q-field__control",
+    "weight": 3,
+    "reason": "Quasar component class combination."
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "key": "maplibreglDistribution",
+    "package": "maplibre-gl",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/maplibre-gl.js",
+      "dist/maplibre-gl.mjs"
+    ],
+    "weight": 3,
+    "reason": "MapLibre GL JS distribution asset referenced or observed on a package CDN."
+  }
+]

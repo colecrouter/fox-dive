@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed editor loader",
+    "source": "Synthetic Resource Timing using ace-builds distribution paths",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/ace-builds@1.45.2/src/ace.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated CDN mirror",
+    "source": "Synthetic Resource Timing using ace-builds distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example/npm/ace-builds@1.45.2/src/ace.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "data fetch",
+    "source": "Synthetic Resource Timing using ace-builds distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/ace-builds@1.45.2/src/ace.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "unlisted example",
+    "source": "Synthetic Resource Timing using ace-builds distribution paths",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/ace-builds@1.45.2/demo.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "package": "date-fns",
+  "exports": [
+    "format"
+  ]
+}

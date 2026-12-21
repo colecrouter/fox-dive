@@ -1,0 +1,11 @@
+{
+  "name": "Hotjar",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Session recordings, surveys and interaction heatmaps.",
+  "website": "https://www.hotjar.com"
+}

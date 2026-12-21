@@ -1,0 +1,12 @@
+{
+  "name": "Chakra UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Component toolkit for React interfaces.",
+  "website": "https://chakra-ui.com/"
+}

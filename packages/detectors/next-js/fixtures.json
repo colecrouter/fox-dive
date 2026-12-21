@@ -1,4 +1,0 @@
-{
-	"positive": ["<script src=\"/_next/static/main.js\"></script>"],
-	"negative": ["<main>Next.js</main>"]
-}

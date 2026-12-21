@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "removed loader",
+    "source": "https://unpkg.com/element-plus@2.9.7/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/element-plus@2.9.7/dist/index.full.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "stylesheet via link",
+    "source": "https://unpkg.com/element-plus@2.9.7/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/element-plus@2.9.7/dist/index.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "unrelated host",
+    "source": "https://unpkg.com/element-plus@2.9.7/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/element-plus@2.9.7/dist/index.full.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling package",
+    "source": "https://unpkg.com/element-plus@2.9.7/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/element-plus-tools@2.9.7/dist/index.full.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query value",
+    "source": "https://unpkg.com/element-plus@2.9.7/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/other?url=https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

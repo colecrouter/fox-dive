@@ -1,0 +1,14 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "Leaflet styles use class selectors without a reliable custom property group. A local stylesheet alone may go unseen."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The global L is ambiguous and module builds can omit it. An unmounted map may leave no DOM evidence."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No trained reference or structural module for Leaflet in this page draft. An opaque bundle before rendering could be missed."
+  }
+}

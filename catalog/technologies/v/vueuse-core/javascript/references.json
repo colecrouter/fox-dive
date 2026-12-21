@@ -1,0 +1,6 @@
+{
+  "package": "@vueuse/core",
+  "exports": [
+    "useMouse"
+  ]
+}

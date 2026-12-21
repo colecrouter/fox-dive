@@ -1,4 +1,0 @@
-{
-	"positive": ["<meta property=\"og:title\">"],
-	"negative": ["<main>Open Graph</main>"]
-}

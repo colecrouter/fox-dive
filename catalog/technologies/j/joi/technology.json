@@ -1,0 +1,11 @@
+{
+  "name": "joi",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "joi"
+}

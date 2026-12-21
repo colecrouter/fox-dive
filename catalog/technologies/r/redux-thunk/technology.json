@@ -1,0 +1,13 @@
+{
+  "name": "redux-thunk",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "redux-thunk",
+  "label": "Redux Thunk",
+  "componentOf": "redux"
+}

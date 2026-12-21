@@ -1,0 +1,9 @@
+{
+  "package": "preact",
+  "exports": [
+    "render"
+  ],
+  "references": [
+    "preact10"
+  ]
+}

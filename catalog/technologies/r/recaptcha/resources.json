@@ -1,0 +1,14 @@
+[
+  {
+    "hosts": [
+      "www.google.com",
+      "www.recaptcha.net"
+    ],
+    "tag": "script",
+    "path": "/recaptcha/api.js",
+    "reason": "reCAPTCHA script on www.google.com or www.recaptcha.net at /recaptcha/api.js.",
+    "key": "svcRecaptcha0",
+    "weight": 3,
+    "direct": true
+  }
+]

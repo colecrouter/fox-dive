@@ -1,0 +1,11 @@
+{
+  "name": "Hugo",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg"
+  ],
+  "description": "Static site generator written in Go.",
+  "website": "https://gohugo.io/"
+}

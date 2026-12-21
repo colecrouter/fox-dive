@@ -1,4 +1,0 @@
-{
-	"positive": ["<section class=\"shopify-section\"><form action=\"/cart/add\">"],
-	"negative": ["<main>Cart Functionality</main>"]
-}

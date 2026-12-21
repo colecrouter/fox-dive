@@ -1,0 +1,41 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"dom": {
+			"$ref": "#/definitions/decision"
+		},
+		"css": {
+			"$ref": "#/definitions/decision"
+		},
+		"resources": {
+			"$ref": "#/definitions/decision"
+		},
+		"timing": {
+			"$ref": "#/definitions/decision"
+		},
+		"runtime": {
+			"$ref": "#/definitions/decision"
+		},
+		"javascript": {
+			"$ref": "#/definitions/decision"
+		}
+	},
+	"definitions": {
+		"decision": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["status", "reason"],
+			"properties": {
+				"status": {
+					"enum": ["investigated", "unavailable", "not applicable", "untested"]
+				},
+				"reason": {
+					"type": "string",
+					"pattern": "\\S"
+				}
+			}
+		}
+	}
+}

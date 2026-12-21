@@ -1,0 +1,34 @@
+[
+  {
+    "pattern": "default marker",
+    "expected": true,
+    "html": "",
+    "ready": ".maplibregl-marker",
+    "package": "maplibre-gl",
+    "entry": "import {Marker} from 'maplibre-gl';root.append(new Marker().getElement())"
+  },
+  {
+    "pattern": "previous major marker",
+    "expected": true,
+    "html": "",
+    "ready": ".maplibregl-marker",
+    "package": "oldmap",
+    "entry": "import lib from 'oldmap';root.append(new lib.Marker().getElement())"
+  },
+  {
+    "pattern": "custom marker",
+    "expected": true,
+    "html": "",
+    "ready": ".maplibregl-marker",
+    "package": "maplibre-gl",
+    "entry": "import {Marker} from 'maplibre-gl';root.append(new Marker({element:document.createElement('button')}).getElement())"
+  },
+  {
+    "pattern": "related Mapbox marker",
+    "expected": false,
+    "html": "",
+    "ready": ".mapboxgl-marker",
+    "package": "mapbox-gl",
+    "entry": "import lib from 'mapbox-gl';root.append(new lib.Marker().getElement())"
+  }
+]

@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"bin": {
-		"fox-dive": "./index.mjs"
+		"fox-dive": "./bin.mjs"
 	},
 	"type": "module",
 	"dependencies": {

@@ -1,0 +1,14 @@
+{
+  "name": "redux",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "redux",
+  "label": "Redux",
+  "website": "https://redux.js.org/",
+  "description": "Redux state management and integrations. Components are listed in the evidence."
+}

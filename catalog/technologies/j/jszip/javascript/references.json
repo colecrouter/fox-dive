@@ -1,0 +1,6 @@
+{
+  "package": "jszip",
+  "exports": [
+    "default"
+  ]
+}

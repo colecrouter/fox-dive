@@ -1,0 +1,6 @@
+{
+  "package": "htm",
+  "exports": [
+    "default"
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "key": "solidBootstrap",
+    "weight": 2,
+    "reason": "Solid hydration bootstrap.",
+    "probe": {
+      "inlineAll": [
+        "_$HY",
+        "completed"
+      ]
+    },
+    "runtime": {
+      "global": "_$HY"
+    }
+  },
+  {
+    "key": "solidDelegation",
+    "weight": 1,
+    "reason": "DOM Expressions delegation registry.",
+    "runtime": {
+      "element": [
+        "$$click",
+        "$$input",
+        "$$keydown",
+        "$$mousedown",
+        "$$pointerdown",
+        "$$touchstart"
+      ],
+      "requiresDocument": "_$DX_DELEGATE"
+    }
+  },
+  {
+    "key": "solidHandler",
+    "weight": 2,
+    "reason": "Delegated event binding on a rendered element.",
+    "runtime": {
+      "element": [
+        "$$click",
+        "$$input",
+        "$$keydown",
+        "$$mousedown",
+        "$$pointerdown",
+        "$$touchstart"
+      ],
+      "requiresDocument": "_$DX_DELEGATE"
+    }
+  }
+]

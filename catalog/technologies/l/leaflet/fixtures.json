@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<div class=\"leaflet-container\"><div class=\"leaflet-map-pane\"><div class=\"leaflet-tile-pane\"></div></div></div>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css\">",
+    "<script src=\"/static/leaflet/dist/leaflet.js\"></script>"
+  ],
+  "negative": [
+    "<div class=\"leaflet-container\"><div class=\"leaflet-tile-pane\"></div></div>",
+    "<p>Leaflet</p>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/examples/demo.js\"></script>",
+    "<script src=\"/print/leaflet.js\"></script>",
+    "<script src=\"/track?url=/leaflet/leaflet.js\"></script>",
+    "<script src=\"https://unpkg.com.example/leaflet/dist/leaflet.js\"></script>"
+  ]
+}

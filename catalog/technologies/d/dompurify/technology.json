@@ -1,0 +1,12 @@
+{
+  "name": "dompurify",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "sanitization"
+  ],
+  "package": "dompurify",
+  "label": "DOMPurify"
+}

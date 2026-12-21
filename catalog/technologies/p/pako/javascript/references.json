@@ -1,0 +1,6 @@
+{
+  "package": "pako",
+  "exports": [
+    "deflate"
+  ]
+}
