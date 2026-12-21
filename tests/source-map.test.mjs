@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sourceMapPackages } from "@fox-dive/engine/source-map";
-import { inspect, addPackageObservations, products } from "@fox-dive/engine";
+import { inspect, addPackageObservations } from "@fox-dive/engine";
 const map = (sources, sourceRoot = "") => ({
 	version: 3,
 	sources,
