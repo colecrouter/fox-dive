@@ -41,7 +41,11 @@ export function products(findings) {
 			groups.set(id, item);
 		}
 		if (levels.indexOf(level) < levels.indexOf(item.level)) item.level = level;
-		const pkg = runtime ? finding.name : finding.files.length ? component?.package : undefined;
+		const pkg = runtime
+			? finding.name
+			: finding.files.length || finding.signals?.some((s) => s.key === "package")
+				? component?.package
+				: undefined;
 		item.signals.push(...(finding.signals ?? []));
 		item.evidence.push({
 			signals: finding.signals ?? [],

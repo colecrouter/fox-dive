@@ -5,6 +5,7 @@
 	"type": "module",
 	"exports": {
 		".": "./index.mjs",
+		"./source-map": "./source-map.mjs",
 		"./rules": "./rules.mjs"
 	},
 	"dependencies": {

@@ -28,6 +28,12 @@ The [build](tools/build.mjs) compiles and validates detector declarations, build
 The CLI accepts one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension and playground display the [product view](catalog/README.md#product-names-and-component-evidence).
 
+### Optional local source maps
+
+Pass one or more local `.map` files alone or alongside a scan, for example `npm run scan -- app.js app.js.map`. The CLI reports recognized packages as **Review** evidence. Map inputs are numbered from 1 in argument order, independently of scripts. A declaration does not establish that a package executed or that the map belongs to the supplied script.
+
+Only explicitly supplied files are read. The CLI and extension do not follow map references. See [package attribution](docs/evidence.md#local-source-map-attribution) for privacy and format limits.
+
 ## Find your way around
 
 - [Architecture](docs/architecture.md) traces a scan and the build from source to output.

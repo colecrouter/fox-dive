@@ -118,3 +118,11 @@ Findings list matched keys in `signals`. A signal's channels describe possible c
 Each check requires every listed name (2–16 distinct, case-sensitive names in any order) for one point. The [Shopify example](../catalog/technologies/s/shopify/network.json) combines with theme evidence. Avoid overlapping metric groups. Never read descriptions or durations for these checks. Only boolean matches enter scoring. Script, image and fetch responses cannot supply document metrics. No additional request, permission, cookie access or background listener is involved.
 
 This channel exposes a narrow part of one response header. Arbitrary request and response headers are still unavailable. Offline scans have no navigation entry. For development, supply serverTiming as an array of names in evaluation.json or browser.json. Browser recipes deliver a local Server-Timing header and read the resulting navigation entry in Chromium.
+
+## Local source map attribution
+
+The [CLI](../apps/cli/index.mjs) accepts explicitly supplied version 3 JSON maps up to 32 MiB per regular file. The [reader](../packages/engine/source-map.mjs) examines sources and sourceRoot, including embedded index sections up to eight levels deep. It uses the innermost node_modules directory and preserves npm scopes. Paths without an identifiable dependency boundary are skipped. Aliases, virtual modules and rewritten paths may be missing or misleading. The reader does not decode mappings, validate ownership or associate a map with a particular bundle.
+
+The [shared package lookup](../packages/engine/packages.mjs) uses the existing technology.json package field. Production includes only supported entries. No detector needs map configuration. Multiple paths for the same package in one input contribute one observation. The CLI attaches these after scoring, so declarations cannot trigger implications, meet prerequisites or upgrade confidence. Product grouping preserves the component and its sourceMap input number. Script indexes remain separate.
+
+Reading a local JSON file parses the entire object in memory, including any embedded sourcesContent. The matcher ignores that field. No map contents, original paths or unknown package names are included in reports. External sections are rejected. No URL fetching, adjacent-file discovery or inline map decoding takes place.

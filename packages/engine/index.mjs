@@ -1,10 +1,7 @@
 import { technologies, version } from "@fox-dive/technologies";
 import { mergePage } from "./rules.mjs";
-const labels = Object.fromEntries(
-	Object.entries(technologies)
-		.filter(([, d]) => d.package)
-		.map(([name, d]) => [d.package, name]),
-);
+import { packageName } from "./packages.mjs";
+export { addPackageObservations } from "./packages.mjs";
 export function inspect(scan, scripts, page = {}) {
 	const records = new Map();
 	function record(name) {
@@ -31,7 +28,7 @@ export function inspect(scan, scripts, page = {}) {
 			continue;
 		}
 		for (const [name, hash, mask] of votes) {
-			const r = record(labels[name] ?? name);
+			const r = record(packageName(name) ?? name);
 			if (mask & 1) r.base.add(hash);
 			if (mask & 2) r.expanded.add(hash);
 			r.files.add(i);
@@ -42,7 +39,7 @@ export function inspect(scan, scripts, page = {}) {
 			r.files.add(i);
 		}
 		for (const name of result.shapes) {
-			const r = record(labels[name] ?? name);
+			const r = record(packageName(name) ?? name);
 			r.shape = true;
 			r.files.add(i);
 		}

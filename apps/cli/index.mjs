@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-import { readFileSync as read } from "node:fs";
+import { readFileSync as read, statSync } from "node:fs";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { engine } from "@fox-dive/parser";
-import { inspect, products } from "@fox-dive/engine";
+import { sourceMapPackages } from "@fox-dive/engine/source-map";
+import { inspect, products, addPackageObservations } from "@fox-dive/engine";
 import { snapshot } from "@fox-dive/testing";
 import { version } from "@fox-dive/technologies";
 const args = process.argv.slice(2);
-if (!args.length) throw Error("Provide an HTML file and/or local JavaScript files");
+if (!args.length) throw Error("Provide local HTML, JavaScript or .map files");
 const asset = (path) => read(new URL("../assets/" + path, import.meta.url));
 const scan = await engine(
 	asset("engine.wasm"),
@@ -14,8 +15,19 @@ const scan = await engine(
 	JSON.parse(asset("signals.json")),
 );
 const scripts = [];
+const observations = [];
+let maps = 0;
 let page;
 for (const path of args) {
+	if (/\.map$/i.test(path)) {
+		const stat = statSync(path);
+		if (!stat.isFile() || stat.size > 32 * 1024 * 1024)
+			throw Error("Expected a regular source map file up to 32 MiB");
+		maps++;
+		for (const pkg of sourceMapPackages(read(path, "utf8")))
+			observations.push({ package: pkg, channel: "sourceMap", input: maps });
+		continue;
+	}
 	const code = read(path, "utf8");
 	if (!/\.html?$/i.test(path)) {
 		scripts.push({ label: path, code });
@@ -35,10 +47,12 @@ for (const path of args) {
 	}
 }
 const findings = inspect(scan, scripts, page);
+if (maps) addPackageObservations(findings, observations);
 console.log(
 	JSON.stringify(
 		{
 			version,
+			...(maps ? { sourceMaps: maps } : {}),
 			findings,
 			products: products(findings),
 			scripts: scripts.map(({ label, error }) => ({ label, error })),
