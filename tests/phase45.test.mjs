@@ -183,3 +183,45 @@ test("CLI keeps delivery and framework declarations independent", (t) => {
 		assert.ok(findings.every((hit) => hit.level === "Probable"));
 	}
 });
+
+test("cache alternatives share one signal and reject ambiguous or overlapping values", () => {
+	const field = (equals) => ({ responseHeader: { name: "x-cache", equals } });
+	const plan = make([field(["hit from demo", "miss from demo"])]);
+	for (const value of [" HIT from Demo ", "Miss from demo"])
+		assert.deepEqual(responseSignals(plan, selectedHeaders({ "X-Cache": value })), { item0: true });
+	for (const value of ["HIT", "hit from demo2", "hit from demo, miss from demo"])
+		assert.deepEqual(responseSignals(plan, selectedHeaders({ "x-cache": value })), {});
+	assert.deepEqual(
+		responseSignals(
+			plan,
+			selectedHeaders({ "x-cache": "hit from demo", "X-Cache": "miss from demo" }),
+		),
+		{},
+	);
+	for (const values of [[], ["hit"], ["hit", "hit"], ["hit", "bad "], ["hit", 2]])
+		assert.throws(() => make([field(values)]));
+	assert.throws(() => make([field(["hit", "miss"]), field("hit")]));
+	assert.throws(() => selectedHeaders({ "cf-ray": "opaque" }));
+	assert.throws(() => selectedHeaders({ "x-vercel-id": "opaque" }));
+});
+
+test("CLI reports forwarded cache declarations without inferring a hidden platform", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-cache-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "response.json");
+	const scan = (headers) => {
+		writeFileSync(file, JSON.stringify(headers));
+		const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
+			encoding: "utf8",
+		});
+		assert.doesNotMatch(output, /PRERENDER|DYNAMIC|Miss from cloudfront/);
+		const { findings } = JSON.parse(output);
+		assert.ok(findings.every((hit) => hit.level === "Probable"));
+		return findings.map((hit) => hit.id).sort();
+	};
+	const edge = { Server: "Cloudflare", "CF-Cache-Status": "DYNAMIC" };
+	assert.deepEqual(scan({ ...edge, "X-Vercel-Cache": "PRERENDER" }), ["cloudflare", "vercel"]);
+	assert.deepEqual(scan(edge), ["cloudflare"]);
+	assert.deepEqual(scan({ "X-Cache": "Miss from cloudfront" }), ["amazon-cloudfront"]);
+	assert.deepEqual(scan({ "X-Cache": "HIT" }), []);
+});

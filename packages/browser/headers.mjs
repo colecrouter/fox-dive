@@ -1,5 +1,12 @@
 // Deliberately exclude cookies, authentication and arbitrary header names.
-export const responseFields = ["server", "x-powered-by", "x-nextjs-cache"];
+export const responseFields = [
+	"server",
+	"x-powered-by",
+	"x-nextjs-cache",
+	"cf-cache-status",
+	"x-vercel-cache",
+	"x-cache",
+];
 export function responseSignals(plan, headers) {
 	const signals = {};
 	for (const check of plan.responseHeaders ?? []) {
@@ -9,7 +16,7 @@ export function responseSignals(plan, headers) {
 		const value = matches[0].value.trim().toLowerCase();
 		// Accept only one product with a numeric release and optional distribution label.
 		if (
-			value === check.equals ||
+			(Array.isArray(check.equals) ? check.equals.includes(value) : value === check.equals) ||
 			(check.allowVersion &&
 				value.startsWith(check.equals + "/") &&
 				/^\d{1,5}(?:\.\d{1,5}){1,3}(?: \([a-z0-9_-]{1,32}\))?$/.test(

@@ -7,3 +7,9 @@ Compare the server declaration on standalone and layered documents with similar 
 The evaluator required a detection source, so the frozen baseline used an inert placeholder. It matched 0/3 positives and 0/5 controls. One iteration. Final fixed replay matched 3/3 positives at Probable and 0/5 controls. No added cases. Simulated static, Express and Next.js deployments. No live deployment or alternate managed release tested. A proxy can replace Server entirely.
 
 Secondary findings were consistent with the supplied layers. Express or Next.js with implied React appeared alongside the server declaration. The unrelated delivery control identified Cloudflare Web Analytics and Next.js with React without attributing the document to Cloudflare. Boolean fixtures check separate and combined votes. No independent accuracy estimate.
+
+## Phase 5.2 document cache declarations
+
+Started 2026-12-21 22:04 UTC. Initial fixed replay matched 3/3 positives and 0/5 controls. [Provider documentation](https://vercel.com/docs/headers/response-headers). Compare static prerender and dynamic cache responses behind another server. A Next.js declaration alone is insufficient and the deployment ID is unnecessary. A proxy can remove, replay or forge any declaration. No live managed deployment or alternative release was available.
+
+One iteration on the expanded development set moved from 3/11 to 11/11 positives with 0/10 control matches. The original 3/3 positives and 0/5 control matches held. Added inputs produced 8/8 positives and 0/5 control matches. All initial misses were missing rules. All final target matches were Probable. Secondary results included nginx and Express on the proxy example and Cloudflare on the layered example. No target control fired. These simulations test matching only. Independent validation remains open.

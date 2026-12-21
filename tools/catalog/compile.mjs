@@ -155,19 +155,30 @@ export function compile(entries) {
 					const { name, equals, allowVersion } = responseHeader;
 					if (allowVersion !== undefined)
 						assert(
-							allowVersion === true && name === "server" && /^[a-z0-9_-]+$/.test(equals),
+							allowVersion === true &&
+								name === "server" &&
+								typeof equals === "string" &&
+								/^[a-z0-9_-]+$/.test(equals),
 							id + " invalid versioned server declaration",
 						);
+					const values = Array.isArray(equals) ? equals : [equals];
 					assert(
 						responseFields.includes(name) &&
-							typeof equals === "string" &&
-							/^[a-z0-9][a-z0-9./_-]{0,63}$/.test(equals) &&
-							!c.direct,
+							!c.direct &&
+							(!Array.isArray(equals) || (values.length >= 2 && values.length <= 16)),
 						id + " invalid response header",
 					);
-					const sig = JSON.stringify(["responseHeader", name, equals]);
-					assert(!signatures.has(sig), id + " duplicate response header");
-					signatures.set(sig, id);
+					for (const value of values) {
+						assert(
+							typeof value === "string" &&
+								value.length <= 64 &&
+								/^[a-z0-9](?:[a-z0-9./_-]| [a-z0-9])*$/.test(value),
+							id + " invalid response header value",
+						);
+						const sig = JSON.stringify(["responseHeader", name, value]);
+						assert(!signatures.has(sig), id + " duplicate response header");
+						signatures.set(sig, id);
+					}
 					(plan.responseHeaders ??= []).push({
 						key,
 						name,

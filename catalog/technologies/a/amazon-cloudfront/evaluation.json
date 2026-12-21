@@ -1,0 +1,87 @@
+[
+  {
+    "pattern": "cache hit from cloudfront",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "HIT FROM CLOUDFRONT"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "cache miss from cloudfront",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "miss from cloudfront"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "proxy and framework",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "miss from cloudfront",
+      "server": "nginx",
+      "x-powered-by": "Express"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "layered delivery",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Vercel",
+      "x-cache": "Hit from cloudfront"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "foreign cache",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "HIT",
+      "x-nextjs-cache": "HIT"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "other provider",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "MISS"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "unrecognized suffix",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "hit from cloudfront-test"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "combined values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "hit from cloudfront, miss from cloudfront"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "unsupported state",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "BYPASS"
+    },
+    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  }
+]

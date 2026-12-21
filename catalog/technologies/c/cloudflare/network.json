@@ -7,5 +7,23 @@
       "name": "server",
       "equals": "cloudflare"
     }
+  },
+  {
+    "key": "cloudflareCache",
+    "weight": 3,
+    "reason": "Cloudflare cache or bypass status on the document. Origin hosting is unknown.",
+    "responseHeader": {
+      "name": "cf-cache-status",
+      "equals": [
+        "hit",
+        "miss",
+        "expired",
+        "stale",
+        "bypass",
+        "revalidated",
+        "updating",
+        "dynamic"
+      ]
+    }
   }
 ]

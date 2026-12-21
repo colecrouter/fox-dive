@@ -56,7 +56,14 @@
 						"type": "object",
 						"minProperties": 1,
 						"propertyNames": {
-							"enum": ["server", "x-powered-by", "x-nextjs-cache"]
+							"enum": [
+								"server",
+								"x-powered-by",
+								"x-nextjs-cache",
+								"cf-cache-status",
+								"x-vercel-cache",
+								"x-cache"
+							]
 						},
 						"additionalProperties": {
 							"type": "string",

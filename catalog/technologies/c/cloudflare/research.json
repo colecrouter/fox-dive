@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Simulated edge-only, Express and Next.js deployments. A layered declaration does not locate the origin. Alternate managed deployments and hidden banners remain unverified."
+    "reason": "Simulated edge-only, Express and Next.js deployments. A layered declaration does not locate the origin. Alternate managed deployments and hidden banners remain unverified. Tested exact cf-cache-status alternatives with simulated standalone and layered responses. Intermediaries may forward a cached declaration or remove it."
   },
   "timing": {
     "status": "not applicable",

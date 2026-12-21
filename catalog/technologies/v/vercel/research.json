@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Simulated static, Express and Next.js deployments. No live deployment or alternate managed release tested. A proxy can replace Server entirely."
+    "reason": "Simulated static, Express and Next.js deployments. No live deployment or alternate managed release tested. A proxy can replace Server entirely. Tested exact x-vercel-cache alternatives with simulated standalone and layered responses. Intermediaries may forward a cached declaration or remove it."
   },
   "timing": {
     "status": "not applicable",

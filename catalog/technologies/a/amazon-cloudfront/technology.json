@@ -1,0 +1,11 @@
+{
+  "name": "Amazon CloudFront",
+  "status": "supported",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "website": "https://aws.amazon.com/cloudfront/"
+}

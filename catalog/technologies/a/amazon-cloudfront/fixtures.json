@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "cloudfrontCache": true
+    },
+    {
+      "cloudfrontCache": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<script src=\"https://example.cloudfront.net/app.js\"></script>",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

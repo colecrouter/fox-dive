@@ -1,0 +1,14 @@
+[
+  {
+    "key": "cloudfrontCache",
+    "weight": 3,
+    "reason": "Document cache declaration names Amazon CloudFront. Origin hosting is unknown.",
+    "responseHeader": {
+      "name": "x-cache",
+      "equals": [
+        "hit from cloudfront",
+        "miss from cloudfront"
+      ]
+    }
+  }
+]

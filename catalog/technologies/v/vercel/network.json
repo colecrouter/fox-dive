@@ -7,5 +7,21 @@
       "name": "server",
       "equals": "vercel"
     }
+  },
+  {
+    "key": "vercelCache",
+    "weight": 3,
+    "reason": "Document carries a Vercel cache declaration. It may have been forwarded.",
+    "responseHeader": {
+      "name": "x-vercel-cache",
+      "equals": [
+        "hit",
+        "miss",
+        "stale",
+        "prerender",
+        "revalidated",
+        "bypass"
+      ]
+    }
   }
 ]

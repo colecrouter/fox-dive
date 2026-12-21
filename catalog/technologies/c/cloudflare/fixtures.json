@@ -6,6 +6,9 @@
     {
       "cloudflareDeclaration": true,
       "expressDeclaration": true
+    },
+    {
+      "cloudflareCache": true
     }
   ],
   "negative": [

@@ -64,5 +64,127 @@
       "x-powered-by": "Next.js"
     },
     "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "cache hit",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "HIT"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "cache miss",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "miss"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "cache stale",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "stale"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "cache prerender",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "prerender"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "cache revalidated",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "revalidated"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "cache bypass",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "bypass"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "proxy and framework",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "miss",
+      "server": "nginx",
+      "x-powered-by": "Express"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "layered delivery",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Cloudflare",
+      "x-vercel-cache": "PRERENDER",
+      "cf-cache-status": "HIT"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "foreign cache",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "HIT",
+      "x-nextjs-cache": "HIT"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "other provider",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "cf-cache-status": "HIT"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "unrecognized suffix",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "hit-test"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "combined values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "hit, miss"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "unsupported state",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-vercel-cache": "unknown"
+    },
+    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
   }
 ]
