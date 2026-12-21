@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Django 5.2.20 Engine with RequestContext and the csrf_token tag emitted the distinctive hidden field."
+  },
+  "runtime": {
+    "status": "not applicable",
+    "reason": "The tested server output requires no client initialization. A client helper alone cannot establish the server framework."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "Asset requests can originate from separately hosted pages. No stable framework-specific request required by these examples."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "The application server or proxy can supply unrelated declarations. Local Django middleware emitted csrftoken when a token was requested, omitted it on a plain response and used a configured replacement name."
+  }
+}

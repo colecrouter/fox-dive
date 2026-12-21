@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "head layout",
+    "html": "<meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\"><title>Profile</title><meta name=\"_csrf\" content=\"example\"><form method=\"post\"><input type=\"hidden\" name=\"_csrf\" value=\"example\"></form>",
+    "expected": true,
+    "source": "Controlled variation of https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+  },
+  {
+    "pattern": "wrong header",
+    "html": "<meta name=\"_csrf\" content=\"example\"><meta name=\"_csrf_header\" content=\"X-OTHER\">",
+    "expected": false,
+    "source": "Controlled variation of https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+  },
+  {
+    "pattern": "missing token",
+    "html": "<meta name=\"_csrf_parameter\" content=\"_csrf\"><meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\">",
+    "expected": false,
+    "source": "Controlled variation of https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+  },
+  {
+    "pattern": "other template",
+    "html": "<meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\"><meta name=\"csrf-token\" content=\"example\">",
+    "expected": false,
+    "source": "Controlled variation of https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "multipart",
+    "html": "<form method=post enctype=\"multipart/form-data\"><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"example\"><input type=file></form>",
+    "expected": true,
+    "source": "Controlled variation of https://docs.djangoproject.com/en/6.0/howto/csrf/"
+  },
+  {
+    "pattern": "outside form",
+    "html": "<input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"example\">",
+    "expected": false,
+    "source": "Controlled variation of https://docs.djangoproject.com/en/6.0/howto/csrf/"
+  },
+  {
+    "pattern": "visible",
+    "html": "<form method=\"post\"><input name=csrfmiddlewaretoken></form>",
+    "expected": false,
+    "source": "Controlled variation of https://docs.djangoproject.com/en/6.0/howto/csrf/"
+  },
+  {
+    "pattern": "near name",
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"csrfmiddlewaretoken2\" value=\"example\"></form>",
+    "expected": false,
+    "source": "Controlled variation of https://docs.djangoproject.com/en/6.0/howto/csrf/"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<form method=\"post\"><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"example\"></form>",
+    "<form action=\"/login\" method=\"POST\"><div><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"example\"></div><button>Sign in</button></form>"
+  ],
+  "negative": [
+    "<form method=get><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"example\"></form>",
+    "<form method=\"post\"><input type=\"hidden\" name=\"csrf_token\" value=\"example\"></form>"
+  ]
+}

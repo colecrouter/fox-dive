@@ -14,3 +14,13 @@ for (const input of JSON.parse(readFileSync(path))) {
 		assert.deepEqual(row.other, []);
 	});
 }
+
+const frameworks = new URL("../labs/workflow/infrastructure/frameworks.json", import.meta.url);
+for (const input of JSON.parse(readFileSync(frameworks))) {
+	test(`${input.id} stays unattributed on ambiguous markup — ${input.pattern}`, () => {
+		const row = score(input, catalog);
+		assert.equal(row.expected, true);
+		assert.equal(row.level, null);
+		assert.deepEqual(row.other, []);
+	});
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Spring",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://spring.io/",
+  "status": "supported"
+}

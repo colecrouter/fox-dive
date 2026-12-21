@@ -1,0 +1,11 @@
+{
+  "name": "Ruby on Rails",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://rubyonrails.org/",
+  "status": "supported"
+}

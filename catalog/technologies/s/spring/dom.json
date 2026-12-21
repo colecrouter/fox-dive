@@ -1,0 +1,8 @@
+[
+  {
+    "key": "springSecurityMeta",
+    "selector": "head:has(meta[name=\"_csrf_header\"][content=\"X-CSRF-TOKEN\" i]) meta[name=\"_csrf\"][content]",
+    "reason": "Spring Security CSRF header and token metadata.",
+    "weight": 3
+  }
+]

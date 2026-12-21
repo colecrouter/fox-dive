@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "nested",
+    "html": "<main><aside wire:id=\"b\" wire:effects=\"{}\" wire:snapshot=\"{}\"></aside></main>",
+    "expected": true,
+    "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
+  },
+  {
+    "pattern": "generic form",
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"_token\" value=\"example\"></form>",
+    "expected": false,
+    "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
+  },
+  {
+    "pattern": "directive",
+    "html": "<button wire:click=\"save\">Save</button>",
+    "expected": false,
+    "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
+  },
+  {
+    "pattern": "shared meta",
+    "html": "<meta name=\"csrf-token\" content=\"example\">",
+    "expected": false,
+    "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
+  }
+]

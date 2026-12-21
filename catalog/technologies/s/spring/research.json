@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Spring Security 6.5.5 CsrfMetaTagsTag.handleToken emitted the three metadata fields with a synthetic DefaultCsrfToken."
+  },
+  "runtime": {
+    "status": "not applicable",
+    "reason": "The tested server output requires no client initialization. A client helper alone cannot establish the server framework."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "Asset requests can originate from separately hosted pages. No stable framework-specific request required by these examples."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "The application server or proxy can supply unrelated declarations. JSESSIONID can originate from a servlet container. No independent session evidence was tested."
+  }
+}

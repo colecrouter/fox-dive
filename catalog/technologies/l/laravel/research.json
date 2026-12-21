@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Local Laravel 10.50.5 with Livewire 3.8.15 mounted a sample component and produced three attributes on its root."
+  },
+  "runtime": {
+    "status": "not applicable",
+    "reason": "The tested server output requires no client initialization. A client helper alone cannot establish the server framework."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "Asset requests can originate from separately hosted pages. No stable framework-specific request required by these examples."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "The application server or proxy can supply unrelated declarations. The session name can be customized. A generic XSRF-TOKEN alone is ambiguous."
+  }
+}

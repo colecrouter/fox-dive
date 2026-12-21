@@ -1,0 +1,11 @@
+{
+  "name": "Django",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://www.djangoproject.com/",
+  "status": "supported"
+}

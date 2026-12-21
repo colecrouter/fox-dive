@@ -124,3 +124,22 @@ Loopback tests on 21 December 2026 used Ubuntu Apache 2.4.58, Caddy 2.6.2, PHP 8
 ### Cookie decision
 
 On a fresh local request, PHP session startup set the default PHPSESSID name even with expose_php disabled. A plain page and a renamed session omitted it. A Node control reproduced the same name without PHP. The experiment checked name presence outside Fox Dive. It gives one potential recovery and a plausible false attribution. Leave collection deferred until an independent signal can corroborate a session name and justify the added access.
+
+## Phase 5.5 — server framework markup
+
+These four Probable findings work in ordinary scans, the markup playground and local HTML input. They need no reload, network access or new permissions. They describe visible rendering conventions. Static copies may preserve those conventions after a deployment changes.
+
+| Entry | Required evidence | Known gap |
+| --- | --- | --- |
+| [Laravel](../catalog/technologies/l/laravel/notes.md) | Livewire component ID and hydration attributes on one element | Plain Blade forms |
+| [Django](../catalog/technologies/d/django/notes.md) | Hidden csrfmiddlewaretoken input within a POST form | Pages without that form |
+| [Ruby on Rails](../catalog/technologies/r/rails/notes.md) | Paired CSRF token and authenticity_token parameter metadata | Custom parameter names |
+| [Spring](../catalog/technologies/s/spring/notes.md) | Spring Security token metadata paired with its conventional header declaration | Custom headers and applications without the helper |
+
+Local helper runs used Laravel 10.50.5 with Livewire 3.8.15, Django 5.2.20, Rails Action View 6.1.7.3 and Spring Security taglibs 6.5.5. The selectors check field names, structure and public configuration constants. They do not read token values or parse component state. Turbo alone is insufficient for Rails. Spring Security output cannot distinguish Spring Boot from other Spring applications.
+
+On 21 December 2026, fixed development examples matched 12/12 positives and 0/20 target controls. The [additional replay](../labs/workflow/infrastructure/frameworks.json) preserves four known positives with ambiguous markup. Including those gives 12/16 positives. The [abstention tests](../tests/infrastructure.test.mjs) keep the ambiguous cases below threshold. These are controlled examples, not independent accuracy measurements.
+
+### Cookie decision
+
+A Django request that called get_token could set csrftoken even when the response contained no form. A plain request omitted the cookie, and changing the configured name replaced it. That single possible recovery does not establish reliable attribution. [Laravel middleware](https://laravel.com/php/docs/10.x/csrf) and [Spring Security's cookie repository](https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/web/csrf/CookieCsrfTokenRepository.html) both use XSRF-TOKEN. The Rails session name depends on application configuration. Keep cookie names and request headers outside the collector pending independent evidence of additional value.

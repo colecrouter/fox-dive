@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<meta name=\"_csrf_parameter\" content=\"_csrf\"><meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\"><meta name=\"_csrf\" content=\"example\">",
+    "<meta name=\"_csrf\" content=\"example\"><meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\">"
+  ],
+  "negative": [
+    "<form method=\"post\"><input type=\"hidden\" name=\"_csrf\" value=\"example\"></form>",
+    "<meta name=\"csrf-token\" content=\"example\">"
+  ]
+}

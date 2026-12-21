@@ -2,7 +2,7 @@ import { discover } from "@fox-dive/browser/discover";
 import { plan, rules, technologies } from "@fox-dive/technologies/generated";
 import { toolbar } from "./toolbar.mjs";
 import { createServer } from "node:http";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -113,6 +113,25 @@ try {
 	await page.click("button");
 	assert((await results()).some((f) => f.id === "docusaurus"));
 	assert.equal(await page.evaluate(() => window.executed), undefined);
+	// Replay the server markup in Chromium as well as the offline evaluator.
+	const frameworks = ["django", "laravel", "rails", "spring"];
+	for (const id of frameworks) {
+		const root = resolve("catalog/technologies", id[0], id);
+		const fixtures = JSON.parse(readFileSync(join(root, "fixtures.json")));
+		const cases = JSON.parse(readFileSync(join(root, "evaluation.json")));
+		for (const expected of [true, false]) {
+			for (const html of fixtures[expected ? "positive" : "negative"])
+				cases.push({ html, expected });
+		}
+		for (const { html, expected } of cases) {
+			await page.fill("textarea", html.replaceAll("example", "private-placeholder"));
+			await page.click("button");
+			const hits = await results();
+			assert.doesNotMatch(JSON.stringify(hits), /private-placeholder/);
+			const found = hits.map((hit) => hit.id).filter((name) => frameworks.includes(name));
+			assert.deepEqual(found, expected ? [id] : [], id);
+		}
+	}
 	const state = '<input type="hidden" name="__VIEWSTATE">';
 	const validation = '<input type="hidden" name="__EVENTVALIDATION">';
 	for (const split of [true, false]) {

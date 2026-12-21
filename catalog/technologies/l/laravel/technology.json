@@ -1,0 +1,11 @@
+{
+  "name": "Laravel",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://laravel.com/",
+  "status": "supported"
+}

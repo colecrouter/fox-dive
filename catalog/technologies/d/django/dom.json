@@ -1,0 +1,8 @@
+[
+  {
+    "key": "djangoForm",
+    "selector": "form[method=\"post\" i] input[type=\"hidden\" i][name=\"csrfmiddlewaretoken\"]",
+    "reason": "Django CSRF middleware field inside a POST form.",
+    "weight": 3
+  }
+]

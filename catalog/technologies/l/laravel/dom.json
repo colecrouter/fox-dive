@@ -1,0 +1,8 @@
+[
+  {
+    "key": "laravelLivewire",
+    "selector": "[wire\\:id][wire\\:snapshot][wire\\:effects], [wire\\:id][wire\\:initial-data]",
+    "reason": "Laravel Livewire component hydration attributes on the same element.",
+    "weight": 3
+  }
+]

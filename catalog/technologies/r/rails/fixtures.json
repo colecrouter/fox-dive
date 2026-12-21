@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<meta name=\"csrf-param\" content=\"authenticity_token\"><meta name=\"csrf-token\" content=\"example\">",
+    "<meta name=\"csrf-token\" content=\"example\"><meta name=\"csrf-param\" content=\"authenticity_token\"><turbo-frame id=\"inbox\"></turbo-frame>"
+  ],
+  "negative": [
+    "<meta name=\"csrf-token\" content=\"example\">",
+    "<meta name=\"csrf-param\" content=\"_csrf\"><meta name=\"csrf-token\" content=\"example\">"
+  ]
+}
