@@ -143,3 +143,7 @@ On 21 December 2026, fixed development examples matched 12/12 positives and 0/20
 ### Cookie decision
 
 A Django request that called get_token could set csrftoken even when the response contained no form. A plain request omitted the cookie, and changing the configured name replaced it. That single possible recovery does not establish reliable attribution. [Laravel middleware](https://laravel.com/php/docs/10.x/csrf) and [Spring Security's cookie repository](https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/web/csrf/CookieCsrfTokenRepository.html) both use XSRF-TOKEN. The Rails session name depends on application configuration. Keep cookie names and request headers outside the collector pending independent evidence of additional value.
+
+## Phase 5.6 — independent validation
+
+The [blind validation report](../labs/workflow/infrastructure/validation/README.md) covers all 18 Phase 5 technologies. On independently authored synthetic examples, 22/51 positives matched with selected headers and 4/51 matched from markup alone. Neither mode triggered a target match on 51 controls. Nine of the 22 hits reused development header combinations. The report separates those cases and documents all 29 misses. These are offline and inert Chromium replays. Live reload coverage remains unmeasured.
