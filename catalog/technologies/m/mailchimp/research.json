@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "First iteration recovered the shared S3 validation script. The remaining hosted form needed a URL-aware check. The second iteration constrained method, HTTPS domain, path and email field. A form is evidence of integration only."
+  }
+}

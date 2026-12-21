@@ -4,6 +4,7 @@
 	"version": "0.1.0",
 	"description": "Inspect the current page\u2019s JavaScript for bundled libraries using local static analysis.",
 	"permissions": ["activeTab", "scripting"],
+	"optional_permissions": ["webRequest"],
 	"action": {
 		"default_title": "Scan JavaScript with Fox Dive",
 		"default_popup": "popup.html"

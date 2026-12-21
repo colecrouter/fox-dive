@@ -13,3 +13,9 @@ Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspect
 The disclosed vendor script suggests a missing rule. A directory and matching filename support probable attribution. A lone leaflet.js could describe print workflows. Import maps are an unsupported mechanism because inline probes skip nonexecutable scripts. A subsequent module request could expose the CDN URL.
 
 The first pass reached 3/4 fixed positives and 5/5 added positives. The second pass restricted the path heuristic to root-relative scripts to avoid CDN overlap and added a misleading host control. Final false positives were 0/4 fixed and 0/9 added, with no control activations. The remaining miss needs import map parsing. The rendered map uses a vector marker without tile requests. No fixed regressions, added failures or secondary findings. The browser tests used local Chromium with intercepted CDN paths. These development cases require independent evaluation.
+
+## Phase 4.5 development, 2026-12-21
+
+Started at 17:13 UTC. Fixed 8/9 positives, 0/13 control matches. Compare an import map declaration on jsDelivr and unpkg with ordinary script delivery, remapped bare specifiers and forks. A valid declaration alone says nothing about execution. https://leafletjs.com/
+
+One iteration. Fixed 9/9 positives, 0/13 false positives. Added 1/1 positives, 0/3 false positives. No regressions. The map references a package. A remapped specifier alone is insufficient. No module load is inferred. Development cases only.

@@ -7,7 +7,7 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | technology.json | Required name, status, layers and functions. Optional description, HTTPS website, local icon filename, display label, npm package and structural reason |
 | dom.json | Array of CSS selector and document probe checks |
 | resources.json | Declared asset URLs or passive timing entries |
-| network.json | [Navigation Server-Timing](../docs/evidence.md#navigation-server-timing) metric groups |
+| network.json | [Navigation timing and selected document response fields](../docs/network-evidence.md) |
 | runtime.json | Live window and element binding checks |
 | css.json | Declared custom property checks |
 | detection.json | Optional review threshold, kind and relationships by ID |
@@ -58,7 +58,7 @@ Requires waits for strong findings, excludes suppresses conflicting candidates, 
 
 For checks, review and commands see [Contributing](../CONTRIBUTING.md).
 
-[Evaluation examples](schemas/evaluation.schema.json) live in evaluation.json. They support HTML plus timing entries or a minified bundle recipe. See [focused evaluation](../docs/evaluation.md). Production checks run page examples and validate recipe syntax. Bundle execution requires the optional training dependencies.
+[Evaluation examples](schemas/evaluation.schema.json) live in evaluation.json. They support HTML with optional timing entries and selected response fields, or a minified bundle recipe. See [focused evaluation](../docs/evaluation.md). Production checks run page examples and validate recipe syntax. Bundle execution requires the optional training dependencies.
 
 ## Development evidence
 

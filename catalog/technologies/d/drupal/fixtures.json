@@ -1,9 +1,13 @@
 {
   "positive": [
-    "<meta name=\"Generator\" content=\"Drupal 11 (https://www.drupal.org)\">"
+    "<meta name=\"Generator\" content=\"Drupal 11 (https://www.drupal.org)\">",
+    "<script type=\"application/json\" data-drupal-selector=\"drupal-settings-json\">{}</script>",
+    "<meta name=\"generator\" content=\"Drupal 9\">"
   ],
   "negative": [
     "<meta name=\"description\" content=\"Drupal 11 (https://www.drupal.org)\">",
-    "<meta name=\"generator\" content=\"DrupalLike\">"
+    "<meta name=\"generator\" content=\"DrupalLike\">",
+    "<script type=\"application/json\">{}</script>",
+    "<div data-drupal-selector=\"drupal-settings-json\"></div>"
   ]
 }

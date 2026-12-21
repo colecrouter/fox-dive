@@ -7,6 +7,7 @@ export const channels = [
 	"css",
 	"resources",
 	"timing",
+	"responseHeaders",
 	"serverTiming",
 	"runtime",
 	"javascript",
@@ -18,13 +19,15 @@ export function matrix(entry, rows, notes = {}) {
 		const activated = rows.filter((r) => {
 			if (channel === "javascript") return r.environment === "bundle" && r.matched;
 			const observed =
-				channel === "timing"
-					? r.timingSignals
-					: channel === "serverTiming"
-						? r.serverTimingSignals
-						: channel === "runtime"
-							? r.runtimeSignals
-							: r.documentSignals;
+				{
+					responseHeaders: r.responseHeaderSignals,
+					timing: r.timingSignals,
+					serverTiming: r.serverTimingSignals,
+					runtime: r.runtimeSignals,
+				}[channel] ??
+				(channel === "dom" || channel === "css" || channel === "resources"
+					? r.documentSignals
+					: []);
 			return keys.some((k) => observed?.includes(k));
 		});
 		const positive = activated.filter((r) => r.expected).length;

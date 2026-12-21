@@ -126,3 +126,13 @@ The [CLI](../apps/cli/index.mjs) accepts explicitly supplied version 3 JSON maps
 The [shared package lookup](../packages/engine/packages.mjs) uses the existing technology.json package field. Production includes only supported entries. No detector needs map configuration. Multiple paths for the same package in one input contribute one observation. The CLI attaches these after scoring, so declarations cannot trigger implications, meet prerequisites or upgrade confidence. Product grouping preserves the component and its sourceMap input number. Script indexes remain separate.
 
 Reading a local JSON file parses the entire object in memory, including any embedded sourcesContent. The matcher ignores that field. No map contents, original paths or unknown package names are included in reports. External sections are rejected. No URL fetching, adjacent-file discovery or inline map decoding takes place.
+
+## Selected response fields
+
+A network.json rule may use `"responseHeader": {"name":"x-powered-by","equals":"next.js"}` instead of serverTiming. Only server, x-powered-by and x-nextjs-cache are allowed. Match a single declaration after trimming and case folding. Repeated fields abstain. Header rules cannot be direct confirmations. See [acquisition and privacy](network-evidence.md). Evaluation examples use a responseHeaders object with lower-case keys. The CLI accepts a JSON object with case-insensitive keys up to 16 KiB, for example `{"X-Powered-By":"Next.js"}`. It rejects unrelated fields.
+
+## Additional DOM probes
+
+- **comment** checks a whitespace-normalized start and optional later marker. With paired enabled, the later marker must equal a subsequent comment. Only direct children of the document, html, head and body are examined, up to 512 child nodes per parent and 1,024 characters per comment. Nested examples and script strings do not count.
+- **importMap** checks a bare package specifier in the top-level imports object of inline import maps. The HTTPS destination must resolve to the same package and pass the existing CDN script file checks. The collector reads up to eight declarations of at most 65,536 characters each. It does not resolve scoped mappings, load modules or count a declaration as a script request.
+- **postForm** requires an HTTPS POST target on the declared domain or a subdomain, an exact path and a named email input. Credentials and nonstandard ports are excluded. No form values are read or submitted.

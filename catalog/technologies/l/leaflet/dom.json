@@ -11,5 +11,13 @@
     "selector": "script[src^=\"/\"]:not([src^=\"//\"])[src$=\"/leaflet/leaflet.js\"]:not([src*=\"?\"]):not([src*=\"#\"]), script[src^=\"/\"]:not([src^=\"//\"])[src$=\"/leaflet/dist/leaflet.js\"]:not([src*=\"?\"]):not([src*=\"#\"])",
     "weight": 3,
     "reason": "Leaflet directory and distribution filename in a script reference."
+  },
+  {
+    "key": "leafletImport",
+    "reason": "Import map declares Leaflet at a recognized distribution URL. Loading is unverified.",
+    "weight": 3,
+    "probe": {
+      "importMap": "leaflet"
+    }
   }
 ]

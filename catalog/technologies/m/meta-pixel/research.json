@@ -1,0 +1,10 @@
+{
+  "timing": {
+    "status": "investigated",
+    "reason": "Two static cases remain unmatched. The dynamic loader needs unavailable acquisition in inert HTML. Noscript fallback text is ambiguous evidence of delivery. The Chromium test intercepts real image and beacon requests locally. No event or tracking success is inferred."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Compare loader stubs with initialized clients before relying on a global queue."
+  }
+}

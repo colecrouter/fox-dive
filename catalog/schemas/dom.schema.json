@@ -132,6 +132,70 @@
 									}
 								},
 								"required": ["inlineAny"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"comment": {
+										"type": "object",
+										"additionalProperties": false,
+										"required": ["start"],
+										"properties": {
+											"start": {
+												"type": "string",
+												"minLength": 8,
+												"maxLength": 96
+											},
+											"end": {
+												"type": "string",
+												"minLength": 6,
+												"maxLength": 96
+											},
+											"paired": {
+												"type": "boolean"
+											}
+										}
+									}
+								},
+								"required": ["comment"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"importMap": {
+										"type": "string",
+										"pattern": "^(@[a-z0-9_-]+/)?[a-z0-9_.-]+$"
+									}
+								},
+								"required": ["importMap"]
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"required": ["postForm"],
+								"properties": {
+									"postForm": {
+										"type": "object",
+										"additionalProperties": false,
+										"required": ["domain", "path", "field"],
+										"properties": {
+											"domain": {
+												"type": "string",
+												"pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+											},
+											"path": {
+												"type": "string",
+												"pattern": "^/[a-zA-Z0-9_/-]+$"
+											},
+											"field": {
+												"type": "string",
+												"pattern": "^[a-zA-Z0-9_-]+$"
+											}
+										}
+									}
+								}
 							}
 						]
 					}

@@ -1,10 +1,18 @@
 {
   "positive": [
-    "<script src=\"https://chimpstatic.com/mcjs-connected/js/users/example/site.js\"></script>"
+    "<script src=\"https://chimpstatic.com/mcjs-connected/js/users/example/site.js\"></script>",
+    "<script src=\"https://s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js?v=1\"></script>",
+    "<script src=\"//chimpstatic.com/mcjs-connected/js/users/a/b.js\"></script>",
+    "<form method=\"post\" action=\"https://shop.us21.list-manage.com/subscribe/post\"><input type=\"email\" name=\"EMAIL\"></form>"
   ],
   "negative": [
     "<script src=\"https://chimpstatic.com.invalid/mcjs-connected/js/users/example/site.js\"></script>",
     "<script src=\"https://chimpstatic.com/other.js?path=/mcjs-connected/js/users/example/site.js\"></script>",
-    "<link rel=\"preload\" href=\"https://chimpstatic.com/mcjs-connected/js/users/example/site.js\">"
+    "<link rel=\"preload\" href=\"https://chimpstatic.com/mcjs-connected/js/users/example/site.js\">",
+    "<script src=\"https://s3.amazonaws.com.invalid/downloads.mailchimp.com/js/mc-validate.js\"></script>",
+    "<script src=\"https://s3.amazonaws.com/other?url=/downloads.mailchimp.com/js/mc-validate.js\"></script>",
+    "<form method=\"post\" action=\"https://fakelist-manage.com/subscribe/post\"><input type=\"email\" name=\"EMAIL\"></form>",
+    "<form method=\"post\" action=\"https://list-manage.com.invalid/subscribe/post\"><input type=\"email\" name=\"EMAIL\"></form>",
+    "<form method=\"get\" action=\"https://x.list-manage.com/subscribe/post\"><input type=\"email\" name=\"EMAIL\"></form>"
   ]
 }

@@ -5,3 +5,9 @@ Meta Pixel script on connect.facebook.net at /en_US/fbevents.js. Observed in dis
 Evidence checked 2026-12-20 against [source 1](https://registry.npmjs.org/react-facebook-pixel/-/react-facebook-pixel-1.0.4.tgz). Fixtures are original minimal examples.
 
 [Candidate favicon](https://static.xx.fbcdn.net/rsrc.php/y5/r/m4nf26cLQxS.ico) from the publisher or parent brand. No artwork included. Review usage rights before distribution.
+
+## Phase 4.5 development, 2026-12-21
+
+Started at 17:13 UTC. Fixed 1/3 positives, 0/6 control matches. Compare observed image and beacon initiators with SDK scripts and inactive noscript text. Require the exact tracking host and path. Never read pixel query values. A loader string can be inert. https://developers.facebook.com/docs/meta-pixel/
+
+One iteration. Fixed 1/3 positives, 0/6 false positives. Added 3/3 positives, 0/4 false positives. No regressions. Two static cases remain unmatched. The dynamic loader needs unavailable acquisition in inert HTML. Noscript fallback text is ambiguous evidence of delivery. The Chromium test intercepts real image and beacon requests locally. No event or tracking success is inferred. Development cases only.

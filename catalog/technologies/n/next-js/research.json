@@ -1,0 +1,10 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "The bare mount ID activated below threshold on one control. React was the expected secondary implication. The local reload test uses a synthetic document header. No version or active server claim."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Hydration markers could cover builds with the response declaration disabled. Compare static copies and client navigation."
+  }
+}

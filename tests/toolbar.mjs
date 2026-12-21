@@ -41,9 +41,10 @@ export async function toolbar(context, page, base) {
 					.catch(fail);
 			});
 		}
-		async function evaluate(expression) {
+		async function evaluate(expression, userGesture = false) {
 			const r = await send("Runtime.evaluate", {
 				expression,
+				userGesture,
 				returnByValue: true,
 				awaitPromise: true,
 			});

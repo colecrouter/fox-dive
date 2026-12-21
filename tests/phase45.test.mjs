@@ -1,0 +1,149 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
+import { compile } from "../tools/catalog/compile.mjs";
+import { snapshot } from "@fox-dive/testing";
+import { JSDOM } from "jsdom";
+const make = (checks) =>
+	compile([
+		{
+			id: "demo",
+			name: "Demo",
+			layers: ["server"],
+			functions: ["hosting"],
+			checks: checks.map((c, i) => ({ weight: 3, reason: "test", key: "item" + i, ...c })),
+		},
+	]).plan;
+test("only selected exact header values produce boolean evidence", () => {
+	const check = { responseHeader: { name: "x-powered-by", equals: "demo" } };
+	const plan = make([check]);
+	assert.deepEqual(responseSignals(plan, selectedHeaders({ "X-Powered-By": " DEMO " })), {
+		item0: true,
+	});
+	assert.deepEqual(
+		responseSignals(plan, [
+			{ name: "server", value: "demo" },
+			{ name: "x-powered-by", value: "demonstration" },
+		]),
+		{},
+	);
+	assert.deepEqual(
+		responseSignals(plan, [
+			{ name: "x-powered-by", value: "demo" },
+			{ name: "X-Powered-By", value: "other" },
+		]),
+		{},
+	);
+	assert.throws(() => selectedHeaders({ cookie: "secret" }));
+	assert.throws(() => make([{ responseHeader: { name: "authorization", equals: "demo" } }]));
+});
+test("comments require real nodes and import maps require an exact CDN package match", () => {
+	const plan = make([
+		{ probe: { comment: { start: "Begin demo", paired: true, end: "End demo" } } },
+		{ probe: { importMap: "demo" } },
+		{ package: "demo", distributions: ["unpkg"], assets: ["script"], files: ["index.js"] },
+	]);
+	const collect = (html) => {
+		const { window } = new JSDOM(html, { url: "https://example.org/" });
+		try {
+			return snapshot(window, plan);
+		} finally {
+			window.close();
+		}
+	};
+	assert.deepEqual(collect("<!-- Begin demo v1 --><title>X</title><!-- End demo -->").page, {
+		item0: true,
+	});
+	assert.deepEqual(collect("<pre><!-- Begin demo --><!-- End demo --></pre>").page, {});
+	const input = (url) =>
+		collect('<script type="importmap">' + JSON.stringify({ imports: { demo: url } }) + "</script>");
+	const hit = input("https://unpkg.com/demo@2/index.js");
+	assert.deepEqual(hit.page, { item1: true });
+	assert.deepEqual(hit.scripts, []);
+	for (const path of ["other/index.js", "demo/other.js", "demo-fork/index.js"])
+		assert.deepEqual(input("https://unpkg.com/" + path).page, {});
+	assert.deepEqual(collect('<script type="importmap">{</script>').page, {});
+});
+
+import { reloadSignals } from "../apps/extension/reload.mjs";
+test("reload matches one request, returns only booleans and detaches on success or redirect", async () => {
+	function event() {
+		const listeners = new Set();
+		return {
+			listeners,
+			addListener: (fn) => listeners.add(fn),
+			removeListener: (fn) => listeners.delete(fn),
+			emit: (...args) => {
+				for (const fn of listeners) fn(...args);
+			},
+		};
+	}
+	const onBeforeRequest = event(),
+		onCompleted = event(),
+		onErrorOccurred = event(),
+		onUpdated = event();
+	const api = {
+		webRequest: { onBeforeRequest, onCompleted, onErrorOccurred },
+		tabs: { onUpdated, reload: async () => {} },
+	};
+	const tab = { id: 3, url: "https://example.org/" };
+	const nav = { requestId: "1", url: tab.url, method: "GET" };
+	const plan = make([{ responseHeader: { name: "server", equals: "demo" } }]);
+	for (const redirect of [false, true]) {
+		const result = reloadSignals(tab, plan, api);
+		onBeforeRequest.emit(nav);
+		onCompleted.emit({ ...nav, requestId: "2" });
+		onUpdated.emit(3, { status: "complete" }, tab);
+		onCompleted.emit({
+			...nav,
+			url: redirect ? tab.url + "other" : tab.url,
+			statusCode: 200,
+			responseHeaders: [
+				{ name: "Server", value: "demo" },
+				{ name: "secret", value: "private" },
+			],
+		});
+		if (redirect) await assert.rejects(result);
+		else assert.deepEqual(await result, { item0: true });
+		for (const e of [onBeforeRequest, onCompleted, onErrorOccurred, onUpdated])
+			assert.equal(e.listeners.size, 0);
+	}
+});
+test("form action checks enforce domain labels, method, path and email field", () => {
+	const plan = make([
+		{ probe: { postForm: { domain: "vendor.example", path: "/signup", field: "EMAIL" } } },
+	]);
+	for (const [url, match] of [
+		["https://a.vendor.example/signup", true],
+		["https://other.example/?u=vendor.example/signup", false],
+		["https://notvendor.example/signup", false],
+		["https://vendor.example@other.example/signup", false],
+	]) {
+		const { window } = new JSDOM(
+			'<form method="post" action="' + url + '"><input type="email" name="EMAIL"></form>',
+		);
+		try {
+			assert.equal(!!snapshot(window, plan).page.item0, match);
+		} finally {
+			window.close();
+		}
+	}
+});
+
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+test("CLI matches selected response JSON without reporting raw fields", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-header-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "selected.json");
+	writeFileSync(file, JSON.stringify({ "X-Powered-By": "Next.js", Server: "private-value" }));
+	const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
+		encoding: "utf8",
+	});
+	assert(!output.includes("private-value"));
+	const hit = JSON.parse(output).findings.find((f) => f.id === "next-js");
+	assert.equal(hit.level, "Probable");
+	assert.deepEqual(hit.signals, [{ key: "nextPowered", channels: ["responseHeaders"] }]);
+});

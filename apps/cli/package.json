@@ -7,6 +7,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@fox-dive/browser": "0.1.0",
 		"@fox-dive/engine": "0.1.0",
 		"@fox-dive/parser": "0.1.0",
 		"@fox-dive/technologies": "0.1.0",

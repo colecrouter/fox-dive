@@ -10,7 +10,7 @@ Use the rows that fit the technology. Record inaccessible or inapplicable source
 | JS library | Reference votes and binding-aware structural checks | Minimal export, alternate entry point, minified application, shared dependency |
 | Analytics | Script endpoints and passive resource observations | Dynamic insertion, regional hosts, consent blocked, sibling products |
 | CMS and commerce | Generator metadata, paths, runtime, storefront forms | Custom domain, stripped metadata, headless or embedded widget |
-| Infrastructure | Distinctive HTTP evidence where available | Shared CDN, missing headers, reverse proxy. Navigation Server-Timing names are available. General headers remain unavailable |
+| Infrastructure | Distinctive HTTP evidence where available | Shared CDN, missing headers, reverse proxy. Navigation Server-Timing names are available. Selected response fields require a reload or local input |
 | Standards | Explicit attributes or metadata | Empty values, unrelated markup, no assumption of compliance |
 
 ## Independent channel coverage

@@ -10,5 +10,9 @@
   "javascript": {
     "status": "unavailable",
     "reason": "No trained reference or structural module for Leaflet in this page draft. An opaque bundle before rendering could be missed."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The map references a package. A remapped specifier alone is insufficient. No module load is inferred."
   }
 }

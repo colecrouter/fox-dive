@@ -10,5 +10,16 @@
     "key": "svcRecaptcha0",
     "weight": 3,
     "direct": true
+  },
+  {
+    "key": "recaptchaAlternate",
+    "reason": "Publisher distribution at /recaptcha/enterprise.js.",
+    "weight": 3,
+    "tag": "script",
+    "hosts": [
+      "www.google.com",
+      "www.recaptcha.net"
+    ],
+    "path": "/recaptcha/enterprise.js"
   }
 ]

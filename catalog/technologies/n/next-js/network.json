@@ -1,0 +1,11 @@
+[
+  {
+    "key": "nextPowered",
+    "reason": "Document response declares Next.js.",
+    "weight": 3,
+    "responseHeader": {
+      "name": "x-powered-by",
+      "equals": "next.js"
+    }
+  }
+]

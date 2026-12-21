@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { render } from "../tools/evaluation/render.mjs";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 // Exercise the development runner without installing any pilot dependencies.
 const draft = mkdtempSync(resolve(tmpdir(), "fox-render-"));
@@ -79,6 +79,29 @@ try {
 	assert(isolated.signals.shopifySection);
 	assert(!isolated.signals.shopifyTiming);
 	await nested.close();
+	const delivery = await browser.newPage();
+	await delivery.route("**/*", (r) =>
+		r.fulfill(
+			r.request().isNavigationRequest()
+				? { contentType: "text/html", body: "<main></main>" }
+				: { body: "ok", headers: { "access-control-allow-origin": "*" } },
+		),
+	);
+	await delivery.goto("https://example.invalid/");
+	await delivery.addScriptTag({ content: "globalThis.collect=" + discover.toString() });
+	await delivery.evaluate(() => {
+		new Image().src = "https://www.facebook.com/tr?img";
+		navigator.sendBeacon("https://www.facebook.com/tr?beacon");
+	});
+	await delivery.waitForFunction(
+		() =>
+			performance
+				.getEntriesByType("resource")
+				.filter((e) => e.name.startsWith("https://www.facebook.com/tr")).length === 2,
+	);
+	const observed = await delivery.evaluate((p) => globalThis.collect(p).page, plan);
+	assert(observed.metaPixelImg && observed.metaPixelBeacon);
+	await delivery.close();
 	const page = await browser.newPage();
 	await page.goto(new URL("../dist/playground/index.html", import.meta.url).href);
 	const results = () => page.locator("pre").evaluate((el) => JSON.parse(el.textContent));
@@ -101,6 +124,7 @@ assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed m
 assert.equal(cli.scripts.length, 1);
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
+	res.setHeader("X-Powered-By", "Next.js");
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	res.end(
 		'<section class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>window.example=1</script>',
@@ -109,8 +133,19 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 try {
 	const base = "http://127.0.0.1:" + server.address().port;
-	for (const name of ["extension", "extension-compact"]) {
-		const dir = resolve("dist", name);
+	for (const name of ["extension", "extension-compact", "granted"]) {
+		const granted = name === "granted";
+		const dir = granted ? mkdtempSync(resolve(tmpdir(), "fox-granted-")) : resolve("dist", name);
+		if (granted) {
+			// Model an already granted optional permission without automating a consent prompt.
+			cpSync("dist/extension", dir, { recursive: true });
+			const path = resolve(dir, "manifest.json");
+			const manifest = JSON.parse(readFileSync(path));
+			assert.deepEqual(manifest.optional_permissions, ["webRequest"]);
+			manifest.permissions.push(...manifest.optional_permissions);
+			delete manifest.optional_permissions;
+			writeFileSync(path, JSON.stringify(manifest));
+		}
 		const context = await chromium.launchPersistentContext("", {
 			channel: "chromium",
 			headless: true,
@@ -130,9 +165,19 @@ try {
 			assert.match(report, /1 of 1 scripts/);
 			assert.match(report, /Shopify\nProbable/);
 			assert.doesNotMatch(report, /private-value/);
+			assert.doesNotMatch(report, /Next.js/);
+			if (granted) {
+				await popup.evaluate('document.getElementById("deep").click()', true);
+				const deep = await popup.report();
+				assert.match(deep, /Next.js\nProbable/);
+				assert.match(deep, /Document response headers checked/);
+				await popup.evaluate('document.getElementById("again").click()');
+				assert.doesNotMatch(await popup.report(), /Next.js/);
+			}
 			console.log(name + " toolbar passed");
 		} finally {
 			await context.close();
+			if (granted) rmSync(dir, { recursive: true, force: true });
 		}
 	}
 } finally {

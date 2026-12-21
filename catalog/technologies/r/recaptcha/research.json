@@ -1,0 +1,6 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The new pattern is covered. Stripping or copying the marker can still cause misses or false attribution."
+  }
+}

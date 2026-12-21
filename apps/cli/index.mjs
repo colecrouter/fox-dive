@@ -5,7 +5,8 @@ import { engine } from "@fox-dive/parser";
 import { sourceMapPackages } from "@fox-dive/engine/source-map";
 import { inspect, products, addPackageObservations } from "@fox-dive/engine";
 import { snapshot } from "@fox-dive/testing";
-import { version } from "@fox-dive/technologies";
+import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
+import { version, plan } from "@fox-dive/technologies";
 const args = process.argv.slice(2);
 if (!args.length) throw Error("Provide local HTML, JavaScript or .map files");
 const asset = (path) => read(new URL("../assets/" + path, import.meta.url));
@@ -17,7 +18,19 @@ const scan = await engine(
 const scripts = [];
 const observations = [];
 let maps = 0;
-let page;
+let page, headers;
+const flag = args.indexOf("--headers");
+if (flag >= 0) {
+	const file = args[flag + 1];
+	if (!file || args.lastIndexOf("--headers") !== flag || statSync(file).size > 16384)
+		throw Error("Supply one selected response JSON file up to 16 KiB.");
+	try {
+		headers = selectedHeaders(JSON.parse(read(file, "utf8")));
+	} catch {
+		throw Error("Invalid selected response headers. Check supported fields and JSON format.");
+	}
+	args.splice(flag, 2);
+}
 for (const path of args) {
 	if (/\.map$/i.test(path)) {
 		const stat = statSync(path);
@@ -46,6 +59,7 @@ for (const path of args) {
 		scripts.push(item);
 	}
 }
+if (headers) page = { ...page, ...responseSignals(plan, headers) };
 const findings = inspect(scan, scripts, page);
 if (maps) addPackageObservations(findings, observations);
 console.log(

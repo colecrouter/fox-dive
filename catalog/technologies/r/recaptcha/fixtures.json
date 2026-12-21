@@ -1,12 +1,16 @@
 {
   "positive": [
     "<script src=\"https://www.google.com/recaptcha/api.js?render=explicit\"></script>",
-    "<script src=\"https://www.recaptcha.net/recaptcha/api.js?render=explicit\"></script>"
+    "<script src=\"https://www.recaptcha.net/recaptcha/api.js?render=explicit\"></script>",
+    "<script src=\"https://www.google.com/recaptcha/enterprise.js?v=1\"></script>",
+    "<script src=\"https://www.recaptcha.net/recaptcha/enterprise.js?v=1\"></script>"
   ],
   "negative": [
     "<script src=\"https://www.google.com.invalid/recaptcha/api.js?render=explicit\"></script>",
     "<script src=\"https://www.google.com/other.js?path=/recaptcha/api.js?render=explicit\"></script>",
     "<link rel=\"preload\" href=\"https://www.google.com/recaptcha/api.js?render=explicit\">",
-    "<script src=\"https://www.google.com/maps/api/js\"></script>"
+    "<script src=\"https://www.google.com/maps/api/js\"></script>",
+    "<script src=\"https://www.google.com.invalid/recaptcha/enterprise.js\"></script>",
+    "<script src=\"https://www.google.com/other?url=/recaptcha/enterprise.js\"></script>"
   ]
 }

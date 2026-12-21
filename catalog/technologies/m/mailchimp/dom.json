@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mailchimpForm",
+    "reason": "Email signup form targeting Mailchimp subscription service.",
+    "weight": 3,
+    "probe": {
+      "postForm": {
+        "domain": "list-manage.com",
+        "path": "/subscribe/post",
+        "field": "EMAIL"
+      }
+    }
+  }
+]

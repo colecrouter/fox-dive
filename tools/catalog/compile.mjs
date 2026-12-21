@@ -1,9 +1,10 @@
+import { responseFields } from "@fox-dive/browser/headers";
 import { layers, channelsFor } from "./taxonomy.mjs";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 const relations = ["requires", "implies", "excludes"];
 const checkFields =
-	"key weight direct reason selector hosts probe runtime serverTiming sameOriginImages contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
+	"key weight direct reason selector hosts probe runtime responseHeader serverTiming sameOriginImages contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
 		" ",
 	);
 const fields =
@@ -89,6 +90,7 @@ export function compile(entries) {
 					sameOriginImages,
 					probe,
 					runtime,
+					responseHeader,
 					serverTiming,
 					customPropertyPrefix,
 					minimum,
@@ -126,6 +128,7 @@ export function compile(entries) {
 						contains,
 						probe || runtime,
 						customPropertyPrefix,
+						responseHeader,
 						serverTiming,
 					].filter(Boolean).length === 1,
 					id + " expected one source",
@@ -148,6 +151,21 @@ export function compile(entries) {
 				if (runtime) (plan.runtime ??= []).push({ key, runtime });
 				if (probe || runtime) continue;
 				assert(pkg || !(assets || distributions || files), id + " package options require package");
+				if (responseHeader) {
+					const { name, equals } = responseHeader;
+					assert(
+						responseFields.includes(name) &&
+							typeof equals === "string" &&
+							/^[a-z0-9][a-z0-9./_-]{0,63}$/.test(equals) &&
+							!c.direct,
+						id + " invalid response header",
+					);
+					const sig = JSON.stringify(["responseHeader", name, equals]);
+					assert(!signatures.has(sig), id + " duplicate response header");
+					signatures.set(sig, id);
+					(plan.responseHeaders ??= []).push({ key, name, equals });
+					continue;
+				}
 				if (serverTiming) {
 					assert(
 						Array.isArray(serverTiming) &&

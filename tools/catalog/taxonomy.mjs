@@ -9,6 +9,7 @@ export function channelsFor(c) {
 	if (c.customPropertyPrefix) channels.push("css");
 	if (c.package || c.contains || (c.hosts && c.tag !== "request")) channels.push("resources");
 	if (c.package || c.tag === "request") channels.push("timing");
+	if (c.responseHeader) channels.push("responseHeaders");
 	if (c.serverTiming) channels.push("serverTiming");
 	if (c.runtime) channels.push("runtime");
 	return channels;

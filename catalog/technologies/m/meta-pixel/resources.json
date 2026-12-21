@@ -9,5 +9,27 @@
     "key": "svcMetaPixel0",
     "weight": 3,
     "direct": true
+  },
+  {
+    "key": "metaPixelImg",
+    "reason": "Observed img request to the Meta Pixel endpoint.",
+    "weight": 3,
+    "tag": "request",
+    "hosts": [
+      "www.facebook.com"
+    ],
+    "path": "/tr",
+    "initiator": "img"
+  },
+  {
+    "key": "metaPixelBeacon",
+    "reason": "Observed beacon request to the Meta Pixel endpoint.",
+    "weight": 3,
+    "tag": "request",
+    "hosts": [
+      "www.facebook.com"
+    ],
+    "path": "/tr",
+    "initiator": "beacon"
   }
 ]

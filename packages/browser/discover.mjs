@@ -63,7 +63,7 @@ export function discover(
 	);
 	// Parse only known CDN hosts. Both acquisition paths set the same boolean,
 	// so a link and its request cannot add separate votes for one package rule.
-	function packageAsset(url, kind) {
+	function packageAsset(url, kind, specifier) {
 		if (!plan.cdns || !Object.hasOwn(plan.cdns, url.host)) return;
 		const provider = plan.cdns[url.host];
 		if (!provider || url.username || url.password || !url.pathname.startsWith(provider.root))
@@ -75,12 +75,15 @@ export function discover(
 			/^((?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*)(?:@(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){0,2}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?)?\/(.+)$/.exec(
 				path,
 			);
+		if (specifier && match?.[1] !== specifier) return;
 		if (!match || !Object.hasOwn(provider.packages, match[1])) return;
 		const check = provider.packages[match[1]][kind],
 			file = match[2];
 		if (!check || !/^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*$/.test(file)) return;
 		if (kind === "script" ? !/\.m?js$/.test(file) : !file.endsWith(".css")) return;
-		if (!check.files || check.files.includes(file)) page[check.key] = true;
+		if (check.files && !check.files.includes(file)) return;
+		if (specifier) return true;
+		page[check.key] = true;
 	}
 	// Timing entries describe resources already observed by the browser. Never
 	// turn an image, beacon or fetch observation into a script acquisition.
@@ -183,11 +186,71 @@ export function discover(
 	for (const [key, selector] of Object.entries(plan.selectors)) {
 		if (document.querySelector(selector)) page[key] = true;
 	}
-	// Each inline conjunction must occur in one script. Combining snippets
-	// from unrelated widgets would create evidence absent from either widget.
+	// Only actual comments directly under document, html, head or body.
+	const comments = [];
+	if (plan.probes?.some((c) => c.probe.comment)) {
+		const parents = [document, document.documentElement, document.head, document.body];
+		for (const parent of parents) {
+			if (!parent) continue;
+			const children = parent.childNodes;
+			if (children.length > 512) coverage.comments = { truncated: true };
+			for (let i = 0; i < Math.min(512, children.length); i++) {
+				const node = children[i];
+				if (node.nodeType === 8 && node.length <= 1024) comments.push(node);
+			}
+		}
+	}
+	comments.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
+	const commentText = comments.map((node) => node.data.trim().replace(/\s+/g, " "));
+	const imports = [];
+	if (plan.probes?.some((c) => c.probe.importMap)) {
+		const maps = document.querySelectorAll('script[type="importmap" i]:not([src])');
+		if (maps.length > 8) coverage.importMaps = { truncated: true };
+		for (let i = 0; i < Math.min(8, maps.length); i++) {
+			const raw = maps[i].textContent;
+			if (raw.length > 65536) {
+				coverage.importMaps = { truncated: true };
+				continue;
+			}
+			try {
+				const entries = JSON.parse(raw)?.imports;
+				if (entries && typeof entries === "object" && !Array.isArray(entries))
+					imports.push(entries);
+			} catch {
+				/* Ignore malformed declarations. */
+			}
+		}
+	}
 	const attrs = [];
 	for (const { key, probe } of plan.probes ?? []) {
+		if (probe.comment) {
+			const { start, end, paired } = probe.comment;
+			if (
+				commentText.some(
+					(text, i) =>
+						text.startsWith(start) &&
+						(!end ||
+							(paired ? commentText.indexOf(end, i + 1) !== -1 : text.includes(end, start.length))),
+				)
+			)
+				page[key] = true;
+		}
+		if (probe.importMap) {
+			for (const entries of imports) {
+				const spec = probe.importMap;
+				if (!Object.hasOwn(entries, spec) || typeof entries[spec] !== "string") continue;
+				let url;
+				try {
+					url = new URL(entries[spec], document.baseURI);
+				} catch {
+					continue;
+				}
+				if (url.protocol === "https:" && packageAsset(url, "script", spec)) page[key] = true;
+			}
+		}
 		if (probe.attributePrefixes) attrs.push({ key, prefixes: probe.attributePrefixes });
+		// Each inline conjunction must occur in one script. Combining snippets
+		// from unrelated widgets would create evidence absent from either widget.
 		if (probe.inlineAll || probe.inlineAny) {
 			if (
 				scripts.some(
@@ -217,6 +280,30 @@ export function discover(
 					}
 				}
 				if (page[key]) break;
+			}
+		}
+		if (probe.postForm) {
+			const { domain, path, field } = probe.postForm;
+			for (const form of document.querySelectorAll('form[action][method="post" i]')) {
+				let target;
+				try {
+					target = new URL(form.getAttribute("action"), document.baseURI);
+				} catch {
+					continue;
+				}
+				if (
+					target.protocol !== "https:" ||
+					target.username ||
+					target.password ||
+					target.port ||
+					!(target.hostname === domain || target.hostname.endsWith("." + domain)) ||
+					target.pathname !== path
+				)
+					continue;
+				if (form.querySelector('input[type="email" i][name="' + field + '"]')) {
+					page[key] = true;
+					break;
+				}
 			}
 		}
 		if (probe.cartForm) {

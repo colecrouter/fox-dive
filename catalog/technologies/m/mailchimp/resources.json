@@ -9,5 +9,15 @@
     "key": "svcMailchimp0",
     "weight": 3,
     "direct": true
+  },
+  {
+    "key": "mailchimpAlternate",
+    "reason": "Publisher distribution at /downloads.mailchimp.com/js/mc-validate.js.",
+    "weight": 3,
+    "tag": "script",
+    "hosts": [
+      "s3.amazonaws.com"
+    ],
+    "path": "/downloads.mailchimp.com/js/mc-validate.js"
   }
 ]

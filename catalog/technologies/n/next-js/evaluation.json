@@ -1,0 +1,47 @@
+[
+  {
+    "html": "",
+    "pattern": "powered by Next.js",
+    "expected": true,
+    "source": "Synthetic development case",
+    "responseHeaders": {
+      "x-powered-by": "Next.js"
+    }
+  },
+  {
+    "html": "",
+    "pattern": "powered by  next.JS ",
+    "expected": true,
+    "source": "Synthetic development case",
+    "responseHeaders": {
+      "x-powered-by": " next.JS "
+    }
+  },
+  {
+    "html": "",
+    "pattern": "powered by Next.js-like",
+    "expected": false,
+    "source": "Synthetic development case",
+    "responseHeaders": {
+      "x-powered-by": "Next.js-like"
+    }
+  },
+  {
+    "html": "",
+    "pattern": "powered by Hosted with Next.js",
+    "expected": false,
+    "source": "Synthetic development case",
+    "responseHeaders": {
+      "x-powered-by": "Hosted with Next.js"
+    }
+  },
+  {
+    "html": "",
+    "pattern": "different field",
+    "expected": false,
+    "source": "Synthetic development case",
+    "responseHeaders": {
+      "server": "Next.js"
+    }
+  }
+]

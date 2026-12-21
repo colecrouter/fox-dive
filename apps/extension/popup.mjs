@@ -1,3 +1,4 @@
+import { reloadSignals } from "./reload.mjs";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
 const el = (id) => document.getElementById(id);
@@ -115,18 +116,25 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 	el("coverage").open = !!missed && !scanned.length;
 	el("content").hidden = false;
 }
-async function scan() {
+async function scan(deep = false) {
 	const start = performance.now();
-	el("again").disabled = true;
+	el("deep").disabled = el("again").disabled = true;
 	el("content").hidden = true;
 	el("status").textContent = "Reading this tab…";
 	try {
+		if (deep && !(await chrome.permissions.request({ permissions: ["webRequest"] })))
+			throw Error("Header access declined. Rescan still works.");
 		const [tab] = await chrome.tabs.query({
 			active: true,
 			currentWindow: true,
 		});
 		if (!tab?.id || !/^https?:/.test(tab.url ?? ""))
 			throw Error("Open an HTTP or HTTPS page to scan.");
+		let headers;
+		if (deep) {
+			el("status").textContent = "Reloading to check response headers…";
+			headers = await reloadSignals(tab, plan);
+		}
 		const [frame] = await chrome.scripting
 			.executeScript({
 				target: { tabId: tab.id },
@@ -137,6 +145,12 @@ async function scan() {
 				throw Error("This page does not allow script inspection.");
 			});
 		const { host, scripts, overflow, page, coverage } = frame.result;
+		if (deep) {
+			const current = await chrome.tabs.get(tab.id);
+			if (current.url !== tab.url || current.status !== "complete")
+				throw Error("Page changed during reload. Try again.");
+			Object.assign(page, headers);
+		}
 		const [probe] = await chrome.scripting
 			.executeScript({
 				target: { tabId: tab.id, documentIds: [frame.documentId] },
@@ -152,14 +166,17 @@ async function scan() {
 		const discovery = performance.now() - start;
 		const report = await analyze(scripts, page);
 		render(report, overflow, discovery, performance.now() - start);
+		if (deep)
+			el("note").textContent = "Document response headers checked. " + el("note").textContent;
 		if (coverage?.css?.unreadable || coverage?.css?.truncated)
 			el("status").textContent += " · Partial stylesheet coverage";
 		if (!probe?.result) el("status").textContent += " · Runtime checks unavailable";
 	} catch (e) {
 		el("status").textContent = e.message;
 	} finally {
-		el("again").disabled = false;
+		el("deep").disabled = el("again").disabled = false;
 	}
 }
-el("again").onclick = scan;
+el("again").onclick = () => scan();
+el("deep").onclick = () => scan(true);
 scan();

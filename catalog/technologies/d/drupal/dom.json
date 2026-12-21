@@ -5,5 +5,11 @@
     "key": "svcDrupal0",
     "weight": 3,
     "direct": true
+  },
+  {
+    "key": "drupalSettings",
+    "reason": "Drupal settings JSON declaration.",
+    "weight": 3,
+    "selector": "script[type=\"application/json\"][data-drupal-selector=\"drupal-settings-json\"]"
   }
 ]

@@ -1,21 +1,30 @@
-# Phase 4.5 evidence plan
+# Phase 4.5 evidence review
 
-Start with capabilities that explain known misses and keep the current on-demand scan. The first implementation reads [navigation metric names and optional same-origin image paths](evidence.md). It requires no new permissions.
+The standard scan still runs on demand. The [collector reference](evidence.md) describes the limits on comments, forms, import maps, same-origin images, resource requests and navigation timing. The CLI also accepts [local source maps](evidence.md#local-source-map-attribution).
 
-## Before another catalog pass
+## Document headers
 
-Use the [December review](lifecycle.md) to select a few examples for each proposed capability. Test them with controls, then update affected entries together. Keep one vote for one artifact across acquisition paths.
+The original navigation has usually finished by the time someone opens the popup. Chrome's [webRequest events](https://developer.chrome.com/docs/extensions/reference/api/webRequest) require permission and host access. [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) supplies temporary access to the current origin. A new listener cannot replay an earlier response.
 
-| Candidate | First cases | Limit |
+- **Rescan** reads the current page without a reload or a webRequest listener.
+- **Reload & scan** requests optional webRequest access and reloads the selected tab. Save unsaved work first. Keep the popup open. Permission may persist, but the listeners exist only during this operation. The popup checks one main-frame GET for the same URL, ignoring the fragment. It waits for a successful response and tab completion, then removes the listeners. Failures, redirects, timeout or closing the popup can prevent a result. A reload can use the cache or return different content.
+- **Offline** accepts a small JSON object of selected fields with `npm run scan -- --headers response.json page.html`. Supply only fields belonging to that document. The CLI cannot verify provenance. No network access is needed.
+
+Only catalogued fields can match. The prototype uses an exact X-Powered-By declaration for Next.js. Proxy settings can remove or forge this clue. The extension receives the headers Chrome exposes for that response and reduces them to boolean matches in the popup. It does not store or forward raw headers. Cookie names, authentication, request header collection, persistent host permissions and background monitoring remain outside this release. Revisit request fields with a specific attribution case. A request can identify the caller instead of the host.
+
+## Development results
+
+The eight-entry comparison used frozen development inputs with rendered Leaflet scenarios. Earlier positives went from 21/31 to 28/31 with 0/44 control matches. Added cases reached 19/19 with 0/27 control matches. These cases were used during development and do not estimate independent accuracy.
+
+| Entry | New evidence | Remaining limitation |
 | --- | --- | --- |
-| Existing DOM selectors | Drupal settings script, alternate reCAPTCHA host, Mailchimp forms | Check exact attributes and URL boundaries first. These may need no new collector. |
-| Bounded HTML comment checks | MkDocs build footer, Jekyll SEO tag | Match actual comment nodes in the expected location. A plugin signature may only identify the plugin. |
-| Import map entries | Leaflet CDN mapping | Match package specifier and parsed destination together. Report a declaration only. No execution or fetching. |
-| Image and beacon request paths | Meta Pixel fallback | Separate observed delivery attempts from inert noscript text. Never inspect pixel query values. |
-| Document response headers | Hosting, CDN and server framework clues | Keep main-frame and third-party evidence separate. A proxy can strip or replace values. |
+| Drupal | Settings JSON declaration | Can survive static copying |
+| Jekyll | Paired SEO plugin comments | Plugin markers may be removed |
+| MkDocs | Build footer comment | Generic search scripts remain ambiguous |
+| Leaflet | Import map and matching CDN destination | A declaration does not prove execution |
+| Mailchimp | Hosted POST form and validation script | Does not prove successful signup |
+| Meta Pixel | Observed image and beacon paths | Static dynamic-loader text and inert fallback markup do not establish delivery |
+| Next.js | Document response declaration | Can be disabled or rewritten |
+| reCAPTCHA | Enterprise script on either recognized host | Other distribution paths need separate validation |
 
-## General headers
-
-Prototype the matcher against local response fixtures before adding a browser permission. Accept only declared fields, keep values local to matching and emit boolean keys. Start with response fields. A client request header can describe the caller instead of the server. Leave cookies, authorization fields and arbitrary raw header logging out of this prototype.
-
-Chrome's [webRequest events](https://developer.chrome.com/docs/extensions/reference/api/webRequest) need permission and access to the relevant hosts. [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) grants temporary access after invocation. A listener installed on click cannot replay the completed navigation. Compare a separately requested reload scan with offline import of selected fields. Avoid silent reloads or treating a second fetch as the original page response. Keep ordinary scans available without ongoing host access.
+Chromium smoke tests use local responses, including intercepted image and beacon requests. Both extension packages run with default permissions. A temporary test copy models already granted webRequest access and verifies that the next ordinary scan drops the header result. The native permission prompt itself is not automated.

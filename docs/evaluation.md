@@ -23,7 +23,7 @@ The [contribution trial](../labs/contribution/README.md) records the independent
 
 From the root use npm ci and npm run build. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `npm run evaluate -- bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Add `--json` and use npm run --silent for machine-readable output. Page rules compile from current source. Rebuild after changing WASM or reference assets.
 
-Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under npm run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. Example:
+Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under npm run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
 
 ```json
 [{"pattern":"late script","source":"https://example.org/docs","expected":true,"html":"","requests":[{"name":"https://example.org/sdk.js","initiatorType":"script"}]}]

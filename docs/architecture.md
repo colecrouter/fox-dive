@@ -32,4 +32,4 @@ The [CLI](../apps/cli/index.mjs) takes local HTML and JavaScript. The [playgroun
 
 ## Current limits
 
-The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. The compact index and Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS detection currently counts custom properties. HTTP headers, storage, request bodies and active network monitoring have no acquisition channel. Adding tags alone never enables those sources.
+The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. The compact index and Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS detection currently counts custom properties. [Selected document response fields](network-evidence.md) are opt-in. Storage, request bodies and ongoing monitoring have no acquisition channel. Adding tags alone never enables those sources.

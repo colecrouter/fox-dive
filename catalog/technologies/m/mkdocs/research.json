@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Generic search paths and modal markup remain ambiguous. Comments can be stripped or copied."
+  }
+}

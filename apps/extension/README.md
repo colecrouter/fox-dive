@@ -9,7 +9,7 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 3. On a regular HTTP or HTTPS tab, click **Fox Dive** in the Extensions menu. Keep the popup open during the scan.
 4. Expand a finding to see the evidence and contributing scripts. Expand the script count to check coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
 
-The prototype requests only activeTab and scripting. It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
+Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
 
 ## What the labels mean
 

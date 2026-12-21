@@ -5,5 +5,17 @@
     "weight": 3,
     "reason": "MkDocs generator metadata.",
     "direct": true
+  },
+  {
+    "key": "mkdocsComment",
+    "reason": "Generator comment markers associated with mkdocs.",
+    "weight": 3,
+    "probe": {
+      "comment": {
+        "start": "MkDocs version : ",
+        "end": "Build Date UTC : ",
+        "paired": false
+      }
+    }
   }
 ]

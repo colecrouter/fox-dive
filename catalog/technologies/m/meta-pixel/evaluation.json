@@ -1,0 +1,62 @@
+[
+  {
+    "html": "",
+    "pattern": "img /tr?ev=PageView",
+    "expected": true,
+    "source": "Synthetic development case",
+    "requests": [
+      {
+        "name": "https://www.facebook.com/tr?ev=PageView",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "html": "",
+    "pattern": "beacon /tr",
+    "expected": true,
+    "source": "Synthetic development case",
+    "requests": [
+      {
+        "name": "https://www.facebook.com/tr",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "html": "",
+    "pattern": "script /tr",
+    "expected": false,
+    "source": "Synthetic development case",
+    "requests": [
+      {
+        "name": "https://www.facebook.com/tr",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "html": "",
+    "pattern": "img /tracker",
+    "expected": false,
+    "source": "Synthetic development case",
+    "requests": [
+      {
+        "name": "https://www.facebook.com/tracker",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "html": "",
+    "pattern": "beacon /other?next=/tr",
+    "expected": false,
+    "source": "Synthetic development case",
+    "requests": [
+      {
+        "name": "https://www.facebook.com/other?next=/tr",
+        "initiatorType": "beacon"
+      }
+    ]
+  }
+]

@@ -29,4 +29,4 @@ These counts describe the full development catalog. The 156 supported entries in
 
 ## Next research
 
-Phase 4.5 [tracks](network-evidence.md) HTTP request and response headers, optional cookie-name evidence, permissions, privacy and the limits of on-demand acquisition. The first pass adds passive document timing alongside resource observations. Product design remains a later discussion.
+Phase 4.5 added [opt-in response header checks](network-evidence.md), timing and document evidence. Cookie names and request headers are deferred pending concrete attribution cases. Product design remains a later discussion.

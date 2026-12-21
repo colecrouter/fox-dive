@@ -1,3 +1,4 @@
+import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { JSDOM, VirtualConsole } from "jsdom";
@@ -6,12 +7,13 @@ import { mergePage } from "@fox-dive/engine/rules";
 import { inspect } from "@fox-dive/engine";
 
 export const digest = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
-export function signature({ id, html, js, requests = [], serverTiming }) {
+export function signature({ id, html, js, requests = [], responseHeaders, serverTiming }) {
 	return digest([
 		id,
 		html?.trim(),
 		js,
 		requests.map((r) => [r.name, r.initiatorType]),
+		...(responseHeaders ? [{ responseHeaders }] : []),
 		...(serverTiming ? [serverTiming] : []),
 	]);
 }
@@ -66,12 +68,14 @@ export function score(input, compiled, scan) {
 							? [{ serverTiming: serverTiming.map((name) => ({ name })) }]
 							: [],
 			}));
+			if (input.responseHeaders)
+				Object.assign(signals, responseSignals(plan, selectedHeaders(input.responseHeaders)));
 			mergePage(hits, signals, rules);
 			ms = performance.now() - start;
 			// Attribute shared CDN keys independently. Synthetic observations must
 			// never be counted as evidence collected from the document itself.
 			documentSignals = Object.keys(
-				requests.length || serverTiming
+				requests.length || serverTiming || input.responseHeaders
 					? discover(plan, window.document, window.location, { getEntriesByType: () => [] }).page
 					: signals,
 			);
@@ -95,11 +99,16 @@ export function score(input, compiled, scan) {
 			environment:
 				js !== undefined
 					? "bundle"
-					: serverTiming
-						? "server timing"
-						: requests.length
-							? "resource timing"
-							: "markup",
+					: input.responseHeaders
+						? "response headers"
+						: serverTiming
+							? "server timing"
+							: requests.length
+								? "resource timing"
+								: "markup",
+			responseHeaderSignals: (plan.responseHeaders ?? [])
+				.filter((c) => signals[c.key])
+				.map((c) => c.key),
 			serverTimingSignals: (plan.serverTiming ?? [])
 				.filter((c) => signals[c.key])
 				.map((c) => c.key),

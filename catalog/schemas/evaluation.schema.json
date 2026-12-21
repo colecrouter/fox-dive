@@ -51,6 +51,18 @@
 						"minItems": 1,
 						"maxItems": 128,
 						"uniqueItems": true
+					},
+					"responseHeaders": {
+						"type": "object",
+						"minProperties": 1,
+						"propertyNames": {
+							"enum": ["server", "x-powered-by", "x-nextjs-cache"]
+						},
+						"additionalProperties": {
+							"type": "string",
+							"maxLength": 256,
+							"pattern": "^[^\\r\\n]*$"
+						}
 					}
 				},
 				"additionalProperties": false
