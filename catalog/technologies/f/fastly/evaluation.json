@@ -86,5 +86,16 @@
       "x-cache-hits": "0"
     },
     "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
+  },
+  {
+    "pattern": "varnish with generic counter",
+    "expected": false,
+    "html": "<main>Cache</main>",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Varnish",
+      "x-cache-hits": "1",
+      "x-cache": "HIT"
+    }
   }
 ]

@@ -71,5 +71,59 @@
     "responseHeaders": {
       "server": "Apache, other"
     }
+  },
+  {
+    "pattern": "module list 0",
+    "expected": true,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Apache/2.4.62 (Unix) mod_ssl/2.4.62 OpenSSL/3.0.2"
+    }
+  },
+  {
+    "pattern": "module list 1",
+    "expected": true,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Apache/2.2.34 PHP/5.6.40"
+    }
+  },
+  {
+    "pattern": "module list 2",
+    "expected": true,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Apache/2.4.61 (Debian) OpenSSL/1.1.1w"
+    }
+  },
+  {
+    "pattern": "module list 3",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Apache/2.4.1, PHP/8.2"
+    }
+  },
+  {
+    "pattern": "module list 4",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Apache/2.4.1 OpenSSL/1.2 other"
+    }
+  },
+  {
+    "pattern": "module list 5",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Apache-Coyote/1.1 OpenSSL/3.0"
+    }
   }
 ]

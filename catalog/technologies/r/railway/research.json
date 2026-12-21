@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Controlled document replay only. Missing or rewritten fields can hide delivery."
+    "reason": "Tested presence of x-railway-request-id in controlled responses. The edge may supply this field regardless of upstream software. Do not assume a region or worker from the response."
   },
   "timing": {
     "status": "not applicable",

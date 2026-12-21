@@ -213,7 +213,7 @@ test("cache alternatives share one signal and reject ambiguous or overlapping va
 		assert.throws(() => make([field(values)]));
 	assert.throws(() => make([field(["hit", "miss"]), field("hit")]));
 	assert.throws(() => selectedHeaders({ "cf-ray": "opaque" }));
-	assert.throws(() => selectedHeaders({ "x-vercel-id": "opaque" }));
+	assert.throws(() => selectedHeaders({ "x-request-id": "opaque" }));
 });
 
 test("CLI reports forwarded cache declarations without inferring a hidden platform", (t) => {
@@ -309,4 +309,56 @@ test("CLI distinguishes static IIS headers from Web Forms markup", (t) => {
 		'<form method="POST"><input type="hidden" name="__VIEWSTATE" value="private-state"><input type="hidden" name="__EVENTVALIDATION"></form>',
 	);
 	assert.deepEqual(scan(page), ["asp-net", "iis"]);
+});
+
+test("presence-only fields are reduced to one vote without exposing values", () => {
+	const field = { responseHeader: { present: "x-vercel-id" } };
+	const plan = make([field]);
+	const headers = selectedHeaders({ "X-Vercel-Id": "private-marker" });
+	assert(!JSON.stringify(headers).includes("private-marker"));
+	assert.deepEqual(responseSignals(plan, headers), { item0: true });
+	assert.deepEqual(responseSignals(plan, [...headers, ...headers]), {});
+	for (const value of ["", "  ", "a,b", "a b", "a".repeat(257), undefined])
+		assert.deepEqual(responseSignals(plan, [{ name: "X-Vercel-ID", value }]), {});
+	assert.throws(() => make([field, field]));
+	assert.throws(() => make([{ ...field, direct: true }]));
+	assert.throws(() => make([{ responseHeader: { present: "cookie" } }]));
+	assert.throws(() => make([{ responseHeader: { name: "x-vercel-id", equals: "present" } }]));
+});
+
+test("module suffixes require a versioned server and explicit opt-in", () => {
+	const field = { name: "server", equals: "demo", allowVersion: true };
+	const plan = make([{ responseHeader: { ...field, allowModules: true } }]);
+	const banner = selectedHeaders({ Server: "Demo/2.4 (Unix) mod_ssl/2.4 OpenSSL/3.0.1" });
+	assert.deepEqual(responseSignals(plan, banner), { item0: true });
+	assert.deepEqual(responseSignals(make([{ responseHeader: field }]), banner), {});
+	for (const server of ["demo/2.4 evil/1.0", "demo/2.4, PHP/7.4", "demo PHP/7.4"])
+		assert.deepEqual(responseSignals(plan, selectedHeaders({ server })), {});
+	assert.throws(() =>
+		make([{ responseHeader: { ...field, name: "x-powered-by", allowModules: true } }]),
+	);
+});
+
+test("CLI reports presence without echoing identifiers or versions", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-markers-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "headers.json");
+	for (const [name, id] of Object.entries({
+		"x-akamai-request-id": "akamai",
+		"x-amz-cf-id": "amazon-cloudfront",
+		"x-aspnet-version": "asp-net",
+		"x-nf-request-id": "netlify",
+		"x-railway-request-id": "railway",
+		"x-vercel-id": "vercel",
+	})) {
+		writeFileSync(file, JSON.stringify({ [name]: "private-marker" }));
+		const report = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
+			encoding: "utf8",
+		});
+		assert.doesNotMatch(report, /private-marker/);
+		assert.deepEqual(
+			JSON.parse(report).findings.map((hit) => hit.id),
+			[id],
+		);
+	}
 });

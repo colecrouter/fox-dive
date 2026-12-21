@@ -6,7 +6,8 @@
     "responseHeader": {
       "name": "server",
       "equals": "apache",
-      "allowVersion": true
+      "allowVersion": true,
+      "allowModules": true
     }
   },
   {

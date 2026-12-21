@@ -72,5 +72,61 @@
     "responseHeaders": {
       "server": "Kestrel, other"
     }
+  },
+  {
+    "pattern": "isolated field",
+    "expected": true,
+    "html": "",
+    "source": "https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.enableversionheader",
+    "responseHeaders": {
+      "x-aspnet-version": "4.0.30319"
+    }
+  },
+  {
+    "pattern": "forwarded field",
+    "expected": true,
+    "html": "<article>Forwarded</article>",
+    "source": "https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.enableversionheader",
+    "responseHeaders": {
+      "x-aspnet-version": "example-2",
+      "server": "Caddy"
+    }
+  },
+  {
+    "pattern": "field with unrelated cache",
+    "expected": true,
+    "html": "<main>Public cache</main>",
+    "source": "https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.enableversionheader",
+    "responseHeaders": {
+      "x-aspnet-version": "example-3",
+      "x-cache": "HIT"
+    }
+  },
+  {
+    "pattern": "blank field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-aspnet-version": "  "
+    }
+  },
+  {
+    "pattern": "merged fields",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-aspnet-version": "a, b"
+    }
+  },
+  {
+    "pattern": "generic cache",
+    "expected": false,
+    "html": "<meta name=\"x-aspnet-version\" content=\"example\">",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-cache": "HIT"
+    }
   }
 ]

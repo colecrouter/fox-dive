@@ -64,5 +64,61 @@
       "x-cache": "HIT"
     },
     "source": "Simulated document based on https://techdocs.akamai.com/edgeworkers/docs/common-errors"
+  },
+  {
+    "pattern": "isolated field",
+    "expected": true,
+    "html": "",
+    "source": "https://techdocs.akamai.com/edge-diagnostics/docs/pragma-headers",
+    "responseHeaders": {
+      "x-akamai-request-id": "synthetic-id"
+    }
+  },
+  {
+    "pattern": "forwarded field",
+    "expected": true,
+    "html": "<article>Forwarded</article>",
+    "source": "https://techdocs.akamai.com/edge-diagnostics/docs/pragma-headers",
+    "responseHeaders": {
+      "x-akamai-request-id": "example-2",
+      "server": "Caddy"
+    }
+  },
+  {
+    "pattern": "field with unrelated cache",
+    "expected": true,
+    "html": "<main>Public cache</main>",
+    "source": "https://techdocs.akamai.com/edge-diagnostics/docs/pragma-headers",
+    "responseHeaders": {
+      "x-akamai-request-id": "example-3",
+      "x-cache": "HIT"
+    }
+  },
+  {
+    "pattern": "blank field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-akamai-request-id": "  "
+    }
+  },
+  {
+    "pattern": "merged fields",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-akamai-request-id": "a, b"
+    }
+  },
+  {
+    "pattern": "generic cache",
+    "expected": false,
+    "html": "<meta name=\"x-akamai-request-id\" content=\"example\">",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-cache": "HIT"
+    }
   }
 ]

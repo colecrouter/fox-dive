@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Simulated static, Express and Next.js deployments. No live deployment or alternate managed release tested. A proxy can replace Server entirely. Tested exact x-vercel-cache alternatives with simulated standalone and layered responses. Intermediaries may forward a cached declaration or remove it."
+    "reason": "Tested presence of x-vercel-id in controlled responses. Compare cacheless responses, reverse proxies and shared framework deployments. A Next.js declaration alone remains insufficient."
   },
   "timing": {
     "status": "not applicable",

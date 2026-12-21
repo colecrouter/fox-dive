@@ -147,3 +147,23 @@ A Django request that called get_token could set csrftoken even when the respons
 ## Phase 5.6 — independent validation
 
 The [blind validation report](../labs/workflow/infrastructure/validation/README.md) covers all 18 Phase 5 technologies. On independently authored synthetic examples, 22/51 positives matched with selected headers and 4/51 matched from markup alone. Neither mode triggered a target match on 51 controls. Nine of the 22 hits reused development header combinations. The report separates those cases and documents all 29 misses. These are offline and inert Chromium replays. Live reload coverage remains unmeasured.
+
+## Phase 5.7 — targeted improvements
+
+Nine of 14 proposals yielded rules. Six [presence checks](evidence.md#selected-response-fields) cover Akamai, CloudFront, classic ASP.NET, Netlify, Railway and Vercel. They require the existing opt-in document reload or selected local fields. A forwarded marker may identify a provider in the delivery chain. It cannot establish origin ownership.
+
+Three other changes recognize an explicit CloudFront Server declaration, a versioned Apache banner with selected modules, and a Django admin stylesheet paired with login or navigation structure. A title and stylesheet alone still abstain. The CloudFront error example works with local input. The extension still skips failed HTTP responses.
+
+Five proposals remain deferred. Akamai's composite X-Cache diagnostic needs more ordinary response samples. Fastly request IDs and Spring's application context need stronger evidence of attribution. Laravel welcome links and Spring's default error text are portable enough to mislead on copied pages.
+
+WordPress uses PHP. A static export can preserve WordPress markup after deployment to a static host. The catalogue describes that relationship without creating a separate Probable PHP finding from WordPress alone. Existing PHP form evidence can still refer to a linked endpoint.
+
+Across 13 development entries the fixed cases retained 53/53 positives and 0/77 target control activations. Added examples matched 26/26 positives and 0/29 controls. The [regression replay](../labs/workflow/infrastructure/validation/regression.mjs) holds the original 102 scored cases fixed. Run `node labs/workflow/infrastructure/validation/regression.mjs` after building. The revised catalogue matched 30/51 positives with 0/51 control activations. Offline and inert Chromium levels agreed. All eight recoveries were Probable. These examples informed development, so the original blind estimate remains separate.
+
+## Phase 5.8 — sourcing deployment examples
+
+A metadata pilot on 2026-12-21 sampled eight repositories with Python Random(57) from the 90 linked homepages in the first 100 public, non-archived portfolio-topic repositories with over 30 stars, sorted by stars. This deliberately narrow pool tests the linking method. It overrepresents static sites.
+
+We compared the newest listed [deployment](https://docs.github.com/en/rest/deployments/deployments) and its latest [status](https://docs.github.com/en/rest/deployments/statuses) with the homepage. Three successful GitHub Pages records matched the homepage host. Two records were previews, two successful deployments used different hosts and one repository had no record. No deployed sites were visited.
+
+For a validation set, sample across stacks and keep unsuccessful joins in the denominator. Select a successful production deployment, check the full path and any documented alias, and pin its commit and build configuration. Verify that the relevant code ships on the chosen route. Record delivery provider, origin and build dependencies separately. A package in a manifest or a shared Pages hostname cannot establish a live runtime. Use controlled deployments for reload tests and compare markup-only results with the same route after reload. Keep unresolved labels out of scored controls.

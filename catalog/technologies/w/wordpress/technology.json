@@ -7,7 +7,7 @@
   "functions": [
     "cms"
   ],
-  "description": "Content management and publishing platform.",
+  "description": "Publishing platform built with PHP. Static exports can retain WordPress markup.",
   "website": "https://wordpress.org",
   "status": "supported"
 }

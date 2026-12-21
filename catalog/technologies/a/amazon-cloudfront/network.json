@@ -10,5 +10,22 @@
         "miss from cloudfront"
       ]
     }
+  },
+  {
+    "key": "cloudfrontRequest",
+    "weight": 3,
+    "reason": "Document carries the Amazon CloudFront response field x-amz-cf-id.",
+    "responseHeader": {
+      "present": "x-amz-cf-id"
+    }
+  },
+  {
+    "key": "cloudfrontServer",
+    "weight": 3,
+    "reason": "Document Server field declares CloudFront.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "cloudfront"
+    }
   }
 ]

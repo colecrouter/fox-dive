@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Controlled document replay only. Missing or rewritten fields can hide delivery."
+    "reason": "Tested presence of x-akamai-request-id in controlled responses. A diagnostic response may include this field. Never request debug output. Generic TCP_HIT and origin names in X-Cache are insufficient. Defer composite diagnostic formats pending more ordinary response examples."
   },
   "timing": {
     "status": "not applicable",

@@ -83,5 +83,79 @@
       "x-cache": "BYPASS"
     },
     "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
+  },
+  {
+    "pattern": "direct distribution declaration",
+    "expected": true,
+    "html": "<main>Static distribution</main>",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "CloudFront"
+    }
+  },
+  {
+    "pattern": "similar gateway",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "cloudfront-proxy"
+    }
+  },
+  {
+    "pattern": "isolated field",
+    "expected": true,
+    "html": "",
+    "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html",
+    "responseHeaders": {
+      "x-amz-cf-id": "synthetic-id"
+    }
+  },
+  {
+    "pattern": "forwarded field",
+    "expected": true,
+    "html": "<article>Forwarded</article>",
+    "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html",
+    "responseHeaders": {
+      "x-amz-cf-id": "example-2",
+      "server": "Caddy"
+    }
+  },
+  {
+    "pattern": "field with unrelated cache",
+    "expected": true,
+    "html": "<main>Public cache</main>",
+    "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html",
+    "responseHeaders": {
+      "x-amz-cf-id": "example-3",
+      "x-cache": "HIT"
+    }
+  },
+  {
+    "pattern": "blank field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-amz-cf-id": "  "
+    }
+  },
+  {
+    "pattern": "merged fields",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-amz-cf-id": "a, b"
+    }
+  },
+  {
+    "pattern": "generic cache",
+    "expected": false,
+    "html": "<meta name=\"x-amz-cf-id\" content=\"example\">",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-cache": "HIT"
+    }
   }
 ]

@@ -60,5 +60,23 @@
     "responseHeaders": {
       "x-powered-by": "PHP, other"
     }
+  },
+  {
+    "pattern": "published WordPress dynamic",
+    "expected": true,
+    "html": "<meta name=\"generator\" content=\"WordPress 6.7\">",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-powered-by": "PHP/8.3.1"
+    }
+  },
+  {
+    "pattern": "published WordPress export",
+    "expected": false,
+    "html": "<meta name=\"generator\" content=\"WordPress 6.7\">",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "server": "Netlify"
+    }
   }
 ]

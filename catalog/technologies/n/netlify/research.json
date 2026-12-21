@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Controlled document replay only. Missing or rewritten fields can hide delivery."
+    "reason": "Tested presence of x-nf-request-id in controlled responses. A static page, function or proxy can carry this field. A generic form-name input alone is portable."
   },
   "timing": {
     "status": "not applicable",

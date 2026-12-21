@@ -244,10 +244,16 @@ try {
 				assert.match(phpPage, /Apache HTTP Server\nProbable/);
 				assert.match(phpPage, /PHP\nProbable/);
 				assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
+				delivery = { "X-Nf-Request-Id": "hidden-marker", "X-AspNet-Version": "4.0.30319" };
+				await popup.evaluate('document.getElementById("deep").click()', true);
+				const markers = await popup.report();
+				assert.match(markers, /Netlify\nProbable/);
+				assert.match(markers, /ASP\.NET\nProbable/);
+				assert.doesNotMatch(markers, /hidden-marker|4\.0\.30319|Apache HTTP Server/);
 				await popup.evaluate('document.getElementById("again").click()');
 				assert.doesNotMatch(
 					await popup.report(),
-					/Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
+					/ASP\.NET|Netlify|Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
 				);
 			}
 			console.log(name + " toolbar passed");

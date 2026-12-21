@@ -23,5 +23,13 @@
         "bypass"
       ]
     }
+  },
+  {
+    "key": "vercelRequest",
+    "weight": 3,
+    "reason": "Document carries the Vercel response field x-vercel-id.",
+    "responseHeader": {
+      "present": "x-vercel-id"
+    }
   }
 ]

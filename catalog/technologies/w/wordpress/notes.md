@@ -13,3 +13,9 @@ Started 16:37:53 CST with 3/4 positives and 0/5 false positives. The lone miss w
 Iteration 1 covered 6/6 positives with 0/8 false positives and no secondary findings. Stopped at development coverage. Cases include generators from 6.5 and 6.7.2, a bare generator, core plus content assets, and versioned and unversioned theme stylesheets. The theme selector deliberately anchors the directory to avoid query-only references. Absolute or relocated theme URLs, stripped handles and headless sites can still be missed. Static exports may preserve the entire link. No live backend verified.
 
 Focused fixtures passed by 16:39:10 CST during the shared three-entry run (77 seconds elapsed). Counts include development regressions and author cases only.
+
+## Phase 5.7
+
+Started 2026-12-21 23:06 UTC. Frozen baseline matched 6/6 positives and 0/8 controls. WordPress uses PHP at the publishing layer. A static export may preserve WordPress markers with no PHP server. Mention the language in the description and keep runtime inference separate.
+
+One development pass retained 6/6 positives with 0/8 control activations. No secondary findings.

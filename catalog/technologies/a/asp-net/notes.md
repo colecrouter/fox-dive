@@ -11,3 +11,9 @@ One iteration on frozen development examples moved from 0/5 to 4/5 positives at 
 Both IIS examples identified Microsoft IIS. Only the paired [Web Forms state](https://learn.microsoft.com/en-us/archive/msdn-magazine/2003/february/cutting-edge-the-asp-net-view-state) example identified ASP.NET. The selector checks hidden field names within one POST form without inspecting values. Archived markup can outlive the application.
 
 The frozen counts include the suppressed response in [the infrastructure replay](../../../../labs/workflow/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.
+
+## Phase 5.7
+
+Started 2026-12-21 23:06 UTC. Frozen baseline matched 4/4 positives and 0/7 controls. [Reference](https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.enableversionheader). System.Web can disable this field. ASP.NET Core uses different conventions. Reject IIS default X-Powered-By alone. Compare normal, forwarded and absent declarations. Shared proxies can strip or forge headers. No independent deployment validation.
+
+One development pass retained 4/4 positives with 0/7 control activations. Added cases matched 3/3 positives and 0/3 controls. Secondary findings across the set included Caddy, Microsoft IIS.

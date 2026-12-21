@@ -1,4 +1,4 @@
-import { responseFields } from "@fox-dive/browser/headers";
+import { presenceFields, responseFields } from "@fox-dive/browser/headers";
 import { layers, channelsFor } from "./taxonomy.mjs";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -152,6 +152,20 @@ export function compile(entries) {
 				if (probe || runtime) continue;
 				assert(pkg || !(assets || distributions || files), id + " package options require package");
 				if (responseHeader) {
+					if ("present" in responseHeader) {
+						const { present } = responseHeader;
+						assert(
+							presenceFields.includes(present) &&
+								Object.keys(responseHeader).length === 1 &&
+								!c.direct,
+							id + " invalid presence check",
+						);
+						const sig = JSON.stringify(["present", present]);
+						assert(!signatures.has(sig), id + " duplicate presence check");
+						signatures.set(sig, id);
+						(plan.responseHeaders ??= []).push({ key, present });
+						continue;
+					}
 					if ("cacheChain" in responseHeader) {
 						const { cacheChain } = responseHeader;
 						assert(
@@ -164,7 +178,12 @@ export function compile(entries) {
 						(plan.responseHeaders ??= []).push({ key, cacheChain });
 						continue;
 					}
-					const { name, equals, allowVersion } = responseHeader;
+					const { name, equals, allowVersion, allowModules } = responseHeader;
+					if (allowModules !== undefined)
+						assert(
+							allowModules === true && name === "server" && allowVersion,
+							id + " invalid module list",
+						);
 					if (allowVersion !== undefined)
 						assert(
 							allowVersion === true &&
@@ -196,6 +215,7 @@ export function compile(entries) {
 						name,
 						equals,
 						...(allowVersion && { allowVersion }),
+						...(allowModules && { allowModules }),
 					});
 					continue;
 				}

@@ -64,5 +64,61 @@
       "x-cache": "HIT"
     },
     "source": "Simulated document based on https://station.railway.com/questions/429-errors-8ef9036e"
+  },
+  {
+    "pattern": "isolated field",
+    "expected": true,
+    "html": "",
+    "source": "https://docs.railway.com/deployments/troubleshooting/slow-deployments",
+    "responseHeaders": {
+      "x-railway-request-id": "synthetic-id"
+    }
+  },
+  {
+    "pattern": "forwarded field",
+    "expected": true,
+    "html": "<article>Forwarded</article>",
+    "source": "https://docs.railway.com/deployments/troubleshooting/slow-deployments",
+    "responseHeaders": {
+      "x-railway-request-id": "example-2",
+      "server": "Caddy"
+    }
+  },
+  {
+    "pattern": "field with unrelated cache",
+    "expected": true,
+    "html": "<main>Public cache</main>",
+    "source": "https://docs.railway.com/deployments/troubleshooting/slow-deployments",
+    "responseHeaders": {
+      "x-railway-request-id": "example-3",
+      "x-cache": "HIT"
+    }
+  },
+  {
+    "pattern": "blank field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-railway-request-id": "  "
+    }
+  },
+  {
+    "pattern": "merged fields",
+    "expected": false,
+    "html": "",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-railway-request-id": "a, b"
+    }
+  },
+  {
+    "pattern": "generic cache",
+    "expected": false,
+    "html": "<meta name=\"x-railway-request-id\" content=\"example\">",
+    "source": "Controlled declaration and lookalike replay",
+    "responseHeaders": {
+      "x-cache": "HIT"
+    }
   }
 ]

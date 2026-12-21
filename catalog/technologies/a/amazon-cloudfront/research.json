@@ -9,6 +9,6 @@
   },
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Tested exact x-cache alternatives with simulated standalone and layered responses. Intermediaries may forward a cached declaration or remove it."
+    "reason": "Tested presence of x-amz-cf-id in controlled responses. Viewer responses may preserve a CloudFront ID behind another proxy. A generic Amazon request ID alone is insufficient. Accept an explicit CloudFront server declaration, not copied error text. Actual failed navigations remain unavailable to the extension."
   }
 }

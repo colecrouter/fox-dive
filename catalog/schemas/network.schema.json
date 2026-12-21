@@ -40,10 +40,24 @@
 				"type": "object",
 				"additionalProperties": false,
 				"oneOf": [
-					{ "required": ["name", "equals"], "not": { "required": ["cacheChain"] } },
+					{
+						"required": ["name", "equals"],
+						"not": { "anyOf": [{ "required": ["cacheChain"] }, { "required": ["present"] }] }
+					},
+					{ "required": ["present"], "maxProperties": 1 },
 					{ "required": ["cacheChain"], "maxProperties": 1 }
 				],
 				"properties": {
+					"present": {
+						"enum": [
+							"x-akamai-request-id",
+							"x-amz-cf-id",
+							"x-aspnet-version",
+							"x-nf-request-id",
+							"x-railway-request-id",
+							"x-vercel-id"
+						]
+					},
 					"cacheChain": { "const": "fastly" },
 					"name": {
 						"enum": [
@@ -55,6 +69,7 @@
 							"x-cache"
 						]
 					},
+					"allowModules": { "const": true },
 					"allowVersion": { "const": true },
 					"equals": {
 						"oneOf": [

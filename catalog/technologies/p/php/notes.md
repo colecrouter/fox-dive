@@ -11,3 +11,9 @@ One iteration on frozen development examples moved from 0/4 to 3/4 positives at 
 Apache HTTP Server and nginx were detected separately on their respective examples. No PHPSESSID appeared without session startup or with a renamed session. A Node response with a manually set cookie reproduced the name. Keep cookie collection out of this rule.
 
 The frozen counts include the suppressed response in [the infrastructure replay](../../../../labs/workflow/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.
+
+## Phase 5.7
+
+Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/5 controls. Test WordPress exports with and without an independent PHP declaration. A generator alone cannot establish a live runtime.
+
+One development pass retained 3/3 positives with 0/5 control activations. Added cases matched 1/1 positives and 0/1 controls. Secondary findings across the set included Apache HTTP Server, Netlify, WordPress, nginx.

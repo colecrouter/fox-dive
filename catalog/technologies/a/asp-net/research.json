@@ -1,7 +1,7 @@
 {
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Local ASP.NET Core on .NET 10 emitted Kestrel by default."
+    "reason": "Tested presence of x-aspnet-version in controlled responses. System.Web can disable this field. ASP.NET Core uses different conventions. Reject IIS default X-Powered-By alone."
   },
   "timing": {
     "status": "not applicable",

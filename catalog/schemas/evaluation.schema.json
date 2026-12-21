@@ -64,7 +64,13 @@
 								"x-vercel-cache",
 								"x-cache",
 								"x-served-by",
-								"x-cache-hits"
+								"x-cache-hits",
+								"x-akamai-request-id",
+								"x-amz-cf-id",
+								"x-aspnet-version",
+								"x-nf-request-id",
+								"x-railway-request-id",
+								"x-vercel-id"
 							]
 						},
 						"additionalProperties": {

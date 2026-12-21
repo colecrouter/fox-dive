@@ -13,3 +13,9 @@ Secondary findings were consistent with the supplied layers. Express or Next.js 
 Started 2026-12-21 22:04 UTC. Initial fixed replay matched 3/3 positives and 0/5 controls. [Provider documentation](https://vercel.com/docs/headers/response-headers). Compare static prerender and dynamic cache responses behind another server. A Next.js declaration alone is insufficient and the deployment ID is unnecessary. A proxy can remove, replay or forge any declaration. No live managed deployment or alternative release was available.
 
 One iteration on the expanded development set moved from 3/11 to 11/11 positives with 0/10 control matches. The original 3/3 positives and 0/5 control matches held. Added inputs produced 8/8 positives and 0/5 control matches. All initial misses were missing rules. All final target matches were Probable. Secondary results included nginx and Express on the proxy example and Cloudflare on the layered example. No target control fired. These simulations test matching only. Independent validation remains open.
+
+## Phase 5.7
+
+Started 2026-12-21 23:06 UTC. Frozen baseline matched 11/11 positives and 0/10 controls. [Reference](https://vercel.com/docs/headers/response-headers). Compare cacheless responses, reverse proxies and shared framework deployments. A Next.js declaration alone remains insufficient. Compare normal, forwarded and absent declarations. Shared proxies can strip or forge headers. No independent deployment validation.
+
+One development pass retained 11/11 positives with 0/10 control activations. Added cases matched 3/3 positives and 0/3 controls. Secondary findings across the set included Caddy, Cloudflare, Cloudflare Web Analytics, Express, Next.js, React, nginx.

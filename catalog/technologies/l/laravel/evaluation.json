@@ -22,5 +22,11 @@
     "html": "<meta name=\"csrf-token\" content=\"example\">",
     "expected": false,
     "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
+  },
+  {
+    "pattern": "static resource directory",
+    "expected": false,
+    "html": "<title>Laravel</title><a href=\"https://laravel.com/docs\">Docs</a><a href=\"https://laracasts.com\">Tutorials</a><a href=\"https://cloud.laravel.com\">Deploy</a>",
+    "source": "Controlled declaration and lookalike replay"
   }
 ]

@@ -1,4 +1,12 @@
 // Deliberately exclude cookies, authentication and arbitrary header names.
+export const presenceFields = [
+	"x-akamai-request-id",
+	"x-amz-cf-id",
+	"x-aspnet-version",
+	"x-nf-request-id",
+	"x-railway-request-id",
+	"x-vercel-id",
+];
 export const responseFields = [
 	"server",
 	"x-powered-by",
@@ -9,6 +17,16 @@ export const responseFields = [
 	"x-served-by",
 	"x-cache-hits",
 ];
+
+// Presence checks never return an identifier or expose it to a catalogue predicate.
+function marker(value) {
+	return typeof value === "string" &&
+		value.length <= 256 &&
+		/^[^,\s]+$/.test(value.trim()) &&
+		!/[\r\n]/.test(value)
+		? "present"
+		: "";
+}
 
 function single(headers, name) {
 	const matches = headers.filter((h) => h.name?.toLowerCase() === name);
@@ -48,16 +66,25 @@ export function responseSignals(plan, headers) {
 			if (fastlyChain(headers)) signals[check.key] = true;
 			continue;
 		}
+		if (check.present) {
+			if (!presenceFields.includes(check.present)) continue;
+			const fields = headers.filter((h) => h.name?.toLowerCase() === check.present);
+			if (fields.length === 1 && marker(fields[0].value)) signals[check.key] = true;
+			continue;
+		}
 		if (!responseFields.includes(check.name)) continue;
 		const value = single(headers, check.name);
 		if (!value) continue;
-		// Accept only one product with a numeric release and optional distribution label.
+		// Only explicitly opted-in server rules accept trailing module products.
+		const product = check.allowModules
+			? value.replace(/(?: (?:openssl|mod_ssl|php)\/[0-9]+(?:\.[0-9]+){1,3}[a-z]?){1,4}$/, "")
+			: value;
 		if (
 			(Array.isArray(check.equals) ? check.equals.includes(value) : value === check.equals) ||
 			(check.allowVersion &&
-				value.startsWith(check.equals + "/") &&
+				product.startsWith(check.equals + "/") &&
 				/^\d{1,5}(?:\.\d{1,5}){1,3}(?: \([a-z0-9_-]{1,32}\))?$/.test(
-					value.slice(check.equals.length + 1),
+					product.slice(check.equals.length + 1),
 				))
 		)
 			signals[check.key] = true;
@@ -68,13 +95,14 @@ export function selectedHeaders(data) {
 	if (!data || typeof data !== "object" || Array.isArray(data) || !Object.keys(data).length)
 		throw Error("Expected a JSON object of selected response fields.");
 	return Object.entries(data).map(([name, value]) => {
+		const presence = presenceFields.includes(name.toLowerCase());
 		if (
-			!responseFields.includes(name.toLowerCase()) ||
+			(!presence && !responseFields.includes(name.toLowerCase())) ||
 			typeof value !== "string" ||
 			value.length > 256 ||
 			/[\r\n]/.test(value)
 		)
 			throw Error("Unsupported response field or value.");
-		return { name, value };
+		return { name, value: presence ? marker(value) : value };
 	});
 }

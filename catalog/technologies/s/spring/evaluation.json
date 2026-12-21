@@ -22,5 +22,11 @@
     "html": "<meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\"><meta name=\"csrf-token\" content=\"example\">",
     "expected": false,
     "source": "Controlled variation of https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+  },
+  {
+    "pattern": "error template in a manual",
+    "expected": false,
+    "html": "<article><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p></article>",
+    "source": "Controlled declaration and lookalike replay"
   }
 ]

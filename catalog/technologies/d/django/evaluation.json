@@ -22,5 +22,41 @@
     "html": "<form method=\"post\"><input type=\"hidden\" name=\"csrfmiddlewaretoken2\" value=\"example\"></form>",
     "expected": false,
     "source": "Controlled variation of https://docs.djangoproject.com/en/6.0/howto/csrf/"
+  },
+  {
+    "pattern": "admin layout 0",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"/static/admin/css/base.css\"><body class=\"login\"><div id=\"container\"><form id=\"login-form\" method=\"post\"></form></div>",
+    "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "admin layout 1",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"/static/admin/css/base.css\"><div id=\"container\"><nav id=\"nav-sidebar\"><input id=\"nav-filter\"></nav></div>",
+    "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "admin layout 2",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"https://static.example.org/assets/admin/css/base.css\"><div id=\"container\"><nav id=\"nav-sidebar\"><input id=\"nav-filter\"></nav></div>",
+    "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "admin layout 3",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"/static/admin/css/base.css\"><title>Django site admin</title>",
+    "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "admin layout 4",
+    "expected": false,
+    "html": "<body class=\"login\"><div id=\"container\"><form id=\"login-form\" method=\"post\"></form></div>",
+    "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "admin layout 5",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"/mirror?path=admin/css/base.css\"><div id=\"container\"><nav id=\"nav-sidebar\"><input id=\"nav-filter\"></nav></div>",
+    "source": "Controlled declaration and lookalike replay"
   }
 ]
