@@ -37,6 +37,7 @@
 					"name": {
 						"enum": ["server", "x-powered-by", "x-nextjs-cache"]
 					},
+					"allowVersion": { "const": true },
 					"equals": {
 						"type": "string",
 						"pattern": "^[a-z0-9][a-z0-9./_-]{0,63}$"

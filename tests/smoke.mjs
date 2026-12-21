@@ -124,6 +124,7 @@ assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed m
 assert.equal(cli.scripts.length, 1);
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
+	res.setHeader("Server", "Vercel");
 	res.setHeader("X-Powered-By", "Next.js");
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	res.end(
@@ -165,14 +166,15 @@ try {
 			assert.match(report, /1 of 1 scripts/);
 			assert.match(report, /Shopify\nProbable/);
 			assert.doesNotMatch(report, /private-value/);
-			assert.doesNotMatch(report, /Next.js/);
+			assert.doesNotMatch(report, /Next\.js|Vercel/);
 			if (granted) {
 				await popup.evaluate('document.getElementById("deep").click()', true);
 				const deep = await popup.report();
-				assert.match(deep, /Next.js\nProbable/);
+				assert.match(deep, /Next\.js\nProbable/);
+				assert.match(deep, /Vercel\nProbable/);
 				assert.match(deep, /Document response headers checked/);
 				await popup.evaluate('document.getElementById("again").click()');
-				assert.doesNotMatch(await popup.report(), /Next.js/);
+				assert.doesNotMatch(await popup.report(), /Next\.js|Vercel/);
 			}
 			console.log(name + " toolbar passed");
 		} finally {

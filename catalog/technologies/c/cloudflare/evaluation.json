@@ -1,0 +1,68 @@
+[
+  {
+    "pattern": "standalone",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Cloudflare"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  },
+  {
+    "pattern": "forwarded framework",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Cloudflare",
+      "x-powered-by": "Express"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  },
+  {
+    "pattern": "normalized deployment",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": " CLOUDFLARE ",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  },
+  {
+    "pattern": "similar product",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "Cloudflare-proxy"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  },
+  {
+    "pattern": "combined values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "Cloudflare, other"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Cloudflare"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  },
+  {
+    "pattern": "unrelated delivery",
+    "expected": false,
+    "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
+    "responseHeaders": {
+      "server": "Caddy",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  }
+]

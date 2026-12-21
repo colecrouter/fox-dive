@@ -147,3 +147,39 @@ test("CLI matches selected response JSON without reporting raw fields", (t) => {
 	assert.equal(hit.level, "Probable");
 	assert.deepEqual(hit.signals, [{ key: "nextPowered", channels: ["responseHeaders"] }]);
 });
+
+test("versioned Server declarations are opt-in and never expose the release", () => {
+	const field = { name: "server", equals: "demo" };
+	const exact = make([{ responseHeader: field }]);
+	const plan = make([{ responseHeader: { ...field, allowVersion: true } }]);
+	const banner = { name: "Server", value: "Demo/1.2.3 (Ubuntu)" };
+	assert.deepEqual(responseSignals(exact, [banner]), {});
+	assert.deepEqual(responseSignals(plan, [banner]), { item0: true });
+	assert.deepEqual(responseSignals(plan, [banner, banner]), {});
+	for (const value of ["demo/", "demo/1.x", "demo/1.2 proxy", "demo/1.2, other", "x-demo/1.2"])
+		assert.deepEqual(responseSignals(plan, [{ ...banner, value }]), {});
+	assert.throws(() =>
+		make([{ responseHeader: { ...field, name: "x-powered-by", allowVersion: true } }]),
+	);
+});
+
+test("CLI keeps delivery and framework declarations independent", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-layers-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "response.json");
+	for (const [server, expected] of [
+		["nginx/1.24.0 (Ubuntu)", ["express", "nginx"]],
+		["Cloudflare", ["cloudflare", "express"]],
+		["Vercel", ["express", "vercel"]],
+		["Other", ["express"]],
+	]) {
+		writeFileSync(file, JSON.stringify({ Server: server, "X-Powered-By": "Express" }));
+		const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
+			encoding: "utf8",
+		});
+		assert.doesNotMatch(output, /1\.24\.0|Ubuntu/);
+		const { findings } = JSON.parse(output);
+		assert.deepEqual(findings.map((hit) => hit.id).sort(), expected);
+		assert.ok(findings.every((hit) => hit.level === "Probable"));
+	}
+});

@@ -1,0 +1,68 @@
+[
+  {
+    "pattern": "standalone",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Vercel"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "forwarded framework",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Vercel",
+      "x-powered-by": "Express"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "normalized deployment",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": " VERCEL ",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "similar product",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "Vercel-proxy"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "combined values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "Vercel, other"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Vercel"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  },
+  {
+    "pattern": "unrelated delivery",
+    "expected": false,
+    "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
+    "responseHeaders": {
+      "server": "Caddy",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
+  }
+]

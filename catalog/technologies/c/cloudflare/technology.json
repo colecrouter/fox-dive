@@ -1,0 +1,11 @@
+{
+  "name": "Cloudflare",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "website": "https://developers.cloudflare.com/fundamentals/reference/http-headers/",
+  "status": "supported"
+}

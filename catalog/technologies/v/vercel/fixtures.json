@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "vercelDeclaration": true
+    },
+    {
+      "vercelDeclaration": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Vercel\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

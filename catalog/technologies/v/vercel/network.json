@@ -1,0 +1,11 @@
+[
+  {
+    "key": "vercelDeclaration",
+    "weight": 3,
+    "reason": "Document Server field declares Vercel delivery.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "vercel"
+    }
+  }
+]

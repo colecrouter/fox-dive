@@ -1,0 +1,14 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Local loopback responses from Express 4.22.3 and 5.3.0 both carried Express by default and omitted it with app.disable(\"x-powered-by\")."
+  },
+  "timing": {
+    "status": "not applicable",
+    "reason": "Resource requests identify asset delivery and cannot establish document delivery."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "A distinctive metric group could help where the banner is stripped. No independent attribution established."
+  }
+}

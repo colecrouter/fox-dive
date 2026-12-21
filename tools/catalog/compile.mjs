@@ -152,7 +152,12 @@ export function compile(entries) {
 				if (probe || runtime) continue;
 				assert(pkg || !(assets || distributions || files), id + " package options require package");
 				if (responseHeader) {
-					const { name, equals } = responseHeader;
+					const { name, equals, allowVersion } = responseHeader;
+					if (allowVersion !== undefined)
+						assert(
+							allowVersion === true && name === "server" && /^[a-z0-9_-]+$/.test(equals),
+							id + " invalid versioned server declaration",
+						);
 					assert(
 						responseFields.includes(name) &&
 							typeof equals === "string" &&
@@ -163,7 +168,12 @@ export function compile(entries) {
 					const sig = JSON.stringify(["responseHeader", name, equals]);
 					assert(!signatures.has(sig), id + " duplicate response header");
 					signatures.set(sig, id);
-					(plan.responseHeaders ??= []).push({ key, name, equals });
+					(plan.responseHeaders ??= []).push({
+						key,
+						name,
+						equals,
+						...(allowVersion && { allowVersion }),
+					});
 					continue;
 				}
 				if (serverTiming) {

@@ -1,0 +1,95 @@
+[
+  {
+    "pattern": "standalone",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "forwarded framework",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx",
+      "x-powered-by": "Express"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "normalized deployment",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": " NGINX ",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "stock release",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx/1.26.3"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "Ubuntu package",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx/1.24.0 (Ubuntu)"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "malformed release",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx/1.2.other"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "similar product",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx-proxy"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "combined values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx, other"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "nginx"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  },
+  {
+    "pattern": "unrelated delivery",
+    "expected": false,
+    "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
+    "responseHeaders": {
+      "server": "Caddy",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
+  }
+]

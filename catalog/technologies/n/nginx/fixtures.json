@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "nginxDeclaration": true
+    },
+    {
+      "nginxDeclaration": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"nginx\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

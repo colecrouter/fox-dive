@@ -5,7 +5,17 @@ export function responseSignals(plan, headers) {
 	for (const check of plan.responseHeaders ?? []) {
 		if (!responseFields.includes(check.name)) continue;
 		const matches = headers.filter((h) => h.name?.toLowerCase() === check.name);
-		if (matches.length === 1 && matches[0].value?.trim().toLowerCase() === check.equals)
+		if (matches.length !== 1 || typeof matches[0].value !== "string") continue;
+		const value = matches[0].value.trim().toLowerCase();
+		// Accept only one product with a numeric release and optional distribution label.
+		if (
+			value === check.equals ||
+			(check.allowVersion &&
+				value.startsWith(check.equals + "/") &&
+				/^\d{1,5}(?:\.\d{1,5}){1,3}(?: \([a-z0-9_-]{1,32}\))?$/.test(
+					value.slice(check.equals.length + 1),
+				))
+		)
 			signals[check.key] = true;
 	}
 	return signals;

@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "expressDeclaration": true
+    },
+    {
+      "expressDeclaration": true,
+      "nginxDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"x-powered-by\" content=\"Express\">",
+    {
+      "nginxDeclaration": true
+    }
+  ]
+}

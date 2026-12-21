@@ -1,0 +1,11 @@
+[
+  {
+    "key": "cloudflareDeclaration",
+    "weight": 3,
+    "reason": "Document Server field declares Cloudflare. Origin hosting is unknown.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "cloudflare"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "key": "expressDeclaration",
+    "weight": 3,
+    "reason": "Document X-Powered-By field declares Express.",
+    "responseHeader": {
+      "name": "x-powered-by",
+      "equals": "express"
+    }
+  }
+]

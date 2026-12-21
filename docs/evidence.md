@@ -129,7 +129,7 @@ Reading a local JSON file parses the entire object in memory, including any embe
 
 ## Selected response fields
 
-A network.json rule may use `"responseHeader": {"name":"x-powered-by","equals":"next.js"}` instead of serverTiming. Only server, x-powered-by and x-nextjs-cache are allowed. Match a single declaration after trimming and case folding. Repeated fields abstain. Header rules cannot be direct confirmations. See [acquisition and privacy](network-evidence.md). Evaluation examples use a responseHeaders object with lower-case keys. The CLI accepts a JSON object with case-insensitive keys up to 16 KiB, for example `{"X-Powered-By":"Next.js"}`. It rejects unrelated fields.
+A network.json rule may use `"responseHeader": {"name":"x-powered-by","equals":"next.js"}` instead of serverTiming. Only server, x-powered-by and x-nextjs-cache are allowed. Match a single declaration after trimming and case folding. Repeated fields abstain. Only a server rule can opt into `"allowVersion": true` to accept a slash followed by two to four numeric components and an optional parenthesized distribution token. For example, nginx/1.24.0 (Ubuntu) contributes the same boolean as nginx. Other rules retain exact matching. Header rules cannot be direct confirmations. See [acquisition and privacy](network-evidence.md). Evaluation examples use a responseHeaders object with lower-case keys. The CLI accepts a JSON object with case-insensitive keys up to 16 KiB, for example `{"X-Powered-By":"Next.js"}`. It rejects unrelated fields.
 
 ## Additional DOM probes
 

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "nginxDeclaration",
+    "weight": 3,
+    "reason": "Document Server field declares nginx, possibly a proxy.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "nginx",
+      "allowVersion": true
+    }
+  }
+]

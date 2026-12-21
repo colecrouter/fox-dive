@@ -1,0 +1,68 @@
+[
+  {
+    "pattern": "standalone",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Express"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  },
+  {
+    "pattern": "behind nginx",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "nginx",
+      "x-powered-by": "Express"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  },
+  {
+    "pattern": "normalized deployment",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": " EXPRESS ",
+      "server": "Vercel"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  },
+  {
+    "pattern": "similar product",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Express-proxy"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  },
+  {
+    "pattern": "combined values",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Express, other"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "server": "Express"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  },
+  {
+    "pattern": "unrelated delivery",
+    "expected": false,
+    "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
+    "responseHeaders": {
+      "server": "Caddy",
+      "x-powered-by": "Next.js"
+    },
+    "source": "Controlled response based on https://expressjs.com/en/advanced/best-practice-security/"
+  }
+]

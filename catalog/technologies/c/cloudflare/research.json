@@ -1,0 +1,14 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Simulated edge-only, Express and Next.js deployments. A layered declaration does not locate the origin. Alternate managed deployments and hidden banners remain unverified."
+  },
+  "timing": {
+    "status": "not applicable",
+    "reason": "Resource requests identify asset delivery and cannot establish document delivery."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "A distinctive metric group could help where the banner is stripped. No independent attribution established."
+  }
+}

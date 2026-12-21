@@ -1,0 +1,11 @@
+{
+  "name": "Express",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://expressjs.com/en/advanced/best-practice-security/",
+  "status": "supported"
+}
