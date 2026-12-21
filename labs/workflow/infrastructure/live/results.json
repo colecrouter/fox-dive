@@ -1,0 +1,351 @@
+{
+  "chromium": "161.0.8219.4",
+  "modes": {
+    "ordinary": {
+      "hits": 2,
+      "misses": [
+        "express-4-hide-0/express",
+        "express-4-hide-1/express",
+        "express-5-hide-0/express",
+        "express-5-hide-1/express",
+        "php-0/php",
+        "php-1/php",
+        "static-portfolio/nginx",
+        "static-app-shell/nginx",
+        "proxy-forward/express",
+        "proxy-forward/nginx",
+        "proxy-strip/express",
+        "proxy-strip/nginx",
+        "proxy-php/nginx",
+        "proxy-php/php",
+        "apache-Prod/apache",
+        "apache-OS/apache",
+        "apache-Major/apache",
+        "caddy-hide-0/caddy",
+        "kestrel-hide-0/asp-net",
+        "caddy-hide-1/caddy",
+        "kestrel-hide-1/asp-net",
+        "django-plain/django"
+      ],
+      "controls": 372,
+      "unexpected": []
+    },
+    "reload": {
+      "hits": 17,
+      "misses": [
+        "express-4-hide-1/express",
+        "express-5-hide-1/express",
+        "php-0/php",
+        "proxy-strip/express",
+        "caddy-hide-1/caddy",
+        "kestrel-hide-1/asp-net",
+        "django-plain/django"
+      ],
+      "controls": 372,
+      "unexpected": []
+    }
+  },
+  "rows": [
+    {
+      "name": "node",
+      "status": 200,
+      "expected": [],
+      "ordinary": [],
+      "reload": []
+    },
+    {
+      "name": "express-4-hide-0",
+      "status": 200,
+      "expected": [
+        "express"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "express",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "express-4-hide-1",
+      "status": 200,
+      "expected": [
+        "express"
+      ],
+      "ordinary": [],
+      "reload": []
+    },
+    {
+      "name": "express-5-hide-0",
+      "status": 200,
+      "expected": [
+        "express"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "express",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "express-5-hide-1",
+      "status": 200,
+      "expected": [
+        "express"
+      ],
+      "ordinary": [],
+      "reload": []
+    },
+    {
+      "name": "php-0",
+      "status": 200,
+      "expected": [
+        "php"
+      ],
+      "ordinary": [],
+      "reload": []
+    },
+    {
+      "name": "php-1",
+      "status": 200,
+      "expected": [
+        "php"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "php",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "static-portfolio",
+      "status": 200,
+      "expected": [
+        "nginx"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "nginx",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "static-app-shell",
+      "status": 200,
+      "expected": [
+        "nginx"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "nginx",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "proxy-forward",
+      "status": 200,
+      "expected": [
+        "nginx",
+        "express"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "express",
+          "Probable"
+        ],
+        [
+          "nginx",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "proxy-strip",
+      "status": 200,
+      "expected": [
+        "nginx",
+        "express"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "nginx",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "proxy-php",
+      "status": 200,
+      "expected": [
+        "nginx",
+        "php"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "nginx",
+          "Probable"
+        ],
+        [
+          "php",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "failed-navigation",
+      "status": 404,
+      "expected": [
+        "nginx"
+      ],
+      "ordinary": [],
+      "reload": null
+    },
+    {
+      "name": "apache-Prod",
+      "status": 200,
+      "expected": [
+        "apache"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "apache",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "apache-OS",
+      "status": 200,
+      "expected": [
+        "apache"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "apache",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "apache-Major",
+      "status": 200,
+      "expected": [
+        "apache"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "apache",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "caddy-hide-0",
+      "status": 200,
+      "expected": [
+        "caddy"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "caddy",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "kestrel-hide-0",
+      "status": 200,
+      "expected": [
+        "asp-net"
+      ],
+      "ordinary": [],
+      "reload": [
+        [
+          "asp-net",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "caddy-hide-1",
+      "status": 200,
+      "expected": [
+        "caddy"
+      ],
+      "ordinary": [],
+      "reload": []
+    },
+    {
+      "name": "kestrel-hide-1",
+      "status": 200,
+      "expected": [
+        "asp-net"
+      ],
+      "ordinary": [],
+      "reload": []
+    },
+    {
+      "name": "django-admin",
+      "status": 200,
+      "expected": [
+        "django"
+      ],
+      "ordinary": [
+        [
+          "django",
+          "Probable"
+        ]
+      ],
+      "reload": [
+        [
+          "django",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "django-form",
+      "status": 200,
+      "expected": [
+        "django"
+      ],
+      "ordinary": [
+        [
+          "django",
+          "Probable"
+        ]
+      ],
+      "reload": [
+        [
+          "django",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "name": "django-plain",
+      "status": 200,
+      "expected": [
+        "django"
+      ],
+      "ordinary": [],
+      "reload": []
+    }
+  ]
+}
