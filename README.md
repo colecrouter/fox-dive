@@ -4,7 +4,7 @@ Fox Dive detects technologies using page evidence and JavaScript fingerprints. T
 
 ## Build
 
-Use Node 24 with npm, Rust stable with Cargo and rustfmt, and the zip command. Vite+ is locked in the root npm workspace. A global install is unnecessary. Run from the repository root.
+Use Node 26.8 or newer with npm and Rust stable with Cargo and rustfmt. With nvm, run `nvm install` in the repository root. Packaging uses the experimental ZIP API in `node:zlib`, so an experimental warning is expected. Vite+ is locked in the root npm workspace. A global install is unnecessary. Run from the repository root.
 
 ```sh
 rustup target add wasm32-unknown-unknown

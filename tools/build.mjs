@@ -2,6 +2,7 @@ import { build } from "vite-plus";
 import { execFileSync } from "node:child_process";
 import {
 	readFileSync,
+	readdirSync,
 	writeFileSync,
 	copyFileSync,
 	mkdirSync,
@@ -9,7 +10,8 @@ import {
 	rmSync,
 	cpSync,
 } from "node:fs";
-import { join, resolve } from "node:path";
+import { createZipArchiveSync, ZipEntry } from "node:zlib";
+import { join, resolve, relative, sep } from "node:path";
 const run = (cmd, args, options = {}) => execFileSync(cmd, args, { stdio: "inherit", ...options });
 run("npm", ["run", "validate"]);
 const target = "wasm32-unknown-unknown";
@@ -103,5 +105,10 @@ for (const [out, db, zip] of [
 ]) {
 	copyFileSync(assets + "/" + db + ".bin", out + "/db.bin");
 	rmSync("dist/" + zip, { force: true });
-	run("zip", ["-q", "-9", "-r", "../" + zip, "."], { cwd: out });
+	const entries = readdirSync(out, { recursive: true, withFileTypes: true })
+		.filter((file) => file.isFile())
+		.map((file) => relative(out, join(file.parentPath, file.name)).split(sep).join("/"))
+		.sort()
+		.map((name) => ZipEntry.createSync(name, readFileSync(join(out, name))));
+	writeFileSync("dist/" + zip, Buffer.concat([...createZipArchiveSync(entries)]));
 }

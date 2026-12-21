@@ -24,7 +24,7 @@ Each export is exercised in a separate bundle for collision checks. Adding `"fro
 
 ## Inspect and reproduce
 
-Run from the project root with Node 24 after the normal root install. Use fresh output directories. An existing output directory is rejected to protect reviewed assets.
+Run from the project root with Node 26.8 or newer after the normal root install. Use fresh output directories. An existing output directory is rejected to protect reviewed assets.
 
 ```sh
 npm run fingerprints -- inspect rxjs

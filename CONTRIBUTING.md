@@ -1,6 +1,6 @@
 # Contributing to Fox Dive
 
-The [build instructions](README.md#build) cover prerequisites. For page rules only, Node 24 and `npm ci` at the root suffice. See the [architecture](docs/architecture.md) for ownership and the [catalog reference](catalog/README.md) for file formats.
+The [build instructions](README.md#build) cover prerequisites. For page rules only, Node 26.8 or newer and `npm ci` at the root suffice. See the [architecture](docs/architecture.md) for ownership and the [catalog reference](catalog/README.md) for file formats.
 
 ## Catalog changes
 
