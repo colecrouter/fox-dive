@@ -1,8 +1,13 @@
 {
   "positive": [
-    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css\">"
+    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css\">",
+    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter\">",
+    "<link rel=\"stylesheet\" href=\"//fonts.googleapis.com/css?family=Roboto\">"
   ],
   "negative": [
-    "<script src=\"https://fonts.googleapis.com.invalid/a\"></script>"
+    "<script src=\"https://fonts.googleapis.com.invalid/a\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com.example/css2?family=Inter\">",
+    "<img src=\"https://fonts.googleapis.com/css2?family=Inter\">",
+    "<a href=\"https://fonts.googleapis.com/css2?family=Inter\">Link</a>"
   ]
 }

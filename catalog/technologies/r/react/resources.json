@@ -1,0 +1,19 @@
+[
+  {
+    "key": "reactBrowserBuild",
+    "package": "react",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "umd/react.development.js",
+      "umd/react.production.min.js"
+    ],
+    "weight": 3,
+    "reason": "Recognized react browser distribution script."
+  }
+]

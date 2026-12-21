@@ -1,0 +1,18 @@
+[
+  {
+    "package": "antd",
+    "entry": "import React from \"react\";import {createRoot} from \"react-dom/client\";import {Button} from \"antd\";createRoot(root).render(React.createElement(Button,{type:\"text\"},\"Send\"))",
+    "ready": ".ant-btn-text",
+    "html": "",
+    "pattern": "mounted Button",
+    "expected": true
+  },
+  {
+    "package": "react-dom",
+    "entry": "import React from \"react\";import {createRoot} from \"react-dom/client\";createRoot(root).render(React.createElement(\"button\",null,\"Blue\"))",
+    "ready": "button",
+    "html": "",
+    "pattern": "plain React",
+    "expected": false
+  }
+]

@@ -14,25 +14,9 @@
     }
   },
   {
-    "key": "solidDelegation",
-    "weight": 1,
-    "reason": "DOM Expressions delegation registry.",
-    "runtime": {
-      "element": [
-        "$$click",
-        "$$input",
-        "$$keydown",
-        "$$mousedown",
-        "$$pointerdown",
-        "$$touchstart"
-      ],
-      "requiresDocument": "_$DX_DELEGATE"
-    }
-  },
-  {
     "key": "solidHandler",
-    "weight": 2,
-    "reason": "Delegated event binding on a rendered element.",
+    "weight": 3,
+    "reason": "Delegated event binding paired with the DOM Expressions registry.",
     "runtime": {
       "element": [
         "$$click",

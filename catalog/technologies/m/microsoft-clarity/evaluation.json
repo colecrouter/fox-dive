@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed asset",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.clarity.ms/tag/example1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.clarity.ms/tag/example1",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling host",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.clarity.ms.invalid/tag/example1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query imitation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.clarity.ms/other?ref=/tag/example1",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

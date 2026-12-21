@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "removed loader",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com/vue@3.5.48/dist/vue.runtime.global.prod.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "download only",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "hostname boundary",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/vue@3.5.48/dist/vue.runtime.global.prod.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

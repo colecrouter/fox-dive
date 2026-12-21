@@ -1,10 +1,15 @@
 {
   "positive": [
-    "<script src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\"></script>"
+    "<script src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\"></script>",
+    "<script defer src=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\"></script>",
+    "<script defer src=\"//cdn.mxpnl.com/libs/mixpanel-2-latest.js\"></script>"
   ],
   "negative": [
     "<script src=\"https://cdn.mxpnl.com.invalid/libs/mixpanel-2-latest.min.js\"></script>",
     "<script src=\"https://cdn.mxpnl.com/other.js?path=/libs/mixpanel-2-latest.min.js\"></script>",
-    "<link rel=\"preload\" href=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\">"
+    "<link rel=\"preload\" href=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\">",
+    "<script defer src=\"https://cdn.mxpnl.com.example/libs/mixpanel-2.49.0.min.js\"></script>",
+    "<img src=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\">",
+    "<a href=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\">Link</a>"
   ]
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "jqueryBrowserBuild",
+    "package": "jquery",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/jquery.js",
+      "dist/jquery.min.js",
+      "dist/jquery.slim.min.js"
+    ],
+    "weight": 3,
+    "reason": "Recognized jquery browser distribution script."
+  }
+]

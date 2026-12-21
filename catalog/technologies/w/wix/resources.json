@@ -1,0 +1,23 @@
+[
+  {
+    "key": "wixThunderboltScript",
+    "hosts": [
+      "static.parastorage.com"
+    ],
+    "prefix": "/services/wix-thunderbolt/dist/",
+    "tag": "script",
+    "weight": 3,
+    "reason": "Wix Thunderbolt distribution script reference."
+  },
+  {
+    "key": "wixThunderboltRequest",
+    "hosts": [
+      "static.parastorage.com"
+    ],
+    "prefix": "/services/wix-thunderbolt/dist/",
+    "tag": "request",
+    "weight": 3,
+    "reason": "Wix Thunderbolt distribution script request.",
+    "initiator": "script"
+  }
+]

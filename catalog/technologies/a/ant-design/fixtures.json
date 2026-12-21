@@ -1,10 +1,15 @@
 {
   "positive": [
     "<button class=\"ant-btn ant-btn-primary\">",
-    "<div class=\"ant-app\"><div class=\"ant-row\">"
+    "<div class=\"ant-app\"><div class=\"ant-row\">",
+    "<button class=\"ant-btn ant-btn-text\"><span>Save</span></button>",
+    "<ul class=\"ant-menu ant-menu-root\"><li class=\"ant-menu-item\" role=\"menuitem\"></li></ul>"
   ],
   "negative": [
     "<div class=\"ant-row\">",
-    "<button class=\"ant-btn\">"
+    "<button class=\"ant-btn\">",
+    "<button class=\"ant-btn-text\"><span>Save</span></button>",
+    "<main class=\"card button navbar\">Demo</main>",
+    "<ul class=\"ant-menu\"><li class=\"ant-menu-item\"></li></ul>"
   ]
 }

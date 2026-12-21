@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed asset",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.usefathom.com/script.js?site=demo",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.usefathom.com/script.js?site=demo",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling host",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.usefathom.com.invalid/script.js?site=demo",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query imitation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.usefathom.com/other?ref=/script.js?site=demo",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

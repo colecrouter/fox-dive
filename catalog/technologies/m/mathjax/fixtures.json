@@ -1,10 +1,14 @@
 {
   "positive": [
     "<mjx-container jax=\"CHTML\"><mjx-math></mjx-math></mjx-container>",
-    "<mjx-container jax=\"SVG\"><svg></svg></mjx-container>"
+    "<mjx-container jax=\"SVG\"><svg></svg></mjx-container>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\"></script>",
+    "<script src=\"https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js\"></script>"
   ],
   "negative": [
     "<mjx-container jax=\"CHTML\"><svg></svg></mjx-container>",
-    "<p>MathJax</p>"
+    "<p>MathJax</p>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/mathjax-other@4/tex-mml-chtml.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\">"
   ]
 }

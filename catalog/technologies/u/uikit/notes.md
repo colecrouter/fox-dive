@@ -7,3 +7,9 @@ The docs use uk-navbar-container with uk-navbar-left. A bare UK-prefixed class i
 Icon candidate from the publisher's HTML is [here](https://getuikit.com/images/favicon.png). No asset copied or rights assumed.
 
 Follow-up from [local Chromium cases](../../../../labs/pilot/cases.mjs) using uikit 3.25.33. UIkit alert directive and initialized class on the same element. This pattern contributes probable evidence only.
+
+## Phase 4.6, 2026-12-21
+
+Started 20:09 UTC. Fixed 4/5 positives and 0/6 control matches. UIkit 3.25.33 navbar and data-prefixed sticky directives. Reject sticky alone or an arbitrary navbar. https://getuikit.com/docs/navbar Compare component markup against shared framework behavior. No stylesheet alone establishes a mount.
+
+One iteration. On fixed inputs, 5/5 positives and 0/6 controls matched. On added inputs, 2/2 positives and 0/3 controls matched. No secondary matches. After initialization in browser.json, runtime changes by case were programmatic sticky navbar (0), unrelated navbar (0). The rendered markup distinguishes the controls. No new runtime probe emerged.

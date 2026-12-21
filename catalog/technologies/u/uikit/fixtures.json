@@ -2,12 +2,15 @@
   "positive": [
     "<button class=\"uk-button uk-button-default\">",
     "<nav uk-navbar>",
-    "<div class=\"uk-alert\" uk-alert>"
+    "<div class=\"uk-alert\" uk-alert>",
+    "<nav class=\"uk-navbar-container\" data-uk-sticky></nav>"
   ],
   "negative": [
     "<article class=\"uk-container\">",
     "<button class=\"uk-button\">",
     "<div class=\"uk-alert\">",
-    "<div uk-alert></div><div class=\"uk-alert\">"
+    "<div uk-alert></div><div class=\"uk-alert\">",
+    "<nav uk-sticky></nav>",
+    "<main class=\"card button navbar\">Demo</main>"
   ]
 }

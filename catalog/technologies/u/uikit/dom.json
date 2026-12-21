@@ -16,5 +16,11 @@
     "selector": ".uk-alert[uk-alert],.uk-alert[data-uk-alert]",
     "weight": 3,
     "reason": "UIkit alert directive and initialized class on the same element."
+  },
+  {
+    "key": "uikitStickyNav",
+    "selector": ".uk-navbar-container[uk-sticky],.uk-navbar-container[data-uk-sticky]",
+    "weight": 3,
+    "reason": "UIkit navbar with sticky behavior."
   }
 ]

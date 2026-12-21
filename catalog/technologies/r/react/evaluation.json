@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "removed loader",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com/react@18.3.1/umd/react.production.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "download only",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.development.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "hostname boundary",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/react@18.3.1/umd/react.production.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

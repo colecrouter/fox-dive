@@ -1,9 +1,13 @@
 {
   "positive": [
-    "<meta name=\"Generator\" content=\"Wix.com Website Builder\">"
+    "<meta name=\"Generator\" content=\"Wix.com Website Builder\">",
+    "<script src=\"https://static.parastorage.com/services/wix-thunderbolt/dist/main.abc.bundle.min.js\"></script>",
+    "<script defer src=\"//static.parastorage.com/services/wix-thunderbolt/dist/webpack-runtime.js\"></script>"
   ],
   "negative": [
     "<meta name=\"description\" content=\"Wix.com Website Builder\">",
-    "<meta name=\"generator\" content=\"Wix.com Website BuilderLike\">"
+    "<meta name=\"generator\" content=\"Wix.com Website BuilderLike\">",
+    "<script src=\"https://static.parastorage.com/services/wix-thunderbolt/dist-copy/main.js\"></script>",
+    "<script src=\"https://static.parastorage.com/services/other/main.js\"></script>"
   ]
 }

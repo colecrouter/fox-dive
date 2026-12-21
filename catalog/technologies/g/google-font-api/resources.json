@@ -8,5 +8,16 @@
     "weight": 3,
     "direct": true,
     "reason": "Google Fonts stylesheet."
+  },
+  {
+    "key": "fontsTiming",
+    "hosts": [
+      "fonts.googleapis.com"
+    ],
+    "tag": "request",
+    "weight": 3,
+    "reason": "Observed link request to the Google Font API distribution endpoint.",
+    "initiator": "link",
+    "path": "/css2"
   }
 ]

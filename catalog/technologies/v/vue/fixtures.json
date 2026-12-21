@@ -1,8 +1,13 @@
 {
   "positive": [
-    "<main data-v-app>"
+    "<main data-v-app>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js\"></script>",
+    "<script defer src=\"https://unpkg.com/vue@3.5.48/dist/vue.runtime.global.prod.js\"></script>"
   ],
   "negative": [
-    "<main>Vue</main>"
+    "<main>Vue</main>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/vue-other@2.7.16/dist/vue.min.js\"></script>",
+    "<script src=\"https://unpkg.com/vue@3.5.48/README.md\"></script>",
+    "<link rel=\"preload\" href=\"https://unpkg.com/vue@3.5.48/dist/vue.runtime.global.prod.js\">"
   ]
 }

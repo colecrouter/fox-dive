@@ -1,0 +1,18 @@
+[
+  {
+    "key": "distributionmapboxgljs",
+    "package": "mapbox-gl",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/mapbox-gl.js"
+    ],
+    "weight": 3,
+    "reason": "Named mapbox-gl distribution script on a package CDN."
+  }
+]

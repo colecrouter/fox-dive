@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "removed Thunderbolt script",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://static.parastorage.com/services/wix-thunderbolt/dist/main.abc.bundle.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "theme alone",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://static.parastorage.com/services/wix-thunderbolt/dist/style.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

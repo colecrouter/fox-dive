@@ -9,5 +9,16 @@
     "weight": 3,
     "direct": true,
     "reason": "PayPal SDK script."
+  },
+  {
+    "key": "paypalTiming",
+    "hosts": [
+      "www.paypal.com"
+    ],
+    "tag": "request",
+    "path": "/sdk/js",
+    "weight": 3,
+    "reason": "Observed script request to the PayPal distribution endpoint.",
+    "initiator": "script"
   }
 ]

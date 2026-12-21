@@ -1,0 +1,18 @@
+[
+  {
+    "package": "@mui/material",
+    "entry": "import React from \"react\";import {createRoot} from \"react-dom/client\";import {Chip} from \"@mui/material\";createRoot(root).render(React.createElement(Chip,{label:\"Blue\",variant:\"outlined\"}))",
+    "ready": ".MuiChip-label",
+    "html": "",
+    "pattern": "mounted Chip",
+    "expected": true
+  },
+  {
+    "package": "react-dom",
+    "entry": "import React from \"react\";import {createRoot} from \"react-dom/client\";createRoot(root).render(React.createElement(\"button\",null,\"Blue\"))",
+    "ready": "button",
+    "html": "",
+    "pattern": "plain React",
+    "expected": false
+  }
+]

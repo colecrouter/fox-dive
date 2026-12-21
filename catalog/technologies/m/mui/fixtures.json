@@ -1,10 +1,13 @@
 {
   "positive": [
     "<button class=\"MuiButtonBase-root css-13\">",
-    "<p class=\"MuiTypography-root\">"
+    "<p class=\"MuiTypography-root\">",
+    "<span class=\"MuiChip-root\"><span class=\"MuiChip-label\">A</span></span>"
   ],
   "negative": [
     "<div class=\"MuiBox-root\">",
-    "<button class=\"MuiButtonBase-root-example\">"
+    "<button class=\"MuiButtonBase-root-example\">",
+    "<div class=\"MuiChip-root\"></div><span class=\"MuiChip-label\"></span>",
+    "<main class=\"card button navbar\">Demo</main>"
   ]
 }

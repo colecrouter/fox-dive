@@ -1,0 +1,6 @@
+{
+  "timing": {
+    "status": "untested",
+    "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
+  }
+}

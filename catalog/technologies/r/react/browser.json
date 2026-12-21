@@ -1,0 +1,18 @@
+[
+  {
+    "package": "react-dom",
+    "entry": "import React from \"react\";import {createRoot} from \"react-dom/client\";createRoot(root).render(React.createElement(\"article\",null,\"Ready\"))",
+    "ready": "article",
+    "html": "",
+    "pattern": "mounted React",
+    "expected": true
+  },
+  {
+    "package": "@vue/runtime-dom",
+    "entry": "import {createApp,h} from 'vue';createApp({render:()=>h('article','Ready')}).mount(root)",
+    "ready": "article",
+    "html": "",
+    "pattern": "Vue mount",
+    "expected": false
+  }
+]

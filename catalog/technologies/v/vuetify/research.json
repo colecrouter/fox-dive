@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "After initialization in browser.json, runtime changes by case were standalone title card (10), plain Vue card (10). Vue accounts for the shared changes. Use card markup."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Standalone styles could identify pages without the tested component markup. Theme reuse needs controls."
+  }
+}

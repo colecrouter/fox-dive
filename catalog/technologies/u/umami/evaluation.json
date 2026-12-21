@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed asset",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cloud.umami.is/script.js?v=2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cloud.umami.is/script.js?v=2",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling host",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cloud.umami.is.invalid/script.js?v=2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query imitation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cloud.umami.is/other?ref=/script.js?v=2",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

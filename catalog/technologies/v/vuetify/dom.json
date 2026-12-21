@@ -11,5 +11,11 @@
     "selector": ".v-btn .v-btn__content,.v-card .v-card__text,.v-field .v-field__input",
     "weight": 3,
     "reason": "Vuetify component structure."
+  },
+  {
+    "key": "vuetifyCard",
+    "selector": ".v-card > .v-card__underlay,.v-card > .v-card-item .v-card-item__content",
+    "weight": 3,
+    "reason": "Vuetify card with an internal layer or item slot."
   }
 ]

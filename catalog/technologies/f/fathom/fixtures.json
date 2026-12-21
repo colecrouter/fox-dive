@@ -1,10 +1,15 @@
 {
   "positive": [
-    "<script src=\"https://cdn.usefathom.com/script.js\"></script>"
+    "<script src=\"https://cdn.usefathom.com/script.js\"></script>",
+    "<script defer src=\"https://cdn.usefathom.com/script.js?site=demo\"></script>",
+    "<script defer src=\"//cdn.usefathom.com/script.js?cache=1\"></script>"
   ],
   "negative": [
     "<script src=\"https://cdn.usefathom.com.invalid/script.js\"></script>",
     "<script src=\"https://cdn.usefathom.com/other.js?path=/script.js\"></script>",
-    "<link rel=\"preload\" href=\"https://cdn.usefathom.com/script.js\">"
+    "<link rel=\"preload\" href=\"https://cdn.usefathom.com/script.js\">",
+    "<script defer src=\"https://cdn.usefathom.com.example/script.js?site=demo\"></script>",
+    "<img src=\"https://cdn.usefathom.com/script.js?site=demo\">",
+    "<a href=\"https://cdn.usefathom.com/script.js?site=demo\">Link</a>"
   ]
 }

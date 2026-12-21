@@ -1,0 +1,6 @@
+{
+  "timing": {
+    "status": "investigated",
+    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "key": "distributionmathjax",
+    "package": "mathjax",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "tex-mml-chtml.js",
+      "tex-chtml.js",
+      "tex-svg.js",
+      "es5/tex-mml-chtml.js",
+      "es5/tex-chtml.js",
+      "es5/tex-svg.js"
+    ],
+    "weight": 3,
+    "reason": "Named mathjax distribution script on a package CDN."
+  }
+]

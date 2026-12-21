@@ -1,9 +1,13 @@
 {
   "positive": [
-    "<meta name=\"generator\" content=\"Gatsby 4.24.6\">"
+    "<meta name=\"generator\" content=\"Gatsby 4.24.6\">",
+    "<div id=\"___gatsby\"><div id=\"gatsby-focus-wrapper\" tabindex=\"-1\"></div></div>",
+    "<script id=\"gatsby-script-loader\">window.pagePath=\"/docs\"; window.___webpackCompilationHash=\"example\"</script>"
   ],
   "negative": [
     "<meta name=\"generator\" content=\"Gatsbyish 3\"><meta name=\"description\" content=\"Gatsby 4.24.6\">",
-    "<p>Gatsby</p>"
+    "<p>Gatsby</p>",
+    "<div id=\"___gatsby\"></div><div id=\"gatsby-focus-wrapper\"></div>",
+    "<script id=\"gatsby-script-loader\">window.pagePath=\"/\"</script>"
   ]
 }

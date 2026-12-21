@@ -1,0 +1,26 @@
+[
+  {
+    "package": "@vue/runtime-dom",
+    "entry": "import {createApp,h} from 'vue';createApp({render:()=>h('article','Ready')}).mount(root)",
+    "ready": "article",
+    "html": "",
+    "pattern": "Vue 3 mount",
+    "expected": true
+  },
+  {
+    "package": "vue2",
+    "entry": "import Vue from 'vue2';new Vue({render:h=>h('article','Ready')}).$mount(root)",
+    "ready": "article",
+    "html": "",
+    "pattern": "Vue 2 mount",
+    "expected": true
+  },
+  {
+    "package": "react-dom",
+    "entry": "import React from \"react\";import {createRoot} from \"react-dom/client\";createRoot(root).render(React.createElement(\"article\",null,\"Ready\"))",
+    "ready": "article",
+    "html": "",
+    "pattern": "React mount",
+    "expected": false
+  }
+]

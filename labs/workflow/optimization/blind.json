@@ -1,0 +1,426 @@
+[
+  {
+    "id": "ant-design",
+    "pattern": "ant-design-primary-action",
+    "expected": true,
+    "html": "<button class=\"ant-btn css-testonly ant-btn-primary ant-btn-lg\"><span>Reserve</span></button>",
+    "source": "https://github.com/ant-design/ant-design/discussions/43068",
+    "rationale": "Rendered large primary button with generated style class."
+  },
+  {
+    "id": "ant-design",
+    "pattern": "ant-design-legacy-styles",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/antd@4.24.16/dist/antd.min.css\">",
+    "source": "https://www.npmjs.com/package/antd/v/4.24.16",
+    "rationale": "Version 4 ships standalone component styles."
+  },
+  {
+    "id": "ant-design",
+    "pattern": "ant-design-icons-only",
+    "expected": false,
+    "html": "<span role=\"img\" class=\"anticon anticon-home\"><svg></svg></span>",
+    "source": "https://www.npmjs.com/package/@ant-design/icons",
+    "rationale": "The icon library can be used separately."
+  },
+  {
+    "id": "ant-design",
+    "pattern": "ant-design-ant-colony",
+    "expected": false,
+    "html": "<section class=\"ant-card\"><h2>Worker ants</h2><button class=\"ant-action\">Feed</button></section>",
+    "source": "https://ant.design/components/button/",
+    "rationale": "Insect game uses a coincidental card class."
+  },
+  {
+    "id": "mui",
+    "pattern": "mui-contained-action",
+    "expected": true,
+    "html": "<button class=\"MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium css-sample\">Order</button>",
+    "source": "https://mui.com/material-ui/api/button/",
+    "rationale": "Material UI button composes ButtonBase and variant classes."
+  },
+  {
+    "id": "mui",
+    "pattern": "mui-legacy-ripple",
+    "expected": true,
+    "html": "<button class=\"MuiButtonBase-root MuiIconButton-root\"><span class=\"MuiIconButton-label\">X</span><span class=\"MuiTouchRipple-root\"></span></button>",
+    "source": "https://v4.mui.com/api/icon-button/",
+    "rationale": "Older Material UI icon button retains the label wrapper."
+  },
+  {
+    "id": "mui",
+    "pattern": "mui-materialize",
+    "expected": false,
+    "html": "<button class=\"btn waves-effect waves-light\"><i class=\"material-icons\">send</i></button>",
+    "source": "https://mui.com/material-ui/api/button/",
+    "rationale": "Material design and icon fonts also occur in Materialize."
+  },
+  {
+    "id": "mui",
+    "pattern": "mui-mui-css",
+    "expected": false,
+    "html": "<button class=\"mui-btn mui-btn--primary\">Retry</button>",
+    "source": "https://www.muicss.com/docs/v1/css-js/buttons",
+    "rationale": "The separate MUICSS framework uses lowercase classes."
+  },
+  {
+    "id": "vuetify",
+    "pattern": "vuetify-elevated-action",
+    "expected": true,
+    "html": "<button class=\"v-btn v-theme--light v-btn--variant-elevated\"><span class=\"v-btn__overlay\"></span><span class=\"v-btn__content\">Send</span></button>",
+    "source": "https://github.com/vuetifyjs/vuetify/blob/master/packages/vuetify/src/components/VBtn/VBtn.sass",
+    "rationale": "Vuetify button with nested overlay and content."
+  },
+  {
+    "id": "vuetify",
+    "pattern": "vuetify-dark-shell",
+    "expected": true,
+    "html": "<div data-app=\"true\" class=\"v-application v-application--is-ltr theme--dark\"><div class=\"v-application--wrap\"><main class=\"v-main\">News</main></div></div>",
+    "source": "https://v2.vuetifyjs.com/en/components/application/",
+    "rationale": "Version 2 uses the application wrapper and inherited theme."
+  },
+  {
+    "id": "vuetify",
+    "pattern": "vuetify-vue-template",
+    "expected": false,
+    "html": "<div id=\"app\" data-v-00000000><button v-on:click=\"send\" class=\"v-button\">Send</button></div>",
+    "source": "https://vuetifyjs.com/en/components/buttons/",
+    "rationale": "Vue directives and scoped styles do not identify a UI kit."
+  },
+  {
+    "id": "vuetify",
+    "pattern": "vuetify-video-button",
+    "expected": false,
+    "html": "<button class=\"v-btn v-play\"><i class=\"mdi mdi-play\"></i></button>",
+    "source": "https://vuetifyjs.com/en/components/buttons/",
+    "rationale": "A short video class and standalone icon font can overlap."
+  },
+  {
+    "id": "uikit",
+    "pattern": "uikit-dropdown",
+    "expected": true,
+    "html": "<button class=\"uk-button uk-button-default\">Choose</button><div uk-dropdown><ul class=\"uk-nav uk-dropdown-nav\"><li>Gold</li></ul></div>",
+    "source": "https://getuikit.com/docs/dropdown",
+    "rationale": "Declarative dropdown and nav component classes."
+  },
+  {
+    "id": "uikit",
+    "pattern": "uikit-cdn-core",
+    "expected": true,
+    "html": "<main>Gallery</main>",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/uikit@3.20.0/dist/js/uikit.min.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "https://getuikit.com/docs/installation",
+    "rationale": "Core distribution loaded dynamically."
+  },
+  {
+    "id": "uikit",
+    "pattern": "uikit-regional-nav",
+    "expected": false,
+    "html": "<nav class=\"uk-nav\"><a class=\"uk-link\" href=\"/uk/\">United Kingdom</a></nav>",
+    "source": "https://getuikit.com/docs/installation",
+    "rationale": "Country selector uses region prefixes."
+  },
+  {
+    "id": "uikit",
+    "pattern": "uikit-apple-api",
+    "expected": false,
+    "html": "<a href=\"https://developer.apple.com/documentation/uikit\">UIKit reference</a>",
+    "source": "https://getuikit.com/docs/installation",
+    "rationale": "Apple framework documentation link."
+  },
+  {
+    "id": "gatsby",
+    "pattern": "gatsby-focus-shell",
+    "expected": true,
+    "html": "<div id=\"___gatsby\"><div tabindex=\"-1\" id=\"gatsby-focus-wrapper\"><article>Dispatches</article></div></div>",
+    "source": "https://github.com/gatsbyjs/gatsby/discussions/35180",
+    "rationale": "Hydrated Gatsby root and navigation focus wrapper."
+  },
+  {
+    "id": "gatsby",
+    "pattern": "gatsby-route-data",
+    "expected": true,
+    "html": "<article>Local news</article>",
+    "requests": [
+      {
+        "name": "https://news.example/page-data/app-data.json",
+        "initiatorType": "fetch"
+      },
+      {
+        "name": "https://news.example/page-data/local/page-data.json",
+        "initiatorType": "fetch"
+      }
+    ],
+    "source": "https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/caching/",
+    "rationale": "Client navigation retrieves build and route metadata."
+  },
+  {
+    "id": "gatsby",
+    "pattern": "gatsby-literary-title",
+    "expected": false,
+    "html": "<article id=\"gatsby\"><h1>The Great Gatsby</h1><img src=\"/gatsby.jpg\"></article>",
+    "source": "https://www.gatsbyjs.com/docs/production-app/",
+    "rationale": "Book review uses literary names."
+  },
+  {
+    "id": "gatsby",
+    "pattern": "gatsby-generic-static",
+    "expected": false,
+    "html": "<main>About</main>",
+    "requests": [
+      {
+        "name": "https://site.example/api/page-data.json",
+        "initiatorType": "fetch"
+      }
+    ],
+    "source": "https://www.gatsbyjs.com/docs/how-to/previews-deploys-hosting/caching/",
+    "rationale": "A static app fetches a generic data file."
+  },
+  {
+    "id": "webflow",
+    "pattern": "webflow-export-attributes",
+    "expected": true,
+    "html": "<html data-wf-site=\"000000000000000000000001\" data-wf-page=\"000000000000000000000002\"><body><div class=\"w-container\">About</div></body></html>",
+    "source": "https://discourse.webflow.com/t/data-wf-page-data-wfe-site-attributes/43700",
+    "rationale": "Exported project and page attributes."
+  },
+  {
+    "id": "webflow",
+    "pattern": "webflow-local-export",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"/css/folio.webflow.css\"><script src=\"/js/webflow.js\"></script>",
+    "source": "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export",
+    "rationale": "Self-hosted project styles and interactions."
+  },
+  {
+    "id": "webflow",
+    "pattern": "webflow-width-utilities",
+    "expected": false,
+    "html": "<div class=\"w-full w-container\"><a class=\"w-button\">More</a></div>",
+    "source": "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export",
+    "rationale": "Generic width and widget classes."
+  },
+  {
+    "id": "webflow",
+    "pattern": "webflow-portfolio-link",
+    "expected": false,
+    "html": "<a href=\"https://sample.webflow.io/\">Open preview</a>",
+    "source": "https://help.webflow.com/hc/en-us/articles/33961386739347-Code-export",
+    "rationale": "Outgoing link to another site."
+  },
+  {
+    "id": "wix",
+    "pattern": "wix-builder-meta",
+    "expected": true,
+    "html": "<meta name=\"generator\" content=\"Wix.com Website Builder\"><div id=\"SITE_CONTAINER\">Portfolio</div>",
+    "source": "https://whogetsmydata.com/website/wix.com",
+    "rationale": "Wix builder declaration and site container."
+  },
+  {
+    "id": "wix",
+    "pattern": "wix-thunderbolt",
+    "expected": true,
+    "html": "<div id=\"SITE_CONTAINER\"><main id=\"PAGES_CONTAINER\">Schedule</main></div>",
+    "requests": [
+      {
+        "name": "https://static.parastorage.com/services/wix-thunderbolt/dist/main.00000000.bundle.min.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "https://whogetsmydata.com/website/wix.com",
+    "rationale": "Viewer shell and Wix Thunderbolt bundle."
+  },
+  {
+    "id": "wix",
+    "pattern": "wix-syndicated-photo",
+    "expected": false,
+    "html": "<img src=\"https://static.wixstatic.com/media/000000_sample.jpg\" alt=\"Syndicated photo\">",
+    "source": "https://whogetsmydata.com/website/wix.com",
+    "rationale": "Hotlinked photo on an independent site."
+  },
+  {
+    "id": "wix",
+    "pattern": "wix-shared-polyfill",
+    "expected": false,
+    "html": "<script src=\"https://static.parastorage.com/unpkg/@formatjs/intl-segmenter@11.7.10/polyfill.iife.js\"></script>",
+    "source": "https://whogetsmydata.com/website/wix.com",
+    "rationale": "Generic polyfill on shared infrastructure."
+  },
+  {
+    "id": "mathjax",
+    "pattern": "mathjax-combined-loader",
+    "expected": true,
+    "html": "<script defer src=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\"></script>",
+    "source": "https://docs.mathjax.org/en/latest/web/start.html",
+    "rationale": "Version 4 combined TeX and MathML loader."
+  },
+  {
+    "id": "mathjax",
+    "pattern": "mathjax-svg-output",
+    "expected": true,
+    "html": "<mjx-container class=\"MathJax\" jax=\"SVG\"><svg role=\"img\"><g data-mml-node=\"math\"></g></svg></mjx-container>",
+    "source": "https://github.com/mathjax/MathJax-src/blob/master/ts/output/svg.ts",
+    "rationale": "Typeset output establishes MathJax processing even if pre-rendered."
+  },
+  {
+    "id": "mathjax",
+    "pattern": "mathjax-katex-output",
+    "expected": false,
+    "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math><mi>x</mi></math></span></span>",
+    "source": "https://docs.mathjax.org/en/latest/web/start.html",
+    "rationale": "KaTeX also produces accessible math."
+  },
+  {
+    "id": "mathjax",
+    "pattern": "mathjax-tex-input",
+    "expected": false,
+    "html": "<article>Compare \\\\(x^2\\\\) and \\\\(x\\\\).</article>",
+    "source": "https://docs.mathjax.org/en/latest/web/start.html",
+    "rationale": "Raw TeX delimiters are renderer-independent."
+  },
+  {
+    "id": "mapbox-gl-js",
+    "pattern": "mapbox-gl-js-hosted-v3",
+    "expected": true,
+    "html": "<script src=\"https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js\"></script><div id=\"map\"></div>",
+    "source": "https://docs.mapbox.com/mapbox-gl-js/example/simple-map/",
+    "rationale": "Official GL JS script."
+  },
+  {
+    "id": "mapbox-gl-js",
+    "pattern": "mapbox-gl-js-interactive-canvas",
+    "expected": true,
+    "html": "<div class=\"mapboxgl-map\"><div class=\"mapboxgl-canvas-container mapboxgl-interactive\"><canvas class=\"mapboxgl-canvas\"></canvas></div><div class=\"mapboxgl-control-container\"></div></div>",
+    "source": "https://gist.github.com/JesseCHowe/d5a534050ae64271ad4e945021d7bcf6",
+    "rationale": "Rendered map with canvas and control hierarchy. Older forks may share classes."
+  },
+  {
+    "id": "mapbox-gl-js",
+    "pattern": "mapbox-gl-js-static-map",
+    "expected": false,
+    "html": "<img src=\"https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/0,0,3/300x200?access_token=demo\">",
+    "source": "https://docs.mapbox.com/mapbox-gl-js/example/simple-map/",
+    "rationale": "Static map image uses the provider independently."
+  },
+  {
+    "id": "mapbox-gl-js",
+    "pattern": "mapbox-gl-js-maplibre",
+    "expected": false,
+    "html": "<div class=\"maplibregl-map\"><canvas class=\"maplibregl-canvas\"></canvas></div>",
+    "source": "https://docs.mapbox.com/mapbox-gl-js/example/simple-map/",
+    "rationale": "Related library with its own class namespace."
+  },
+  {
+    "id": "paypal",
+    "pattern": "paypal-funding-components",
+    "expected": true,
+    "html": "<script src=\"https://www.paypal.com/sdk/js?client-id=demo&amp;components=buttons,funding-eligibility\"></script>",
+    "source": "https://developer.paypal.com/sdk/js/configuration/",
+    "rationale": "Payments SDK with additional components."
+  },
+  {
+    "id": "paypal",
+    "pattern": "paypal-async-checkout",
+    "expected": true,
+    "html": "<div id=\"checkout\"></div>",
+    "requests": [
+      {
+        "name": "https://www.paypal.com/sdk/js?currency=EUR&client-id=demo",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "https://developer.paypal.com/sdk/js/configuration/",
+    "rationale": "Dynamically imported PayPal SDK with currency option."
+  },
+  {
+    "id": "paypal",
+    "pattern": "paypal-support-link",
+    "expected": false,
+    "html": "<a href=\"https://www.paypal.com/help/home\">PayPal support</a>",
+    "source": "https://developer.paypal.com/sdk/js/configuration/",
+    "rationale": "Support link offers no payment functionality."
+  },
+  {
+    "id": "paypal",
+    "pattern": "paypal-logo-only",
+    "expected": false,
+    "html": "<img src=\"/icons/paypal.svg\" alt=\"PayPal\">",
+    "source": "https://developer.paypal.com/sdk/js/configuration/",
+    "rationale": "A comparison table includes a payment logo."
+  },
+  {
+    "id": "microsoft-clarity",
+    "pattern": "microsoft-clarity-tag-manager",
+    "expected": true,
+    "html": "<main>Store</main>",
+    "requests": [
+      {
+        "name": "https://www.clarity.ms/tag/test000000",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "https://github.com/microsoft/clarity-gtm-template/blob/main/template.tpl",
+    "rationale": "Tag manager inserts a Clarity project script."
+  },
+  {
+    "id": "microsoft-clarity",
+    "pattern": "microsoft-clarity-direct-tag",
+    "expected": true,
+    "html": "<script async src=\"https://www.clarity.ms/tag/demo000000\"></script>",
+    "source": "https://github.com/microsoft/clarity-gtm-template/blob/main/template.tpl",
+    "rationale": "Direct asynchronous project tag."
+  },
+  {
+    "id": "microsoft-clarity",
+    "pattern": "microsoft-clarity-design-system",
+    "expected": false,
+    "html": "<script src=\"/vendor/clarity/core.min.js\"></script><clr-icon shape=\"home\"></clr-icon>",
+    "source": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-setup",
+    "rationale": "Clarity UI library shares the name."
+  },
+  {
+    "id": "microsoft-clarity",
+    "pattern": "microsoft-clarity-disclosure",
+    "expected": false,
+    "html": "<a href=\"https://clarity.microsoft.com/\">Microsoft Clarity</a>",
+    "source": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-setup",
+    "rationale": "A privacy disclosure can remain after disabling tracking."
+  },
+  {
+    "id": "umami",
+    "pattern": "umami-cloud-tracker",
+    "expected": true,
+    "html": "<script defer src=\"https://cloud.umami.is/script.js\" data-website-id=\"00000000-0000-4000-8000-000000000001\"></script>",
+    "source": "https://docs.umami.is/docs/bypass-ad-blockers",
+    "rationale": "Hosted analytics tracker."
+  },
+  {
+    "id": "umami",
+    "pattern": "umami-own-domain",
+    "expected": true,
+    "html": "<script defer src=\"https://metrics.example/script.js\" data-website-id=\"00000000-0000-4000-8000-000000000002\" data-domains=\"shop.example\" data-auto-track=\"false\"></script>",
+    "source": "https://docs.umami.is/docs/tracker-configuration",
+    "rationale": "Self-hosted tracker configured for manual events."
+  },
+  {
+    "id": "umami",
+    "pattern": "umami-cms-identifier",
+    "expected": false,
+    "html": "<div data-website-id=\"00000000-0000-4000-8000-000000000003\">Edit website</div>",
+    "source": "https://docs.umami.is/docs/tracker-configuration",
+    "rationale": "CMS embeds a site identifier on an editor element."
+  },
+  {
+    "id": "umami",
+    "pattern": "umami-recipe-script",
+    "expected": false,
+    "html": "<script src=\"/recipes/umami.js\"></script><article>Making miso</article>",
+    "source": "https://docs.umami.is/docs/tracker-configuration",
+    "rationale": "Culinary content uses the same name."
+  }
+]

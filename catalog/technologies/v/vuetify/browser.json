@@ -1,0 +1,18 @@
+[
+  {
+    "package": "vuetify",
+    "entry": "import {createApp,h} from 'vue';import {createVuetify,components} from 'vuetify/dist/vuetify.js';const {VCard}=components;createApp({render:()=>h(VCard,{title:'Home'})}).use(createVuetify()).mount(root)",
+    "ready": ".v-card-item",
+    "html": "",
+    "pattern": "standalone title card",
+    "expected": true
+  },
+  {
+    "package": "@vue/runtime-dom",
+    "entry": "import {createApp,h} from 'vue';createApp({render:()=>h('div',{class:'v-card'},'Home')}).mount(root)",
+    "ready": ".v-card",
+    "html": "",
+    "pattern": "plain Vue card",
+    "expected": false
+  }
+]

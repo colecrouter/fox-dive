@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed asset",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.paypal.com/sdk/js?components=buttons",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.paypal.com/sdk/js?components=buttons",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling host",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.paypal.com.invalid/sdk/js?components=buttons",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query imitation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://www.paypal.com/other?ref=/sdk/js?components=buttons",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

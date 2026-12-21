@@ -1,10 +1,13 @@
 {
   "positive": [
     "<div class=\"v-application\"><div class=\"v-application__wrap\">",
-    "<button class=\"v-btn\"><span class=\"v-btn__content\">"
+    "<button class=\"v-btn\"><span class=\"v-btn__content\">",
+    "<article class=\"v-card\"><span class=\"v-card__underlay\"></span></article>"
   ],
   "negative": [
     "<main class=\"v-application\">",
-    "<div class=\"v-btn__content\">"
+    "<div class=\"v-btn__content\">",
+    "<div class=\"v-card\"></div><span class=\"v-card__underlay\"></span>",
+    "<main class=\"card button navbar\">Demo</main>"
   ]
 }

@@ -7,3 +7,9 @@ VApp source places the wrapper within the application root. The documentation in
 Icon candidate from the publisher's HTML is [here](https://vuetifyjs.com/favicon.ico). No asset copied or rights assumed.
 
 Additional [source](https://github.com/vuetifyjs/vuetify/blob/master/packages/vuetify/src/components/VApp/VApp.tsx).
+
+## Phase 4.6, 2026-12-21
+
+Started 20:09 UTC. Fixed 3/4 positives and 0/4 control matches. Vuetify 4.4.1 and the v3 card layout. A bare v-card can belong to another Vue toolkit. Compare plain Vue. https://vuetifyjs.com/en/components/cards/ Compare component markup against shared framework behavior. No stylesheet alone establishes a mount.
+
+One iteration. On fixed inputs, 4/4 positives and 0/4 controls matched. On added inputs, 2/2 positives and 0/3 controls matched. Related or control detections included Vue. After initialization in browser.json, runtime changes by case were standalone title card (10), plain Vue card (10). Vue accounts for the shared changes. Use card markup.

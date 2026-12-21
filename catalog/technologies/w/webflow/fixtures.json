@@ -1,11 +1,15 @@
 {
   "positive": [
     "<meta name=\"Generator\" content=\"Webflow\">",
-    "<html data-wf-page=\"123\" data-wf-site=\"abc\">"
+    "<html data-wf-page=\"123\" data-wf-site=\"abc\">",
+    "<link rel=\"stylesheet\" href=\"/css/news.webflow.css\"><script src=\"/js/webflow.js\"></script>"
   ],
   "negative": [
     "<meta name=\"description\" content=\"Webflow\">",
     "<meta name=\"generator\" content=\"WebflowLike\">",
-    "<html data-wf-site=\"abc\">"
+    "<html data-wf-site=\"abc\">",
+    "<script src=\"webflow.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"a.webflow.css\">",
+    "<link rel=\"stylesheet\" href=\"/?file=demo.webflow.css\"><script src=\"/?file=/webflow.js\"></script>"
   ]
 }

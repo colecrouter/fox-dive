@@ -9,5 +9,16 @@
     "key": "svcMixpanel0",
     "weight": 3,
     "direct": true
+  },
+  {
+    "hosts": [
+      "cdn.mxpnl.com"
+    ],
+    "tag": "request",
+    "prefix": "/libs/mixpanel-",
+    "reason": "Observed script request to the Mixpanel distribution endpoint.",
+    "key": "svcMixpanel0Timing",
+    "weight": 3,
+    "initiator": "script"
   }
 ]

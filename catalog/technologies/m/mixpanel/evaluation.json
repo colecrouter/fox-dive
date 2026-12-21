@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "removed asset",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "sibling host",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.mxpnl.com.invalid/libs/mixpanel-2.49.0.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "query imitation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.mxpnl.com/other?ref=/libs/mixpanel-2.49.0.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

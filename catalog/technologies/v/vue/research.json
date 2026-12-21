@@ -1,0 +1,10 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "After initialization in browser.json, runtime changes by case were Vue 3 mount (10), Vue 2 mount (0), React mount (0). The Vue 3 changes also occur under Vuetify. Vue 2 needs separate evidence."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+  }
+}

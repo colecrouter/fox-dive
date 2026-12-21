@@ -9,5 +9,16 @@
     "key": "svcUmami0",
     "weight": 3,
     "direct": true
+  },
+  {
+    "hosts": [
+      "cloud.umami.is"
+    ],
+    "tag": "request",
+    "path": "/script.js",
+    "reason": "Observed script request to the Umami distribution endpoint.",
+    "key": "svcUmami0Timing",
+    "weight": 3,
+    "initiator": "script"
   }
 ]

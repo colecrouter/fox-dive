@@ -1,0 +1,7 @@
+# Nuxt
+
+## Phase 4.6, 2026-12-21
+
+Started 20:09 UTC. Fixed 1/1 positives and 0/1 control matches. Compare Nuxt 2 asset and mount conventions with Nuxt 3 data payloads. Neither an empty root nor a lone resource path is sufficient. https://nuxt.com/docs/guide/concepts/rendering
+
+One iteration. On fixed inputs, 1/1 positives and 0/1 controls matched. On added inputs, 2/2 positives and 0/2 controls matched. Related or control detections included Vue.

@@ -2,9 +2,14 @@
   "positive": [
     {
       "jqueryGlobal": true
-    }
+    },
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.js\"></script>",
+    "<script defer src=\"https://unpkg.com/jquery@4.0.0/dist/jquery.slim.min.js\"></script>"
   ],
   "negative": [
-    "<main>jQuery</main>"
+    "<main>jQuery</main>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-other@3.7.1/dist/jquery.js\"></script>",
+    "<script src=\"https://unpkg.com/jquery@4.0.0/README.md\"></script>",
+    "<link rel=\"preload\" href=\"https://unpkg.com/jquery@4.0.0/dist/jquery.slim.min.js\">"
   ]
 }

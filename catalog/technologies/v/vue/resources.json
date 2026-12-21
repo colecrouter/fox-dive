@@ -1,0 +1,21 @@
+[
+  {
+    "key": "vueBrowserBuild",
+    "package": "vue",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/vue.min.js",
+      "dist/vue.js",
+      "dist/vue.global.prod.js",
+      "dist/vue.runtime.global.prod.js"
+    ],
+    "weight": 3,
+    "reason": "Recognized vue browser distribution script."
+  }
+]

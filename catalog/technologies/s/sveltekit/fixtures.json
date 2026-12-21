@@ -1,8 +1,12 @@
 {
   "positive": [
-    "<link rel=\"modulepreload\" href=\"/_app/immutable/chunks/a.js\">"
+    "<link rel=\"modulepreload\" href=\"/_app/immutable/chunks/a.js\">",
+    "<meta name=\"generator\" content=\"SvelteKit\">",
+    "<link rel=\"stylesheet\" href=\"/app/_app/immutable/assets/page.css\">"
   ],
   "negative": [
-    "<main>SvelteKit</main>"
+    "<main>SvelteKit</main>",
+    "<a data-sveltekit-preload-data>Link</a>",
+    "<script src=\"/_app/immutable-copy/file.js\"></script>"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "After initialization in browser.json, runtime changes by case were mounted React (0), Vue mount (10). The control changes come from Vue. No new React probe emerged."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "package": "mapbox-gl",
+    "entry": "import mapboxgl from 'mapbox-gl';root.appendChild(new mapboxgl.Marker({color:'red'}).getElement())",
+    "ready": ".mapboxgl-marker",
+    "html": "",
+    "pattern": "colored marker",
+    "expected": true
+  },
+  {
+    "package": "oldmap",
+    "entry": "import m from 'oldmap';root.appendChild(new m.Marker().getElement())",
+    "ready": ".maplibregl-marker",
+    "html": "",
+    "pattern": "early MapLibre",
+    "expected": false
+  }
+]

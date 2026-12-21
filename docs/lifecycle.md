@@ -30,3 +30,5 @@ These counts describe the full development catalog. The 156 supported entries in
 ## Next research
 
 Phase 4.5 added [opt-in response header checks](network-evidence.md), timing and document evidence. Cookie names and request headers are deferred pending concrete attribution cases. Product design remains a later discussion.
+
+The [Phase 4.6 optimization review](../labs/workflow/optimization/README.md) updates the development counts, documents independent cases and traces ambiguous experimental matches. The [supported inventory](../labs/workflow/optimization/inventory.md) records follow-up priorities.

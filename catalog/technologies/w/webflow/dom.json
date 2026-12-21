@@ -12,5 +12,17 @@
     "key": "svcWebflow1",
     "weight": 3,
     "direct": true
+  },
+  {
+    "key": "webflowExportCss",
+    "selector": "link[rel=\"stylesheet\"][href$=\".webflow.css\"]:not([href*=\"?\"]):not([href*=\"#\"])",
+    "weight": 2,
+    "reason": "Webflow export stylesheet naming."
+  },
+  {
+    "key": "webflowExportJs",
+    "selector": "script[src$=\"/webflow.js\"]:not([src*=\"?\"]):not([src*=\"#\"]),script[src=\"webflow.js\"]",
+    "weight": 1,
+    "reason": "Webflow runtime filename."
   }
 ]

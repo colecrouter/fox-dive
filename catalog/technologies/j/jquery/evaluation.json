@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "removed loader",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com/jquery@4.0.0/dist/jquery.slim.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "download only",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "hostname boundary",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/jquery@4.0.0/dist/jquery.slim.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

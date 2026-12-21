@@ -9,5 +9,16 @@
     "weight": 3,
     "direct": true,
     "reason": "Clarity tracking script."
+  },
+  {
+    "key": "clarityTiming",
+    "hosts": [
+      "www.clarity.ms"
+    ],
+    "tag": "request",
+    "prefix": "/tag/",
+    "weight": 3,
+    "reason": "Observed script request to the Microsoft Clarity distribution endpoint.",
+    "initiator": "script"
   }
 ]

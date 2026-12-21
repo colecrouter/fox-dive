@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "alternate CDN delivery",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "other file",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/mathjax@4/demo.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

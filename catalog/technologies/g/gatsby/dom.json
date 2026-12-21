@@ -5,5 +5,28 @@
     "weight": 3,
     "reason": "Gatsby generator metadata.",
     "direct": true
+  },
+  {
+    "key": "gatsbyFocus",
+    "selector": "div#___gatsby > #gatsby-focus-wrapper",
+    "weight": 3,
+    "reason": "Gatsby application root with its focus wrapper."
+  },
+  {
+    "key": "gatsbyLoader",
+    "weight": 1,
+    "selector": "script#gatsby-script-loader:not([src])",
+    "reason": "Gatsby inline loader element."
+  },
+  {
+    "key": "gatsbyCompilation",
+    "weight": 2,
+    "probe": {
+      "inlineAll": [
+        "window.pagePath",
+        "window.___webpackCompilationHash"
+      ]
+    },
+    "reason": "Page path and compilation hash in one bootstrap script."
   }
 ]

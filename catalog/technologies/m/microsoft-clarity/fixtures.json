@@ -1,8 +1,13 @@
 {
   "positive": [
-    "<script src=\"https://www.clarity.ms/tag/a\"></script>"
+    "<script src=\"https://www.clarity.ms/tag/a\"></script>",
+    "<script defer src=\"https://www.clarity.ms/tag/example1\"></script>",
+    "<script defer src=\"//www.clarity.ms/tag/example2\"></script>"
   ],
   "negative": [
-    "<script src=\"https://www.clarity.ms.invalid/a\"></script>"
+    "<script src=\"https://www.clarity.ms.invalid/a\"></script>",
+    "<script defer src=\"https://www.clarity.ms.example/tag/example1\"></script>",
+    "<img src=\"https://www.clarity.ms/tag/example1\">",
+    "<a href=\"https://www.clarity.ms/tag/example1\">Link</a>"
   ]
 }

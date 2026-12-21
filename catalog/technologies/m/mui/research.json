@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "After initialization in browser.json, runtime changes by case were mounted Chip (0), plain React (0). The rendered markup distinguishes the controls. No new runtime probe emerged."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Standalone styles could identify pages without the tested component markup. Theme reuse needs controls."
+  }
+}
