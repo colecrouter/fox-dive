@@ -1,0 +1,18 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Local Caddy 2.6.2 returned Caddy by default and omitted Server with header -Server."
+  },
+  "timing": {
+    "status": "not applicable",
+    "reason": "Asset delivery cannot identify the server for this document."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "A distinctive metric group could help where declarations are stripped. No isolated example verified."
+  },
+  "dom": {
+    "status": "untested",
+    "reason": "Default pages can be copied and could misattribute a different server."
+  }
+}

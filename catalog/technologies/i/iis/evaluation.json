@@ -1,0 +1,67 @@
+[
+  {
+    "pattern": "older release",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "server": "Microsoft-IIS/8.5"
+    }
+  },
+  {
+    "pattern": "static default",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "server": "Microsoft-IIS/10.0",
+      "x-powered-by": "ASP.NET"
+    }
+  },
+  {
+    "pattern": "PHP application",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "server": "Microsoft-IIS/10.0",
+      "x-powered-by": "PHP/8.2.1"
+    }
+  },
+  {
+    "pattern": "HTTP API",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "server": "Microsoft-HTTPAPI/2.0"
+    }
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "x-powered-by": "Microsoft-IIS"
+    }
+  },
+  {
+    "pattern": "lookalike",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "server": "Microsoft-IIS-other"
+    }
+  },
+  {
+    "pattern": "combined",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
+    "responseHeaders": {
+      "server": "Microsoft-IIS, other"
+    }
+  }
+]

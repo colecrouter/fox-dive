@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "iisDeclaration": true
+    },
+    {
+      "iisDeclaration": true,
+      "phpDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Microsoft-IIS\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

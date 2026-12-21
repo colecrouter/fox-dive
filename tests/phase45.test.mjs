@@ -148,7 +148,7 @@ test("CLI matches selected response JSON without reporting raw fields", (t) => {
 	assert.deepEqual(hit.signals, [{ key: "nextPowered", channels: ["responseHeaders"] }]);
 });
 
-test("versioned Server declarations are opt-in and never expose the release", () => {
+test("versioned product declarations are opt-in and never expose the release", () => {
 	const field = { name: "server", equals: "demo" };
 	const exact = make([{ responseHeader: field }]);
 	const plan = make([{ responseHeader: { ...field, allowVersion: true } }]);
@@ -158,8 +158,19 @@ test("versioned Server declarations are opt-in and never expose the release", ()
 	assert.deepEqual(responseSignals(plan, [banner, banner]), {});
 	for (const value of ["demo/", "demo/1.x", "demo/1.2 proxy", "demo/1.2, other", "x-demo/1.2"])
 		assert.deepEqual(responseSignals(plan, [{ ...banner, value }]), {});
+	const powered = make([
+		{ responseHeader: { ...field, name: "x-powered-by", allowVersion: true } },
+	]);
+	assert.deepEqual(responseSignals(powered, selectedHeaders({ "X-Powered-By": "Demo/8.2.1" })), {
+		item0: true,
+	});
+	assert.deepEqual(responseSignals(powered, [banner]), {});
+	assert.deepEqual(
+		responseSignals(powered, selectedHeaders({ "X-Powered-By": "Demo/8.2 extra" })),
+		{},
+	);
 	assert.throws(() =>
-		make([{ responseHeader: { ...field, name: "x-powered-by", allowVersion: true } }]),
+		make([{ responseHeader: { ...field, name: "x-cache", allowVersion: true } }]),
 	);
 });
 
@@ -271,4 +282,31 @@ test("CLI identifies shielded delivery without emitting cache identifiers", (t) 
 			.sort(),
 		["fastly", "netlify"],
 	);
+});
+
+test("CLI distinguishes static IIS headers from Web Forms markup", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-iis-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "headers.json");
+	const page = join(dir, "form.html");
+	writeFileSync(file, JSON.stringify({ Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" }));
+	const scan = (...files) => {
+		const report = execFileSync(
+			process.execPath,
+			["dist/cli/index.mjs", "--headers", file, ...files],
+			{
+				encoding: "utf8",
+			},
+		);
+		assert.doesNotMatch(report, /10\.0|private-state/);
+		return JSON.parse(report)
+			.findings.map((hit) => hit.id)
+			.sort();
+	};
+	assert.deepEqual(scan(), ["iis"]);
+	writeFileSync(
+		page,
+		'<form method="POST"><input type="hidden" name="__VIEWSTATE" value="private-state"><input type="hidden" name="__EVENTVALIDATION"></form>',
+	);
+	assert.deepEqual(scan(page), ["asp-net", "iis"]);
 });

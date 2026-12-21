@@ -1,0 +1,64 @@
+[
+  {
+    "pattern": "exposed",
+    "expected": true,
+    "html": "",
+    "source": "Loopback PHP response, selected fields only",
+    "responseHeaders": {
+      "x-powered-by": "PHP/8.1.31"
+    }
+  },
+  {
+    "pattern": "Apache deployment",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+    "responseHeaders": {
+      "server": "Apache/2.4",
+      "x-powered-by": "PHP/8.1.31"
+    }
+  },
+  {
+    "pattern": "older release",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+    "responseHeaders": {
+      "server": "nginx",
+      "x-powered-by": "PHP/7.4.33"
+    }
+  },
+  {
+    "pattern": "link only",
+    "expected": false,
+    "html": "<a href=\"/page.php\">post</a>",
+    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+    "responseHeaders": {
+      "server": "PHP"
+    }
+  },
+  {
+    "pattern": "lookalike",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+    "responseHeaders": {
+      "x-powered-by": "PHP-other"
+    }
+  },
+  {
+    "pattern": "combined",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+    "responseHeaders": {
+      "x-powered-by": "PHP, other"
+    }
+  }
+]

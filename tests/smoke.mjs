@@ -113,6 +113,17 @@ try {
 	await page.click("button");
 	assert((await results()).some((f) => f.id === "docusaurus"));
 	assert.equal(await page.evaluate(() => window.executed), undefined);
+	const state = '<input type="hidden" name="__VIEWSTATE">';
+	const validation = '<input type="hidden" name="__EVENTVALIDATION">';
+	for (const split of [true, false]) {
+		const divider = split ? '</form><form method="post">' : "";
+		await page.fill("textarea", `<form method="post">${state}${divider}${validation}</form>`);
+		await page.click("button");
+		assert.equal(
+			(await results()).some((f) => f.id === "asp-net"),
+			!split,
+		);
+	}
 } finally {
 	await browser.close();
 }
@@ -123,6 +134,7 @@ const cli = JSON.parse(
 assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed match"));
 assert.equal(cli.scripts.length, 1);
 let delivery = {
+	"X-Powered-By": "Next.js",
 	Server: "Cloudflare",
 	"CF-Cache-Status": "DYNAMIC",
 	"X-Vercel-Cache": "PRERENDER",
@@ -130,7 +142,6 @@ let delivery = {
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
 	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
-	res.setHeader("X-Powered-By", "Next.js");
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	res.end(
 		'<section class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>window.example=1</script>',
@@ -194,6 +205,8 @@ try {
 				for (const [banner, provider] of [
 					["AkamaiGHost", "Akamai"],
 					["railway-edge", "Railway"],
+					["Caddy", "Caddy"],
+					["Kestrel", "ASP.NET"],
 				]) {
 					delivery = { Server: banner };
 					await popup.evaluate('document.getElementById("deep").click()', true);
@@ -201,8 +214,22 @@ try {
 					assert.ok(fresh.includes(provider + "\nProbable"));
 					assert.doesNotMatch(fresh, /Fastly|Netlify/);
 				}
+				delivery = { Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" };
+				await popup.evaluate('document.getElementById("deep").click()', true);
+				const staticPage = await popup.report();
+				assert.match(staticPage, /Microsoft IIS\nProbable/);
+				assert.doesNotMatch(staticPage, /ASP\.NET/);
+				delivery = { Server: "Apache/2.4.58 (Ubuntu)", "X-Powered-By": "PHP/8.1.31" };
+				await popup.evaluate('document.getElementById("deep").click()', true);
+				const phpPage = await popup.report();
+				assert.match(phpPage, /Apache HTTP Server\nProbable/);
+				assert.match(phpPage, /PHP\nProbable/);
+				assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
 				await popup.evaluate('document.getElementById("again").click()');
-				assert.doesNotMatch(await popup.report(), /Next\.js|Vercel|Cloudflare|Railway/);
+				assert.doesNotMatch(
+					await popup.report(),
+					/Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
+				);
 			}
 			console.log(name + " toolbar passed");
 		} finally {

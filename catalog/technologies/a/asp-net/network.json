@@ -1,0 +1,11 @@
+[
+  {
+    "key": "aspNetKestrel",
+    "weight": 3,
+    "reason": "Document declares Kestrel, the ASP.NET Core web server.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "kestrel"
+    }
+  }
+]

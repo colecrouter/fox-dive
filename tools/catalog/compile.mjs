@@ -168,10 +168,10 @@ export function compile(entries) {
 					if (allowVersion !== undefined)
 						assert(
 							allowVersion === true &&
-								name === "server" &&
+								(name === "server" || name === "x-powered-by") &&
 								typeof equals === "string" &&
 								/^[a-z0-9_-]+$/.test(equals),
-							id + " invalid versioned server declaration",
+							id + " invalid versioned product declaration",
 						);
 					const values = Array.isArray(equals) ? equals : [equals];
 					assert(

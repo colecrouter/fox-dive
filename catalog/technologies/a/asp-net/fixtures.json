@@ -1,0 +1,14 @@
+{
+  "positive": [
+    {
+      "aspNetKestrel": true
+    },
+    "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\"><input type=\"hidden\" name=\"__EVENTVALIDATION\"></form>"
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Kestrel\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Apache HTTP Server",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "web-server"
+  ],
+  "website": "https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
+  "status": "supported"
+}

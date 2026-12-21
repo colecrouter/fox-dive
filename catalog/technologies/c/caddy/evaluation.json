@@ -1,0 +1,58 @@
+[
+  {
+    "pattern": "default",
+    "expected": true,
+    "html": "",
+    "source": "Loopback Caddy response, selected fields only",
+    "responseHeaders": {
+      "server": "Caddy"
+    }
+  },
+  {
+    "pattern": "proxied application",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
+    "responseHeaders": {
+      "server": "Caddy",
+      "x-powered-by": "Express"
+    }
+  },
+  {
+    "pattern": "edge cache",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
+    "responseHeaders": {
+      "server": " caddy ",
+      "x-vercel-cache": "HIT"
+    }
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
+    "responseHeaders": {
+      "x-powered-by": "Caddy"
+    }
+  },
+  {
+    "pattern": "lookalike",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
+    "responseHeaders": {
+      "server": "Caddy-other"
+    }
+  },
+  {
+    "pattern": "combined",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
+    "responseHeaders": {
+      "server": "Caddy, other"
+    }
+  }
+]

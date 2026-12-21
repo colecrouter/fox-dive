@@ -104,3 +104,23 @@ The four entries below use the same optional document reload and offline JSON in
 ```
 
 Development replay on 21 December 2026 matched 12/12 positives with 0/21 target control matches. The cases are controlled variations, including cross-provider and partial declarations. The Akamai and Railway references include error responses. Only successful document reloads qualify in the extension. Replaying the declarations on a local successful response checks collector behavior but cannot establish how often real deployments expose them. Managed deployments and independent accuracy remain untested.
+
+## Phase 5.4 — server software and application frameworks
+
+The same optional document scan now recognizes five further products. All findings are Probable. Numeric release suffixes can participate in matching without entering the report. No cookie or request-header collection was added.
+
+| Entry | Evidence | Development positives | Target control matches |
+| --- | --- | --- | --- |
+| [Apache HTTP Server](../catalog/technologies/a/apache/notes.md) | Apache declaration, including major-only Apache/2 | 4/4 | 0/5 |
+| [Caddy](../catalog/technologies/c/caddy/notes.md) | Exact Caddy server declaration | 3/4 | 0/4 |
+| [Microsoft IIS](../catalog/technologies/i/iis/notes.md) | Microsoft-IIS server declaration | 3/3 | 0/5 |
+| [PHP](../catalog/technologies/p/php/notes.md) | PHP declaration in X-Powered-By | 3/4 | 0/5 |
+| [ASP.NET](../catalog/technologies/a/asp-net/notes.md) | Kestrel server declaration or paired classic Web Forms fields | 4/5 | 0/7 |
+
+The ordinary scan can identify Web Forms without a reload. It looks for hidden `__VIEWSTATE` and either `__EVENTVALIDATION` or `__VIEWSTATEGENERATOR` in the same POST form. Values are never needed. A static copy can preserve these markers. IIS can send [an ASP.NET custom header](https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/) on static content, so the header alone produces no framework finding.
+
+Loopback tests on 21 December 2026 used Ubuntu Apache 2.4.58, Caddy 2.6.2, PHP 8.1.31 and an ASP.NET Core application built with the .NET 10 SDK. The three misses were plain pages with Server removed in Caddy, expose_php disabled in PHP or AddServerHeader disabled in Kestrel. The totals include these three known positives. The [suppression cases](../labs/workflow/infrastructure/suppressed.json) retain their original labels in a [separate test](../tests/infrastructure.test.mjs) that checks abstention. The catalogue examples cover the 17 detectable positives and 26 controls. IIS and classic Web Forms used controlled examples. These figures describe development replay only.
+
+### Cookie decision
+
+On a fresh local request, PHP session startup set the default PHPSESSID name even with expose_php disabled. A plain page and a renamed session omitted it. A Node control reproduced the same name without PHP. The experiment checked name presence outside Fox Dive. It gives one potential recovery and a plausible false attribution. Leave collection deferred until an independent signal can corroborate a session name and justify the added access.

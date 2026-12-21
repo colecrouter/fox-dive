@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "apacheDeclaration": true
+    },
+    {
+      "apacheDeclaration": true,
+      "phpDeclaration": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Apache\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

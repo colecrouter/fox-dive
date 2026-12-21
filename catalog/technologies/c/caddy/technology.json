@@ -1,0 +1,11 @@
+{
+  "name": "Caddy",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "web-server"
+  ],
+  "website": "https://caddyserver.com/docs/troubleshooting",
+  "status": "supported"
+}

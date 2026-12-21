@@ -1,0 +1,11 @@
+[
+  {
+    "key": "caddyDeclaration",
+    "weight": 3,
+    "reason": "Document server field declares Caddy.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "caddy"
+    }
+  }
+]

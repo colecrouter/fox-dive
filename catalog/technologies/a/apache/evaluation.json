@@ -1,0 +1,75 @@
+[
+  {
+    "pattern": "ServerTokens Prod",
+    "expected": true,
+    "html": "",
+    "source": "Loopback Apache HTTP Server response, selected fields only",
+    "responseHeaders": {
+      "server": "Apache"
+    }
+  },
+  {
+    "pattern": "ServerTokens Major",
+    "expected": true,
+    "html": "",
+    "source": "Loopback Apache HTTP Server response, selected fields only",
+    "responseHeaders": {
+      "server": "Apache/2"
+    }
+  },
+  {
+    "pattern": "ServerTokens OS",
+    "expected": true,
+    "html": "",
+    "source": "Loopback Apache HTTP Server response, selected fields only",
+    "responseHeaders": {
+      "server": "Apache/2.4.58 (Ubuntu)"
+    }
+  },
+  {
+    "pattern": "forwarded PHP",
+    "expected": true,
+    "html": "",
+    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
+    "responseHeaders": {
+      "server": "Apache/2.4",
+      "x-powered-by": "PHP/8.1.31"
+    }
+  },
+  {
+    "pattern": "Tomcat connector",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
+    "responseHeaders": {
+      "server": "Apache-Coyote/1.1"
+    }
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
+    "responseHeaders": {
+      "x-powered-by": "Apache"
+    }
+  },
+  {
+    "pattern": "lookalike",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
+    "responseHeaders": {
+      "server": "Apache-other"
+    }
+  },
+  {
+    "pattern": "combined",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
+    "responseHeaders": {
+      "server": "Apache, other"
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "phpDeclaration",
+    "weight": 3,
+    "reason": "Document x-powered-by field declares PHP.",
+    "responseHeader": {
+      "name": "x-powered-by",
+      "equals": "php",
+      "allowVersion": true
+    }
+  }
+]

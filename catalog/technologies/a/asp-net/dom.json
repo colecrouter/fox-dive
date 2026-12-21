@@ -1,0 +1,8 @@
+[
+  {
+    "key": "aspNetState",
+    "weight": 3,
+    "reason": "A POST form pairs ASP.NET Web Forms state and validation or generator fields.",
+    "selector": "form[method=post i]:has(input[type=hidden][name=__VIEWSTATE]):has(input[type=hidden][name=__EVENTVALIDATION], input[type=hidden][name=__VIEWSTATEGENERATOR])"
+  }
+]

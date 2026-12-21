@@ -1,0 +1,21 @@
+[
+  {
+    "key": "apacheDeclaration",
+    "weight": 3,
+    "reason": "Document server field declares Apache HTTP Server.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "apache",
+      "allowVersion": true
+    }
+  },
+  {
+    "key": "apacheMajor",
+    "weight": 3,
+    "reason": "Document declares Apache with major release only.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "apache/2"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "caddyDeclaration": true
+    },
+    {
+      "caddyDeclaration": true,
+      "vercelCache": true
+    }
+  ],
+  "negative": [
+    "<meta http-equiv=\"server\" content=\"Caddy\">",
+    {
+      "expressDeclaration": true
+    }
+  ]
+}

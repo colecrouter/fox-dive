@@ -1,0 +1,11 @@
+{
+  "name": "PHP",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "runtime"
+  ],
+  "website": "https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+  "status": "supported"
+}

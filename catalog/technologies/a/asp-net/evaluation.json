@@ -1,0 +1,76 @@
+[
+  {
+    "pattern": "default app",
+    "expected": true,
+    "html": "",
+    "source": "Loopback ASP.NET response, selected fields only",
+    "responseHeaders": {
+      "server": "Kestrel"
+    }
+  },
+  {
+    "pattern": "state generator",
+    "expected": true,
+    "html": "<form method=\"post\"><div><input type=\"hidden\" name=\"__VIEWSTATEGENERATOR\"><input type=\"hidden\" name=\"__VIEWSTATE\"></div></form>",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations"
+  },
+  {
+    "pattern": "classic IIS",
+    "expected": true,
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"__EVENTVALIDATION\"><input type=\"hidden\" name=\"__VIEWSTATE\"></form>",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+    "responseHeaders": {
+      "server": "Microsoft-IIS/10.0",
+      "x-powered-by": "ASP.NET"
+    }
+  },
+  {
+    "pattern": "static IIS",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+    "responseHeaders": {
+      "server": "Microsoft-IIS/10.0",
+      "x-powered-by": "ASP.NET"
+    }
+  },
+  {
+    "pattern": "split forms",
+    "expected": false,
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\"></form><form method=\"post\"><input type=\"hidden\" name=\"__EVENTVALIDATION\"></form>",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations"
+  },
+  {
+    "pattern": "single hidden field",
+    "expected": false,
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\"></form>",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations"
+  },
+  {
+    "pattern": "wrong field",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+    "responseHeaders": {
+      "x-powered-by": "Kestrel"
+    }
+  },
+  {
+    "pattern": "lookalike",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+    "responseHeaders": {
+      "server": "Kestrel-other"
+    }
+  },
+  {
+    "pattern": "combined",
+    "expected": false,
+    "html": "",
+    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+    "responseHeaders": {
+      "server": "Kestrel, other"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "ASP.NET",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
+  "status": "supported"
+}
