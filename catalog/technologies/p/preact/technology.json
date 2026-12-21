@@ -11,5 +11,6 @@
     "ssr"
   ],
   "package": "preact",
-  "label": "Preact"
+  "label": "Preact",
+  "status": "supported"
 }

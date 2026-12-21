@@ -7,5 +7,6 @@
     "storage"
   ],
   "package": "dexie",
-  "label": "Dexie.js"
+  "label": "Dexie.js",
+  "status": "supported"
 }

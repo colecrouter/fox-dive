@@ -77,7 +77,24 @@
 				"type": "string",
 				"pattern": "^[a-z][a-z0-9-]*$"
 			}
+		},
+		"status": {
+			"enum": ["research", "experimental", "supported", "retired"]
+		},
+		"statusReason": {
+			"type": "string",
+			"pattern": "\\S"
 		}
 	},
-	"required": ["name", "layers", "functions"]
+	"required": ["name", "layers", "functions", "status"],
+	"if": {
+		"properties": {
+			"status": {
+				"const": "supported"
+			}
+		}
+	},
+	"else": {
+		"required": ["statusReason"]
+	}
 }

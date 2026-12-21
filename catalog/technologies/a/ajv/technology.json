@@ -7,5 +7,6 @@
   "functions": [
     "validation"
   ],
-  "package": "ajv"
+  "package": "ajv",
+  "status": "supported"
 }

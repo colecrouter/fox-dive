@@ -8,5 +8,6 @@
     "cms"
   ],
   "description": "Publishing platform for newsletters and membership sites.",
-  "website": "https://ghost.org"
+  "website": "https://ghost.org",
+  "status": "supported"
 }

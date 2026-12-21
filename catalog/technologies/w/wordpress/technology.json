@@ -8,5 +8,6 @@
     "cms"
   ],
   "description": "Content management and publishing platform.",
-  "website": "https://wordpress.org"
+  "website": "https://wordpress.org",
+  "status": "supported"
 }

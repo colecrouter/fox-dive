@@ -7,5 +7,6 @@
     "analytics"
   ],
   "description": "Browser performance and traffic measurement.",
-  "website": "https://www.cloudflare.com/web-analytics/"
+  "website": "https://www.cloudflare.com/web-analytics/",
+  "status": "supported"
 }

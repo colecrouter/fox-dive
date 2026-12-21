@@ -8,5 +8,6 @@
     "positioning"
   ],
   "package": "@floating-ui/dom",
-  "componentOf": "floating-ui-core"
+  "componentOf": "floating-ui-core",
+  "status": "supported"
 }

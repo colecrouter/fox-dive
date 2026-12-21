@@ -8,5 +8,6 @@
     "components"
   ],
   "description": "Component toolkit for React interfaces.",
-  "website": "https://chakra-ui.com/"
+  "website": "https://chakra-ui.com/",
+  "status": "supported"
 }

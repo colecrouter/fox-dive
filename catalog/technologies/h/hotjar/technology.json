@@ -7,5 +7,6 @@
     "analytics"
   ],
   "description": "Session recordings, surveys and interaction heatmaps.",
-  "website": "https://www.hotjar.com"
+  "website": "https://www.hotjar.com",
+  "status": "supported"
 }

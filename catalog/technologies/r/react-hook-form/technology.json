@@ -7,5 +7,6 @@
     "forms"
   ],
   "package": "react-hook-form",
-  "label": "React Hook Form"
+  "label": "React Hook Form",
+  "status": "supported"
 }

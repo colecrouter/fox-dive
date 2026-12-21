@@ -8,5 +8,6 @@
     "ui"
   ],
   "description": "Enhances navigation and updates HTML fragments.",
-  "website": "https://turbo.hotwired.dev/"
+  "website": "https://turbo.hotwired.dev/",
+  "status": "supported"
 }

@@ -134,6 +134,7 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 	const save = (file, v) => writeFileSync(file, JSON.stringify(v));
 	const meta = join(dir, "technology.json");
 	const widget = {
+		status: "supported",
 		name: "Widget",
 		layers: ["client", "server"],
 		functions: ["ui", "custom-function"],
@@ -148,6 +149,10 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 	rmSync(join(dir, "dom.json"));
 	for (const patch of [
 		{ layers: ["desktop"] },
+		{ status: undefined },
+		{ status: "invalid" },
+		{ status: "experimental" },
+		{ status: "research", statusReason: " " },
 		{ layers: ["client", "client"] },
 		{ functions: ["Bad tag"] },
 		{ functions: [] },
@@ -178,4 +183,27 @@ test("reference scaffold reads a pinned dependency and protects existing entries
 	assert.equal(read(join(js, "fingerprints.txt"), "utf8"), "[rxjs]\n");
 	assert(JSON.parse(read(join(js, "references.lock"))).sources[0].integrity);
 	assert.throws(() => execFileSync(process.execPath, args, { cwd, stdio: "pipe" }));
+});
+
+import { supportedEntries } from "./lifecycle.mjs";
+test("production drops inactive probes and optional edges, rejects missing dependencies", () => {
+	const entry = (id, status) => ({
+		id,
+		name: id,
+		status,
+		layers: ["client"],
+		functions: ["ui"],
+		checks: [{ key: id, selector: "." + id, weight: 3, reason: id }],
+	});
+	const active = entry("active", "supported");
+	const entries = [active, ...["research", "experimental", "retired"].map((s) => entry(s, s))];
+	active.integratesWith = ["experimental"];
+	assert.equal(compile(entries).rules.length, 4);
+	const result = compile(supportedEntries(entries));
+	assert.deepEqual(Object.keys(result.plan.selectors), ["active"]);
+	assert.deepEqual(result.technologies.active.relationships.integratesWith, []);
+	for (const key of ["requires", "excludes", "implies", "componentOf"]) {
+		const broken = { ...active, [key]: key === "componentOf" ? "research" : ["research"] };
+		assert.throws(() => compile(supportedEntries([broken, ...entries.slice(1)])), /invalid/);
+	}
 });

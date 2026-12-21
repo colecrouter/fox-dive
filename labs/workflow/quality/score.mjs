@@ -3,7 +3,7 @@ import { engine } from "@fox-dive/parser";
 import { inspect, products } from "@fox-dive/engine";
 import { loadCatalog } from "../../../tools/catalog/source.mjs";
 import assert from "node:assert/strict";
-const read = (path) => readFileSync("dist/assets/" + path);
+const read = (path) => readFileSync("dist/development/" + path);
 const scan = await engine(
   read("engine.wasm"),
   read("catalog.bin"),

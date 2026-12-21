@@ -8,5 +8,6 @@
     "routing"
   ],
   "package": "react-router",
-  "label": "React Router"
+  "label": "React Router",
+  "status": "supported"
 }

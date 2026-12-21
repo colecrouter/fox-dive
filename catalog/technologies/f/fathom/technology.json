@@ -7,5 +7,6 @@
     "analytics"
   ],
   "description": "Privacy-focused page and event analytics.",
-  "website": "https://usefathom.com"
+  "website": "https://usefathom.com",
+  "status": "supported"
 }

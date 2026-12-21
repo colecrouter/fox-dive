@@ -8,5 +8,6 @@
     "state-management"
   ],
   "package": "zustand",
-  "structuralReason": "State reads, writes and listener notifications share lexical bindings."
+  "structuralReason": "State reads, writes and listener notifications share lexical bindings.",
+  "status": "supported"
 }

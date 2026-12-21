@@ -10,5 +10,6 @@
   ],
   "package": "@vueuse/core",
   "label": "VueUse",
-  "website": "https://vueuse.org/"
+  "website": "https://vueuse.org/",
+  "status": "supported"
 }

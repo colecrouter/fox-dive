@@ -10,5 +10,6 @@
   ],
   "label": "TanStack Query",
   "website": "https://tanstack.com/query",
-  "package": "@tanstack/query-core"
+  "package": "@tanstack/query-core",
+  "status": "supported"
 }

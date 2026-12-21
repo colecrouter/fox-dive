@@ -7,5 +7,6 @@
     "analytics"
   ],
   "description": "Website analytics with cloud and self-hosted deployments.",
-  "website": "https://umami.is"
+  "website": "https://umami.is",
+  "status": "supported"
 }

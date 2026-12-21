@@ -23,6 +23,7 @@ The [build](tools/build.mjs) compiles and validates detector declarations, build
 | `dist/playground/index.html` | Open locally to inspect inert HTML |
 | `dist/cli/index.mjs` | Node CLI, with the sibling assets folder and installed jsdom dependency |
 | `dist/assets/` | Compiled WASM and versioned fingerprint inputs |
+| `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
 The CLI accepts one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension and playground display the [product view](catalog/README.md#product-names-and-component-evidence).
@@ -31,6 +32,7 @@ The CLI returns raw `findings` and grouped `products`. Each product retains its 
 
 - [Architecture](docs/architecture.md) traces a scan and the build from source to output.
 - [Catalog](catalog/README.md) describes technology identity, layers, functions, scoring and relationships.
+- [Lifecycle](docs/lifecycle.md) explains production eligibility and the [research backlog](docs/backlog.md).
 - [Browser evidence](docs/evidence.md), [structural JavaScript](docs/structural.md) and [reference fingerprints](docs/fingerprints.md) describe different ways to recognize a technology.
 - [Contributing](CONTRIBUTING.md) covers ordinary changes, new entries, verification and review. [Evaluation](docs/evaluation.md) explains what the results establish.
 

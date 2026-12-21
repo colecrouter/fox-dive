@@ -9,5 +9,6 @@
     "markdown",
     "rendering"
   ],
-  "package": "marked"
+  "package": "marked",
+  "status": "supported"
 }

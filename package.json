@@ -21,7 +21,8 @@
 		"fingerprints": "node tools/fingerprints/index.mjs",
 		"catalog": "node tools/catalog/build.mjs && node tools/catalog/inspect.mjs",
 		"fingerprint:new": "node tools/fingerprints/new.mjs",
-		"evaluate": "node tools/evaluation/index.mjs"
+		"evaluate": "node tools/evaluation/index.mjs",
+		"backlog": "node tools/catalog/backlog.mjs"
 	},
 	"devDependencies": {
 		"playwright": "1.66.1",

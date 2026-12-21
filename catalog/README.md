@@ -4,7 +4,7 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 
 | Entry file | Meaning |
 | --- | --- |
-| technology.json | Required name, layers and functions. Optional description, HTTPS website, local icon filename, display label, npm package and structural reason |
+| technology.json | Required name, status, layers and functions. Optional description, HTTPS website, local icon filename, display label, npm package and structural reason |
 | dom.json | Array of CSS selector and document probe checks |
 | resources.json | Declared asset URLs or passive timing entries |
 | runtime.json | Live window and element binding checks |
@@ -74,3 +74,9 @@ The [product view](../packages/engine/products.mjs) groups findings after detect
 | productRuntimes | Explicit runtime package to product confidence mapping | [Motion](technologies/m/motion/technology.json) |
 
 A product reference resolves in one hop. A root ID identifies the group even if only an adapter matched. No root package is inferred. A runtime must already belong to the entry's reference configuration. Its strongest permitted product level is Probable. Shared utility evidence can stay Runtime only. Grouping keeps the strongest applicable level without adding votes. Package naming conventions and publisher scopes do not imply a product relationship.
+
+## Lifecycle
+
+Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `npm run --silent backlog > docs/backlog.md`.
+
+Only supported entries ship. A supported entry must retain supported scoring targets and its product root. Optional integrations to unavailable targets drop out of the production graph. The build filters the page plan, structural registry, reference groups, runtime and family records and compact assets. Evaluation and catalog inspection keep the full development catalog. Rebuild after changing status.

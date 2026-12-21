@@ -7,5 +7,6 @@
   "functions": [
     "state-management"
   ],
-  "package": "jotai"
+  "package": "jotai",
+  "status": "supported"
 }

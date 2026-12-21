@@ -14,7 +14,13 @@ mkdirSync("catalog/technologies/" + id[0], { recursive: true });
 mkdirSync(base);
 const save = (f, value) =>
 	writeFileSync(base + "/" + f + ".json", JSON.stringify(value, null, 2) + "\n", { flag: "wx" });
-save("technology", { name, layers: ["integration"], functions: ["widget"] });
+save("technology", {
+	name,
+	status: "research",
+	statusReason: "Replace scaffold examples with reviewed evidence and controls.",
+	layers: ["integration"],
+	functions: ["widget"],
+});
 save("resources", [
 	{
 		key: "host" + id.replaceAll("-", ""),

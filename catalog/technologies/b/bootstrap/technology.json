@@ -9,5 +9,6 @@
     "styling"
   ],
   "description": "CSS toolkit with interactive components.",
-  "website": "https://getbootstrap.com/"
+  "website": "https://getbootstrap.com/",
+  "status": "supported"
 }

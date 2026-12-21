@@ -9,5 +9,6 @@
   ],
   "package": "react-redux",
   "label": "React Redux",
-  "componentOf": "redux"
+  "componentOf": "redux",
+  "status": "supported"
 }

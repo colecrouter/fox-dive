@@ -7,5 +7,6 @@
     "editor"
   ],
   "description": "Extensible browser code editor.",
-  "website": "https://codemirror.net/"
+  "website": "https://codemirror.net/",
+  "status": "supported"
 }

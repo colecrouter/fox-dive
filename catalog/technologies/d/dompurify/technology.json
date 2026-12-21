@@ -8,5 +8,7 @@
     "sanitization"
   ],
   "package": "dompurify",
-  "label": "DOMPurify"
+  "label": "DOMPurify",
+  "status": "experimental",
+  "statusReason": "Trace slash-admin votes and compare sanitizer lookalikes. Package evidence cannot establish sanitized output."
 }

@@ -10,5 +10,6 @@
   ],
   "package": "@sentry/browser",
   "website": "https://sentry.io/",
-  "description": "Application monitoring and error tracking. SDK or loader evidence does not establish active event reporting."
+  "description": "Application monitoring and error tracking. SDK or loader evidence does not establish active event reporting.",
+  "status": "supported"
 }

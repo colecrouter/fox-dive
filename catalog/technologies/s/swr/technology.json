@@ -9,5 +9,6 @@
     "caching"
   ],
   "package": "swr",
-  "label": "SWR"
+  "label": "SWR",
+  "status": "supported"
 }

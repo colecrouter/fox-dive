@@ -13,5 +13,6 @@
   "productRuntimes": {
     "@bugsnag/browser": "Probable"
   },
-  "description": "Error monitoring. Bundled notifier code does not establish event delivery."
+  "description": "Error monitoring. Bundled notifier code does not establish event delivery.",
+  "status": "supported"
 }

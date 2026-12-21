@@ -8,5 +8,6 @@
     "experimentation"
   ],
   "description": "Feature flagging, experimentation and product analytics.",
-  "website": "https://statsig.com"
+  "website": "https://statsig.com",
+  "status": "supported"
 }

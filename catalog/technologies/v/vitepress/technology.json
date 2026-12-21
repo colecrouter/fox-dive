@@ -8,5 +8,6 @@
     "ssg",
     "documentation"
   ],
-  "website": "https://vitepress.dev/"
+  "website": "https://vitepress.dev/",
+  "status": "supported"
 }

@@ -7,5 +7,6 @@
     "icons"
   ],
   "description": "Icon toolkit for web interfaces.",
-  "website": "https://fontawesome.com/"
+  "website": "https://fontawesome.com/",
+  "status": "supported"
 }

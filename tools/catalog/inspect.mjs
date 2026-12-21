@@ -13,6 +13,7 @@ const { entries } = loadCatalog();
 const draft = arg.includes("/") || arg.includes("\\");
 const dir = draft ? resolve(arg) : entryDir(arg);
 const d = loadEntry(dir);
+console.log(d.status, d.statusReason ?? "");
 const { plan, rules, technologies } = compile([...entries.filter((x) => x.id !== d.id), d]);
 console.log(d.name, d.layers.join(", "), d.functions.join(", "), dir);
 console.log(technologies[d.name].relationships, technologies[d.name].observability);

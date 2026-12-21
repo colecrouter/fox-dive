@@ -11,5 +11,6 @@
     "ssr"
   ],
   "description": "Framework for component-based web applications.",
-  "website": "https://emberjs.com/"
+  "website": "https://emberjs.com/",
+  "status": "supported"
 }

@@ -8,5 +8,6 @@
     "components"
   ],
   "description": "Design system with a component library for application interfaces.",
-  "website": "https://ant.design/"
+  "website": "https://ant.design/",
+  "status": "supported"
 }

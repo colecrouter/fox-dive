@@ -9,5 +9,6 @@
     "caching"
   ],
   "package": "@tanstack/react-query",
-  "componentOf": "tanstack-query"
+  "componentOf": "tanstack-query",
+  "status": "supported"
 }

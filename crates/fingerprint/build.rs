@@ -18,8 +18,15 @@ fn main() {
 	if env::var_os("CARGO_FEATURE_NATIVE").is_none() {
 		return;
 	}
+	println!("cargo:rerun-if-env-changed=FOX_SUPPORTED_STRUCTURAL");
+	let supported = env::var("FOX_SUPPORTED_STRUCTURAL").ok();
 	let mut files = directories(&root)
 		.flat_map(|p| directories(&p))
+		.filter(|p| {
+			supported
+				.as_ref()
+				.is_none_or(|ids| ids.split(',').any(|id| p.ends_with(id)))
+		})
 		.map(|p| p.join("javascript/structural.rs"))
 		.filter(|p| p.is_file())
 		.collect::<Vec<_>>();

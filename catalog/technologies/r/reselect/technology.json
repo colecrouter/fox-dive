@@ -7,5 +7,6 @@
   "functions": [
     "state-management"
   ],
-  "package": "reselect"
+  "package": "reselect",
+  "status": "supported"
 }

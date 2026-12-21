@@ -7,5 +7,6 @@
     "editor"
   ],
   "description": "Embeddable code editor with syntax highlighting.",
-  "website": "https://ace.c9.io/"
+  "website": "https://ace.c9.io/",
+  "status": "supported"
 }

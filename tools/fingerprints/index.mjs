@@ -20,6 +20,7 @@ let signals;
 const sources = snapshot.comparisonPackages.map(comparisonSource);
 for (const d of definitions) {
 	const meta = json(d.dir + "/../technology.json");
+	if (action === "production" && meta.status !== "supported") continue;
 	assert.equal(meta.package, d.package, d.id);
 	sources.push(...checkLock(d));
 	const expected = names(d);
@@ -84,7 +85,7 @@ function assets(values) {
 			order(snapshot.order, Object.keys(values)).map((name) => ({ name, base: values[name] })),
 		),
 		"compact.bin": pack(order(snapshot.compact, compact.keys()).map((k) => compact.get(k))),
-		"signals.json": Buffer.from(JSON.stringify(signals)),
+		"signals.json": Buffer.from(JSON.stringify(signals ?? [])),
 		"provenance.json": Buffer.from(JSON.stringify({ sources }, null, 2) + "\n"),
 	};
 }
@@ -142,6 +143,11 @@ switch (action) {
 		}
 		console.log(definitions.length, "reference packages,", changed, "asset differences");
 		if (action === "verify" && changed) process.exitCode = 1;
+		break;
+	}
+	case "production": {
+		assert(arg, "Supply the production asset directory");
+		write(arg, groups);
 		break;
 	}
 	case "generate":

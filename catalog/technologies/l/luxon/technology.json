@@ -7,5 +7,6 @@
   "functions": [
     "date-time"
   ],
-  "package": "luxon"
+  "package": "luxon",
+  "status": "supported"
 }

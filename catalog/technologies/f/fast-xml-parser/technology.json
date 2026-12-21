@@ -9,5 +9,6 @@
     "parsing",
     "serialization"
   ],
-  "package": "fast-xml-parser"
+  "package": "fast-xml-parser",
+  "status": "supported"
 }

@@ -1,7 +1,7 @@
 import { readFileSync as read, writeFileSync as save } from "node:fs";
 import { createHash } from "node:crypto";
-import { version } from "@fox-dive/technologies/generated";
-const { sources } = JSON.parse(read("packages/fingerprints/data/provenance.json"));
+import { version } from "../../packages/technologies/dist/production.mjs";
+const { sources } = JSON.parse(read("dist/assets/provenance.json"));
 const assets = Object.fromEntries(
 	[
 		"dist/assets/catalog.bin",

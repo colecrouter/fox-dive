@@ -7,5 +7,6 @@
   "functions": [
     "date-time"
   ],
-  "package": "date-fns"
+  "package": "date-fns",
+  "status": "supported"
 }

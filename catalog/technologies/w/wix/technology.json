@@ -10,5 +10,6 @@
     "site-builder"
   ],
   "description": "Hosted website builder and content management platform.",
-  "website": "https://www.wix.com"
+  "website": "https://www.wix.com",
+  "status": "supported"
 }

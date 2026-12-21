@@ -7,5 +7,6 @@
   "functions": [
     "http"
   ],
-  "package": "axios"
+  "package": "axios",
+  "status": "supported"
 }

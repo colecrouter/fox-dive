@@ -8,5 +8,6 @@
     "ui"
   ],
   "description": "Adds reactive behavior through HTML directives.",
-  "website": "https://alpinejs.dev/"
+  "website": "https://alpinejs.dev/",
+  "status": "supported"
 }

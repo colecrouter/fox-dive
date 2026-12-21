@@ -8,5 +8,6 @@
     "state-management"
   ],
   "package": "xstate",
-  "label": "XState"
+  "label": "XState",
+  "status": "supported"
 }

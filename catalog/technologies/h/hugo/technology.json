@@ -7,5 +7,6 @@
     "ssg"
   ],
   "description": "Static site generator written in Go.",
-  "website": "https://gohugo.io/"
+  "website": "https://gohugo.io/",
+  "status": "supported"
 }

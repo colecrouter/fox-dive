@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Six default SSR examples produced byte-identical HTML with markdown-it and Marked. Investigate plugin output separately."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Compare browser builds with bundled imports and globals supplied by unrelated code. Server-only rendering exposes no client binding."
+  }
+}

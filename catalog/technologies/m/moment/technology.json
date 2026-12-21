@@ -8,5 +8,6 @@
     "date-time"
   ],
   "package": "moment",
-  "label": "Moment.js"
+  "label": "Moment.js",
+  "status": "supported"
 }

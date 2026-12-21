@@ -7,5 +7,6 @@
     "ssg"
   ],
   "description": "Static site generator for Markdown and Liquid templates.",
-  "website": "https://jekyllrb.com/"
+  "website": "https://jekyllrb.com/",
+  "status": "supported"
 }

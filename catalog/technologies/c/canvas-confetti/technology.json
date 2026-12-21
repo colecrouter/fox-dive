@@ -6,5 +6,6 @@
   "functions": [
     "animation"
   ],
-  "package": "canvas-confetti"
+  "package": "canvas-confetti",
+  "status": "supported"
 }

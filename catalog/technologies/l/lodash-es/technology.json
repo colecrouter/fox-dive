@@ -7,5 +7,6 @@
   "functions": [
     "utilities"
   ],
-  "package": "lodash-es"
+  "package": "lodash-es",
+  "status": "supported"
 }

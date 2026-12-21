@@ -9,5 +9,7 @@
   ],
   "package": "redux-thunk",
   "label": "Redux Thunk",
-  "componentOf": "redux"
+  "componentOf": "redux",
+  "status": "research",
+  "statusReason": "Only one accepted key, below the two-key threshold. Find independent evidence across standalone builds and Redux lookalikes."
 }

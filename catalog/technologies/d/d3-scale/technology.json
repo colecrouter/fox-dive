@@ -8,5 +8,6 @@
     "visualization"
   ],
   "package": "d3-scale",
-  "componentOf": "d3-array"
+  "componentOf": "d3-array",
+  "status": "supported"
 }

@@ -7,5 +7,7 @@
   "functions": [
     "validation"
   ],
-  "package": "joi"
+  "package": "joi",
+  "status": "experimental",
+  "statusReason": "Trace Swagger UI and Editor votes against unrelated code and repeat with independent applications."
 }

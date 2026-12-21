@@ -7,5 +7,6 @@
     "dom",
     "utilities"
   ],
-  "package": "jquery"
+  "package": "jquery",
+  "status": "supported"
 }

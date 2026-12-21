@@ -7,5 +7,6 @@
   "functions": [
     "serialization"
   ],
-  "package": "qs"
+  "package": "qs",
+  "status": "supported"
 }

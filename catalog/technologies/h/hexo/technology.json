@@ -7,5 +7,6 @@
     "ssg"
   ],
   "description": "Node.js framework for generating static blogs.",
-  "website": "https://hexo.io/"
+  "website": "https://hexo.io/",
+  "status": "supported"
 }

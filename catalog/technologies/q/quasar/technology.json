@@ -8,5 +8,6 @@
     "components"
   ],
   "description": "Vue framework for responsive multi-platform applications.",
-  "website": "https://quasar.dev/"
+  "website": "https://quasar.dev/",
+  "status": "supported"
 }

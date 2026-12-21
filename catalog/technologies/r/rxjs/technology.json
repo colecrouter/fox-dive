@@ -8,5 +8,6 @@
     "reactivity"
   ],
   "package": "rxjs",
-  "structuralReason": "The same observable constructor links lift, subscribe and subscription delegation."
+  "structuralReason": "The same observable constructor links lift, subscribe and subscription delegation.",
+  "status": "supported"
 }

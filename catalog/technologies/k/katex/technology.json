@@ -10,5 +10,6 @@
     "math"
   ],
   "description": "Typesets mathematical expressions in HTML and MathML.",
-  "website": "https://katex.org/"
+  "website": "https://katex.org/",
+  "status": "supported"
 }

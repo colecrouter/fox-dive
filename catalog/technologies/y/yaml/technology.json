@@ -9,5 +9,6 @@
     "parsing",
     "serialization"
   ],
-  "package": "yaml"
+  "package": "yaml",
+  "status": "supported"
 }

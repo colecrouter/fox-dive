@@ -10,5 +10,6 @@
     "syntax-highlighting"
   ],
   "package": "highlight.js",
-  "label": "Highlight.js"
+  "label": "Highlight.js",
+  "status": "supported"
 }

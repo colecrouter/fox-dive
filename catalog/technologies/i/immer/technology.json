@@ -7,5 +7,6 @@
   "functions": [
     "state-management"
   ],
-  "package": "immer"
+  "package": "immer",
+  "status": "supported"
 }

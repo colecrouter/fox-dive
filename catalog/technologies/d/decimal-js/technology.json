@@ -7,5 +7,6 @@
   "functions": [
     "math"
   ],
-  "package": "decimal.js"
+  "package": "decimal.js",
+  "status": "supported"
 }

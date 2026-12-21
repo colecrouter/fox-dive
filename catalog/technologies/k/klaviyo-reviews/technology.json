@@ -7,5 +7,6 @@
     "reviews"
   ],
   "description": "Product ratings and customer review widgets.",
-  "website": "https://www.klaviyo.com"
+  "website": "https://www.klaviyo.com",
+  "status": "supported"
 }

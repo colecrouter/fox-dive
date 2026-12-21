@@ -13,5 +13,6 @@
     "hydration"
   ],
   "description": "React framework for static and server-rendered websites.",
-  "website": "https://www.gatsbyjs.com/"
+  "website": "https://www.gatsbyjs.com/",
+  "status": "supported"
 }

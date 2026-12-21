@@ -7,5 +7,6 @@
     "animation"
   ],
   "package": "animejs",
-  "label": "Anime.js"
+  "label": "Anime.js",
+  "status": "supported"
 }

@@ -11,5 +11,6 @@
     "ssr"
   ],
   "website": "https://vuejs.org/",
-  "package": "vue"
+  "package": "vue",
+  "status": "supported"
 }

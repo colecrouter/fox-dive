@@ -10,5 +10,6 @@
     "site-builder"
   ],
   "description": "Visual site builder and content management platform.",
-  "website": "https://webflow.com"
+  "website": "https://webflow.com",
+  "status": "supported"
 }

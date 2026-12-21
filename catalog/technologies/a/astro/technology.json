@@ -19,5 +19,6 @@
     "svelte",
     "preact",
     "solid"
-  ]
+  ],
+  "status": "supported"
 }

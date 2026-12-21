@@ -7,5 +7,6 @@
     "analytics"
   ],
   "description": "Privacy-focused website analytics.",
-  "website": "https://plausible.io"
+  "website": "https://plausible.io",
+  "status": "supported"
 }

@@ -7,7 +7,7 @@ const checkFields =
 		" ",
 	);
 const fields =
-	"id name layers functions javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review checks"
+	"id name status statusReason layers functions javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review checks"
 		.split(" ")
 		.concat(relations);
 export function compile(entries) {

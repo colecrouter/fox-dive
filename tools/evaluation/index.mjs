@@ -89,7 +89,7 @@ if (split !== "development" || inputs.some((x) => x.bundle || x.js)) {
 	for (const input of inputs)
 		if (input.bundle)
 			input.js = await example(input, catalog.entries.find((d) => d.id === input.id).package);
-	const read = (f) => readFileSync("dist/assets/" + f);
+	const read = (f) => readFileSync("dist/development/" + f);
 	const wasm = read("engine.wasm"),
 		db = read("catalog.bin"),
 		signals = JSON.parse(read("signals.json"));

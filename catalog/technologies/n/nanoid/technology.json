@@ -7,5 +7,7 @@
   "functions": [
     "identifiers"
   ],
-  "package": "nanoid"
+  "package": "nanoid",
+  "status": "research",
+  "statusReason": "Only 2/12 builds matched. Compare minimal exports and copied ID generators before surfacing this utility."
 }

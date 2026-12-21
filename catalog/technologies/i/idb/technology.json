@@ -6,5 +6,6 @@
   "functions": [
     "storage"
   ],
-  "package": "idb"
+  "package": "idb",
+  "status": "supported"
 }

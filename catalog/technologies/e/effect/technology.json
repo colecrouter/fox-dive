@@ -9,5 +9,6 @@
     "reactivity"
   ],
   "package": "effect",
-  "structuralReason": "The Effect brand, variance record and iterator occur together."
+  "structuralReason": "The Effect brand, variance record and iterator occur together.",
+  "status": "supported"
 }

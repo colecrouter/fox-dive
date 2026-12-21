@@ -12,5 +12,6 @@
   "package": "lit",
   "label": "Lit",
   "website": "https://lit.dev/",
-  "description": "Lit rendering or component code. A template alone does not establish custom element registration."
+  "description": "Lit rendering or component code. A template alone does not establish custom element registration.",
+  "status": "supported"
 }

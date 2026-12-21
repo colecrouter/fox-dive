@@ -7,5 +7,7 @@
   "functions": [
     "compression"
   ],
-  "package": "fflate"
+  "package": "fflate",
+  "status": "experimental",
+  "statusReason": "Check rrweb Player attribution against independent compression implementations and bundled copies."
 }

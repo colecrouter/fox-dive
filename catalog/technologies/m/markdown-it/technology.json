@@ -9,5 +9,7 @@
     "markdown",
     "rendering"
   ],
-  "package": "markdown-it"
+  "package": "markdown-it",
+  "status": "experimental",
+  "statusReason": "Resolve suspected Swagger attribution errors. Compare server-rendered plugin output against Marked and hand-authored HTML."
 }

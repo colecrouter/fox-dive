@@ -8,5 +8,6 @@
     "date-time"
   ],
   "package": "dayjs",
-  "label": "Day.js"
+  "label": "Day.js",
+  "status": "supported"
 }

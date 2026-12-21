@@ -8,5 +8,6 @@
     "reactivity"
   ],
   "package": "@preact/signals",
-  "componentOf": "preact-signals-core"
+  "componentOf": "preact-signals-core",
+  "status": "supported"
 }

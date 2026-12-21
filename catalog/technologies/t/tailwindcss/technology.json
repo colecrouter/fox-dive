@@ -7,5 +7,6 @@
     "styling"
   ],
   "description": "Utility-first CSS framework.",
-  "website": "https://tailwindcss.com/"
+  "website": "https://tailwindcss.com/",
+  "status": "supported"
 }

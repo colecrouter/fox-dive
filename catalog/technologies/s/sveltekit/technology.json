@@ -13,5 +13,6 @@
     "hydration"
   ],
   "description": "Application framework for Svelte.",
-  "website": "https://svelte.dev/docs/kit"
+  "website": "https://svelte.dev/docs/kit",
+  "status": "supported"
 }

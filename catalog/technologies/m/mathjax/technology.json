@@ -10,5 +10,6 @@
     "math"
   ],
   "description": "Typesets mathematical expressions using browser or server rendering.",
-  "website": "https://www.mathjax.org/"
+  "website": "https://www.mathjax.org/",
+  "status": "supported"
 }

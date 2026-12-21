@@ -12,5 +12,6 @@
     "ssr",
     "hydration"
   ],
-  "website": "https://nuxt.com/"
+  "website": "https://nuxt.com/",
+  "status": "supported"
 }

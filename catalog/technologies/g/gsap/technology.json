@@ -7,5 +7,6 @@
     "animation"
   ],
   "package": "gsap",
-  "label": "GSAP"
+  "label": "GSAP",
+  "status": "supported"
 }

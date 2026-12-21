@@ -8,5 +8,6 @@
     "ssg",
     "documentation"
   ],
-  "website": "https://docusaurus.io/"
+  "website": "https://docusaurus.io/",
+  "status": "supported"
 }

@@ -7,5 +7,6 @@
     "analytics"
   ],
   "description": "Web traffic and audience analytics.",
-  "website": "https://marketingplatform.google.com/about/analytics/"
+  "website": "https://marketingplatform.google.com/about/analytics/",
+  "status": "supported"
 }

@@ -12,5 +12,6 @@
     "ssr",
     "hydration"
   ],
-  "website": "https://nextjs.org/"
+  "website": "https://nextjs.org/",
+  "status": "supported"
 }

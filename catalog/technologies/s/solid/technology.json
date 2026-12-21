@@ -11,5 +11,6 @@
     "ssr"
   ],
   "website": "https://www.solidjs.com/",
-  "package": "solid-js"
+  "package": "solid-js",
+  "status": "supported"
 }

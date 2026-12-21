@@ -7,5 +7,7 @@
   "functions": [
     "utilities"
   ],
-  "package": "fast-deep-equal"
+  "package": "fast-deep-equal",
+  "status": "research",
+  "statusReason": "A bundled equality helper says little about the stack. Establish a useful product claim and distinguish copied implementations."
 }

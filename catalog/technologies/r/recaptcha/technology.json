@@ -7,5 +7,6 @@
     "bot-protection"
   ],
   "description": "Google human verification widgets.",
-  "website": "https://www.google.com/recaptcha/about/"
+  "website": "https://www.google.com/recaptcha/about/",
+  "status": "supported"
 }

@@ -21,7 +21,14 @@ mkdirSync(dir);
 mkdirSync(dir + "/javascript");
 const save = (file, data) =>
 	writeFileSync(dir + "/" + file, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
-save("technology.json", { name, layers: ["client"], functions: ["utilities"], package: pkg });
+save("technology.json", {
+	name,
+	status: "research",
+	statusReason: "Replace scaffold examples with reviewed evidence and controls.",
+	layers: ["client"],
+	functions: ["utilities"],
+	package: pkg,
+});
 save("javascript/references.json", reference);
 writeFileSync(dir + "/javascript/references.lock", lock, { flag: "wx" });
 writeFileSync(dir + "/javascript/fingerprints.txt", "[" + pkg + "]\n", { flag: "wx" });

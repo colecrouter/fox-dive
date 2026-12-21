@@ -8,5 +8,6 @@
     "components"
   ],
   "description": "Touch-enabled slides and carousels.",
-  "website": "https://swiperjs.com/"
+  "website": "https://swiperjs.com/",
+  "status": "supported"
 }

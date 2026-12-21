@@ -8,5 +8,6 @@
     "compression"
   ],
   "package": "jszip",
-  "label": "JSZip"
+  "label": "JSZip",
+  "status": "supported"
 }

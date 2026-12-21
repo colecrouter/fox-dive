@@ -11,5 +11,6 @@
     "ssr"
   ],
   "website": "https://react.dev/",
-  "package": "react"
+  "package": "react",
+  "status": "supported"
 }

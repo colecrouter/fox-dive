@@ -8,5 +8,6 @@
     "rendering",
     "hydration"
   ],
-  "package": "react-dom"
+  "package": "react-dom",
+  "status": "supported"
 }

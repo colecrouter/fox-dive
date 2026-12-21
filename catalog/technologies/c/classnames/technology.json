@@ -7,5 +7,7 @@
   "functions": [
     "styling"
   ],
-  "package": "classnames"
+  "package": "classnames",
+  "status": "research",
+  "statusReason": "A class name helper is often transitive. Demonstrate value beyond dependency inventory and compare with clsx."
 }

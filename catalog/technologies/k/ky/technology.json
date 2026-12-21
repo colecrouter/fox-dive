@@ -7,5 +7,6 @@
   "functions": [
     "http"
   ],
-  "package": "ky"
+  "package": "ky",
+  "status": "supported"
 }

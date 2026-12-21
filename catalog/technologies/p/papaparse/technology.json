@@ -10,5 +10,6 @@
     "serialization"
   ],
   "package": "papaparse",
-  "label": "Papa Parse"
+  "label": "Papa Parse",
+  "status": "supported"
 }

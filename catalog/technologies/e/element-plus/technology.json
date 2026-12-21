@@ -8,5 +8,6 @@
     "components"
   ],
   "description": "Vue component library derived from Element UI.",
-  "website": "https://element-plus.org/"
+  "website": "https://element-plus.org/",
+  "status": "supported"
 }

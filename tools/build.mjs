@@ -9,19 +9,36 @@ import {
 	rmSync,
 	cpSync,
 } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 const run = (cmd, args, options = {}) => execFileSync(cmd, args, { stdio: "inherit", ...options });
 run("npm", ["run", "validate"]);
 const target = "wasm32-unknown-unknown";
-run("cargo", ["build", "--locked", "--release", "--features", "native", "--target", target]);
+const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
+const development = "dist/development";
+const { technologies } = await import("../packages/technologies/dist/production.mjs");
+const structural = Object.values(technologies)
+	.filter((d) => d.observability.javascript.includes("structural"))
+	.map((d) => d.id);
+run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: undefined } });
 const { target_directory } = JSON.parse(
 	execFileSync("cargo", ["metadata", "--format-version=1", "--no-deps", "--locked"]),
 );
 const assets = "dist/assets";
 mkdirSync(assets, { recursive: true });
-copyFileSync(join(target_directory, target, "release/fingerprint.wasm"), assets + "/engine.wasm");
+mkdirSync(development, { recursive: true });
+const wasm = join(target_directory, target, "release/fingerprint.wasm");
+copyFileSync(wasm, development + "/engine.wasm");
 for (const file of ["catalog.bin", "compact.bin", "signals.json"])
-	copyFileSync("packages/fingerprints/data/" + file, assets + "/" + file);
+	copyFileSync("packages/fingerprints/data/" + file, development + "/" + file);
+const { technologies: full } = await import("@fox-dive/technologies/generated");
+if (
+	Object.values(full).some(
+		(d) => d.observability.javascript.includes("structural") && !structural.includes(d.id),
+	)
+)
+	run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") } });
+copyFileSync(wasm, assets + "/engine.wasm");
+run("node", ["tools/fingerprints/index.mjs", "production", assets]);
 await import("./catalog/provenance.mjs");
 
 // One bundle per entry keeps injected functions self-contained and the popup independent of the worker.
@@ -30,6 +47,14 @@ async function bundle(entry, format = "es") {
 	const result = await build({
 		configFile: false,
 		publicDir: false,
+		resolve: {
+			alias: [
+				{
+					find: /^@fox-dive\/technologies(?:\/generated)?$/,
+					replacement: resolve("packages/technologies/dist/production.mjs"),
+				},
+			],
+		},
 		build: {
 			write: false,
 			target: cli ? "node24" : "chrome120",

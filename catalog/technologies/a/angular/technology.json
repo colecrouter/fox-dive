@@ -11,5 +11,6 @@
     "ssr"
   ],
   "website": "https://angular.dev/",
-  "package": "@angular/core"
+  "package": "@angular/core",
+  "status": "supported"
 }

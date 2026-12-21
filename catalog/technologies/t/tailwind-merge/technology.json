@@ -7,5 +7,6 @@
   "functions": [
     "styling"
   ],
-  "package": "tailwind-merge"
+  "package": "tailwind-merge",
+  "status": "supported"
 }

@@ -8,5 +8,6 @@
     "visualization"
   ],
   "package": "three",
-  "label": "Three.js"
+  "label": "Three.js",
+  "status": "supported"
 }

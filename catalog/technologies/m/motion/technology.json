@@ -13,5 +13,6 @@
     "motion-dom": "Probable",
     "framer-motion": "Probable",
     "motion-utils": "Runtime only"
-  }
+  },
+  "status": "supported"
 }

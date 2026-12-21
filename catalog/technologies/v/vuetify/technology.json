@@ -8,5 +8,6 @@
     "components"
   ],
   "description": "Material Design components for Vue.",
-  "website": "https://vuetifyjs.com/"
+  "website": "https://vuetifyjs.com/",
+  "status": "supported"
 }

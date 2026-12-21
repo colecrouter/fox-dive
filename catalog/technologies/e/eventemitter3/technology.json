@@ -7,5 +7,7 @@
   "functions": [
     "events"
   ],
-  "package": "eventemitter3"
+  "package": "eventemitter3",
+  "status": "research",
+  "statusReason": "Resolve slash-admin attribution and assess whether a shared emitter warrants a standalone finding."
 }

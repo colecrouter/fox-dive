@@ -10,5 +10,6 @@
     "components"
   ],
   "package": "lit-html",
-  "componentOf": "lit"
+  "componentOf": "lit",
+  "status": "supported"
 }

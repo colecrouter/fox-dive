@@ -8,5 +8,6 @@
     "visualization"
   ],
   "package": "d3-path",
-  "componentOf": "d3-array"
+  "componentOf": "d3-array",
+  "status": "supported"
 }

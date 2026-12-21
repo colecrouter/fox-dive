@@ -9,5 +9,6 @@
   ],
   "package": "@floating-ui/core",
   "label": "Floating UI",
-  "website": "https://floating-ui.com/"
+  "website": "https://floating-ui.com/",
+  "status": "supported"
 }

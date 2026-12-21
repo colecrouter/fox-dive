@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { engine } from "@fox-dive/parser";
 import { inspect, products } from "@fox-dive/engine";
 import { technologies } from "@fox-dive/technologies";
-const read = (f) => readFileSync("dist/assets/" + f);
+const read = (f) => readFileSync("dist/development/" + f);
 const scan = await engine(
   read("engine.wasm"),
   read("catalog.bin"),

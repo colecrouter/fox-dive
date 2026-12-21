@@ -6,5 +6,6 @@
   "functions": [
     "storage"
   ],
-  "package": "localforage"
+  "package": "localforage",
+  "status": "supported"
 }
