@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 const relations = ["requires", "implies", "excludes"];
 const checkFields =
-	"key weight direct reason selector hosts probe runtime contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
+	"key weight direct reason selector hosts probe runtime serverTiming sameOriginImages contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
 		" ",
 	);
 const fields =
@@ -86,8 +86,10 @@ export function compile(entries) {
 					selector,
 					hosts,
 					contains,
+					sameOriginImages,
 					probe,
 					runtime,
+					serverTiming,
 					customPropertyPrefix,
 					minimum,
 					initiator,
@@ -117,9 +119,20 @@ export function compile(entries) {
 					id + " direct checks require weight 3",
 				);
 				assert(
-					[pkg, selector, hosts, contains, probe || runtime, customPropertyPrefix].filter(Boolean)
-						.length === 1,
+					[
+						pkg,
+						selector,
+						hosts,
+						contains,
+						probe || runtime,
+						customPropertyPrefix,
+						serverTiming,
+					].filter(Boolean).length === 1,
 					id + " expected one source",
+				);
+				assert(
+					sameOriginImages === undefined || (sameOriginImages === true && contains && weight === 1),
+					id + " images require a weak path check",
 				);
 				assert(hosts || (!tag && !path && !prefix), id + " host filter without hosts");
 				assert(!initiator || tag === "request", id + " initiator needs request");
@@ -135,6 +148,25 @@ export function compile(entries) {
 				if (runtime) (plan.runtime ??= []).push({ key, runtime });
 				if (probe || runtime) continue;
 				assert(pkg || !(assets || distributions || files), id + " package options require package");
+				if (serverTiming) {
+					assert(
+						Array.isArray(serverTiming) &&
+							serverTiming.length >= 2 &&
+							serverTiming.length <= 16 &&
+							new Set(serverTiming).size === serverTiming.length &&
+							serverTiming.every(
+								(name) => typeof name === "string" && /^[A-Za-z0-9_.-]{1,64}$/.test(name),
+							) &&
+							weight === 1,
+						id + " invalid Server-Timing group",
+					);
+					const names = [...serverTiming].sort();
+					const sig = JSON.stringify(["serverTiming", names]);
+					assert(!signatures.has(sig), id + " duplicate Server-Timing group");
+					signatures.set(sig, id);
+					(plan.serverTiming ??= []).push({ key, names });
+					continue;
+				}
 				if (pkg) {
 					assert(
 						/^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(pkg),
@@ -196,6 +228,7 @@ export function compile(entries) {
 				if (contains) {
 					assert(typeof contains === "string" && contains.startsWith("/") && contains.length > 1);
 					plan.paths.push({ key, contains });
+					if (sameOriginImages) (plan.imagePaths ??= []).push({ key, prefix: contains });
 				}
 				if (hosts) {
 					assert(

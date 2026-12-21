@@ -17,7 +17,7 @@ export function checked(type, file) {
 	assert(validate(value), file + " " + ajv.errorsText(validate.errors));
 	return value;
 }
-const sources = ["dom", "resources", "runtime", "css"];
+const sources = ["dom", "resources", "runtime", "css", "network"];
 export function loadEntry(dir) {
 	const id = dir.split(/[\\/]/).at(-1);
 	const meta = checked("technology", join(dir, "technology.json"));

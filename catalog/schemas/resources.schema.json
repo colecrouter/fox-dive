@@ -27,6 +27,9 @@
 					"contains": {
 						"type": "string",
 						"minLength": 1
+					},
+					"sameOriginImages": {
+						"const": true
 					}
 				},
 				"required": ["key", "weight", "reason", "contains"]

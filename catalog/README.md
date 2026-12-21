@@ -7,6 +7,7 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | technology.json | Required name, status, layers and functions. Optional description, HTTPS website, local icon filename, display label, npm package and structural reason |
 | dom.json | Array of CSS selector and document probe checks |
 | resources.json | Declared asset URLs or passive timing entries |
+| network.json | [Navigation Server-Timing](../docs/evidence.md#navigation-server-timing) metric groups |
 | runtime.json | Live window and element binding checks |
 | css.json | Declared custom property checks |
 | detection.json | Optional review threshold, kind and relationships by ID |

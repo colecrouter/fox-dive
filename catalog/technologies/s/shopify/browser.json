@@ -1,0 +1,35 @@
+[
+  {
+    "pattern": "navigation and mounted section",
+    "html": "<main></main><script>document.querySelector(\"main\").className=\"shopify-section\"</script>",
+    "ready": ".shopify-section",
+    "serverTiming": [
+      "theme",
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "expected": true
+  },
+  {
+    "pattern": "section behind stripping proxy",
+    "html": "<main class=\"shopify-section\"></main>",
+    "ready": "main",
+    "expected": false
+  },
+  {
+    "pattern": "unrelated page with same metric names",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "expected": false
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "shopifyTiming",
+    "serverTiming": [
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "weight": 1,
+    "reason": "Storefront metric group in the document Server-Timing response."
+  }
+]

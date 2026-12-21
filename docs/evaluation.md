@@ -51,7 +51,7 @@ Each fixed case is retained, recovered, unresolved or a regression. A regression
 
 ## Reading the research matrix
 
-For each target, the matrix counts examples where at least one check fired per channel. DOM includes inline text probes. Resources come from document URLs, timing from supplied or browser-recorded requests. One delivery can register in both. Runtime covers page-world bindings. JavaScript counts target matches on separate bundle inputs. These columns overlap. Control activations identify shared evidence even below the finding threshold. JSON includes check keys, per-case evidence, secondary findings and reasons.
+For each target, the matrix counts examples where at least one check fired per channel. DOM includes inline text probes. Resources come from document URLs, timing from supplied or browser-recorded requests. One delivery can register in both. The separate serverTiming channel covers [document navigation metrics](evidence.md#navigation-server-timing). Runtime covers page-world bindings. JavaScript counts target matches on separate bundle inputs. These columns overlap. Control activations identify shared evidence even below the finding threshold. JSON includes check keys, per-case evidence, secondary findings and reasons.
 
 An observed positive takes precedence over a manual status. Other cells default to untested unless [research.json](../catalog/schemas/research.schema.json) explains what was investigated, unavailable or inapplicable. A blank cell is a research question. Look for an alternative usage that bypasses the strongest rule, even with perfect fixture results.
 

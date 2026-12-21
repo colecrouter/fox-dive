@@ -111,9 +111,20 @@ export function discover(
 		}
 	}
 
-	// Walk readable CSSOM rules once, including nested groups. Count distinct
-	// declared names so repeated overrides cannot inflate a signature.
 	const coverage = {};
+	// Only the document response can support a claim about the site itself.
+	// Descriptions may contain identifiers. Never read or return them.
+	if (plan.serverTiming?.length) {
+		const metrics = performance.getEntriesByType("navigation")[0]?.serverTiming;
+		coverage.serverTiming = { available: !!metrics, truncated: (metrics?.length ?? 0) > 128 };
+		if (metrics) {
+			const names = new Set();
+			for (let i = 0; i < Math.min(metrics.length, 128); i++) names.add(metrics[i].name);
+			for (const check of plan.serverTiming)
+				if (check.names.every((name) => names.has(name))) page[check.key] = true;
+		}
+	}
+	// Count distinct CSS names so repeated overrides cannot inflate a signature.
 	if (plan.css?.length) {
 		const css = (coverage.css = { unreadable: 0, truncated: false });
 		const names = new Set();
@@ -255,6 +266,31 @@ export function discover(
 			if (check.path && p !== check.path) continue;
 			if (check.prefix && !p.startsWith(check.prefix)) continue;
 			page[check.key] = true;
+		}
+	}
+	// Reuse the asset key. Images never enter script acquisition or host checks.
+	if (plan.imagePaths?.length) {
+		const images = document.images;
+		coverage.images = { truncated: images.length > 400 };
+		for (let i = 0; i < Math.min(400, images.length); i++) {
+			const src = images[i].getAttribute("src");
+			if (!src?.trim() || src.length > 8192) continue;
+			let url;
+			try {
+				url = new URL(src, document.baseURI);
+			} catch {
+				continue;
+			}
+			if (
+				!["https:", "http:"].includes(url.protocol) ||
+				url.origin !== location.origin ||
+				url.username ||
+				url.password
+			)
+				continue;
+			for (const { key, prefix } of plan.imagePaths)
+				if (url.pathname.startsWith(prefix) && url.pathname.length > prefix.length)
+					page[key] = true;
 		}
 	}
 	return { scripts, overflow, host: location.host, page, coverage };

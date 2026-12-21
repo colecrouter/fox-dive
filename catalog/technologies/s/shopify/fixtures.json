@@ -1,8 +1,15 @@
 {
   "positive": [
-    "<meta name=\"shopify-digital-wallet\">"
+    "<meta name=\"shopify-digital-wallet\">",
+    "<meta name=\"shopify-checkout-api-token\">",
+    "<div id=\"shopify-section-featured\"><script src=\"/cdn/shop/files/shop.js\"></script></div>"
   ],
   "negative": [
-    "<main>Shopify</main>"
+    "<main>Shopify</main>",
+    "<section class=\"shopify-section\"></section>",
+    "<img src=\"https://cdn.shopify.com/a.jpg\">",
+    "<div class=\"shopify-section\"><img src=\"https://other.example/cdn/shop/a.jpg\"></div>",
+    "<div class=\"shopify-section\"><img src=\"/media?url=/cdn/shop/a.jpg\"></div>",
+    "<div class=\"shopify-section\"><img src=\"/other/cdn/shop/a.jpg\"></div>"
   ]
 }

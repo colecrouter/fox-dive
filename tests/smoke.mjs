@@ -52,6 +52,33 @@ try {
 		true,
 	);
 	await timing.close();
+	const nested = await browser.newPage();
+	await nested.route("**/*", (route) =>
+		route.request().isNavigationRequest()
+			? route.fulfill({
+					contentType: "text/html",
+					body: '<section class="shopify-section"></section><script src="/shop.js"></script>',
+				})
+			: route.fulfill({
+					headers: { "Server-Timing": "pageType, servedBy, _y, _s, _cmp" },
+					contentType: "application/javascript",
+					body: "void 0;",
+				}),
+	);
+	await nested.goto("https://example.invalid/");
+	await nested.addScriptTag({ content: "globalThis.collect=" + discover.toString() });
+	const isolated = await nested.evaluate(
+		(config) => ({
+			observed: performance.getEntriesByName("https://example.invalid/shop.js")[0].serverTiming
+				.length,
+			signals: globalThis.collect(config).page,
+		}),
+		plan,
+	);
+	assert.equal(isolated.observed, 5);
+	assert(isolated.signals.shopifySection);
+	assert(!isolated.signals.shopifyTiming);
+	await nested.close();
 	const page = await browser.newPage();
 	await page.goto(new URL("../dist/playground/index.html", import.meta.url).href);
 	const results = () => page.locator("pre").evaluate((el) => JSON.parse(el.textContent));
@@ -74,7 +101,10 @@ assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed m
 assert.equal(cli.scripts.length, 1);
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
-	res.end('<meta name="generator" content="SvelteKit"><script>window.example=1</script>');
+	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
+	res.end(
+		'<section class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>window.example=1</script>',
+	);
 });
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 try {
@@ -98,6 +128,8 @@ try {
 			const report = await popup.report();
 			assert.match(report, /SvelteKit\nConfirmed match/);
 			assert.match(report, /1 of 1 scripts/);
+			assert.match(report, /Shopify\nProbable/);
+			assert.doesNotMatch(report, /private-value/);
 			console.log(name + " toolbar passed");
 		} finally {
 			await context.close();

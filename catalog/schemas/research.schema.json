@@ -20,6 +20,9 @@
 		},
 		"javascript": {
 			"$ref": "#/definitions/decision"
+		},
+		"serverTiming": {
+			"$ref": "#/definitions/decision"
 		}
 	},
 	"definitions": {

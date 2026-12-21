@@ -63,7 +63,13 @@ async function observe(browser, recipe, compiled, diff) {
 		page.on("pageerror", (e) => errors.push(e.message));
 		await page.route("**/*", (route) => {
 			const asset = assets.get(route.request().url());
-			return asset ? route.fulfill({ contentType: asset[0], body: asset[1] }) : route.abort();
+			const headers =
+				route.request().url() === origin && recipe.serverTiming
+					? { "Server-Timing": recipe.serverTiming.join(", ") }
+					: undefined;
+			return asset
+				? route.fulfill({ headers, contentType: asset[0], body: asset[1] })
+				: route.abort();
 		});
 		await page.goto(origin);
 		if (css) {
@@ -94,20 +100,39 @@ async function observe(browser, recipe, compiled, diff) {
 			content: "globalThis.collectEvidence=" + discover.toString(),
 		});
 		await collector.evaluate((el) => el.remove());
-		const { documentSignals, timingSignals, coverage } = await page.evaluate(
+		const { documentSignals, timingSignals, serverTimingSignals, coverage } = await page.evaluate(
 			({ plan, loaded }) => {
-				const doc = collectEvidence(plan, document, location, { getEntriesByType: () => [] });
+				const doc = collectEvidence(plan, document, location, {
+					getEntriesByType: (type) =>
+						type === "navigation" ? performance.getEntriesByType(type) : [],
+				});
+				const serverTimingSignals = {};
+				for (const { key } of plan.serverTiming ?? [])
+					if (doc.page[key]) {
+						serverTimingSignals[key] = true;
+						delete doc.page[key];
+					}
 				const timing = collectEvidence(
 					plan,
 					document.implementation.createHTMLDocument(),
 					location,
-					{ getEntriesByType: () => loaded },
+					{ getEntriesByType: (type) => (type === "resource" ? loaded : []) },
 				);
-				return { documentSignals: doc.page, timingSignals: timing.page, coverage: doc.coverage };
+				return {
+					serverTimingSignals,
+					documentSignals: doc.page,
+					timingSignals: timing.page,
+					coverage: doc.coverage,
+				};
 			},
 			{ plan, loaded },
 		);
-		const signals = { ...documentSignals, ...timingSignals, ...runtimeSignals };
+		const signals = {
+			...documentSignals,
+			...timingSignals,
+			...serverTimingSignals,
+			...runtimeSignals,
+		};
 		const hits = [];
 		mergePage(hits, signals, rules);
 		const name = Object.keys(technologies).find((k) => technologies[k].id === recipe.id);
@@ -122,6 +147,7 @@ async function observe(browser, recipe, compiled, diff) {
 			recipe.click,
 			recipe.ready,
 			recipe.stylesheet?.remove,
+			...(recipe.serverTiming ? [recipe.serverTiming] : []),
 		]);
 		return finding(
 			{
@@ -137,6 +163,7 @@ async function observe(browser, recipe, compiled, diff) {
 				timings: loaded,
 				documentSignals: Object.keys(documentSignals),
 				timingSignals: Object.keys(timingSignals),
+				serverTimingSignals: Object.keys(serverTimingSignals),
 				runtimeSignals: Object.keys(runtimeSignals),
 			},
 			name,

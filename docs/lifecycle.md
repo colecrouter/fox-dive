@@ -29,4 +29,4 @@ These counts describe the full development catalog. The 156 supported entries in
 
 ## Next research
 
-Phase 4.5 will examine HTTP request and response headers, optional cookie-name evidence, permissions, privacy and the limits of on-demand acquisition. The current release still uses passive Resource Timing. Product design remains a later discussion.
+Phase 4.5 [tracks](network-evidence.md) HTTP request and response headers, optional cookie-name evidence, permissions, privacy and the limits of on-demand acquisition. The first pass adds passive document timing alongside resource observations. Product design remains a later discussion.

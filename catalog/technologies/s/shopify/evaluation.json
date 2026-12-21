@@ -1,0 +1,99 @@
+[
+  {
+    "pattern": "index theme section",
+    "html": "<section class=\"shopify-section\"></section>",
+    "serverTiming": [
+      "theme",
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "expected": true,
+    "source": "Adapted metric names from https://github.com/Shopify/cli/issues/6384 with synthetic section"
+  },
+  {
+    "pattern": "password template",
+    "html": "<div id=\"shopify-section-password\"></div>",
+    "serverTiming": [
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "expected": true,
+    "source": "Adapted metric names from https://github.com/Shopify/cli/issues/6316 with synthetic section"
+  },
+  {
+    "pattern": "proxy adds metrics",
+    "html": "<main class=\"shopify-section featured\"></main>",
+    "serverTiming": [
+      "edge",
+      "db",
+      "_cmp",
+      "_s",
+      "_y",
+      "servedBy",
+      "pageType"
+    ],
+    "expected": true,
+    "source": "Synthetic reordered response"
+  },
+  {
+    "pattern": "copied section",
+    "html": "<section class=\"shopify-section\"></section>",
+    "serverTiming": [
+      "edge",
+      "db",
+      "pageType"
+    ],
+    "expected": false,
+    "source": "Synthetic control"
+  },
+  {
+    "pattern": "partial instrumentation",
+    "html": "<section class=\"shopify-section\"></section>",
+    "serverTiming": [
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s"
+    ],
+    "expected": false,
+    "source": "Synthetic control"
+  },
+  {
+    "pattern": "names alone",
+    "html": "<main></main>",
+    "serverTiming": [
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "expected": false,
+    "source": "Synthetic control"
+  },
+  {
+    "pattern": "third-party image",
+    "html": "<img src=\"https://cdn.shopify.com/a.jpg\">",
+    "serverTiming": [
+      "pageType",
+      "servedBy",
+      "_y",
+      "_s",
+      "_cmp"
+    ],
+    "expected": false,
+    "source": "Synthetic control"
+  },
+  {
+    "pattern": "image-only asset path",
+    "html": "<div id=\"shopify-section-featured\"><img src=\"/cdn/shop/files/a.jpg\"></div>",
+    "expected": true,
+    "source": "First iteration unsupported image acquisition"
+  }
+]

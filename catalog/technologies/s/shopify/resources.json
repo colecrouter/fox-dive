@@ -12,6 +12,7 @@
     "key": "shopifyAssets",
     "contains": "/cdn/shop/",
     "weight": 1,
-    "reason": "Storefront asset path."
+    "reason": "Storefront asset path.",
+    "sameOriginImages": true
   }
 ]

@@ -1,0 +1,14 @@
+{
+  "serverTiming": {
+    "status": "investigated",
+    "reason": "Compare index and password response metric sets. Proxy removal or changed instrumentation can hide this group."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Compare hosted themes, embedded buy buttons and headless clients before relying on Shopify globals."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "Shopify CDN assets can also be embedded by unrelated storefronts. Investigate exclusive initiators and paths."
+  }
+}

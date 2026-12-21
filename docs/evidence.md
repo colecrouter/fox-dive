@@ -41,6 +41,8 @@ A depth limit of 32 and a combined budget of 100,000 sheets, rules and declarati
 
 [Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A `contains` check looks for a path fragment followed by at least one further character.
 
+A one-point path check can opt into `sameOriginImages: true`. For images the path must start with the declared fragment and contain a suffix. The collector inspects src on the first 400 images, resolves relative paths against the document base and compares origins against the page. It skips credentials, non-HTTP URLs and inputs over 8,192 characters. It reports truncation under coverage.images. Scripts and images share the same vote. Images never enter script acquisition. Offline HTML resolves against a synthetic origin, so absolute first-party URLs can be missed.
+
 ```json
 [
   {
@@ -105,6 +107,14 @@ Keep the claim tied to its source. Bundled code establishes code presence. A mou
 
 The generated catalog exports `layers` and `functions` alongside `technologies`. These replace the previous category hierarchy. Consumers of `category` or `categories` should use the two arrays independently. Existing IDs stay stable. The former source field `product` is now `componentOf`. Product findings use the root's tags and retain component tags and signals in evidence.
 
-Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mjs) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, CSS covers property checks and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
+Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mjs) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, serverTiming covers navigation metric names, CSS covers property checks and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
 
 Findings list matched keys in `signals`. A signal's channels describe possible collection paths. A single CDN signal can list resources and timing while contributing only once. The development evaluator records the individual paths separately. A finding inferred solely through an implication can have an empty signal list. Its reason identifies the source technology.
+
+## Navigation Server-Timing
+
+[Network checks](../catalog/schemas/network.schema.json) read the [browser-parsed metric names](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/serverTiming) on the current document navigation. The collector looks at the first 128 entries only when a rule needs them. It reports API availability and truncation under coverage.serverTiming. An empty list can mean missing or stripped instrumentation. A client-side route change can leave the original document timing in place.
+
+Each check requires every listed name (2–16 distinct, case-sensitive names in any order) for one point. The [Shopify example](../catalog/technologies/s/shopify/network.json) combines with theme evidence. Avoid overlapping metric groups. Never read descriptions or durations for these checks. Only boolean matches enter scoring. Script, image and fetch responses cannot supply document metrics. No additional request, permission, cookie access or background listener is involved.
+
+This channel exposes a narrow part of one response header. Arbitrary request and response headers are still unavailable. Offline scans have no navigation entry. For development, supply serverTiming as an array of names in evaluation.json or browser.json. Browser recipes deliver a local Server-Timing header and read the resulting navigation entry in Chromium.

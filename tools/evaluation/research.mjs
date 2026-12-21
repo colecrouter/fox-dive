@@ -2,7 +2,15 @@ import { channelsFor } from "../catalog/taxonomy.mjs";
 import assert from "node:assert/strict";
 import { digest, summary } from "./score.mjs";
 
-export const channels = ["dom", "css", "resources", "timing", "runtime", "javascript"];
+export const channels = [
+	"dom",
+	"css",
+	"resources",
+	"timing",
+	"serverTiming",
+	"runtime",
+	"javascript",
+];
 export function matrix(entry, rows, notes = {}) {
 	const data = {};
 	for (const channel of channels) {
@@ -12,9 +20,11 @@ export function matrix(entry, rows, notes = {}) {
 			const observed =
 				channel === "timing"
 					? r.timingSignals
-					: channel === "runtime"
-						? r.runtimeSignals
-						: r.documentSignals;
+					: channel === "serverTiming"
+						? r.serverTimingSignals
+						: channel === "runtime"
+							? r.runtimeSignals
+							: r.documentSignals;
 			return keys.some((k) => observed?.includes(k));
 		});
 		const positive = activated.filter((r) => r.expected).length;

@@ -6,11 +6,17 @@ import { mergePage } from "@fox-dive/engine/rules";
 import { inspect } from "@fox-dive/engine";
 
 export const digest = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
-export function signature({ id, html, js, requests = [] }) {
-	return digest([id, html?.trim(), js, requests.map((r) => [r.name, r.initiatorType])]);
+export function signature({ id, html, js, requests = [], serverTiming }) {
+	return digest([
+		id,
+		html?.trim(),
+		js,
+		requests.map((r) => [r.name, r.initiatorType]),
+		...(serverTiming ? [serverTiming] : []),
+	]);
 }
 export function score(input, compiled, scan) {
-	const { id, pattern, expected, source, html, js, requests = [] } = input;
+	const { id, pattern, expected, source, html, js, serverTiming, requests = [] } = input;
 	assert(
 		typeof expected === "boolean" &&
 			typeof pattern === "string" &&
@@ -53,21 +59,26 @@ export function score(input, compiled, scan) {
 		try {
 			const start = performance.now();
 			({ page: signals, coverage } = discover(plan, window.document, window.location, {
-				getEntriesByType: () => requests,
+				getEntriesByType: (type) =>
+					type === "resource"
+						? requests
+						: type === "navigation" && serverTiming
+							? [{ serverTiming: serverTiming.map((name) => ({ name })) }]
+							: [],
 			}));
 			mergePage(hits, signals, rules);
 			ms = performance.now() - start;
 			// Attribute shared CDN keys independently. Synthetic observations must
 			// never be counted as evidence collected from the document itself.
 			documentSignals = Object.keys(
-				requests.length
+				requests.length || serverTiming
 					? discover(plan, window.document, window.location, { getEntriesByType: () => [] }).page
 					: signals,
 			);
 			if (requests.length)
 				timingSignals = Object.keys(
 					discover(plan, window.document.implementation.createHTMLDocument(), window.location, {
-						getEntriesByType: () => requests,
+						getEntriesByType: (type) => (type === "resource" ? requests : []),
 					}).page,
 				);
 		} finally {
@@ -81,7 +92,17 @@ export function score(input, compiled, scan) {
 			expected,
 			source,
 			signature: signature(input),
-			environment: js !== undefined ? "bundle" : requests.length ? "resource timing" : "markup",
+			environment:
+				js !== undefined
+					? "bundle"
+					: serverTiming
+						? "server timing"
+						: requests.length
+							? "resource timing"
+							: "markup",
+			serverTimingSignals: (plan.serverTiming ?? [])
+				.filter((c) => signals[c.key])
+				.map((c) => c.key),
 			documentSignals,
 			timingSignals,
 		},
