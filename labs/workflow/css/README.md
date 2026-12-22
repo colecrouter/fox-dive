@@ -37,3 +37,7 @@ npm run evaluate -- bootstrap --render
 ```
 
 To inspect candidates from another set of trusted local releases, run `node labs/workflow/css/candidates.mjs first.css second.css --controls similar.css other.css`. Candidate counts describe exact serialized declaration triples. The runtime threshold counts distinct selectors.
+
+## Independent validation
+
+The [blind trial and release sweep](validation/README.md) compare existing checks, combined detection and fingerprints alone on the same stylesheets. The blind trial gained six full distributions and no partial builds.

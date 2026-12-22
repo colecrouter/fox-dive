@@ -1,0 +1,628 @@
+{
+  "chromium": "161.0.8219.4",
+  "modes": {
+    "before": {
+      "bootstrap full": {
+        "cases": 5,
+        "hits": 2,
+        "unexpected": 0
+      },
+      "bootstrap partial": {
+        "cases": 5,
+        "hits": 2,
+        "unexpected": 0
+      },
+      "element-plus full": {
+        "cases": 4,
+        "hits": 0,
+        "unexpected": 0
+      },
+      "element-plus partial": {
+        "cases": 5,
+        "hits": 0,
+        "unexpected": 0
+      },
+      "negative control": {
+        "cases": 9,
+        "hits": 0,
+        "unexpected": 0
+      }
+    },
+    "after": {
+      "bootstrap full": {
+        "cases": 5,
+        "hits": 4,
+        "unexpected": 0
+      },
+      "bootstrap partial": {
+        "cases": 5,
+        "hits": 2,
+        "unexpected": 0
+      },
+      "element-plus full": {
+        "cases": 4,
+        "hits": 4,
+        "unexpected": 0
+      },
+      "element-plus partial": {
+        "cases": 5,
+        "hits": 0,
+        "unexpected": 0
+      },
+      "negative control": {
+        "cases": 9,
+        "hits": 0,
+        "unexpected": 0
+      }
+    },
+    "only": {
+      "bootstrap full": {
+        "cases": 5,
+        "hits": 4,
+        "unexpected": 0
+      },
+      "bootstrap partial": {
+        "cases": 5,
+        "hits": 0,
+        "unexpected": 0
+      },
+      "element-plus full": {
+        "cases": 4,
+        "hits": 4,
+        "unexpected": 0
+      },
+      "element-plus partial": {
+        "cases": 5,
+        "hits": 0,
+        "unexpected": 0
+      },
+      "negative control": {
+        "cases": 9,
+        "hits": 0,
+        "unexpected": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "source": "bootstrap@3.3.6/dist/css/bootstrap.min.css",
+      "kind": "full",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "bootstrap@3.4.0/dist/css/bootstrap-theme.css",
+      "kind": "partial",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "bootstrap@4.1.2/dist/css/bootstrap.css",
+      "kind": "full",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "bootstrapComponents .btn-group-vertical",
+        "bootstrapComponents .carousel-fade .carousel-item",
+        "bootstrapComponents .list-group-item-action",
+        "bootstrapComponents .navbar-nav .dropdown-menu"
+      ],
+      "before": [],
+      "after": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "bootstrap@4.4.0/dist/css/bootstrap-grid.min.css",
+      "kind": "partial",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "bootstrap@4.6.1/dist/css/bootstrap.min.css",
+      "kind": "full",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "bootstrapComponents .btn-group-vertical",
+        "bootstrapComponents .carousel-fade .carousel-item",
+        "bootstrapComponents .carousel.pointer-event",
+        "bootstrapComponents .list-group-item-action",
+        "bootstrapComponents .modal.modal-static .modal-dialog",
+        "bootstrapComponents .navbar-nav .dropdown-menu"
+      ],
+      "before": [],
+      "after": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "bootstrap@5.0.1/dist/css/bootstrap-utilities.rtl.min.css",
+      "kind": "partial",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "bootstrap@5.1.2/dist/css/bootstrap.rtl.css",
+      "kind": "full",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "bootstrapComponents .btn-group-vertical",
+        "bootstrapComponents .carousel-fade .carousel-item",
+        "bootstrapComponents .carousel.pointer-event",
+        "bootstrapComponents .list-group-item-action",
+        "bootstrapComponents .modal.modal-static .modal-dialog",
+        "bootstrapComponents .navbar-nav .dropdown-menu"
+      ],
+      "before": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "after": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "bootstrap@5.2.2/dist/css/bootstrap-reboot.min.css",
+      "kind": "partial",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "after": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "only": []
+    },
+    {
+      "source": "bootstrap@5.3.4/dist/css/bootstrap.css",
+      "kind": "full",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "bootstrapComponents .btn-group-vertical",
+        "bootstrapComponents .carousel-fade .carousel-item",
+        "bootstrapComponents .carousel.pointer-event",
+        "bootstrapComponents .list-group-item-action",
+        "bootstrapComponents .modal.modal-static .modal-dialog",
+        "bootstrapComponents .navbar-nav .dropdown-menu"
+      ],
+      "before": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "after": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "bootstrap@5.3.7/dist/css/bootstrap-grid.rtl.css",
+      "kind": "partial",
+      "expected": "bootstrap",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "after": [
+        [
+          "bootstrap",
+          "Probable"
+        ]
+      ],
+      "only": []
+    },
+    {
+      "source": "element-plus@2.1.9/dist/index.css",
+      "kind": "full",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "elRateTheme .el-rate .el-rate__icon",
+        "elRateTheme .el-rate.is-disabled .el-rate__item",
+        "elRateTheme .el-rate__decimal",
+        "elRateTheme .el-rate__item",
+        "elRateTheme .el-rate__text",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__label"
+      ],
+      "before": [],
+      "after": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "element-plus@2.2.26/theme-chalk/index.css",
+      "kind": "full",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "elRateTheme .el-rate .el-rate__icon",
+        "elRateTheme .el-rate.is-disabled .el-rate__item",
+        "elRateTheme .el-rate__decimal",
+        "elRateTheme .el-rate__item",
+        "elRateTheme .el-rate__text",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__label"
+      ],
+      "before": [],
+      "after": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "element-plus@2.4.4/theme-chalk/el-button.css",
+      "kind": "partial",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "element-plus@2.5.4/theme-chalk/base.css",
+      "kind": "partial",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "element-plus@2.6.2/dist/index.css",
+      "kind": "full",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "elRateTheme .el-rate .el-rate__icon",
+        "elRateTheme .el-rate.is-disabled .el-rate__item",
+        "elRateTheme .el-rate__decimal",
+        "elRateTheme .el-rate__item",
+        "elRateTheme .el-rate__text",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__label"
+      ],
+      "before": [],
+      "after": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "element-plus@2.7.7/theme-chalk/el-table.css",
+      "kind": "partial",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "element-plus@2.8.6/theme-chalk/dark/css-vars.css",
+      "kind": "partial",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "element-plus@2.9.4/theme-chalk/el-message.css",
+      "kind": "partial",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "element-plus@2.10.3/theme-chalk/index.css",
+      "kind": "full",
+      "expected": "element-plus",
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [
+        "elRateTheme .el-rate .el-rate__icon",
+        "elRateTheme .el-rate.is-disabled .el-rate__item",
+        "elRateTheme .el-rate__decimal",
+        "elRateTheme .el-rate__item",
+        "elRateTheme .el-rate__text",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core",
+        "elSwitchTheme .el-switch.is-checked .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__core .el-switch__action",
+        "elSwitchTheme .el-switch__label"
+      ],
+      "before": [],
+      "after": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ],
+      "only": [
+        [
+          "element-plus",
+          "Probable"
+        ]
+      ]
+    },
+    {
+      "source": "element-ui@2.15.12/lib/theme-chalk/index.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "element-theme-chalk@2.15.9/lib/button.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "bootstrap-icons@1.11.2/font/bootstrap-icons.min.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "bulma@0.9.3/css/bulma-rtl.min.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "foundation-sites@6.7.4/dist/css/foundation-float.min.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "normalize.css@8.0.1/normalize.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "primevue@3.49.1/resources/primevue.min.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "ant-design-vue@3.2.19/dist/antd.variable.min.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    },
+    {
+      "source": "semantic-ui-css@2.5.0/components/button.min.css",
+      "kind": "control",
+      "expected": null,
+      "coverage": {
+        "unreadable": 0,
+        "truncated": false
+      },
+      "patterns": [],
+      "before": [],
+      "after": [],
+      "only": []
+    }
+  ]
+}
