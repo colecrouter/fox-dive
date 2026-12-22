@@ -209,6 +209,26 @@ try {
       })()`),
 			);
 			assert.match(report, /SvelteKit\nConfirmed/);
+			assert.ok(
+				await popup.evaluate(`(() => {
+          const sections = [...document.querySelectorAll("#results .category")];
+          return sections.at(-1).querySelector("h2").id === "heading-library" &&
+            sections.at(-1).textContent.includes("Redux Toolkit") &&
+            sections.every(section => {
+              const heading = section.querySelector("h2");
+              return getComputedStyle(heading).position === "sticky" &&
+                Number(heading.querySelector("span").textContent) === section.querySelectorAll("details").length;
+            });
+        })()`),
+			);
+			await popup.send("Emulation.setEmulatedMedia", {
+				features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+			});
+			assert.equal(
+				await popup.evaluate('getComputedStyle(document.querySelector(".category")).animationName'),
+				"none",
+			);
+			await popup.send("Emulation.setEmulatedMedia", { features: [] });
 			assert.doesNotMatch(report, /scripts analyzed/);
 			await popup.evaluate('document.querySelector("#coverage summary").click()');
 			assert.match(await popup.report(), /1 of 1 scripts analyzed/);

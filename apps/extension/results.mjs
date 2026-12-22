@@ -30,3 +30,23 @@ export function popupRows(findings) {
 			.sort((a, b) => Number(a.library) - Number(b.library) || alphabetic.compare(a.name, b.name))
 	);
 }
+
+const categories = {
+	client: "Frontend",
+	server: "Server",
+	content: "Content",
+	integration: "Integrations",
+	build: "Build tools",
+	infrastructure: "Infrastructure",
+	network: "Network",
+	document: "Document",
+	library: "Libraries",
+};
+
+// Use the first catalogue layer as the lookup location for multi-layer entries.
+export function popupSections(rows) {
+	const groups = Object.groupBy(rows, (row) => (row.library ? "library" : row.info.layers[0]));
+	return Object.entries(categories).flatMap(([id, label]) =>
+		groups[id] ? [{ id, label, rows: groups[id] }] : [],
+	);
+}

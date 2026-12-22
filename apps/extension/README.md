@@ -11,7 +11,7 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 
 Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
 
-Results appear in a single scrollable list. Main technologies come first, followed by libraries, alphabetically within each set. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
+Results share one scrolling area with a heading and count for each populated category. Technologies appear alphabetically under their first catalogue layer, with libraries in a final section of their own. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
 
 ## What the labels mean
 

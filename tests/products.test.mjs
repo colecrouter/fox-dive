@@ -123,7 +123,7 @@ test("every catalog relationship points to a known ID and every page signal has 
 	assert.deepEqual(technologies.Toolkit.relationships.componentOf, ["redux"]);
 });
 
-import { popupRows } from "../apps/extension/results.mjs";
+import { popupRows, popupSections } from "../apps/extension/results.mjs";
 
 test("popup keeps separate package identities and sorts libraries after the main results", () => {
 	const findings = [
@@ -160,4 +160,29 @@ test("popup exposes every component independently without a parent match", () =>
 		assert.equal(rows[0].info.id, entry.id);
 		assert.equal(rows[0].library, true);
 	}
+});
+
+test("popup sections use the first layer once, omit empty sections and keep libraries last", () => {
+	const rows = popupRows(
+		["redux-toolkit", "astro", "react", "react-redux", "shopify", "angular"].map((id) =>
+			hit(id, id),
+		),
+	);
+	assert.deepEqual(
+		popupSections(rows).map(({ id, rows }) => [id, rows.map((row) => row.finding.id)]),
+		[
+			["client", ["angular", "react"]],
+			["server", ["astro"]],
+			["content", ["shopify"]],
+			["library", ["react-redux", "redux-toolkit"]],
+		],
+	);
+	assert.deepEqual(popupSections([]), []);
+});
+
+test("every catalogued identity has a popup section", () => {
+	const rows = popupRows(Object.entries(technologies).map(([name, entry]) => hit(entry.id, name)));
+	const displayed = popupSections(rows).flatMap((section) => section.rows);
+	assert.deepEqual(new Set(displayed), new Set(rows));
+	assert.equal(displayed.length, rows.length);
 });

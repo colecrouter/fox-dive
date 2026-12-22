@@ -20,9 +20,9 @@ All 187 assignments were checked against the table. Production has 174 distinct 
 - Retain all eight layer names. Of 105 previously multi-layer entries, the two remaining exceptions are Astro (server framework and static site generator) and Axios (a familiar HTTP client in both browser and server projects). These are judgment calls. Tailwind CSS moves from build to client for people looking for styling. Google Fonts belongs with integrations.
 - Keep layers and tags non-exclusive. Future search should match by display name, package name or ID, including punctuation variants like Prism.js. A match on multiple terms still produces one row.
 
-## One list
+## Popup ordering
 
-Use one scrollable list with libraries last, alphabetized within each part. The table records the display order directly. No heading, priority score, hidden libraries or exclusive taxonomy category is needed. Use the existing implementation detail treatment for the three document observations.
+The original audit table lists main results and libraries separately. The popup now groups the main results by their first catalogue layer and shows libraries in a final section. Each section lists its matches alphabetically. Additional layers and function tags remain available for lookup. The three document observations stay under implementation details.
 
 The 174 supported entries split into 74 main results, 97 libraries and 3 document observations. These are possible identities across the entire catalogue. Counts in a scan should reflect unique matched identities. The 13 non-production entries would all sort with libraries. In particular, a client framework such as React goes first while React DOM, jQuery, Prism and Redux Toolkit sort with libraries. A package name, layer or evidence method alone is insufficient to decide ordering.
 

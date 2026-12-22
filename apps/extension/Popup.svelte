@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { technologyIcon } from "./icons.mts";
+	import { popupSections } from "./results.mjs";
 	import { scan } from "./scan.mjs";
 
 	type Report = Awaited<ReturnType<typeof scan>>;
@@ -42,7 +43,7 @@
 </script>
 
 {#snippet technology(row: Row, scripts: Report["scripts"])}
-	<details>
+	<details class="technology">
 		<summary {@attach (node) => icon(node, row)}>
 			{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
 		</summary>
@@ -90,12 +91,21 @@
 		</button>
 	</div>
 
-	<h1 id="status" role="status">{status}</h1>
+	<h1 id="status" role="status" data-busy={busy}>{status}</h1>
 	{#if report}
 		<section id="content">
 			<div id="results" role="region" aria-label="Detected technologies">
-				{#each report.rows as row}
-					{@render technology(row, report.scripts)}
+				{#each popupSections(report.rows) as section, index}
+					<section
+						class="category"
+						aria-labelledby={"heading-" + section.id}
+						style:--order={Math.min(index, 4)}
+					>
+						<h2 id={"heading-" + section.id}>{section.label}<span>{section.rows.length}</span></h2>
+						{#each section.rows as row}
+							{@render technology(row, report.scripts)}
+						{/each}
+					</section>
 				{/each}
 			</div>
 			{#if report.observations.length}

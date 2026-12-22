@@ -49,12 +49,12 @@ await import("./catalog/provenance.mjs");
 
 // One bundle per entry keeps injected functions self-contained and the popup independent of the worker.
 async function bundle(entry: string, format: "es" | "iife" = "es") {
+	const popup = entry === "extension/popup";
 	const cli = entry === "cli/index";
 	const result = await build({
 		configFile: false,
-		plugins: entry === "extension/popup" ? [svelte({ configFile: false })] : [],
-		define:
-			entry === "extension/popup" ? { __TECHNOLOGY_ICONS__: JSON.stringify(assetsById.icons) } : {},
+		plugins: popup ? [svelte({ configFile: false })] : [],
+		define: popup ? { __TECHNOLOGY_ICONS__: JSON.stringify(assetsById.icons) } : {},
 		publicDir: false,
 		resolve: {
 			alias: [
@@ -67,7 +67,7 @@ async function bundle(entry: string, format: "es" | "iife" = "es") {
 		build: {
 			write: false,
 			target: cli ? "node24" : "chrome120",
-			minify: false,
+			minify: popup,
 			lib: { entry: "apps/" + entry + ".mjs", formats: [format], name: "FoxDive" },
 			rolldownOptions: { external: cli ? ["jsdom", /^node:/] : [] },
 		},
