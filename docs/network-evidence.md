@@ -8,7 +8,7 @@ The original navigation has usually finished by the time someone opens the popup
 
 - **Rescan** reads the current page without a reload or a webRequest listener.
 - **Reload & scan** requests optional webRequest access and reloads the selected tab. Save unsaved work first. Keep the popup open. Permission may persist, but the listeners exist only during this operation. The popup checks one main-frame GET for the same URL, ignoring the fragment. It waits for a successful response and tab completion, then removes the listeners. Failures, redirects, timeout or closing the popup can prevent a result. A reload can use the cache or return different content.
-- **Offline** accepts a small JSON object of selected fields with `npm run scan -- --headers response.json page.html`. Supply only fields belonging to that document. The CLI cannot verify provenance. No network access is needed.
+- **Offline** accepts a small JSON object of selected fields with `vp run scan --headers response.json page.html`. Supply only fields belonging to that document. The CLI cannot verify provenance. No network access is needed.
 
 Only catalogued fields can match. The prototype uses an exact X-Powered-By declaration for Next.js. Proxy settings can remove or forge this clue. The extension receives the headers Chrome exposes for that response and reduces them to boolean matches in the popup. It does not store or forward raw headers. Cookie names, authentication, request header collection, persistent host permissions and background monitoring remain outside this release. Revisit request fields with a specific attribution case. A request can identify the caller instead of the host.
 
@@ -31,7 +31,7 @@ Chromium smoke tests use local responses, including intercepted image and beacon
 
 ## Phase 5 pilot — document delivery and application layers
 
-A document can carry both a delivery declaration and an application declaration. For example, save the following as response.json and run `npm run scan -- --headers response.json` after building.
+A document can carry both a delivery declaration and an application declaration. For example, save the following as response.json and run `vp run scan --headers response.json` after building.
 
 ```json
 { "Server": "Vercel", "X-Powered-By": "Express" }

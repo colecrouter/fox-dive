@@ -36,7 +36,7 @@ Choose layers and function tags from the [schema enums](schemas/technology.schem
 
 For example, [Open Graph](technologies/o/open-graph/technology.json) has the metadata tag. Its implementation kind controls separate presentation. A future accessibility tag on a document feature would not establish compliance.
 
-Run `npm run catalog -- astro` for an entry's tags, relationships, checks and available evidence channels. [markdown-it](technologies/m/markdown-it/technology.json) can render Markdown at build time, on the server or in the browser. Its current detector observes JavaScript fingerprints. Attribution from server-rendered HTML is still an open research question. A rendering tag alone contributes no evidence.
+Run `vp run catalog astro` for an entry's tags, relationships, checks and available evidence channels. [markdown-it](technologies/m/markdown-it/technology.json) can render Markdown at build time, on the server or in the browser. Its current detector observes JavaScript fingerprints. Attribution from server-rendered HTML is still an open research question. A rendering tag alone contributes no evidence.
 
 ### Relationship graph
 
@@ -103,7 +103,7 @@ A product reference resolves in one hop. A root ID identifies the group even if 
 
 ## Lifecycle
 
-Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `npm run --silent backlog > docs/backlog.md`.
+Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `vp run --silent backlog > docs/backlog.md`.
 
 Only supported entries ship. A supported entry must retain supported scoring targets and its product root. Optional integrations to unavailable targets drop out of the production graph. The build filters the page plan, structural registry, reference groups, runtime and family records and compact assets. Evaluation and catalog inspection keep the full development catalog. Rebuild after changing status.
 

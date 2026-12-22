@@ -52,7 +52,7 @@ export function checkLock(d) {
 	const text = lockText(d);
 	assert(
 		existsSync(file) && readFileSync(file, "utf8") === text,
-		file + " missing or stale. Run npm run fingerprints -- lock",
+		file + " missing or stale. Run vp run fingerprints lock",
 	);
 	return JSON.parse(text).sources;
 }

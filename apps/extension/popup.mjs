@@ -1,4 +1,4 @@
-import { technologyIcon } from "./icons.mjs";
+import { technologyIcon } from "./icons.mts";
 import { reloadSignals } from "./reload.mjs";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";

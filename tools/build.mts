@@ -1,6 +1,6 @@
-import { packageIcons } from "./catalog/icons.mjs";
+import { packageIcons } from "./catalog/icons.mts";
 import { build } from "vite-plus";
-import { execFileSync } from "node:child_process";
+import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
 import {
 	readFileSync,
 	readdirSync,
@@ -13,18 +13,24 @@ import {
 } from "node:fs";
 import { createZipArchiveSync, ZipEntry } from "node:zlib";
 import { join, resolve, relative, sep } from "node:path";
-const run = (cmd, args, options = {}) => execFileSync(cmd, args, { stdio: "inherit", ...options });
-run("npm", ["run", "validate"]);
+const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
+	execFileSync(cmd, args, { stdio: "inherit", ...options });
+run("vp", ["run", "validate"]);
 const target = "wasm32-unknown-unknown";
 const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
 const development = "dist/development";
 const { technologies } = await import("../packages/technologies/dist/production.mjs");
+function hasStructure(d: { observability: { javascript: readonly string[] } }) {
+	return d.observability.javascript.includes("structural");
+}
 const structural = Object.values(technologies)
-	.filter((d) => d.observability.javascript.includes("structural"))
+	.filter(hasStructure)
 	.map((d) => d.id);
 run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: undefined } });
 const { target_directory } = JSON.parse(
-	execFileSync("cargo", ["metadata", "--format-version=1", "--no-deps", "--locked"]),
+	execFileSync("cargo", ["metadata", "--format-version=1", "--no-deps", "--locked"], {
+		encoding: "utf8",
+	}),
 );
 const assets = "dist/assets";
 mkdirSync(assets, { recursive: true });
@@ -34,18 +40,14 @@ copyFileSync(wasm, development + "/engine.wasm");
 for (const file of ["catalog.bin", "compact.bin", "signals.json"])
 	copyFileSync("packages/fingerprints/data/" + file, development + "/" + file);
 const { technologies: full } = await import("@fox-dive/technologies/generated");
-if (
-	Object.values(full).some(
-		(d) => d.observability.javascript.includes("structural") && !structural.includes(d.id),
-	)
-)
+if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id)))
 	run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") } });
 copyFileSync(wasm, assets + "/engine.wasm");
 run("node", ["tools/fingerprints/index.mjs", "production", assets]);
 await import("./catalog/provenance.mjs");
 
 // One bundle per entry keeps injected functions self-contained and the popup independent of the worker.
-async function bundle(entry, format = "es") {
+async function bundle(entry: string, format: "es" | "iife" = "es") {
 	const cli = entry === "cli/index";
 	const result = await build({
 		configFile: false,
@@ -68,7 +70,10 @@ async function bundle(entry, format = "es") {
 			rolldownOptions: { external: cli ? ["jsdom", /^node:/] : [] },
 		},
 	});
-	const [{ output }] = [result].flat();
+	const bundles = [result].flat();
+	if (bundles.length !== 1 || !("output" in bundles[0]))
+		throw Error("Unexpected build output for " + entry);
+	const { output } = bundles[0];
 	if (output.length !== 1 || output[0].type !== "chunk")
 		throw Error("Expected single bundle for " + entry);
 	return output[0].code;

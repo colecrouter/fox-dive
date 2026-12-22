@@ -37,7 +37,7 @@ A module can include local Rust tests with `detects::<Detector>(source)`. The [S
 ```sh
 cargo test --locked --features native
 rustfmt --edition 2021 --check catalog/technologies/*/*/javascript/structural.rs
-npm run build
+vp run build
 node --test tests/parser.test.mjs
 ```
 

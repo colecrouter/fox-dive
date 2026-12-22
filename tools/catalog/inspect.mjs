@@ -8,7 +8,7 @@ import { mergePage } from "@fox-dive/engine/rules";
 import { compile } from "./compile.mjs";
 import { entryDir, loadCatalog, loadEntry } from "./source.mjs";
 const [arg, file] = process.argv.slice(2);
-assert(arg, "Usage: npm run catalog -- <id or draft directory> [file.html]");
+assert(arg, "Usage: vp run catalog <id or draft directory> [file.html]");
 const { entries } = loadCatalog();
 const draft = arg.includes("/") || arg.includes("\\");
 const dir = draft ? resolve(arg) : entryDir(arg);
@@ -60,6 +60,6 @@ else if (d.checks.length) {
 }
 if (existsSync(dir + "/javascript"))
 	console.log(
-		"JavaScript sources present. Use npm run verify and npm run fingerprints -- inspect <id> for reference entries.",
+		"JavaScript sources present. Use vp run verify and vp run fingerprints inspect <id> for reference entries.",
 	);
 console.log("Page evidence only. Independent coverage not evaluated.");

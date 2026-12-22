@@ -2,9 +2,13 @@ import { createHash } from "node:crypto";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-export function packageIcons(technologies, source, output) {
-	const icons = {};
-	const seen = new Map();
+export function packageIcons(
+	technologies: Record<string, { id: string; icon?: string }> | { id: string; icon?: string }[],
+	source: string,
+	output: string,
+) {
+	const icons: Record<string, string> = {};
+	const seen = new Map<string, string>();
 	let bytes = 0;
 	for (const { id, icon } of Object.values(technologies)) {
 		if (!icon) continue;
@@ -18,7 +22,7 @@ export function packageIcons(technologies, source, output) {
 			bytes += data.length;
 			if (data.length > 5120) console.warn(id + " icon exceeds 5 KiB");
 		}
-		icons[id] = seen.get(hash);
+		icons[id] = seen.get(hash)!;
 	}
 	return { icons, bytes, unique: seen.size };
 }

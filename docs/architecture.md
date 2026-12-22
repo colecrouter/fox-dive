@@ -7,7 +7,7 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 1. [Catalog discovery](../tools/catalog/source.mjs) resolves entries and checks their JSON Schemas. The [compiler](../tools/catalog/compile.mjs) checks selectors, signal keys and relationships. It builds an acquisition plan, scoring rules and technology metadata. [Build](../tools/catalog/build.mjs) emits the generated module in packages/technologies/dist. The adjacent package exposes that data to consumers.
 2. [Cargo discovery](../crates/fingerprint/build.rs) registers catalog Rust modules. Oxc parsing and common binding helpers live in [the Rust crate](../crates/fingerprint/src/). The [parser adapter](../packages/parser/index.mjs) owns the WASM interface.
 3. [Fingerprint tooling](../tools/fingerprints/) reproduces the packed indexes from the catalog. Training is a separate, optional operation. [Fingerprint lookup](../packages/fingerprints/index.mjs) maps function keys back to reference groups.
-4. [Build orchestration](../tools/build.mjs) validates sources and snapshots, builds WASM and packages the apps with Vite+. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mjs) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
+4. [Build orchestration](../tools/build.mts) validates sources and snapshots, builds WASM and packages the apps with Vite+. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mjs) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
 
 ## From evidence to a finding
 
@@ -24,7 +24,7 @@ The [CLI](../apps/cli/index.mjs) takes local HTML and JavaScript. The [playgroun
 | catalog/ | Authored data, executable structural detectors, examples and research notes |
 | packages/ and crates/ | Shared browser, analysis, scoring and lookup capabilities |
 | apps/ | Acquisition environment, permissions, interaction and output |
-| tools/build.mjs | Release orchestration |
+| tools/build.mts | Release orchestration |
 | tools/catalog/ | Compilation, validation, scaffolding and draft inspection |
 | tools/fingerprints/ | Reference training, inspection, comparison and packing |
 | tests/ | Integration, browser and analyzer behavior |

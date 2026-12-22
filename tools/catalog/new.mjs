@@ -8,7 +8,7 @@ if (
 	!host ||
 	!/^[a-z0-9.-]+\.[a-z]+$/.test(host)
 )
-	throw Error('Usage: npm run detector:new -- id "Display name" scripts.example.org');
+	throw Error('Usage: vp run detector:new id "Display name" scripts.example.org');
 const base = entryDir(id, "catalog");
 mkdirSync("catalog/technologies/" + id[0], { recursive: true });
 mkdirSync(base);

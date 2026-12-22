@@ -10,27 +10,34 @@
 	"type": "module",
 	"scripts": {
 		"detector:new": "node tools/catalog/new.mjs",
-		"validate": "node tools/catalog/build.mjs && node tools/fingerprints/index.mjs verify && node --test tools/catalog/catalog.test.mjs tools/fingerprints/index.test.mjs",
-		"build": "node tools/build.mjs",
+		"validate": "vp run typecheck && node tools/fingerprints/index.mjs verify && node --test tools/catalog/catalog.test.mjs tools/fingerprints/index.test.mjs",
+		"build": "node tools/build.mts",
 		"scan": "node dist/cli/index.mjs",
-		"test": "npm run build && node --test tests/*.test.mjs",
-		"verify": "npm run lint && cargo fmt --all --check && rustfmt --edition 2021 --check catalog/technologies/*/*/javascript/structural.rs && cargo test --locked --features native && npm test && node tests/smoke.mjs",
+		"test": "vp run build && node --test tests/*.test.*",
+		"verify": "vp run lint && vp run format:check && cargo fmt --all --check && node tools/check-structural.mts && cargo test --locked --features native && vp run test && node tests/smoke.mjs",
 		"lint": "vp lint apps packages tools tests",
 		"labs": "npm --prefix labs run verify",
-		"format": "vp fmt apps packages tools tests && cargo fmt --all",
+		"format": "vp fmt package.json tsconfig.json vite.config.ts apps packages tools tests && cargo fmt --all",
 		"fingerprints": "node tools/fingerprints/index.mjs",
 		"catalog": "node tools/catalog/build.mjs && node tools/catalog/inspect.mjs",
 		"fingerprint:new": "node tools/fingerprints/new.mjs",
 		"evaluate": "node tools/evaluation/index.mjs",
-		"backlog": "node tools/catalog/backlog.mjs"
+		"backlog": "node tools/catalog/backlog.mjs",
+		"prepare": "effect-tsgo patch --typescript --tsrs",
+		"typecheck": "node tools/catalog/build.mjs && tsrs --noEmit",
+		"format:check": "vp fmt --check package.json tsconfig.json vite.config.ts apps packages tools tests"
 	},
 	"devDependencies": {
+		"@effect/tsgo": "0.79.0",
+		"@types/node": "^26.6.12",
 		"playwright": "1.66.1",
+		"typescript": "7.1.2",
 		"vite-plus": "1.11.1"
 	},
 	"overrides": {
 		"vite-plus": {
-			"oxlint": "1.99.0"
+			"oxlint": "1.99.0",
+			"oxfmt": "0.84.0"
 		}
 	},
 	"engines": {

@@ -1,0 +1,32 @@
+{
+	"$schema": "./node_modules/@effect/tsgo/schema.json",
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "NodeNext",
+		"strict": true,
+		"noEmit": true,
+		"erasableSyntaxOnly": true,
+		"verbatimModuleSyntax": true,
+		"allowImportingTsExtensions": true,
+		"allowJs": true,
+		"skipLibCheck": true,
+		"types": ["node"],
+		"plugins": [
+			{
+				"name": "@effect/language-service"
+			}
+		]
+	},
+	"include": [
+		"vite.config.ts",
+		"apps/**/*.mts",
+		"packages/**/*.mts",
+		"tools/**/*.mts",
+		"tests/**/*.mts",
+		"apps/**/*.ts",
+		"packages/**/*.ts",
+		"tools/**/*.ts",
+		"tests/**/*.ts"
+	],
+	"exclude": ["**/dist/**", "**/node_modules/**"]
+}

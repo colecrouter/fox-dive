@@ -13,7 +13,7 @@ Separate rendered applications, inert HTML, passive requests and bundled JavaScr
 
 ## Checks and benchmarks
 
-Production CI runs npm run verify. The optional npm run labs command uses [research prerequisites](../labs/README.md) to replay historical JavaScript and application behavior. The [pilot](../labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
+Production CI runs vp run verify. The optional vp run labs command uses [research prerequisites](../labs/README.md) to replay historical JavaScript and application behavior. The [pilot](../labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
 
 The pilot counts Probable and Confirmed for recall. Its confirmed precision check uses the lower endpoint of a two-sided 95% Wilson interval. Related examples can violate independence. Thresholds, sample design and changes to a frozen corpus warrant separate review. Current evidence falls short of the 90% recall and 99% precision-evidence targets. Expansion remains paused.
 
@@ -21,9 +21,9 @@ The [contribution trial](../labs/contribution/README.md) records the independent
 
 ## Focused evaluation
 
-From the root use npm ci and npm run build. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `npm run evaluate -- bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Add `--json` and use npm run --silent for machine-readable output. Page rules compile from current source. Rebuild after changing WASM or reference assets.
+From the root use vp install --frozen-lockfile and vp run build. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/evaluation/index.mjs ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
 
-Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under npm run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
+Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under vp run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
 
 ```json
 [{"pattern":"late script","source":"https://example.org/docs","expected":true,"html":"","requests":[{"name":"https://example.org/sdk.js","initiatorType":"script"}]}]
@@ -41,8 +41,8 @@ Choose a new path once per trial. This example measures what the browser cases a
 npm ci --prefix labs/pilot --legacy-peer-deps --ignore-scripts
 npx playwright install chromium
 mkdir -p labs/generated/research
-npm run evaluate -- bootstrap --freeze labs/generated/research/before.json
-npm run evaluate -- bootstrap --render --compare labs/generated/research/before.json
+vp run evaluate bootstrap --freeze labs/generated/research/before.json
+vp run evaluate bootstrap --render --compare labs/generated/research/before.json
 ```
 
 The first command that scores cases creates an exclusive snapshot of input digests, labels, outcomes and build identifiers. Keep this file across iterations. Comparison rejects edited snapshots, a different ID selection, missing or changed inputs and changed labels. It matches by content even after renaming a pattern. Browser identity includes built assets, package version, readiness and interaction settings. Keep the browser version stable as well. Checksums catch accidental drift. Independent review still owns labels, semantic duplication and the decision to replace a snapshot.
@@ -66,8 +66,8 @@ The entry can import pilot dependencies and mount into `root`. The named package
 After the [local application setup](#comparing-development-cases), run from the repository root.
 
 ```sh
-npm run evaluate -- sentry-browser --runtime-diff
-npm run --silent evaluate -- sentry-browser --runtime-diff --watch __SENTRY__ --json
+vp run evaluate sentry-browser --runtime-diff
+vp exec node tools/evaluation/index.mjs sentry-browser --runtime-diff --watch __SENTRY__ --json
 ```
 
 This opt-in development mode implies `--render`. Each trusted recipe gets a fresh page. The first snapshot follows initial HTML and stylesheet setup, immediately before the application bundle. The second follows the optional click and ready selector. Inline setup in the initial HTML is already present at baseline. The CLI shows top-level changes. Each Chromium row in JSON has runtimeDiff.changes with path arrays, change kinds and types. Compare matching controls before promoting a path to a [runtime check](evidence.md#nested-runtime-checks).

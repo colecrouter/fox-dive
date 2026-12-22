@@ -1,4 +1,4 @@
-const paths = {
+const paths: Record<string, string> = {
 	client: "M2 3h16v14H2zM2 7h16M5 5h.1M7 5h.1",
 	server: "M2 3h16v6H2zM2 11h16v6H2zM5 6h1m-1 8h1M13 6h2m-2 8h2",
 	network: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M2 10h16M10 2q-7 8 0 16 7-8 0-16",
@@ -10,7 +10,13 @@ const paths = {
 	library: "M10 2l8 4v8l-8 4-8-4V6zM2 6l8 4 8-4M10 10v8M6 4l8 4",
 };
 
-export function technologyIcon(row, src) {
+type IconRow = {
+	library: boolean;
+	info?: { layers: string[] };
+	finding: { layers?: string[] };
+};
+
+export function technologyIcon(row: IconRow, src?: string): SVGSVGElement | HTMLImageElement {
 	if (src) {
 		const image = document.createElement("img");
 		image.alt = "";
@@ -18,7 +24,7 @@ export function technologyIcon(row, src) {
 		image.src = src;
 		return image;
 	}
-	const layer = row.info?.layers[0] ?? row.finding.layers?.[0];
+	const layer = row.info?.layers[0] ?? row.finding.layers?.[0] ?? "library";
 	const ns = "http://www.w3.org/2000/svg";
 	const svg = document.createElementNS(ns, "svg");
 	svg.setAttribute("viewBox", "0 0 20 20");

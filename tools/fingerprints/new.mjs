@@ -11,7 +11,7 @@ assert(
 		list &&
 		list.split(",").every((x) => /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(x)) &&
 		name.trim(),
-	'Usage: npm run fingerprint:new -- id package export[,export...] "Display name"',
+	'Usage: vp run fingerprint:new id package export[,export...] "Display name"',
 );
 const reference = { package: pkg, exports: [...new Set(list.split(","))] };
 const lock = lockText(reference);
