@@ -1,0 +1,104 @@
+import { createRequire } from "node:module";
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
+import { catalogReader, readJson } from "../catalog/reader.mts";
+import { renderBatch, EvaluationError } from "./browser.mts";
+import { observe } from "./observe.mjs";
+import type { compile } from "../catalog/compile.mjs";
+
+type Recipe = {
+	id: string;
+	pattern: string;
+	expected: boolean;
+	html: string;
+	package?: string;
+	stylesheet?: { file: string; cdn?: boolean; remove?: boolean };
+	entry?: string;
+	alias?: Record<string, string>;
+	ready: string;
+	click?: string;
+	serverTiming?: string[];
+};
+type Diff = { watch: string[]; values: boolean };
+const origin = "https://fixture.invalid/";
+export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (recipe: Recipe) {
+	const fs = yield* FileSystem.FileSystem;
+	const path = yield* Path.Path;
+	const root = path.resolve("labs/pilot");
+	const { package: pkg, entry, stylesheet } = recipe;
+	const dependency = (file: string) => path.join(root, "node_modules", pkg ?? "", file);
+	const version = pkg
+		? (yield* readJson<{ version: string }>(dependency("package.json"))).version
+		: undefined;
+	const assets = new Map<string, [string, string]>();
+	assets.set(origin, ["text/html", '<!doctype html><div id="root">' + recipe.html + "</div>"]);
+	const js = origin + "app.js";
+	if (entry) {
+		const result = yield* Effect.tryPromise(async () => {
+			// Resolve the isolated pilot install from its own package boundary.
+			const { build } = createRequire(path.join(root, "package.json"))("esbuild");
+			return build({
+				absWorkingDir: root,
+				stdin: {
+					contents: "const root=document.getElementById('root');" + entry,
+					resolveDir: root,
+				},
+				bundle: true,
+				minify: true,
+				metafile: true,
+				write: false,
+				alias: recipe.alias,
+				define: { "process.env.NODE_ENV": '"production"' },
+			});
+		});
+		const outputs: { inputs: Record<string, { bytesInOutput: number }> }[] = Object.values(
+			result.metafile.outputs,
+		);
+		if (
+			!Object.entries(outputs[0].inputs).some(
+				([name, file]) => name.includes("node_modules/" + pkg + "/") && file.bytesInOutput,
+			)
+		)
+			return yield* new EvaluationError({ message: recipe.pattern + " removed its package" });
+		assets.set(js, ["application/javascript", result.outputFiles[0].text]);
+	}
+	let css;
+	if (stylesheet) {
+		css = stylesheet.cdn
+			? "https://cdn.jsdelivr.net/npm/" + pkg + "@" + version + "/" + stylesheet.file
+			: origin + "app.css";
+		assets.set(css, ["text/css", yield* fs.readFileString(dependency(stylesheet.file))]);
+	}
+	return { assets, css, js: entry ? js : null, source: pkg ? pkg + "@" + version : "control" };
+});
+
+export const renderEffect = Effect.fn("evaluate.render")(function* (
+	ids: string[],
+	compiled: ReturnType<typeof compile>,
+	draft?: string,
+	diff?: Diff,
+	jobs = 1,
+) {
+	const fs = yield* FileSystem.FileSystem;
+	const path = yield* Path.Path;
+	const { entryDir, checked } = yield* catalogReader;
+	const recipes: Recipe[] = [];
+	for (const id of ids) {
+		const file = path.join(draft ?? entryDir(id), "browser.json");
+		if (yield* fs.exists(file)) {
+			for (const recipe of yield* checked("browser", file)) recipes.push({ ...recipe, id });
+		}
+	}
+	return yield* renderBatch(
+		recipes,
+		(browser, page, recipe) =>
+			Effect.gen(function* () {
+				const prepared = yield* prepareRecipe(recipe);
+				return yield* Effect.tryPromise(() =>
+					observe(browser, page, recipe, compiled, diff, prepared),
+				);
+			}),
+		jobs,
+	);
+});

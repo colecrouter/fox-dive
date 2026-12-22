@@ -37,13 +37,12 @@ function close(stage: string) {
 type Recipe = { id: string; pattern: string };
 type Row = { signature: string; pattern: string };
 
-export function renderBatch<A extends Recipe, B extends Row>(
-	load: () => A[],
-	observe: (browser: Browser, page: Page, recipe: A) => Promise<B>,
+export function renderBatch<A extends Recipe, B extends Row, E, R>(
+	recipes: A[],
+	observe: (browser: Browser, page: Page, recipe: A) => Effect.Effect<B, E, R>,
 	jobs: number,
 ) {
 	return Effect.gen(function* () {
-		const recipes = yield* Effect.try({ try: load, catch: failure("Loading browser recipes") });
 		if (!recipes.length)
 			return yield* new EvaluationError({ message: "No browser.json recipes for this selection" });
 		const launcher = yield* BrowserLauncher;
@@ -59,8 +58,7 @@ export function renderBatch<A extends Recipe, B extends Row>(
 								try: () => browser.newPage({ serviceWorkers: "block" }),
 								catch: context,
 							}),
-							(page) =>
-								Effect.tryPromise({ try: () => observe(browser, page, recipe), catch: context }),
+							(page) => observe(browser, page, recipe).pipe(Effect.mapError(context)),
 							close("Closing page"),
 						);
 					},

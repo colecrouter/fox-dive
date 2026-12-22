@@ -19,6 +19,14 @@
 					{
 						"include": ["tools/evaluation/cli.mts"],
 						"options": { "allowedUnstableApis": ["effect/cli"] }
+					},
+					{
+						"include": [
+							"tools/catalog/reader.mts",
+							"tools/evaluation/report.mts",
+							"tools/evaluation/render.mts"
+						],
+						"options": { "allowedUnstableApis": ["effect/FileSystem", "effect/Path"] }
 					}
 				]
 			}

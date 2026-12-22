@@ -12,5 +12,35 @@ export default defineConfig({
 			"tests/example.html",
 		],
 	},
-	lint: { ignorePatterns: ["labs/**", "dist/**", "**/dist/**"] },
+	lint: {
+		overrides: [
+			{
+				files: [
+					"tools/evaluation/**/*.{mjs,mts}",
+					"tools/catalog/reader.mts",
+					"tools/catalog/entry.mjs",
+				],
+				rules: {
+					"no-console": "error",
+					"no-restricted-globals": [
+						"error",
+						{ name: "process", message: "Use Effect Config or a platform service." },
+					],
+					"no-restricted-imports": [
+						"error",
+						{
+							patterns: [
+								{
+									regex:
+										"^(node:)?(fs|path|process|console|child_process|os|url|readline|tty|worker_threads)(/|$)",
+									message: "Use Effect services for platform I/O.",
+								},
+							],
+						},
+					],
+				},
+			},
+		],
+		ignorePatterns: ["labs/**", "dist/**", "**/dist/**"],
+	},
 });

@@ -1,11 +1,19 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as ConfigProvider from "effect/ConfigProvider";
+import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import { catalogReader } from "../tools/catalog/reader.mts";
+import { loadCatalog } from "../tools/catalog/source.mjs";
 import { BrowserLauncher, renderBatch } from "../tools/evaluation/browser.mts";
+import { prepareEvaluation, printSummary } from "../tools/evaluation/report.mts";
+import { prepareRecipe } from "../tools/evaluation/render.mts";
 
 const recipes = ["one", "two", "three"].map((pattern) => ({ id: "example", pattern }));
 
@@ -25,9 +33,11 @@ function batch(observe, jobs = 2) {
 			events.push("browser");
 		},
 	};
-	const program = renderBatch(() => recipes, observe, jobs).pipe(
-		Effect.provideService(BrowserLauncher, { launch: async () => browser }),
-	);
+	const program = renderBatch(
+		recipes,
+		(...args) => Effect.tryPromise({ try: () => observe(...args), catch: (error) => error }),
+		jobs,
+	).pipe(Effect.provideService(BrowserLauncher, { launch: async () => browser }));
 	return { events, program };
 }
 
@@ -119,12 +129,107 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 	const before = cli(root, "--freeze", file);
 	assert.equal(before.status, 0, before.stderr);
 	assert.equal(JSON.parse(before.stdout).summary.hits, 1);
+	const saved = readFileSync(file, "utf8");
 	rule(".other");
 	const overwrite = cli(root, "--freeze", file);
 	assert.equal(overwrite.status, 1);
-	assert.match(overwrite.stderr, /EEXIST/);
+	assert.match(overwrite.stderr, /AlreadyExists/);
+	assert.equal(readFileSync(file, "utf8"), saved);
 	const after = cli(root, "--compare", file);
 	assert.equal(after.status, 1);
 	assert.match(after.stderr, /Regression/);
 	assert.equal(JSON.parse(after.stdout).comparison.changes[0].outcome, "regression");
+});
+
+test("Effect and synchronous readers decode the same catalogue", async () => {
+	const catalog = await Effect.runPromise(
+		Effect.gen(function* () {
+			const reader = yield* catalogReader;
+			return yield* reader.loadCatalog();
+		}).pipe(
+			Effect.provide(ConfigProvider.layer(ConfigProvider.fromUnknown({}))),
+			Effect.provide(NodeServices.layer),
+		),
+	);
+	assert.deepEqual(catalog, loadCatalog());
+});
+
+test("injected configuration, files and console drive a complete evaluation", async () => {
+	const root = join(tmpdir(), "fox-virtual");
+	const dir = join(root, "technologies", "d", "demo");
+	const files = new Map([
+		[
+			"technology.json",
+			{ name: "Demo", layers: ["client"], functions: ["ui"], status: "supported" },
+		],
+		[
+			"dom.json",
+			[{ key: "demo", selector: ".demo", reason: "Demo marker.", specificity: "identifying" }],
+		],
+		["fixtures.json", { positive: ['<div class="demo"></div>'], negative: ["<div></div>"] }],
+	]);
+	const lines = [];
+	const writes = [];
+	const run = Effect.gen(function* () {
+		const { finish } = yield* prepareEvaluation({ id: "demo", split: "development" });
+		const report = yield* finish([], { live: false, save: "virtual.json" });
+		yield* printSummary(report, false);
+		return report;
+	});
+	await Effect.runPromise(
+		Effect.gen(function* () {
+			const fs = yield* FileSystem.FileSystem;
+			const output = yield* Console.Console;
+			const memory = FileSystem.makeNoop({
+				readDirectory: (file) =>
+					Effect.succeed(
+						file === dir ? [...files.keys()] : file.endsWith("technologies") ? ["d"] : ["demo"],
+					),
+				stat: (file) => Effect.succeed({ type: file.endsWith(".json") ? "File" : "Directory" }),
+				exists: (file) => Effect.succeed(files.has(file.slice(dir.length + 1))),
+				readFileString: (file) =>
+					file.startsWith(dir)
+						? Effect.succeed(JSON.stringify(files.get(file.slice(dir.length + 1))))
+						: fs.readFileString(file),
+				writeFileString: (file, text, options) =>
+					Effect.sync(() => {
+						writes.push([file, JSON.parse(text), options.flag]);
+					}),
+			});
+			yield* run.pipe(
+				Effect.provideService(FileSystem.FileSystem, memory),
+				Effect.provideService(Console.Console, {
+					...output,
+					log: (...args) => lines.push(args.join(" ")),
+				}),
+				Effect.provide(ConfigProvider.layer(ConfigProvider.fromUnknown({ FOX_CATALOG: root }))),
+			);
+		}).pipe(Effect.provide(NodeServices.layer)),
+	);
+	assert.equal(writes.length, 1);
+	assert.equal(writes[0][0], "virtual.json");
+	assert.equal(writes[0][1].rows.length, 2);
+	assert.equal(writes[0][2], "wx");
+	assert.ok(lines.some((line) => line.includes("demo 1/1 positives")));
+});
+
+test("stylesheet recipes load the package version and CSS from the injected filesystem", async () => {
+	const result = await Effect.runPromise(
+		prepareRecipe({
+			package: "virtual",
+			stylesheet: { file: "style.css", cdn: true },
+			html: "",
+		}).pipe(
+			Effect.provideService(
+				FileSystem.FileSystem,
+				FileSystem.makeNoop({
+					readFileString: (file) =>
+						Effect.succeed(file.endsWith("package.json") ? '{"version":"1.2.3"}' : ".test{}"),
+				}),
+			),
+			Effect.provide(NodeServices.layer),
+		),
+	);
+	assert.equal(result.css, "https://cdn.jsdelivr.net/npm/virtual@1.2.3/style.css");
+	assert.deepEqual(result.assets.get(result.css), ["text/css", ".test{}"]);
 });

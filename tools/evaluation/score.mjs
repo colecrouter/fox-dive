@@ -7,6 +7,7 @@ import { mergePage } from "@fox-dive/engine/rules";
 import { inspect } from "@fox-dive/engine";
 
 export const digest = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+/** @param {{id:string, html?:string, js?:string, requests?:Array<{name:string, initiatorType:string}>, responseHeaders?:object, serverTiming?:string[]}} input */
 export function signature({ id, html, js, requests = [], responseHeaders, serverTiming }) {
 	return digest([
 		id,

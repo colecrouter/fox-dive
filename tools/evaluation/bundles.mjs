@@ -1,13 +1,11 @@
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 
 const training = new URL("../fingerprints/training/", import.meta.url);
 const { build } = createRequire(training)("esbuild");
-const current = fileURLToPath(new URL("current/", training));
 
 // Re-exporting the selected API gives esbuild a public surface to retain
 // while still allowing unrelated parts of the package to be tree-shaken.
-export async function bundles(split) {
+export async function bundles(split, current) {
 	const { default: cases } = await import("../../labs/workflow/bundles-" + split + ".mjs");
 	const results = [];
 	for (const [id, sides] of Object.entries(cases)) {
@@ -21,14 +19,14 @@ export async function bundles(split) {
 					expected,
 					pattern,
 					source,
-					js: await bundle(source, pkg, id, expected, pattern),
+					js: await bundle(source, pkg, id, expected, pattern, current),
 				});
 			}
 		}
 	}
 	return results;
 }
-export async function example(row, target) {
+export async function example(row, target, current) {
 	const { entry, exports } = row.bundle;
 	if (
 		!target ||
@@ -39,9 +37,9 @@ export async function example(row, target) {
 	)
 		throw Error("Invalid bundle recipe");
 	const source = "export { " + exports.join(", ") + ' } from "' + entry + '";';
-	return bundle(source, entry, target, row.expected, row.pattern);
+	return bundle(source, entry, target, row.expected, row.pattern, current);
 }
-async function bundle(source, pkg, id, expected, pattern) {
+async function bundle(source, pkg, id, expected, pattern, current) {
 	const result = await build({
 		stdin: { contents: source, resolveDir: current },
 		absWorkingDir: current,

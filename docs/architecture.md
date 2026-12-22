@@ -11,7 +11,9 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 
 ## Evaluation tooling
 
-The development [evaluation command](../tools/evaluation/cli.mts) uses Effect 4 for argument handling and error reporting. Its Node entry point stays available to historical replays. The [browser service](../tools/evaluation/browser.mts) scopes Chromium and individual pages to each run, accepts a replacement launcher for tests, and limits parallel work. [Report generation](../tools/evaluation/report.mjs) reuses the existing scoring and comparison functions. Only the evaluation CLI opts into the unstable Effect CLI API. The shipped scanner and extension have no Effect runtime dependency.
+The development [evaluation command](../tools/evaluation/cli.mts) uses Effect 4 for argument handling and error reporting. The [browser service](../tools/evaluation/browser.mts) scopes Chromium and individual pages to each run, accepts a replacement launcher for tests, and limits parallel work. [Report generation](../tools/evaluation/report.mts) uses Effect FileSystem, Path, Config and Console services. The [catalogue reader](../tools/catalog/reader.mts) shares [validation and assembly](../tools/catalog/entry.mjs) with the synchronous build tools.
+
+The CLI and [historical replay adapter](../tools/evaluation/render.mjs) provide Node services at the entry points. Lint guards against direct filesystem, path, process and console access in the migrated modules. Node assertions, synchronous snapshot hashing and the isolated esbuild module loader remain in use. Only the evaluation CLI opts into the unstable Effect CLI API. The shipped scanner and extension have no Effect runtime dependency.
 
 ## From evidence to a finding
 

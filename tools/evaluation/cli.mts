@@ -51,28 +51,22 @@ const command = Command.make(
 				return yield* invalid("Use --jobs 1–4 with --render or --runtime-diff");
 			const diff = runtime ? { watch: watch?.split(",") ?? [], values } : undefined;
 			const { prepareEvaluation, printSummary } = yield* Effect.tryPromise({
-				try: () => import("./report.mjs"),
+				try: () => import("./report.mts"),
 				catch: failure("Loading evaluator"),
 			});
-			const { ids, compiled, finish } = yield* Effect.tryPromise({
-				try: () => prepareEvaluation({ id, split, draft }),
-				catch: failure("Evaluating " + id),
-			});
+			const { ids, compiled, finish } = yield* prepareEvaluation({ id, split, draft });
 			const rendered = live
 				? yield* Effect.gen(function* () {
 						const { renderEffect } = yield* Effect.tryPromise({
-							try: () => import("./render.mjs"),
+							try: () => import("./render.mts"),
 							catch: failure("Loading renderer"),
 						});
 						return yield* renderEffect(ids, compiled, draft, diff, jobs ?? 1);
 					})
 				: [];
-			const report = yield* Effect.try({
-				try: () => finish(rendered, { live, save, prior }),
-				catch: failure("Reporting " + id),
-			});
+			const report = yield* finish(rendered, { live, save, prior });
 			if (jsonOutput) yield* Console.log(JSON.stringify(report, null, 2));
-			else printSummary(report, diff);
+			else yield* printSummary(report, Boolean(diff));
 			if (report.comparison?.changes.some((c) => c.outcome === "regression"))
 				return yield* invalid("Regression against saved snapshot");
 		}).pipe(
