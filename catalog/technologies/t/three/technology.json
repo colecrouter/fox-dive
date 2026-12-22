@@ -4,10 +4,10 @@
     "client"
   ],
   "functions": [
-    "graphics",
-    "visualization"
+    "graphics"
   ],
   "package": "three",
   "label": "Three.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

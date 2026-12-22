@@ -1,8 +1,7 @@
 {
   "name": "redux-thunk",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
@@ -11,5 +10,6 @@
   "label": "Redux Thunk",
   "componentOf": "redux",
   "status": "research",
-  "statusReason": "Only one accepted key, below the two-key threshold. Find independent evidence across standalone builds and Redux lookalikes."
+  "statusReason": "Only one accepted key, below the two-key threshold. Find independent evidence across standalone builds and Redux lookalikes.",
+  "library": true
 }

@@ -1,12 +1,10 @@
 {
   "name": "Shopify",
   "layers": [
-    "content",
-    "infrastructure"
+    "content"
   ],
   "functions": [
-    "commerce",
-    "hosting"
+    "e-commerce"
   ],
   "status": "supported"
 }

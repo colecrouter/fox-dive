@@ -1,13 +1,13 @@
 {
   "name": "events",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "events"
   ],
   "package": "events",
   "status": "research",
-  "statusReason": "Resolve Swagger Editor attribution and distinguish a bundled Node compatibility shim from application use."
+  "statusReason": "Resolve Swagger Editor attribution and distinguish a bundled Node compatibility shim from application use.",
+  "library": true
 }

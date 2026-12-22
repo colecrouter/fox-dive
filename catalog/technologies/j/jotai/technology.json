@@ -1,12 +1,12 @@
 {
   "name": "jotai",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
   ],
   "package": "jotai",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -1,12 +1,12 @@
 {
   "name": "sanitize-html",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "sanitization"
   ],
   "package": "sanitize-html",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

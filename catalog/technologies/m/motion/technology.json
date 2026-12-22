@@ -14,5 +14,6 @@
     "framer-motion": "Probable",
     "motion-utils": "Runtime only"
   },
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

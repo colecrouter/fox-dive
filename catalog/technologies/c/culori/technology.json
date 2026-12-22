@@ -1,12 +1,12 @@
 {
   "name": "culori",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "color"
   ],
   "package": "culori",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

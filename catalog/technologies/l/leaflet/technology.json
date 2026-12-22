@@ -4,10 +4,10 @@
     "client"
   ],
   "functions": [
-    "maps",
-    "visualization"
+    "maps"
   ],
   "description": "Interactive maps with tile layers, markers and overlays.",
   "website": "https://leafletjs.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

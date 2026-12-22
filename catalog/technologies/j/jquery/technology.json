@@ -4,9 +4,9 @@
     "client"
   ],
   "functions": [
-    "dom",
-    "utilities"
+    "dom"
   ],
   "package": "jquery",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

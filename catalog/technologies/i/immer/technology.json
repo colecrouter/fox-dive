@@ -1,12 +1,12 @@
 {
   "name": "immer",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
   ],
   "package": "immer",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

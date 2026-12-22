@@ -1,13 +1,13 @@
 {
   "name": "moment",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "date-time"
   ],
   "package": "moment",
   "label": "Moment.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

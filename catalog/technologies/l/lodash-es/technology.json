@@ -1,12 +1,12 @@
 {
   "name": "lodash-es",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "utilities"
   ],
   "package": "lodash-es",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

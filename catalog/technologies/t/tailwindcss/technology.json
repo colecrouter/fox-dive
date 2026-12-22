@@ -1,7 +1,7 @@
 {
   "name": "Tailwind CSS",
   "layers": [
-    "build"
+    "client"
   ],
   "functions": [
     "styling"

@@ -4,10 +4,10 @@
     "client"
   ],
   "functions": [
-    "maps",
-    "visualization"
+    "maps"
   ],
   "description": "Open-source WebGL rendering for interactive maps.",
   "website": "https://maplibre.org/maplibre-gl-js/docs/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -1,12 +1,12 @@
 {
   "name": "pako",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "compression"
   ],
   "package": "pako",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

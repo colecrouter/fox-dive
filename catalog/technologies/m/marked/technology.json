@@ -1,14 +1,13 @@
 {
   "name": "marked",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
     "markdown",
     "rendering"
   ],
   "package": "marked",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

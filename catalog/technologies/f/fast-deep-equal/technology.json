@@ -1,13 +1,13 @@
 {
   "name": "fast-deep-equal",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "utilities"
   ],
   "package": "fast-deep-equal",
   "status": "research",
-  "statusReason": "A bundled equality helper says little about the stack. Establish a useful product claim and distinguish copied implementations."
+  "statusReason": "A bundled equality helper says little about the stack. Establish a useful product claim and distinguish copied implementations.",
+  "library": true
 }

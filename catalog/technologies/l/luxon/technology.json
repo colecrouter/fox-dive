@@ -1,12 +1,12 @@
 {
   "name": "luxon",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "date-time"
   ],
   "package": "luxon",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

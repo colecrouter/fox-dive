@@ -1,12 +1,12 @@
 {
   "name": "decimal.js",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "math"
   ],
   "package": "decimal.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

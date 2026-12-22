@@ -1,13 +1,13 @@
 {
   "name": "clsx",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "styling"
   ],
   "package": "clsx",
   "status": "research",
-  "statusReason": "A class name helper is often transitive. Compare minimal builds with classnames and document a useful standalone claim."
+  "statusReason": "A class name helper is often transitive. Compare minimal builds with classnames and document a useful standalone claim.",
+  "library": true
 }

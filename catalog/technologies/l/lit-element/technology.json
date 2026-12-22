@@ -1,15 +1,14 @@
 {
   "name": "lit-element",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "ui",
-    "rendering",
     "components"
   ],
   "package": "lit-element",
   "componentOf": "lit",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -9,5 +9,6 @@
   ],
   "description": "Touch-enabled slides and carousels.",
   "website": "https://swiperjs.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

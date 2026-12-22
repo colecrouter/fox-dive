@@ -1,13 +1,13 @@
 {
   "name": "d3-shape",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "visualization"
   ],
   "package": "d3-shape",
   "componentOf": "d3-array",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

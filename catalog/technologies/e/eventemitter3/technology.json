@@ -1,13 +1,13 @@
 {
   "name": "eventemitter3",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "events"
   ],
   "package": "eventemitter3",
   "status": "research",
-  "statusReason": "Resolve slash-admin attribution and assess whether a shared emitter warrants a standalone finding."
+  "statusReason": "Resolve slash-admin attribution and assess whether a shared emitter warrants a standalone finding.",
+  "library": true
 }

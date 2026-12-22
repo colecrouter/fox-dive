@@ -1,14 +1,12 @@
 {
   "name": "fast-xml-parser",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
-    "parsing",
-    "serialization"
+    "parsing"
   ],
   "package": "fast-xml-parser",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

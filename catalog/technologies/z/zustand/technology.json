@@ -1,13 +1,13 @@
 {
   "name": "Zustand",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
   ],
   "package": "zustand",
   "structuralReason": "State reads, writes and listener notifications share lexical bindings.",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -1,12 +1,12 @@
 {
   "name": "big.js",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "math"
   ],
   "package": "big.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

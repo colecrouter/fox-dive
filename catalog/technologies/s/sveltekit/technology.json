@@ -1,16 +1,10 @@
 {
   "name": "SvelteKit",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "server"
   ],
   "functions": [
-    "framework",
-    "rendering",
-    "ssg",
-    "ssr",
-    "hydration"
+    "framework"
   ],
   "description": "Application framework for Svelte.",
   "website": "https://svelte.dev/docs/kit",

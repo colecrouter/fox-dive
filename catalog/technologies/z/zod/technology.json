@@ -1,12 +1,12 @@
 {
   "name": "zod",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "validation"
   ],
   "package": "zod",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

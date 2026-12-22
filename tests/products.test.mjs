@@ -95,12 +95,12 @@ test("a single module never fabricates an umbrella package or renderer", () => {
 
 import { inspect } from "@fox-dive/engine";
 import { technologies, layers, functions } from "@fox-dive/technologies";
-test("layers describe capabilities and compatibility never implies a finding", () => {
+test("layers support lookup and compatibility never implies a finding", () => {
 	const hits = inspect(null, [], { astroIsland: true });
 	assert.equal(hits.length, 1);
 	const [astro] = hits;
-	assert.deepEqual(astro.layers, ["client", "server", "build"]);
-	assert(astro.functions.includes("ssr"));
+	assert.deepEqual(astro.layers, ["server", "build"]);
+	assert.deepEqual(astro.functions, ["framework", "ssg"]);
 	assert(astro.relationships.integratesWith.includes("react"));
 	assert.deepEqual(astro.signals, [{ key: "astroIsland", channels: ["dom"] }]);
 	assert(layers.includes("document") && functions.includes("markdown"));
@@ -121,4 +121,43 @@ test("every catalog relationship points to a known ID and every page signal has 
 	assert.deepEqual(kit.relationships.implies, ["svelte"]);
 	assert.deepEqual(technologies["Cart Functionality"].relationships.requires, ["shopify"]);
 	assert.deepEqual(technologies.Toolkit.relationships.componentOf, ["redux"]);
+});
+
+import { popupRows } from "../apps/extension/results.mjs";
+
+test("popup keeps separate package identities and sorts libraries after the main results", () => {
+	const findings = [
+		hit("redux-toolkit", "Toolkit", "Probable"),
+		hit("react-redux", "react-redux"),
+		hit("vercel", "Vercel", "Probable"),
+		hit("react", "React"),
+		hit("d3-array", "d3-array"),
+		hit("tanstack-react-query", "@tanstack/react-query"),
+		hit("tanstack-query", "Query"),
+		hit("npm:motion-utils", "motion-utils", "Runtime only"),
+	];
+	assert.deepEqual(
+		popupRows(findings).map(({ name, finding }) => [name, finding.level]),
+		[
+			["React", "Confirmed match"],
+			["Vercel", "Probable"],
+			["@tanstack/query-core", "Confirmed match"],
+			["@tanstack/react-query", "Confirmed match"],
+			["d3-array", "Confirmed match"],
+			["motion-utils", "Runtime only"],
+			["React Redux", "Confirmed match"],
+			["Redux Toolkit", "Probable"],
+		],
+	);
+});
+
+test("popup exposes every component independently without a parent match", () => {
+	for (const [name, entry] of Object.entries(technologies)) {
+		if (!entry.relationships.componentOf) continue;
+		const rows = popupRows([hit(entry.id, name)]);
+		assert.equal(rows.length, 1);
+		assert.equal(rows[0].name, entry.label ?? name);
+		assert.equal(rows[0].info.id, entry.id);
+		assert.equal(rows[0].library, true);
+	}
 });

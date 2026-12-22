@@ -1,8 +1,7 @@
 {
   "name": "Docusaurus",
   "layers": [
-    "build",
-    "client"
+    "build"
   ],
   "functions": [
     "ssg",

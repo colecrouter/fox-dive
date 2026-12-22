@@ -1,13 +1,13 @@
 {
   "name": "d3-selection",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "visualization"
   ],
   "package": "d3-selection",
   "componentOf": "d3-array",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

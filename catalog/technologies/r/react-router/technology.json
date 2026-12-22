@@ -1,13 +1,13 @@
 {
   "name": "react-router",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "routing"
   ],
   "package": "react-router",
   "label": "React Router",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

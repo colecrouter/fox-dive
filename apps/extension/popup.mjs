@@ -11,7 +11,8 @@ const node = (tag, text, cls = "") => {
 const ms = (n) => Math.round(n) + " ms";
 const bytes = (n) =>
 	n < 1000 ? n + " B" : n < 1e6 ? (n / 1e3).toFixed(1) + " kB" : (n / 1e6).toFixed(1) + " MB";
-import { technologies, plan } from "@fox-dive/technologies";
+import { popupRows } from "./results.mjs";
+import { plan } from "@fox-dive/technologies";
 let worker;
 function analyze(scripts, page) {
 	return new Promise((resolve, reject) => {
@@ -69,18 +70,17 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 		}),
 	);
 	el("results").replaceChildren();
-	const byId = new Map(Object.values(technologies).map((meta) => [meta.id, meta]));
-	for (const f of findings) {
-		const info = byId.get(f.id) ?? {};
+	el("results").scrollTop = 0;
+	for (const { finding: f, info, name } of popupRows(findings)) {
 		const detail = node("details", ""),
-			summary = node("summary", info.label ?? f.name);
+			summary = node("summary", name);
 		summary.append(node("span", f.level, "tag " + f.level.split(" ")[0].toLowerCase()));
 		detail.append(
 			summary,
 			...f.why.map((line) => node("p", line)),
 			...f.files.map((i) => node("div", "#" + (i + 1) + " " + scripts[i].label, "source")),
 		);
-		if (info.website) {
+		if (info?.website) {
 			const link = node("a", "Official site ↗");
 			link.href = info.website;
 			link.target = "_blank";

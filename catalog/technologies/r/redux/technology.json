@@ -1,8 +1,7 @@
 {
   "name": "redux",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
@@ -10,6 +9,7 @@
   "package": "redux",
   "label": "Redux",
   "website": "https://redux.js.org/",
-  "description": "Redux state management and integrations. Components are listed in the evidence.",
-  "status": "supported"
+  "description": "Redux state management and integrations.",
+  "status": "supported",
+  "library": true
 }

@@ -1,12 +1,12 @@
 {
   "name": "tailwind-merge",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "styling"
   ],
   "package": "tailwind-merge",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

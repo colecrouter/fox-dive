@@ -1,15 +1,14 @@
 {
   "name": "lit-html",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "ui",
-    "rendering",
-    "components"
+    "templating",
+    "rendering"
   ],
   "package": "lit-html",
   "componentOf": "lit",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

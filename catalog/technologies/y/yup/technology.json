@@ -1,12 +1,12 @@
 {
   "name": "yup",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "validation"
   ],
   "package": "yup",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

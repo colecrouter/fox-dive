@@ -1,13 +1,11 @@
 {
   "name": "Webflow",
   "layers": [
-    "content",
-    "infrastructure"
+    "content"
   ],
   "functions": [
-    "cms",
-    "hosting",
-    "site-builder"
+    "site-builder",
+    "cms"
   ],
   "description": "Visual site builder and content management platform.",
   "website": "https://webflow.com",

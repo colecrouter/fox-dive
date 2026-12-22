@@ -1,14 +1,11 @@
 {
   "name": "Qwik",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "framework",
-    "rendering",
-    "ssr",
-    "hydration"
+    "ui",
+    "rendering"
   ],
   "website": "https://qwik.dev/",
   "status": "supported"

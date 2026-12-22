@@ -1,12 +1,12 @@
 {
   "name": "ajv",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "validation"
   ],
   "package": "ajv",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

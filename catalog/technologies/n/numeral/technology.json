@@ -1,12 +1,12 @@
 {
   "name": "numeral",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "formatting"
   ],
   "package": "numeral",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -1,12 +1,12 @@
 {
   "name": "chroma-js",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "color"
   ],
   "package": "chroma-js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

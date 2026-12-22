@@ -9,5 +9,6 @@
   ],
   "description": "CSS framework for responsive interfaces.",
   "website": "https://getuikit.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

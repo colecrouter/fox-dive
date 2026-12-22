@@ -1,14 +1,13 @@
 {
   "name": "@tanstack/react-query",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "data-fetching",
-    "caching"
+    "data-fetching"
   ],
   "package": "@tanstack/react-query",
   "componentOf": "tanstack-query",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

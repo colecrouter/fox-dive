@@ -9,5 +9,6 @@
   ],
   "description": "Material Design component library for React.",
   "website": "https://mui.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -1,13 +1,13 @@
 {
   "name": "fflate",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "compression"
   ],
   "package": "fflate",
   "status": "experimental",
-  "statusReason": "Check rrweb Player attribution against independent compression implementations and bundled copies."
+  "statusReason": "Check rrweb Player attribution against independent compression implementations and bundled copies.",
+  "library": true
 }

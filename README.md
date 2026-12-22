@@ -26,7 +26,7 @@ The [build](tools/build.mjs) compiles and validates detector declarations, build
 | `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
 The CLI accepts one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
-The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension and playground display the [product view](catalog/README.md#product-names-and-component-evidence).
+The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 
 ### Optional document response headers
 

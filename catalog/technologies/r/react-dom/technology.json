@@ -1,13 +1,12 @@
 {
   "name": "React DOM",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "rendering",
-    "hydration"
+    "rendering"
   ],
   "package": "react-dom",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

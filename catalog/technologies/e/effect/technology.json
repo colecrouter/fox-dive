@@ -1,14 +1,13 @@
 {
   "name": "Effect",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "concurrency",
     "reactivity"
   ],
   "package": "effect",
   "structuralReason": "The Effect brand, variance record and iterator occur together.",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

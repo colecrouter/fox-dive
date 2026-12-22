@@ -1,13 +1,13 @@
 {
   "name": "RxJS",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "reactivity"
   ],
   "package": "rxjs",
   "structuralReason": "The same observable constructor links lift, subscribe and subscription delegation.",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

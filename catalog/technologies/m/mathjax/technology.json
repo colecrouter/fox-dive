@@ -1,9 +1,7 @@
 {
   "name": "MathJax",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
     "rendering",
@@ -11,5 +9,6 @@
   ],
   "description": "Typesets mathematical expressions using browser or server rendering.",
   "website": "https://www.mathjax.org/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

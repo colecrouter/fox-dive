@@ -1,8 +1,7 @@
 {
   "name": "d3-array",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "visualization"
@@ -10,6 +9,6 @@
   "package": "d3-array",
   "label": "D3 modules",
   "website": "https://d3js.org/",
-  "description": "Individual D3 modules can ship independently. See the evidence for the detected modules.",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

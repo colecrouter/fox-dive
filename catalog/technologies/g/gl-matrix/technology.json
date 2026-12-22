@@ -1,12 +1,12 @@
 {
   "name": "gl-matrix",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "math"
   ],
   "package": "gl-matrix",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

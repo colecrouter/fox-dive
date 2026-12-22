@@ -11,6 +11,8 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 
 Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
 
+Results appear in a single scrollable list. Main technologies come first, followed by libraries, alphabetically within each set. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Runtime and family findings keep their original names and levels.
+
 ## What the labels mean
 
 - **Confirmed match** means a distinctive page signature matched or the fingerprint threshold was met (two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.

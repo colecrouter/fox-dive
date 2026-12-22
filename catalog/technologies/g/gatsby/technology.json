@@ -1,16 +1,11 @@
 {
   "name": "Gatsby",
   "layers": [
-    "client",
-    "server",
     "build"
   ],
   "functions": [
     "framework",
-    "rendering",
-    "ssg",
-    "ssr",
-    "hydration"
+    "ssg"
   ],
   "description": "React framework for static and server-rendered websites.",
   "website": "https://www.gatsbyjs.com/",

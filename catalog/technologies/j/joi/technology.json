@@ -1,7 +1,6 @@
 {
   "name": "joi",
   "layers": [
-    "client",
     "server"
   ],
   "functions": [
@@ -9,5 +8,6 @@
   ],
   "package": "joi",
   "status": "experimental",
-  "statusReason": "Trace Swagger UI and Editor votes against unrelated code and repeat with independent applications."
+  "statusReason": "Trace Swagger UI and Editor votes against unrelated code and repeat with independent applications.",
+  "library": true
 }

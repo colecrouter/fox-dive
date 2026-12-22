@@ -1,12 +1,12 @@
 {
   "name": "MobX",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
   ],
   "package": "mobx",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

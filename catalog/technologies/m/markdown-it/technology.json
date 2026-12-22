@@ -1,9 +1,7 @@
 {
   "name": "markdown-it",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
     "markdown",
@@ -11,5 +9,6 @@
   ],
   "package": "markdown-it",
   "status": "experimental",
-  "statusReason": "Resolve suspected Swagger attribution errors. Compare server-rendered plugin output against Marked and hand-authored HTML."
+  "statusReason": "Resolve suspected Swagger attribution errors. Compare server-rendered plugin output against Marked and hand-authored HTML.",
+  "library": true
 }

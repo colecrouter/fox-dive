@@ -1,12 +1,12 @@
 {
   "name": "superjson",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "serialization"
   ],
   "package": "superjson",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

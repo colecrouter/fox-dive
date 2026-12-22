@@ -1,15 +1,13 @@
 {
   "name": "papaparse",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
-    "parsing",
-    "serialization"
+    "parsing"
   ],
   "package": "papaparse",
   "label": "Papa Parse",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

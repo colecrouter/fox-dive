@@ -19,7 +19,7 @@ save("technology", {
 	status: "research",
 	statusReason: "Replace scaffold examples with reviewed evidence and controls.",
 	layers: ["integration"],
-	functions: ["widget"],
+	functions: ["ui"],
 });
 save("resources", [
 	{

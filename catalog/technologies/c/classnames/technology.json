@@ -1,13 +1,13 @@
 {
   "name": "classnames",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "styling"
   ],
   "package": "classnames",
   "status": "research",
-  "statusReason": "A class name helper is often transitive. Demonstrate value beyond dependency inventory and compare with clsx."
+  "statusReason": "A class name helper is often transitive. Demonstrate value beyond dependency inventory and compare with clsx.",
+  "library": true
 }

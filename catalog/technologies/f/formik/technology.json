@@ -8,5 +8,6 @@
   ],
   "package": "formik",
   "status": "experimental",
-  "statusReason": "Check Redoc votes against bundled dependencies and verify ownership with source maps."
+  "statusReason": "Check Redoc votes against bundled dependencies and verify ownership with source maps.",
+  "library": true
 }

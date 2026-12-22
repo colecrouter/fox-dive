@@ -7,5 +7,6 @@
     "storage"
   ],
   "package": "localforage",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

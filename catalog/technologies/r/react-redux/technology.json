@@ -1,8 +1,7 @@
 {
   "name": "react-redux",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
@@ -10,5 +9,6 @@
   "package": "react-redux",
   "label": "React Redux",
   "componentOf": "redux",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -27,6 +27,7 @@ save("technology.json", {
 	statusReason: "Replace scaffold examples with reviewed evidence and controls.",
 	layers: ["client"],
 	functions: ["utilities"],
+	library: true,
 	package: pkg,
 });
 save("javascript/references.json", reference);

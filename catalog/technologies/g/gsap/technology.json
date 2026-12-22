@@ -8,5 +8,6 @@
   ],
   "package": "gsap",
   "label": "GSAP",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

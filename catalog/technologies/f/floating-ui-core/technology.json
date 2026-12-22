@@ -10,5 +10,6 @@
   "package": "@floating-ui/core",
   "label": "Floating UI",
   "website": "https://floating-ui.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

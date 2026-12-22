@@ -7,5 +7,6 @@
     "animation"
   ],
   "package": "canvas-confetti",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

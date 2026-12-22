@@ -9,5 +9,6 @@
   ],
   "description": "Material Design components for Vue.",
   "website": "https://vuetifyjs.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

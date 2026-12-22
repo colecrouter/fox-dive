@@ -32,9 +32,9 @@ Each entry declares one or more layers and one or more functions in [technology.
 | content | Content management and commerce backends |
 | document | Document conventions, metadata and browser hints |
 
-Choose layers and function tags from the [schema enums](schemas/technology.schema.json). Use the terms someone would look up. Multiple tags are allowed. Add a new literal to the schema only when existing terms cannot express a distinct lookup. The compiler validates against the same lists and inventories the functions used by the compiled entries. The [lookup audit](../docs/catalog-lookup-audit.md) proposes narrower assignments. Existing tags remain valid during the transition.
+Choose layers and function tags from the [schema enums](schemas/technology.schema.json). Use the terms someone would look up. Multiple tags are allowed. Add a new literal to the schema only when existing terms cannot express a distinct lookup. The compiler validates against the same lists and inventories the functions used by the compiled entries. The [lookup audit](../docs/catalog-lookup-audit.md) records the assignments. The popup sorts entries marked `"library": true` after other technologies. Omit this marker for main results. It has no effect on detection or confidence.
 
-For example, [Open Graph](technologies/o/open-graph/technology.json) currently has metadata and social sharing tags. Its implementation kind controls separate presentation. A future accessibility tag on a document feature would not establish compliance.
+For example, [Open Graph](technologies/o/open-graph/technology.json) has the metadata tag. Its implementation kind controls separate presentation. A future accessibility tag on a document feature would not establish compliance.
 
 Run `npm run catalog -- astro` for an entry's tags, relationships, checks and available evidence channels. [markdown-it](technologies/m/markdown-it/technology.json) can render Markdown at build time, on the server or in the browser. Its current detector observes JavaScript fingerprints. Attribution from server-rendered HTML is still an open research question. A rendering tag alone contributes no evidence.
 
@@ -68,7 +68,7 @@ Optional [research.json](schemas/research.schema.json) records per-channel decis
 
 ## Product names and component evidence
 
-The [product view](../packages/engine/products.mjs) groups findings after detection. Each entry defaults to its own product. A display label can expand an internal name such as Query to TanStack Query. The CLI retains raw findings for package-level analysis. Product evidence lists the original IDs, levels, reasons and script indexes.
+The [product view](../packages/engine/products.mjs) groups findings after detection. Each entry defaults to its own product. A display label can expand an internal name such as Query to TanStack Query. The CLI retains raw findings for package-level analysis. The extension lists the individual findings directly, so a component alone never creates a parent row. Product evidence lists the original IDs, levels, reasons and script indexes.
 
 | Field in technology.json | Meaning | Example |
 | --- | --- | --- |

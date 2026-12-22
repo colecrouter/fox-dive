@@ -1,8 +1,7 @@
 {
   "name": "Drupal",
   "layers": [
-    "content",
-    "server"
+    "content"
   ],
   "functions": [
     "cms"

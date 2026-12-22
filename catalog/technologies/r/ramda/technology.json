@@ -1,12 +1,12 @@
 {
   "name": "ramda",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "utilities"
   ],
   "package": "ramda",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

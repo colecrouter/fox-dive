@@ -1,12 +1,12 @@
 {
   "name": "core-js",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "polyfills"
   ],
   "package": "core-js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

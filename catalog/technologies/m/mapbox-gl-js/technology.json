@@ -4,10 +4,10 @@
     "client"
   ],
   "functions": [
-    "maps",
-    "visualization"
+    "maps"
   ],
   "description": "Interactive vector maps rendered with WebGL.",
   "website": "https://docs.mapbox.com/mapbox-gl-js/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

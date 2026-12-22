@@ -1,15 +1,14 @@
 {
   "name": "Query",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "data-fetching",
-    "caching"
+    "data-fetching"
   ],
   "label": "TanStack Query",
   "website": "https://tanstack.com/query",
   "package": "@tanstack/query-core",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

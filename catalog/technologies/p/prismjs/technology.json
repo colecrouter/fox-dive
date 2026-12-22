@@ -1,9 +1,7 @@
 {
   "name": "prismjs",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
     "rendering",
@@ -11,5 +9,6 @@
   ],
   "package": "prismjs",
   "label": "Prism",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

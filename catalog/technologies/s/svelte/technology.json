@@ -1,15 +1,11 @@
 {
   "name": "Svelte",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
-    "framework",
     "ui",
-    "rendering",
-    "ssr"
+    "rendering"
   ],
   "website": "https://svelte.dev/",
   "package": "svelte",

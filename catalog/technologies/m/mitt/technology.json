@@ -1,13 +1,13 @@
 {
   "name": "mitt",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "events"
   ],
   "package": "mitt",
   "status": "research",
-  "statusReason": "Resolve rrweb Player attribution and distinguish embedded event helpers from a deliberate product choice."
+  "statusReason": "Resolve rrweb Player attribution and distinguish embedded event helpers from a deliberate product choice.",
+  "library": true
 }

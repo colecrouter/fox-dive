@@ -1,12 +1,12 @@
 {
   "name": "qs",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "serialization"
   ],
   "package": "qs",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

@@ -1,12 +1,12 @@
 {
   "name": "date-fns",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "date-time"
   ],
   "package": "date-fns",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

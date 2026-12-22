@@ -8,5 +8,6 @@
   ],
   "package": "dexie",
   "label": "Dexie.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

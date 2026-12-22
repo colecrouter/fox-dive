@@ -1,12 +1,10 @@
 {
   "name": "Sentry",
   "layers": [
-    "client",
     "integration"
   ],
   "functions": [
-    "monitoring",
-    "error-tracking"
+    "monitoring"
   ],
   "package": "@sentry/browser",
   "website": "https://sentry.io/",

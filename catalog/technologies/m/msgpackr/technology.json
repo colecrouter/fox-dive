@@ -1,12 +1,12 @@
 {
   "name": "msgpackr",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "serialization"
   ],
   "package": "msgpackr",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

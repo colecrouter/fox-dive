@@ -9,5 +9,6 @@
   ],
   "description": "Vue framework for responsive multi-platform applications.",
   "website": "https://quasar.dev/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

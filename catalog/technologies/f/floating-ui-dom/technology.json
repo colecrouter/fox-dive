@@ -9,5 +9,6 @@
   ],
   "package": "@floating-ui/dom",
   "componentOf": "floating-ui-core",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

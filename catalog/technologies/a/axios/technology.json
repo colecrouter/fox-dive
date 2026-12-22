@@ -8,5 +8,6 @@
     "http"
   ],
   "package": "axios",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

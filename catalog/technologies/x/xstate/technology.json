@@ -1,13 +1,13 @@
 {
   "name": "xstate",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
   ],
   "package": "xstate",
   "label": "XState",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

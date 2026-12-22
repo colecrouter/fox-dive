@@ -1,12 +1,12 @@
 {
   "name": "uuid",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "identifiers"
   ],
   "package": "uuid",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

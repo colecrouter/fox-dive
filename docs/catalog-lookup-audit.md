@@ -1,22 +1,28 @@
 # Phase 6.2 — Catalogue lookup audit
 
-Proposal against `c99d32d`. The [catalogue](../catalog/README.md) and detection behavior are unchanged.
+Applied to the [catalogue](../catalog/README.md) and extension. The baseline is `c99d32d`. Detection rules and scoring are unchanged.
 
 **Where would someone look for this technology?** Use layers for the broad answer and a few reusable tags for more specific searches. A tag describes the technology. It says nothing about how a particular page used it.
 
-Of 187 entries, 105 would change layers and 39 would change tags. The changes overlap on 30 entries, leaving 114 affected and 73 unchanged. The review includes 5 experimental and 8 research entries without promoting them.
+Of 187 entries, 105 changed layers and 39 changed tags. The changes overlap on 30 entries, leaving 114 affected and 73 unchanged. The review includes 5 experimental and 8 research entries without promoting them.
+
+## Migration checks
+
+The development comparison started on 22 December 2026 at 17:35 UTC. The frozen trial and repeat run both matched 81/85 positives with 0/107 control activations. All 192 cases retained the same levels, reasons and secondary hits. Compiled collection plans and scoring rules were identical in development and production. The four existing misses remain outside this metadata and visibility change.
+
+All 187 assignments were checked against the table. Production has 174 distinct display names. The popup smoke case checks that a Redux Toolkit finding appears after SvelteKit without an extra Redux row.
 
 ## Lookup decisions
 
 - React, Vue and Svelte belong under client, with UI and rendering. Nuxt, Next.js and SvelteKit belong under server, with framework. A React match alone says nothing about server rendering.
 - Shopify belongs under content and e-commerce. WordPress belongs under content and CMS. Hosting a product does not make it a hosting service in the picker.
 - Keep markdown-it and Prism under client and rendering. Give each its distinctive tag too. Improving detection of rendered HTML later requires no reclassification. Markdown-it remains experimental.
-- Retain all eight layer names. Of 105 current multi-layer entries, the two proposed exceptions are Astro (server framework and static site generator) and Axios (a familiar HTTP client in both browser and server projects). These are judgment calls. Tailwind CSS moves from build to client for people looking for styling. Google Fonts belongs with integrations.
-- Keep layers and tags non-exclusive. Search by display name, package name or ID, including punctuation variants like Prism.js. A match on multiple terms still produces one row.
+- Retain all eight layer names. Of 105 previously multi-layer entries, the two remaining exceptions are Astro (server framework and static site generator) and Axios (a familiar HTTP client in both browser and server projects). These are judgment calls. Tailwind CSS moves from build to client for people looking for styling. Google Fonts belongs with integrations.
+- Keep layers and tags non-exclusive. Future search should match by display name, package name or ID, including punctuation variants like Prism.js. A match on multiple terms still produces one row.
 
 ## One list
 
-Use one scrollable list with libraries last, alphabetized within each part. The table records the proposed order directly. No heading, priority score, hidden libraries or exclusive taxonomy category is needed. Use the existing implementation detail treatment for the three document observations.
+Use one scrollable list with libraries last, alphabetized within each part. The table records the display order directly. No heading, priority score, hidden libraries or exclusive taxonomy category is needed. Use the existing implementation detail treatment for the three document observations.
 
 The 174 supported entries split into 74 main results, 97 libraries and 3 document observations. These are possible identities across the entire catalogue. Counts in a scan should reflect unique matched identities. The 13 non-production entries would all sort with libraries. In particular, a client framework such as React goes first while React DOM, jQuery, Prism and Redux Toolkit sort with libraries. A package name, layer or evidence method alone is insufficient to decide ordering.
 
@@ -24,7 +30,7 @@ The 174 supported entries split into 74 main results, 97 libraries and 3 documen
 
 The [current grouping function](../packages/engine/products.mjs) rolls components into their parent and takes the strongest level. It retains individual evidence. **Show each independently identified entry with its own confidence.** Merge repeat evidence for the same identity only. Do not generate an extra parent row from a component. Explicit implication rules are a separate decision.
 
-| Current parent | Entries folded into it | Proposed display |
+| Current parent | Entries folded into it | Popup display |
 | --- | --- | --- |
 | Redux | React Redux, Redux Toolkit, Redux Thunk | Separate rows. Thunk stays in research. Redux needs its own finding. |
 | D3 modules | Nine modules listed below | Use each exact module name. The parent ID d3-array also names a real package. Show d3-array only with its own match. |
@@ -33,21 +39,21 @@ The [current grouping function](../packages/engine/products.mjs) rolls component
 | Preact Signals | @preact/signals | Distinguish the Preact adapter from @preact/signals-core. |
 | TanStack Query | @tanstack/react-query | Distinguish the React adapter from @tanstack/query-core. |
 
-There are 17 component edges, 16 in production. Separating them would recover 16 individually addressable identities across the production catalogue. Keep relationship data for reference. The current [worker](../apps/extension/worker.mjs), [CLI](../apps/cli/index.mjs) and [playground](../apps/playground/index.mjs) share grouping. Use the original findings for popup identity and retain the existing product summary for consumers that request it. Preserve the [earlier product benchmark](../labs/workflow/quality/README.md) separately from package counts.
+There are 17 component edges, 16 in production. Separating them recovers 16 individually addressable identities across the production catalogue. Keep relationship data for reference. The [worker](../apps/extension/worker.mjs) returns individual findings to the [popup](../apps/extension/results.mjs). The [CLI](../apps/cli/index.mjs) and [playground](../apps/playground/index.mjs) retain the product summary. Preserve the [earlier product benchmark](../labs/workflow/quality/README.md) separately from package counts.
 
-Two further runtime mappings need care. Bugsnag maps @bugsnag/browser and Motion maps motion-dom, framer-motion and motion-utils. These lack separate catalogue identities. Preserve the observed names and levels without creating package detections from a parent match. Review runtime confidence separately. Descriptions remain optional. Remove stale grouping instructions from Redux and D3 descriptions if the display changes.
+Two further runtime mappings need care. Bugsnag maps @bugsnag/browser and Motion maps motion-dom, framer-motion and motion-utils. These lack separate catalogue identities. Preserve the observed names and levels without creating package detections from a parent match. Review runtime confidence separately. Descriptions remain optional.
 
-## Proposed function vocabulary
+## Function vocabulary
 
-The [schema](../catalog/schemas/technology.schema.json) and compiler share one list of lowercase slugs. It also accepts existing catalogue tags and the widget scaffold during the transition. Prefer a term someone would search for. Add a term only if a distinct lookup is missing. The following 57 tags are used in the proposal, plus bundler reserved for the Vite example. Vite has no current entry.
+The [schema](../catalog/schemas/technology.schema.json) and compiler share one list of lowercase slugs. Prefer a term someone would search for. Add a term only if a distinct lookup is missing. The following 57 tags are used in the catalogue, plus bundler reserved for the Vite example. Vite has no current entry.
 
 analytics, animation, bot-protection, bundler, cdn, cms, color, components, compression, data-fetching, date-time, documentation, dom, e-commerce, editor, events, feature-flags, fonts, formatting, forms, framework, graphics, hosting, http, icons, identifiers, loyalty, maps, markdown, marketing, math, metadata, monitoring, parsing, payments, performance, polyfills, positioning, reactivity, rendering, reviews, routing, runtime, sanitization, serialization, site-builder, ssg, state-management, storage, styling, syntax-highlighting, tag-management, templating, ui, utilities, validation, visualization, web-server
 
-Compared with today's 64 tags, rename commerce to e-commerce. Drop SSR and hydration as routine framework subcategories. Fold error tracking into monitoring, experimentation into feature flags and caching into data fetching for the entries reviewed. Open Graph keeps metadata and Effect keeps reactivity. These choices can be revisited if a new entry warrants a distinct search term.
+Compared with the original 64 tags, rename commerce to e-commerce. Drop SSR and hydration as routine framework subcategories. Fold error tracking into monitoring, experimentation into feature flags and caching into data fetching for the entries reviewed. Open Graph keeps metadata and Effect keeps reactivity. These choices can be revisited if a new entry warrants a distinct search term.
 
 ## Entry review
 
-IDs are stable lookup keys. E marks experimental entries and R marks research entries. Arrows show current → proposed values. A single value or list means no change. The last column shows the existing parent for every proposed split.
+IDs are stable lookup keys. E marks experimental entries and R marks research entries. Arrows show baseline → applied values. A single value or list means no change. The last column shows the existing parent for each separated entry.
 
 | ID | Layers | Function tags | Order | Current parent |
 | --- | --- | --- | --- | --- |

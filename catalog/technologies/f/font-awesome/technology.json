@@ -8,5 +8,6 @@
   ],
   "description": "Icon toolkit for web interfaces.",
   "website": "https://fontawesome.com/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

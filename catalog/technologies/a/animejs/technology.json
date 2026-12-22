@@ -8,5 +8,6 @@
   ],
   "package": "animejs",
   "label": "Anime.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

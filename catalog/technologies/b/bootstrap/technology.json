@@ -5,8 +5,7 @@
   ],
   "functions": [
     "ui",
-    "components",
-    "styling"
+    "components"
   ],
   "description": "CSS toolkit with interactive components.",
   "website": "https://getbootstrap.com/",

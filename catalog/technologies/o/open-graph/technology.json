@@ -4,8 +4,7 @@
     "document"
   ],
   "functions": [
-    "metadata",
-    "social-sharing"
+    "metadata"
   ],
   "status": "supported"
 }

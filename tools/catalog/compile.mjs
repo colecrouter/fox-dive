@@ -8,7 +8,7 @@ const checkFields =
 		" ",
 	);
 const fields =
-	"id name status statusReason layers functions javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review checks"
+	"id name status statusReason layers functions library javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review checks"
 		.split(" ")
 		.concat(relations);
 export function compile(entries) {
@@ -37,11 +37,20 @@ export function compile(entries) {
 					!names.has(name.toLowerCase()),
 				id + " duplicate or empty name",
 			);
-			assert(d.layers?.length && d.layers.every((l) => layers.includes(l)), id + " invalid layer");
-			assert(
-				d.functions?.length && d.functions.every((f) => functions.includes(f)),
-				id + " invalid function",
-			);
+			assert(d.library === undefined || d.library === true, id + " invalid library marker");
+			for (const [key, allowed] of [
+				["layers", layers],
+				["functions", functions],
+			]) {
+				const values = d[key];
+				assert(
+					Array.isArray(values) &&
+						values.length &&
+						new Set(values).size === values.length &&
+						values.every((value) => allowed.includes(value)),
+					id + " invalid " + key,
+				);
+			}
 			assert(!website || new URL(website).protocol === "https:", id + " invalid website");
 			assert(!icon || /^[a-z0-9-]+\.(svg|png)$/.test(icon), id + " invalid icon");
 			assert(!description || typeof description === "string");
@@ -53,6 +62,7 @@ export function compile(entries) {
 				id,
 				layers: d.layers,
 				functions: d.functions,
+				...(d.library && { library: true }),
 				relationships: Object.fromEntries(
 					[...relations, "integratesWith", "componentOf"]
 						.filter((k) => d[k])

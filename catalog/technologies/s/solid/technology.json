@@ -1,14 +1,11 @@
 {
   "name": "Solid",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "framework",
     "ui",
-    "rendering",
-    "ssr"
+    "rendering"
   ],
   "website": "https://www.solidjs.com/",
   "package": "solid-js",

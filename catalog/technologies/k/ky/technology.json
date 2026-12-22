@@ -1,12 +1,12 @@
 {
   "name": "ky",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "http"
   ],
   "package": "ky",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

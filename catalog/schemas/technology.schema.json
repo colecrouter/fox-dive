@@ -48,23 +48,18 @@
 					"animation",
 					"bot-protection",
 					"bundler",
-					"caching",
 					"cdn",
 					"cms",
 					"color",
-					"commerce",
 					"components",
 					"compression",
-					"concurrency",
 					"data-fetching",
 					"date-time",
 					"documentation",
 					"dom",
 					"e-commerce",
 					"editor",
-					"error-tracking",
 					"events",
-					"experimentation",
 					"feature-flags",
 					"fonts",
 					"formatting",
@@ -73,7 +68,6 @@
 					"graphics",
 					"hosting",
 					"http",
-					"hydration",
 					"icons",
 					"identifiers",
 					"loyalty",
@@ -96,9 +90,7 @@
 					"sanitization",
 					"serialization",
 					"site-builder",
-					"social-sharing",
 					"ssg",
-					"ssr",
 					"state-management",
 					"storage",
 					"styling",
@@ -109,8 +101,7 @@
 					"utilities",
 					"validation",
 					"visualization",
-					"web-server",
-					"widget"
+					"web-server"
 				]
 			}
 		},
@@ -150,6 +141,9 @@
 		"statusReason": {
 			"type": "string",
 			"pattern": "\\S"
+		},
+		"library": {
+			"const": true
 		}
 	},
 	"required": ["name", "layers", "functions", "status"],

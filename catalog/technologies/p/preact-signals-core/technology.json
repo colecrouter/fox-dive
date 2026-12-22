@@ -1,8 +1,7 @@
 {
   "name": "@preact/signals-core",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "reactivity"
@@ -11,5 +10,6 @@
   "label": "Preact Signals",
   "website": "https://preactjs.com/guide/v10/signals/",
   "description": "Reactive state primitives usable independently of the Preact renderer.",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

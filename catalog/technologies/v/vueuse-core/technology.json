@@ -1,15 +1,14 @@
 {
   "name": "@vueuse/core",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "utilities",
-    "reactivity"
+    "utilities"
   ],
   "package": "@vueuse/core",
   "label": "VueUse",
   "website": "https://vueuse.org/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

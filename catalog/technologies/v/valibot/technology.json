@@ -1,12 +1,12 @@
 {
   "name": "valibot",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "validation"
   ],
   "package": "valibot",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

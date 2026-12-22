@@ -163,7 +163,7 @@ const server = createServer((req, res) => {
 	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	res.end(
-		'<section class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>window.example=1</script>',
+		'<section class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}</script>',
 	);
 });
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
@@ -200,6 +200,9 @@ try {
 			assert.match(report, /SvelteKit\nConfirmed match/);
 			assert.match(report, /1 of 1 scripts/);
 			assert.match(report, /Shopify\nProbable/);
+			assert.match(report, /Redux Toolkit\nProbable/);
+			assert.doesNotMatch(report, /\bRedux\n/);
+			assert.ok(report.indexOf("SvelteKit") < report.indexOf("Redux Toolkit"));
 			assert.doesNotMatch(report, /private-value/);
 			assert.doesNotMatch(report, /Next\.js|Vercel|Cloudflare/);
 			if (granted) {

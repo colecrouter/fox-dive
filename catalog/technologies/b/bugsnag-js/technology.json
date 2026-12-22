@@ -1,12 +1,10 @@
 {
   "name": "Bugsnag",
   "layers": [
-    "client",
     "integration"
   ],
   "functions": [
-    "monitoring",
-    "error-tracking"
+    "monitoring"
   ],
   "package": "@bugsnag/js",
   "website": "https://www.bugsnag.com/",

@@ -191,3 +191,13 @@ footer {
 	background: #eef1f5;
 	color: #405064;
 }
+#results {
+	max-height: 320px;
+	overflow-y: auto;
+}
+#results summary {
+	overflow-wrap: anywhere;
+}
+#results .tag {
+	flex-shrink: 0;
+}

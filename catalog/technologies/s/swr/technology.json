@@ -1,14 +1,13 @@
 {
   "name": "swr",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
-    "data-fetching",
-    "caching"
+    "data-fetching"
   ],
   "package": "swr",
   "label": "SWR",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

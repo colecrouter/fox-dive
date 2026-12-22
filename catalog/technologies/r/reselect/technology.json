@@ -1,12 +1,12 @@
 {
   "name": "reselect",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "state-management"
   ],
   "package": "reselect",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

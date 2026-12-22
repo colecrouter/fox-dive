@@ -1,13 +1,13 @@
 {
   "name": "dayjs",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "date-time"
   ],
   "package": "dayjs",
   "label": "Day.js",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

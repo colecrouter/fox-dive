@@ -1,5 +1,5 @@
 import { engine } from "@fox-dive/parser";
-import { inspect, products } from "@fox-dive/engine";
+import { inspect } from "@fox-dive/engine";
 const clock = () => performance.now();
 async function load(name) {
 	const r = await fetch(new URL(name, import.meta.url));
@@ -89,7 +89,7 @@ self.onmessage = async ({ data: { scripts, page } }) => {
 		]);
 		const acquired = clock();
 		self.postMessage({ stage: "Analyzing JavaScript" });
-		const findings = products(inspect(scan, scripts, page));
+		const findings = inspect(scan, scripts, page);
 		self.postMessage({
 			findings,
 			acquisition,

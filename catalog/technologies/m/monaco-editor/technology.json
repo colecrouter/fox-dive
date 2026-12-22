@@ -8,5 +8,6 @@
   ],
   "description": "Browser editor derived from Visual Studio Code.",
   "website": "https://microsoft.github.io/monaco-editor/",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

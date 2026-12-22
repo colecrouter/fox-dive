@@ -1,13 +1,13 @@
 {
   "name": "@preact/signals",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "reactivity"
   ],
   "package": "@preact/signals",
   "componentOf": "preact-signals-core",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

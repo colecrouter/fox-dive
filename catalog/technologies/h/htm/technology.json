@@ -1,12 +1,12 @@
 {
   "name": "htm",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "templating"
   ],
   "package": "htm",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

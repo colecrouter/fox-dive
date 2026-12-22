@@ -4,8 +4,7 @@
     "integration"
   ],
   "functions": [
-    "feature-flags",
-    "experimentation"
+    "feature-flags"
   ],
   "description": "Feature flagging, experimentation and product analytics.",
   "website": "https://statsig.com",

@@ -1,13 +1,13 @@
 {
   "name": "d3-interpolate",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "visualization"
   ],
   "package": "d3-interpolate",
   "componentOf": "d3-array",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

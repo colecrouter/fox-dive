@@ -1,14 +1,12 @@
 {
   "name": "yaml",
   "layers": [
-    "client",
-    "server",
-    "build"
+    "client"
   ],
   "functions": [
-    "parsing",
-    "serialization"
+    "parsing"
   ],
   "package": "yaml",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }

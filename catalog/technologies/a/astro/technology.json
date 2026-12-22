@@ -1,16 +1,12 @@
 {
   "name": "Astro",
   "layers": [
-    "client",
     "server",
     "build"
   ],
   "functions": [
     "framework",
-    "rendering",
-    "ssg",
-    "ssr",
-    "hydration"
+    "ssg"
   ],
   "website": "https://astro.build/",
   "integratesWith": [

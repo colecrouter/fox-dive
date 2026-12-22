@@ -1,13 +1,13 @@
 {
   "name": "jszip",
   "layers": [
-    "client",
-    "server"
+    "client"
   ],
   "functions": [
     "compression"
   ],
   "package": "jszip",
   "label": "JSZip",
-  "status": "supported"
+  "status": "supported",
+  "library": true
 }
