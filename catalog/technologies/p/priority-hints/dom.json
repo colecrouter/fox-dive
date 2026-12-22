@@ -2,7 +2,7 @@
   {
     "key": "priority",
     "selector": "[fetchpriority=\"high\"],[fetchpriority=\"low\"]",
-    "weight": 3,
-    "reason": "Explicit resource fetch priority."
+    "reason": "Explicit resource fetch priority.",
+    "specificity": "distinctive"
   }
 ]

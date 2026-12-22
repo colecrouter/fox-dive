@@ -2,13 +2,13 @@
   {
     "key": "vueApp",
     "selector": "[data-v-app]",
-    "weight": 3,
-    "reason": "Vue app mount attribute."
+    "reason": "Vue app mount attribute.",
+    "specificity": "distinctive"
   },
   {
     "key": "vueSSR",
     "selector": "[data-server-rendered=\"true\"]",
-    "weight": 2,
-    "reason": "Vue server-rendering attribute."
+    "reason": "Vue server-rendering attribute.",
+    "specificity": "supporting"
   }
 ]

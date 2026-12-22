@@ -8,18 +8,17 @@
     "path": "/recaptcha/api.js",
     "reason": "reCAPTCHA script on www.google.com or www.recaptcha.net at /recaptcha/api.js.",
     "key": "svcRecaptcha0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "recaptchaAlternate",
     "reason": "Publisher distribution at /recaptcha/enterprise.js.",
-    "weight": 3,
     "tag": "script",
     "hosts": [
       "www.google.com",
       "www.recaptcha.net"
     ],
-    "path": "/recaptcha/enterprise.js"
+    "path": "/recaptcha/enterprise.js",
+    "specificity": "distinctive"
   }
 ]

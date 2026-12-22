@@ -2,13 +2,14 @@ import { presenceFields, responseFields } from "@fox-dive/browser/headers";
 import { layers, functions, channelsFor } from "./taxonomy.mjs";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
+const specificities = ["supporting", "distinctive", "identifying"];
 const relations = ["requires", "implies", "excludes"];
 const checkFields =
-	"key weight direct reason selector hosts probe runtime responseHeader serverTiming sameOriginImages contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
+	"key specificity reason selector hosts probe runtime responseHeader serverTiming sameOriginImages contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
 		" ",
 	);
 const fields =
-	"id name status statusReason layers functions library javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review checks"
+	"id name status statusReason layers functions library javascript integratesWith package label componentOf productRuntimes structuralReason description website icon kind review combinations checks"
 		.split(" ")
 		.concat(relations);
 export function compile(entries) {
@@ -55,7 +56,7 @@ export function compile(entries) {
 			assert(!icon || /^[a-z0-9-]+\.(svg|png)$/.test(icon), id + " invalid icon");
 			assert(!description || typeof description === "string");
 			assert(d.kind === undefined || d.kind === "implementation");
-			assert(d.review === undefined || [1, 2].includes(d.review));
+			assert(d.review === undefined || d.review === true);
 			byId.set(id, d);
 			names.add(name.toLowerCase());
 			technologies[name] = {
@@ -85,6 +86,7 @@ export function compile(entries) {
 				Array.isArray(checks) && (checks.length || d.package || d.structuralReason),
 				id + " missing checks",
 			);
+			assert(checks.length || d.combinations === undefined, id + " combinations require checks");
 			const local = new Set();
 			for (const c of checks) {
 				const {
@@ -93,7 +95,7 @@ export function compile(entries) {
 					assets,
 					files,
 					key,
-					weight,
+					specificity,
 					selector,
 					hosts,
 					contains,
@@ -122,13 +124,12 @@ export function compile(entries) {
 					id + " invalid key",
 				);
 				local.add(key);
+				assert(typeof c.reason === "string" && c.reason.trim(), id + " invalid reason");
 				assert(
-					[1, 2, 3].includes(weight) && typeof c.reason === "string" && c.reason.trim(),
-					id + " invalid weight or reason",
-				);
-				assert(
-					c.direct === undefined || (c.direct === true && weight === 3),
-					id + " direct checks require weight 3",
+					responseHeader || serverTiming
+						? specificity === undefined
+						: specificities.includes(specificity),
+					id + " invalid specificity",
 				);
 				assert(
 					[
@@ -144,7 +145,8 @@ export function compile(entries) {
 					id + " expected one source",
 				);
 				assert(
-					sameOriginImages === undefined || (sameOriginImages === true && contains && weight === 1),
+					sameOriginImages === undefined ||
+						(sameOriginImages === true && contains && specificity === "supporting"),
 					id + " images require a weak path check",
 				);
 				assert(hosts || (!tag && !path && !prefix), id + " host filter without hosts");
@@ -165,9 +167,7 @@ export function compile(entries) {
 					if ("present" in responseHeader) {
 						const { present } = responseHeader;
 						assert(
-							presenceFields.includes(present) &&
-								Object.keys(responseHeader).length === 1 &&
-								!c.direct,
+							presenceFields.includes(present) && Object.keys(responseHeader).length === 1,
 							id + " invalid presence check",
 						);
 						const sig = JSON.stringify(["present", present]);
@@ -179,7 +179,7 @@ export function compile(entries) {
 					if ("cacheChain" in responseHeader) {
 						const { cacheChain } = responseHeader;
 						assert(
-							cacheChain === "fastly" && Object.keys(responseHeader).length === 1 && !c.direct,
+							cacheChain === "fastly" && Object.keys(responseHeader).length === 1,
 							id + " invalid cache chain",
 						);
 						const sig = JSON.stringify(["cacheChain", cacheChain]);
@@ -205,7 +205,6 @@ export function compile(entries) {
 					const values = Array.isArray(equals) ? equals : [equals];
 					assert(
 						responseFields.includes(name) &&
-							!c.direct &&
 							(!Array.isArray(equals) || (values.length >= 2 && values.length <= 16)),
 						id + " invalid response header",
 					);
@@ -237,8 +236,7 @@ export function compile(entries) {
 							new Set(serverTiming).size === serverTiming.length &&
 							serverTiming.every(
 								(name) => typeof name === "string" && /^[A-Za-z0-9_.-]{1,64}$/.test(name),
-							) &&
-							weight === 1,
+							),
 						id + " invalid Server-Timing group",
 					);
 					const names = [...serverTiming].sort();
@@ -356,11 +354,37 @@ export function compile(entries) {
 			.filter((d) => d.checks.length)
 			.map((d) => {
 				const { name, checks, kind, review } = d;
-				const r = { name, kind, review, signals: {}, direct: [], reasons: {} };
+				const r = { name, kind, review, signals: {}, reasons: {} };
 				for (const c of checks) {
-					r.signals[c.key] = c.weight;
+					r.signals[c.key] = c.responseHeader
+						? "distinctive"
+						: c.serverTiming
+							? "supporting"
+							: c.specificity;
 					r.reasons[c.key] = c.reason;
-					if (c.direct) r.direct.push(c.key);
+				}
+				if (d.combinations !== undefined) {
+					assert(
+						Array.isArray(d.combinations) && d.combinations.length,
+						d.id + " invalid combinations",
+					);
+					const seen = new Set();
+					for (const combo of d.combinations) {
+						const { allOf, specificity } = combo;
+						assert(
+							Object.keys(combo).length === 2 &&
+								specificities.includes(specificity) &&
+								Array.isArray(allOf) &&
+								allOf.length >= 2 &&
+								new Set(allOf).size === allOf.length &&
+								allOf.every((k) => typeof k === "string" && r.signals[k] === "supporting"),
+							d.id + " invalid combination",
+						);
+						const signature = [...allOf].sort().join(",");
+						assert(!seen.has(signature), d.id + " duplicate combination");
+						seen.add(signature);
+					}
+					r.combinations = d.combinations;
 				}
 				for (const k of relations)
 					if (d[k]) {

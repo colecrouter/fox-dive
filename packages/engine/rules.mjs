@@ -1,18 +1,34 @@
 import { rules } from "@fox-dive/technologies/generated";
 export { rules };
+const priority = ["Confirmed match", "Probable", "Possible", "Review"];
 export function mergePage(findings, page, definitions = rules) {
 	const byName = new Map(findings.map((x) => [x.name, x]));
 	const eligible = new Map();
 	for (const r of definitions) {
 		const matched = Object.keys(r.signals).filter((k) => page[k] === true);
-		const score = matched.reduce((s, k) => s + r.signals[k], 0);
-		if (score && (score >= (r.review ?? 3) || byName.has(r.name)))
-			eligible.set(r.name, { ...r, score, matched });
+		if (!matched.length) continue;
+		// Supporting checks can only qualify through a named pattern. Never sum votes.
+		const strengths = new Set(matched.map((k) => r.signals[k]));
+		const patterns = (r.combinations ?? []).filter((c) => c.allOf.every((k) => page[k] === true));
+		for (const c of patterns) strengths.add(c.specificity);
+		const level = strengths.has("identifying")
+			? "Confirmed match"
+			: strengths.has("distinctive")
+				? "Probable"
+				: patterns.length
+					? "Possible"
+					: "Review";
+		if (level !== "Review" || r.review || byName.has(r.name))
+			eligible.set(r.name, { ...r, level, matched });
 	}
 	function add(name, level, why, kind = "technology", pageKeys = []) {
 		const f = byName.get(name);
 		if (f) {
-			if (level === "Confirmed match" || (f.level === "Review" && level === "Probable"))
+			if (
+				priority.includes(level) &&
+				priority.includes(f.level) &&
+				priority.indexOf(level) < priority.indexOf(f.level)
+			)
 				f.level = level;
 			f.why.push(...why);
 			(f.pageKeys ??= []).push(...pageKeys);
@@ -26,7 +42,7 @@ export function mergePage(findings, page, definitions = rules) {
 	// Resolve positive prerequisites to a fixed point. An exclusion only
 	// suppresses weaker page evidence. Never discard direct bundle evidence.
 	const pending = [...eligible.values()].sort(
-		(a, b) => b.score - a.score || a.name.localeCompare(b.name),
+		(a, b) => priority.indexOf(a.level) - priority.indexOf(b.level) || a.name.localeCompare(b.name),
 	);
 	let changed = true;
 	while (changed) {
@@ -38,13 +54,7 @@ export function mergePage(findings, page, definitions = rules) {
 			changed = true;
 			add(
 				r.name,
-				r.kind === "implementation"
-					? "Observed"
-					: r.matched.some((k) => r.direct?.includes(k))
-						? "Confirmed match"
-						: r.score >= 3
-							? "Probable"
-							: "Review",
+				r.kind === "implementation" ? "Observed" : r.level,
 				r.matched.map((k) => r.reasons?.[k] ?? k),
 				r.kind,
 				r.matched,

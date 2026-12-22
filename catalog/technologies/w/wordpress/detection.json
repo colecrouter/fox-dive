@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "svcWordpress1",
+        "svcWordpress2"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

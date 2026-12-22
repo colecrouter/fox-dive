@@ -1,12 +1,12 @@
 [
   {
     "key": "alpinejsMount",
-    "weight": 3,
     "reason": "Component scope on an Alpine element.",
     "runtime": {
       "element": [
         "_x_dataStack"
       ]
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

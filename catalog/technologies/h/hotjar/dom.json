@@ -10,6 +10,6 @@
     },
     "reason": "Inline Hotjar loader with site and version settings.",
     "key": "hotjarInline",
-    "weight": 3
+    "specificity": "distinctive"
   }
 ]

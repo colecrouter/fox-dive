@@ -7,8 +7,7 @@
     "prefix": "/libs/mixpanel-",
     "reason": "Mixpanel script on cdn.mxpnl.com at /libs/mixpanel-*.",
     "key": "svcMixpanel0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "hosts": [
@@ -18,7 +17,7 @@
     "prefix": "/libs/mixpanel-",
     "reason": "Observed script request to the Mixpanel distribution endpoint.",
     "key": "svcMixpanel0Timing",
-    "weight": 3,
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "distinctive"
   }
 ]

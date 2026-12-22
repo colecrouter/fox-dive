@@ -1,7 +1,6 @@
 [
   {
     "key": "railwayDeclaration",
-    "weight": 3,
     "reason": "Document Server field declares Railway delivery.",
     "responseHeader": {
       "name": "server",
@@ -10,7 +9,6 @@
   },
   {
     "key": "railwayRequest",
-    "weight": 3,
     "reason": "Document carries the Railway response field x-railway-request-id.",
     "responseHeader": {
       "present": "x-railway-request-id"

@@ -1,7 +1,6 @@
 [
   {
     "key": "akamaiDeclaration",
-    "weight": 3,
     "reason": "Document Server field declares Akamai delivery.",
     "responseHeader": {
       "name": "server",
@@ -10,7 +9,6 @@
   },
   {
     "key": "akamaiRequest",
-    "weight": 3,
     "reason": "Document carries the Akamai response field x-akamai-request-id.",
     "responseHeader": {
       "present": "x-akamai-request-id"

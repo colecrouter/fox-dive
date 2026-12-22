@@ -1,7 +1,6 @@
 [
   {
     "key": "apacheDeclaration",
-    "weight": 3,
     "reason": "Document server field declares Apache HTTP Server.",
     "responseHeader": {
       "name": "server",
@@ -12,7 +11,6 @@
   },
   {
     "key": "apacheMajor",
-    "weight": 3,
     "reason": "Document declares Apache with major release only.",
     "responseHeader": {
       "name": "server",

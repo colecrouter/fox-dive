@@ -75,7 +75,7 @@ test("Passive requests match host, path and initiator without retaining beacon U
 test("Catalog checks compile to browser evidence with distinct resource and CSS signals", () => {
 	const checks = [...css, { ...requests[0], tag: "request" }].map((rule) => ({
 		...rule,
-		weight: 3,
+		specificity: "distinctive",
 		reason: "Example evidence",
 	}));
 	const { plan } = compile([
@@ -150,7 +150,7 @@ test("Runtime checks return only planned own bindings without invoking getters",
 test("CDN declarations share evidence across markup and timing and respect npm boundaries", () => {
 	const check = {
 		key: "cdnDemo",
-		weight: 2,
+		specificity: "supporting",
 		reason: "Demo package",
 		package: "@studio/demo",
 		distributions: ["unpkg", "jsdelivr"],

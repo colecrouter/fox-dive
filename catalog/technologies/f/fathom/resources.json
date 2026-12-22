@@ -7,8 +7,7 @@
     "path": "/script.js",
     "reason": "Fathom Analytics script on cdn.usefathom.com at /script.js.",
     "key": "svcFathom0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "hosts": [
@@ -18,7 +17,7 @@
     "path": "/script.js",
     "reason": "Observed script request to the Fathom Analytics distribution endpoint.",
     "key": "svcFathom0Timing",
-    "weight": 3,
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "distinctive"
   }
 ]

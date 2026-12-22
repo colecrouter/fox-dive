@@ -1,5 +1,14 @@
 {
   "implies": [
     "vue"
+  ],
+  "combinations": [
+    {
+      "allOf": [
+        "nuxtRoot",
+        "nuxtAssets"
+      ],
+      "specificity": "distinctive"
+    }
   ]
 }

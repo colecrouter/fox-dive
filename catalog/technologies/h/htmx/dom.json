@@ -2,20 +2,19 @@
   {
     "key": "htmxPage0",
     "selector": "[hx-get],[hx-post],[hx-delete],[hx-patch],[hx-put],[data-hx-get],[data-hx-post],[data-hx-delete],[data-hx-patch],[data-hx-put]",
-    "weight": 3,
     "reason": "htmx request directive.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "htmxPage1",
     "selector": "[hx-boost],[data-hx-boost]",
-    "weight": 2,
-    "reason": "htmx navigation enhancement."
+    "reason": "htmx navigation enhancement.",
+    "specificity": "supporting"
   },
   {
     "key": "htmxPage2",
     "selector": "[hx-target],[hx-swap],[hx-ext],[hx-preserve],[data-hx-target],[data-hx-swap],[data-hx-ext],[data-hx-preserve]",
-    "weight": 1,
-    "reason": "htmx extension or swap configuration."
+    "reason": "htmx extension or swap configuration.",
+    "specificity": "supporting"
   }
 ]

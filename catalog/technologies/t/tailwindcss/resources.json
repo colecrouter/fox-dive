@@ -5,9 +5,8 @@
       "cdn.tailwindcss.com"
     ],
     "tag": "script",
-    "weight": 3,
     "reason": "Tailwind Play CDN script.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "tailwindcssPage1",
@@ -16,8 +15,7 @@
     ],
     "tag": "script",
     "prefix": "/npm/@tailwindcss/browser@",
-    "weight": 3,
     "reason": "Tailwind browser package on jsDelivr.",
-    "direct": true
+    "specificity": "identifying"
   }
 ]

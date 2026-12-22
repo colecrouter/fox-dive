@@ -12,7 +12,7 @@
     "files": [
       "dist/mapbox-gl.js"
     ],
-    "weight": 3,
-    "reason": "Named mapbox-gl distribution script on a package CDN."
+    "reason": "Named mapbox-gl distribution script on a package CDN.",
+    "specificity": "distinctive"
   }
 ]

@@ -1,8 +1,6 @@
 [
   {
     "key": "sentryClient",
-    "weight": 3,
-    "direct": true,
     "reason": "A versioned Sentry client identifies a JavaScript SDK in its metadata.",
     "runtime": {
       "global": "__SENTRY__",
@@ -18,11 +16,11 @@
         "name"
       ],
       "startsWith": "sentry.javascript."
-    }
+    },
+    "specificity": "identifying"
   },
   {
     "key": "sentryCapture",
-    "weight": 1,
     "reason": "Sentry exposes its exception capture method.",
     "runtime": {
       "global": "Sentry",
@@ -30,11 +28,11 @@
         "captureException"
       ],
       "type": "function"
-    }
+    },
+    "specificity": "supporting"
   },
   {
     "key": "sentryOnLoad",
-    "weight": 2,
     "reason": "Sentry exposes its loader callback API.",
     "runtime": {
       "global": "Sentry",
@@ -42,6 +40,7 @@
         "onLoad"
       ],
       "type": "function"
-    }
+    },
+    "specificity": "supporting"
   }
 ]

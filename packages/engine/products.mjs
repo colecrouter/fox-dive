@@ -12,7 +12,15 @@ const runtimes = new Map();
 for (const meta of roots.values())
 	for (const runtime of Object.keys(meta.productRuntimes ?? {})) runtimes.set(runtime, meta);
 
-const levels = ["Confirmed match", "Probable", "Observed", "Review", "Family only", "Runtime only"];
+const levels = [
+	"Confirmed match",
+	"Probable",
+	"Possible",
+	"Observed",
+	"Review",
+	"Family only",
+	"Runtime only",
+];
 export function products(findings) {
 	const groups = new Map();
 	for (const finding of findings) {

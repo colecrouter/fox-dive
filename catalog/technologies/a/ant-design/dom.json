@@ -2,19 +2,19 @@
   {
     "key": "antdesignPage0",
     "selector": ".ant-btn.ant-btn-primary,.ant-btn.ant-btn-default,.ant-app .ant-row,.ant-form .ant-form-item,.ant-table-wrapper .ant-table",
-    "weight": 3,
-    "reason": "Ant Design component class combination."
+    "reason": "Ant Design component class combination.",
+    "specificity": "distinctive"
   },
   {
     "key": "antTextButton",
     "selector": "button.ant-btn.ant-btn-text > span, button.ant-btn.ant-btn-variant-text > span",
-    "weight": 3,
-    "reason": "Ant Design text button with label."
+    "reason": "Ant Design text button with label.",
+    "specificity": "distinctive"
   },
   {
     "key": "antMenuItems",
     "selector": ".ant-menu.ant-menu-root .ant-menu-item[role=\"menuitem\"]",
-    "weight": 3,
-    "reason": "Ant Design menu root and menu item."
+    "reason": "Ant Design menu root and menu item.",
+    "specificity": "distinctive"
   }
 ]

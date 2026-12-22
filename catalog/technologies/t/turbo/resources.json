@@ -1,7 +1,6 @@
 [
   {
     "key": "turboScript",
-    "weight": 3,
     "reason": "Published @hotwired/turbo browser script.",
     "package": "@hotwired/turbo",
     "distributions": [
@@ -15,6 +14,6 @@
       "dist/turbo.es2017-umd.js",
       "dist/turbo.es2017-esm.js"
     ],
-    "direct": true
+    "specificity": "identifying"
   }
 ]

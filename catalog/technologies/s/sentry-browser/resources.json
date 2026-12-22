@@ -14,8 +14,8 @@
       "build/npm/esm/prod/index.js",
       "build/npm/esm/dev/index.js"
     ],
-    "weight": 3,
-    "reason": "Browser SDK package entry referenced or observed on an npm CDN."
+    "reason": "Browser SDK package entry referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
   },
   {
     "key": "sentryReactModule",
@@ -30,7 +30,7 @@
     "files": [
       "build/esm/index.js"
     ],
-    "weight": 3,
-    "reason": "Sentry React SDK entry referenced or observed on an npm CDN."
+    "reason": "Sentry React SDK entry referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
   }
 ]

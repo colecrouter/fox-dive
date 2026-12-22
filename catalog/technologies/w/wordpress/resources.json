@@ -3,12 +3,12 @@
     "contains": "/wp-includes/",
     "reason": "Linked resource in the WordPress core directory.",
     "key": "svcWordpress1",
-    "weight": 2
+    "specificity": "supporting"
   },
   {
     "contains": "/wp-content/",
     "reason": "Linked resource in the WordPress content directory.",
     "key": "svcWordpress2",
-    "weight": 1
+    "specificity": "supporting"
   }
 ]

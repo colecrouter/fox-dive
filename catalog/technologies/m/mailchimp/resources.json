@@ -7,17 +7,16 @@
     "prefix": "/mcjs-connected/js/users/",
     "reason": "Mailchimp script on chimpstatic.com at /mcjs-connected/js/users/*.",
     "key": "svcMailchimp0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "mailchimpAlternate",
     "reason": "Publisher distribution at /downloads.mailchimp.com/js/mc-validate.js.",
-    "weight": 3,
     "tag": "script",
     "hosts": [
       "s3.amazonaws.com"
     ],
-    "path": "/downloads.mailchimp.com/js/mc-validate.js"
+    "path": "/downloads.mailchimp.com/js/mc-validate.js",
+    "specificity": "distinctive"
   }
 ]

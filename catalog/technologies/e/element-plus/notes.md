@@ -21,3 +21,7 @@ Started with 7/7 and 0/9 target positives and false positives respectively. One 
 ## Rendered development trial, 2026-12-20 23:01:59 UTC
 
 Initial positives and false positives were 12/12 and 0/16. One [browser pass](browser.json) added 2/4 and 0/1 respectively. The repeat preserved all outcomes. Candidate missing rules. ElSwitch has no matching check. ElRate activates the weak component class shared with Element UI. Investigate component structure across both libraries before relying on it. Ignore generated IDs. Vue also appeared on all mounted components including the control. Stopped after measurement with rules frozen. See [channel gaps](research.json).
+
+## Explicit scoring
+
+The 22 December 2026 scoring pass retained 12/12 development positives and 0/16 controls. The nested input and SSR button each require their own complete DOM structure. Their generic classes add no independent confidence. An unused stylesheet selector or repeated generic class is insufficient. The popper or tag marker can still pair with the component class. The rendered run retained the two existing misses described above.

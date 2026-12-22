@@ -15,7 +15,7 @@
       "dist/vue.global.prod.js",
       "dist/vue.runtime.global.prod.js"
     ],
-    "weight": 3,
-    "reason": "Recognized vue browser distribution script."
+    "reason": "Recognized vue browser distribution script.",
+    "specificity": "distinctive"
   }
 ]

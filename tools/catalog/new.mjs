@@ -26,7 +26,7 @@ save("resources", [
 		key: "host" + id.replaceAll("-", ""),
 		hosts: [host],
 		tag: "script",
-		weight: 3,
+		specificity: "distinctive",
 		reason: "Script from " + host + ".",
 	},
 ]);

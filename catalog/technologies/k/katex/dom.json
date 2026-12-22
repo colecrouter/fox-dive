@@ -2,27 +2,26 @@
   {
     "key": "katexMarkup",
     "selector": ".katex > .katex-mathml + .katex-html",
-    "weight": 3,
     "reason": "Paired KaTeX MathML and HTML output.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "katexHtmlOnly",
     "selector": ".katex > .katex-html[aria-hidden=\"true\"] > .katex-base > .katex-strut, .katex > .katex-html[aria-hidden=\"true\"] > .base > .strut",
-    "weight": 3,
-    "reason": "KaTeX HTML output with a typesetting strut."
+    "reason": "KaTeX HTML output with a typesetting strut.",
+    "specificity": "distinctive"
   },
   {
     "key": "katexMathOnly",
     "selector": ".katex > math > semantics > annotation[encoding=\"application/x-tex\"]",
-    "weight": 3,
-    "reason": "KaTeX wrapper around MathML with a TeX source annotation."
+    "reason": "KaTeX wrapper around MathML with a TeX source annotation.",
+    "specificity": "distinctive"
   },
   {
     "key": "katexSwap",
     "selector": "link[rel~=\"stylesheet\"][href^=\"/\"]:not([href^=\"//\"])[href$=\"/katex-swap.min.css\"]:not([href*=\"?\"]):not([href*=\"#\"]), link[rel~=\"stylesheet\"][href^=\"/\"]:not([href^=\"//\"])[href$=\"/katex-swap.css\"]:not([href*=\"?\"]):not([href*=\"#\"])",
-    "weight": 2,
-    "reason": "KaTeX swap stylesheet filename."
+    "reason": "KaTeX swap stylesheet filename.",
+    "specificity": "supporting"
   },
   {
     "key": "katexRender",
@@ -32,7 +31,7 @@
         "katex.renderToString("
       ]
     },
-    "weight": 1,
-    "reason": "Inline script mentions a KaTeX renderer."
+    "reason": "Inline script mentions a KaTeX renderer.",
+    "specificity": "supporting"
   }
 ]

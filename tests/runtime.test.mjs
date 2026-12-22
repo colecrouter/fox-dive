@@ -56,7 +56,9 @@ test("schema bounds dynamic paths", () => {
 		JSON.parse(readFileSync("catalog/schemas/runtime.schema.json")),
 	);
 	const accepts = (path) =>
-		validate([{ key: "test", weight: 1, reason: "test", runtime: { global: "SDK", path } }]);
+		validate([
+			{ key: "test", specificity: "supporting", reason: "test", runtime: { global: "SDK", path } },
+		]);
 	assert(accepts([{ keyFrom: "version" }, "name"]));
 	for (const bad of [[], [{}], [{ keyFrom: "" }], Array(13).fill("x")]) assert(!accepts(bad));
 });

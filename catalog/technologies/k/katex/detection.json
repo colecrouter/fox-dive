@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "katexSwap",
+        "katexRender"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "shopifySection",
+        "shopifyCart"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifySection",
+        "shopifyCDN"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifySection",
+        "shopifyAssets"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifySection",
+        "shopifyGlobal"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifySection",
+        "shopifyTiming"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifyCart",
+        "shopifyCDN",
+        "shopifyTiming"
+      ],
+      "specificity": "supporting"
+    },
+    {
+      "allOf": [
+        "shopifyCart",
+        "shopifyAssets",
+        "shopifyTiming"
+      ],
+      "specificity": "supporting"
+    },
+    {
+      "allOf": [
+        "shopifyCart",
+        "shopifyGlobal"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifyCDN",
+        "shopifyGlobal"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifyAssets",
+        "shopifyGlobal"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "shopifyGlobal",
+        "shopifyTiming"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

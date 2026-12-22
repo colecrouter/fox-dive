@@ -8,7 +8,6 @@ import { signature, score } from "../tools/evaluation/score.mjs";
 const check = {
 	key: "network",
 	reason: "Example timing group",
-	weight: 1,
 	serverTiming: ["edge", "app"],
 };
 const example = {
@@ -16,7 +15,11 @@ const example = {
 	name: "Example",
 	layers: ["server"],
 	functions: ["hosting"],
-	checks: [check, { key: "markup", weight: 2, reason: "Example tag", selector: "x-example" }],
+	combinations: [{ allOf: ["network", "markup"], specificity: "distinctive" }],
+	checks: [
+		check,
+		{ key: "markup", specificity: "supporting", reason: "Example tag", selector: "x-example" },
+	],
 };
 const compiled = compile([example]);
 test("navigation timing is bounded and never reads descriptions or subresource metrics", () => {
@@ -74,14 +77,14 @@ test("one weak vote for a metric group, with distinct evaluation inputs", () => 
 });
 test("reject repeated, malformed, or overweight timing signals", () => {
 	for (const patch of [
-		{ weight: 3 },
+		{ specificity: "distinctive" },
 		{ serverTiming: ["edge"] },
 		{ serverTiming: ["edge", "edge"] },
 		{ serverTiming: ["edge", "app;desc=foo"] },
 	]) {
 		assert.throws(
 			() => compile([{ ...example, checks: [{ ...check, ...patch }] }]),
-			/Server-Timing/,
+			/Server-Timing|invalid specificity/,
 		);
 	}
 	assert.throws(
@@ -96,12 +99,12 @@ test("reject repeated, malformed, or overweight timing signals", () => {
 test("same-origin images share the weak asset vote and never load scripts", () => {
 	const asset = {
 		key: "asset",
-		weight: 1,
+		specificity: "supporting",
 		contains: "/cdn/shop/",
 		sameOriginImages: true,
 		reason: "Asset",
 	};
-	const { plan } = compile([{ ...example, checks: [asset] }]);
+	const { plan } = compile([{ ...example, combinations: undefined, checks: [asset] }]);
 	const collect = (html) => {
 		const { window } = new JSDOM(html, { url: "https://site.example/" });
 		try {
@@ -125,5 +128,8 @@ test("same-origin images share the weak asset vote and never load scripts", () =
 	const limited = collect("<img>".repeat(400) + image);
 	assert(limited.coverage.images.truncated);
 	assert.deepEqual(limited.page, {});
-	assert.throws(() => compile([{ ...example, checks: [{ ...asset, weight: 3 }] }]), /weak path/);
+	assert.throws(
+		() => compile([{ ...example, checks: [{ ...asset, specificity: "distinctive" }] }]),
+		/weak path/,
+	);
 });

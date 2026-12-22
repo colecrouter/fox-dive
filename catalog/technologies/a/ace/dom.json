@@ -2,14 +2,13 @@
   {
     "key": "aceMarkup",
     "selector": ".ace_editor .ace_scroller .ace_content",
-    "weight": 3,
     "reason": "Ace editor with its scrolling content surface.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "aceLocalScript",
     "selector": "script[src=\"/ace-builds/src/ace.js\"], script[src=\"/ace-builds/src-min/ace.js\"], script[src=\"/ace-builds/src-noconflict/ace.js\"], script[src=\"/ace-builds/src-min-noconflict/ace.js\"]",
-    "weight": 3,
-    "reason": "Ace script at a root-relative distribution path."
+    "reason": "Ace script at a root-relative distribution path.",
+    "specificity": "distinctive"
   }
 ]

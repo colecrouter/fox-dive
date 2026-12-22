@@ -15,8 +15,7 @@
       "src-noconflict/ace.js",
       "src-min-noconflict/ace.js"
     ],
-    "weight": 3,
-    "direct": true,
-    "reason": "Ace distribution file referenced or observed on a package CDN (ace-builds)."
+    "reason": "Ace distribution file referenced or observed on a package CDN (ace-builds).",
+    "specificity": "identifying"
   }
 ]

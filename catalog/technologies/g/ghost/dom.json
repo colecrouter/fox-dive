@@ -3,7 +3,6 @@
     "selector": "meta[name=\"generator\" i][content=\"Ghost\" i],meta[name=\"generator\" i][content^=\"Ghost \" i]",
     "reason": "The generator meta tag names Ghost.",
     "key": "svcGhost0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "angularScope",
+        "angularContext"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

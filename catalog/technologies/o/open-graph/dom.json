@@ -2,7 +2,7 @@
   {
     "key": "openGraph",
     "selector": "meta[property^=\"og:\"]",
-    "weight": 3,
-    "reason": "Open Graph metadata."
+    "reason": "Open Graph metadata.",
+    "specificity": "distinctive"
   }
 ]

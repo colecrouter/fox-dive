@@ -19,8 +19,7 @@
       "dist/katex.min.css",
       "dist/katex-swap.css"
     ],
-    "weight": 3,
-    "direct": true,
-    "reason": "KaTeX distribution asset referenced or observed on a package CDN."
+    "reason": "KaTeX distribution asset referenced or observed on a package CDN.",
+    "specificity": "identifying"
   }
 ]

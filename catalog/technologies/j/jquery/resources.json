@@ -14,7 +14,7 @@
       "dist/jquery.min.js",
       "dist/jquery.slim.min.js"
     ],
-    "weight": 3,
-    "reason": "Recognized jquery browser distribution script."
+    "reason": "Recognized jquery browser distribution script.",
+    "specificity": "distinctive"
   }
 ]

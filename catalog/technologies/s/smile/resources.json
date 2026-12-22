@@ -6,7 +6,7 @@
       "cdn.smile.io"
     ],
     "tag": "script",
-    "weight": 3,
-    "reason": "Smile widget script."
+    "reason": "Smile widget script.",
+    "specificity": "distinctive"
   }
 ]

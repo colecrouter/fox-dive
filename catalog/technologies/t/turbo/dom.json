@@ -2,20 +2,19 @@
   {
     "key": "turboPage0",
     "selector": "turbo-frame[id],turbo-stream[action],turbo-cable-stream-source",
-    "weight": 3,
     "reason": "Turbo frame, stream or subscription element.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "turboPage1",
     "selector": "[data-turbo-frame],[data-turbo-action],[data-turbo-stream],a[href][data-turbo-method]",
-    "weight": 3,
-    "reason": "Turbo navigation directive."
+    "reason": "Turbo navigation directive.",
+    "specificity": "distinctive"
   },
   {
     "key": "turboPermanent",
-    "weight": 2,
     "reason": "Persistent Turbo element with an ID.",
-    "selector": "[id][data-turbo-permanent]"
+    "selector": "[id][data-turbo-permanent]",
+    "specificity": "supporting"
   }
 ]

@@ -197,10 +197,10 @@ try {
 			const open = await toolbar(context, page, base);
 			const popup = await open();
 			const report = await popup.report();
-			assert.match(report, /SvelteKit\nConfirmed match/);
+			assert.match(report, /SvelteKit\nHighly likely/);
 			assert.match(report, /1 of 1 scripts/);
-			assert.match(report, /Shopify\nProbable/);
-			assert.match(report, /Redux Toolkit\nProbable/);
+			assert.match(report, /Shopify\nLikely/);
+			assert.match(report, /Redux Toolkit\nLikely/);
 			assert.doesNotMatch(report, /\bRedux\n/);
 			assert.ok(report.indexOf("SvelteKit") < report.indexOf("Redux Toolkit"));
 			assert.doesNotMatch(report, /private-value/);
@@ -208,10 +208,10 @@ try {
 			if (granted) {
 				await popup.evaluate('document.getElementById("deep").click()', true);
 				const deep = await popup.report();
-				assert.match(deep, /Next\.js\nProbable/);
-				assert.match(deep, /Cloudflare\nProbable/);
+				assert.match(deep, /Next\.js\nLikely/);
+				assert.match(deep, /Cloudflare\nLikely/);
 				assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
-				assert.match(deep, /Vercel\nProbable/);
+				assert.match(deep, /Vercel\nLikely/);
 				assert.match(deep, /Document response headers checked/);
 				delivery = {
 					Server: "Netlify",
@@ -221,8 +221,8 @@ try {
 				};
 				await popup.evaluate('document.getElementById("deep").click()', true);
 				const layered = await popup.report();
-				assert.match(layered, /Fastly\nProbable/);
-				assert.match(layered, /Netlify\nProbable/);
+				assert.match(layered, /Fastly\nLikely/);
+				assert.match(layered, /Netlify\nLikely/);
 				assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
 				for (const [banner, provider] of [
 					["AkamaiGHost", "Akamai"],
@@ -233,25 +233,25 @@ try {
 					delivery = { Server: banner };
 					await popup.evaluate('document.getElementById("deep").click()', true);
 					const fresh = await popup.report();
-					assert.ok(fresh.includes(provider + "\nProbable"));
+					assert.ok(fresh.includes(provider + "\nLikely"));
 					assert.doesNotMatch(fresh, /Fastly|Netlify/);
 				}
 				delivery = { Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" };
 				await popup.evaluate('document.getElementById("deep").click()', true);
 				const staticPage = await popup.report();
-				assert.match(staticPage, /Microsoft IIS\nProbable/);
+				assert.match(staticPage, /Microsoft IIS\nLikely/);
 				assert.doesNotMatch(staticPage, /ASP\.NET/);
 				delivery = { Server: "Apache/2.4.58 (Ubuntu)", "X-Powered-By": "PHP/8.1.31" };
 				await popup.evaluate('document.getElementById("deep").click()', true);
 				const phpPage = await popup.report();
-				assert.match(phpPage, /Apache HTTP Server\nProbable/);
-				assert.match(phpPage, /PHP\nProbable/);
+				assert.match(phpPage, /Apache HTTP Server\nLikely/);
+				assert.match(phpPage, /PHP\nLikely/);
 				assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
 				delivery = { "X-Nf-Request-Id": "hidden-marker", "X-AspNet-Version": "4.0.30319" };
 				await popup.evaluate('document.getElementById("deep").click()', true);
 				const markers = await popup.report();
-				assert.match(markers, /Netlify\nProbable/);
-				assert.match(markers, /ASP\.NET\nProbable/);
+				assert.match(markers, /Netlify\nLikely/);
+				assert.match(markers, /ASP\.NET\nLikely/);
 				assert.doesNotMatch(markers, /hidden-marker|4\.0\.30319|Apache HTTP Server/);
 				await popup.evaluate('document.getElementById("again").click()');
 				assert.doesNotMatch(

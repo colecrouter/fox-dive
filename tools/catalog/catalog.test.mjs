@@ -42,7 +42,7 @@ test("reject invalid or ambiguous declarations", () => {
 		name: "Example",
 		layers: ["client"],
 		functions: ["ui"],
-		checks: [{ key: "eg", selector: ".abc", weight: 3, reason: "class" }],
+		checks: [{ key: "eg", selector: ".abc", specificity: "distinctive", reason: "class" }],
 	};
 	for (const patch of [
 		{ id: "bad id" },
@@ -140,7 +140,9 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 		functions: ["ui", "rendering"],
 	};
 	save(meta, widget);
-	const checks = [{ selector: "x-widget", key: "widget", weight: 3, reason: "Widget element" }];
+	const checks = [
+		{ selector: "x-widget", key: "widget", specificity: "distinctive", reason: "Widget element" },
+	];
 	save(join(dir, "dom/rules.json"), checks);
 	const { technologies } = compile(loadCatalog(root).entries);
 	assert.deepEqual(technologies.Widget.layers, widget.layers);
@@ -215,7 +217,7 @@ test("production drops inactive probes and optional edges, rejects missing depen
 		status,
 		layers: ["client"],
 		functions: ["ui"],
-		checks: [{ key: id, selector: "." + id, weight: 3, reason: id }],
+		checks: [{ key: id, selector: "." + id, specificity: "distinctive", reason: id }],
 	});
 	const active = entry("active", "supported");
 	const entries = [active, ...["research", "experimental", "retired"].map((s) => entry(s, s))];

@@ -10,7 +10,7 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | network.json | [Navigation timing and selected document response fields](../docs/network-evidence.md) |
 | runtime.json | Live window and element binding checks |
 | css.json | Declared custom property checks |
-| detection.json | Optional review threshold, kind and relationships by ID |
+| detection.json | Explicit combinations, diagnostic review flag, kind and relationships by ID |
 | javascript/ | [Structural modules](../docs/structural.md), [reference configuration, generated locks and reviewed fingerprints](../docs/fingerprints.md) |
 | fixtures.json | Positive and negative arrays of HTML strings or boolean signal maps for page checks |
 | notes.md | Research sources, caveats and examples |
@@ -54,7 +54,30 @@ The compiler exposes outgoing edges on each technology as `relationships` keyed 
 
 ## Page scoring
 
-Each check has a globally unique alphanumeric key beginning with a lowercase letter, a reason and a weight of 1, 2 or 3. Identical shared probes may reuse a key across entries. A key scores once per technology. A weight 3 check with direct set to true confirms a match. Other checks totaling at least 3 yield Probable. A review threshold of 1 or 2 exposes weaker evidence. Implementation entries report Observed. Avoid counting multiple views of the same resource as independent clues.
+Each check has an alphanumeric key beginning with a lowercase letter and a reason. Identical shared probes may reuse a key across entries. For DOM, CSS, runtime and resource checks, set `specificity` to one of the three literals below. For network checks omit it. The compiler assigns distinctive to selected response headers and supporting to navigation Server-Timing.
+
+| Specificity | Single check | Explicit combination |
+| --- | --- | --- |
+| supporting | No standalone match | Possible |
+| distinctive | Probable | Probable |
+| identifying | Confirmed match | Confirmed match |
+
+Declare complementary supporting keys in the entry's [detection.json](schemas/detection.schema.json). For example, [Alpine.js](technologies/a/alpinejs/detection.json) pairs scope and directive checks.
+
+```json
+{
+  "combinations": [
+    {
+      "allOf": ["alpinejsPage0", "alpinejsPage1"],
+      "specificity": "distinctive"
+    }
+  ]
+}
+```
+
+Every key must belong to this entry and be supporting. Use at least two distinct keys. Duplicate sets in any order are invalid. Encode a self-contained pattern as a single check when a more specific predicate already includes the weaker one. Never combine two views of the same resource to increase confidence. Only the strongest qualifying match applies. No repetition bonus applies to a key or pattern.
+
+Implementation entries report Observed. An optional `"review": true` retains unmatched supporting hints for diagnostic tools. The popup omits Review. Possible and Review cannot satisfy prerequisites or trigger implications. The CLI and evaluation retain their existing strong-match labels. The popup displays Probable as Likely and Confirmed match as Highly likely.
 
 Requires waits for strong findings, excludes suppresses conflicting candidates, and implies adds probable evidence for related entries. Existing bundle findings retain their file evidence. See the [scorer](../packages/engine/rules.mjs) and [evidence reference](../docs/evidence.md).
 

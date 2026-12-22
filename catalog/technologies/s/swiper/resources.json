@@ -32,8 +32,7 @@
       "swiper.min.css",
       "swiper-bundle.css"
     ],
-    "weight": 3,
-    "direct": true,
-    "reason": "Swiper distribution asset referenced or observed on a package CDN."
+    "reason": "Swiper distribution asset referenced or observed on a package CDN.",
+    "specificity": "identifying"
   }
 ]

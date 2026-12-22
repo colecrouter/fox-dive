@@ -2,22 +2,21 @@
   {
     "key": "leafletMarkup",
     "selector": ".leaflet-container .leaflet-map-pane .leaflet-tile-pane",
-    "weight": 3,
     "reason": "Leaflet tile pane inside a map pane and container.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "leafletPackagePath",
     "selector": "script[src^=\"/\"]:not([src^=\"//\"])[src$=\"/leaflet/leaflet.js\"]:not([src*=\"?\"]):not([src*=\"#\"]), script[src^=\"/\"]:not([src^=\"//\"])[src$=\"/leaflet/dist/leaflet.js\"]:not([src*=\"?\"]):not([src*=\"#\"])",
-    "weight": 3,
-    "reason": "Leaflet directory and distribution filename in a script reference."
+    "reason": "Leaflet directory and distribution filename in a script reference.",
+    "specificity": "distinctive"
   },
   {
     "key": "leafletImport",
     "reason": "Import map declares Leaflet at a recognized distribution URL. Loading is unverified.",
-    "weight": 3,
     "probe": {
       "importMap": "leaflet"
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

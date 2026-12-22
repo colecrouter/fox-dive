@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "webflowExportCss",
+        "webflowExportJs"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

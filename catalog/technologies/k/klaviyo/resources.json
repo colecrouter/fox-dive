@@ -5,7 +5,7 @@
       "static.klaviyo.com"
     ],
     "tag": "script",
-    "weight": 3,
-    "reason": "Klaviyo script host."
+    "reason": "Klaviyo script host.",
+    "specificity": "distinctive"
   }
 ]

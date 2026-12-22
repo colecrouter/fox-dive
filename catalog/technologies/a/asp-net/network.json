@@ -1,7 +1,6 @@
 [
   {
     "key": "aspNetKestrel",
-    "weight": 3,
     "reason": "Document declares Kestrel, the ASP.NET Core web server.",
     "responseHeader": {
       "name": "server",
@@ -10,7 +9,6 @@
   },
   {
     "key": "aspNetVersionField",
-    "weight": 3,
     "reason": "Document carries the ASP.NET response field x-aspnet-version.",
     "responseHeader": {
       "present": "x-aspnet-version"

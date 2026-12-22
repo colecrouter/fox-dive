@@ -2,20 +2,19 @@
   {
     "key": "mkdocsGenerator",
     "selector": "meta[name=\"generator\" i][content^=\"mkdocs-\" i]:not([content^=\"mkdocs-material\" i])",
-    "weight": 3,
     "reason": "MkDocs generator metadata.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "mkdocsComment",
     "reason": "Generator comment markers associated with mkdocs.",
-    "weight": 3,
     "probe": {
       "comment": {
         "start": "MkDocs version : ",
         "end": "Build Date UTC : ",
         "paired": false
       }
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

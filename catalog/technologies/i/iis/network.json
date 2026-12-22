@@ -1,7 +1,6 @@
 [
   {
     "key": "iisDeclaration",
-    "weight": 3,
     "reason": "Document server field declares Microsoft IIS.",
     "responseHeader": {
       "name": "server",

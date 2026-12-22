@@ -3,26 +3,24 @@
     "selector": "meta[name=\"generator\" i][content=\"Webflow\" i]",
     "reason": "The generator meta tag names Webflow.",
     "key": "svcWebflow0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "selector": "html[data-wf-page][data-wf-site]",
     "reason": "The document root carries both Webflow page and site identifiers.",
     "key": "svcWebflow1",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "webflowExportCss",
     "selector": "link[rel=\"stylesheet\"][href$=\".webflow.css\"]:not([href*=\"?\"]):not([href*=\"#\"])",
-    "weight": 2,
-    "reason": "Webflow export stylesheet naming."
+    "reason": "Webflow export stylesheet naming.",
+    "specificity": "supporting"
   },
   {
     "key": "webflowExportJs",
     "selector": "script[src$=\"/webflow.js\"]:not([src*=\"?\"]):not([src*=\"#\"]),script[src=\"webflow.js\"]",
-    "weight": 1,
-    "reason": "Webflow runtime filename."
+    "reason": "Webflow runtime filename.",
+    "specificity": "supporting"
   }
 ]

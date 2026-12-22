@@ -2,8 +2,7 @@
   {
     "key": "vitepressMeta",
     "selector": "meta[name=\"generator\"][content^=\"VitePress \" i]",
-    "weight": 3,
-    "direct": true,
-    "reason": "VitePress generator metadata."
+    "reason": "VitePress generator metadata.",
+    "specificity": "identifying"
   }
 ]

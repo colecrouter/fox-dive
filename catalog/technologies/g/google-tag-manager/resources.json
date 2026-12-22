@@ -7,8 +7,7 @@
     "path": "/gtm.js",
     "reason": "Google Tag Manager script on www.googletagmanager.com at /gtm.js.",
     "key": "svcGoogleTagManager0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "hosts": [
@@ -18,8 +17,7 @@
     "path": "/gtm.js",
     "reason": "A script request targeted the Google Tag Manager container endpoint.",
     "key": "gtmRequest",
-    "weight": 3,
-    "direct": true,
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "identifying"
   }
 ]

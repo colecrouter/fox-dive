@@ -1,10 +1,18 @@
-# Phase 6.2 — Scoring audit
+# Phase 6.2 — Scoring migration
 
-Production catalogue at `70de88c`. The [inventory](inventory.md) covers all 174 supported entries and includes controlled examples. Run `node labs/workflow/scoring/audit.mjs` from the root after building. The script uses inert local documents, synthetic resource timing and controlled parser votes. No detector, threshold or popup behavior changed.
+Run `node labs/workflow/scoring/audit.mjs` from the root after building to inspect the current assignments and replay the controlled examples. The [original inventory](inventory.md) records the pre-migration catalogue at `70de88c`. Its original audit script is available at `292f604`.
 
-**Recommendation. Give repetition no bonus.** Keep quantity inside recognizers that define exactly what must be distinct. Let the engine apply global rules to the resulting matches. Keep the visible labels verbal. The examples below test behavior and provide no estimates of real-world accuracy.
+The [new rules](../../../catalog/README.md#page-scoring) use 43 supporting, 112 distinctive and 84 identifying check assignments. There are 27 explicit combinations across 16 entries. The nested Element Plus input and SSR button each establish one distinctive pattern. Shopify host and path keys cannot corroborate each other. The two combinations requiring cart, navigation timing and an asset clue yield Possible. Scoring uses the strongest qualifying result once.
 
-## Where the current model works
+The development comparison began at 18:16 UTC on 22 December 2026. The frozen trial retained 81/85 positives and 0/107 controls, including the same four existing misses. Shopify retained 7/7 and 0/10. Element Plus retained 12/12 and 0/16. Levels and secondary findings stayed unchanged. These are overlapping development samples. Rendered Shopify cases matched 1/1 with 0/2 controls. Rendered Element Plus matched 2/4 with 0/1 control. ElSwitch and ElRate remain unresolved.
+
+An exhaustive per-entry comparison of each production page rule's boolean subsets against the previous engine covered 1,070 inputs. Seven changed. Two isolated Element Plus structure keys now work alone, although their actual selectors also match the generic class. Shopify dropped two host-plus-path cases and reduced three others to Possible. Cart Functionality requires a strong Shopify match, so it no longer appears in those weak cases. The input combinations include synthetic states, not 1,070 independent pages.
+
+## Original audit findings
+
+The sections below describe the previous scoring model and the motivation for this change. The examples use inert documents, synthetic timing and controlled parser votes. They measure behavior, not real-world accuracy.
+
+## Repetition
 
 - The [collector](../../../packages/browser/discover.mjs) emits a boolean per page key. A Svelte class occurring once or 100 times gives Review. Repeating a Shopify section or an Element Plus button 100 times still gives no finding.
 - For CSS, the collector deduplicates property names before checking minimums. Repeating one ring property 100 times failed the Tailwind check. Four distinct matching names produced a single signal worth two points. More names cannot raise its weight.
@@ -36,7 +44,7 @@ The inventory groups checks by operator, splitting host matches by path constrai
 - Package assets split between 11 direct and nine ordinary weight-three checks. The six runtime globals cover all four tiers. Neither source guarantees a unique identity.
 - The [channel list](../../../tools/catalog/taxonomy.mjs) describes possible collection paths. An asset rule may be satisfied through markup or timing. Solid's bootstrap key accepts either a DOM probe or a runtime global. Counting listed channels would award evidence that may never have been collected.
 
-## Proposed scoring contract for discussion
+## Design rationale
 
 1. **Recognize once.** Keep explicit minimums inside each predicate. Ignore further repetitions, extra files and extra occurrences once satisfied. Avoid a generic quantity multiplier.
 2. **Classify specificity.** Use shared defaults for uniform primitives. For ambiguous predicates, require one controlled literal describing whether the match is supporting, distinctive or identifying. Supporting clues require a named combination. A distinctive clue can stand alone. Reserve identifying for a signature that singles out the target. Authors supply no numeric points.

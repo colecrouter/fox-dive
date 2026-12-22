@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "angularjsPage1",
+        "angularjsPage2"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

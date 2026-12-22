@@ -9,12 +9,12 @@
     },
     "reason": "Inline container bootstrap includes the GTM start marker, loader URL and container prefix.",
     "key": "gtmInline",
-    "weight": 3
+    "specificity": "distinctive"
   },
   {
     "selector": "iframe[src^=\"https://www.googletagmanager.com/ns.html?id=GTM-\"], iframe[src^=\"//www.googletagmanager.com/ns.html?id=GTM-\"]",
     "reason": "Google Tag Manager fallback iframe with a container ID prefix.",
     "key": "gtmFrame",
-    "weight": 3
+    "specificity": "distinctive"
   }
 ]

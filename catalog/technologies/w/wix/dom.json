@@ -3,7 +3,6 @@
     "selector": "meta[name=\"generator\" i][content=\"Wix.com Website Builder\" i]",
     "reason": "The generator meta tag names Wix.",
     "key": "svcWix0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

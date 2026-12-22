@@ -7,7 +7,6 @@
     "prefix": "/jsapi/",
     "reason": "Apple Pay script on applepay.cdn-apple.com at /jsapi/*.",
     "key": "svcApplePay0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

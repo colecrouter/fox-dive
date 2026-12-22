@@ -2,20 +2,19 @@
   {
     "key": "vuetifyPage0",
     "selector": ".v-application .v-application__wrap",
-    "weight": 3,
     "reason": "Vuetify application wrapper.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "vuetifyPage1",
     "selector": ".v-btn .v-btn__content,.v-card .v-card__text,.v-field .v-field__input",
-    "weight": 3,
-    "reason": "Vuetify component structure."
+    "reason": "Vuetify component structure.",
+    "specificity": "distinctive"
   },
   {
     "key": "vuetifyCard",
     "selector": ".v-card > .v-card__underlay,.v-card > .v-card-item .v-card-item__content",
-    "weight": 3,
-    "reason": "Vuetify card with an internal layer or item slot."
+    "reason": "Vuetify card with an internal layer or item slot.",
+    "specificity": "distinctive"
   }
 ]

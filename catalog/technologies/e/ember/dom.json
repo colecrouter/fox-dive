@@ -2,14 +2,13 @@
   {
     "key": "emberPage0",
     "selector": ".ember-view[id^=\"ember\"]",
-    "weight": 3,
     "reason": "Ember view with a generated element ID.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "emberPage1",
     "selector": "meta[name$=\"/config/environment\"][content*=\"%7B\" i]",
-    "weight": 3,
-    "reason": "Encoded Ember CLI environment metadata."
+    "reason": "Encoded Ember CLI environment metadata.",
+    "specificity": "distinctive"
   }
 ]

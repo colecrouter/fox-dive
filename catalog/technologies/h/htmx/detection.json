@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "htmxPage1",
+        "htmxPage2"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

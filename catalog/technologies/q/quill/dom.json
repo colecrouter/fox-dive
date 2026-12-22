@@ -2,8 +2,7 @@
   {
     "key": "quillMarkup",
     "selector": ".ql-container > .ql-editor[contenteditable]",
-    "weight": 3,
     "reason": "Quill container with a contenteditable editor root.",
-    "direct": true
+    "specificity": "identifying"
   }
 ]

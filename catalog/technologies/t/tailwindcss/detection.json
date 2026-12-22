@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "tailwindRings",
+        "tailwindSpacing"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "tailwindRings",
+        "tailwindInset"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -2,8 +2,7 @@
   {
     "key": "hexoGenerator",
     "selector": "meta[name=\"generator\" i][content^=\"Hexo \" i]",
-    "weight": 3,
     "reason": "Hexo generator metadata.",
-    "direct": true
+    "specificity": "identifying"
   }
 ]

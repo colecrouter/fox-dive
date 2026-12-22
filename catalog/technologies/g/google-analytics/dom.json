@@ -3,7 +3,6 @@
     "selector": "script[src^=\"https://www.googletagmanager.com/gtag/js?id=G-\"],script[src^=\"//www.googletagmanager.com/gtag/js?id=G-\"]",
     "reason": "A Google tag script specifies an Analytics measurement ID.",
     "key": "svcGoogleAnalytics1",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

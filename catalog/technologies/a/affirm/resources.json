@@ -5,7 +5,7 @@
       "cdn1.affirm.com"
     ],
     "tag": "script",
-    "weight": 3,
-    "reason": "Affirm script."
+    "reason": "Affirm script.",
+    "specificity": "distinctive"
   }
 ]

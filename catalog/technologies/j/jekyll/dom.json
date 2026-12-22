@@ -2,20 +2,19 @@
   {
     "key": "jekyllGenerator",
     "selector": "meta[name=\"generator\" i][content^=\"Jekyll \" i]",
-    "weight": 3,
     "reason": "Jekyll generator metadata.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "jekyllComment",
     "reason": "Generator comment markers associated with jekyll.",
-    "weight": 3,
     "probe": {
       "comment": {
         "start": "Begin Jekyll SEO tag v",
         "end": "End Jekyll SEO tag",
         "paired": true
       }
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

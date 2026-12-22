@@ -5,7 +5,7 @@
       "cdn.judge.me"
     ],
     "tag": "script",
-    "weight": 3,
-    "reason": "Judge.me script host."
+    "reason": "Judge.me script host.",
+    "specificity": "distinctive"
   }
 ]

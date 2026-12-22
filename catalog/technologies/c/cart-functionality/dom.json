@@ -1,10 +1,10 @@
 [
   {
     "key": "shopifyCart",
-    "weight": 3,
     "reason": "Cart form targeting a Shopify route.",
     "probe": {
       "cartForm": true
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

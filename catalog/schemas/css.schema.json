@@ -12,15 +12,12 @@
 				"minLength": 1,
 				"pattern": "^[a-z][a-zA-Z0-9]*$"
 			},
-			"weight": {
-				"enum": [1, 2, 3]
+			"specificity": {
+				"enum": ["supporting", "distinctive", "identifying"]
 			},
 			"reason": {
 				"type": "string",
 				"minLength": 1
-			},
-			"direct": {
-				"const": true
 			},
 			"customPropertyPrefix": {
 				"type": "string",
@@ -32,6 +29,6 @@
 				"minimum": 1
 			}
 		},
-		"required": ["key", "weight", "reason", "customPropertyPrefix"]
+		"required": ["key", "specificity", "reason", "customPropertyPrefix"]
 	}
 }

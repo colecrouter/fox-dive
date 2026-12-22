@@ -1,7 +1,6 @@
 [
   {
     "key": "vercelDeclaration",
-    "weight": 3,
     "reason": "Document Server field declares Vercel delivery.",
     "responseHeader": {
       "name": "server",
@@ -10,7 +9,6 @@
   },
   {
     "key": "vercelCache",
-    "weight": 3,
     "reason": "Document carries a Vercel cache declaration. It may have been forwarded.",
     "responseHeader": {
       "name": "x-vercel-cache",
@@ -26,7 +24,6 @@
   },
   {
     "key": "vercelRequest",
-    "weight": 3,
     "reason": "Document carries the Vercel response field x-vercel-id.",
     "responseHeader": {
       "present": "x-vercel-id"

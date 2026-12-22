@@ -1,7 +1,6 @@
 [
   {
     "key": "solidBootstrap",
-    "weight": 2,
     "reason": "Solid hydration bootstrap.",
     "probe": {
       "inlineAll": [
@@ -11,11 +10,11 @@
     },
     "runtime": {
       "global": "_$HY"
-    }
+    },
+    "specificity": "supporting"
   },
   {
     "key": "solidHandler",
-    "weight": 3,
     "reason": "Delegated event binding paired with the DOM Expressions registry.",
     "runtime": {
       "element": [
@@ -27,6 +26,7 @@
         "$$touchstart"
       ],
       "requiresDocument": "_$DX_DELEGATE"
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

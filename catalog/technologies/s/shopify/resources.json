@@ -5,14 +5,14 @@
       "cdn.shopify.com"
     ],
     "tag": "resource",
-    "weight": 1,
-    "reason": "Shopify CDN resource."
+    "reason": "Shopify CDN resource.",
+    "specificity": "supporting"
   },
   {
     "key": "shopifyAssets",
     "contains": "/cdn/shop/",
-    "weight": 1,
     "reason": "Storefront asset path.",
-    "sameOriginImages": true
+    "sameOriginImages": true,
+    "specificity": "supporting"
   }
 ]

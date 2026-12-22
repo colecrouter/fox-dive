@@ -1,7 +1,6 @@
 [
   {
     "key": "htmxScript",
-    "weight": 3,
     "reason": "Published htmx.org browser script.",
     "package": "htmx.org",
     "distributions": [
@@ -16,6 +15,6 @@
       "dist/htmx.js",
       "dist/htmx.esm.js"
     ],
-    "direct": true
+    "specificity": "identifying"
   }
 ]

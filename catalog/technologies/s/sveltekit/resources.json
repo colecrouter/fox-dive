@@ -2,8 +2,7 @@
   {
     "key": "kitAsset",
     "contains": "/_app/immutable/",
-    "weight": 3,
-    "direct": true,
-    "reason": "Resource path contains /_app/immutable/."
+    "reason": "Resource path contains /_app/immutable/.",
+    "specificity": "identifying"
   }
 ]

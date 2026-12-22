@@ -1,11 +1,11 @@
 [
   {
     "key": "jqueryGlobal",
-    "weight": 3,
     "reason": "jQuery global binding.",
     "runtime": {
       "global": "jQuery",
       "type": "function"
-    }
+    },
+    "specificity": "distinctive"
   }
 ]

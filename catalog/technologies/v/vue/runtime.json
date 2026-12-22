@@ -1,8 +1,6 @@
 [
   {
     "key": "vueMount",
-    "weight": 3,
-    "direct": true,
     "reason": "Vue component or app binding.",
     "runtime": {
       "element": [
@@ -10,6 +8,7 @@
         "__vueParentComponent",
         "__vue__"
       ]
-    }
+    },
+    "specificity": "identifying"
   }
 ]

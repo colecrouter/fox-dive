@@ -3,6 +3,6 @@
     "key": "railsCsrf",
     "selector": "head:has(meta[name=\"csrf-param\"][content=\"authenticity_token\"]) meta[name=\"csrf-token\"][content]",
     "reason": "Rails authenticity parameter and CSRF token metadata.",
-    "weight": 3
+    "specificity": "distinctive"
   }
 ]

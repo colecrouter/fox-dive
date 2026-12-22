@@ -14,15 +14,12 @@
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
-					"weight": {
-						"enum": [1, 2, 3]
+					"specificity": {
+						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
 						"type": "string",
 						"minLength": 1
-					},
-					"direct": {
-						"const": true
 					},
 					"contains": {
 						"type": "string",
@@ -32,7 +29,7 @@
 						"const": true
 					}
 				},
-				"required": ["key", "weight", "reason", "contains"]
+				"required": ["key", "specificity", "reason", "contains"]
 			},
 			{
 				"type": "object",
@@ -43,15 +40,12 @@
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
-					"weight": {
-						"enum": [1, 2, 3]
+					"specificity": {
+						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
 						"type": "string",
 						"minLength": 1
-					},
-					"direct": {
-						"const": true
 					},
 					"hosts": {
 						"type": "array",
@@ -78,7 +72,7 @@
 						"minLength": 1
 					}
 				},
-				"required": ["key", "weight", "reason", "hosts", "tag"]
+				"required": ["key", "specificity", "reason", "hosts", "tag"]
 			},
 			{
 				"type": "object",
@@ -89,15 +83,12 @@
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
-					"weight": {
-						"enum": [1, 2, 3]
+					"specificity": {
+						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
 						"type": "string",
 						"minLength": 1
-					},
-					"direct": {
-						"const": true
 					},
 					"package": {
 						"type": "string",
@@ -129,7 +120,7 @@
 						}
 					}
 				},
-				"required": ["key", "weight", "reason", "package", "distributions", "assets"]
+				"required": ["key", "specificity", "reason", "package", "distributions", "assets"]
 			}
 		]
 	}

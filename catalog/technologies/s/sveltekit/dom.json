@@ -2,14 +2,13 @@
   {
     "key": "generator",
     "selector": "meta[name=\"generator\"][content=\"SvelteKit\" i]",
-    "weight": 3,
-    "direct": true,
-    "reason": "SvelteKit generator metadata."
+    "reason": "SvelteKit generator metadata.",
+    "specificity": "identifying"
   },
   {
     "key": "preload",
     "selector": "body[data-sveltekit-preload-data],a[data-sveltekit-preload-data]",
-    "weight": 1,
-    "reason": "SvelteKit preload attribute."
+    "reason": "SvelteKit preload attribute.",
+    "specificity": "supporting"
   }
 ]

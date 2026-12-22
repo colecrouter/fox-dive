@@ -6,8 +6,8 @@
     ],
     "prefix": "/services/wix-thunderbolt/dist/",
     "tag": "script",
-    "weight": 3,
-    "reason": "Wix Thunderbolt distribution script reference."
+    "reason": "Wix Thunderbolt distribution script reference.",
+    "specificity": "distinctive"
   },
   {
     "key": "wixThunderboltRequest",
@@ -16,8 +16,8 @@
     ],
     "prefix": "/services/wix-thunderbolt/dist/",
     "tag": "request",
-    "weight": 3,
     "reason": "Wix Thunderbolt distribution script request.",
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "distinctive"
   }
 ]

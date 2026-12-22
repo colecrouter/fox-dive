@@ -2,8 +2,7 @@
   {
     "key": "nextAssets",
     "contains": "/_next/static/",
-    "weight": 3,
-    "direct": true,
-    "reason": "Next.js static assets."
+    "reason": "Next.js static assets.",
+    "specificity": "identifying"
   }
 ]

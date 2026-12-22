@@ -6,9 +6,8 @@
     "tag": "script",
     "reason": "The Cloudflare Web Analytics beacon script is referenced.",
     "key": "svcCloudflareWebAnalytics0",
-    "weight": 3,
-    "direct": true,
-    "path": "/beacon.min.js"
+    "path": "/beacon.min.js",
+    "specificity": "identifying"
   },
   {
     "hosts": [
@@ -17,8 +16,7 @@
     "tag": "script",
     "reason": "A versioned Cloudflare Web Analytics beacon is referenced.",
     "key": "svcCloudflareWebAnalytics1",
-    "weight": 3,
-    "direct": true,
-    "prefix": "/beacon.min.js/v"
+    "prefix": "/beacon.min.js/v",
+    "specificity": "identifying"
   }
 ]

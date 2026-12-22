@@ -3,7 +3,6 @@
     "selector": "#klaviyo-product-reviews-wrapper,#klaviyo-reviews-carousel-wrapper,#klaviyo-reviews-all[data-id],.klaviyo-star-rating-widget[data-id]",
     "reason": "A Klaviyo product review wrapper or rating widget is present.",
     "key": "svcKlaviyoReviews0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

@@ -5,8 +5,7 @@
       "kit.fontawesome.com"
     ],
     "tag": "script",
-    "weight": 3,
     "reason": "Font Awesome Kit script.",
-    "direct": true
+    "specificity": "identifying"
   }
 ]

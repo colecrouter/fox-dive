@@ -7,29 +7,28 @@
     "path": "/en_US/fbevents.js",
     "reason": "Meta Pixel script on connect.facebook.net at /en_US/fbevents.js.",
     "key": "svcMetaPixel0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "metaPixelImg",
     "reason": "Observed img request to the Meta Pixel endpoint.",
-    "weight": 3,
     "tag": "request",
     "hosts": [
       "www.facebook.com"
     ],
     "path": "/tr",
-    "initiator": "img"
+    "initiator": "img",
+    "specificity": "distinctive"
   },
   {
     "key": "metaPixelBeacon",
     "reason": "Observed beacon request to the Meta Pixel endpoint.",
-    "weight": 3,
     "tag": "request",
     "hosts": [
       "www.facebook.com"
     ],
     "path": "/tr",
-    "initiator": "beacon"
+    "initiator": "beacon",
+    "specificity": "distinctive"
   }
 ]

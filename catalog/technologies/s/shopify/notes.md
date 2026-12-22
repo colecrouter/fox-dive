@@ -15,3 +15,7 @@ Final fixed 1/1, 0/1 false positives. Added 6/7, 0/8 false positives. All four t
 Started 14:59 UTC after the page regression suite rejected the disclosed image miss. Froze the full rendered set at 7/8 positives and 0/9 false positives. Reuse the storefront path vote. Require a same-origin root prefix on img.src to avoid external embeds, path fragments and query strings. Do not follow URLs or treat a declared image as a request. Responsive srcset and lazy data attributes remain gaps.
 
 One acquisition iteration recovered the known image case, raising fixed positives to 8/8 with 0/9 false positives. The three added controls (external host, misleading query and nested path) stayed negative. No secondary hits or regressions. This is a regression check, not independent evidence. A custom application could copy both the theme markup and the directory layout.
+
+## Explicit scoring
+
+The 22 December 2026 scoring pass retained 7/7 development positives and 0/10 controls, plus 1/1 rendered positive and 0/2 rendered controls. A single URL can supply both the CDN and asset path keys. Never combine these keys to qualify a cart or timing hint. Cart plus timing plus either asset clue yields Possible. This deliberately abstains from attributing cart functionality to a platform until stronger evidence qualifies.

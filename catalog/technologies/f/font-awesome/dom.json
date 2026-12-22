@@ -2,14 +2,13 @@
   {
     "key": "fontawesomePage0",
     "selector": "svg.svg-inline--fa[data-icon][data-prefix]",
-    "weight": 3,
     "reason": "Font Awesome inline SVG metadata.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "fontawesomePage2",
     "selector": ":is(i,span):is(.fa-solid,.fa-regular,.fa-brands,.fas,.far,.fab,.fa)[class^=\"fa\"][class*=\" fa-\"]",
-    "weight": 3,
-    "reason": "Font Awesome icon class and style."
+    "reason": "Font Awesome icon class and style.",
+    "specificity": "distinctive"
   }
 ]

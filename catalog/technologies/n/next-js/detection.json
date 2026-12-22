@@ -1,5 +1,14 @@
 {
   "implies": [
     "react"
+  ],
+  "combinations": [
+    {
+      "allOf": [
+        "nextRoot",
+        "nextFlight"
+      ],
+      "specificity": "distinctive"
+    }
   ]
 }

@@ -17,7 +17,7 @@
       "es5/tex-chtml.js",
       "es5/tex-svg.js"
     ],
-    "weight": 3,
-    "reason": "Named mathjax distribution script on a package CDN."
+    "reason": "Named mathjax distribution script on a package CDN.",
+    "specificity": "distinctive"
   }
 ]

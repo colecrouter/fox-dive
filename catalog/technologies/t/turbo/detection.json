@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "turboPermanent",
+        "turboGlobal"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

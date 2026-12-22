@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "elementplusPage0",
+        "elementplusPage1"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

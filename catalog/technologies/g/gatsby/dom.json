@@ -2,31 +2,30 @@
   {
     "key": "gatsbyGenerator",
     "selector": "meta[name=\"generator\" i][content^=\"Gatsby \" i]",
-    "weight": 3,
     "reason": "Gatsby generator metadata.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "gatsbyFocus",
     "selector": "div#___gatsby > #gatsby-focus-wrapper",
-    "weight": 3,
-    "reason": "Gatsby application root with its focus wrapper."
+    "reason": "Gatsby application root with its focus wrapper.",
+    "specificity": "distinctive"
   },
   {
     "key": "gatsbyLoader",
-    "weight": 1,
     "selector": "script#gatsby-script-loader:not([src])",
-    "reason": "Gatsby inline loader element."
+    "reason": "Gatsby inline loader element.",
+    "specificity": "supporting"
   },
   {
     "key": "gatsbyCompilation",
-    "weight": 2,
     "probe": {
       "inlineAll": [
         "window.pagePath",
         "window.___webpackCompilationHash"
       ]
     },
-    "reason": "Page path and compilation hash in one bootstrap script."
+    "reason": "Page path and compilation hash in one bootstrap script.",
+    "specificity": "supporting"
   }
 ]

@@ -5,9 +5,8 @@
       "fonts.googleapis.com"
     ],
     "tag": "stylesheet",
-    "weight": 3,
-    "direct": true,
-    "reason": "Google Fonts stylesheet."
+    "reason": "Google Fonts stylesheet.",
+    "specificity": "identifying"
   },
   {
     "key": "fontsTiming",
@@ -15,9 +14,9 @@
       "fonts.googleapis.com"
     ],
     "tag": "request",
-    "weight": 3,
     "reason": "Observed link request to the Google Font API distribution endpoint.",
     "initiator": "link",
-    "path": "/css2"
+    "path": "/css2",
+    "specificity": "distinctive"
   }
 ]

@@ -1,7 +1,6 @@
 [
   {
     "key": "cloudflareDeclaration",
-    "weight": 3,
     "reason": "Document Server field declares Cloudflare. Origin hosting is unknown.",
     "responseHeader": {
       "name": "server",
@@ -10,7 +9,6 @@
   },
   {
     "key": "cloudflareCache",
-    "weight": 3,
     "reason": "Cloudflare cache or bypass status on the document. Origin hosting is unknown.",
     "responseHeader": {
       "name": "cf-cache-status",

@@ -2,32 +2,31 @@
   {
     "key": "angularjsPage0",
     "selector": "[ng-app],[data-ng-app],[x-ng-app]",
-    "weight": 3,
     "reason": "AngularJS application root.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "angularjsPage1",
     "selector": "[ng-controller],[data-ng-controller],[x-ng-controller]",
-    "weight": 2,
-    "reason": "AngularJS controller scope."
+    "reason": "AngularJS controller scope.",
+    "specificity": "supporting"
   },
   {
     "key": "angularjsPage2",
     "selector": "[ng-model],[ng-repeat],[ng-click],[ng-strict-di],[data-ng-model],[data-ng-repeat],[data-ng-click],[x-ng-repeat],[x-ng-model],[x-ng-click],[x-ng-strict-di],[data-ng-strict-di]",
-    "weight": 1,
-    "reason": "AngularJS template directive."
+    "reason": "AngularJS template directive.",
+    "specificity": "supporting"
   },
   {
     "key": "angularjsRendered",
     "selector": ".ng-scope [ng-bind].ng-binding,.ng-scope [data-ng-bind].ng-binding",
-    "weight": 3,
-    "reason": "An AngularJS scope contains a compiled text binding."
+    "reason": "An AngularJS scope contains a compiled text binding.",
+    "specificity": "distinctive"
   },
   {
     "key": "angularjsRepeat",
     "selector": ":is([ng-repeat],[data-ng-repeat],[x-ng-repeat]) :is([ng-model],[data-ng-model],[ng-click],[data-ng-click]),:is([ng-repeat],[data-ng-repeat],[x-ng-repeat]):is([ng-model],[data-ng-model],[ng-click],[data-ng-click])",
-    "weight": 3,
-    "reason": "AngularJS repeat template with a model or click directive."
+    "reason": "AngularJS repeat template with a model or click directive.",
+    "specificity": "distinctive"
   }
 ]

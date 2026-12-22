@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "alpinejsPage0",
+        "alpinejsPage1"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

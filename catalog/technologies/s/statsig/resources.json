@@ -7,7 +7,6 @@
     "prefix": "/npm/@statsig/js-client@",
     "reason": "Statsig script on cdn.jsdelivr.net at /npm/@statsig/js-client@*.",
     "key": "svcStatsig0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

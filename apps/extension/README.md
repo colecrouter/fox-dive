@@ -15,10 +15,12 @@ Results appear in a single scrollable list. Main technologies come first, follow
 
 ## What the labels mean
 
-- **Confirmed match** means a distinctive page signature matched or the fingerprint threshold was met (two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.
-- **Probable** means an indirect clue, structural heuristic or framework implication matched without direct evidence. RxJS, Effect, Zustand and Redux Toolkit use lexical binding checks. Solid has a weaker memo wrapper hint requiring at least eight signals hashes in the same file.
+- **Highly likely** means an identifying page signature matched or the fingerprint threshold was met (two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.
+- **Likely** means an indirect clue, structural heuristic or framework implication matched without direct evidence. RxJS, Effect, Zustand and Redux Toolkit use lexical binding checks. Solid has a weaker memo wrapper hint requiring at least eight signals hashes in the same file.
 - **Runtime only** identifies @solidjs/signals independently. Direct runtime consumers need no Solid framework import.
-- **Review** flags a weak hint such as an isolated Svelte-style class.
+- **Possible** means an explicitly accepted combination of supporting clues. Repeating a class or seeing a script twice never increases confidence.
+
+An isolated weak hint such as a Svelte-style class stays out of the popup. The engine retains Review for diagnostic use. Confidence describes identification, without implying active use or a calibrated probability.
 
 Open Graph, Priority Hints and Shopify cart markup appear under **Implementation details** as **Observed**. They do not count toward the stack total. Observations describe markup and do not verify checkout behavior or metadata completeness.
 

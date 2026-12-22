@@ -7,8 +7,7 @@
     "prefix": "/c/hotjar-",
     "reason": "Hotjar script on static.hotjar.com at /c/hotjar-*.",
     "key": "svcHotjar0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "hosts": [
@@ -18,8 +17,7 @@
     "prefix": "/c/hotjar-",
     "reason": "A script request targeted the Hotjar site loader.",
     "key": "hotjarRequest",
-    "weight": 3,
-    "direct": true,
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "identifying"
   }
 ]

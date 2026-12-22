@@ -13,7 +13,7 @@
       "umd/react.development.js",
       "umd/react.production.min.js"
     ],
-    "weight": 3,
-    "reason": "Recognized react browser distribution script."
+    "reason": "Recognized react browser distribution script.",
+    "specificity": "distinctive"
   }
 ]

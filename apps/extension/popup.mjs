@@ -41,10 +41,11 @@ function analyze(scripts, page) {
 	});
 }
 function render({ findings, scripts, acquisition, analysis }, overflow, discovery, total) {
+	const rows = popupRows(findings);
 	const scanned = scripts.filter((s) => !s.error);
 	const missed = scripts.length - scanned.length + overflow;
-	const observations = findings.filter((f) => f.kind === "implementation");
-	const count = findings.length - observations.length;
+	const observations = rows.filter(({ finding: f }) => f.kind === "implementation");
+	const count = rows.length - observations.length;
 	el("implementation").hidden = !observations.length;
 	el("implementation").open = false;
 	el("implementationCount").textContent = "Implementation details (" + observations.length + ")";
@@ -71,10 +72,10 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 	);
 	el("results").replaceChildren();
 	el("results").scrollTop = 0;
-	for (const { finding: f, info, name } of popupRows(findings)) {
+	for (const { finding: f, info, name, confidence } of rows) {
 		const detail = node("details", ""),
 			summary = node("summary", name);
-		summary.append(node("span", f.level, "tag " + f.level.split(" ")[0].toLowerCase()));
+		summary.append(node("span", confidence, "tag " + f.level.split(" ")[0].toLowerCase()));
 		detail.append(
 			summary,
 			...f.why.map((line) => node("p", line)),
@@ -93,7 +94,7 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 	}
 	el("note").textContent =
 		(missed ? missed + " skipped. " : "") +
-		(findings.length
+		(rows.length
 			? "Page and code matches don’t establish active use or an exact version."
 			: "No recognizable page or script evidence. Unreadable scripts may hide matches.");
 	el("count").textContent =

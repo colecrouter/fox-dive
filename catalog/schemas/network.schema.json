@@ -19,9 +19,6 @@
 				"minLength": 1,
 				"pattern": "^[a-z][a-zA-Z0-9]*$"
 			},
-			"weight": {
-				"enum": [1, 2, 3]
-			},
 			"reason": {
 				"type": "string",
 				"minLength": 1
@@ -42,10 +39,25 @@
 				"oneOf": [
 					{
 						"required": ["name", "equals"],
-						"not": { "anyOf": [{ "required": ["cacheChain"] }, { "required": ["present"] }] }
+						"not": {
+							"anyOf": [
+								{
+									"required": ["cacheChain"]
+								},
+								{
+									"required": ["present"]
+								}
+							]
+						}
 					},
-					{ "required": ["present"], "maxProperties": 1 },
-					{ "required": ["cacheChain"], "maxProperties": 1 }
+					{
+						"required": ["present"],
+						"maxProperties": 1
+					},
+					{
+						"required": ["cacheChain"],
+						"maxProperties": 1
+					}
 				],
 				"properties": {
 					"present": {
@@ -58,7 +70,9 @@
 							"x-vercel-id"
 						]
 					},
-					"cacheChain": { "const": "fastly" },
+					"cacheChain": {
+						"const": "fastly"
+					},
 					"name": {
 						"enum": [
 							"server",
@@ -69,14 +83,22 @@
 							"x-cache"
 						]
 					},
-					"allowModules": { "const": true },
-					"allowVersion": { "const": true },
+					"allowModules": {
+						"const": true
+					},
+					"allowVersion": {
+						"const": true
+					},
 					"equals": {
 						"oneOf": [
-							{ "$ref": "#/definitions/value" },
+							{
+								"$ref": "#/definitions/value"
+							},
 							{
 								"type": "array",
-								"items": { "$ref": "#/definitions/value" },
+								"items": {
+									"$ref": "#/definitions/value"
+								},
 								"uniqueItems": true,
 								"minItems": 2,
 								"maxItems": 16
@@ -86,15 +108,10 @@
 				}
 			}
 		},
-		"required": ["key", "weight", "reason"],
+		"required": ["key", "reason"],
 		"oneOf": [
 			{
-				"required": ["serverTiming"],
-				"properties": {
-					"weight": {
-						"const": 1
-					}
-				}
+				"required": ["serverTiming"]
 			},
 			{
 				"required": ["responseHeader"]

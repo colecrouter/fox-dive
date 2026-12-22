@@ -2,7 +2,7 @@
   {
     "key": "nuxtAssets",
     "contains": "/_nuxt/",
-    "weight": 2,
-    "reason": "Nuxt asset path."
+    "reason": "Nuxt asset path.",
+    "specificity": "supporting"
   }
 ]

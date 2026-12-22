@@ -7,7 +7,6 @@
     "prefix": "/js/",
     "reason": "Plausible Analytics script on plausible.io at /js/*.",
     "key": "svcPlausible0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   }
 ]

@@ -11,7 +11,12 @@ const make = (checks) =>
 			name: "Demo",
 			layers: ["server"],
 			functions: ["hosting"],
-			checks: checks.map((c, i) => ({ weight: 3, reason: "test", key: "item" + i, ...c })),
+			checks: checks.map((c, i) => ({
+				...(c.responseHeader || c.serverTiming ? {} : { specificity: "distinctive" }),
+				reason: "test",
+				key: "item" + i,
+				...c,
+			})),
 		},
 	]).plan;
 test("only selected exact header values produce boolean evidence", () => {
@@ -255,7 +260,7 @@ test("Fastly cache chains require aligned fields and expose only a boolean", () 
 	assert.deepEqual(check({ "X-Cache": "HIT" }), {});
 	assert.deepEqual(check({ "X-Cache-Hits": "2, -1" }), {});
 	assert.throws(() => make([field, field]));
-	assert.throws(() => make([{ ...field, direct: true }]));
+	assert.throws(() => make([{ ...field, specificity: "identifying" }]));
 	assert.throws(() => make([{ responseHeader: { cacheChain: "unknown" } }]));
 });
 
@@ -321,7 +326,7 @@ test("presence-only fields are reduced to one vote without exposing values", () 
 	for (const value of ["", "  ", "a,b", "a b", "a".repeat(257), undefined])
 		assert.deepEqual(responseSignals(plan, [{ name: "X-Vercel-ID", value }]), {});
 	assert.throws(() => make([field, field]));
-	assert.throws(() => make([{ ...field, direct: true }]));
+	assert.throws(() => make([{ ...field, specificity: "identifying" }]));
 	assert.throws(() => make([{ responseHeader: { present: "cookie" } }]));
 	assert.throws(() => make([{ responseHeader: { name: "x-vercel-id", equals: "present" } }]));
 });

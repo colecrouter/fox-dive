@@ -2,15 +2,14 @@
   {
     "key": "maplibregljsMarkup",
     "selector": ".maplibregl-map .maplibregl-canvas-container canvas.maplibregl-canvas",
-    "weight": 3,
     "reason": "MapLibre canvas in its map and canvas containers.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "maplibregljsRendered",
     "selector": ".maplibregl-marker[class*=\"maplibregl-marker-anchor-\"] > svg",
-    "weight": 3,
-    "reason": "Anchored maplibregl marker with its default SVG."
+    "reason": "Anchored maplibregl marker with its default SVG.",
+    "specificity": "distinctive"
   },
   {
     "key": "maplibregljsInit",
@@ -21,7 +20,7 @@
         "style"
       ]
     },
-    "weight": 3,
-    "reason": "Inline MapLibre map construction with container and style options."
+    "reason": "Inline MapLibre map construction with container and style options.",
+    "specificity": "distinctive"
   }
 ]

@@ -2,13 +2,13 @@
   {
     "key": "muiPage0",
     "selector": ".MuiButtonBase-root,.MuiTypography-root,.MuiContainer-root,.MuiAppBar-root,.MuiTextField-root,.MuiPaper-root",
-    "weight": 3,
-    "reason": "Material UI component root class."
+    "reason": "Material UI component root class.",
+    "specificity": "distinctive"
   },
   {
     "key": "muiChip",
     "selector": ".MuiChip-root > .MuiChip-label",
-    "weight": 3,
-    "reason": "Material UI chip and label slot."
+    "reason": "Material UI chip and label slot.",
+    "specificity": "distinctive"
   }
 ]

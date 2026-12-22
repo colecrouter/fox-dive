@@ -3,21 +3,21 @@
     "key": "tailwindRings",
     "customPropertyPrefix": "--tw-ring-",
     "minimum": 4,
-    "weight": 2,
-    "reason": "Tailwind-compatible ring declarations."
+    "reason": "Tailwind-compatible ring declarations.",
+    "specificity": "supporting"
   },
   {
     "key": "tailwindSpacing",
     "customPropertyPrefix": "--tw-border-spacing-",
     "minimum": 2,
-    "weight": 1,
-    "reason": "Tailwind border spacing declarations."
+    "reason": "Tailwind border spacing declarations.",
+    "specificity": "supporting"
   },
   {
     "key": "tailwindInset",
     "customPropertyPrefix": "--tw-inset-ring-",
     "minimum": 2,
-    "weight": 1,
-    "reason": "Tailwind inset ring declarations."
+    "reason": "Tailwind inset ring declarations.",
+    "specificity": "supporting"
   }
 ]

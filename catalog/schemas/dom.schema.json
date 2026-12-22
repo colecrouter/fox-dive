@@ -14,22 +14,19 @@
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
-					"weight": {
-						"enum": [1, 2, 3]
+					"specificity": {
+						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
 						"type": "string",
 						"minLength": 1
-					},
-					"direct": {
-						"const": true
 					},
 					"selector": {
 						"type": "string",
 						"minLength": 1
 					}
 				},
-				"required": ["key", "weight", "reason", "selector"]
+				"required": ["key", "specificity", "reason", "selector"]
 			},
 			{
 				"type": "object",
@@ -40,15 +37,12 @@
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
-					"weight": {
-						"enum": [1, 2, 3]
+					"specificity": {
+						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
 						"type": "string",
 						"minLength": 1
-					},
-					"direct": {
-						"const": true
 					},
 					"probe": {
 						"oneOf": [
@@ -200,7 +194,7 @@
 						]
 					}
 				},
-				"required": ["key", "weight", "reason", "probe"]
+				"required": ["key", "specificity", "reason", "probe"]
 			}
 		]
 	}

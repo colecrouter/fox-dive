@@ -1,7 +1,6 @@
 [
   {
     "key": "alpinejsScript",
-    "weight": 3,
     "reason": "Published alpinejs browser script.",
     "package": "alpinejs",
     "distributions": [
@@ -17,29 +16,27 @@
       "dist/module.esm.js",
       "dist/module.esm.min.js"
     ],
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "alpinejsWildcardScript",
-    "weight": 3,
     "reason": "Alpine 3 wildcard CDN build.",
     "hosts": [
       "cdn.jsdelivr.net"
     ],
     "tag": "script",
     "path": "/npm/alpinejs@3.x.x/dist/cdn.min.js",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "alpinejsWildcardRequest",
-    "weight": 3,
     "reason": "Alpine 3 wildcard CDN build.",
     "hosts": [
       "cdn.jsdelivr.net"
     ],
     "tag": "request",
     "path": "/npm/alpinejs@3.x.x/dist/cdn.min.js",
-    "direct": true,
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "identifying"
   }
 ]

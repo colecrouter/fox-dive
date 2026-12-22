@@ -3,12 +3,12 @@
     "key": "djangoForm",
     "selector": "form[method=\"post\" i] input[type=\"hidden\" i][name=\"csrfmiddlewaretoken\"]",
     "reason": "Django CSRF middleware field inside a POST form.",
-    "weight": 3
+    "specificity": "distinctive"
   },
   {
     "key": "djangoAdmin",
-    "weight": 3,
     "reason": "Django admin stylesheet and matching admin structure.",
-    "selector": "html:has(head link[rel=stylesheet][href$=\"/admin/css/base.css\"]:not([href*=\"?\"]):not([href*=\"#\"])) body #container :is(form#login-form[method=post i], #nav-sidebar #nav-filter)"
+    "selector": "html:has(head link[rel=stylesheet][href$=\"/admin/css/base.css\"]:not([href*=\"?\"]):not([href*=\"#\"])) body #container :is(form#login-form[method=post i], #nav-sidebar #nav-filter)",
+    "specificity": "distinctive"
   }
 ]

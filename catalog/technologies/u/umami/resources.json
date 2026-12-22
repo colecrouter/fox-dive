@@ -7,8 +7,7 @@
     "path": "/script.js",
     "reason": "Umami script on cloud.umami.is at /script.js.",
     "key": "svcUmami0",
-    "weight": 3,
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "hosts": [
@@ -18,7 +17,7 @@
     "path": "/script.js",
     "reason": "Observed script request to the Umami distribution endpoint.",
     "key": "svcUmami0Timing",
-    "weight": 3,
-    "initiator": "script"
+    "initiator": "script",
+    "specificity": "distinctive"
   }
 ]

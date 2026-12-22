@@ -2,7 +2,7 @@
   {
     "key": "hydrationKey",
     "selector": "[data-hk],[_hk]",
-    "weight": 1,
-    "reason": "Hydration key on a rendered element."
+    "reason": "Hydration key on a rendered element.",
+    "specificity": "supporting"
   }
 ]

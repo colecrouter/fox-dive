@@ -2,14 +2,13 @@
   {
     "key": "swiperMarkup",
     "selector": ".swiper-initialized .swiper-wrapper > .swiper-slide",
-    "weight": 3,
     "reason": "Initialized Swiper with a slide inside its wrapper.",
-    "direct": true
+    "specificity": "identifying"
   },
   {
     "key": "swiperElement",
     "selector": "swiper-container > swiper-slide",
-    "weight": 3,
-    "reason": "Swiper Element container with a direct slide child."
+    "reason": "Swiper Element container with a direct slide child.",
+    "specificity": "distinctive"
   }
 ]

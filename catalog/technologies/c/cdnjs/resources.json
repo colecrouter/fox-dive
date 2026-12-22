@@ -5,8 +5,7 @@
       "cdnjs.cloudflare.com"
     ],
     "tag": "resource",
-    "weight": 3,
-    "direct": true,
-    "reason": "cdnjs asset."
+    "reason": "cdnjs asset.",
+    "specificity": "identifying"
   }
 ]

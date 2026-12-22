@@ -142,9 +142,9 @@ test("merge preserves bundle evidence and allows coexisting frameworks", () => {
 test("prerequisites and exclusions", () => {
   const found = [];
   mergePage(found, { a: true }, [
-    { name: "A", signals: { a: 3 }, requires: ["Z"] },
-    { name: "Z", signals: { a: 3 } },
-    { name: "B", signals: { a: 2 }, review: 2, excludes: ["Z"] },
+    { name: "A", signals: { a: "distinctive" }, requires: ["Z"] },
+    { name: "Z", signals: { a: "distinctive" } },
+    { name: "B", signals: { a: "supporting" }, review: true, excludes: ["Z"] },
   ]);
   assert.deepEqual(
     found.map((x) => x.name),

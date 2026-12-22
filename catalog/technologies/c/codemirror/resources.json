@@ -12,9 +12,8 @@
     "files": [
       "dist/index.js"
     ],
-    "weight": 3,
-    "direct": true,
-    "reason": "CodeMirror distribution file referenced or observed on a package CDN (@codemirror/view)."
+    "reason": "CodeMirror distribution file referenced or observed on a package CDN (@codemirror/view).",
+    "specificity": "identifying"
   },
   {
     "key": "codemirrorPackage",
@@ -32,8 +31,7 @@
       "lib/codemirror.css",
       "dist/index.js"
     ],
-    "weight": 3,
-    "direct": true,
-    "reason": "CodeMirror distribution file referenced or observed on a package CDN (codemirror)."
+    "reason": "CodeMirror distribution file referenced or observed on a package CDN (codemirror).",
+    "specificity": "identifying"
   }
 ]
