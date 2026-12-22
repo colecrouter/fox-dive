@@ -8,7 +8,7 @@
     "reason": "The runner executes bundled code but does not score its AST. An owned bundle signature might cover programmatic usage."
   },
   "css": {
-    "status": "untested",
-    "reason": "The CDN case removes the stylesheet. Test a locally bundled theme against predecessor styles separately."
+    "status": "investigated",
+    "reason": "Tested full and component styles against Element UI and unrelated themes. Renamed selectors, absent styles and unreadable CSS remain gaps."
   }
 }

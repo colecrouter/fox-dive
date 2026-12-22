@@ -25,3 +25,11 @@ Initial positives and false positives were 12/12 and 0/16. One [browser pass](br
 ## Explicit scoring
 
 The 22 December 2026 scoring pass retained 12/12 development positives and 0/16 controls. The nested input and SSR button each require their own complete DOM structure. Their generic classes add no independent confidence. An unused stylesheet selector or repeated generic class is insufficient. The popper or tag marker can still pair with the component class. The rendered run retained the two existing misses described above.
+
+## Phase 5.9 CSS pilot
+
+Started 2026-12-22 19:38 UTC. Frozen markup and rendered baseline 14/16 positives and 0/17 controls. The existing ElSwitch and ElRate recipes intentionally omit CSS. Compare the same mounts with the published [Element Plus theme](https://github.com/element-plus/element-plus/tree/dev/packages/theme-chalk/src), the full distribution, individual component builds, a prior release and the Element UI predecessor. Test ordinary local app.css delivery without a named package URL. Shared el- classes and a repeated custom property are too generic. Look for multiple different selectors paired with the component's variable references. Only infer the presence of styles.
+
+One fingerprint iteration matched three additional rendered positives (full distribution, styled ElSwitch and styled ElRate) from 0/3 before adding rules. Five added browser controls stayed clear, including Element UI 2.15.14. Two inline threshold examples matched and the near-miss stayed clear. Fixed results stayed 14/16 with 0/17 target control activations. Vue remained visible on mounted examples and Bootstrap on its own control. The original unstyled ElSwitch and ElRate misses remain missing rules for markup and have no supplied theme to inspect.
+
+Three distinct selectors must match within a single switch or rating fingerprint. Compared 2.14.10 with 2.9.7. Both full themes and both component builds matched at Probable. Button-only CSS lacked these patterns. See the [cross-release replay](../../../../labs/workflow/css/README.md). A copied theme can survive removal of the component library. No independent evaluation.

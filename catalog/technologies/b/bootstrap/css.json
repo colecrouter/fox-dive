@@ -5,5 +5,43 @@
     "minimum": 8,
     "reason": "Multiple Bootstrap theme properties.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "bootstrapComponents",
+    "specificity": "distinctive",
+    "reason": "Stylesheet matches Bootstrap component rules.",
+    "minimum": 4,
+    "cssPatterns": [
+      {
+        "selector": ".modal.modal-static .modal-dialog",
+        "property": "transform",
+        "value": "scale(1.02)"
+      },
+      {
+        "selector": ".carousel.pointer-event",
+        "property": "touch-action",
+        "value": "pan-y"
+      },
+      {
+        "selector": ".carousel-fade .carousel-item",
+        "property": "transition-property",
+        "value": "opacity"
+      },
+      {
+        "selector": ".navbar-nav .dropdown-menu",
+        "property": "position",
+        "value": "static"
+      },
+      {
+        "selector": ".list-group-item-action",
+        "property": "text-align",
+        "value": "inherit"
+      },
+      {
+        "selector": ".btn-group-vertical",
+        "property": "align-items",
+        "value": "flex-start"
+      }
+    ]
   }
 ]

@@ -23,6 +23,7 @@ function primitive(c) {
       (c.path ? " path" : c.prefix ? " prefix" : " host")
     );
   if (c.contains) return "Asset substring";
+  if (c.cssPatterns) return "CSS fingerprint";
   if (c.customPropertyPrefix) return "CSS prefix";
   if (c.serverTiming) return "Server timing";
   if (c.responseHeader)

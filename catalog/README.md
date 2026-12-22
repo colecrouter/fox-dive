@@ -9,7 +9,7 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | resources.json | Declared asset URLs or passive timing entries |
 | network.json | [Navigation timing and selected document response fields](../docs/network-evidence.md) |
 | runtime.json | Live window and element binding checks |
-| css.json | Declared custom property checks |
+| css.json | [Stylesheet fingerprints and custom property checks](../docs/evidence.md#stylesheets) |
 | detection.json | Explicit combinations, diagnostic review flag, kind and relationships by ID |
 | javascript/ | [Structural modules](../docs/structural.md), [reference configuration, generated locks and reviewed fingerprints](../docs/fingerprints.md) |
 | fixtures.json | Positive and negative arrays of HTML strings or boolean signal maps for page checks |

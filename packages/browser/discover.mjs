@@ -128,10 +128,11 @@ export function discover(
 		}
 	}
 	// Count distinct CSS names so repeated overrides cannot inflate a signature.
-	if (plan.css?.length) {
+	if (plan.css?.length || plan.cssPatterns) {
 		const css = (coverage.css = { unreadable: 0, truncated: false });
 		const names = new Set();
-		const checks = plan.css.map((check) => ({ ...check, count: 0 }));
+		const matched = new Map();
+		const checks = (plan.css ?? []).map((check) => ({ ...check, count: 0 }));
 		let budget = 100000;
 		function walk(owner, depth) {
 			let rules;
@@ -154,7 +155,26 @@ export function discover(
 				}
 				const rule = rules[i];
 				const style = rule.style;
-				for (let j = 0; j < (style?.length ?? 0); j++) {
+				// Each selector contributes once per fingerprint, across all sheets.
+				// Read only the indexed declaration, never full CSS text or computed styles.
+				if (style && plan.cssPatterns) {
+					const selector = rule.selectorText;
+					if (selector && selector.length <= 128 && Object.hasOwn(plan.cssPatterns, selector)) {
+						for (const { key, property, value, minimum } of plan.cssPatterns[selector]) {
+							if (--budget < 0) {
+								css.truncated = true;
+								return;
+							}
+							if (page[key] || matched.get(key)?.has(selector)) continue;
+							if (style.getPropertyValue(property).trim() !== value) continue;
+							if (!matched.has(key)) matched.set(key, new Set());
+							const seen = matched.get(key);
+							seen.add(selector);
+							if (seen.size >= minimum) page[key] = true;
+						}
+					}
+				}
+				for (let j = 0; checks.length && j < (style?.length ?? 0); j++) {
 					if (--budget < 0) {
 						css.truncated = true;
 						return;

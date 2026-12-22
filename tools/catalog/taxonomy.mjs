@@ -7,7 +7,7 @@ export const functions = schema.properties.functions.items.enum;
 export function channelsFor(c) {
 	const channels = [];
 	if (c.selector || c.probe) channels.push("dom");
-	if (c.customPropertyPrefix) channels.push("css");
+	if (c.customPropertyPrefix || c.cssPatterns) channels.push("css");
 	if (c.package || c.contains || (c.hosts && c.tag !== "request")) channels.push("resources");
 	if (c.package || c.tag === "request") channels.push("timing");
 	if (c.responseHeader) channels.push("responseHeaders");

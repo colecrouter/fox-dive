@@ -1,0 +1,63 @@
+[
+  {
+    "key": "elSwitchTheme",
+    "specificity": "distinctive",
+    "reason": "Stylesheet matches Element Plus switch rules.",
+    "minimum": 3,
+    "cssPatterns": [
+      {
+        "selector": ".el-switch__label",
+        "property": "color",
+        "value": "var(--el-text-color-primary)"
+      },
+      {
+        "selector": ".el-switch__core .el-switch__action",
+        "property": "background-color",
+        "value": "var(--el-color-white)"
+      },
+      {
+        "selector": ".el-switch.is-checked .el-switch__core",
+        "property": "background-color",
+        "value": "var(--el-switch-on-color)"
+      },
+      {
+        "selector": ".el-switch.is-checked .el-switch__core .el-switch__action",
+        "property": "color",
+        "value": "var(--el-switch-on-color)"
+      }
+    ]
+  },
+  {
+    "key": "elRateTheme",
+    "specificity": "distinctive",
+    "reason": "Stylesheet matches Element Plus rating rules.",
+    "minimum": 3,
+    "cssPatterns": [
+      {
+        "selector": ".el-rate__item",
+        "property": "color",
+        "value": "var(--el-rate-void-color)"
+      },
+      {
+        "selector": ".el-rate .el-rate__icon",
+        "property": "font-size",
+        "value": "var(--el-rate-icon-size)"
+      },
+      {
+        "selector": ".el-rate__decimal",
+        "property": "color",
+        "value": "var(--el-rate-fill-color)"
+      },
+      {
+        "selector": ".el-rate__text",
+        "property": "color",
+        "value": "var(--el-rate-text-color)"
+      },
+      {
+        "selector": ".el-rate.is-disabled .el-rate__item",
+        "property": "color",
+        "value": "var(--el-rate-disabled-void-color)"
+      }
+    ]
+  }
+]

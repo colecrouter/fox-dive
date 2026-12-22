@@ -198,3 +198,54 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 	assert.throws(() => make({ ...check, distributions: ["other"] }));
 	assert.throws(() => make({ ...check, files: ["other.js"] }), /no matching files/);
 });
+
+test("CSS fingerprints require distinct exact selector and declaration pairs", () => {
+	const cssPatterns = ["a", "b", "c", "d"].map((key) => ({
+		selector: ".demo-" + key,
+		property: "color",
+		value: "var(--demo-" + key + ")",
+	}));
+	const check = {
+		key: "theme",
+		specificity: "distinctive",
+		reason: "Theme patterns",
+		minimum: 3,
+		cssPatterns,
+	};
+	const make = (...checks) =>
+		compile([{ id: "demo", name: "Demo", layers: ["client"], functions: ["ui"], checks }]);
+	const { plan, technologies } = make(check);
+	assert.deepEqual(technologies.Demo.observability.page.theme, ["css"]);
+	const [a, b, c] = cssPatterns.map((p) => p.selector + " { color: " + p.value + "; }");
+	const scan = (css) => collect(plan, "<style>" + css + "</style>").page;
+	assert.deepEqual(scan(a.repeat(100) + b), {});
+	assert.deepEqual(scan(a + b + c.replace("--demo-c", "--other")), {});
+	assert.deepEqual(scan(a + b + c.replace("color", "background")), {});
+	assert.deepEqual(scan(a + b + c.replace(".demo-c", ".demo-copy")), {});
+	assert.deepEqual(scan(a + b + "@media print {" + c + "}"), { theme: true });
+	assert.deepEqual(scan(a), {});
+	const split = collect(plan, "<style>" + a + b + "</style><style>" + a + "</style>", [], (doc) => {
+		const blocked = {
+			get cssRules() {
+				throw Error("blocked");
+			},
+		};
+		const sheet = {
+			cssRules: [{ selectorText: ".demo-c", style: { getPropertyValue: () => "var(--demo-c)" } }],
+		};
+		Object.defineProperty(doc, "adoptedStyleSheets", { value: [blocked, sheet] });
+	});
+	assert.equal(split.coverage.css.unreadable, 1);
+	assert.deepEqual(split.page, { theme: true });
+	for (const patch of [
+		{ minimum: 2 },
+		{ minimum: 5 },
+		{ minimum: undefined },
+		{ specificity: "identifying" },
+		{ customPropertyPrefix: "--demo" },
+		{ cssPatterns: [...cssPatterns, cssPatterns[0]] },
+		{ cssPatterns: [...cssPatterns, { ...cssPatterns[0], selector: "*" }] },
+	])
+		assert.throws(() => make({ ...check, ...patch }));
+	assert.throws(() => make(check, { ...check, key: "same" }), /duplicate CSS/);
+});

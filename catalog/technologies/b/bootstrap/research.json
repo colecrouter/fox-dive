@@ -6,5 +6,9 @@
   "javascript": {
     "status": "untested",
     "reason": "The runner executes bundled code but does not score its AST. An owned bundle signature might cover programmatic usage."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "The full theme and RTL build have both property and component signatures. Selective builds can omit the required rules."
   }
 }

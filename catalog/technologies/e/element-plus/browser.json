@@ -45,5 +45,87 @@
     "alias": {
       "vue": "vue2"
     }
+  },
+  {
+    "pattern": "ElSwitch with local CSS",
+    "expected": true,
+    "html": "",
+    "ready": ".el-switch__core",
+    "package": "element-plus",
+    "entry": "import {createApp,h} from 'vue';import {ElSwitch} from 'element-plus';createApp({render:()=>h(ElSwitch)}).mount(root)",
+    "stylesheet": {
+      "file": "theme-chalk/el-switch.css"
+    }
+  },
+  {
+    "pattern": "ElRate with local CSS",
+    "expected": true,
+    "html": "",
+    "ready": ".el-rate",
+    "package": "element-plus",
+    "entry": "import {createApp,h} from 'vue';import {ElRate} from 'element-plus';createApp({render:()=>h(ElRate)}).mount(root)",
+    "stylesheet": {
+      "file": "theme-chalk/el-rate.css"
+    }
+  },
+  {
+    "pattern": "element-plus local dist/index.css",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "element-plus",
+    "stylesheet": {
+      "file": "dist/index.css"
+    }
+  },
+  {
+    "pattern": "bootstrap local dist/css/bootstrap.min.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "bootstrap",
+    "stylesheet": {
+      "file": "dist/css/bootstrap.min.css"
+    }
+  },
+  {
+    "pattern": "element-ui local lib/theme-chalk/index.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "element-ui",
+    "stylesheet": {
+      "file": "lib/theme-chalk/index.css"
+    }
+  },
+  {
+    "pattern": "quasar local dist/quasar.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "quasar",
+    "stylesheet": {
+      "file": "dist/quasar.css"
+    }
+  },
+  {
+    "pattern": "uikit local dist/css/uikit.min.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "uikit",
+    "stylesheet": {
+      "file": "dist/css/uikit.min.css"
+    }
+  },
+  {
+    "pattern": "vuetify local dist/vuetify.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "vuetify",
+    "stylesheet": {
+      "file": "dist/vuetify.css"
+    }
   }
 ]

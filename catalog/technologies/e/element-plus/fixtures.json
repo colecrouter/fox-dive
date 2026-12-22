@@ -7,7 +7,9 @@
     "<div class=\"el-input\"><div class=\"el-input__wrapper is-focus\"><input class=\"el-input__inner\" type=\"password\"></div></div>",
     "<script src=\"https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js?cache=1\"></script>",
     "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/element-plus@2.9.7/dist/index.css\">",
-    "<script src=\"https://unpkg.com/element-plus/dist/index.full.js\"></script>"
+    "<script src=\"https://unpkg.com/element-plus/dist/index.full.js\"></script>",
+    "<style>.el-rate__text{color:var(--el-rate-text-color)}.el-rate__item{color:var(--el-rate-void-color)}.el-rate__decimal{color:var(--el-rate-fill-color)}</style>",
+    "<style>.el-switch__label{color:var(--el-text-color-primary)}.el-switch__core .el-switch__action{background-color:var(--el-color-white)}.el-switch.is-checked .el-switch__core{background-color:var(--el-switch-on-color)}</style>"
   ],
   "negative": [
     "<button class=\"el-button el-button--primary\">",
@@ -20,6 +22,7 @@
     "<script src=\"https://unpkg.com/element-plus-tools@2.9.7/dist/index.full.min.js\"></script>",
     "<script src=\"https://unpkg.com/other?url=https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js\"></script>",
     "<script src=\"https://unpkg.com/element-plus@5/examples/demo.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/element-plus@bad/dist/index.full.js\"></script>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/element-plus@bad/dist/index.full.js\"></script>",
+    "<style>.el-rate__item{color:var(--el-rate-void-color)}.el-rate__text{color:var(--el-rate-text-color)}.el-rate__decimal{color:red}</style>"
   ]
 }

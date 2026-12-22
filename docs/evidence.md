@@ -19,7 +19,7 @@ Inline checks compare source text, including comments. The collector skips exter
 
 ## Stylesheets
 
-A [CSS check](../catalog/schemas/css.schema.json) counts distinct declared custom property names with a case-sensitive prefix. The default minimum is one.
+A [CSS check](../catalog/schemas/css.schema.json) with customPropertyPrefix counts distinct declared custom property names with a case-sensitive prefix. The default minimum is one.
 
 ```json
 [
@@ -35,7 +35,11 @@ A [CSS check](../catalog/schemas/css.schema.json) counts distinct declared custo
 
 The collector walks readable document stylesheets and adopted stylesheets, including nested groups, only when CSS rules exist. A declaration in an inactive media query still counts. Repeated overrides of one name count once. Property values, references in values, inline style attributes, imported sub-sheets and shadow roots are outside this check.
 
-A depth limit of 32 and a combined budget of 100,000 sheets, rules and declarations bound the walk. The collector reports unreadable sheets and truncation under `coverage.css`. The extension flags partial coverage. Cross-origin rules can be inaccessible, and detached documents in the playground may expose no CSSOM. Local HTML fixtures use jsdom with inline style blocks.
+Alternatively, a CSS fingerprint supplies `cssPatterns` and an explicit `minimum`. Each pattern contains a literal CSSOM selector, property and value. The same rule must supply all three. For example, the [Element Plus rating fingerprint](../catalog/technologies/e/element-plus/css.json) checks whether `.el-rate__decimal` declares `color: var(--el-rate-fill-color)`. It requires three distinct selectors from five candidates. No element needs to use the class.
+
+Choose 3–32 patterns with different selectors and a minimum of at least three. Simple classes, compound classes and their space-separated descendants are supported. Compare the serialized selector exactly and the property value after trimming. No selector lists, computed styles, arbitrary regexes or substring matches. Rules across readable sheets may contribute. Repetition, source order and additional matches beyond the threshold have no scoring effect. Use supporting or distinctive specificity. The collector returns only a boolean for the fingerprint. See the [training and control workflow](../labs/workflow/css/README.md).
+
+A depth limit of 32 and a combined budget of 100,000 sheets, rules, declarations and indexed pattern comparisons bound the walk. The collector reports unreadable sheets and truncation under `coverage.css`. The extension flags partial coverage. Cross-origin rules can be inaccessible, and detached documents in the playground may expose no CSSOM. Local HTML fixtures use jsdom with inline style blocks.
 
 ## Resource references and requests
 
@@ -107,7 +111,7 @@ Keep the claim tied to its source. Bundled code establishes code presence. A mou
 
 The generated catalog exports `layers` and `functions` alongside `technologies`. These replace the previous category hierarchy. Consumers of `category` or `categories` should use the two arrays independently. Existing IDs stay stable. The former source field `product` is now `componentOf`. Product findings use the root's tags and retain component tags and signals in evidence.
 
-Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mjs) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, serverTiming covers navigation metric names, CSS covers property checks and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
+Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mjs) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, serverTiming covers navigation metric names, CSS covers property checks and stylesheet fingerprints and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
 
 Findings list matched keys in `signals`. A signal's channels describe possible collection paths. A single CDN signal can list resources and timing while contributing only once. The development evaluator records the individual paths separately. A finding inferred solely through an implication can have an empty signal list. Its reason identifies the source technology.
 

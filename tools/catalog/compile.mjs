@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 const specificities = ["supporting", "distinctive", "identifying"];
 const relations = ["requires", "implies", "excludes"];
 const checkFields =
-	"key specificity reason selector hosts probe runtime responseHeader serverTiming sameOriginImages contains tag path prefix customPropertyPrefix minimum initiator package distributions assets files".split(
+	"key specificity reason selector hosts probe runtime responseHeader serverTiming sameOriginImages contains tag path prefix customPropertyPrefix cssPatterns minimum initiator package distributions assets files".split(
 		" ",
 	);
 const fields =
@@ -105,6 +105,7 @@ export function compile(entries) {
 					responseHeader,
 					serverTiming,
 					customPropertyPrefix,
+					cssPatterns,
 					minimum,
 					initiator,
 					tag,
@@ -139,6 +140,7 @@ export function compile(entries) {
 						contains,
 						probe || runtime,
 						customPropertyPrefix,
+						cssPatterns,
 						responseHeader,
 						serverTiming,
 					].filter(Boolean).length === 1,
@@ -151,7 +153,10 @@ export function compile(entries) {
 				);
 				assert(hosts || (!tag && !path && !prefix), id + " host filter without hosts");
 				assert(!initiator || tag === "request", id + " initiator needs request");
-				assert(!minimum || customPropertyPrefix, id + " minimum needs CSS");
+				assert(
+					minimum === undefined || customPropertyPrefix || cssPatterns,
+					id + " minimum needs CSS",
+				);
 				// Shared probes can contribute to different findings, never twice to one.
 				const binding = JSON.stringify({ probe, runtime });
 				if (keys.has(key)) {
@@ -289,6 +294,43 @@ export function compile(entries) {
 							);
 							record[asset] = { key, files };
 						}
+					}
+					continue;
+				}
+				if (cssPatterns) {
+					assert(
+						Array.isArray(cssPatterns) &&
+							cssPatterns.length <= 32 &&
+							Number.isInteger(minimum) &&
+							minimum >= 3 &&
+							minimum <= cssPatterns.length &&
+							specificity !== "identifying",
+						id + " invalid CSS fingerprint",
+					);
+					const selectors = new Set();
+					for (const pattern of cssPatterns) {
+						const { selector, property, value } = pattern;
+						assert(
+							Object.keys(pattern).length === 3 &&
+								typeof selector === "string" &&
+								selector.length <= 128 &&
+								/^\.[a-zA-Z_][a-zA-Z0-9_-]*(?: ?\.[a-zA-Z_][a-zA-Z0-9_-]*)*$/.test(selector) &&
+								!selectors.has(selector) &&
+								typeof property === "string" &&
+								property.length <= 64 &&
+								/^[a-z][a-z0-9-]*$/.test(property) &&
+								typeof value === "string" &&
+								value.length <= 128 &&
+								value.trim() &&
+								value.trim() === value,
+							id + " invalid CSS pattern",
+						);
+						selectors.add(selector);
+						const sig = JSON.stringify(["css", selector, property, value]);
+						assert(!signatures.has(sig), id + " duplicate CSS pattern");
+						signatures.set(sig, id);
+						const index = (plan.cssPatterns ??= {});
+						(index[selector] ??= []).push({ key, property, value, minimum });
 					}
 					continue;
 				}

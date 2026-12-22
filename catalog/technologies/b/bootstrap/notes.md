@@ -19,3 +19,11 @@ Started with 9/9 and 0/8 target positives and false positives respectively. One 
 ## Rendered development trial, 2026-12-20 23:01:59 UTC
 
 Initial positives and false positives were 14/14 and 0/15. One [browser pass](browser.json) added 3/4 and 0/1 respectively. The repeat preserved all outcomes. Ambiguous attribution. Programmatic Button emits ordinary active classes and aria-pressed, also plausible on the native control. Avoid promoting generic button state. The local theme, collapse interaction and removed stylesheet were detected. Stopped after measurement with rules frozen. See [channel gaps](research.json).
+
+## Phase 5.9 CSS pilot
+
+Started 2026-12-22 19:38 UTC. Frozen markup and rendered baseline 17/18 positives and 0/16 controls. The programmatic Button case omits CSS and remains ambiguous. Compare the [Bootstrap distribution](https://github.com/twbs/bootstrap/tree/main/dist/css) across v4 and v5, minification, partial styles and other component frameworks. The existing variable check covers v5. A container or button selector alone also occurs in custom themes. Look for different selector and declaration pairs spanning unrelated component families in a locally served build.
+
+One fingerprint iteration kept fixed results at 17/18 positives and 0/16 target control activations. The original programmatic button still has ambiguous markup and no CSS. Two added rendered v5 positives already matched via custom properties, including RTL. Both also activated the new fingerprint. Five added browser controls stayed clear. Element Plus was independently recognized on its control. An inline example at threshold matched and the near-miss stayed clear.
+
+Four distinct selectors must match across six candidates. In the [cross-release replay](../../../../labs/workflow/css/README.md), Bootstrap 4.6.2 full and minified styles went from no match to Probable. Grid-only and reboot-only distributions remain below threshold. A copied or derived theme can match without active Bootstrap components. No independent evaluation.

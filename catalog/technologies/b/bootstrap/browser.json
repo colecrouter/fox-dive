@@ -43,5 +43,76 @@
     "expected": false,
     "html": "<button class=\"btn active\" aria-pressed=\"true\">Save</button>",
     "ready": "button"
+  },
+  {
+    "pattern": "programmatic button with full local CSS",
+    "expected": true,
+    "html": "<button class=\"btn btn-primary\">Save</button>",
+    "ready": "button.active",
+    "package": "bootstrap",
+    "entry": "import Button from 'bootstrap/js/dist/button';new Button(root.firstChild).toggle()",
+    "stylesheet": {
+      "file": "dist/css/bootstrap.css"
+    }
+  },
+  {
+    "pattern": "bootstrap local dist/css/bootstrap.rtl.min.css",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "bootstrap",
+    "stylesheet": {
+      "file": "dist/css/bootstrap.rtl.min.css"
+    }
+  },
+  {
+    "pattern": "element-plus local dist/index.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "element-plus",
+    "stylesheet": {
+      "file": "dist/index.css"
+    }
+  },
+  {
+    "pattern": "element-ui local lib/theme-chalk/index.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "element-ui",
+    "stylesheet": {
+      "file": "lib/theme-chalk/index.css"
+    }
+  },
+  {
+    "pattern": "quasar local dist/quasar.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "quasar",
+    "stylesheet": {
+      "file": "dist/quasar.css"
+    }
+  },
+  {
+    "pattern": "uikit local dist/css/uikit.min.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "uikit",
+    "stylesheet": {
+      "file": "dist/css/uikit.min.css"
+    }
+  },
+  {
+    "pattern": "vuetify local dist/vuetify.css",
+    "expected": false,
+    "html": "",
+    "ready": "#root",
+    "package": "vuetify",
+    "stylesheet": {
+      "file": "dist/vuetify.css"
+    }
   }
 ]
