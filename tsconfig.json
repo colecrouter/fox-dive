@@ -9,11 +9,18 @@
 		"verbatimModuleSyntax": true,
 		"allowImportingTsExtensions": true,
 		"allowJs": true,
+		"resolveJsonModule": true,
 		"skipLibCheck": true,
 		"types": ["node"],
 		"plugins": [
 			{
-				"name": "@effect/language-service"
+				"name": "@effect/language-service",
+				"overrides": [
+					{
+						"include": ["tools/evaluation/cli.mts"],
+						"options": { "allowedUnstableApis": ["effect/cli"] }
+					}
+				]
 			}
 		]
 	},

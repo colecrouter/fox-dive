@@ -28,8 +28,10 @@
 		"format:check": "vp fmt --check package.json tsconfig.json vite.config.ts apps packages tools tests"
 	},
 	"devDependencies": {
+		"@effect/platform-node": "^4.2.1",
 		"@effect/tsgo": "0.79.0",
 		"@types/node": "^26.6.12",
+		"effect": "^4.2.1",
 		"playwright": "1.66.1",
 		"typescript": "7.1.2",
 		"vite-plus": "1.11.1"

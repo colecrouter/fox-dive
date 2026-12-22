@@ -1,0 +1,130 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import * as Effect from "effect/Effect";
+import { BrowserLauncher, renderBatch } from "../tools/evaluation/browser.mts";
+
+const recipes = ["one", "two", "three"].map((pattern) => ({ id: "example", pattern }));
+
+function batch(observe, jobs = 2) {
+	const events = [];
+	const browser = {
+		async newPage(options) {
+			assert.deepEqual(options, { serviceWorkers: "block" });
+			events.push("open");
+			return {
+				async close() {
+					events.push("page");
+				},
+			};
+		},
+		async close() {
+			events.push("browser");
+		},
+	};
+	const program = renderBatch(() => recipes, observe, jobs).pipe(
+		Effect.provideService(BrowserLauncher, { launch: async () => browser }),
+	);
+	return { events, program };
+}
+
+test("parallel pages are bounded, isolated and reported in recipe order", async () => {
+	const first = Promise.withResolvers();
+	const { events, program } = batch(async (_, page, { pattern }) => {
+		assert.ok(page);
+		if (pattern === "one") await first.promise;
+		if (pattern === "three") first.resolve();
+		return { pattern, signature: pattern };
+	});
+	const rows = await Effect.runPromise(program);
+	assert.deepEqual(
+		rows.map((r) => r.pattern),
+		recipes.map((r) => r.pattern),
+	);
+	assert.deepEqual(events, ["open", "open", "page", "open", "page", "page", "browser"]);
+});
+
+test("recipe failure interrupts siblings and closes pages before the browser", async () => {
+	const { events, program } = batch(async (_, __, { pattern }) => {
+		if (pattern === "two") throw Error("broken input");
+		return new Promise(() => {});
+	});
+	await assert.rejects(Effect.runPromise(program), /example \/ two: broken input/);
+	assert.deepEqual(events, ["open", "open", "page", "page", "browser"]);
+});
+
+test("cancelling evaluation releases the active page and browser", async () => {
+	const started = Promise.withResolvers();
+	const controller = new AbortController();
+	const { events, program } = batch(async () => {
+		started.resolve();
+		return new Promise(() => {});
+	}, 1);
+	const run = Effect.runPromise(program, { signal: controller.signal });
+	await started.promise;
+	controller.abort();
+	await assert.rejects(run);
+	assert.deepEqual(events, ["open", "page", "browser"]);
+});
+
+test("identical browser inputs still fail the run", async () => {
+	const { program } = batch(async (_, __, { pattern }) => ({ pattern, signature: "same" }));
+	await assert.rejects(Effect.runPromise(program), /Repeated browser input two/);
+});
+
+function cli(root, ...flags) {
+	const result = spawnSync(
+		process.execPath,
+		["tools/evaluation/index.mjs", "demo", "--json", ...flags],
+		{
+			encoding: "utf8",
+			env: { ...process.env, FOX_CATALOG: root },
+			timeout: 30000,
+		},
+	);
+	assert.ifError(result.error);
+	return result;
+}
+
+test("invalid options stay on stderr and cannot start a holdout render", () => {
+	for (const flags of [
+		["--split", "holdout", "--render"],
+		["--render", "--jobs", "5"],
+		["--draft"],
+		["--typo"],
+	]) {
+		const result = cli("missing-catalog", ...flags);
+		assert.equal(result.status, 1);
+		assert.equal(result.stdout, "");
+		assert.match(result.stderr, /Research flags|--jobs|--draft|--typo/);
+		assert.doesNotMatch(result.stderr, /ENOENT/);
+	}
+});
+
+test("freeze never overwrites, and regression returns both JSON and failure status", (t) => {
+	const root = mkdtempSync(join(tmpdir(), "fox-eval-"));
+	t.after(() => rmSync(root, { recursive: true, force: true }));
+	const dir = join(root, "technologies/d/demo");
+	mkdirSync(dir, { recursive: true });
+	const save = (name, value) => writeFileSync(join(dir, name + ".json"), JSON.stringify(value));
+	save("technology", { name: "Demo", layers: ["client"], functions: ["ui"], status: "supported" });
+	save("fixtures", { positive: ['<div class="demo"></div>'], negative: ["<div></div>"] });
+	const rule = (selector) =>
+		save("dom", [{ key: "demo", selector, reason: "Demo marker.", specificity: "identifying" }]);
+	rule(".demo");
+	const file = join(root, "snapshot.json");
+	const before = cli(root, "--freeze", file);
+	assert.equal(before.status, 0, before.stderr);
+	assert.equal(JSON.parse(before.stdout).summary.hits, 1);
+	rule(".other");
+	const overwrite = cli(root, "--freeze", file);
+	assert.equal(overwrite.status, 1);
+	assert.match(overwrite.stderr, /EEXIST/);
+	const after = cli(root, "--compare", file);
+	assert.equal(after.status, 1);
+	assert.match(after.stderr, /Regression/);
+	assert.equal(JSON.parse(after.stdout).comparison.changes[0].outcome, "regression");
+});

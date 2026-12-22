@@ -21,7 +21,11 @@ The [contribution trial](../labs/contribution/README.md) records the independent
 
 ## Focused evaluation
 
-From the root use vp install --frozen-lockfile and vp run build. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/evaluation/index.mjs ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
+From the root use `vp install --frozen-lockfile` and `vp run build`. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/evaluation/index.mjs ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
+
+Run `vp run evaluate --help` for the supported flags. Invalid invocations fail before collecting evidence. Unknown flags are rejected. Use `--watch` and `--values` only with `--runtime-diff`. A regression against `--compare` still writes the report and exits with status 1. With the direct Node command, diagnostics go to stderr and stdout remains available for the JSON report.
+
+For trusted development cases with the [browser prerequisites](#comparing-development-cases) installed, try parallel rendering with `vp run evaluate bootstrap --render --jobs 2`. Rendering defaults to one page. The optional `--jobs` flag accepts 1–4 with `--render` or `--runtime-diff`. A single Chromium process uses an isolated page per recipe and reports rows in recipe order. Parallelism affects timing, so use the default for comparable timings. The first recipe failure stops the batch and releases its pages and browser.
 
 Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under vp run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
 
@@ -39,7 +43,7 @@ Choose a new path once per trial. This example measures what the browser cases a
 
 ```sh
 npm ci --prefix labs/pilot --legacy-peer-deps --ignore-scripts
-npx playwright install chromium
+vp exec playwright install chromium
 mkdir -p labs/generated/research
 vp run evaluate bootstrap --freeze labs/generated/research/before.json
 vp run evaluate bootstrap --render --compare labs/generated/research/before.json

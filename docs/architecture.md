@@ -9,6 +9,10 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 3. [Fingerprint tooling](../tools/fingerprints/) reproduces the packed indexes from the catalog. Training is a separate, optional operation. [Fingerprint lookup](../packages/fingerprints/index.mjs) maps function keys back to reference groups.
 4. [Build orchestration](../tools/build.mts) validates sources and snapshots, builds WASM and packages the apps with Vite+. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mjs) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
 
+## Evaluation tooling
+
+The development [evaluation command](../tools/evaluation/cli.mts) uses Effect 4 for argument handling and error reporting. Its Node entry point stays available to historical replays. The [browser service](../tools/evaluation/browser.mts) scopes Chromium and individual pages to each run, accepts a replacement launcher for tests, and limits parallel work. [Report generation](../tools/evaluation/report.mjs) reuses the existing scoring and comparison functions. Only the evaluation CLI opts into the unstable Effect CLI API. The shipped scanner and extension have no Effect runtime dependency.
+
 ## From evidence to a finding
 
 The [extension](../apps/extension/README.md) requests a main-frame scan on demand. The [collector](../packages/browser/discover.mjs) gathers scripts and boolean signals from the document, readable CSS rules and resource timing entries. A separate [runtime probe](../packages/browser/runtime.mjs) returns declared boolean signals. Page code can influence both. No continuous network monitoring runs.
