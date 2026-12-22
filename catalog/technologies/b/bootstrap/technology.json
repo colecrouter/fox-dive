@@ -9,5 +9,6 @@
   ],
   "description": "CSS toolkit with interactive components.",
   "website": "https://getbootstrap.com/",
+  "icon": "icon.png",
   "status": "supported"
 }

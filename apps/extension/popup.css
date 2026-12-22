@@ -205,3 +205,16 @@ footer {
 	text-align: center;
 	font-size: 11px;
 }
+summary > :is(svg, img) {
+	width: 20px;
+	height: 20px;
+	flex: none;
+	object-fit: contain;
+}
+summary > svg {
+	fill: none;
+	stroke: #62788b;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

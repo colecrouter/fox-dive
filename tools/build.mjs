@@ -1,3 +1,4 @@
+import { packageIcons } from "./catalog/icons.mjs";
 import { build } from "vite-plus";
 import { execFileSync } from "node:child_process";
 import {
@@ -48,6 +49,8 @@ async function bundle(entry, format = "es") {
 	const cli = entry === "cli/index";
 	const result = await build({
 		configFile: false,
+		define:
+			entry === "extension/popup" ? { __TECHNOLOGY_ICONS__: JSON.stringify(assetsById.icons) } : {},
 		publicDir: false,
 		resolve: {
 			alias: [
@@ -84,6 +87,9 @@ writeFileSync(
 	html.replace("<!-- entry -->", () => playground),
 );
 const dir = "dist/extension";
+const assetsById = packageIcons(technologies, "catalog/technologies", dir);
+console.log(assetsById.unique, "unique technology icons,", assetsById.bytes, "bytes");
+if (assetsById.bytes > assetsById.unique * 1024) console.warn("Average icon exceeds 1 KiB");
 for (const entry of ["popup", "worker"])
 	writeFileSync(dir + "/" + entry + ".mjs", await bundle("extension/" + entry));
 for (const file of [
@@ -111,5 +117,7 @@ for (const [out, db, zip] of [
 		.map((file) => relative(out, join(file.parentPath, file.name)).split(sep).join("/"))
 		.sort()
 		.map((name) => ZipEntry.createSync(name, readFileSync(join(out, name))));
-	writeFileSync("dist/" + zip, Buffer.concat([...createZipArchiveSync(entries)]));
+	const archive = Buffer.concat([...createZipArchiveSync(entries)]);
+	writeFileSync("dist/" + zip, archive);
+	console.log(zip, archive.length, "bytes");
 }

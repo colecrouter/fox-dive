@@ -106,3 +106,9 @@ A product reference resolves in one hop. A root ID identifies the group even if 
 Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `npm run --silent backlog > docs/backlog.md`.
 
 Only supported entries ship. A supported entry must retain supported scoring targets and its product root. Optional integrations to unavailable targets drop out of the production graph. The build filters the page plan, structural registry, reference groups, runtime and family records and compact assets. Evaluation and catalog inspection keep the full development catalog. Rebuild after changing status.
+
+## Popup icons
+
+After building the production catalogue, run `node tools/catalog/favicon.mjs bootstrap vue` to list candidate favicons from the specified official sites. Only this optional development command contacts those sites. It reads HTML without running scripts. Review the artwork and usage terms before copying an asset. Record its source and attribution in the entry's notes. Set `icon` to the local PNG or self-contained SVG filename. Use a reviewed static asset without scripts or external references. Prefer a compact vector or a roughly 40 px square raster for the 20 px display.
+
+Both extension packages share the production catalogue. Each packages identical files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.

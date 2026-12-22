@@ -163,7 +163,7 @@ const server = createServer((req, res) => {
 	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	res.end(
-		'<section class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}</script>',
+		'<section data-bs-toggle="modal" class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}</script>',
 	);
 });
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
@@ -197,6 +197,17 @@ try {
 			const open = await toolbar(context, page, base);
 			const popup = await open();
 			const report = await popup.report();
+			assert.ok(
+				await popup.evaluate(`(async () => {
+        const image = document.querySelector("#results summary img");
+        await image.decode();
+        const placeholder = document.querySelector("#results summary svg");
+        return image.src === chrome.runtime.getURL("icons/bootstrap.png") &&
+          image.alt === "" && image.width === 20 && image.height === 20 &&
+          placeholder.getAttribute("aria-hidden") === "true" &&
+          placeholder.getBoundingClientRect().width === 20;
+      })()`),
+			);
 			assert.match(report, /SvelteKit\nConfirmed/);
 			assert.doesNotMatch(report, /scripts analyzed/);
 			await popup.evaluate('document.querySelector("#coverage summary").click()');

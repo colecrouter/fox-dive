@@ -27,3 +27,7 @@ Started 2026-12-22 19:38 UTC. Frozen markup and rendered baseline 17/18 positive
 One fingerprint iteration kept fixed results at 17/18 positives and 0/16 target control activations. The original programmatic button still has ambiguous markup and no CSS. Two added rendered v5 positives already matched via custom properties, including RTL. Both also activated the new fingerprint. Five added browser controls stayed clear. Element Plus was independently recognized on its control. An inline example at threshold matched and the near-miss stayed clear.
 
 Four distinct selectors must match across six candidates. In the [cross-release replay](../../../../labs/workflow/css/README.md), Bootstrap 4.6.2 full and minified styles went from no match to Probable. Grid-only and reboot-only distributions remain below threshold. A copied or derived theme can match without active Bootstrap components. No independent evaluation.
+
+## Popup icon
+
+Use the unmodified [32 px favicon](https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png) for Bootstrap identification, following the project's [brand guidance](https://getbootstrap.com/docs/5.3/about/brand/). The 1,152-byte PNG slightly exceeds the target average. Keeping the published asset intact takes priority over that soft target.

@@ -1,3 +1,4 @@
+import { technologyIcon } from "./icons.mjs";
 import { reloadSignals } from "./reload.mjs";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
@@ -72,9 +73,11 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 	);
 	el("results").replaceChildren();
 
-	for (const { finding: f, info, name, confidence } of rows) {
+	for (const row of rows) {
+		const { finding: f, info, name, confidence } = row;
 		const detail = node("details", ""),
 			summary = node("summary", name);
+		summary.prepend(technologyIcon(row, __TECHNOLOGY_ICONS__[f.id]));
 		summary.append(node("span", confidence, "tag " + confidence.toLowerCase()));
 		detail.append(
 			summary,
