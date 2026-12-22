@@ -51,7 +51,7 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 	el("implementationCount").textContent = "Implementation details (" + observations.length + ")";
 	el("observations").replaceChildren();
 	el("status").textContent = count
-		? count + (count === 1 ? " finding" : " findings")
+		? count + (count === 1 ? " technology" : " technologies")
 		: observations.length
 			? "No stack matches"
 			: scanned.length
@@ -71,7 +71,7 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 		}),
 	);
 	el("results").replaceChildren();
-	el("results").scrollTop = 0;
+
 	for (const { finding: f, info, name, confidence } of rows) {
 		const detail = node("details", ""),
 			summary = node("summary", name);
@@ -114,13 +114,16 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 		}),
 	);
 	if (overflow) el("files").append(node("p", overflow + " beyond the 300-script limit."));
-	el("coverage").open = !!missed && !scanned.length;
+	el("coverage").open = false;
+	if (missed) el("status").textContent += " · " + missed + " skipped";
+	el("content").scrollTop = 0;
 	el("content").hidden = false;
 }
 async function scan(deep = false) {
 	const start = performance.now();
 	el("deep").disabled = el("again").disabled = true;
 	el("content").hidden = true;
+	el("host").textContent = "Current tab";
 	el("status").textContent = "Reading this tab…";
 	try {
 		if (deep && !(await chrome.permissions.request({ permissions: ["webRequest"] })))
@@ -131,6 +134,7 @@ async function scan(deep = false) {
 		});
 		if (!tab?.id || !/^https?:/.test(tab.url ?? ""))
 			throw Error("Open an HTTP or HTTPS page to scan.");
+		el("host").textContent = new URL(tab.url).host;
 		let headers;
 		if (deep) {
 			el("status").textContent = "Reloading to check response headers…";
@@ -167,8 +171,7 @@ async function scan(deep = false) {
 		const discovery = performance.now() - start;
 		const report = await analyze(scripts, page);
 		render(report, overflow, discovery, performance.now() - start);
-		if (deep)
-			el("note").textContent = "Document response headers checked. " + el("note").textContent;
+		if (deep) el("status").textContent += " · Document response headers checked";
 		if (coverage?.css?.unreadable || coverage?.css?.truncated)
 			el("status").textContent += " · Partial stylesheet coverage";
 		if (!probe?.result) el("status").textContent += " · Runtime checks unavailable";

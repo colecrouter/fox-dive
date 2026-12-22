@@ -89,6 +89,7 @@ for (const entry of ["popup", "worker"])
 for (const file of [
 	"popup.html",
 	"popup.css",
+	"hero.svg",
 	"manifest.json",
 	"icon16.png",
 	"icon32.png",

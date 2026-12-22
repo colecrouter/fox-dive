@@ -7,7 +7,7 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Select **Load unpacked** and choose the root **dist/extension** folder. If using an extension ZIP, extract it first and choose the folder containing manifest.json.
 3. On a regular HTTP or HTTPS tab, click **Fox Dive** in the Extensions menu. Keep the popup open during the scan.
-4. Expand a finding to see the evidence and contributing scripts. Expand the script count to check coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
+4. Expand a finding to see the evidence and contributing scripts. Expand **Scan details** to check timings, coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
 
 Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
 

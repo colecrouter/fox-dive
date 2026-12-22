@@ -198,7 +198,10 @@ try {
 			const popup = await open();
 			const report = await popup.report();
 			assert.match(report, /SvelteKit\nConfirmed/);
-			assert.match(report, /1 of 1 scripts/);
+			assert.doesNotMatch(report, /scripts analyzed/);
+			await popup.evaluate('document.querySelector("#coverage summary").click()');
+			assert.match(await popup.report(), /1 of 1 scripts analyzed/);
+			await popup.evaluate('document.querySelector("#coverage summary").click()');
 			assert.match(report, /Shopify\nLikely/);
 			assert.match(report, /Redux Toolkit\nLikely/);
 			assert.doesNotMatch(report, /\bRedux\n/);
@@ -259,6 +262,25 @@ try {
 					/ASP\.NET|Netlify|Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
 				);
 			}
+			// Stress the packaged layout without changing the scan fixture.
+			assert.ok(
+				await popup.evaluate(`(async () => {
+        const hero = new Image();
+        hero.src = "hero.svg";
+        await hero.decode();
+        const list = document.querySelector("#results");
+        const content = document.querySelector("#content");
+        const first = list.querySelector("details");
+        for (let i = 0; i < 24; i++) list.append(first.cloneNode(true));
+        first.open = true;
+        document.querySelector("#host").textContent = "a".repeat(62) + ".example.com";
+        content.scrollTop = content.scrollHeight;
+        return content.scrollTop > 0 && content.scrollWidth === content.clientWidth &&
+          document.body.scrollWidth === document.body.clientWidth &&
+          document.querySelector("footer").getBoundingClientRect().bottom <= 600 &&
+          document.querySelector("#deep").getBoundingClientRect().top > 0;
+      })()`),
+			);
 			console.log(name + " toolbar passed");
 		} finally {
 			await context.close();
