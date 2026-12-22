@@ -72,6 +72,8 @@ The [labs](labs/README.md) have a separate npm lockfile and generated data. Expe
 
 Use `vp run typecheck` to generate catalogue inputs and run TSRS without emitting JavaScript. The build and verification paths include this check. Use `vp run test` for the Node test suite. For machine-readable scan output use `vp exec node dist/cli/index.mjs tests/example.html` to avoid task banners.
 
+The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. Use `vp run lint` to run rsvelte’s `svelte/valid-compile` rule, which treats compiler diagnostics as errors. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
+
 New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. Existing JavaScript stays available during incremental migration. Research labs keep their own dependency trees.
 
 The root prepare script applies the Effect language service to workspace TypeScript for editors and to TSRS for command-line checks. In VS Code select the workspace TypeScript 7 version when prompted. Check `vp exec tsrs --version` and `vp exec tsc --version` for the Effect build suffix. Update the compiler and [Effect tooling](https://github.com/Effect-TS/tsgo) together. Keep the Oxlint and Oxfmt overrides until both Vite+ commands pass on Linux without AVX2.

@@ -1,0 +1,144 @@
+<script lang="ts">
+	import { onMount } from "svelte";
+	import { technologyIcon } from "./icons.mts";
+	import { scan } from "./scan.mjs";
+
+	type Report = Awaited<ReturnType<typeof scan>>;
+	type Row = Report["rows"][number];
+	let { icons }: { icons: Record<string, string> } = $props();
+	let host = $state("Current tab");
+	let status = $state("Reading this tab…");
+	let busy = $state(true);
+	let report = $state.raw<Report>();
+
+	function icon(summary: HTMLElement, row: Row) {
+		summary.prepend(technologyIcon(row, icons[row.finding.id]));
+	}
+	const ms = (n: number) => Math.round(n) + " ms";
+	const bytes = (n: number) =>
+		n < 1000 ? n + " B" : n < 1e6 ? (n / 1e3).toFixed(1) + " kB" : (n / 1e6).toFixed(1) + " MB";
+
+	async function run(deep = false) {
+		busy = true;
+		report = undefined;
+		host = "Current tab";
+		status = "Reading this tab…";
+		try {
+			report = await scan(
+				deep,
+				(value: string) => (host = value),
+				(value: string) => (status = value),
+			);
+			status = report.title;
+		} catch (error) {
+			status = error instanceof Error ? error.message : String(error);
+		} finally {
+			busy = false;
+		}
+	}
+	onMount(() => {
+		void run();
+	});
+</script>
+
+{#snippet technology(row: Row, scripts: Report["scripts"])}
+	<details>
+		<summary {@attach (node) => icon(node, row)}>
+			{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
+		</summary>
+		{#each row.finding.why as reason}
+			<p>{reason}</p>
+		{/each}
+		{#each row.finding.files as index}
+			<div class="source">#{index + 1} {scripts[index].label}</div>
+		{/each}
+		{#if row.info?.website}
+			<p>
+				{row.info.description ?? ""}
+				<a href={row.info.website} target="_blank" rel="noopener noreferrer">Official site ↗</a>
+			</p>
+		{/if}
+	</details>
+{/snippet}
+
+<header>Fox Dive</header>
+<main>
+	<div class="toolbar">
+		<strong id="host" dir="auto">{host}</strong>
+		<button id="again" disabled={busy} onclick={() => run()} title="Rescan" aria-label="Rescan">
+			<svg
+				viewBox="0 0 20 20"
+				width="16"
+				height="16"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M17 8a7 7 0 1 0 0 5M17 3v5h-5" />
+			</svg>
+		</button>
+		<button
+			id="deep"
+			disabled={busy}
+			onclick={() => run(true)}
+			title="Reload this tab to check document response headers"
+		>
+			Reload &amp; scan
+		</button>
+	</div>
+
+	<h1 id="status" role="status">{status}</h1>
+	{#if report}
+		<section id="content">
+			<div id="results" role="region" aria-label="Detected technologies">
+				{#each report.rows as row}
+					{@render technology(row, report.scripts)}
+				{/each}
+			</div>
+			{#if report.observations.length}
+				<details id="implementation">
+					<summary id="implementationCount">
+						Implementation details ({report.observations.length})
+					</summary>
+					<div id="observations">
+						{#each report.observations as row}
+							{@render technology(row, report.scripts)}
+						{/each}
+					</div>
+				</details>
+			{/if}
+			<details id="coverage">
+				<summary>Scan details</summary>
+				<div id="metrics">
+					<div>Total<b>{ms(report.total)}</b></div>
+					<div>Acquisition<b>{ms(report.acquisition)}</b></div>
+					<div>Analysis<b>{ms(report.analysis)}</b></div>
+				</div>
+				<div id="note">
+					{report.missed ? report.missed + " skipped. " : ""}{report.rows.length ||
+					report.observations.length
+						? "Page and code matches don’t establish active use or an exact version."
+						: "No recognizable page or script evidence. Unreadable scripts may hide matches."}
+				</div>
+				<strong id="count">
+					{report.scanned} of {report.scripts.length + report.overflow} scripts analyzed · {bytes(
+						report.size,
+					)}
+				</strong>
+				<div id="files">
+					{#each report.scripts as script, i}
+						<div class="file">
+							<span>#{i + 1} {script.label}</span>
+							<span class={{ error: !!script.error }}>{script.error || bytes(script.bytes)}</span>
+						</div>
+					{/each}
+					{#if report.overflow}<p>{report.overflow} beyond the 300-script limit.</p>{/if}
+				</div>
+			</details>
+		</section>
+	{/if}
+</main>
+<footer>Local analysis · Main frame only · No scan history</footer>

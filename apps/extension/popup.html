@@ -3,45 +3,5 @@
 	<meta charset="utf-8" />
 	<title>Fox Dive</title>
 	<link rel="stylesheet" href="popup.css" />
-	<header>Fox Dive</header>
-	<main>
-		<div class="toolbar">
-			<strong id="host" dir="auto"></strong>
-			<button id="again" title="Rescan" aria-label="Rescan">
-				<svg
-					viewBox="0 0 20 20"
-					width="16"
-					height="16"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M17 8a7 7 0 1 0 0 5M17 3v5h-5" />
-				</svg>
-			</button>
-			<button id="deep" title="Reload this tab to check document response headers">
-				Reload &amp; scan
-			</button>
-		</div>
-		<h1 id="status" role="status">Reading this tab…</h1>
-		<section id="content" hidden>
-			<div id="results" role="region" aria-label="Detected technologies"></div>
-			<details id="implementation" hidden>
-				<summary id="implementationCount"></summary>
-				<div id="observations"></div>
-			</details>
-			<details id="coverage">
-				<summary>Scan details</summary>
-				<div id="metrics"></div>
-				<div id="note"></div>
-				<strong id="count"></strong>
-				<div id="files"></div>
-			</details>
-		</section>
-	</main>
-	<footer>Local analysis · Main frame only · No scan history</footer>
 	<script type="module" src="popup.mjs"></script>
 </html>

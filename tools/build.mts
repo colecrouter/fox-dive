@@ -1,4 +1,5 @@
 import { packageIcons } from "./catalog/icons.mts";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { build } from "vite-plus";
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
 import {
@@ -51,6 +52,7 @@ async function bundle(entry: string, format: "es" | "iife" = "es") {
 	const cli = entry === "cli/index";
 	const result = await build({
 		configFile: false,
+		plugins: entry === "extension/popup" ? [svelte({ configFile: false })] : [],
 		define:
 			entry === "extension/popup" ? { __TECHNOLOGY_ICONS__: JSON.stringify(assetsById.icons) } : {},
 		publicDir: false,
