@@ -122,11 +122,12 @@ summary::-webkit-details-marker {
 	background: #def3e7;
 	color: #145637;
 }
-.probable {
+.likely {
 	background: #fff0d4;
 	color: #85470b;
 }
-.runtime {
+.possible,
+.observed {
 	background: #e9eef9;
 	color: #344b80;
 }

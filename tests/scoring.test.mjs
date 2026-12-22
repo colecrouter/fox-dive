@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { snapshot } from "@fox-dive/testing";
+import { inspect } from "@fox-dive/engine";
 import { mergePage } from "@fox-dive/engine/rules";
 import { compile } from "../tools/catalog/compile.mjs";
 
@@ -92,19 +93,37 @@ test("reject ambiguous scoring declarations and legacy weights", () => {
 	);
 });
 
-test("popup hides review hints and distinguishes scope from confidence", () => {
-	const levels = [
-		"Confirmed match",
-		"Probable",
-		"Possible",
-		"Review",
-		"Runtime only",
-		"Family only",
-		"Observed",
-	];
+test("popup hides review hints and keeps implementation observations separate", () => {
+	const levels = ["Confirmed match", "Probable", "Possible", "Review", "Observed"];
 	const rows = popupRows(levels.map((level, i) => ({ level, name: String(i), id: String(i) })));
 	assert.deepEqual(
 		rows.map((r) => r.confidence),
-		["Highly likely", "Likely", "Possible", "Runtime only", "Family only", "Observed"],
+		["Confirmed", "Likely", "Possible", "Observed"],
 	);
+});
+
+test("popup preserves match strength for shared code and independent runtimes", () => {
+	const scan = (_, vote) => {
+		for (const name of [
+			"family:Lodash",
+			"runtime:motion-utils",
+			"@solidjs/signals",
+			"core-js",
+			"family:core-js",
+		])
+			for (let i = 0; i < 8; i++) vote(name, String(i), 1);
+		return { shapes: ["runtime:motion-dom"] };
+	};
+	const hits = inspect(scan, [{ code: "" }]);
+	const display = (items) => popupRows(items).map(({ name, confidence }) => [name, confidence]);
+	assert.deepEqual(display(hits), [
+		["@solidjs/signals", "Confirmed"],
+		["core-js", "Confirmed"],
+		["Lodash", "Confirmed"],
+		["motion-dom", "Likely"],
+		["motion-utils", "Confirmed"],
+	]);
+	const family = hits.find((f) => f.id === "family:core-js");
+	assert.equal(family.level, "Family only");
+	assert.deepEqual(display([family]), [["core-js", "Confirmed"]]);
 });

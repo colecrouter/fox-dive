@@ -11,14 +11,15 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 
 Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
 
-Results appear in a single scrollable list. Main technologies come first, followed by libraries, alphabetically within each set. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Runtime and family findings keep their original names and levels.
+Results appear in a single scrollable list. Main technologies come first, followed by libraries, alphabetically within each set. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
 
 ## What the labels mean
 
-- **Highly likely** means an identifying page signature matched or the fingerprint threshold was met (two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.
+- **Confirmed** means an identifying page signature matched or the fingerprint threshold was met (normally two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.
 - **Likely** means an indirect clue, structural heuristic or framework implication matched without direct evidence. RxJS, Effect, Zustand and Redux Toolkit use lexical binding checks. Solid has a weaker memo wrapper hint requiring at least eight signals hashes in the same file.
-- **Runtime only** identifies @solidjs/signals independently. Direct runtime consumers need no Solid framework import.
 - **Possible** means an explicitly accepted combination of supporting clues. Repeating a class or seeing a script twice never increases confidence.
+
+Confidence applies to the displayed identity. For example, eight distinct base fingerprints can confirm @solidjs/signals without identifying Solid. A confirmed Lodash match can come from several related distributions. The engine preserves match strength separately from its runtime and family labels.
 
 An isolated weak hint such as a Svelte-style class stays out of the popup. The engine retains Review for diagnostic use. Confidence describes identification, without implying active use or a calibrated probability.
 

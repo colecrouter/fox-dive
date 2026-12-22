@@ -77,7 +77,7 @@ Declare complementary supporting keys in the entry's [detection.json](schemas/de
 
 Every key must belong to this entry and be supporting. Use at least two distinct keys. Duplicate sets in any order are invalid. Encode a self-contained pattern as a single check when a more specific predicate already includes the weaker one. Never combine two views of the same resource to increase confidence. Only the strongest qualifying match applies. No repetition bonus applies to a key or pattern.
 
-Implementation entries report Observed. An optional `"review": true` retains unmatched supporting hints for diagnostic tools. The popup omits Review. Possible and Review cannot satisfy prerequisites or trigger implications. The CLI and evaluation retain their existing strong-match labels. The popup displays Probable as Likely and Confirmed match as Highly likely.
+Implementation entries report Observed. An optional `"review": true` retains unmatched supporting hints for diagnostic tools. The popup omits Review. Possible and Review cannot satisfy prerequisites or trigger implications. The CLI and evaluation retain their existing strong-match labels. The popup displays Probable as Likely and Confirmed match as Confirmed.
 
 Requires waits for strong findings, excludes suppresses conflicting candidates, and implies adds probable evidence for related entries. Existing bundle findings retain their file evidence. See the [scorer](../packages/engine/rules.mjs) and [evidence reference](../docs/evidence.md).
 

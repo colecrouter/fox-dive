@@ -197,7 +197,7 @@ try {
 			const open = await toolbar(context, page, base);
 			const popup = await open();
 			const report = await popup.report();
-			assert.match(report, /SvelteKit\nHighly likely/);
+			assert.match(report, /SvelteKit\nConfirmed/);
 			assert.match(report, /1 of 1 scripts/);
 			assert.match(report, /Shopify\nLikely/);
 			assert.match(report, /Redux Toolkit\nLikely/);

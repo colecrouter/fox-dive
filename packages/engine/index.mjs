@@ -76,7 +76,7 @@ export function inspect(scan, scripts, page = {}) {
 					: []),
 				...(r.shape ? [{ key: "structural", channels: ["javascript"] }] : []),
 			],
-			level: runtime ? "Runtime only" : exact ? "Confirmed match" : "Probable",
+			level: exact ? "Confirmed match" : "Probable",
 			why,
 			files: [...r.files],
 		});
@@ -91,13 +91,17 @@ export function inspect(scan, scripts, page = {}) {
 			],
 			files: [...record("@solidjs/signals").files],
 		});
-	for (const hit of findings.filter((f) => f.name.startsWith("runtime:"))) {
-		hit.name = hit.name.slice(8);
+	for (const hit of findings.filter(
+		(f) => f.name === "@solidjs/signals" || f.name.startsWith("runtime:"),
+	)) {
+		hit.name = hit.name.replace(/^runtime:/, "");
+		hit.matchLevel = hit.level;
 		hit.level = "Runtime only";
 		hit.why.push("This identifies an underlying dependency. Multiple packages can ship it.");
 	}
 	for (const hit of findings.filter((f) => f.name.startsWith("family:"))) {
 		hit.name = hit.name.slice(7) + " family";
+		hit.matchLevel = hit.level;
 		hit.level = "Family only";
 		hit.why.push("Related distributions share this code. The exact package is unresolved.");
 	}

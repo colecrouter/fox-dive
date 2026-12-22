@@ -75,7 +75,7 @@ function render({ findings, scripts, acquisition, analysis }, overflow, discover
 	for (const { finding: f, info, name, confidence } of rows) {
 		const detail = node("details", ""),
 			summary = node("summary", name);
-		summary.append(node("span", confidence, "tag " + f.level.split(" ")[0].toLowerCase()));
+		summary.append(node("span", confidence, "tag " + confidence.toLowerCase()));
 		detail.append(
 			summary,
 			...f.why.map((line) => node("p", line)),
