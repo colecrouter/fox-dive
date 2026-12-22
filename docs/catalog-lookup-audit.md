@@ -39,7 +39,7 @@ Two further runtime mappings need care. Bugsnag maps @bugsnag/browser and Motion
 
 ## Proposed function vocabulary
 
-Use a shared list of lowercase slugs in the schema and compiler when adopted. Prefer a term someone would search for. Add a term only if a distinct lookup is missing. The following 57 tags are used in the proposal, plus bundler reserved for the Vite example. Vite has no current entry.
+The [schema](../catalog/schemas/technology.schema.json) and compiler share one list of lowercase slugs. It also accepts existing catalogue tags and the widget scaffold during the transition. Prefer a term someone would search for. Add a term only if a distinct lookup is missing. The following 57 tags are used in the proposal, plus bundler reserved for the Vite example. Vite has no current entry.
 
 analytics, animation, bot-protection, bundler, cdn, cms, color, components, compression, data-fetching, date-time, documentation, dom, e-commerce, editor, events, feature-flags, fonts, formatting, forms, framework, graphics, hosting, http, icons, identifiers, loyalty, maps, markdown, marketing, math, metadata, monitoring, parsing, payments, performance, polyfills, positioning, reactivity, rendering, reviews, routing, runtime, sanitization, serialization, site-builder, ssg, state-management, storage, styling, syntax-highlighting, tag-management, templating, ui, utilities, validation, visualization, web-server
 

@@ -1,5 +1,6 @@
 import schema from "../../catalog/schemas/technology.schema.json" with { type: "json" };
 export const layers = schema.properties.layers.items.enum;
+export const functions = schema.properties.functions.items.enum;
 
 // A check can be collected in multiple ways. The paths describe possibilities,
 // not proof that every source was observed during this scan.

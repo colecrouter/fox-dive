@@ -1,5 +1,5 @@
 import { presenceFields, responseFields } from "@fox-dive/browser/headers";
-import { layers, channelsFor } from "./taxonomy.mjs";
+import { layers, functions, channelsFor } from "./taxonomy.mjs";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 const relations = ["requires", "implies", "excludes"];
@@ -39,7 +39,7 @@ export function compile(entries) {
 			);
 			assert(d.layers?.length && d.layers.every((l) => layers.includes(l)), id + " invalid layer");
 			assert(
-				d.functions?.length && d.functions.every((f) => /^[a-z][a-z0-9-]*$/.test(f)),
+				d.functions?.length && d.functions.every((f) => functions.includes(f)),
 				id + " invalid function",
 			);
 			assert(!website || new URL(website).protocol === "https:", id + " invalid website");

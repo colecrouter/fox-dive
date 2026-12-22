@@ -19,7 +19,7 @@ Each page source accepts either a flat file or a directory with rules.json. Havi
 
 ## Layers, functions and evidence
 
-Each entry declares one or more layers and one or more functions in [technology.json](schemas/technology.schema.json). Order carries no priority. Layers describe where a technology can participate. Functions describe its purpose. A technology can support multiple deployment modes even when a scan observes only one signal.
+Each entry declares one or more layers and one or more functions in [technology.json](schemas/technology.schema.json). Order carries no priority. Layers and functions help people find a technology. Neither establishes how a page uses it.
 
 | Layer | Scope |
 | --- | --- |
@@ -32,7 +32,9 @@ Each entry declares one or more layers and one or more functions in [technology.
 | content | Content management and commerce backends |
 | document | Document conventions, metadata and browser hints |
 
-The schema defines the controlled layer list. Function tags are reusable lowercase slugs and the compiler inventories them automatically. Use an existing term when it fits. [Shopify](technologies/s/shopify/technology.json) spans content and infrastructure. [Open Graph](technologies/o/open-graph/technology.json) describes metadata and social sharing. Its implementation kind controls separate presentation. Accessibility can be a function on document features. Detecting such a feature would not establish compliance.
+Choose layers and function tags from the [schema enums](schemas/technology.schema.json). Use the terms someone would look up. Multiple tags are allowed. Add a new literal to the schema only when existing terms cannot express a distinct lookup. The compiler validates against the same lists and inventories the functions used by the compiled entries. The [lookup audit](../docs/catalog-lookup-audit.md) proposes narrower assignments. Existing tags remain valid during the transition.
+
+For example, [Open Graph](technologies/o/open-graph/technology.json) currently has metadata and social sharing tags. Its implementation kind controls separate presentation. A future accessibility tag on a document feature would not establish compliance.
 
 Run `npm run catalog -- astro` for an entry's tags, relationships, checks and available evidence channels. [markdown-it](technologies/m/markdown-it/technology.json) can render Markdown at build time, on the server or in the browser. Its current detector observes JavaScript fingerprints. Attribution from server-rendered HTML is still an open research question. A rendering tag alone contributes no evidence.
 

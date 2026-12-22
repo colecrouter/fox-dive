@@ -137,13 +137,21 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 		status: "supported",
 		name: "Widget",
 		layers: ["client", "server"],
-		functions: ["ui", "custom-function"],
+		functions: ["ui", "rendering"],
 	};
 	save(meta, widget);
 	const checks = [{ selector: "x-widget", key: "widget", weight: 3, reason: "Widget element" }];
 	save(join(dir, "dom/rules.json"), checks);
 	const { technologies } = compile(loadCatalog(root).entries);
 	assert.deepEqual(technologies.Widget.layers, widget.layers);
+	assert.deepEqual(technologies.Widget.functions, widget.functions);
+	const [entry] = loadCatalog(root).entries;
+	assert.throws(() => compile([{ ...entry, functions: ["custom-function"] }]), /invalid function/);
+	for (const tag of ["bundler", "e-commerce"]) {
+		save(meta, { ...widget, functions: [tag] });
+		assert.deepEqual(compile(loadCatalog(root).entries).functions, [tag]);
+	}
+	save(meta, widget);
 	save(join(dir, "dom.json"), checks);
 	assert.throws(() => loadCatalog(root), /expected only/);
 	rmSync(join(dir, "dom.json"));
@@ -155,6 +163,8 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 		{ status: "research", statusReason: " " },
 		{ layers: ["client", "client"] },
 		{ functions: ["Bad tag"] },
+		{ functions: ["ui", "custom-function"] },
+		{ functions: ["ui", "ui"] },
 		{ functions: [] },
 		{ categories: ["library"] },
 	]) {
