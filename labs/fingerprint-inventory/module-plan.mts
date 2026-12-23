@@ -31,6 +31,7 @@ export function context(target: Target) {
       .map((f) => join(folder, f))
       .concat(
         join(root, "module-collect.mts"),
+        join(root, "trace.mts"),
         ...["bundle.mjs", "extract.mjs", "package-lock.json"].map(
           (f) => "tools/fingerprints/training/" + f,
         ),

@@ -89,3 +89,19 @@ test("Toolkit ships Redux functions without acquiring their ownership", () => {
     }
   }
 });
+
+test("packed group IDs preserve the 256 boundary without wrapping", async () => {
+  const { unpack } = await import("./scan.mts");
+  for (const n of [255, 256, 257, 2714]) {
+    const votes = new Map<string, string>();
+    for (let i = 0; i < n; i++) votes.set(i.toString(16).padStart(24, "0"), "group" + i);
+    const key = "f".repeat(24);
+    votes.set(key, "group0");
+    const bytes = pack(votes, "wide");
+    const { groups, db } = unpack(bytes);
+    assert.equal(bytes.length - db.length, (n + 1) * (n > 256 ? 2 : 1));
+    assert.equal(new Set(groups.values()).size, n);
+    assert.equal(groups.get(key), groups.get("0".repeat(24)));
+    assert.throws(() => unpack(bytes.subarray(0, -1)));
+  }
+});

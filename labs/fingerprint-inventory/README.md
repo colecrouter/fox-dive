@@ -41,7 +41,7 @@ The original three inventories total 81,759 bytes for 4,191 occurrences and 3,71
 | esbuild minified | 0 | 2 |
 | Six Angular and Svelte builds | 0 each | 0 each |
 
-The two selections produced five keys. Pairing each original with its own minified form crossed the existing runtime threshold twice in separate tests. The trial counts one vote per original function, so neither pair triggers a match. The isolated payload occupies 78 bytes in the current base-key layout plus five bytes of group IDs. The one-package encoding supports at most 256 groups. No lab data enters the extension.
+The two selections produced five keys. Pairing each original with its own minified form crossed the existing runtime threshold twice in separate tests. The trial counts one vote per original function, so neither pair triggers a match. The isolated payload occupies 78 bytes in the current base-key layout plus five bytes of group IDs. The original encoding used one byte per group ID. No lab data enters the extension.
 
 A separate investigation of 14 previously missing production keys found agreement after replacing lone surrogate escapes in 12 core-js functions and removing defaults from destructuring assignments in two Yup functions. Replay includes minimal probes and controls for both discrepancies. No production parser behavior was changed.
 
@@ -70,7 +70,7 @@ All 94 shipping Redux keys occurred in successful matches and none appeared in c
 
 ## Module-level selection
 
-The [selection](modules/selection.json) names the published ESM files in Redux 5.0.1 and 4.2.1. The separate [lock](modules/package-lock.json) pins both archives and transitive dependencies. No validation cases supply keys. The module collector uses whole-package imports only, reads the selected files as text and discards the temporary install. The compressed inventory retains generated offsets, path attribution, module digests, function names, lines and rejection reasons. It adds 3,283 bytes to the repository.
+The [selection](modules/selection.json) names the published ESM files in Redux 5.0.1 and 4.2.1. The separate [lock](modules/package-lock.json) pins both archives and transitive dependencies. No validation cases supply keys. The module collector uses whole-package imports only, reads the selected files as text and discards the temporary install. The compressed inventory retains generated offsets, path attribution, module digests, function names, lines and rejection reasons. It adds 3,282 bytes to the repository.
 
 From the root, after the setup above, run the following commands as needed.
 
@@ -113,7 +113,7 @@ node labs/fingerprint-inventory/module-collect.mts --axios --check
 node labs/fingerprint-inventory/independent.mts
 ```
 
-Across 40 files, 461 keys formed 199 groups. All were present among the 525 shipping Axios keys. Two keys had conflicting function names, 29 lacked an enclosing function and 36 mapped outside the selection. The compressed research inventory takes 20,218 bytes. The trial payload takes 6,011 bytes including group IDs, compared with 6,318 bytes for 525 keys in a single shipping record. The lab still supports only 256 groups per package and compares one package at a time.
+Across 40 files, 461 keys formed 199 groups. All were present among the 525 shipping Axios keys. Two keys had conflicting function names, 29 lacked an enclosing function and 36 mapped outside the selection. The compressed research inventory takes 20,218 bytes. The trial payload takes 6,011 bytes including group IDs, compared with 6,318 bytes for 525 keys in a single shipping record. The catalogue audit below extends the encoding beyond 256 groups.
 
 An independent agent selected and labelled [28 cases](independent/rationale.md) without access to detector logic. The grouped payload was frozen before inspecting the cases. The generator verifies retained package bytes and reproduces the recorded case and provenance digests. The runner installs the locked dependencies in a temporary directory, parses fixture code without running it and deletes the directory afterward. The full lab verification includes this replay.
 
@@ -125,3 +125,7 @@ An independent agent selected and labelled [28 cases](independent/rationale.md) 
 Both misses came from Axios 0.18.1, once as a published minified asset and once bundled into an application. Both yielded zero matching keys. The shared limitation is reference coverage for those builds. Lowering the vote threshold would not recover them. These are now regression cases. Any tuning needs fresh independent evidence.
 
 The experiment supports module selection for Axios and Redux. It does not establish catalogue-wide precision, resolve all anonymous function identities or test a global rebuild across all packages. Preserve the production catalogue until those migration risks are measured.
+
+## Catalogue-wide feasibility
+
+See the [audit report](audit.md) and [100-package results](audit.csv) for the full replay, storage measurements, reproduction commands and remaining migration risks.

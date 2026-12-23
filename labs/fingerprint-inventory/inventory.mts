@@ -151,11 +151,13 @@ export function compile(keys: Set<string>, name = "redux") {
 // One package, base votes only. Keep variant IDs aligned with the sorted keys.
 export function pack(votes: Map<string, string>, name = "redux") {
   const families = [...new Set(votes.values())].sort();
-  assert(families.length <= 256);
-  return Buffer.concat([
-    compile(new Set(votes.keys()), name),
-    Buffer.from([...votes.keys()].sort().map((h) => families.indexOf(votes.get(h)!))),
-  ]);
+  assert(families.length <= 65536);
+  const width = families.length > 256 ? 2 : 1;
+  const ids = new Map(families.map((name, i) => [name, i]));
+  const bytes = Buffer.alloc(width * votes.size);
+  for (const [i, key] of [...votes.keys()].sort().entries())
+    bytes.writeUIntLE(ids.get(votes.get(key)!)!, i * width, width);
+  return Buffer.concat([compile(new Set(votes.keys()), name), bytes]);
 }
 if (import.meta.main) {
   const all = ids.map((id) => load(id));
