@@ -1,36 +1,49 @@
-import { reloadSignals } from "./reload.mjs";
+import type { ScanRequest, ScanResult, WorkerReply } from "./messages.mts";
+import { reloadSignals } from "./reload.mts";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
-import { popupRows } from "./results.mjs";
+import { popupRows } from "./results.mts";
 import { plan } from "@fox-dive/technologies";
-let worker;
-function analyze(scripts, page, status) {
-	return new Promise((resolve, reject) => {
+
+declare const chrome: typeof import("wxt/browser").browser;
+type Notify = (message: string) => void;
+let worker: Worker | undefined;
+
+function analyze(request: ScanRequest, status: Notify) {
+	return new Promise<ScanResult>((resolve, reject) => {
 		worker ??= new Worker("worker.js", { type: "module" });
 		const timer = setTimeout(() => fail("Scan timed out."), 30000);
-		function fail(message) {
+
+		function fail(message: string) {
 			clearTimeout(timer);
-			worker.terminate();
-			worker = null;
+			worker?.terminate();
+			worker = undefined;
 			reject(Error(message));
 		}
+
 		worker.onerror = () => fail("Local worker failed to start.");
-		worker.onmessage = ({ data }) => {
-			if (data.stage) {
+		worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+			if ("stage" in data) {
 				status(data.stage + "…");
 				return;
 			}
-			if (data.error) {
+			if ("error" in data) {
 				fail(data.error);
 				return;
 			}
 			clearTimeout(timer);
 			resolve(data);
 		};
-		worker.postMessage({ scripts, page });
+		worker.postMessage(request);
 	});
 }
-function summarize({ findings, scripts, acquisition, analysis }, overflow, discovery, total) {
+
+function summarize(
+	{ findings, scripts, acquisition, analysis }: ScanResult,
+	overflow: number,
+	discovery: number,
+	total: number,
+) {
 	const rows = popupRows(findings);
 	const scanned = scripts.filter((s) => !s.error);
 	const missed = scripts.length - scanned.length + overflow;
@@ -60,22 +73,25 @@ function summarize({ findings, scripts, acquisition, analysis }, overflow, disco
 	};
 }
 
-export async function scan(deep, hostChanged, status) {
+export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 	const start = performance.now();
 	if (deep && !(await chrome.permissions.request({ permissions: ["webRequest"] })))
 		throw Error("Header access declined. Rescan still works.");
+
 	const [tab] = await chrome.tabs.query({
 		active: true,
 		currentWindow: true,
 	});
-	if (!tab?.id || !/^https?:/.test(tab.url ?? ""))
+	if (!tab?.id || !tab.url || !/^https?:/.test(tab.url))
 		throw Error("Open an HTTP or HTTPS page to scan.");
 	hostChanged(new URL(tab.url).host);
+
 	let headers;
 	if (deep) {
 		status("Reloading to check response headers…");
-		headers = await reloadSignals(tab, plan);
+		headers = await reloadSignals({ id: tab.id, url: tab.url }, plan);
 	}
+
 	const [frame] = await chrome.scripting
 		.executeScript({
 			target: { tabId: tab.id },
@@ -92,6 +108,8 @@ export async function scan(deep, hostChanged, status) {
 			throw Error("Page changed during reload. Try again.");
 		Object.assign(page, headers);
 	}
+
+	// Bind the page-world probe to the document we inspected, even if the tab navigates.
 	const [probe] = await chrome.scripting
 		.executeScript({
 			target: { tabId: tab.id, documentIds: [frame.documentId] },
@@ -102,10 +120,11 @@ export async function scan(deep, hostChanged, status) {
 		.catch(() => []);
 	// The page world is untrusted. Accept only requested boolean signals.
 	for (const { key } of plan.runtime ?? []) if (probe?.result?.[key] === true) page[key] = true;
+
 	hostChanged(host);
 	status("Collecting " + scripts.length + " scripts…");
 	const discovery = performance.now() - start;
-	const report = await analyze(scripts, page, status);
+	const report = await analyze({ scripts, page }, status);
 	const result = summarize(report, overflow, discovery, performance.now() - start);
 	if (result.missed) result.title += " · " + result.missed + " skipped";
 	if (deep) result.title += " · Document response headers checked";

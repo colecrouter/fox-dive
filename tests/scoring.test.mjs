@@ -1,4 +1,4 @@
-import { popupRows } from "../apps/extension/results.mjs";
+import { popupRows } from "../apps/extension/results.mts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";

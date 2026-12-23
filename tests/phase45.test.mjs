@@ -70,7 +70,7 @@ test("comments require real nodes and import maps require an exact CDN package m
 	assert.deepEqual(collect('<script type="importmap">{</script>').page, {});
 });
 
-import { reloadSignals } from "../apps/extension/reload.mjs";
+import { reloadSignals } from "../apps/extension/reload.mts";
 test("reload matches one request, returns only booleans and detaches on success or redirect", async () => {
 	function event() {
 		const listeners = new Set();

@@ -1,13 +1,22 @@
+import type { ScanRequest, WorkerReply } from "./messages.mts";
 import { engine } from "@fox-dive/parser";
 import { inspect } from "@fox-dive/engine";
+
+const reply = (message: WorkerReply) => self.postMessage(message);
 const clock = () => performance.now();
-async function load(name) {
+
+async function load(name: string) {
 	const r = await fetch(new URL(name, self.location.href));
 	if (!r.ok) throw Error("Missing engine resource");
 	return new Uint8Array(await r.arrayBuffer());
 }
-let ready;
-async function acquire(scripts) {
+
+let ready: ReturnType<typeof engine> | undefined;
+
+type AcquiredScript = ScanRequest["scripts"][number] & { bytes?: number };
+
+/** Acquisition annotates the original array so file indexes remain stable even on failure. */
+async function acquire(scripts: AcquiredScript[]) {
 	const limit = 12 * 1024 * 1024;
 	let remaining = 32 * 1024 * 1024,
 		next = 0;
@@ -17,6 +26,8 @@ async function acquire(scripts) {
 			item.bytes = new TextEncoder().encode(item.code).length;
 			remaining -= item.bytes;
 		}
+
+	// Consumers share a scan budget and reserve each script before awaiting I/O.
 	async function nextScript() {
 		while (next < scripts.length) {
 			const item = scripts[next++];
@@ -77,9 +88,13 @@ async function acquire(scripts) {
 	}
 	await Promise.all(Array.from({ length: 6 }, nextScript));
 }
-export async function analyze({ data: { scripts, page } }) {
+
+export async function analyze({ data }: MessageEvent<ScanRequest>) {
+	const scripts: AcquiredScript[] = data.scripts;
+
 	try {
 		const start = clock();
+		// Reuse the engine across rescans and overlap initialization with script downloads.
 		ready ??= Promise.all([load("engine.wasm"), load("db.bin"), load("signals.json")]).then(
 			([wasm, db, signals]) => engine(wasm, db, JSON.parse(new TextDecoder().decode(signals))),
 		);
@@ -87,21 +102,22 @@ export async function analyze({ data: { scripts, page } }) {
 			ready,
 			acquire(scripts).then(() => clock() - start),
 		]);
+
 		const acquired = clock();
-		self.postMessage({ stage: "Analyzing JavaScript" });
-		const findings = inspect(scan, scripts, page);
-		self.postMessage({
+		reply({ stage: "Analyzing JavaScript" });
+		const findings = inspect(scan, scripts, data.page);
+		reply({
 			findings,
 			acquisition,
 			analysis: clock() - acquired,
 			scripts: scripts.map(({ label, error, bytes }) => ({
 				label,
 				error,
-				bytes,
+				bytes: bytes ?? 0,
 			})),
 		});
 	} catch {
-		ready = null;
-		self.postMessage({ error: "Analysis failed. Try scanning again." });
+		ready = undefined;
+		reply({ error: "Analysis failed. Try scanning again." });
 	}
 }

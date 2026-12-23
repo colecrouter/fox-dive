@@ -1,3 +1,4 @@
+import type { Finding } from "../../packages/engine/types.mts";
 import { technologies } from "@fox-dive/technologies";
 
 const entries = Object.values(technologies);
@@ -6,7 +7,7 @@ const parents = new Set(entries.flatMap((meta) => meta.relationships.componentOf
 const alphabetic = new Intl.Collator("en", { sensitivity: "base" });
 
 // inspect already combines repeated evidence. Keep each identity and its own level.
-export function popupRows(findings) {
+export function popupRows(findings: Finding[]) {
 	const confirmed = new Set(
 		findings.filter((f) => f.level === "Confirmed match").map((f) => f.name),
 	);
@@ -44,8 +45,10 @@ const categories = {
 };
 
 // Use the first catalogue layer as the lookup location for multi-layer entries.
-export function popupSections(rows) {
-	const groups = Object.groupBy(rows, (row) => (row.library ? "library" : row.info.layers[0]));
+export function popupSections(rows: ReturnType<typeof popupRows>) {
+	const groups = Object.groupBy(rows, (row) =>
+		row.library || !row.info ? "library" : row.info.layers[0],
+	);
 	return Object.entries(categories).flatMap(([id, label]) =>
 		groups[id] ? [{ id, label, rows: groups[id] }] : [],
 	);

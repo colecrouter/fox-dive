@@ -123,7 +123,7 @@ test("every catalog relationship points to a known ID and every page signal has 
 	assert.deepEqual(technologies.Toolkit.relationships.componentOf, ["redux"]);
 });
 
-import { popupRows, popupSections } from "../apps/extension/results.mjs";
+import { popupRows, popupSections } from "../apps/extension/results.mts";
 
 test("popup keeps separate package identities and sorts libraries after the main results", () => {
 	const findings = [

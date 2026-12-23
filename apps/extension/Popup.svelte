@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { technologyIcon } from "./icons.mts";
-	import { popupSections } from "./results.mjs";
-	import { scan, headerAccess } from "./scan.mjs";
+	import { popupSections } from "./results.mts";
+	import { scan, headerAccess } from "./scan.mts";
 
 	type Report = Awaited<ReturnType<typeof scan>>;
 	type Row = Report["rows"][number];
