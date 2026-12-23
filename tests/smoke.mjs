@@ -299,6 +299,18 @@ try {
         const hero = new Image();
         hero.src = "hero.svg";
         await hero.decode();
+        const header = document.querySelector("header").getBoundingClientRect();
+        const panel = document.querySelector("main").getBoundingClientRect();
+        if (header.width !== 3 * header.height || panel.top < header.top + header.height * 0.8)
+          return false;
+        const manifest = chrome.runtime.getManifest();
+        const icons = { ...manifest.icons, ...manifest.action.default_icon };
+        for (const size of [16, 24, 32, 48, 128]) {
+          const icon = new Image();
+          icon.src = icons[size];
+          await icon.decode();
+          if (icon.naturalWidth !== size || icon.naturalHeight !== size) return false;
+        }
         const list = document.querySelector("#results");
         const content = document.querySelector("#content");
         const first = list.querySelector("details");

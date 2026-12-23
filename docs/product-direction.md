@@ -4,7 +4,7 @@ The supplied full-size Fox Dive concept places the fox and waves behind the head
 
 ## Phase 6.3 popup
 
-The compact popup uses a [temporary local illustration](../apps/extension/hero.svg) until the original artwork is available. The domain and scan controls stay above the scrolling results. Expand a technology for its evidence or open Scan details for timings and files. The summary keeps coverage warnings visible when details are closed.
+The compact popup displays the [original artwork](../apps/extension/hero.svg) at its full 3:1 aspect ratio. The results panel overlaps the lower snowbank by 20 pixels, leaving the paws visible. The domain and scan controls stay above the scrolling results. Expand a technology for its evidence or open Scan details for timings and files. The summary keeps coverage warnings visible when details are closed.
 
 Start with the extension popup. Keep the CLI and playground available. Revisit other surfaces if the popup proves insufficient. Show populated category sections in one scrolling area, with libraries last. Each sticky heading shows its category’s match count. Show recognizable names and confidence, keep separately detected packages visible, and reserve detailed provenance for debugging. The [Phase 6.2 audit](catalog-lookup-audit.md) proposes lookup tags and reviews the current product groups. The popup uses Confirmed, Likely and Possible for technology matches. Shared code and runtime dependencies use the same labels. [Implementation observations](../apps/extension/README.md#what-the-labels-mean) stay separate.
 
