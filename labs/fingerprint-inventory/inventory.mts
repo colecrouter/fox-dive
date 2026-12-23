@@ -138,22 +138,22 @@ export function plan(all: Inventory[], sources = selections()) {
   assert(new Set(votes.values()).size >= 2, "Too few distinct votes");
   return votes;
 }
-export function compile(keys: Set<string>) {
+export function compile(keys: Set<string>, name = "redux") {
   const counts = Buffer.alloc(8);
   counts.writeUInt32LE(keys.size, 4);
   return Buffer.concat([
-    Buffer.from("redux\0"),
+    Buffer.from(name + "\0"),
     counts,
     Buffer.from([...keys].sort().join(""), "hex"),
     Buffer.alloc(4),
   ]);
 }
 // One package, base votes only. Keep variant IDs aligned with the sorted keys.
-export function pack(votes: Map<string, string>) {
+export function pack(votes: Map<string, string>, name = "redux") {
   const families = [...new Set(votes.values())].sort();
   assert(families.length <= 256);
   return Buffer.concat([
-    compile(new Set(votes.keys())),
+    compile(new Set(votes.keys()), name),
     Buffer.from([...votes.keys()].sort().map((h) => families.indexOf(votes.get(h)!))),
   ]);
 }

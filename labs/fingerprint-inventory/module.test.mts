@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadModules, modulePlan } from "./module-plan.mts";
+import { context, loadModules, modulePlan } from "./module-plan.mts";
 import { pack } from "./inventory.mts";
 const builds = loadModules();
 const { votes, rejected } = modulePlan(builds);
@@ -45,4 +45,35 @@ test("both SWC releases map the enclosing combineReducers function by its bounda
   assert.equal(swc.length, 2);
   for (const b of swc)
     assert(b.rows.some((r) => r.boundaryMatch && votes.get(r.key) === "combineReducers"));
+});
+
+test("Axios selection keeps file-qualified functions across three builds", () => {
+  const axios = context("axios");
+  const refs = axios.loadModules();
+  const { votes } = axios.modulePlan(refs);
+  const files = new Set<string>();
+  for (const b of refs)
+    for (const row of b.rows) {
+      if (!votes.has(row.key)) continue;
+      const path = row.paths[0].slice("node_modules/axios/".length);
+      assert(path.startsWith("lib/") && row.name?.startsWith(path + "#") && row.line);
+      files.add(path);
+    }
+  assert.equal(files.size, 40);
+  const name = "lib/core/AxiosHeaders.js#parseParameters";
+  assert([...votes.values()].includes(name));
+  const filtered = axios.modulePlan(refs, { [name]: "review" });
+  assert.deepEqual(filtered.votes, new Map([...votes].filter(([, n]) => n !== name)));
+});
+test("a rejected observation in another inventory can block a candidate", () => {
+  const axios = context("axios");
+  const refs = axios.loadModules();
+  const key = [...rejected.keys()][0];
+  refs[0].rows.push({
+    key,
+    name: "lib/fake.js#test",
+    paths: ["node_modules/axios/lib/fake.js"],
+    offset: 0,
+  });
+  assert.equal(axios.modulePlan(refs).rejected.get(key), "conflicting ownership");
 });

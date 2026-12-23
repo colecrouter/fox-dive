@@ -70,7 +70,7 @@ All 94 shipping Redux keys occurred in successful matches and none appeared in c
 
 ## Module-level selection
 
-The [selection](modules/selection.json) names the published ESM files in Redux 5.0.1 and 4.2.1. The separate [lock](modules/package-lock.json) pins both archives and transitive dependencies. No validation cases supply keys. The module collector uses whole-package imports only, reads the selected files as text and discards the temporary install. The compressed inventory retains generated offsets, path attribution, module digests, function names, lines and rejection reasons. It adds 3,277 bytes to the repository.
+The [selection](modules/selection.json) names the published ESM files in Redux 5.0.1 and 4.2.1. The separate [lock](modules/package-lock.json) pins both archives and transitive dependencies. No validation cases supply keys. The module collector uses whole-package imports only, reads the selected files as text and discards the temporary install. The compressed inventory retains generated offsets, path attribution, module digests, function names, lines and rejection reasons. It adds 3,283 bytes to the repository.
 
 From the root, after the setup above, run the following commands as needed.
 
@@ -100,4 +100,28 @@ The collector maps esbuild and SWC output back to the smallest enclosing functio
 
 The module plan retains 92 of 94 shipping keys, all from the existing set, in 18 function groups. It rejects 20 other keys outside the selected modules and two shipping keys with ambiguous or missing function attribution. The two omissions changed no result in this matrix. Nine compose builds together give one vote. The 1,214-byte grouped record costs 68 bytes more than a 94-key record in the original layout.
 
-**Limits.** All 21 shipping misses remain. Names are a heuristic across versions. Renames can split votes and anonymous siblings can share a group. Ownership checks cover the lab inventories, not the whole training corpus. The package name, base-vote rule and single-package encoding remain Redux-specific. Keep production unchanged pending independent cases and a second package with multiple source modules. The lab does not automate license review.
+**Limits.** All 21 shipping misses remain. Names are a heuristic across versions. Renames can split votes and anonymous siblings can share a group. Ownership checks cover the lab inventories, not the whole training corpus. The package name, base-vote rule and single-package encoding remain Redux-specific. The Axios trial below extends the experiment to a second package. Production remains unchanged. The lab does not automate license review.
+
+## Multi-file selection and independent validation
+
+The [Axios selection](axios/selection.json) pins 1.22.0 and selects the browser bundle's mapped files under `lib/`. A trailing slash selects a directory. Only files actually present in the readable or minified esbuild maps are eligible. A generated function must map to a single selected file. Its group includes the relative path to avoid merging identically named helpers in different files. An exclusion uses that same qualified name. Both module inventories participate in collision checks, including rejected observations.
+
+```sh
+node labs/fingerprint-inventory/module-plan.mts --axios
+node labs/fingerprint-inventory/module-collect.mts --axios --source 'lib/core/AxiosHeaders.js#parseParameters'
+node labs/fingerprint-inventory/module-collect.mts --axios --check
+node labs/fingerprint-inventory/independent.mts
+```
+
+Across 40 files, 461 keys formed 199 groups. All were present among the 525 shipping Axios keys. Two keys had conflicting function names, 29 lacked an enclosing function and 36 mapped outside the selection. The compressed research inventory takes 20,218 bytes. The trial payload takes 6,011 bytes including group IDs, compared with 6,318 bytes for 525 keys in a single shipping record. The lab still supports only 256 groups per package and compares one package at a time.
+
+An independent agent selected and labelled [28 cases](independent/rationale.md) without access to detector logic. The grouped payload was frozen before inspecting the cases. The generator verifies retained package bytes and reproduces the recorded case and provenance digests. The runner installs the locked dependencies in a temporary directory, parses fixture code without running it and deletes the directory afterward. The full lab verification includes this replay.
+
+| Independent cases | Shipping | Module selection |
+| --- | ---: | ---: |
+| 15 positives across five versions | 13 detected | 13 detected |
+| 13 controls | 0 votes | 0 votes |
+
+Both misses came from Axios 0.18.1, once as a published minified asset and once bundled into an application. Both yielded zero matching keys. The shared limitation is reference coverage for those builds. Lowering the vote threshold would not recover them. These are now regression cases. Any tuning needs fresh independent evidence.
+
+The experiment supports module selection for Axios and Redux. It does not establish catalogue-wide precision, resolve all anonymous function identities or test a global rebuild across all packages. Preserve the production catalogue until those migration risks are measured.

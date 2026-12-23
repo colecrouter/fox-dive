@@ -1,0 +1,9 @@
+{
+  "package": "axios",
+  "repository": "https://github.com/axios/axios",
+  "license": "MIT",
+  "modules": [
+    { "install": "axios", "version": "1.22.0", "file": "lib/" }
+  ],
+  "exclude": {}
+}

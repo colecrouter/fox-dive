@@ -8,7 +8,10 @@ import { gzipSync } from "node:zlib";
 import { es, code } from "../../tools/fingerprints/training/bundle.mjs";
 import { extractTree } from "../../tools/fingerprints/training/extract.mjs";
 import { hashes, digest } from "./inventory.mts";
-import { selection, stamp, folder, inventoryPath, type Build, type Row } from "./module-plan.mts";
+import { context, type Build, type Row } from "./module-plan.mts";
+const { selection, stamp, folder, inventoryPath } = context(
+  process.argv.includes("--axios") ? "axios" : "redux",
+);
 const require = createRequire(resolve("tools/fingerprints/training/package.json"));
 const { parse } = require("acorn"),
   { fullAncestor } = require("acorn-walk");
@@ -27,6 +30,8 @@ type Fn = {
   end: number;
   id?: { name: string };
   key?: { name: string };
+  property?: { name: string };
+  left?: { property?: { name: string } };
   computed?: boolean;
   method?: boolean;
   loc: { start: { line: number } };
@@ -42,27 +47,42 @@ function functions(source: string) {
       .map((n) => {
         const parent = ancestors[ancestors.indexOf(n) - 1];
         const method =
-          parent?.type === "Property" && !parent.computed ? parent.key?.name : undefined;
-        return n.id?.name ?? method ?? "<anonymous>";
+          ["Property", "MethodDefinition"].includes(parent?.type) && !parent.computed
+            ? parent.key?.name
+            : undefined;
+        return (
+          n.id?.name ??
+          method ??
+          (parent?.type === "VariableDeclarator"
+            ? parent.id?.name
+            : parent?.left?.property?.name) ??
+          "<anonymous>"
+        );
       })
       .join(".");
     // Acorn starts a shorthand method at '(', while maps can point at its property name.
     const parent = ancestors.at(-2);
-    const start = parent?.type === "Property" && parent.method ? parent.start : node.start;
+    const start =
+      ["Property", "MethodDefinition"].includes(parent?.type) && parent.method
+        ? parent.start
+        : node.start;
     spans.push({ start, end: node.end, line: node.loc.start.line, name });
   });
   return spans.sort((a, b) => a.end - a.start - (b.end - b.start));
 }
 function trace(
-  source: string,
-  path: string,
+  sources: Map<string, { source: string; label: string }>,
   js: string,
   map: InstanceType<typeof TraceMap>,
   parent?: InstanceType<typeof TraceMap>,
 ): Row[] {
-  const spans = functions(source),
-    original = lines(source),
-    generated = lines(js);
+  const files = new Map(
+    [...sources].map(([path, { source, label }]) => [
+      path,
+      { spans: functions(source), original: lines(source), label },
+    ]),
+  );
+  const generated = lines(js);
   const points: { offset: number; path: string; pos: number }[] = [];
   for (const [line, segments] of decodedMappings(map).entries()) {
     for (const [col, src, l, c] of segments) {
@@ -73,7 +93,7 @@ function trace(
       points.push({
         offset: generated[line] + col,
         path: p.source ?? "?",
-        pos: original[p.line - 1] + p.column,
+        pos: (files.get(p.source)?.original[p.line - 1] ?? NaN) + p.column,
       });
     }
   }
@@ -86,8 +106,9 @@ function trace(
     const paths = [...new Set(mapped.map((p) => p.path))];
     const row: Row = { key, offset: fn.start, paths };
     if (!runtime.has(key)) row.reason = "extractor only";
-    else if (paths.length !== 1 || paths[0] !== path) row.reason = "outside module";
+    else if (paths.length !== 1 || !files.has(paths[0])) row.reason = "outside module";
     else {
+      const { spans, label } = files.get(paths[0])!;
       const positions = mapped.map((p) => p.pos);
       const min = Math.min(...positions),
         max = Math.max(...positions);
@@ -104,7 +125,7 @@ function trace(
       if (anchored && anchored !== enclosing) row.boundaryMatch = true;
       if (!span || min === max) row.reason = "no enclosing function";
       else {
-        row.name = span.name;
+        row.name = label + span.name;
         row.line = span.line;
       }
     }
@@ -114,7 +135,7 @@ function trace(
     if (!seen.has(key)) rows.push({ key, offset: -1, paths: [], reason: "runtime only" });
   return rows;
 }
-const [mode, query, ...extra] = process.argv.slice(2);
+const [mode, query, ...extra] = process.argv.slice(2).filter((a) => a !== "--axios");
 assert(
   !extra.length && (mode === "--source" ? query : !query && (!mode || mode === "--check")),
   "Expected --check or --source FUNCTION",
@@ -137,17 +158,25 @@ try {
       [pkg.name, pkg.version, pkg.license],
       [selection.package, version, selection.license],
     );
-    const source = read(join(dir, path), "utf8");
-    if (query) {
-      for (const span of functions(source))
-        if (span.name === query)
-          excerpts.push(
-            `// ${selection.package}@${version} ${file}:${span.line} (${pkg.license})\n${source.slice(span.start, span.end)}`,
-          );
-    }
     const input = code(install, "*");
     const readable = await es(dir, input, false, true),
       compact = await es(dir, input, true, true);
+    const sources = new Map<string, { source: string; label: string }>();
+    const prefix = "node_modules/" + install + "/";
+    for (const src of new Set<string>([...readable.map.sources, ...compact.map.sources])) {
+      if (file.endsWith("/") ? !src.startsWith(path) : src !== path) continue;
+      const source = read(join(dir, src), "utf8");
+      const relative = src.slice(prefix.length);
+      const label = file.endsWith("/") ? relative + "#" : "";
+      sources.set(src, { source, label });
+      if (query)
+        for (const span of functions(source))
+          if (label + span.name === query)
+            excerpts.push(
+              `// ${selection.package}@${version} ${relative}:${span.line} (${pkg.license})\n${source.slice(span.start, span.end)}`,
+            );
+    }
+    assert(sources.size > 0, "No selected source files");
     const swc = await minify(readable.js, {
       compress: true,
       mangle: true,
@@ -159,13 +188,14 @@ try {
       ["min", compact.js, compact.map],
       ["swc", swc.code, new TraceMap(swc.map), readable.map],
     ] as const) {
-      assert((parent ?? map).sources.includes(path));
       builds.push({
         version,
         file,
         variant,
-        sourceDigest: digest(source),
-        rows: trace(source, path, js, map, parent),
+        sourceDigest: digest(
+          JSON.stringify([...sources].map(([path, s]) => [path, digest(s.source)])),
+        ),
+        rows: trace(sources, js, map, parent),
       });
     }
   }
