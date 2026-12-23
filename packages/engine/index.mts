@@ -2,7 +2,9 @@ import type { Evidence, Finding } from "./types.mts";
 import { technologies, version } from "@fox-dive/technologies";
 import { mergePage } from "./rules.mts";
 import { packageName } from "./packages.mts";
+
 export { addPackageObservations } from "./packages.mts";
+
 /** Combine script votes and page signals. Parse errors are attached to the original script entries so file indexes remain stable. A page-only call may omit the scanner. */
 export function inspect(
 	scan: Awaited<ReturnType<typeof import("../parser/index.mts").engine>> | undefined | null,
@@ -19,6 +21,9 @@ export function inspect(
 			shape: boolean;
 		}
 	>();
+
+	// Chunks from one page contribute to the same package. Sets keep a repeated
+	// function from counting again when another chunk includes it.
 	function record(name: string) {
 		if (!records.has(name))
 			records.set(name, {
@@ -30,9 +35,12 @@ export function inspect(
 			});
 		return records.get(name)!;
 	}
+
 	let hint = false;
 	for (const [i, item] of scripts.entries()) {
 		if (item.error) continue;
+
+		// Buffer votes until parsing succeeds. A rejected script must contribute none.
 		const votes: [string, string, number, number?][] = [];
 		let result;
 		try {
@@ -43,30 +51,39 @@ export function inspect(
 			item.error = "JavaScript parse error";
 			continue;
 		}
+
+		// Base fingerprints can share a source-function ID. Expanded fingerprints
+		// still vote by hash, and the same hash may belong to both sets.
 		for (const [name, hash, mask, vote] of votes) {
 			const r = record(packageName(name) ?? name);
 			if (mask & 1) r.base.add(vote ?? hash);
 			if (mask & 2) r.expanded.add(hash);
 			r.files.add(i);
 		}
+
 		if (result.svelteEffects) {
 			const r = record("Svelte");
 			r.shape = true;
 			r.files.add(i);
 		}
+
 		for (const name of result.shapes) {
 			const r = record(packageName(name) ?? name);
 			r.shape = true;
 			r.files.add(i);
 		}
+
 		// Require the wrapper in a chunk with signals evidence.
 		if (result.memoHint && result.signalCount >= 8) hint = true;
 	}
+
+	// Apply thresholds after the last chunk. Structural matches can also stand alone.
 	const findings: (Evidence & Partial<Finding>)[] = [];
 	for (const r of records.values()) {
 		const runtime = r.name === "@solidjs/signals";
 		const exact = runtime ? r.base.size >= 8 : r.base.size >= 2 || r.expanded.size >= 8;
 		if (!exact && !r.shape) continue;
+
 		const why = [];
 		const sourcePackage = technologies[r.name]?.package;
 		if (sourcePackage && sourcePackage !== r.name && (r.base.size || r.expanded.size))
@@ -84,6 +101,7 @@ export function inspect(
 			why.push(r.expanded.size + " expanded fingerprints (threshold 8, may overlap base).");
 		if (r.shape)
 			why.push(technologies[r.name]?.structuralReason ?? "Structural JavaScript signature.");
+
 		findings.push({
 			name: r.name,
 			signals: [
@@ -97,6 +115,7 @@ export function inspect(
 			files: [...r.files],
 		});
 	}
+
 	if (hint && !findings.some((x) => x.name === "Solid"))
 		findings.push({
 			name: "Solid",
@@ -107,6 +126,8 @@ export function inspect(
 			],
 			files: [...record("@solidjs/signals").files],
 		});
+
+	// Keep match strength separate from how precisely shared code identifies a product.
 	for (const hit of findings.filter(
 		(f) => f.name === "@solidjs/signals" || f.name.startsWith("runtime:"),
 	)) {
@@ -115,14 +136,19 @@ export function inspect(
 		hit.level = "Runtime only";
 		hit.why.push("This identifies an underlying dependency. Multiple packages can ship it.");
 	}
+
 	for (const hit of findings.filter((f) => f.name.startsWith("family:"))) {
 		hit.name = hit.name.slice(7) + " family";
 		hit.matchLevel = hit.level;
 		hit.level = "Family only";
 		hit.why.push("Related distributions share this code. The exact package is unresolved.");
 	}
+
+	// Page rules can add findings or strengthen bundle hits. Attach catalogue
+	// metadata afterwards so findings from both sources have the same shape.
 	for (const finding of findings) finding.kind = "technology";
 	mergePage(findings, page);
+
 	for (const f of findings) {
 		const meta = technologies[f.name];
 		f.id =
@@ -136,6 +162,7 @@ export function inspect(
 		delete f.pageKeys;
 		f.catalogVersion = version;
 	}
+
 	return (findings as Finding[]).sort(
 		(a, b) => a.level.localeCompare(b.level) || a.name.localeCompare(b.name),
 	);

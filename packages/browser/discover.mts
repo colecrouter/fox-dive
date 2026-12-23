@@ -1,5 +1,7 @@
 import type { Plan } from "../technologies/types.mts";
+
 export type Script = { label: string; url?: string; code?: string; error?: string };
+
 type Coverage = {
 	css?: { unreadable: number; truncated: boolean };
 	serverTiming?: { available: boolean; truncated: boolean };
@@ -7,6 +9,7 @@ type Coverage = {
 	importMaps?: { truncated: boolean };
 	images?: { truncated: boolean };
 };
+
 /** Collect main-frame evidence without executing scripts. This function is serialized for injection, so all helpers must remain inside it. Tests may supply a synthetic timing buffer. */
 export function discover(
 	plan: Plan,
@@ -19,6 +22,7 @@ export function discover(
 	let overflow = 0,
 		inline = 0,
 		remaining = 2 * 1024 * 1024;
+
 	function add(item: Script) {
 		if (scripts.length >= 300) {
 			overflow++;
@@ -26,7 +30,11 @@ export function discover(
 		}
 		scripts.push(item);
 	}
+
 	const page: Record<string, boolean> = {};
+
+	// The same script can appear in markup and resource timing. Deduplicate
+	// by URL without the fragment and omit query parameters from display labels.
 	function external(raw: string, declared = false) {
 		let u;
 		try {
@@ -49,6 +57,7 @@ export function discover(
 		if (declared) packageAsset(u, "script");
 		add({ url: u.href, label: u.host + u.pathname.slice(-220) });
 	}
+
 	for (const el of document.scripts) {
 		const type = el.type.split(";")[0].trim().toLowerCase();
 		if (type && type !== "module" && !/^(application|text)\/(x-)?(java|ecma)script$/.test(type))
@@ -67,12 +76,14 @@ export function discover(
 			add({ label, code });
 		}
 	}
+
 	const moduleLinks = new Set(
 		Array.from(
 			document.querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"][href]'),
 			(el) => el.href,
 		),
 	);
+
 	// Parse only known CDN hosts. Both acquisition paths set the same boolean,
 	// so a link and its request cannot add separate votes for one package rule.
 	function packageAsset(url: URL, kind: string, specifier?: string) {
@@ -97,6 +108,7 @@ export function discover(
 		if (specifier) return true;
 		page[check.key] = true;
 	}
+
 	// Timing entries describe resources already observed by the browser. Never
 	// turn an image, beacon or fetch observation into a script acquisition.
 	const requests = new Map();
@@ -127,6 +139,7 @@ export function discover(
 	}
 
 	const coverage: Coverage = {};
+
 	// Only the document response can support a claim about the site itself.
 	// Descriptions may contain identifiers. Never read or return them.
 	if (plan.serverTiming?.length) {
@@ -141,6 +154,7 @@ export function discover(
 				if (check.names.every((name) => names.has(name))) page[check.key] = true;
 		}
 	}
+
 	// Count distinct CSS names so repeated overrides cannot inflate a signature.
 	if (plan.css?.length || plan.cssPatterns) {
 		const css: NonNullable<Coverage["css"]> = (coverage.css = { unreadable: 0, truncated: false });
@@ -148,6 +162,7 @@ export function discover(
 		const matched = new Map();
 		const checks = (plan.css ?? []).map((check) => ({ ...check, count: 0 }));
 		let budget = 100000;
+
 		function walk(owner: { cssRules?: CSSRuleList }, depth: number) {
 			let rules: CSSRuleList | undefined;
 			try {
@@ -217,9 +232,13 @@ export function discover(
 			}
 		}
 	}
+
+	// DOM checks look for rendered elements. The pass above inspects rules
+	// supplied by readable stylesheets, even when no element uses them.
 	for (const [key, selector] of Object.entries(plan.selectors)) {
 		if (document.querySelector(selector)) page[key] = true;
 	}
+
 	// Only actual comments directly under document, html, head or body.
 	const comments: Comment[] = [];
 	if (plan.probes?.some((c) => c.probe.comment)) {
@@ -236,6 +255,7 @@ export function discover(
 	}
 	comments.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
 	const commentText = comments.map((node) => node.data.trim().replace(/\s+/g, " "));
+
 	const imports: Record<string, string>[] = [];
 	if (plan.probes?.some((c) => c.probe.importMap)) {
 		const maps = document.querySelectorAll('script[type="importmap" i]:not([src])');
@@ -256,6 +276,7 @@ export function discover(
 		}
 	}
 	const attrs = [];
+
 	for (const { key, probe } of plan.probes ?? []) {
 		if (probe.comment) {
 			const { start, end, paired } = probe.comment;
@@ -360,6 +381,8 @@ export function discover(
 			}
 		}
 	}
+
+	// Share one bounded element walk across all prefix checks.
 	if (attrs.length) {
 		const elements = document.getElementsByTagName("*");
 		for (let i = 0; i < Math.min(elements.length, 400); i++)
@@ -367,6 +390,7 @@ export function discover(
 				for (const { key, prefixes } of attrs)
 					if (prefixes.some((prefix) => attr.startsWith(prefix))) page[key] = true;
 	}
+
 	for (const el of document.querySelectorAll<HTMLScriptElement & HTMLLinkElement>(
 		'script[src],link[rel="stylesheet"][href],link[rel="modulepreload"][href],link[rel="preload"][href]',
 	)) {
@@ -391,6 +415,7 @@ export function discover(
 			page[check.key] = true;
 		}
 	}
+
 	// Reuse the asset key. Images never enter script acquisition or host checks.
 	if (plan.imagePaths?.length) {
 		const images = document.images;
@@ -416,5 +441,6 @@ export function discover(
 					page[key] = true;
 		}
 	}
+
 	return { scripts, overflow, host: location.host, page, coverage };
 }

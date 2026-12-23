@@ -14,7 +14,15 @@ export function validator(schema: (type: string) => unknown) {
 		return value;
 	};
 }
+
+// File order determines the order of checks in the generated catalogue.
 export const sources = ["dom", "resources", "runtime", "css", "network"];
+
+/**
+ * Combine one technology directory into the input expected by compile().
+ * The loaders supply file access so a draft and an installed entry follow the
+ * same schema, layout and package ownership checks.
+ */
 export function decodeEntry(
 	dir: string,
 	{
@@ -34,6 +42,8 @@ export function decodeEntry(
 		Entry,
 		"id" | "checks" | "javascript"
 	>;
+
+	// The package that supplies the fingerprints must also own any declared runtimes.
 	const references = join(dir, "javascript", "references.json");
 	if (exists(references))
 		assert.equal(
@@ -48,6 +58,8 @@ export function decodeEntry(
 		for (const name of Object.keys(meta.productRuntimes))
 			assert(runtimes.includes(name), id + " unknown reference runtime " + name);
 	}
+
+	// Research and fixture files are validated here but never shipped in the plan.
 	const browser = join(dir, "browser.json");
 	if (exists(browser)) checked("browser", browser);
 	const evaluation = join(dir, "evaluation.json");
@@ -60,6 +72,7 @@ export function decodeEntry(
 		const file = join(dir, "javascript", type + ".json");
 		if (exists(file)) checked(type, file);
 	}
+
 	const policy = join(dir, "detection.json");
 	const checks = [];
 	const allowed = new Set([
@@ -78,6 +91,8 @@ export function decodeEntry(
 		if (item.name.endsWith(".json") || item.isDirectory())
 			assert(allowed.has(item.name), id + " unknown source " + item.name);
 	}
+
+	// Each source has one layout. Reading both could count a migrated check twice.
 	for (const source of sources) {
 		const flat = join(dir, source + ".json"),
 			nested = join(dir, source, "rules.json");
@@ -86,6 +101,7 @@ export function decodeEntry(
 		const file = exists(flat) ? flat : nested;
 		if (exists(file)) checks.push(...(checked(source, file) as Check[]));
 	}
+
 	if (meta.icon)
 		assert(
 			/^[a-z0-9-]+\.(svg|png)$/.test(meta.icon) && exists(join(dir, meta.icon)),
@@ -96,6 +112,7 @@ export function decodeEntry(
 			["references.json", "structural.rs"].some((f) => exists(join(dir, "javascript", f))),
 		id + " has no detection sources",
 	);
+
 	return {
 		id,
 		...meta,
@@ -106,6 +123,8 @@ export function decodeEntry(
 		checks,
 	};
 }
+
+/** Sorting removes filesystem traversal order from the catalogue version. */
 export function assemble(entries: Entry[]) {
 	const packages = new Set();
 	for (const item of entries) {
@@ -113,5 +132,6 @@ export function assemble(entries: Entry[]) {
 		assert(!packages.has(item.package), "duplicate package " + item.package);
 		packages.add(item.package);
 	}
+
 	return { entries: entries.sort((a, b) => a.id.localeCompare(b.id, "en")) };
 }

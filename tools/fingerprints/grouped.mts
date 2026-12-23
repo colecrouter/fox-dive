@@ -27,6 +27,7 @@ function research() {
 		negative = new Set<string>(),
 		controls = new Map<string, Set<string>>(),
 		entries = [];
+
 	for (const d of recipes) {
 		const data = load(d);
 		const siblings = new Set<string>(),
@@ -191,10 +192,12 @@ export function selection(config: Selection, id: string) {
 export function plan(approved: Record<string, string[]>) {
 	const { owners, negative, controls, entries } = research();
 	const records = new Map<string, { votes: Map<string, string>; rejected: Map<string, string> }>();
+
 	for (const { d, data, siblings, primary } of entries) {
 		if (!Object.hasOwn(approved, d.package)) continue;
 		const path = d.dir + "/selection.json";
 		const filter = selection(existsSync(path) ? json(path) : {}, d.id);
+
 		for (const name of names(d)) {
 			if (!Object.hasOwn(approved, name)) continue;
 			const runtime = name.startsWith("runtime:"),
@@ -203,6 +206,9 @@ export function plan(approved: Record<string, string[]>) {
 			const candidates = new Map<string, Set<Observation>>(),
 				rejected = new Map<string, string>();
 			const keys = new Set(approved[name]);
+
+			// A key can survive several transformations. Collect every source
+			// attribution before deciding whether the key can represent one function.
 			for (const b of data.builds) {
 				if (b.role === "sibling" || (runtime && b.role !== "primary")) continue;
 				for (const r of b.rows) {
@@ -219,6 +225,9 @@ export function plan(approved: Record<string, string[]>) {
 					add(candidates, r.key, r);
 				}
 			}
+
+			// A family may share code with its siblings. An exact package match
+			// requires ownership evidence that distinguishes it from those siblings.
 			const votes = new Map<string, string>();
 			for (const key of keys) {
 				const labels = owners.get(key);
@@ -231,6 +240,7 @@ export function plan(approved: Record<string, string[]>) {
 							!siblings.has(key) &&
 							(!controls.has(key) || controls.get(key)!.has(expected));
 				assert(valid && !negative.has(key), name + " unverified ownership " + key);
+
 				const choices = candidates.get(key);
 				if (rejected.has(key)) continue;
 				assert(choices, name + " missing observation " + key);
@@ -239,6 +249,9 @@ export function plan(approved: Record<string, string[]>) {
 					rejected.set(key, resolved.reason);
 					continue;
 				}
+
+				// Several hashes can resolve to the same function. The packed group
+				// ID makes those variants count as one base vote across all chunks.
 				const fn = filter.canonical(resolved.fn!);
 				const reason = filter.reason(fn);
 				if (reason) {
@@ -247,10 +260,13 @@ export function plan(approved: Record<string, string[]>) {
 				}
 				votes.set(key, fn);
 			}
+
 			records.set(name, { votes, rejected });
 		}
+
 		filter.finish();
 	}
+
 	return records;
 }
 
@@ -258,6 +274,7 @@ export function plan(approved: Record<string, string[]>) {
 export function encode(votes: Map<string, string>) {
 	const ids = new Map([...new Set(votes.values())].sort().map((fn, i) => [fn, i]));
 	assert(ids.size <= 65536, "Too many fingerprint groups");
+
 	const width = ids.size > 256 ? 2 : 1;
 	const bytes = Buffer.alloc(votes.size * width);
 	let offset = 0;

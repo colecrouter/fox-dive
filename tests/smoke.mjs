@@ -32,9 +32,21 @@ try {
 }
 const browser = await chromium.launch();
 try {
+	// Build-time selector validation uses JSDOM. Check the full catalogue in
+	// Chromium too, including checks excluded from the production extension.
+	const timing = await browser.newPage();
+	await timing.evaluate((selectors) => {
+		for (const [key, selector] of Object.entries(selectors)) {
+			try {
+				document.querySelector(selector);
+			} catch (cause) {
+				throw new Error(`Invalid Chromium selector for ${key}: ${selector}`, { cause });
+			}
+		}
+	}, plan.selectors);
+
 	// Chromium records the request even after a dynamic loader removes its tag.
 	// Intercept locally so no external package is fetched or executed.
-	const timing = await browser.newPage();
 	await timing.route("**/*", (r) =>
 		r.fulfill({ contentType: "application/javascript", body: "void 0;" }),
 	);

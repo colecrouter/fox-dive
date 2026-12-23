@@ -9,6 +9,16 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 3. [Fingerprint tooling](../tools/fingerprints/) reproduces the packed indexes from the catalog. Training is a separate, optional operation. [Fingerprint lookup](../packages/fingerprints/index.mts) maps function keys back to reference groups.
 4. [Build orchestration](../tools/build.mts) validates sources and reference checksums, builds WASM and bundles the CLI and playground with Vite+. [WXT](../apps/extension/wxt.config.ts) compiles the popup and dedicated worker, generates the manifest and packages both extension variants. Only the fingerprint database differs. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mts) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
 
+## Following a check through the compiler
+
+Take [React’s legacy mount check](../catalog/technologies/r/react/dom.json). The author keeps the selector, signal key, strength and explanation together. The [compiler](../tools/catalog/compile.mts) separates them because different parts of a scan need different information.
+
+1. The [acquisition plan](../tools/catalog/plan.mts) stores `plan.selectors.reactLegacy = "[data-reactroot]"`. The [collector](../packages/browser/discover.mts) queries the document and sets `page.reactLegacy = true` on a match. Ten matching elements produce the same boolean as one.
+2. The React rule maps `reactLegacy` to `supporting` and stores the explanation under that key. The [page scorer](../packages/engine/rules.mts) decides what the evidence supports. This marker alone cannot confirm React.
+3. The [engine](../packages/engine/index.mts) looks up `technologies.React` to attach the catalogue ID, tags and evidence channels to a finding.
+
+A declaration can appear in both the full and production catalogues. The [build](../tools/catalog/build.mts) compiles each separately so an inactive technology cannot leave behind a live probe or an unresolved dependency.
+
 ## Evaluation tooling
 
 The development [evaluation command](../tools/evaluation/cli.mts) uses Effect 4 for argument handling and error reporting. The [browser service](../tools/evaluation/browser.mts) scopes Chromium and individual pages to each run, accepts a replacement launcher for tests, and limits parallel work. [Report generation](../tools/evaluation/report.mts) uses Effect FileSystem, Path, Config and Console services. The [catalogue reader](../tools/catalog/reader.mts) shares [validation and assembly](../tools/catalog/entry.mts) with the synchronous build tools.

@@ -8,6 +8,7 @@ import { freeze, compare, matrix } from "./research.mts";
 import { compile } from "../catalog/compile.mts";
 import { engine } from "@fox-dive/parser";
 import { digest, score, signature, summary } from "./score.mts";
+
 export type Input = {
 	id: string;
 	pattern: string;
@@ -20,9 +21,11 @@ export type Input = {
 	responseHeaders?: object;
 	serverTiming?: string[];
 };
+
 type Fixtures = { positive: unknown[]; negative: unknown[] };
 type Legacy = { id: string; source: string | string[]; positive: string[]; negative: string[] };
 type Options = { id: string; split: string; draft?: string };
+
 export type Row = {
 	id: string;
 	pattern: string;
@@ -40,6 +43,7 @@ export type Row = {
 	signals: string[];
 	runtimeDiff?: { changes: { path: string[]; kind: string }[]; truncated: boolean };
 };
+
 type Channel = { positive: number; controls: number; status: string };
 type Report = {
 	split: string;
@@ -54,6 +58,10 @@ type Report = {
 	unrendered?: string[];
 };
 
+/**
+ * Score static inputs first. The caller can then run trusted browser recipes
+ * and pass their rows to finish() without reloading the catalogue or parser.
+ */
 export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	id,
 	split,
@@ -66,6 +74,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		id === "trial"
 			? yield* readJson<string[]>(path.join("tools", "evaluation", "fixtures", "cohort.json"))
 			: [id];
+
+	// Replace only the draft's entry so competing detectors and relationships
+	// are still checked against the rest of the catalogue.
 	const catalog = yield* loadCatalog();
 	if (draft) {
 		const entry = yield* loadEntry(path.resolve(draft));
@@ -73,13 +84,16 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			return yield* new EvaluationError({ message: "Draft ID must match " + id });
 		catalog.entries = catalog.entries.filter((x) => x.id !== id).concat(entry);
 	}
+
 	const compiled = yield* Effect.try({
 		try: () => compile(catalog.entries),
 		catch: failure("Compiling catalog"),
 	});
+
 	const keep = (r: { id: string }) => ids.includes(r.id);
 	const inputs: Input[] = [];
 	const notes = new Map<string, import("./research.mts").Notes>();
+
 	if (split === "development") {
 		for (const key of ids) {
 			if (!catalog.entries.some((e) => e.id === key))
@@ -107,6 +121,8 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			if (yield* fs.exists(evaluation))
 				for (const row of yield* readJson<Input[]>(evaluation)) inputs.push({ ...row, id: key });
 		}
+
+		// The disclosed pilot cases store several documents under one source label.
 		for (const file of ["libraries", "services", "ui"])
 			for (const row of (yield* readJson<Legacy[]>(
 				path.join("tools", "evaluation", "fixtures", "development", file + ".json"),
@@ -128,6 +144,8 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 				path.join("tools", "evaluation", "fixtures", split + ".json"),
 			)).filter(keep),
 		);
+
+	// Page-only development runs can skip the optional bundler and WASM assets.
 	let scan: Awaited<ReturnType<typeof engine>> | undefined, assets: string | undefined;
 	if (split !== "development" || inputs.some((x) => x.bundle || x.js)) {
 		const current = yield* path.fromFileUrl(
@@ -147,6 +165,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			},
 			catch: failure("Bundling"),
 		});
+
 		const read = (file: string) => path.join("dist", "development", file);
 		const wasm = yield* fs.readFile(read("engine.wasm"));
 		const db = yield* fs.readFile(read("catalog.bin"));
@@ -157,6 +176,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			catch: failure("Starting parser"),
 		});
 	}
+
+	// Development examples can overlap. Frozen trials require unique inputs
+	// so a repeated example cannot change the reported recall.
 	const staticRows = yield* Effect.try({
 		try: () => {
 			const seen = new Map(),
@@ -176,7 +198,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		},
 		catch: failure("Scoring " + id),
 	});
+
 	return { ids, compiled, finish };
+
 	function finish(
 		rendered: Row[],
 		{ live, save, prior }: { live: boolean; save?: string; prior?: string },
@@ -188,6 +212,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 					const rows = [...staticRows, ...rendered];
 					for (const key of ids)
 						if (!rows.some((x) => x.id === key)) throw Error("No cases for " + key);
+
 					const group = (field: "id" | "environment") =>
 						Object.fromEntries(
 							Object.entries(Object.groupBy(rows, (r) => r[field])).map(([k, v]) => [
@@ -195,6 +220,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 								summary(v!),
 							]),
 						);
+
 					const report: Report = {
 						split,
 						version: digest(compiled).slice(0, 16),
@@ -205,6 +231,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 						byEnvironment: group("environment"),
 						rows,
 					};
+
+					// Rendered development cases become part of the comparison corpus.
+					// Preserve the frozen trial identity for the other splits.
 					if (split === "development") {
 						report.matrix = Object.fromEntries(
 							ids.map((key) => {

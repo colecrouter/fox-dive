@@ -1,13 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync as read } from "node:fs";
 import { JSDOM } from "jsdom";
 import { compile } from "./compile.mts";
 import { snapshot } from "@fox-dive/testing";
 import { inspect } from "@fox-dive/engine";
-import { entryDir, loadEntry } from "./source.mts";
 import { technologies, rules as pageRules } from "@fox-dive/technologies/generated";
 import { lookup } from "@fox-dive/fingerprints";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
+import { mergePage } from "@fox-dive/engine/rules";
+import { supportedEntries } from "./lifecycle.mts";
+import settings from "../../.vscode/settings.json" with { type: "json" };
+import {
+	globSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync as read,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { join, matchesGlob, resolve } from "node:path";
+import { checked, entryDir, loadCatalog, loadEntry } from "./source.mts";
+
+// HTML fixtures exercise collection and scoring. Boolean fixtures bypass the
+// collector so the rule can be tested independently of browser behavior.
 for (const [name, { id }] of Object.entries(technologies)) {
 	if (!pageRules.some((r) => r.name === name)) continue;
 	test("detector " + id, () => {
@@ -36,6 +52,30 @@ for (const [name, { id }] of Object.entries(technologies)) {
 		}
 	});
 }
+
+test("a shared probe runs once but each technology scores it independently", () => {
+	const common = { layers: ["client"], functions: ["ui"] };
+	const check = { key: "marker", probe: { classPrefix: "widget-" }, reason: "Widget marker" };
+	const { plan, rules, technologies } = compile([
+		{
+			...common,
+			id: "alpha",
+			name: "Alpha",
+			checks: [{ ...check, specificity: "supporting" }],
+			requires: ["beta"],
+		},
+		{ ...common, id: "beta", name: "Beta", checks: [{ ...check, specificity: "distinctive" }] },
+	]);
+
+	assert.deepEqual(plan.probes, [{ key: "marker", probe: check.probe }]);
+	assert.deepEqual(
+		rules.map((rule) => rule.signals.marker),
+		["supporting", "distinctive"],
+	);
+	assert.deepEqual(rules[0].requires, ["Beta"]);
+	assert.deepEqual(technologies.Alpha.relationships.requires, ["beta"]);
+});
+
 test("reject invalid or ambiguous declarations", () => {
 	const d = {
 		id: "abc",
@@ -67,6 +107,7 @@ test("reject invalid or ambiguous declarations", () => {
 		/duplicates/,
 	);
 });
+
 test("packed index agrees with every original record, including shared hashes", () => {
 	for (const path of ["dist/reference/catalog.bin", "dist/reference/compact.bin"]) {
 		const db = read(path),
@@ -90,11 +131,7 @@ test("packed index agrees with every original record, including shared hashes", 
 		assert.throws(() => lookup(db.subarray(0, -1)));
 	}
 });
-import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { execFileSync } from "node:child_process";
-import { mergePage } from "@fox-dive/engine/rules";
+
 test("scaffold, compile and exercise an external detector without engine edits", () => {
 	const cwd = mkdtempSync(join(tmpdir(), "fox-dive-"));
 	try {
@@ -119,9 +156,6 @@ test("scaffold, compile and exercise an external detector without engine edits",
 		rmSync(cwd, { recursive: true, force: true });
 	}
 });
-
-import { writeFileSync } from "node:fs";
-import { loadCatalog } from "./source.mts";
 
 test("layer and function validation, nested sources and ambiguous layouts", (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-catalog-"));
@@ -183,6 +217,7 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 		assert.throws(() => loadCatalog(root), /technology.json/);
 	}
 });
+
 test("reference scaffold reads a pinned dependency and protects existing entries", (t) => {
 	const cwd = mkdtempSync(join(tmpdir(), "fox-ref-"));
 	t.after(() => rmSync(cwd, { recursive: true, force: true }));
@@ -206,7 +241,6 @@ test("reference scaffold reads a pinned dependency and protects existing entries
 	assert.throws(() => execFileSync(process.execPath, args, { cwd, stdio: "pipe" }));
 });
 
-import { supportedEntries } from "./lifecycle.mts";
 test("production drops inactive probes and optional edges, rejects missing dependencies", () => {
 	const entry = (
 		id: string,
@@ -232,12 +266,8 @@ test("production drops inactive probes and optional edges, rejects missing depen
 	}
 });
 
-import { globSync } from "node:fs";
-import { matchesGlob } from "node:path";
-import { checked } from "./source.mts";
-import settings from "../../.vscode/settings.json" with { type: "json" };
-
 /** Keep editor associations and CI on exactly the same local schema files. */
+
 test("every catalogue JSON file has one matching workspace schema and validates", () => {
 	const schemas = settings["json.schemas"];
 	assert.deepEqual(
