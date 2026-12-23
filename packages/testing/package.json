@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"exports": "./index.mjs",
+	"exports": "./index.mts",
 	"dependencies": {
 		"@fox-dive/browser": "0.1.0",
 		"@fox-dive/technologies": "0.1.0"

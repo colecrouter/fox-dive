@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { engine } from "@fox-dive/parser";
 import { inspect, products } from "@fox-dive/engine";
-import { loadCatalog } from "../../../tools/catalog/source.mjs";
+import { loadCatalog } from "../../../tools/catalog/source.mts";
 import assert from "node:assert/strict";
 const read = (path) => readFileSync("dist/development/" + path);
 const scan = await engine(

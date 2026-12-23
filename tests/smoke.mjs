@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { render } from "../tools/evaluation/render.mjs";
+import { render } from "../tools/evaluation/render.node.mts";
 import { cpSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 // Exercise the development runner without installing any pilot dependencies.

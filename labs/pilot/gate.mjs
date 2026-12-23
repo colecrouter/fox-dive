@@ -1,7 +1,7 @@
-import { loadCatalog } from "../../tools/catalog/source.mjs";
+import { loadCatalog } from "../../tools/catalog/source.mts";
 import { digest } from "./suite.mjs";
 import { createHash } from "node:crypto";
-import { compile } from "../../tools/catalog/compile.mjs";
+import { compile } from "../../tools/catalog/compile.mts";
 import { readFileSync } from "node:fs";
 import { version } from "@fox-dive/technologies/generated";
 const read = (file) => JSON.parse(readFileSync(file));

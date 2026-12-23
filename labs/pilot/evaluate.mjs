@@ -1,9 +1,9 @@
-import { loadCatalog } from "../../tools/catalog/source.mjs";
+import { loadCatalog } from "../../tools/catalog/source.mts";
 import { version } from "@fox-dive/technologies/generated";
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { build } from "esbuild";
-import { compile } from "../../tools/catalog/compile.mjs";
+import { compile } from "../../tools/catalog/compile.mts";
 import assert from "node:assert/strict";
 import { cases } from "./cases.mjs";
 const read = (p) => readFileSync(p, "utf8");
@@ -32,9 +32,9 @@ for (const { i, id, pkg } of manifest) {
 const harness = await build({
   stdin: {
     contents: `
- import {discover} from '../../packages/browser/discover.mjs'
- import {engine} from '../../packages/parser/index.mjs'
- import {mergePage} from '../../packages/engine/rules.mjs'
+ import {discover} from '../../packages/browser/discover.mts'
+ import {engine} from '../../packages/parser/index.mts'
+ import {mergePage} from '../../packages/engine/rules.mts'
  globalThis.setup=async(wasm,db,signals,plans)=>{
  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
  const scan=await engine(bytes(wasm),bytes(db),signals)

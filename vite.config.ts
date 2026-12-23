@@ -9,7 +9,6 @@ export default defineConfig({
 			"labs/**",
 			"dist/**",
 			"**/dist/**",
-			"packages/fingerprints/data/**",
 			"tools/fingerprints/training/inputs/**",
 			"tests/example.html",
 		],
@@ -18,9 +17,11 @@ export default defineConfig({
 		overrides: [
 			{
 				files: [
-					"tools/evaluation/**/*.{mjs,mts}",
+					"tools/evaluation/**/*.mts",
+					"apps/cli/**/*.mts",
+					"tools/cli-output.mts",
 					"tools/catalog/reader.mts",
-					"tools/catalog/entry.mjs",
+					"tools/catalog/entry.mts",
 				],
 				rules: {
 					"no-console": "error",

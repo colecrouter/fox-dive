@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildSync } from "esbuild";
 import { JSDOM } from "jsdom";
-import { snapshot as snapshotPage } from "../../packages/testing/index.mjs";
+import { snapshot as snapshotPage } from "../../packages/testing/index.mts";
 import { plan } from "@fox-dive/technologies/generated";
 import { runtime } from "../extension/src/runtime.mjs";
 import { mergePage } from "../extension/src/rules.mjs";

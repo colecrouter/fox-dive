@@ -4,29 +4,39 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import { catalogReader, readJson } from "../catalog/reader.mts";
 import { EvaluationError, failure } from "./browser.mts";
-import { freeze, compare, matrix } from "./research.mjs";
-import { compile } from "../catalog/compile.mjs";
+import { freeze, compare, matrix } from "./research.mts";
+import { compile } from "../catalog/compile.mts";
 import { engine } from "@fox-dive/parser";
-import { digest, score, signature, summary } from "./score.mjs";
-type Input = {
+import { digest, score, signature, summary } from "./score.mts";
+export type Input = {
 	id: string;
 	pattern: string;
 	expected: boolean;
 	source: string;
 	html?: string;
 	js?: string;
-	bundle?: unknown;
+	bundle?: { entry: string; exports: string[] };
+	requests?: { name: string; initiatorType: string }[];
+	responseHeaders?: object;
+	serverTiming?: string[];
 };
 type Fixtures = { positive: unknown[]; negative: unknown[] };
 type Legacy = { id: string; source: string | string[]; positive: string[]; negative: string[] };
 type Options = { id: string; split: string; draft?: string };
-type Row = {
+export type Row = {
 	id: string;
 	pattern: string;
 	expected: boolean;
 	signature: string;
 	environment: string;
-	issue?: string;
+	issue?: string | null;
+	matched: boolean;
+	level: string | null;
+	documentSignals?: string[];
+	timingSignals?: string[];
+	responseHeaderSignals?: string[];
+	serverTimingSignals?: string[];
+	runtimeSignals?: string[];
 	signals: string[];
 	runtimeDiff?: { changes: { path: string[]; kind: string }[]; truncated: boolean };
 };
@@ -67,7 +77,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	});
 	const keep = (r: { id: string }) => ids.includes(r.id);
 	const inputs: Input[] = [];
-	const notes = new Map<string, object>();
+	const notes = new Map<string, import("./research.mts").Notes>();
 	if (split === "development") {
 		for (const key of ids) {
 			if (!catalog.entries.some((e) => e.id === key))
@@ -75,7 +85,8 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			const dir = draft ?? entryDir(key);
 			const fixtures = path.join(dir, "fixtures.json");
 			const research = path.join(dir, "research.json");
-			if (yield* fs.exists(research)) notes.set(key, yield* readJson<object>(research));
+			if (yield* fs.exists(research))
+				notes.set(key, yield* readJson<import("./research.mts").Notes>(research));
 			if (yield* fs.exists(fixtures)) {
 				const cases = yield* readJson<Fixtures>(fixtures);
 				for (const type of ["positive", "negative"] as const)
@@ -120,7 +131,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		);
 		yield* Effect.tryPromise({
 			try: async () => {
-				const { bundles, example } = await import("./bundles.mjs");
+				const { bundles, example } = await import("./bundles.mts");
 				if (split !== "development") inputs.push(...(await bundles(split, current)).filter(keep));
 				for (const input of inputs)
 					if (input.bundle)
@@ -135,7 +146,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		const read = (file: string) => path.join("dist", "development", file);
 		const wasm = yield* fs.readFile(read("engine.wasm"));
 		const db = yield* fs.readFile(read("catalog.bin"));
-		const signals = yield* readJson(read("signals.json"));
+		const signals = yield* readJson<string[]>(read("signals.json"));
 		assets = digest([wasm.toBase64(), db.toBase64(), signals]);
 		scan = yield* Effect.tryPromise({
 			try: () => engine(wasm, db, signals),
@@ -167,7 +178,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		{ live, save, prior }: { live: boolean; save?: string; prior?: string },
 	) {
 		return Effect.gen(function* () {
-			const baseline = prior ? yield* readJson(prior) : undefined;
+			const baseline = prior ? yield* readJson<ReturnType<typeof freeze>>(prior) : undefined;
 			const report = yield* Effect.try({
 				try: () => {
 					const rows = [...staticRows, ...rendered];
@@ -177,7 +188,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 						Object.fromEntries(
 							Object.entries(Object.groupBy(rows, (r) => r[field])).map(([k, v]) => [
 								k,
-								summary(v),
+								summary(v!),
 							]),
 						);
 					const report: Report = {
@@ -196,7 +207,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 								return [
 									key,
 									matrix(
-										catalog.entries.find((e) => e.id === key),
+										catalog.entries.find((e) => e.id === key)!,
 										rows.filter((r) => r.id === key),
 										notes.get(key) ?? {},
 									),
@@ -209,7 +220,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 						report.unrendered = ids.filter(
 							(id) => !rows.some((r) => r.id === id && r.environment === "chromium"),
 						);
-					return { ...report, comparison: prior ? compare(ids, baseline, rows) : undefined };
+					return { ...report, comparison: prior ? compare(ids, baseline!, rows) : undefined };
 				},
 				catch: failure("Reporting " + id),
 			});

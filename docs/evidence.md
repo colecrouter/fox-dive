@@ -1,6 +1,6 @@
 # Browser evidence
 
-The [collector](../packages/browser/discover.mjs) reads the main document once per scan. Its page output is a set of boolean signals keyed by the compiled checks. Missing signals can mean either no match or unavailable evidence. The [runtime probe](../packages/browser/runtime.mjs) runs separately in the page world and can fail independently.
+The [collector](../packages/browser/discover.mts) reads the main document once per scan. Its page output is a set of boolean signals keyed by the compiled checks. Missing signals can mean either no match or unavailable evidence. The [runtime probe](../packages/browser/runtime.mts) runs separately in the page world and can fail independently.
 
 Each source file contains an array of checks. The same array can live in a source directory as `rules.json`. A signal contributes once even if many elements match. Distinct keys can still describe the same underlying resource, so avoid pairing them as independent clues. See [page scoring](../catalog/README.md#page-scoring).
 
@@ -111,7 +111,7 @@ Keep the claim tied to its source. Bundled code establishes code presence. A mou
 
 The generated catalog exports `layers` and `functions` alongside `technologies`. These replace the previous category hierarchy. Consumers of `category` or `categories` should use the two arrays independently. Existing IDs stay stable. The former source field `product` is now `componentOf`. Product findings use the root's tags and retain component tags and signals in evidence.
 
-Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mjs) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, serverTiming covers navigation metric names, CSS covers property checks and stylesheet fingerprints and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
+Each technology's `observability.page` maps check keys to the channels that can supply them. The [shared classifier](../tools/catalog/taxonomy.mts) serves both compilation and evaluation. DOM includes inline text probes, resources covers document URLs, timing covers observed requests, serverTiming covers navigation metric names, CSS covers property checks and stylesheet fingerprints and runtime covers live bindings. JavaScript detection mechanisms appear under `observability.javascript`.
 
 Findings list matched keys in `signals`. A signal's channels describe possible collection paths. A single CDN signal can list resources and timing while contributing only once. The development evaluator records the individual paths separately. A finding inferred solely through an implication can have an empty signal list. Its reason identifies the source technology.
 
@@ -125,9 +125,9 @@ This channel exposes a narrow part of one response header. Arbitrary request and
 
 ## Local source map attribution
 
-The [CLI](../apps/cli/index.mjs) accepts explicitly supplied version 3 JSON maps up to 32 MiB per regular file. The [reader](../packages/engine/source-map.mjs) examines sources and sourceRoot, including embedded index sections up to eight levels deep. It uses the innermost node_modules directory and preserves npm scopes. Paths without an identifiable dependency boundary are skipped. Aliases, virtual modules and rewritten paths may be missing or misleading. The reader does not decode mappings, validate ownership or associate a map with a particular bundle.
+The [CLI](../apps/cli/index.mts) accepts explicitly supplied version 3 JSON maps up to 32 MiB per regular file. The [reader](../packages/engine/source-map.mts) examines sources and sourceRoot, including embedded index sections up to eight levels deep. It uses the innermost node_modules directory and preserves npm scopes. Paths without an identifiable dependency boundary are skipped. Aliases, virtual modules and rewritten paths may be missing or misleading. The reader does not decode mappings, validate ownership or associate a map with a particular bundle.
 
-The [shared package lookup](../packages/engine/packages.mjs) uses the existing technology.json package field. Production includes only supported entries. No detector needs map configuration. Multiple paths for the same package in one input contribute one observation. The CLI attaches these after scoring, so declarations cannot trigger implications, meet prerequisites or upgrade confidence. Product grouping preserves the component and its sourceMap input number. Script indexes remain separate.
+The [shared package lookup](../packages/engine/packages.mts) uses the existing technology.json package field. Production includes only supported entries. No detector needs map configuration. Multiple paths for the same package in one input contribute one observation. The CLI attaches these after scoring, so declarations cannot trigger implications, meet prerequisites or upgrade confidence. Product grouping preserves the component and its sourceMap input number. Script indexes remain separate.
 
 Reading a local JSON file parses the entire object in memory, including any embedded sourcesContent. The matcher ignores that field. No map contents, original paths or unknown package names are included in reports. External sections are rejected. No URL fetching, adjacent-file discovery or inline map decoding takes place.
 

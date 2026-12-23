@@ -17,11 +17,11 @@ Production CI runs vp run verify. The optional vp run labs command uses [researc
 
 The pilot counts Probable and Confirmed for recall. Its confirmed precision check uses the lower endpoint of a two-sided 95% Wilson interval. Related examples can violate independence. Thresholds, sample design and changes to a frozen corpus warrant separate review. Current evidence falls short of the 90% recall and 99% precision-evidence targets. Expansion remains paused.
 
-The [contribution trial](../labs/contribution/README.md) records the independent page and structural authoring exercises.
+The [contribution trial](research/contribution-trial.md) records the independent page and structural authoring exercises.
 
 ## Focused evaluation
 
-From the root use `vp install --frozen-lockfile` and `vp run build`. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/evaluation/index.mjs ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
+From the root use `vp install --frozen-lockfile` and `vp run build`. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/evaluation/index.mts ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
 
 Run `vp run evaluate --help` for the supported flags. Invalid invocations fail before collecting evidence. Unknown flags are rejected. Use `--watch` and `--values` only with `--runtime-diff`. A regression against `--compare` still writes the report and exits with status 1. With the direct Node command, diagnostics go to stderr and stdout remains available for the JSON report.
 
@@ -71,7 +71,7 @@ After the [local application setup](#comparing-development-cases), run from the 
 
 ```sh
 vp run evaluate sentry-browser --runtime-diff
-vp exec node tools/evaluation/index.mjs sentry-browser --runtime-diff --watch __SENTRY__ --json
+vp exec node tools/evaluation/index.mts sentry-browser --runtime-diff --watch __SENTRY__ --json
 ```
 
 This opt-in development mode implies `--render`. Each trusted recipe gets a fresh page. The first snapshot follows initial HTML and stylesheet setup, immediately before the application bundle. The second follows the optional click and ready selector. Inline setup in the initial HTML is already present at baseline. The CLI shows top-level changes. Each Chromium row in JSON has runtimeDiff.changes with path arrays, change kinds and types. Compare matching controls before promoting a path to a [runtime check](evidence.md#nested-runtime-checks).

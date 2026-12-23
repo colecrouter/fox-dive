@@ -1,13 +1,13 @@
 // From the repository root. Only run with reviewed local application recipes.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { compile } from "../../../tools/catalog/compile.mjs";
-import { loadCatalog } from "../../../tools/catalog/source.mjs";
+import { compile } from "../../../tools/catalog/compile.mts";
+import { loadCatalog } from "../../../tools/catalog/source.mts";
 import assert from "node:assert/strict";
 import { engine } from "@fox-dive/parser";
 import { inspect } from "@fox-dive/engine";
-import { prepare, render } from "../../../tools/evaluation/render.mjs";
-import { digest, summary } from "../../../tools/evaluation/score.mjs";
+import { prepare, render } from "../../../tools/evaluation/render.node.mts";
+import { digest, summary } from "../../../tools/evaluation/score.mts";
 const dir = fileURLToPath(new URL(".", import.meta.url));
 const ids = JSON.parse(readFileSync(dir + "ids.json"));
 const catalog = loadCatalog(process.env.FOX_CATALOG);

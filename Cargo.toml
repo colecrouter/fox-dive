@@ -1,6 +1,5 @@
 [workspace]
 members = ["crates/fingerprint"]
-exclude = ["labs/parser-bench"]
 resolver = "2"
 
 [profile.release]

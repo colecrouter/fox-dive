@@ -3,15 +3,17 @@
 	"version": "0.1.0",
 	"private": true,
 	"bin": {
-		"fox-dive": "./bin.mjs"
+		"fox-dive": "./bin.mts"
 	},
 	"type": "module",
 	"dependencies": {
+		"@effect/platform-node": "^4.2.2",
 		"@fox-dive/browser": "0.1.0",
 		"@fox-dive/engine": "0.1.0",
 		"@fox-dive/parser": "0.1.0",
 		"@fox-dive/technologies": "0.1.0",
 		"@fox-dive/testing": "0.1.0",
+		"effect": "^4.2.2",
 		"jsdom": "^31.3.0"
 	}
 }

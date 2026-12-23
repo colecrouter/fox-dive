@@ -1,5 +1,9 @@
 # Fox Dive research archive
-See the [contribution trial](contribution/README.md) and [pilot](pilot/README.md) for current catalog evaluation.
+For current catalogue work start with [evaluation](../docs/evaluation.md). These directories have different roles.
+
+- [Fingerprint inventory](fingerprint-inventory/README.md) supplies the production observation collector, tracing and regression tests.
+- [Pilot](pilot/README.md) and [workflow](workflow/README.md) supply fixtures, locked case sets and browser recipes. Keep blind inputs separate from authoring.
+- The historical replay suite below has its own dependencies. Its results describe the revisions tested. The [contribution trial](../docs/research/contribution-trial.md) and [parser comparison](https://github.com/colecrouter/fox-dive/tree/9f458bc23179ce0c6b6cfd4eeecdec02ceb57b91/labs/parser-bench) are archived separately.
 
 These experiments are outside the production npm and Cargo workspaces. Paths in historical notes such as "sandbox root" mean this directory. From the repository root, build production once and initialize the isolated environment.
 
@@ -11,7 +15,7 @@ npm ci --legacy-peer-deps
 node prepare.mjs
 ```
 
-The preparation step copies the current WASM and seeds missing experimental databases. It never promotes research outputs to production. The shared Rust source is in [crates/fingerprint](../crates/fingerprint). The parser comparison under parser-bench has a separate Cargo manifest.
+The preparation step copies the current WASM and seeds missing experimental databases. It never promotes research outputs to production. The shared Rust source is in [crates/fingerprint](../crates/fingerprint).
 
 - [Original corpus](#bundle-detection-lab), [scaling](scale/README.md), [ownership](ownership/README.md) and [parser experiments](pipeline/README.md)
 - [Catalog training](catalog/README.md), [public samples](frameworks/README.md) and [browser stress tests](tools/benchmark/README.md)

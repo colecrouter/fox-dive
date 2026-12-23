@@ -1,8 +1,8 @@
 // Recover the original base-key layout from the reviewed reference snapshot.
 import { readFileSync as read } from "node:fs";
-import { definitions, names, json } from "../../tools/fingerprints/source.mjs";
+import { definitions, names, json } from "../../tools/fingerprints/source.mts";
 export function baseline(development = false) {
-  const db = read("packages/fingerprints/data/catalog.bin");
+  const db = read("dist/reference/catalog.bin");
   if (development) return db;
   const supported = new Set(
     definitions

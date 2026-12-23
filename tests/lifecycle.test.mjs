@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync as read } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { definitions, names } from "../tools/fingerprints/source.mjs";
-import { loadCatalog } from "../tools/catalog/source.mjs";
+import { definitions, names } from "../tools/fingerprints/source.mts";
+import { loadCatalog } from "../tools/catalog/source.mts";
 import { technologies, version } from "../packages/technologies/dist/production.mjs";
 const { entries } = loadCatalog();
 test("application bundles and CLI use the production catalog", () => {

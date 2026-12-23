@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import { snapshot } from "@fox-dive/testing";
 import { inspect } from "@fox-dive/engine";
 import { mergePage } from "@fox-dive/engine/rules";
-import { compile } from "../tools/catalog/compile.mjs";
+import { compile } from "../tools/catalog/compile.mts";
 
 function matches(page, rules) {
 	const hits = [];

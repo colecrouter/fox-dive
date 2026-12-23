@@ -1,6 +1,6 @@
 import { readFileSync as read, writeFileSync as save } from "node:fs";
-import { engine } from "../../packages/parser/index.mjs";
-import { inspect } from "../../packages/engine/index.mjs";
+import { engine } from "../../packages/parser/index.mts";
+import { inspect } from "../../packages/engine/index.mts";
 import { cases } from "../pipeline/engines.mjs";
 import assert from "node:assert/strict";
 const json = (f) => JSON.parse(read(f));

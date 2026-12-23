@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
-import { extractTree } from "../../tools/fingerprints/training/extract.mjs";
+import { extractTree } from "../../tools/fingerprints/training/extract.mts";
 import { hashes } from "./inventory.mts";
 import type { Row } from "./module-plan.mts";
 const require = createRequire(resolve("tools/fingerprints/training/package.json"));

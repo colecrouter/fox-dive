@@ -4,7 +4,7 @@ import { readFileSync as read } from "node:fs";
 import { lookup } from "@fox-dive/fingerprints";
 import { engine } from "@fox-dive/parser";
 import { inspect } from "@fox-dive/engine";
-import { encode } from "../tools/fingerprints/grouped.mjs";
+import { encode } from "../tools/fingerprints/grouped.mts";
 import { hashes, wasm } from "../labs/fingerprint-inventory/inventory.mts";
 
 function record(votes, name = "redux") {

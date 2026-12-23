@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
-import { compile } from "../tools/catalog/compile.mjs";
-import { signature, score } from "../tools/evaluation/score.mjs";
+import { compile } from "../tools/catalog/compile.mts";
+import { signature, score } from "../tools/evaluation/score.mts";
 
 const check = {
 	key: "network",

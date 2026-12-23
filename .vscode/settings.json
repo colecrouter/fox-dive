@@ -2,5 +2,83 @@
 	"js/ts.experimental.useTsgo": true,
 	"js/ts.tsdk.path": "./node_modules/typescript/bin",
 	"js/ts.tsdk.promptToUseWorkspaceVersion": true,
-	"js/ts.tsdk.additionalLocations": ["./node_modules/typescript/bin"]
+	"js/ts.tsdk.additionalLocations": ["./node_modules/typescript/bin"],
+	"json.validate.enable": true,
+	"json.schemas": [
+		{
+			"fileMatch": ["/catalog/technologies/*/*/browser.json"],
+			"url": "./catalog/schemas/browser.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/javascript/compact.json"],
+			"url": "./catalog/schemas/compact.schema.json"
+		},
+		{
+			"fileMatch": [
+				"/catalog/technologies/*/*/css.json",
+				"/catalog/technologies/*/*/css/rules.json"
+			],
+			"url": "./catalog/schemas/css.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/detection.json"],
+			"url": "./catalog/schemas/detection.schema.json"
+		},
+		{
+			"fileMatch": [
+				"/catalog/technologies/*/*/dom.json",
+				"/catalog/technologies/*/*/dom/rules.json"
+			],
+			"url": "./catalog/schemas/dom.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/evaluation.json"],
+			"url": "./catalog/schemas/evaluation.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/fixtures.json"],
+			"url": "./catalog/schemas/fixtures.schema.json"
+		},
+		{
+			"fileMatch": [
+				"/catalog/technologies/*/*/network.json",
+				"/catalog/technologies/*/*/network/rules.json"
+			],
+			"url": "./catalog/schemas/network.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/javascript/references.json"],
+			"url": "./catalog/schemas/references.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/research.json"],
+			"url": "./catalog/schemas/research.schema.json"
+		},
+		{
+			"fileMatch": [
+				"/catalog/technologies/*/*/resources.json",
+				"/catalog/technologies/*/*/resources/rules.json"
+			],
+			"url": "./catalog/schemas/resources.schema.json"
+		},
+		{
+			"fileMatch": [
+				"/catalog/technologies/*/*/runtime.json",
+				"/catalog/technologies/*/*/runtime/rules.json"
+			],
+			"url": "./catalog/schemas/runtime.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/javascript/selection.json"],
+			"url": "./catalog/schemas/selection.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/javascript/signals.json"],
+			"url": "./catalog/schemas/signals.schema.json"
+		},
+		{
+			"fileMatch": ["/catalog/technologies/*/*/technology.json"],
+			"url": "./catalog/schemas/technology.schema.json"
+		}
+	]
 }

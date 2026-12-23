@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as catalog from "@fox-dive/technologies/generated";
-import { score } from "../tools/evaluation/score.mjs";
+import { score } from "../tools/evaluation/score.mts";
 
 // Ground truth is positive. These bodies contain no evidence after header suppression.
 const path = new URL("../labs/workflow/infrastructure/suppressed.json", import.meta.url);

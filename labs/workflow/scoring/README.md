@@ -14,14 +14,14 @@ The sections below describe the previous scoring model and the motivation for th
 
 ## Repetition
 
-- The [collector](../../../packages/browser/discover.mjs) emits a boolean per page key. A Svelte class occurring once or 100 times gives Review. Repeating a Shopify section or an Element Plus button 100 times still gives no finding.
+- The [collector](../../../packages/browser/discover.mts) emits a boolean per page key. A Svelte class occurring once or 100 times gives Review. Repeating a Shopify section or an Element Plus button 100 times still gives no finding.
 - For CSS, the collector deduplicates property names before checking minimums. Repeating one ring property 100 times failed the Tailwind check. Four distinct matching names produced a single signal worth two points. More names cannot raise its weight.
-- The [engine](../../../packages/engine/index.mjs) accumulates sets of distinct fingerprint hashes per entry across files. One hash repeated across 100 synthetic files failed. Two distinct base hashes met the ordinary threshold. A hash can belong to both base and expanded sets. Those thresholds are alternatives. Never add their counts together. Structural checks already collapse repeated matches. Keep the existing special runtime and wrapper requirements separate.
+- The [engine](../../../packages/engine/index.mts) accumulates sets of distinct fingerprint hashes per entry across files. One hash repeated across 100 synthetic files failed. Two distinct base hashes met the ordinary threshold. A hash can belong to both base and expanded sets. Those thresholds are alternatives. Never add their counts together. Structural checks already collapse repeated matches. Keep the existing special runtime and wrapper requirements separate.
 - 87 entries have fingerprint sources, including six with structural checks. Seven of the 87 also have page rules. The other 87 entries have page rules alone. A general bonus for matching both JavaScript analysis and page checks would therefore apply to very few entries.
 
 ## Where the same fact can count twice
 
-The [page scorer](../../../packages/engine/rules.mjs) sums distinct keys. A key identifies a rule, so different keys can still describe the same underlying fact.
+The [page scorer](../../../packages/engine/rules.mts) sums distinct keys. A key identifies a rule, so different keys can still describe the same underlying fact.
 
 | Controlled example | Current result | Interpretation |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ The inventory groups checks by operator, splitting host matches by path constrai
 - All 25 header checks are ordinary weight three. A shared default reproduces their current policy. The compiler already prohibits direct header confirmation.
 - The 110 DOM selectors span all four tiers. A selector matching a vendor declaration and one matching a shared styling class have the same operator. Selector length, nesting and frequency are poor substitutes for specificity.
 - Package assets split between 11 direct and nine ordinary weight-three checks. The six runtime globals cover all four tiers. Neither source guarantees a unique identity.
-- The [channel list](../../../tools/catalog/taxonomy.mjs) describes possible collection paths. An asset rule may be satisfied through markup or timing. Solid's bootstrap key accepts either a DOM probe or a runtime global. Counting listed channels would award evidence that may never have been collected.
+- The [channel list](../../../tools/catalog/taxonomy.mts) describes possible collection paths. An asset rule may be satisfied through markup or timing. Solid's bootstrap key accepts either a DOM probe or a runtime global. Counting listed channels would award evidence that may never have been collected.
 
 ## Design rationale
 

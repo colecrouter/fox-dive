@@ -4,10 +4,10 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import { catalogReader, readJson } from "../catalog/reader.mts";
 import { renderBatch, EvaluationError } from "./browser.mts";
-import { observe } from "./observe.mjs";
-import type { compile } from "../catalog/compile.mjs";
+import { observe } from "./observe.mts";
+import type { compile } from "../catalog/compile.mts";
 
-type Recipe = {
+export type Recipe = {
 	id: string;
 	pattern: string;
 	expected: boolean;
@@ -20,7 +20,7 @@ type Recipe = {
 	click?: string;
 	serverTiming?: string[];
 };
-type Diff = { watch: string[]; values: boolean };
+export type Diff = { watch: string[]; values: boolean };
 const origin = "https://fixture.invalid/";
 export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (recipe: Recipe) {
 	const fs = yield* FileSystem.FileSystem;
@@ -87,7 +87,8 @@ export const renderEffect = Effect.fn("evaluate.render")(function* (
 	for (const id of ids) {
 		const file = path.join(draft ?? entryDir(id), "browser.json");
 		if (yield* fs.exists(file)) {
-			for (const recipe of yield* checked("browser", file)) recipes.push({ ...recipe, id });
+			for (const recipe of (yield* checked("browser", file)) as Recipe[])
+				recipes.push({ ...recipe, id });
 		}
 	}
 	return yield* renderBatch(

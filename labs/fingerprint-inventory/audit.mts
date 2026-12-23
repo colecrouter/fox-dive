@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 import { engine } from "@fox-dive/parser";
 import { registerHooks } from "node:module";
 import { unpack } from "./scan.mts";
-import { definitions, names } from "../../tools/fingerprints/source.mjs";
-import { owner } from "../../tools/fingerprints/training/bundle.mjs";
+import { definitions, names } from "../../tools/fingerprints/source.mts";
+import { owner } from "../../tools/fingerprints/training/bundle.mts";
 import { digest, wasm, pack } from "./inventory.mts";
 import type { Row } from "./module-plan.mts";
 const [dir, quality = "labs/generated/quality"] = process.argv

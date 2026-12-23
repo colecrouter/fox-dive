@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
-import { compile } from "../tools/catalog/compile.mjs";
+import { compile } from "../tools/catalog/compile.mts";
 
 const empty = { selectors: {}, hosts: {}, paths: [] };
 const css = [{ key: "theme", customPropertyPrefix: "--fox-", minimum: 2 }];

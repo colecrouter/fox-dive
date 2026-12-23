@@ -1,6 +1,6 @@
 # Technology catalog
 
-An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, for example [sveltekit](technologies/s/sveltekit/). The [schemas](schemas/) define the accepted data. Source discovery happens in [source.mjs](../tools/catalog/source.mjs).
+An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, for example [sveltekit](technologies/s/sveltekit/). The [schemas](schemas/) define the accepted data. Source discovery happens in [source.mjs](../tools/catalog/source.mts).
 
 | Entry file | Meaning |
 | --- | --- |
@@ -79,7 +79,7 @@ Every key must belong to this entry and be supporting. Use at least two distinct
 
 Implementation entries report Observed. An optional `"review": true` retains unmatched supporting hints for diagnostic tools. The popup omits Review. Possible and Review cannot satisfy prerequisites or trigger implications. The CLI and evaluation retain their existing strong-match labels. The popup displays Probable as Likely and Confirmed match as Confirmed.
 
-Requires waits for strong findings, excludes suppresses conflicting candidates, and implies adds probable evidence for related entries. Existing bundle findings retain their file evidence. See the [scorer](../packages/engine/rules.mjs) and [evidence reference](../docs/evidence.md).
+Requires waits for strong findings, excludes suppresses conflicting candidates, and implies adds probable evidence for related entries. Existing bundle findings retain their file evidence. See the [scorer](../packages/engine/rules.mts) and [evidence reference](../docs/evidence.md).
 
 For checks, review and commands see [Contributing](../CONTRIBUTING.md).
 
@@ -91,7 +91,7 @@ Optional [research.json](schemas/research.schema.json) records per-channel decis
 
 ## Product names and component evidence
 
-The [product view](../packages/engine/products.mjs) groups findings after detection. Each entry defaults to its own product. A display label can expand an internal name such as Query to TanStack Query. The CLI retains raw findings for package-level analysis. The extension lists the individual findings directly, so a component alone never creates a parent row. Product evidence lists the original IDs, levels, reasons and script indexes.
+The [product view](../packages/engine/products.mts) groups findings after detection. Each entry defaults to its own product. A display label can expand an internal name such as Query to TanStack Query. The CLI retains raw findings for package-level analysis. The extension lists the individual findings directly, so a component alone never creates a parent row. Product evidence lists the original IDs, levels, reasons and script indexes.
 
 | Field in technology.json | Meaning | Example |
 | --- | --- | --- |
@@ -109,6 +109,12 @@ Only supported entries ship. A supported entry must retain supported scoring tar
 
 ## Popup icons
 
-After building the production catalogue, run `node tools/catalog/favicon.mjs bootstrap vue` to list candidate favicons from the specified official sites. Only this optional development command contacts those sites. It reads HTML without running scripts. Review the artwork and usage terms before copying an asset. Record its source and attribution in the entry's notes. Set `icon` to the local PNG or self-contained SVG filename. Use a reviewed static asset without scripts or external references. Prefer a compact vector or a roughly 40 px square raster for the 20 px display.
+After building the production catalogue, run `node tools/catalog/favicon.mts bootstrap vue` to list candidate favicons from the specified official sites. Only this optional development command contacts those sites. It reads HTML without running scripts. Review the artwork and usage terms before copying an asset. Record its source and attribution in the entry's notes. Set `icon` to the local PNG or self-contained SVG filename. Use a reviewed static asset without scripts or external references. Prefer a compact vector or a roughly 40 px square raster for the 20 px display.
 
 Both extension packages share the production catalogue. Each packages identical files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
+
+## Editor validation
+
+Open the repository root in VS Code with the built-in JSON language features enabled. [Workspace associations](../.vscode/settings.json) select the [local draft-07 schemas](schemas/) for each file under `catalog/technologies`. Both flat page rules and nested `rules.json` files are covered. Use completion inside an object to see allowed keys. Check the Problems panel for errors. Leave `$schema` out of the data itself, including arrays.
+
+Run `vp run validate` for the same schema checks in CI. The catalogue test verifies every data file matches exactly one association. The compiler also checks constraints that span files, including relationship targets, duplicate signals and fingerprint ownership. When adding a file format, update the schema, workspace mapping and both readers together.

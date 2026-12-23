@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { readFileSync as read, readdirSync } from "node:fs";
 import { engine } from "../native/engine.mjs";
 import { inspect } from "../extension/src/detect.mjs";
-import { snapshot as snapshotPage } from "../../packages/testing/index.mjs";
+import { snapshot as snapshotPage } from "../../packages/testing/index.mts";
 const scan = await engine(read("native/engine.wasm"), new Uint8Array(), []);
 function page(html) {
   const dom = new JSDOM(html, { url: "https://example.org/" });

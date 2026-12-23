@@ -4,9 +4,9 @@ import { JSDOM } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
 import { mergePage } from "@fox-dive/engine/rules";
 import { inspect } from "@fox-dive/engine";
-import { loadCatalog } from "../../../tools/catalog/source.mjs";
-import { supportedEntries } from "../../../tools/catalog/lifecycle.mjs";
-import { compile } from "../../../tools/catalog/compile.mjs";
+import { loadCatalog } from "../../../tools/catalog/source.mts";
+import { supportedEntries } from "../../../tools/catalog/lifecycle.mts";
+import { compile } from "../../../tools/catalog/compile.mts";
 
 const entries = supportedEntries(loadCatalog().entries);
 const { plan, rules } = compile(entries);

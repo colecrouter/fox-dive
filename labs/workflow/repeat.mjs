@@ -1,14 +1,14 @@
 // Compare a small second batch without promoting it into production.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { loadCatalog, loadEntry } from "../../tools/catalog/source.mjs";
-import { compile } from "../../tools/catalog/compile.mjs";
+import { loadCatalog, loadEntry } from "../../tools/catalog/source.mts";
+import { compile } from "../../tools/catalog/compile.mts";
 import {
   score,
   summary,
   digest,
   signature,
-} from "../../tools/evaluation/score.mjs";
+} from "../../tools/evaluation/score.mts";
 const dir = "labs/workflow/";
 const read = (p) => JSON.parse(readFileSync(dir + p));
 const { entries } = loadCatalog();

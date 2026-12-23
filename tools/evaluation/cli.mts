@@ -1,7 +1,8 @@
+import { presenter } from "../cli-output.mts";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { Argument, Command, Flag, CliOutput, CliError } from "effect/cli";
+import { Argument, Command, Flag, CliError } from "effect/cli";
 import { EvaluationError, chromiumLayer, failure } from "./browser.mts";
 import pkg from "../../package.json" with { type: "json" };
 
@@ -73,17 +74,6 @@ const command = Command.make(
 			Effect.mapError((cause) => new CliError.UserError({ cause, userMessage: cause.message })),
 		),
 ).pipe(Command.withDescription("Evaluate a technology or the trial cohort against local cases."));
-
-// Keep help text out of stdout on invalid JSON invocations.
-const presenter = CliOutput.layerPresenter({
-	present: (event) =>
-		event._tag === "InvalidInvocation"
-			? Effect.gen(function* () {
-					const formatter = yield* CliOutput.Formatter;
-					yield* Console.error(formatter.formatErrors(event.errors));
-				})
-			: CliOutput.defaultPresenter.present(event),
-});
 
 export const program = Command.run(command, { version: pkg.version }).pipe(
 	Effect.provide([chromiumLayer, presenter]),

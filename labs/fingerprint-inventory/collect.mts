@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { gzipSync } from "node:zlib";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
-import { es, code } from "../../tools/fingerprints/training/bundle.mjs";
-import { extractTree } from "../../tools/fingerprints/training/extract.mjs";
+import { es, code } from "../../tools/fingerprints/training/bundle.mts";
+import { extractTree } from "../../tools/fingerprints/training/extract.mts";
 import {
   digest,
   file,

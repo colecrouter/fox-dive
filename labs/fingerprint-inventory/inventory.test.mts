@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { gzipSync } from "node:zlib";
-import { engine } from "../../packages/parser/index.mjs";
+import { engine } from "../../packages/parser/index.mts";
 import { scanner } from "./scan.mts";
 import { pack, compile, explain, hashes, ids, load, plan, selections, wasm } from "./inventory.mts";
 

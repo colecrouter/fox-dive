@@ -26,6 +26,10 @@ Both release variants retain the same permission contract. [Popup checks](../tes
 
 The automated checks do not establish complete accessibility or test the browser’s native permission dialog.
 
+## Engineering maintenance after 6.9
+
+The workspace tools, shared packages and scan CLI use strict TypeScript. The CLI uses Effect platform services. Editor and CI validation share [catalogue schemas](../catalog/README.md#editor-validation). Fingerprint packs are generated from reviewed inputs and checked against [digests](../tools/fingerprints/review.json).
+
 ## 7 — Real-world validation (next)
 
 1. Sample repositories with linked public deployments. Record the deployed revision where verifiable, sampling method and uncertainty. Separate development and blind cases.

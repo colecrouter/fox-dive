@@ -21,11 +21,11 @@ The [build](tools/build.mts) compiles and validates detector declarations, build
 | `dist/extension-compact/` | Same page detectors with a smaller JS index |
 | `dist/fox-dive-100.zip`, `dist/fox-dive.zip` | Expanded and compact extension archives |
 | `dist/playground/index.html` | Open locally to inspect inert HTML |
-| `dist/cli/index.mjs` | Node CLI, with the sibling assets folder and installed jsdom dependency |
+| `dist/cli/index.mjs` | Node CLI, with the sibling assets folder and installed workspace dependencies (Effect, its Node platform and jsdom) |
 | `dist/assets/` | Compiled WASM and versioned fingerprint inputs |
 | `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
-The CLI accepts one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
+The Effect CLI accepts at most one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 
 ### Optional document response headers
@@ -67,7 +67,7 @@ On Linux a fresh CI machine may need Playwright's `--with-deps` option. Verifica
 
 ## Research boundary
 
-The [labs](labs/README.md) have a separate npm lockfile and generated data. Experiments operate on private copies. Validation repacks human-readable reference data and compares it against the snapshots under [packages/fingerprints/data](packages/fingerprints/data). Promote fingerprint changes explicitly with their input inventory and regression evidence. The inventory records direct reference inputs and does not replace a third-party license audit before publishing.
+The [labs](labs/README.md) have a separate npm lockfile and generated data. Experiments operate on private copies. Validation repacks human-readable reference data and verifies it against the [reviewed SHA-256 checksums](tools/fingerprints/review.json). Promote fingerprint changes explicitly with their input inventory and regression evidence. The inventory records direct reference inputs and does not replace a third-party license audit before publishing.
 
 
 ## TypeScript and editor setup
@@ -78,6 +78,8 @@ Run `vp run dev` from the repository root for [extension development](apps/exten
 
 The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. Use `vp run lint` to run rsvelte’s `svelte/valid-compile` rule, which treats compiler diagnostics as errors. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
 
-New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. Existing JavaScript stays available during incremental migration. Research labs keep their own dependency trees.
+New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. The isolated fingerprint trainer has its own strict project. After [installing training dependencies](docs/fingerprints.md#retrain-the-full-index), run `vp exec tsrs --noEmit -p tools/fingerprints/training`. CI checks it separately so ordinary builds need no reference packages. Research labs keep their own dependency trees.
+
+Open the repository root in VS Code for [catalogue JSON validation](catalog/README.md#editor-validation). The workspace maps filenames to local schemas. No per-file schema fields or editor extensions are required.
 
 The root prepare script applies the Effect language service to workspace TypeScript for editors and to TSRS for command-line checks. In VS Code select the workspace TypeScript 7 version when prompted. Check `vp exec tsrs --version` and `vp exec tsc --version` for the Effect build suffix. Update the compiler and [Effect tooling](https://github.com/Effect-TS/tsgo) together. Keep the Oxlint and Oxfmt overrides until both Vite+ commands pass on Linux without AVX2.

@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { engine } from "../native/engine.mjs";
-import { snapshot as snapshotPage } from "../../packages/testing/index.mjs";
+import { snapshot as snapshotPage } from "../../packages/testing/index.mts";
 import { inspect } from "../extension/src/detect.mjs";
 const scan = await engine(
   read("native/engine.wasm"),

@@ -23,6 +23,7 @@ jobs:
           for tree in training training/current training/inputs; do
             npm ci --prefix "tools/fingerprints/$tree" --ignore-scripts --legacy-peer-deps --no-audit --no-fund
           done
+          vp exec tsrs --noEmit -p tools/fingerprints/training
           vp run fingerprints collect --check
       - uses: actions/upload-artifact@v4
         with:

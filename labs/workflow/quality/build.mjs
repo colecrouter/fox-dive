@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { minify } from "@swc/core";
 import { rolldown } from "rolldown";
-import { code, es, define, owner } from "../../../tools/fingerprints/training/bundle.mjs";
+import { code, es, define, owner } from "../../../tools/fingerprints/training/bundle.mts";
 const out = "labs/generated/quality";
 mkdirSync(out, { recursive: true });
 const rows = [];

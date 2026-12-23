@@ -19,13 +19,13 @@ for (const id of readdirSync("labs/workflow/pre-cdn")) {
   cpSync("labs/workflow/pre-cdn/" + id, dir, { recursive: true });
 }
 import assert from "node:assert/strict";
-import { summary } from "../../tools/evaluation/score.mjs";
+import { summary } from "../../tools/evaluation/score.mts";
 const json = (p) => JSON.parse(readFileSync(p));
 const run = (split) =>
   JSON.parse(
     execFileSync(
       process.execPath,
-      ["tools/evaluation/index.mjs", "trial", "--split", split, "--json"],
+      ["tools/evaluation/index.mts", "trial", "--split", split, "--json"],
       { encoding: "utf8", env: { ...process.env, FOX_CATALOG: snapshot } },
     ),
   );

@@ -10,7 +10,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import { catalogReader } from "../tools/catalog/reader.mts";
-import { loadCatalog } from "../tools/catalog/source.mjs";
+import { loadCatalog } from "../tools/catalog/source.mts";
 import { BrowserLauncher, renderBatch } from "../tools/evaluation/browser.mts";
 import { prepareEvaluation, printSummary } from "../tools/evaluation/report.mts";
 import { prepareRecipe } from "../tools/evaluation/render.mts";
@@ -88,7 +88,7 @@ test("identical browser inputs still fail the run", async () => {
 function cli(root, ...flags) {
 	const result = spawnSync(
 		process.execPath,
-		["tools/evaluation/index.mjs", "demo", "--json", ...flags],
+		["tools/evaluation/index.mts", "demo", "--json", ...flags],
 		{
 			encoding: "utf8",
 			env: { ...process.env, FOX_CATALOG: root },

@@ -1,10 +1,10 @@
-import { loadCatalog, entryDir } from "../../tools/catalog/source.mjs";
+import { loadCatalog, entryDir } from "../../tools/catalog/source.mts";
 import { version } from "@fox-dive/technologies/generated";
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { snapshot } from "@fox-dive/testing";
-import { compile } from "../../tools/catalog/compile.mjs";
+import { compile } from "../../tools/catalog/compile.mts";
 import { mergePage } from "@fox-dive/engine/rules";
 import assert from "node:assert/strict";
 const read = (p) => readFileSync(p, "utf8"),

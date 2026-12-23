@@ -28,7 +28,7 @@ The 174 supported entries split into 74 main results, 97 libraries and 3 documen
 
 ## Grouping review
 
-The [current grouping function](../packages/engine/products.mjs) rolls components into their parent and takes the strongest level. It retains individual evidence. **Show each independently identified entry with its own confidence.** Merge repeat evidence for the same identity only. Do not generate an extra parent row from a component. Explicit implication rules are a separate decision.
+The [current grouping function](../packages/engine/products.mts) rolls components into their parent and takes the strongest level. It retains individual evidence. **Show each independently identified entry with its own confidence.** Merge repeat evidence for the same identity only. Do not generate an extra parent row from a component. Explicit implication rules are a separate decision.
 
 | Current parent | Entries folded into it | Popup display |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The [current grouping function](../packages/engine/products.mjs) rolls component
 | Preact Signals | @preact/signals | Distinguish the Preact adapter from @preact/signals-core. |
 | TanStack Query | @tanstack/react-query | Distinguish the React adapter from @tanstack/query-core. |
 
-There are 17 component edges, 16 in production. Separating them recovers 16 individually addressable identities across the production catalogue. Keep relationship data for reference. The [worker](../apps/extension/worker.mjs) returns individual findings to the [popup](../apps/extension/results.mjs). The [CLI](../apps/cli/index.mjs) and [playground](../apps/playground/index.mjs) retain the product summary. Preserve the [earlier product benchmark](../labs/workflow/quality/README.md) separately from package counts.
+There are 17 component edges, 16 in production. Separating them recovers 16 individually addressable identities across the production catalogue. Keep relationship data for reference. The [worker](../apps/extension/worker.mjs) returns individual findings to the [popup](../apps/extension/results.mjs). The [CLI](../apps/cli/index.mts) and [playground](../apps/playground/index.mjs) retain the product summary. Preserve the [earlier product benchmark](../labs/workflow/quality/README.md) separately from package counts.
 
 Two further runtime mappings need care. Bugsnag maps @bugsnag/browser and Motion maps motion-dom, framer-motion and motion-utils. These lack separate catalogue identities. Preserve the observed names and levels without creating package detections from a parent match. Review runtime confidence separately. Descriptions remain optional.
 

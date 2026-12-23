@@ -1,4 +1,4 @@
-import { engine } from "../../packages/parser/index.mjs";
+import { engine } from "../../packages/parser/index.mts";
 import { wasm } from "./inventory.mts";
 import assert from "node:assert/strict";
 

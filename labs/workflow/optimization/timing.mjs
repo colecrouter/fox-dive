@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { discover } from "@fox-dive/browser/discover";
 import { mergePage } from "@fox-dive/engine/rules";
-import { entryDir } from "../../../tools/catalog/source.mjs";
+import { entryDir } from "../../../tools/catalog/source.mts";
 import { plan, rules, technologies } from "../../../packages/technologies/dist/production.mjs";
 const browser = await chromium.launch();
 try {

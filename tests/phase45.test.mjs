@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
-import { compile } from "../tools/catalog/compile.mjs";
+import { compile } from "../tools/catalog/compile.mts";
 import { snapshot } from "@fox-dive/testing";
 import { JSDOM } from "jsdom";
 const make = (checks) =>

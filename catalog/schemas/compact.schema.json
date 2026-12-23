@@ -1,0 +1,31 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"required": ["name", "both", "base", "expanded"],
+	"additionalProperties": false,
+	"definitions": {
+		"tier": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[a-f0-9]{24}$"
+			},
+			"uniqueItems": true
+		}
+	},
+	"properties": {
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"both": {
+			"$ref": "#/definitions/tier"
+		},
+		"base": {
+			"$ref": "#/definitions/tier"
+		},
+		"expanded": {
+			"$ref": "#/definitions/tier"
+		}
+	}
+}

@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 	execFileSync(cmd, args, { stdio: "inherit", ...options });
 const dev = process.argv.includes("--dev");
-if (dev) run("node", ["tools/catalog/build.mjs"]);
+if (dev) run("node", ["tools/catalog/build.mts"]);
 else run("vp", ["run", "validate"]);
 const target = "wasm32-unknown-unknown";
 const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
@@ -28,13 +28,13 @@ mkdirSync(assets, { recursive: true });
 mkdirSync(development, { recursive: true });
 const wasm = join(target_directory, target, "release/fingerprint.wasm");
 copyFileSync(wasm, development + "/engine.wasm");
-run("node", ["tools/fingerprints/index.mjs", "development", development]);
+run("node", ["tools/fingerprints/index.mts", "development", development]);
 const { technologies: full } = await import("@fox-dive/technologies/generated");
 if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id)))
 	run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") } });
 copyFileSync(wasm, assets + "/engine.wasm");
-run("node", ["tools/fingerprints/index.mjs", "production", assets]);
-await import("./catalog/provenance.mjs");
+run("node", ["tools/fingerprints/index.mts", "production", assets]);
+await import("./catalog/provenance.mts");
 
 const cwd = "apps/extension";
 if (dev) {
@@ -61,8 +61,8 @@ async function bundle(entry: string, format: "es" | "iife" = "es") {
 			write: false,
 			target: cli ? "node24" : "chrome120",
 			minify: false,
-			lib: { entry: "apps/" + entry + ".mjs", formats: [format], name: "FoxDive" },
-			rolldownOptions: { external: cli ? ["jsdom", /^node:/] : [] },
+			lib: { entry: "apps/" + entry + (cli ? ".mts" : ".mjs"), formats: [format], name: "FoxDive" },
+			rolldownOptions: { external: cli ? ["jsdom", /^node:/, /^effect\//, /^@effect\//] : [] },
 		},
 	});
 	const bundles = [result].flat();

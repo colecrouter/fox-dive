@@ -70,12 +70,12 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 - [ ] Review `references.json`, refresh changed dependencies or aliases with `vp run fingerprints lock`, and inspect the lock diff. [Retrain](docs/fingerprints.md#retrain-the-full-index) after input or export changes. Review the full candidate diff for displaced matches, shared runtimes and family attribution.
 - [ ] Explain which usage paths the selection covers. Test a different export, a small tree-shaken bundle and a near neighbor where possible. A key missing from the shipped index may already have conflicting owners. A key unseen in one test corpus may still matter to another API.
 - [ ] [Refresh source observations](docs/fingerprints.md#refresh-observations) after recipe changes. Inspect grouped votes with `vp run fingerprints sources ID` and document module aliases or exclusions.
-- [ ] Promote only reviewed text and regenerate the snapshots from that selection. Rebuild before evaluating the changed index.
+- [ ] Promote only reviewed text. Compare against the previous reference directory before running `vp run fingerprints review` to refresh [checksums](tools/fingerprints/review.json). Rebuild before evaluating the changed index.
 
 ### 5. Compare and submit
 
 - [ ] Run `vp run catalog ID` or `vp run catalog /tmp/ID` for a draft. Append an HTML path in a separate run to explain page findings. HTML inspection skips the fixture suite and cannot observe live globals, request history or executed scripts.
-- [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/evaluation/index.mjs ID --json` for individual reasons.
+- [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/evaluation/index.mts ID --json` for individual reasons.
 - [ ] Run `vp run validate` for the installed catalog and `vp run verify` for production integration. In parallel trials the coordinator runs full checks after merging. Report results, unsupported cases and remaining risks. Keep holdout inputs, labels and scoring thresholds separate from authoring.
 
 ## Who verifies what?

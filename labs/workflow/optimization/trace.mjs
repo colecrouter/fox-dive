@@ -8,7 +8,7 @@ import { parse } from "acorn";
 import { TraceMap, originalPositionFor } from "@jridgewell/trace-mapping";
 import { extractTree } from "../../lab/extract.mjs";
 import { engine } from "@fox-dive/parser";
-import { loadCatalog } from "../../../tools/catalog/source.mjs";
+import { loadCatalog } from "../../../tools/catalog/source.mts";
 const json = (file) => JSON.parse(read(file));
 const base = "dist/development/";
 const scan = await engine(

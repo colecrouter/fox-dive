@@ -17,8 +17,10 @@
 				"name": "@effect/language-service",
 				"overrides": [
 					{
-						"include": ["tools/evaluation/cli.mts"],
-						"options": { "allowedUnstableApis": ["effect/cli"] }
+						"include": ["tools/evaluation/cli.mts", "tools/cli-output.mts"],
+						"options": {
+							"allowedUnstableApis": ["effect/cli"]
+						}
 					},
 					{
 						"include": [
@@ -26,7 +28,25 @@
 							"tools/evaluation/report.mts",
 							"tools/evaluation/render.mts"
 						],
-						"options": { "allowedUnstableApis": ["effect/FileSystem", "effect/Path"] }
+						"options": {
+							"allowedUnstableApis": ["effect/FileSystem", "effect/Path"]
+						}
+					},
+					{
+						"include": [
+							"apps/cli/index.mts",
+							"tools/evaluation/index.mts",
+							"tools/evaluation/render.node.mts"
+						],
+						"options": {
+							"allowedUnstableApis": [
+								"@effect/platform-node/NodeRuntime",
+								"@effect/platform-node/NodeServices",
+								"effect/cli",
+								"effect/FileSystem",
+								"effect/Path"
+							]
+						}
 					}
 				]
 			}
@@ -44,5 +64,10 @@
 		"tools/**/*.ts",
 		"tests/**/*.ts"
 	],
-	"exclude": ["apps/extension/.wxt", "**/dist/**", "**/node_modules/**"]
+	"exclude": [
+		"apps/extension/.wxt",
+		"tools/fingerprints/training",
+		"**/dist/**",
+		"**/node_modules/**"
+	]
 }

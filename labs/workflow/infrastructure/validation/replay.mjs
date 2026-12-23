@@ -7,8 +7,8 @@ import { discover } from "@fox-dive/browser/discover";
 import { responseFields, responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
 import { mergePage } from "@fox-dive/engine/rules";
 import * as production from "../../../../packages/technologies/dist/production.mjs";
-import { entryDir } from "../../../../tools/catalog/source.mjs";
-import { score, signature, summary } from "../../../../tools/evaluation/score.mjs";
+import { entryDir } from "../../../../tools/catalog/source.mts";
+import { score, signature, summary } from "../../../../tools/evaluation/score.mts";
 
 const local = (name) => new URL(name, import.meta.url);
 const read = (file) => JSON.parse(readFileSync(file));

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
-import { extractTree } from "../../tools/fingerprints/training/extract.mjs";
+import { extractTree } from "../../tools/fingerprints/training/extract.mts";
 const { parse } = createRequire(resolve("tools/fingerprints/training/package.json"))("acorn");
 
 const all = ids.map((id) => load(id));

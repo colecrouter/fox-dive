@@ -1,1 +1,1 @@
-export { engine } from "../../packages/parser/index.mjs";
+export { engine } from "../../packages/parser/index.mts";

@@ -22,7 +22,7 @@ Each export is exercised in a separate bundle for collision checks. Adding `"fro
 
 - Some entries have a `compact.json` with an independent, older selection of hashes grouped into both, base and expanded tiers. [Solid](../catalog/technologies/s/solid/javascript/) also includes the separate shared signals index.
 - [Snapshot settings](../tools/fingerprints/snapshot.json) retain the original binary ordering and list shared background examples. New entries are discovered by filename and appended automatically. The order arrays exist only for byte compatibility.
-- [Published assets](../packages/fingerprints/data/) are the ungrouped review baseline. The full production and development builds compile grouped records offline from reviewed keys and observations. Their inventory covers direct reference inputs. It does not guarantee licensing or attribute every individual fingerprint to an exact release.
+- The [review file](../tools/fingerprints/review.json) records the SHA-256 digests of the ungrouped catalogue, compact index, signals and input provenance. The [runtime package](../packages/fingerprints/) contains only the reader and its manifest. The full production and development builds compile grouped records offline from reviewed keys and observations. Their inventory covers direct reference inputs. It does not guarantee licensing or attribute every individual fingerprint to an exact release.
 
 ## Inspect and reproduce
 
@@ -38,7 +38,7 @@ vp run fingerprints generate dist/repacked
 vp run fingerprints diff dist/repacked
 ```
 
-`inspect` reports manifest data and group sizes and digests. `explain` looks up the supplied key across indexes. `generate` packs the reviewed catalog data offline. `verify` checks package identity and lock values for training dependencies and compares all four resulting files with the committed assets byte for byte. `diff` compares the working catalog to another directory, printing changed file digests and per-record addition and removal counts. Its direction is working catalog to comparison directory. Differences are informational. Verification returns a failure status on drift.
+`inspect` reports manifest data and group sizes and digests. `explain` looks up the supplied key across indexes. `generate` packs the reviewed catalog data offline. `verify` checks package identity and lock values for training dependencies and checks the four generated files against their reviewed digests before writing them to the ignored `dist/reference/` directory. Historical replays use these ungrouped bytes. The extension uses `dist/assets/` and evaluation uses `dist/development/`. `diff` compares the working catalog to another directory, printing changed file digests and per-record addition and removal counts. Its direction is working catalog to comparison directory. Differences are informational. Verification returns a failure status on drift.
 
 ## Versions and ownership
 
@@ -81,7 +81,7 @@ Build the current production WASM before changing the catalog. Add the pinned np
 
 After editing a dependency or alias, run `vp run fingerprints lock` and review changed locks. The command works offline from the current, older and inputs npm lockfiles in [training](../tools/fingerprints/training/). It updates only changed references.lock files. The older tree records historical evaluation versions and requires no installation. The npm lockfiles pin transitive dependencies. The per-entry locks identify relevant direct inputs. Changes to exports alone require retraining even if the locks stay identical. Verification checks snapshots against the reviewed text and locks, without re-running training.
 
-While a candidate differs from the snapshot, the regular build intentionally fails validation. Reuse the previously built WASM to train, then review the text and packed diff before replacing the four snapshots under packages/fingerprints/data. Run vp run verify after promotion.
+While a candidate differs from the snapshot, the regular build intentionally fails validation. Keep the last successful `dist/reference/` or run `vp run fingerprints generate /tmp/fox-before` on the base revision before editing. Reuse the previously built WASM to train. Inspect the text and run `vp run fingerprints diff dist/reference` (or supply the saved directory) to see changes against the previous bytes. After approval run `vp run fingerprints review` to update the four digests and regenerate the local baseline. Commit the text, changed observations, locks and review file together. Run `vp run verify` before submission. Never commit generated packs.
 
 ## Retrain the full index
 
@@ -106,7 +106,7 @@ A contribution that changes reference releases affects the shared ownership calc
 
 ## Packed format and limits
 
-Each record starts with a NUL-terminated UTF-8 name. Three consecutive tiers follow in both, base, expanded order. Every tier starts with a little-endian unsigned 32-bit header. The low 30 bits count 12-byte keys. The top two bits specify the group ID width in bytes. Zero preserves the previous layout. Only base tiers may use one or two bytes. Group IDs follow the entire key array in key order, little endian, and are local to the record. Up to 256 groups use one byte. Larger sets use two bytes up to 65,536 groups. The parser and engine count each group once across chunks and files while retaining the matched raw key for diagnostics. The [runtime reader](../packages/fingerprints/index.mjs) indexes the first four bytes and compares all twelve before emitting votes. A both-tier key counts once toward each threshold. The full catalog currently uses base keys.
+Each record starts with a NUL-terminated UTF-8 name. Three consecutive tiers follow in both, base, expanded order. Every tier starts with a little-endian unsigned 32-bit header. The low 30 bits count 12-byte keys. The top two bits specify the group ID width in bytes. Zero preserves the previous layout. Only base tiers may use one or two bytes. Group IDs follow the entire key array in key order, little endian, and are local to the record. Up to 256 groups use one byte. Larger sets use two bytes up to 65,536 groups. The parser and engine count each group once across chunks and files while retaining the matched raw key for diagnostics. The [runtime reader](../packages/fingerprints/index.mts) indexes the first four bytes and compares all twelve before emitting votes. A both-tier key counts once toward each threshold. The full catalog currently uses base keys.
 
 Source maps can attribute inlined dependencies incorrectly. Similar implementations can share code. Successful regeneration proves reproducibility for those inputs, without establishing package authorship, execution, recall on other releases or general precision.
 

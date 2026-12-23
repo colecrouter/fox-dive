@@ -33,7 +33,7 @@ export function context(target: Target) {
       .concat(
         join(root, "module-collect.mts"),
         join(root, "trace.mts"),
-        ...["bundle.mjs", "extract.mjs", "package-lock.json"].map(
+        ...["bundle.mts", "extract.mts", "package-lock.json"].map(
           (f) => "tools/fingerprints/training/" + f,
         ),
       );

@@ -1,6 +1,6 @@
 # Page evidence in Fox Dive
 
-Both builds use [the same rules](../../packages/engine/rules.mjs). The 100-package benchmark measures the JavaScript layer separately. Adding a page rule does not change the benchmark denominator.
+Both builds use [the same rules](../../packages/engine/rules.mts). The 100-package benchmark measures the JavaScript layer separately. Adding a page rule does not change the benchmark denominator.
 
 ## Authoring a check
 

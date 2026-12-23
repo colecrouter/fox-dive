@@ -6,8 +6,8 @@ import { mkdtempSync, copyFileSync, readFileSync as read, rmSync } from "node:fs
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
-import { engine } from "../../packages/parser/index.mjs";
-import { es, code } from "../../tools/fingerprints/training/bundle.mjs";
+import { engine } from "../../packages/parser/index.mts";
+import { es, code } from "../../tools/fingerprints/training/bundle.mts";
 import { ids, load, plan, pack, root, wasm, hashes } from "./inventory.mts";
 import { scanner } from "./scan.mts";
 const require = createRequire(resolve("tools/fingerprints/training/package.json"));

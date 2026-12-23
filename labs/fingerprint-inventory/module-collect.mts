@@ -5,7 +5,7 @@ import { copyFileSync, mkdtempSync, readFileSync as read, rmSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { es, code } from "../../tools/fingerprints/training/bundle.mjs";
+import { es, code } from "../../tools/fingerprints/training/bundle.mts";
 import { trace, functions } from "./trace.mts";
 import { digest } from "./inventory.mts";
 import { context, type Build } from "./module-plan.mts";

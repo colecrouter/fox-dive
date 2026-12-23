@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { score, summary, signature } from "../tools/evaluation/score.mjs";
-import { compile } from "../tools/catalog/compile.mjs";
+import { score, summary, signature } from "../tools/evaluation/score.mts";
+import { compile } from "../tools/catalog/compile.mts";
 const config = compile([
 	{
 		id: "example",
@@ -65,7 +65,7 @@ test("catalog evaluation examples preserve labeled page behavior", () => {
 	}
 });
 
-import { matrix, freeze, compare } from "../tools/evaluation/research.mjs";
+import { matrix, freeze, compare } from "../tools/evaluation/research.mts";
 test("a firing check can overlap controls without a target match", () => {
 	const a = score(row, config),
 		b = score({ ...row, requests, expected: false }, config);

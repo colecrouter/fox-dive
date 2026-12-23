@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { products } from "@fox-dive/engine";
-import { compile } from "../tools/catalog/compile.mjs";
+import { compile } from "../tools/catalog/compile.mts";
 const hit = (id, name, level = "Confirmed match", file = 0) => ({
 	id,
 	name,

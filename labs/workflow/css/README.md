@@ -1,6 +1,6 @@
 # Phase 5.9 — CSS fingerprints
 
-The [collector](../../../packages/browser/discover.mjs) matches exact selector, property and value triples from readable CSS rules. A stylesheet can identify a theme even on an empty page. No active component, package ownership or exact version is inferred. Detection needs no new permission, stylesheet request or third-party service.
+The [collector](../../../packages/browser/discover.mts) matches exact selector, property and value triples from readable CSS rules. A stylesheet can identify a theme even on an empty page. No active component, package ownership or exact version is inferred. Detection needs no new permission, stylesheet request or third-party service.
 
 ## Selecting patterns
 

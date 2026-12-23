@@ -1,0 +1,59 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"include": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[^#\\s][^#]*$"
+			},
+			"minItems": 1,
+			"uniqueItems": true
+		},
+		"aliases": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[^#\\s][^#]*$"
+			},
+			"additionalProperties": {
+				"type": "string",
+				"pattern": "^[^#\\s][^#]*$"
+			}
+		},
+		"exclude": {
+			"type": "object",
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
+			},
+			"additionalProperties": {
+				"type": "string",
+				"pattern": "\\S"
+			}
+		},
+		"recover": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
+			},
+			"uniqueItems": true
+		},
+		"shared": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
+			},
+			"minItems": 2,
+			"uniqueItems": true
+		},
+		"commonjs": {
+			"type": "string",
+			"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
+		}
+	}
+}

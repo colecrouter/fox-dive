@@ -50,7 +50,7 @@ export function stamp(id: Id) {
     join(root, "collect.mts"),
     join(root, id, "package.json"),
     join(root, id, "package-lock.json"),
-    ...["bundle.mjs", "extract.mjs", "package-lock.json"].map(
+    ...["bundle.mts", "extract.mts", "package-lock.json"].map(
       (f) => "tools/fingerprints/training/" + f,
     ),
   ];

@@ -1,1 +1,1 @@
-export * from "../../../packages/browser/runtime.mjs";
+export * from "../../../packages/browser/runtime.mts";

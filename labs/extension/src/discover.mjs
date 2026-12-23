@@ -1,1 +1,1 @@
-export * from "../../../packages/browser/discover.mjs";
+export * from "../../../packages/browser/discover.mts";

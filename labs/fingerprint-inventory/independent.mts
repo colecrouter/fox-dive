@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, readFileSync as read, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { engine } from "../../packages/parser/index.mjs";
+import { engine } from "../../packages/parser/index.mts";
 import { context } from "./module-plan.mts";
 import { digest, pack, root, wasm } from "./inventory.mts";
 import { scanner } from "./scan.mts";

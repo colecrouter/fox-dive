@@ -4,9 +4,9 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		"./headers": "./headers.mjs",
-		"./discover": "./discover.mjs",
-		"./runtime": "./runtime.mjs"
+		"./headers": "./headers.mts",
+		"./discover": "./discover.mts",
+		"./runtime": "./runtime.mts"
 	},
 	"dependencies": {}
 }

@@ -1,7 +1,7 @@
-import { compile } from "../../../tools/catalog/compile.mjs";
-import { mergePage } from "../../../packages/engine/rules.mjs";
-import { engine } from "../../../packages/parser/index.mjs";
-import { snapshot } from "../../../packages/testing/index.mjs";
+import { compile } from "../../../tools/catalog/compile.mts";
+import { mergePage } from "../../../packages/engine/rules.mts";
+import { engine } from "../../../packages/parser/index.mts";
+import { snapshot } from "../../../packages/testing/index.mts";
 import { JSDOM } from "jsdom";
 import { readFileSync as read, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";

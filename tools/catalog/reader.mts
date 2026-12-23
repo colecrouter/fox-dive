@@ -3,7 +3,7 @@ import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import { assemble, decodeEntry, sources, validator } from "./entry.mjs";
+import { assemble, decodeEntry, sources, validator } from "./entry.mts";
 
 class CatalogError extends Data.TaggedError("CatalogError")<{ message: string; cause?: unknown }> {}
 const invalid = (cause: unknown) =>
@@ -32,6 +32,9 @@ export const catalogReader = Effect.gen(function* () {
 	for (const type of [
 		"technology",
 		"references",
+		"compact",
+		"selection",
+		"signals",
 		"browser",
 		"evaluation",
 		"research",
@@ -65,7 +68,7 @@ export const catalogReader = Effect.gen(function* () {
 				for (const child of yield* fs.readDirectory(file)) {
 					const nested = path.join(file, child);
 					paths.add(nested);
-					if (child === "rules.json" || child === "references.json")
+					if (child === "rules.json" || (name === "javascript" && child.endsWith(".json")))
 						files.set(nested, yield* readJson(nested));
 				}
 			}
@@ -92,7 +95,7 @@ export const catalogReader = Effect.gen(function* () {
 		}
 		const entries = yield* Effect.forEach(dirs, loadEntry, { concurrency: 8 });
 		return yield* Effect.try({
-			try: () => assemble(entries) as { entries: { id: string; package?: string }[] },
+			try: () => assemble(entries),
 			catch: invalid,
 		});
 	});
