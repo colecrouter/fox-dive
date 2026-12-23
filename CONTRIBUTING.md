@@ -18,11 +18,28 @@ Use the [catalog reference](catalog/README.md) for file formats. Replace `ID` wi
 
 - [ ] Read the [research profile](docs/research/profiles.md). Record sources, observed versions, distribution variants, lookalikes and limits in the entry’s `notes.md`. Explain why you rejected tempting weak signals.
 - [ ] Choose [layers and functions](catalog/README.md#layers-functions-and-evidence) that help someone find the technology. Check whether a component can identify the [parent product](catalog/README.md#product-names-and-component-evidence). Keep independently useful matches visible.
-- [ ] Check the origin and rights for every contributed snippet, fixture, icon or copied dataset before adding it to the repository.
+- [ ] Identify what you wrote, what you observed and what you copied or generated from third-party material. Apply the [licensing policy](#catalog-licensing-and-attribution) to each part of the contribution.
 
-**Proprietary products are eligible for detection.** For example, an independently written Shopify rule can use public markup or a distinctive resource path and a synthetic fixture. No copy of Shopify’s implementation is needed.
+#### Catalog licensing and attribution
 
-For third-party material, provide a stable source link, exact release or revision, file path where available, license or permission, and any modifications. Preserve applicable copyright, license and notice text with the contribution. Identify independently authored examples as such. If permission to redistribute is unclear, leave the material out and submit the detection rule with original fixtures where possible. Refer custom terms, copyleft obligations and proposed exceptions to maintainers for review before inclusion. Review notices for the repository and each shipped artifact separately.
+**Proprietary products are eligible for detection.** The review depends on what you contribute. Check fixtures, logos and other assets separately from the detector.
+
+- **Independently written rules** can identify technology through observed headers, markup, resource paths, runtime bindings, CSS patterns or JavaScript structure. Cite the observation in `notes.md` and write a minimal original fixture. For example, a Shopify detector can match a distinctive resource path without copying a storefront bundle or a customer’s page.
+- **JavaScript reference fingerprints** are generated from package implementations. For a hash-only submission, identify the package, exact release, upstream source and terms in the [reference files](docs/fingerprints.md#versions-and-ownership) and notes. Explain which build produced the keys. Flag unclear or restrictive terms for review even if only hashes would ship. Keep training bundles and extracted functions out of the current hash-only workflow.
+- **Copied or adapted material** includes upstream functions, minified code, captured fixtures, icons and datasets. Record the original file URL or path at a pinned revision, the copyright holder, the applicable license or permission and your changes. A rewrite made to reproduce an upstream fingerprint still needs its origin disclosed.
+
+Use this table to decide what to submit. Each row applies to the specific material and version under review.
+
+| Material or terms | Contribution policy | What to include |
+| --- | --- | --- |
+| Original rule or synthetic fixture | Eligible for normal review, including for commercial software | Evidence source, rationale and examples you wrote |
+| [MIT](https://opensource.org/license/mit), BSD or ISC | Eligible with the applicable notices | Exact license variant, copyright and license text, including applicable disclaimers |
+| [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Eligible with attribution and modification records | License text, relevant upstream notices including applicable `NOTICE` contents, and prominent change notices on modified files |
+| [GPL](https://opensource.org/license/gpl-3-0), LGPL or MPL | Request review before including upstream material | Exact license and version, affected files, modifications and proposed source and distribution arrangements |
+| Commercial, proprietary or custom terms with explicit permission | Request review of the permitted scope | Evidence covering the intended repository and release uses. Share confidential terms privately with maintainers |
+| Proprietary without permission, or [missing or unclear license](https://choosealicense.com/no-permission/) | Leave copied material out. Ask for review before proposing derived reference keys | A source link and an independently written detector with original fixtures where possible |
+
+Keep required notices with material retained in the repository. Review each release separately for notices covering what it distributes, including bundled dependencies and artwork. Record both decisions when they differ. A source URL helps attribution but does not establish permission. Discuss exceptions with maintainers before submitting the material.
 
 ### 2. Establish a baseline
 
