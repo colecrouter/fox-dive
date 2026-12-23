@@ -2,6 +2,8 @@
 
 A reference fingerprint records a normalized function body seen in a package build. At scan time the WASM parser produces the same kind of key for the supplied script. The lookup index associates keys with package, family and runtime names. A structural detector instead follows syntax or relationships in the scanned source. Both can contribute findings for one technology.
 
+Before pruning, [replay candidate removals](validation-priorities.md#repeat-the-audit) against fixed builds and controls. The optional audit measures how package detections change when a group or variant disappears.
+
 ## Where the knowledge lives
 
 | File | Maintainer | Role |

@@ -70,6 +70,7 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 - [ ] Review `references.json`, refresh changed dependencies or aliases with `vp run fingerprints lock`, and inspect the lock diff. [Retrain](docs/fingerprints.md#retrain-the-full-index) after input or export changes. Review the full candidate diff for displaced matches, shared runtimes and family attribution.
 - [ ] Explain which usage paths the selection covers. Test a different export, a small tree-shaken bundle and a near neighbor where possible. A key missing from the shipped index may already have conflicting owners. A key unseen in one test corpus may still matter to another API.
 - [ ] [Refresh source observations](docs/fingerprints.md#refresh-observations) after recipe changes. Inspect grouped votes with `vp run fingerprints sources ID` and document module aliases or exclusions.
+- [ ] For removals, [compare detections before and after filtering](docs/validation-priorities.md#fingerprint-removal-replay). Preserve collision observations and explain lost positives and control changes. A low hit count alone does not justify deletion.
 - [ ] Promote only reviewed text. Compare against the previous reference directory before running `vp run fingerprints review` to refresh [checksums](tools/fingerprints/review.json). Rebuild before evaluating the changed index.
 
 ### 5. Compare and submit

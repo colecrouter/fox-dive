@@ -37,7 +37,7 @@ const sources = snapshot.comparisonPackages.map(comparisonSource);
 // so a missing or renamed section cannot silently reassign the following keys.
 for (const d of definitions) {
 	const meta = json(d.dir + "/../technology.json");
-	if (action === "production" && meta.status !== "supported") continue;
+	if ((action === "production" || action === "utility") && meta.status !== "supported") continue;
 	assert.equal(meta.package, d.package, d.id);
 	sources.push(...checkLock(d));
 	const expected = names(d);
@@ -177,6 +177,22 @@ function diff(a: Buffer, b: Buffer) {
 	}
 }
 switch (action) {
+	case "utility": {
+		// Resolve every owner and rejection before simulating smaller runtime packs.
+		// The audit has no path to promote its subsets or update the receipt.
+		const records = plan(groups);
+		const ordered = order(snapshot.order, Object.keys(groups)).map((name) => ({
+			name,
+			votes: records.get(name)!.votes,
+		}));
+		const { audit } = await import("./utility.mts");
+		await audit(
+			ordered,
+			(rows) => pack(rows.map((row) => ({ ...row, base: [...row.votes.keys()] }))),
+			arg,
+		);
+		break;
+	}
 	case "review":
 	case "verify": {
 		assert(!arg, action + " takes no arguments");
@@ -306,6 +322,6 @@ switch (action) {
 	}
 	default:
 		throw Error(
-			"Use collect [id|--check], lock, verify, review, sources <id>, inspect <id>, explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+			"Use utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id>, explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
 		);
 }
