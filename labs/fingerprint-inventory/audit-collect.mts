@@ -3,7 +3,7 @@ import { resolve, join } from "node:path";
 import { createRequire } from "node:module";
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
-import { definitions, snapshot } from "../../tools/fingerprints/source.mjs";
+import { recipes, stamp } from "../../tools/fingerprints/observations.mjs";
 import { code, es } from "../../tools/fingerprints/training/bundle.mjs";
 import { trace, functions } from "./trace.mts";
 import { hashes, digest } from "./inventory.mts";
@@ -14,10 +14,8 @@ const { minify } = require("@swc/core"),
 const [out, index = "0", count = "1"] = process.argv.slice(2);
 assert(out && Number(index) >= 0 && Number(index) < Number(count));
 mkdirSync(out, { recursive: true });
-for (const [i, d] of [
-  ...definitions,
-  { id: "_background", package: "", references: snapshot.background, exports: [] },
-].entries()) {
+for (const [i, d] of recipes.entries()) {
+  if (process.env.FOX_REFERENCE && d.id !== process.env.FOX_REFERENCE) continue;
   if (i % Number(count) !== Number(index)) continue;
   const builds = [],
     controls = [],
@@ -72,7 +70,9 @@ for (const [i, d] of [
       const text = min ? js : (await minify(js, { compress: true, mangle: true, ecma: 2022 })).code;
       controls.push({ api, variant: min ? "min" : "swc", truth, keys: hashes(text) });
     }
-  const bytes = gzipSync(JSON.stringify({ id: d.id, builds, controls, errors }), { level: 9 });
+  const bytes = gzipSync(JSON.stringify({ id: d.id, stamp: stamp(d), builds, controls, errors }), {
+    level: 9,
+  });
   writeFileSync(join(out, d.id + ".gz"), bytes);
   console.log(d.id, bytes.length, errors.length);
 }

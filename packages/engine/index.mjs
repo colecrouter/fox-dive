@@ -27,9 +27,9 @@ export function inspect(scan, scripts, page = {}) {
 			item.error = "JavaScript parse error";
 			continue;
 		}
-		for (const [name, hash, mask] of votes) {
+		for (const [name, hash, mask, vote] of votes) {
 			const r = record(packageName(name) ?? name);
-			if (mask & 1) r.base.add(hash);
+			if (mask & 1) r.base.add(vote ?? hash);
 			if (mask & 2) r.expanded.add(hash);
 			r.files.add(i);
 		}

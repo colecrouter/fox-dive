@@ -5,10 +5,16 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { definitions, snapshot, names, json } from "./source.mjs";
 
+import { load, recipes } from "./observations.mjs";
+import { plan, encode } from "./grouped.mjs";
 const [action, arg] = process.argv.slice(2);
 const data = "packages/fingerprints/data/";
 const groups = Object.create(null);
 const compact = new Map();
+if (action === "collect") {
+	(await import("./collect.mjs")).collect(arg);
+	process.exit(0);
+}
 if (action === "lock") {
 	assert(!arg, "lock regenerates all reference locks and takes no arguments");
 	console.log(refreshLocks(definitions), "reference locks updated");
@@ -62,7 +68,7 @@ function order(original, keys) {
 function pack(records) {
 	const parts = [];
 	const labels = new Set();
-	for (const { name, both = [], base = [], expanded = [] } of records) {
+	for (const { name, both = [], base = [], expanded = [], votes } of records) {
 		assert(name && !name.includes("\0") && !labels.has(name), name);
 		labels.add(name);
 		parts.push(Buffer.from(name + "\0"));
@@ -73,16 +79,23 @@ function pack(records) {
 				seen.add(h);
 			}
 			const size = Buffer.alloc(4);
-			size.writeUInt32LE(list.length);
+			const groups = votes && list === base ? encode(votes) : null;
+			size.writeUInt32LE(list.length + (groups?.width ?? 0) * 2 ** 30);
 			parts.push(size, Buffer.from(list.join(""), "hex"));
+			if (groups) parts.push(groups.bytes);
 		}
 	}
 	return Buffer.concat(parts);
 }
 function assets(values) {
+	const records = ["production", "development"].includes(action) ? plan(values) : null;
 	return {
 		"catalog.bin": pack(
-			order(snapshot.order, Object.keys(values)).map((name) => ({ name, base: values[name] })),
+			order(snapshot.order, Object.keys(values)).map((name) => ({
+				name,
+				base: records ? [...records.get(name).votes.keys()] : values[name],
+				votes: records && !records.get(name).legacy ? records.get(name).votes : null,
+			})),
 		),
 		"compact.bin": pack(order(snapshot.compact, compact.keys()).map((k) => compact.get(k))),
 		"signals.json": Buffer.from(JSON.stringify(signals ?? [])),
@@ -130,6 +143,7 @@ function diff(a, b) {
 switch (action) {
 	case "verify":
 	case "diff": {
+		if (action === "verify") plan(groups);
 		const target = action === "verify" ? data : arg;
 		assert(target, "Specify a comparison directory");
 		let changed = 0;
@@ -145,6 +159,7 @@ switch (action) {
 		if (action === "verify" && changed) process.exitCode = 1;
 		break;
 	}
+	case "development":
 	case "production": {
 		assert(arg, "Supply the production asset directory");
 		write(arg, groups);
@@ -156,6 +171,18 @@ switch (action) {
 		const values =
 			action === "generate" ? groups : await (await import("./training/train.mjs")).train(arg);
 		write(arg, values);
+		break;
+	}
+	case "sources": {
+		const d = definitions.find((d) => d.id === arg || d.package === arg);
+		assert(d, "Unknown technology");
+		const records = plan(groups);
+		for (const name of names(d)) {
+			const { votes, legacy } = records.get(name);
+			const counts = Object.create(null);
+			if (!legacy) for (const fn of votes.values()) counts[fn] = (counts[fn] ?? 0) + 1;
+			console.log(JSON.stringify({ name, legacy, keys: votes.size, functions: counts }, null, 2));
+		}
 		break;
 	}
 	case "inspect": {
@@ -183,10 +210,17 @@ switch (action) {
 	case "explain": {
 		assert(hash.test(arg), "Expected a 24-character lowercase hex fingerprint");
 		const matches = [];
+		const records = plan(groups);
 		for (const d of definitions) {
 			for (const name of names(d))
 				if (groups[name].includes(arg))
-					matches.push({ technology: d.id, group: name, index: "catalog" });
+					matches.push({
+						technology: d.id,
+						group: name,
+						index: "catalog",
+						source: records.get(name).votes.get(arg),
+						rejected: records.get(name).rejected.get(arg),
+					});
 			if (d.compact)
 				for (const tier of ["both", "base", "expanded"])
 					if (d.compact[tier].includes(arg))
@@ -194,11 +228,24 @@ switch (action) {
 			if (existsSync(d.dir + "/signals.json") && signals.includes(arg))
 				matches.push({ technology: d.id, index: "signals" });
 		}
+		for (const d of recipes) {
+			for (const b of load(d).builds)
+				for (const row of b.rows)
+					if (row.key === arg)
+						matches.push({
+							technology: d.id,
+							index: "observations",
+							entry: b.entry,
+							role: b.role,
+							variant: b.variant,
+							...row,
+						});
+		}
 		console.log(JSON.stringify(matches, null, 2));
 		break;
 	}
 	default:
 		throw Error(
-			"Use lock, verify, inspect <id>, explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+			"Use collect [id|--check], lock, verify, sources <id>, inspect <id>, explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
 		);
 }

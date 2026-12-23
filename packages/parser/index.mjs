@@ -53,14 +53,21 @@ export async function engine(bytes, db, signals, legacy) {
 					? ["Zustand"]
 					: []
 				: names.filter((name) => name !== "svelteEffects" && name !== "memoHint");
+		const seenVotes = new Map();
 		let signalCount = 0;
 		for (const hash of hashes) {
 			if (family.has(hash)) {
 				signalCount++;
 				evidence?.("@solidjs/signals", hash, 1);
 			}
-			for (const { name, mask } of index(hash) ?? []) {
-				evidence?.(name, hash, mask);
+			for (const { name, mask, vote } of index(hash) ?? []) {
+				if (vote !== undefined) {
+					let seen = seenVotes.get(name);
+					if (!seen) seenVotes.set(name, (seen = new Set()));
+					if (seen.has(vote)) continue;
+					seen.add(vote);
+					evidence?.(name, hash, mask, vote);
+				} else evidence?.(name, hash, mask);
 				const c = (counts[name] ??= [0, 0]);
 				if (mask & 1) c[0]++;
 				if (mask & 2) c[1]++;

@@ -28,8 +28,7 @@ mkdirSync(assets, { recursive: true });
 mkdirSync(development, { recursive: true });
 const wasm = join(target_directory, target, "release/fingerprint.wasm");
 copyFileSync(wasm, development + "/engine.wasm");
-for (const file of ["catalog.bin", "compact.bin", "signals.json"])
-	copyFileSync("packages/fingerprints/data/" + file, development + "/" + file);
+run("node", ["tools/fingerprints/index.mjs", "development", development]);
 const { technologies: full } = await import("@fox-dive/technologies/generated");
 if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id)))
 	run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") } });

@@ -18,6 +18,12 @@ jobs:
       - run: vp install --frozen-lockfile
       - run: vp exec playwright install --with-deps chromium
       - run: vp run verify
+      - name: Reproduce source observations from pinned packages
+        run: |
+          for tree in training training/current training/inputs; do
+            npm ci --prefix "tools/fingerprints/$tree" --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+          done
+          vp run fingerprints collect --check
       - uses: actions/upload-artifact@v4
         with:
           name: fox-dive

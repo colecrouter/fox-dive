@@ -40,7 +40,10 @@ test("production indexes include exactly the supported reference groups", () => 
 			assert(end > offset);
 			labels.push(bytes.toString("utf8", offset, end));
 			offset = end + 1;
-			for (let i = 0; i < 3; i++) offset += 4 + 12 * bytes.readUInt32LE(offset);
+			for (let i = 0; i < 3; i++) {
+				const header = bytes.readUInt32LE(offset);
+				offset += 4 + (12 + (header >>> 30)) * (header & 0x3fffffff);
+			}
 		}
 		const wanted = definitions
 			.filter((d) => entries.find((e) => e.id === d.id).status === "supported")

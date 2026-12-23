@@ -1,3 +1,4 @@
+import { baseline } from "./baseline.mts";
 // Keep the reviewed selections fixed. No case in this matrix contributes a vote.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -24,9 +25,14 @@ const esKeys = new Set(redux.bundles.slice(1).flatMap((b) => b.rows.map((r) => r
 const fullKeys = new Set(esKeys);
 
 assert(wasm.equals(read("dist/extension/engine.wasm")));
-const production = await engine(
+const shipped = await engine(
   wasm,
   read("dist/extension/db.bin"),
+  JSON.parse(read("dist/extension/signals.json", "utf8")),
+);
+const production = await engine(
+  wasm,
+  baseline(),
   JSON.parse(read("dist/extension/signals.json", "utf8")),
 );
 const cases = [
@@ -129,12 +135,20 @@ try {
       const result = trial([js]);
       if (name === "compose") composeChunks.push(js);
       const modules = scanModules([js]);
+      assert.equal(shipped([js]).hits.includes("redux"), old, pkg + " " + name + " " + build);
       rows.push({ modules, pkg, name, build, present, old, passes, esOnly, withSwc, ...result });
       scores.push((present ? "+" : "-") + (old ? "Y" : "N") + result.votes + "/" + modules.votes);
     }
     console.log(pkg, name, scores.join(" "));
   }
   assert.equal(composeChunks.length, 9);
+  const composeVotes = [];
+  assert(
+    !shipped(composeChunks, (name, key) => {
+      if (name === "redux") composeVotes.push(key);
+    }).hits.includes("redux"),
+  );
+  assert.equal(composeVotes.length, 1);
   assert.deepEqual(scanModules(composeChunks), { legacy: true, votes: 1, matched: false });
   console.log("Nine compose builds give one module vote");
 } finally {

@@ -25,7 +25,7 @@ Use the [catalog reference](catalog/README.md) for file formats. Replace `ID` wi
 **Proprietary products are eligible for detection.** The review depends on what you contribute. Check fixtures, logos and other assets separately from the detector.
 
 - **Independently written rules** can identify technology through observed headers, markup, resource paths, runtime bindings, CSS patterns or JavaScript structure. Cite the observation in `notes.md` and write a minimal original fixture. For example, a Shopify detector can match a distinctive resource path without copying a storefront bundle or a customer’s page.
-- **JavaScript reference fingerprints** are generated from package implementations. For a hash-only submission, identify the package, exact release, upstream source and terms in the [reference files](docs/fingerprints.md#versions-and-ownership) and notes. Explain which build produced the keys. Flag unclear or restrictive terms for review even if only hashes would ship. Keep training bundles and extracted functions out of the current hash-only workflow.
+- **JavaScript reference fingerprints** are generated from package implementations. Identify the package, exact release, upstream source and terms in the [reference files](docs/fingerprints.md#versions-and-ownership) and notes. Explain which build produced the keys. Flag unclear or restrictive terms for review even if only hashes would ship. Include reproducible source observations. A list of hashes alone is insufficient. Keep training bundles and extracted source out of the repository.
 - **Copied or adapted material** includes upstream functions, minified code, captured fixtures, icons and datasets. Record the original file URL or path at a pinned revision, the copyright holder, the applicable license or permission and your changes. A rewrite made to reproduce an upstream fingerprint still needs its origin disclosed.
 
 Use this table to decide what to submit. Each row applies to the specific material and version under review.
@@ -69,6 +69,7 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 - [ ] When adding a release, identify the coverage gap it fills. Keep earlier references that provide distinct coverage. Use the [reference workflow](docs/fingerprints.md#versions-and-ownership) for alternate inputs. Preserve each source attribution even when the same key appears in several releases.
 - [ ] Review `references.json`, refresh changed dependencies or aliases with `vp run fingerprints lock`, and inspect the lock diff. [Retrain](docs/fingerprints.md#retrain-the-full-index) after input or export changes. Review the full candidate diff for displaced matches, shared runtimes and family attribution.
 - [ ] Explain which usage paths the selection covers. Test a different export, a small tree-shaken bundle and a near neighbor where possible. A key missing from the shipped index may already have conflicting owners. A key unseen in one test corpus may still matter to another API.
+- [ ] [Refresh source observations](docs/fingerprints.md#refresh-observations) after recipe changes. Inspect grouped votes with `vp run fingerprints sources ID` and document module aliases or exclusions.
 - [ ] Promote only reviewed text and regenerate the snapshots from that selection. Rebuild before evaluating the changed index.
 
 ### 5. Compare and submit

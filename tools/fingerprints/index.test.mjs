@@ -76,3 +76,27 @@ test("reference configuration rejects generated fields and invalid exports", (t)
 		assert.throws(() => checked("references", file), /references.json/);
 	}
 });
+
+import { selection } from "./grouped.mjs";
+test("source selections reject unknown modules and require exclusion reasons", () => {
+	const filter = selection(
+		{ include: ["pkg/a.js"], exclude: { "pkg/a.js#f": "shared helper" } },
+		"pkg",
+	);
+	assert.equal(filter.reason("pkg/b.js#f"), "module not selected");
+	assert.equal(filter.reason("pkg/a.js#g"), undefined);
+	assert.throws(() => filter.finish(), /unknown selections/);
+	assert.equal(filter.reason("pkg/a.js#f"), "shared helper");
+	filter.finish();
+	assert.throws(
+		() => selection({ exclude: { "pkg/a.js#f": "" } }, "pkg").reason("pkg/a.js#f"),
+		/reason/,
+	);
+	assert.throws(() => selection({ include: [] }, "pkg"), /module paths/);
+	assert.throws(() => selection({ other: [] }, "pkg"), /Unknown/);
+});
+test("explain retains rejected observations with both original owners", () => {
+	const rows = JSON.parse(run("explain", "52946eccc7e01e0ef02d12fc"));
+	assert.deepEqual([...new Set(rows.map((r) => r.technology))].sort(), ["angular", "svelte"]);
+	assert(rows.every((r) => r.index === "observations" && r.paths.length));
+});

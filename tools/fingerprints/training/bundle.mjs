@@ -3,36 +3,11 @@ import { readFileSync as read } from "node:fs";
 import { parse } from "acorn";
 import { extractTree } from "./extract.mjs";
 import { TraceMap, decodedMappings, originalPositionFor } from "@jridgewell/trace-mapping";
-import { definitions } from "../source.mjs";
-import assert from "node:assert/strict";
 
-// Exact ownership keeps shared utilities out of framework fingerprints.
-const packages = new Map();
-for (const d of definitions)
-	for (const name of d.ownerPackages ?? []) {
-		assert(
-			!packages.has(name) && !definitions.some((other) => other.package === name),
-			"Duplicate owner package " + name,
-		);
-		packages.set(name, d.package);
-	}
-const scopes = new Map();
-for (const d of definitions)
-	for (const scope of d.ownerScopes ?? []) {
-		assert(!scopes.has(scope), "Duplicate owner scope " + scope);
-		scopes.set(scope, d.package);
-	}
+import { owner } from "../owner.mjs";
 const pkgs = Object.keys(
 	JSON.parse(read("tools/fingerprints/training/current/package.json")).dependencies,
 );
-const owner = (path) => {
-	if (!path?.includes("node_modules/")) return "?";
-	const p = path
-		.split("node_modules/")
-		.at(-1)
-		.match(/^(@[^/]+\/)?[^/]+/)?.[0];
-	return packages.get(p) ?? scopes.get(p?.split("/")[0] + "/") ?? p ?? "?";
-};
 // Resolve each mapped segment, including the second map when SWC minifies esbuild output.
 function reference(js, map, parent, refs) {
 	const starts = [0],

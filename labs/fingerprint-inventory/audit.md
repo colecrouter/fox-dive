@@ -23,7 +23,7 @@
 
 The offline inventory covered 396 reference builds, 202 export controls and 86,645 function observations. Gzipped per-package JSON plus the shared background inventory totalled 2,895,579 bytes. This excludes locks, source archives and Git history. Only summary data and the two existing pilot inventories are committed.
 
-The lab packed and decoded every record, using one byte per group ID through 256 groups and two bytes above that. Effect had the largest record with 2,714 groups. The table sums individually framed records. A production container would also need record boundaries or width metadata. The extension format, loading time and scan performance were not changed or benchmarked.
+The lab packed and decoded every record, using one byte per group ID through 256 groups and two bytes above that. Effect had the largest record with 2,714 groups. The table sums individually framed records. A production container would also need record boundaries or width metadata. The later production replay below measures the actual database and local reader timings.
 
 ## Where coverage changes
 
@@ -59,3 +59,19 @@ diff -u "$lab/audit.csv" "$out/audit.csv"
 ```
 
 For parallel extraction, pass a zero-based shard number and total shard count after the output path. Wait for all shards before scoring. The two JSON reports include per-record reasons, changed cases, release breakdowns and input digests.
+
+## Production follow-up
+
+The grouped build now keeps the four exceptions above. The Redux selection also aliases two equivalent ESM paths after source attribution. This prevents the same function in Redux 4 and 5 from counting twice. The package table records the original feasibility simulation before that alias.
+
+Run these checks against built assets and a materialized quality corpus.
+
+```sh
+node labs/fingerprint-inventory/production.mts labs/generated/quality
+node labs/fingerprint-inventory/production.mts labs/generated/quality --development
+node labs/fingerprint-inventory/verify.mts --require-parity
+```
+
+The production and development readers returned the same finding IDs, levels and runtime match levels as the corresponding ungrouped snapshots on all 1,014 inputs. The actual extension database grew from 634,862 to 639,754 bytes. The development database grew from 659,687 to 666,066 bytes. Neither ZIP includes research inventories.
+
+One local Node 26 run compared both layouts with the same reader, alternating order per input. Median production scan time was 2.83 ms for the old layout and 2.85 ms grouped. The 95th percentiles were 26.01 and 24.76 ms. Median initialization over 20 timed runs was 6.15 and 5.43 ms. These timings exclude disk reads and browser acquisition. They are a local regression check, insufficient to claim a performance improvement.

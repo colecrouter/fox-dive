@@ -1,3 +1,4 @@
+import { baseline as originalDatabase } from "./baseline.mts";
 // Bound the migration by shipping keys. Never promote unreviewed observations.
 import { readFileSync as read } from "node:fs";
 import { gunzipSync } from "node:zlib";
@@ -28,8 +29,7 @@ if (!development)
   });
 const { inspect } = await import("@fox-dive/engine");
 const keep = new Set(["react-redux", "d3-shape", "clsx", "fast-deep-equal"]);
-const db = read(development ? "dist/development/catalog.bin" : "dist/extension/db.bin");
-if (!development) assert(db.equals(read("dist/assets/catalog.bin")));
+const db = originalDatabase(development);
 assert(wasm.equals(read("dist/extension/engine.wasm")));
 const scan = await engine(
   wasm,

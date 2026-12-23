@@ -9,6 +9,8 @@ export function lookup(db) {
 		owners = new Uint32Array(capacity),
 		next = new Uint32Array(capacity);
 	const groups = [];
+	// Group IDs are local to one base record. Zero is a valid ID.
+	let votes;
 	let count = 0;
 	for (let pos = 0; pos < db.length;) {
 		const end = db.indexOf(0, pos);
@@ -16,17 +18,32 @@ export function lookup(db) {
 		const name = decoder.decode(db.subarray(pos, end));
 		pos = end + 1;
 		for (const mask of [3, 1, 2]) {
-			const length = view.getUint32(pos, true);
+			const header = view.getUint32(pos, true);
+			const width = header >>> 30;
+			if (width === 3 || (width && mask !== 1)) throw Error("Invalid fingerprint group width");
+			const length = header & 0x3fffffff;
 			pos += 4;
-			if (pos + length * 12 > db.length) throw Error("Truncated fingerprint table");
+			if (pos + length * (12 + width) > db.length) throw Error("Truncated fingerprint table");
 			if (!length) continue;
+			let ids = pos + 12 * length;
+			if (width) votes ??= new Uint16Array(capacity);
 			const group = groups.push({ name, mask }) - 1;
 			for (let i = 0; i < length; i++, pos += 12) {
 				const bucket = view.getUint32(pos) & (heads.length - 1);
 				offsets[++count] = pos;
 				owners[count] = group;
+				if (width) {
+					const id = width === 1 ? view.getUint8(ids) : view.getUint16(ids, true);
+					if (id >= length) throw Error("Invalid fingerprint group ID");
+					votes[count] = id;
+					ids += width;
+				}
 				next[count] = heads[bucket];
 				heads[bucket] = count;
+			}
+			if (width) {
+				groups[group].grouped = true;
+				pos = ids;
 			}
 		}
 	}
@@ -40,7 +57,10 @@ export function lookup(db) {
 				view.getUint32(p + 4) === parseInt(hash.slice(8, 16), 16) &&
 				view.getUint32(p + 8) === parseInt(hash.slice(16), 16)
 			) {
-				(matches ??= []).unshift(groups[owners[i]]);
+				const record = groups[owners[i]];
+				(matches ??= []).unshift(
+					record.grouped ? { name: record.name, mask: record.mask, vote: votes[i] } : record,
+				);
 			}
 		}
 		return matches;
