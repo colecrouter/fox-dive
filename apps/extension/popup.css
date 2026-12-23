@@ -249,8 +249,16 @@ summary > svg {
 	font-variant-numeric: tabular-nums;
 }
 .technology[open] {
+	position: relative;
 	background: #f7fbfc;
-	box-shadow: inset 3px 0 #258092;
+}
+.technology[open]::after {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 3px;
+	background: #258092;
+	pointer-events: none;
 }
 .technology[open] summary {
 	color: #125568;
