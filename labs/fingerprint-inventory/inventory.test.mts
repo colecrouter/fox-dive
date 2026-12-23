@@ -76,3 +76,16 @@ test("two variants of a single source function can fool the existing threshold",
     matched: false,
   });
 });
+
+test("Toolkit ships Redux functions without acquiring their ownership", () => {
+  const toolkit = all.find((x) => x.id === "toolkit")!;
+  for (const b of toolkit.bundles) {
+    const keys = new Set(b.rows.map((r) => r[0]).filter((h) => votes.has(h)));
+    assert.equal(keys.size, 2);
+    for (const key of keys) {
+      const { owners, evidence } = explain(all, key);
+      assert.deepEqual(owners, ["redux"]);
+      assert(evidence.some((e) => e.id === "toolkit" && e.entry === b.entry));
+    }
+  }
+});

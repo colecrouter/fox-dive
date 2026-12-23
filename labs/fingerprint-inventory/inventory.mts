@@ -9,6 +9,7 @@ export const recipes = {
   angular: ["@angular/core"],
   svelte: ["svelte", "svelte/internal/client"],
   redux: ["redux"],
+  toolkit: ["@reduxjs/toolkit"],
 } as const;
 export type Id = keyof typeof recipes;
 export const ids = Object.keys(recipes) as Id[];

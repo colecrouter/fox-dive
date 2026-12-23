@@ -20,7 +20,7 @@ node labs/fingerprint-inventory/collect.mts --check redux
 node labs/fingerprint-inventory/replay.mts
 ```
 
-Replay checks all three compressed files byte for byte and scans the actual temporary builds. To deliberately regenerate, run `node labs/fingerprint-inventory/collect.mts redux` for one package or omit the ID for all. Always replay before accepting binary changes. A local stamp catches changed locks, recipes, collector, training helpers or WASM bytes. It cannot authenticate a submitted binary. A different engine build may require regeneration even with equivalent semantics. Compressed bytes can also depend on the Node toolchain.
+Replay checks all four compressed files byte for byte and scans the actual temporary builds. To deliberately regenerate, run `node labs/fingerprint-inventory/collect.mts redux` for one package or omit the ID for all. Always replay before accepting binary changes. A local stamp catches changed locks, recipes, collector, training helpers or WASM bytes. It cannot authenticate a submitted binary. A different engine build may require regeneration even with equivalent semantics. Compressed bytes can also depend on the Node toolchain.
 
 ## What a reviewer sees
 
@@ -32,7 +32,7 @@ For the single-file Redux module, mapped segments must fall within one original 
 
 ## Findings
 
-The three inventories total 81,759 bytes for 4,191 occurrences and 3,712 distinct keys. Eight keys had unknown attribution and one had multiple known owners. The latter, 52946eccc7e01e0ef02d12fc, appeared in Angular core and two Svelte entry points, only in readable builds. Neither framework contributed a selected key. A separate test injects a new unselected owner for a Redux variant and requires compilation to fail.
+The original three inventories total 81,759 bytes for 4,191 occurrences and 3,712 distinct keys. Eight keys had unknown attribution and one had multiple known owners. The latter, 52946eccc7e01e0ef02d12fc, appeared in Angular core and two Svelte entry points, only in readable builds. Neither framework contributed a selected key. A separate test injects a new unselected owner for a Redux variant and requires compilation to fail.
 
 | Redux 5.0.1 input | Original hashes only | With mapped variants, distinct functions |
 | --- | ---: | ---: |
@@ -49,4 +49,23 @@ A separate investigation of 14 previously missing production keys found agreemen
 
 Keep the readable selections and the broader evidence separately. A source-only lookup lost both minified votes. A flat union overcounted variants. The binary is useful for offline review only while regeneration remains reproducible and mandatory for changed inputs.
 
-This is a development sample from one positive release and two unrelated frameworks. It does not measure precision, establish general utility, or reproduce the full background, sibling, control and SWC passes. Before migration, test a dependency-heavy package, alternative releases, partial imports and independent controls. Compare lost detections and false positives with the shipping catalogue. Require clean regeneration in verification before trusting generated submissions. License-review automation remains separate.
+## Expanded validation
+
+Run `node labs/fingerprint-inventory/verify.mts` after the setup above. It tests offline selection, checks fresh collection byte for byte and compares the frozen selections with the built extension. Add `--keys` for per-key diagnostics. The optional `--require-parity` rejects any lost shipping match on a positive. The current experiment fails this migration criterion. Unexpected trial hits on controls always fail validation.
+
+The fourth inventory adds Redux Toolkit 2.16.0 (409 observations, 7,735 bytes). Four selected variants also occur in Toolkit. All map to its Redux dependency. Reclassifying them as Toolkit functions would incorrectly suppress those votes.
+
+A separate temporary install exercises Redux 5.0.1, 5.0.0 and 4.2.1, plus Toolkit, using whole modules and four individual exports each. Immer, Reselect, MobX and Zustand vanilla provide controls. Each input gets readable esbuild, minified esbuild and SWC over readable esbuild. The script traces generated segments through both maps where applicable. A positive means mapped Redux code survived, even when too little survived to identify it. This measures package presence only. The 72 builds share inputs and include reference builds, so this is a development comparison, not blind accuracy data.
+
+| Detector or diagnostic restriction | Matches among 60 positives | Hits among 12 controls |
+| --- | ---: | ---: |
+| Two reviewed functions with grouped variants | 4 | 0 |
+| Shipping keys observed in full 5.0.1 esbuild bundles | 22 | 0 |
+| Same restriction including SWC | 31 | 0 |
+| Shipping catalogue | 39 | 0 |
+
+All four trial matches were also shipping matches. The two middle rows retain shipping vote rules and filter existing evidence. They measure coverage available under each restriction. They do not validate automatic promotion of extracted keys. All eight remaining shipping matches outside the full 5.0.1 builds involved Redux 4.2.1.
+
+All 94 shipping Redux keys occurred in successful matches and none appeared in controls. Removing one key at a time changed at least one detection for only four keys. Keeping just those four preserved 12 of 39 matches. Individual removal cannot establish which sets can be removed together.
+
+Keep production unchanged. The next experiment should let contributors review a pinned module or export and its derived function inventory together, with source-level exclusions, alternate releases and transformed builds. Require comparison of the complete proposed set and fresh independent cases before migration. The lab does not replace full training or automate license review.

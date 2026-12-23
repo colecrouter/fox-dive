@@ -17,7 +17,7 @@ for (const id of ids) {
   const bytes = await collect(id, (label, js) => {
     const result = scan([js]);
     console.log(label, plain([js]).votes, result.votes);
-    assert.equal(result.matched, id === "redux");
+    assert.equal(result.matched, id === "redux" || id === "toolkit");
     if (label === "redux min") {
       const paired = new Set<string>();
       extractTree(
