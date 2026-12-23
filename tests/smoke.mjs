@@ -169,15 +169,12 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 try {
 	const base = "http://127.0.0.1:" + server.address().port;
-	const extensionRoot = process.argv[2] ?? "dist";
 	for (const name of ["extension", "extension-compact", "granted"]) {
 		const granted = name === "granted";
-		const dir = granted
-			? mkdtempSync(resolve(tmpdir(), "fox-granted-"))
-			: resolve(extensionRoot, name);
+		const dir = granted ? mkdtempSync(resolve(tmpdir(), "fox-granted-")) : resolve("dist", name);
 		if (granted) {
 			// Model an already granted optional permission without automating a consent prompt.
-			cpSync(resolve(extensionRoot, "extension"), dir, { recursive: true });
+			cpSync("dist/extension", dir, { recursive: true });
 			const path = resolve(dir, "manifest.json");
 			const manifest = JSON.parse(readFileSync(path));
 			assert.deepEqual(manifest.optional_permissions, ["webRequest"]);

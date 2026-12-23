@@ -13,6 +13,14 @@ Ordinary scans use activeTab and scripting. **Reload & scan** requests optional 
 
 Results share one scrolling area with a heading and count for each populated category. Technologies appear alphabetically under their first catalogue layer, with libraries in a final section of their own. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
 
+## Development
+
+After [workspace setup](../../README.md#build), run `vp run dev` from the repository root. It prepares the catalogue, both fingerprint indexes and WASM, then starts WXT. In a Chromium development profile, disable any other Fox Dive copy and load `dist/extension-dev` unpacked. Keep WXT running. Open the popup on a regular site to see Svelte and CSS edits immediately. Restart the command after changing generated catalogue inputs or Rust code.
+
+The development manifest adds tabs, localhost access and a background worker for reloads. Distribute only the two release ZIPs produced by `vp run build`. Their manifests are checked against the [release contract](../../tests/extension-manifest.json).
+
+WXT uses the workspace Vite+ installation. The root linkedom override selects htmlparser2 11 for the patched domutils dependency. Recheck the override on WXT upgrades.
+
 ## What the labels mean
 
 - **Confirmed** means an identifying page signature matched or the fingerprint threshold was met (normally two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.

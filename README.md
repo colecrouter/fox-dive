@@ -4,7 +4,7 @@ Fox Dive detects technologies using page evidence and JavaScript fingerprints. T
 
 ## Build
 
-Use Node 26.8 or newer with npm and Rust stable with Cargo and rustfmt. With nvm, run `nvm install` in the repository root. Packaging uses the experimental ZIP API in `node:zlib`, so an experimental warning is expected. Install the [Vite+ CLI](https://viteplus.dev/guide/) for workspace commands. Vite+ selects npm from the root lockfile. Run from the repository root.
+Use Node 26.8 or newer with npm and Rust stable with Cargo and rustfmt. With nvm, run `nvm install` in the repository root. Archive tests use the experimental ZIP reader in `node:zlib`, so an experimental warning is expected. Install the [Vite+ CLI](https://viteplus.dev/guide/) for workspace commands. Vite+ selects npm from the root lockfile. Run from the repository root.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -13,7 +13,7 @@ vp run build
 vp run scan tests/example.html
 ```
 
-The [build](tools/build.mts) compiles and validates detector declarations, builds the [Rust parser](crates/fingerprint) with Cargo's locked dependencies, and bundles the applications using Vite+. It emits a SHA-256 inventory in `dist/provenance.json`. No research installation, training corpus or prebuilt WASM is required.
+The [build](tools/build.mts) compiles and validates detector declarations, builds the [Rust parser](crates/fingerprint) with Cargo's locked dependencies, and uses Vite+ with WXT for the extension bundles and ZIPs. It emits a SHA-256 inventory in `dist/provenance.json`. No research installation, training corpus or prebuilt WASM is required.
 
 | Output | Use |
 | --- | --- |
@@ -71,6 +71,8 @@ The [labs](labs/README.md) have a separate npm lockfile and generated data. Expe
 ## TypeScript and editor setup
 
 Use `vp run typecheck` to generate catalogue inputs and run TSRS without emitting JavaScript. The build and verification paths include this check. Use `vp run test` for the Node test suite. For machine-readable scan output use `vp exec node dist/cli/index.mjs tests/example.html` to avoid task banners.
+
+Run `vp run dev` from the repository root for [extension development](apps/extension/README.md#development). Load `dist/extension-dev` unpacked and keep the command running for hot updates. Use `vp run build` for the release folders and ZIPs.
 
 The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. Use `vp run lint` to run rsvelte’s `svelte/valid-compile` rule, which treats compiler diagnostics as errors. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
 

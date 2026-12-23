@@ -4,6 +4,7 @@ export default defineConfig({
 	fmt: {
 		useTabs: true,
 		ignorePatterns: [
+			"apps/extension/.wxt/**",
 			"apps/extension/**/*.svelte",
 			"labs/**",
 			"dist/**",
@@ -42,6 +43,12 @@ export default defineConfig({
 				},
 			},
 		],
-		ignorePatterns: ["apps/extension/**/*.svelte", "labs/**", "dist/**", "**/dist/**"],
+		ignorePatterns: [
+			"apps/extension/.wxt/**",
+			"apps/extension/**/*.svelte",
+			"labs/**",
+			"dist/**",
+			"**/dist/**",
+		],
 	},
 });

@@ -1,0 +1,61 @@
+import { defineConfig } from "wxt";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import { resolve } from "node:path";
+import { technologies } from "../../packages/technologies/dist/production.mjs";
+import { packageIcons } from "../../tools/catalog/icons.mts";
+
+const root = resolve("../..");
+const assets = resolve(root, "dist/assets");
+const compact = process.env.FOX_COMPACT === "1";
+const icons = packageIcons(technologies, resolve(root, "catalog/technologies"), assets);
+console.log(icons.unique, "unique technology icons,", icons.bytes, "bytes");
+if (icons.bytes > icons.unique * 1024) console.warn("Average icon exceeds 1 KiB");
+
+export default defineConfig({
+	imports: false,
+	manifestVersion: 3,
+	manifest: {
+		name: "Fox Dive",
+		description:
+			"Inspect the current page’s JavaScript for bundled libraries using local static analysis.",
+		permissions: ["activeTab", "scripting"],
+		optional_permissions: ["webRequest"],
+		action: { default_icon: { 16: "icon16.png", 24: "icon24.png", 32: "icon32.png" } },
+		content_security_policy: {
+			extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+		},
+		icons: { 16: "icon16.png", 32: "icon32.png", 48: "icon48.png", 128: "icon128.png" },
+	},
+	webExt: { disabled: true },
+	outDir: resolve(root, "dist"),
+	outDirTemplate: compact ? "extension-compact{{modeSuffix}}" : "extension{{modeSuffix}}",
+	zip: { artifactTemplate: compact ? "fox-dive.zip" : "fox-dive-100.zip" },
+	vite: () => ({
+		plugins: [svelte({ configFile: false })],
+		build: { target: "chrome120" },
+		define: { __TECHNOLOGY_ICONS__: JSON.stringify(icons.icons) },
+		resolve: {
+			alias: [
+				{
+					find: /^@fox-dive\/technologies(?:\/generated)?$/,
+					replacement: resolve(root, "packages/technologies/dist/production.mjs"),
+				},
+			],
+		},
+	}),
+	hooks: {
+		"build:publicAssets"(_, files) {
+			for (const relativeDest of [
+				"engine.wasm",
+				"signals.json",
+				...new Set(Object.values(icons.icons)),
+			]) {
+				files.push({ relativeDest, absoluteSrc: resolve(assets, relativeDest) });
+			}
+			files.push({
+				relativeDest: "db.bin",
+				absoluteSrc: resolve(assets, compact ? "compact.bin" : "catalog.bin"),
+			});
+		},
+	},
+});

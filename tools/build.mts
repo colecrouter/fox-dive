@@ -1,22 +1,12 @@
-import { packageIcons } from "./catalog/icons.mts";
-import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { build } from "vite-plus";
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
-import {
-	readFileSync,
-	readdirSync,
-	writeFileSync,
-	copyFileSync,
-	mkdirSync,
-	chmodSync,
-	rmSync,
-	cpSync,
-} from "node:fs";
-import { createZipArchiveSync, ZipEntry } from "node:zlib";
-import { join, resolve, relative, sep } from "node:path";
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync, chmodSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
 const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 	execFileSync(cmd, args, { stdio: "inherit", ...options });
-run("vp", ["run", "validate"]);
+const dev = process.argv.includes("--dev");
+if (dev) run("node", ["tools/catalog/build.mjs"]);
+else run("vp", ["run", "validate"]);
 const target = "wasm32-unknown-unknown";
 const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
 const development = "dist/development";
@@ -47,14 +37,18 @@ copyFileSync(wasm, assets + "/engine.wasm");
 run("node", ["tools/fingerprints/index.mjs", "production", assets]);
 await import("./catalog/provenance.mjs");
 
-// One bundle per entry keeps injected functions self-contained and the popup independent of the worker.
+const cwd = "apps/extension";
+if (dev) {
+	run("wxt", [], { cwd, env: { ...process.env, FOX_COMPACT: "0" } });
+	process.exit(0);
+}
+for (const compact of ["0", "1"])
+	run("wxt", ["zip"], { cwd, env: { ...process.env, FOX_COMPACT: compact } });
+
 async function bundle(entry: string, format: "es" | "iife" = "es") {
-	const popup = entry === "extension/popup";
 	const cli = entry === "cli/index";
 	const result = await build({
 		configFile: false,
-		plugins: popup ? [svelte({ configFile: false })] : [],
-		define: popup ? { __TECHNOLOGY_ICONS__: JSON.stringify(assetsById.icons) } : {},
 		publicDir: false,
 		resolve: {
 			alias: [
@@ -67,7 +61,7 @@ async function bundle(entry: string, format: "es" | "iife" = "es") {
 		build: {
 			write: false,
 			target: cli ? "node24" : "chrome120",
-			minify: popup,
+			minify: false,
 			lib: { entry: "apps/" + entry + ".mjs", formats: [format], name: "FoxDive" },
 			rolldownOptions: { external: cli ? ["jsdom", /^node:/] : [] },
 		},
@@ -80,7 +74,7 @@ async function bundle(entry: string, format: "es" | "iife" = "es") {
 		throw Error("Expected single bundle for " + entry);
 	return output[0].code;
 }
-for (const name of ["extension", "extension-compact", "cli", "playground"]) {
+for (const name of ["cli", "playground"]) {
 	rmSync("dist/" + name, { recursive: true, force: true });
 	mkdirSync("dist/" + name);
 }
@@ -93,39 +87,3 @@ writeFileSync(
 	"dist/playground/index.html",
 	html.replace("<!-- entry -->", () => playground),
 );
-const dir = "dist/extension";
-const assetsById = packageIcons(technologies, "catalog/technologies", dir);
-console.log(assetsById.unique, "unique technology icons,", assetsById.bytes, "bytes");
-if (assetsById.bytes > assetsById.unique * 1024) console.warn("Average icon exceeds 1 KiB");
-for (const entry of ["popup", "worker"])
-	writeFileSync(dir + "/" + entry + ".mjs", await bundle("extension/" + entry));
-for (const file of [
-	"popup.html",
-	"popup.css",
-	"hero.svg",
-	"manifest.json",
-	"icon16.png",
-	"icon24.png",
-	"icon32.png",
-	"icon48.png",
-	"icon128.png",
-])
-	copyFileSync("apps/extension/" + file, dir + "/" + file);
-for (const file of ["engine.wasm", "signals.json"])
-	copyFileSync(assets + "/" + file, dir + "/" + file);
-cpSync(dir, dir + "-compact", { recursive: true });
-for (const [out, db, zip] of [
-	[dir, "catalog", "fox-dive-100.zip"],
-	[dir + "-compact", "compact", "fox-dive.zip"],
-]) {
-	copyFileSync(assets + "/" + db + ".bin", out + "/db.bin");
-	rmSync("dist/" + zip, { force: true });
-	const entries = readdirSync(out, { recursive: true, withFileTypes: true })
-		.filter((file) => file.isFile())
-		.map((file) => relative(out, join(file.parentPath, file.name)).split(sep).join("/"))
-		.sort()
-		.map((name) => ZipEntry.createSync(name, readFileSync(join(out, name))));
-	const archive = Buffer.concat([...createZipArchiveSync(entries)]);
-	writeFileSync("dist/" + zip, archive);
-	console.log(zip, archive.length, "bytes");
-}

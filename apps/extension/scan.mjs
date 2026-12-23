@@ -6,7 +6,7 @@ import { plan } from "@fox-dive/technologies";
 let worker;
 function analyze(scripts, page, status) {
 	return new Promise((resolve, reject) => {
-		worker ??= new Worker("worker.mjs", { type: "module" });
+		worker ??= new Worker("worker.js", { type: "module" });
 		const timer = setTimeout(() => fail("Scan timed out."), 30000);
 		function fail(message) {
 			clearTimeout(timer);

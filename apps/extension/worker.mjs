@@ -2,7 +2,7 @@ import { engine } from "@fox-dive/parser";
 import { inspect } from "@fox-dive/engine";
 const clock = () => performance.now();
 async function load(name) {
-	const r = await fetch(new URL(name, import.meta.url));
+	const r = await fetch(new URL(name, self.location.href));
 	if (!r.ok) throw Error("Missing engine resource");
 	return new Uint8Array(await r.arrayBuffer());
 }
@@ -77,7 +77,7 @@ async function acquire(scripts) {
 	}
 	await Promise.all(Array.from({ length: 6 }, nextScript));
 }
-self.onmessage = async ({ data: { scripts, page } }) => {
+export async function analyze({ data: { scripts, page } }) {
 	try {
 		const start = clock();
 		ready ??= Promise.all([load("engine.wasm"), load("db.bin"), load("signals.json")]).then(
@@ -104,4 +104,4 @@ self.onmessage = async ({ data: { scripts, page } }) => {
 		ready = null;
 		self.postMessage({ error: "Analysis failed. Try scanning again." });
 	}
-};
+}

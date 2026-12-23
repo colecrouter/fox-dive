@@ -8,5 +8,10 @@
 		"@fox-dive/engine": "0.1.0",
 		"@fox-dive/parser": "0.1.0",
 		"@fox-dive/technologies": "0.1.0"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"svelte": "^5.63.0",
+		"wxt": "0.21.5"
 	}
 }

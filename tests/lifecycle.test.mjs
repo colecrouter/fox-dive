@@ -21,8 +21,8 @@ test("application bundles and CLI use the production catalog", () => {
 	);
 	assert.equal(result.version, version);
 	for (const file of [
-		"extension/worker.mjs",
-		"extension-compact/worker.mjs",
+		"extension/worker.js",
+		"extension-compact/worker.js",
 		"playground/index.html",
 	])
 		assert(read("dist/" + file, "utf8").includes(version), file);
