@@ -33,8 +33,8 @@ The workspace tools, shared packages, extension, scan CLI and tests use strict T
 ## 7 — Real-world validation (in progress)
 
 1. **7.1 complete.** The [public deployment pilot](deployments.md) records 24 candidates, 14 pinned routes and 30 explicit route and technology labels across development and blind splits.
-2. **7.2 next.** Compare Fox Dive and Wappalyzer on the same pages. Use independent evidence for labels. A dependency listing alone cannot establish what reached the browser.
-3. Report coverage, false positives, scan time and acquisition failures separately for ordinary and optional reload scans.
+2. **7.2 complete.** The [paired popup comparison](comparison.md) found missing ES module inputs and timing-sensitive results. Keep the original blind comparison separate from the two diagnostic repeats.
+3. **7.3 next.** Report coverage, false positives, scan time and acquisition failures separately for ordinary and optional reload scans.
 4. Rank missing technologies and capabilities by observed impact. Evaluate fingerprint utility by replaying candidate removals against fixed positives and controls. Preserve collision history.
 
 ## 8 — Release preparation

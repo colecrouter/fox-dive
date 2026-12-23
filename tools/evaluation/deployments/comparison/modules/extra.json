@@ -1,0 +1,82 @@
+{
+	"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js": {
+		"sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://evedensity.github.io/MineWorld/js/voxel.js": {
+		"sha256": "d82bcf8eca9f7b1b2ba1faf9be0a82601e95109d9fc86b5b5f54c3a05a70342e",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://evedensity.github.io/MineWorld/js/animals.js": {
+		"sha256": "3e705b122691c4af0c5353d09fdcc16cf997b6e17485a47e9bcc8d2d3091cb20",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://evedensity.github.io/MineWorld/js/noise.js": {
+		"sha256": "1495a7f25db251d14f3db287f92b2cd4789de71f0ff1c4c30bb802e5b4540673",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/react@18.3.1": {
+		"sha256": "fe14009a42dc84ce0d41fc48a09fcd216dd5b420ee812a3776fcdc1a2b7b83cd",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/react-dom@18.3.1/client": {
+		"sha256": "224bbab95d45c05d97b9dd0e90478c982ba59a6619b4839d91286aed4b500fdc",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/htm@3.1.1": {
+		"sha256": "a9724e419891830611f8ad93bb29d58dda0faa4c24c5be2ff71e05b269f03afd",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://juxhinr.github.io/bindwidth/src/engine.js": {
+		"sha256": "ade4085901da4f1260a9fa6616cdcc8de30995729bbac30447eccc659223c1a4",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://juxhinr.github.io/bindwidth/src/io.js": {
+		"sha256": "aae734db54f259e42a6fd0651c8029c0f29c4df9884be45e498702f5d49036e7",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://juxhinr.github.io/bindwidth/src/rfq.js": {
+		"sha256": "4f119217e77529806c69576422e104abc44be6ec7fc43bb24063f59a429f3c56",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/react@18.3.1/es2022/react.mjs": {
+		"sha256": "fec8d5ab4ffa55c8b563abc31060c3dc0205699aff20beec4aba0311efdcc1a0",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs": {
+		"sha256": "8d74245ed18f92dd4df0299b26a53dd6015f91beedf6cdef49463ba4e3063909",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/react-dom@18.3.1/es2022/client.mjs": {
+		"sha256": "d68545ce29e9d2dd03261912eaf97e5f81469e9a9a7edcab3a91da6093d17606",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/htm@3.1.1/es2022/htm.mjs": {
+		"sha256": "6c0d0967b9cc95f4f7db768425d3992757d814f95b0a7fc963a904b25bd7b873",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/scheduler@%5E0.23.2?target=es2022": {
+		"sha256": "aadd8c46c5a49c6d19db9cd46c889a076cad739521e802c8cb9896baf1877034",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs": {
+		"sha256": "8a1a8a363eb417fc8d40f6b15132e8964320782d7169e68fc6ac98b8b8c201eb",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	}
+}

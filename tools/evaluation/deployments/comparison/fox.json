@@ -1,0 +1,78 @@
+{
+	"name": "Fox Dive",
+	"version": "0.1.0",
+	"chromium": "161.0.8219.4",
+	"cache": "72cf60d4fe094bdfd82be4760ee6f9d75415ef6e606162f3e6224b2b0e844c47",
+	"rows": [
+		{
+			"key": "javascript-game1",
+			"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+			"possible": []
+		},
+		{
+			"key": "javascript-game2",
+			"names": [],
+			"possible": []
+		},
+		{
+			"key": "portfolio1",
+			"names": ["Font Awesome"],
+			"possible": []
+		},
+		{
+			"key": "weather-app1",
+			"names": ["Google Font API"],
+			"possible": []
+		},
+		{
+			"key": "reactjs1",
+			"names": ["Prism"],
+			"possible": []
+		},
+		{
+			"key": "reactjs2",
+			"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+			"possible": []
+		},
+		{
+			"key": "vuejs2",
+			"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+			"possible": []
+		},
+		{
+			"key": "javascript-game3",
+			"names": [],
+			"possible": []
+		},
+		{
+			"key": "calculator3",
+			"names": ["Google Font API"],
+			"possible": []
+		},
+		{
+			"key": "calculator4",
+			"names": ["Bootstrap", "Font Awesome", "jQuery"],
+			"possible": []
+		},
+		{
+			"key": "portfolio3",
+			"names": ["Google Font API"],
+			"possible": []
+		},
+		{
+			"key": "portfolio4",
+			"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+			"possible": []
+		},
+		{
+			"key": "weather-app3",
+			"names": ["Font Awesome", "cdnjs"],
+			"possible": []
+		},
+		{
+			"key": "vuejs3",
+			"names": ["Google Font API", "JSZip", "Vue"],
+			"possible": []
+		}
+	]
+}

@@ -1,0 +1,104 @@
+{
+	"name": "Wappalyzer - Technology profiler",
+	"version": "6.12.15",
+	"chromium": "161.0.8219.4",
+	"settled": true,
+	"cache": "085f646fdd62410451136aa36333a30be1e6be9003cc2e468029efd3bcb37a2c",
+	"rows": [
+		{
+			"key": "javascript-game1",
+			"names": [
+				"Bootstrap",
+				"Cloudflare",
+				"Font Awesome",
+				"GitHub Pages",
+				"Google Analytics",
+				"Popper",
+				"cdnjs",
+				"jQuery"
+			]
+		},
+		{
+			"key": "javascript-game2",
+			"names": ["GitHub Pages"]
+		},
+		{
+			"key": "portfolio1",
+			"names": ["Font Awesome", "GitHub Pages", "Masonry"]
+		},
+		{
+			"key": "weather-app1",
+			"names": ["GitHub Pages", "Google Font API"]
+		},
+		{
+			"key": "reactjs1",
+			"names": ["Docsify", "GitHub Pages", "Marked", "Prism", "jsDelivr"]
+		},
+		{
+			"key": "reactjs2",
+			"names": [
+				"GitHub Pages",
+				"Google Analytics",
+				"Google Font API",
+				"Google Tag Manager",
+				"Next.js",
+				"React",
+				"Tailwind CSS"
+			]
+		},
+		{
+			"key": "vuejs2",
+			"names": [
+				"GitHub Pages",
+				"Google Analytics",
+				"Nuxt.js",
+				"React",
+				"Vue.js",
+				"Webpack",
+				"core-js"
+			]
+		},
+		{
+			"key": "javascript-game3",
+			"names": ["GitHub Pages", "Three.js"]
+		},
+		{
+			"key": "calculator3",
+			"names": ["GitHub Pages", "Google Font API", "Open Graph", "React"]
+		},
+		{
+			"key": "calculator4",
+			"names": ["Bootstrap", "Clipboard.js", "Font Awesome", "GitHub Pages", "jQuery"]
+		},
+		{
+			"key": "portfolio3",
+			"names": ["GitHub Pages", "Google Font API", "jsDelivr"]
+		},
+		{
+			"key": "portfolio4",
+			"names": [
+				"Bootstrap",
+				"Cloudflare",
+				"Font Awesome",
+				"GitHub Pages",
+				"Google Font API",
+				"Open Graph",
+				"PWA",
+				"Popper",
+				"Twitter",
+				"anime.js",
+				"cdnjs",
+				"jQuery",
+				"jQuery CDN"
+			]
+		},
+		{
+			"key": "weather-app3",
+			"names": ["Cloudflare", "Font Awesome", "GitHub Pages", "OpenWeatherMap", "cdnjs"]
+		},
+		{
+			"key": "vuejs3",
+			"names": ["GitHub Pages", "Google Font API", "Google Maps", "Vue.js", "core-js"]
+		}
+	]
+}

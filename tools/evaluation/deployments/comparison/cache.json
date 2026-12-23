@@ -1,0 +1,593 @@
+{
+	"https://naoxink.github.io/idle-traveller/": {
+		"sha256": "b812c78ebef12245e351e9737eafeac04c9762e88213b1c9f9c8ff15d9fc5796",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/vendor/jquery/jquery-3.2.1.min.js": {
+		"sha256": "87083882cc6015984eb0411a99d3981817f5dc5c90ba24f0940420c5548d82de",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/vendor/bootstrap/js/bootstrap.min.js": {
+		"sha256": "0e25895d7caaf355a53d19c37c69a06198f668e5422b211d27597ed93983b80b",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/vendor/notifIt/js/notifIt.min.js": {
+		"sha256": "1dee43744a50d37e9bf6893079802ea5f3aa6b952dcf54eadffcc9edde70e305",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js": {
+		"sha256": "5292e677fe712c80863414e9e73f3678d86d409f751392b6803b70a949fc1017",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/js/achievements.js?1045": {
+		"sha256": "ebd7a59fdadf8b8505d11668a633cb73f4724d6ff5faf1fc5e155743bdb36a72",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/js/stats.js?1046": {
+		"sha256": "c0be5fbc6d0b985ffb9d15eb17b0383eb923143d69add5be07f195a6b5fa2f97",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/js/upgrades.js?1046": {
+		"sha256": "2e11ac87abd90c0e82813324dd556ac240facefbce95aae52684e9c38a32bec8",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/js/core.js?1046": {
+		"sha256": "2fa855cfdc6b0b3634d8d2deacdb84b2c54721807636aa007df60313946b081e",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/js/main.js?1046": {
+		"sha256": "de27eb7dfc076932ee2a6411c615666e8a33b1bf080920bb0f7bbecfdd6fddba",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/vendor/bootstrap/css/bootstrap.min.css": {
+		"sha256": "9bf87f7140c085febf881462c536ee73cf9183670811342d3dc1fd0f7a762a0d",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/vendor/font-awesome/css/font-awesome.min.css": {
+		"sha256": "799aeb25cc0373fdee0e1b1db7ad6c2f6a0e058dfadaa3379689f583213190bd",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/js/shop.js?1046": {
+		"sha256": "30b472332637765e25b543fa9b64a6bcc520ba596ab6d284f3915a234384b40a",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/vendor/notifIt/css/notifIt.min.css": {
+		"sha256": "d896e78b8bb662447a46343cf1e314586f532ffa36055cf289a486dc8b5dd124",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://naoxink.github.io/idle-traveller/css/main.css?1045": {
+		"sha256": "1db0de1d58b28ff62e42deeed1ef3bb737db3a72b1b2d13ef4bc29e11a5273c9",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://rishabhdevbanshi.github.io/Pacman-Game/": {
+		"sha256": "7c952632f33b565047e216ad3775f98d514f41e74d769c8ec0675c74ded3c45d",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://rishabhdevbanshi.github.io/Pacman-Game/app.js": {
+		"sha256": "c6ff704ee296363674382827fc34781ee28713164bab2ae257bc45d4972a8ed5",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://rishabhdevbanshi.github.io/Pacman-Game/styles.css": {
+		"sha256": "d1af6c8c79c8e2a5665d894580d097c4fd1ac1929b0ae47e2e91448ca81e0497",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/": {
+		"sha256": "c10da8869d41ff49ae282a8bfa03dc99214bbc592beee02ca32b508335f50a85",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/lib/masonry.js": {
+		"sha256": "367d6afdfc741fb48d2d9310e47c3924b693459a74c882c0fc545ec5ed7d55d2",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/seer.js": {
+		"sha256": "ffba37aa970d977363bd2ae3e334213f9600c59466a93d57ed70e0be0579bab8",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/lib/imagesloaded.js": {
+		"sha256": "96abf166b3cbb5f7df525d86fdeeeccea4af3c120b19bc26b0613530a94e8b44",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/lib/theme.js": {
+		"sha256": "c9d045f15897184499ac62338c70d251c53bab893e809e7c9409282352db4c54",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/view/util.js": {
+		"sha256": "97422482f9fa0961afc40da23cadc3b4f045b6a89a3088b16a7a881f2182d580",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/content/settings.js": {
+		"sha256": "cd1f32d61c8d98ac2617a97ccccd63a689a4dfa851808f3040969535f0e47c97",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/lib/indental.js": {
+		"sha256": "3ddd48d6a3402bfe60a57565a510663357b6510250056a2f6b1b68a0fad82bec",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/content/data.ndtl": {
+		"sha256": "2123eafead426c8feef6a274b80b2f320f0e3be3b4f3743c14259b761811d991",
+		"type": "application/octet-stream",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/view/nav.js": {
+		"sha256": "3bc0e955f259d1a12f2c1c4605455db3ff40fe338d662cda871a13df4541889a",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/wrap.js": {
+		"sha256": "077ff7f0cc8f9e072f26f4b183be3550b206c4cf484013652c9c30cd052720df",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/view/grid.js": {
+		"sha256": "5418afb27919eb5c82728a3dcf9307da67279e084b5adcd16b20fa17d84142f1",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/add.js": {
+		"sha256": "c1ea61570538a12fd6118fb55bafd774d27e422eed0f0f63ebaf1769181343e4",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/lightbox.js": {
+		"sha256": "9315e31728b75a069b623761e1595fbf95527f8ad2be4c4a2cc319f34f1d966b",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/asset/style.css": {
+		"sha256": "7a0afcfaea5e25d852c2e51132c9029c84d72e79845208ae629a70ebdce90d64",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/logic/main.js": {
+		"sha256": "757e8eaf3aa89aa2f2784195217186c7f429e19b67ac91402caced1d6296ab8b",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kormyen.github.io/memex/asset/fontawesome/css/all.css": {
+		"sha256": "c46772907a4357f5b495f150ede6292197c5f7e4088fda4637b4a92a07fc9de0",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://arindal1.github.io/30Day-JS/": {
+		"sha256": "fcabac524d1b8d771302c5c2679d3ae1d378bedea730205d2a4c1a0a04621a05",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://arindal1.github.io/30Day-JS/res/script.js": {
+		"sha256": "4e38cf2575b0b04c57da62b6602b5ddf324464eaec25498605f3cb11c13f53b8",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://arindal1.github.io/30Day-JS/res/style.css": {
+		"sha256": "c342edad755b0df9563a55af22ef89c0ee8c0fb8b0e08c93202b5cf65719919b",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap": {
+		"sha256": "4cac812dd15192ea8cbb054f399df8ed32119e645efc9a379b60d1593d9144e7",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://softchris.github.io/react-book/": {
+		"sha256": "bf02e1020985d730f2b630a9eafeec759335674959cad7b7b387060ffb288cdf",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js": {
+		"sha256": "80efc76ea587e1c08f944f9d0046a02d07a57f0ad6828dc87db20b51e7f07975",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple.css": {
+		"sha256": "3002232108e34a975b9713cd45fc242c8de71db3de57fcef003e8f6d0a39fac2",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/": {
+		"sha256": "0fc0ee7e04d3611ec6b8d96ec16ccc74511ba7348441eaac5fecc54814133f51",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/main-dc1c692d63c50e17.js": {
+		"sha256": "d4fa6191cc6b0b2e1f00efde5834f37557df2f242dda4e4c81b75350abf33784",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/framework-114634acb84f8baa.js": {
+		"sha256": "cc76e8d9def9ded50761a877750bab9afab8d4873351a0088e44811c8a4f54e3",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/webpack-b8f8d6679aaa5f42.js": {
+		"sha256": "131c150fa4719bf2679a750ab1dc4118ba2180635e3776e4bddeca690368f10c",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js": {
+		"sha256": "0225eb034d024a03bdc90ea6c79f56193662e7c3eee909696298820e517cbb83",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/269-d3f19ef322895985.js": {
+		"sha256": "a31ac15bdd0c8d310643644e27c4ef847173c24d505b88e7ea210b4ddd1c90d7",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/pages/index-ec51c54d6820efbb.js": {
+		"sha256": "f21524ce041f687fb5104e9b9701e3312c630e4e66cceb2684bdd91eaee75057",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/pages/_app-5258482dbf006fab.js": {
+		"sha256": "244b167931bbd759ce33718767ff5cdc1930b81c601eb0a3042c1dd4e38ebb29",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/chunks/b637e9a5-6cf11adc33c7fdd4.js": {
+		"sha256": "951f952d7f21173e1c7b8b5644957c9236900872ac8ef82a395ccd00c3589aa0",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/hZw1vZFyciX8KNwN_UDld/_ssgManifest.js": {
+		"sha256": "6f5b4aa00d2f8d6aed9935b471806bf7acef464d0c1d390260e5fe27f800c67e",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/css/a1f7dca937573fa6.css": {
+		"sha256": "f42fd71eee9572163c612e650c906bf4e86d63e6d9eb9b9c464cc1913a66180e",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://vivek9patel.github.io/_next/static/hZw1vZFyciX8KNwN_UDld/_buildManifest.js": {
+		"sha256": "cf712d47651c78c99c399bfcc8cffc80a170482b4b98b9754f904385c8d3d21f",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://lecoupa.github.io/awesome-cheatsheets/": {
+		"sha256": "ac5f2d5b7c73b7a1c7d93cf2c3c1de55abd525435f3514db81fd01c200a74603",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://lecoupa.github.io/awesome-cheatsheets/_nuxt/vendor.8c8c4b8e213271f210af.js": {
+		"sha256": "cb1cd528010aa07d8cfcd22d54f2c087be3ad2d8c2a95757c27df9e708359990",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://lecoupa.github.io/awesome-cheatsheets/_nuxt/manifest.3418ea614aef952d91e6.js": {
+		"sha256": "a68bb694027cfb9d3816ad6c7509e4b3ef266ac1f0f045511169aee6de9c277e",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://lecoupa.github.io/awesome-cheatsheets/_nuxt/layouts/default.2179d0657b6bc059b4b8.js": {
+		"sha256": "08799a5ef750e7fd2f890b019cd1f99b58042c1df0e272ea28218d7100328a78",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://lecoupa.github.io/awesome-cheatsheets/_nuxt/pages/index.c123f450264aa4af335d.js": {
+		"sha256": "f56efe01f47a691c73e127b2dad306fc8493bde77dff18f8f9d3e46f69f3e4b4",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://lecoupa.github.io/awesome-cheatsheets/_nuxt/app.b7fbba3d0b8c9da004ba.js": {
+		"sha256": "1e380ca003f49318747caaa88799608add9179fc04f0dd47836f0fd7fa4ae148",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://evedensity.github.io/MineWorld/": {
+		"sha256": "560a4de608e99c0cb6fc02b60533d79b2ca06479a0269341826eeaa2465ee972",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://evedensity.github.io/MineWorld/js/game.js": {
+		"sha256": "ad7929f7c5176d09b2a57d261181975423272f2ba1de32459ebe8c3bdf0286a0",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://evedensity.github.io/MineWorld/styles/main.css": {
+		"sha256": "aca6688dcba4636da2b5b2820c32c8876034940f111115b4a93b92a84ad831d5",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://juxhinr.github.io/bindwidth/": {
+		"sha256": "3c47dcc3d906c8e1abbcdd14d960976593d1027b8a878b92b47286d6736549af",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap": {
+		"sha256": "a039e355466584b96a8fb4f7c17b426229b3e00c8257c2010b9d58213329abde",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://juxhinr.github.io/bindwidth/src/app.js?v=14": {
+		"sha256": "cca54c3c3ab9be13117fecffbc838f3893a57863dcca2cbe84e3611a0a926cc8",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://juxhinr.github.io/bindwidth/assets/styles.css?v=14": {
+		"sha256": "a6383a2630c0c5405e9c1fc06d00cce7efd0c4f8f244c494f19990ca160d6a5f",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/": {
+		"sha256": "2c8fb26490f0f450e6e266f106f7ea8600a3473d4f61258e04f887f6f022cb1c",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/clipboard.js": {
+		"sha256": "ce94fba6cfd5c32c8c4792d541d4412da423a354761bd1ef0090602b5b95d1d3",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/jquery-3.3.1.min.js": {
+		"sha256": "e6e69af9f1bdd10621b3778c13a15fdd8c451a56583e8e1426ff32fa17b23681",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/jquery.pubsub.js": {
+		"sha256": "f2a66b59aa8a02d3eca85b03e9dc5561ed90fa4b365bffaaa66dc601611f4bbf",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/bignumber.js": {
+		"sha256": "d99c4ec0e75620c5d238aa941055635a8d1152831536e1015b49ccb591ef9d93",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/bootstrap.js": {
+		"sha256": "a4831a4b67fc1bebf996bbf08711e8404bc155a7e581aa42e74991b4cfec5993",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/bootstrap-switch.js": {
+		"sha256": "939ee7e060ad5d6126e0e08c0401433b1cebac8b15a26fe000ef9357d9c66d59",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/cleave.js": {
+		"sha256": "7e1b5eb70fbfed490670ac62fefe12b0abf239f7ba564d41bfde80e1a1219439",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/bootstrap.bundle.js": {
+		"sha256": "54491fcc7087dac3145622f773753513c67ac4988465b1a2095b3dae149ed554",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/js/scripts.js": {
+		"sha256": "6d6cbcdcd6b8f896f7037494ea4d4c7ee65803bcdad40093a42adddbf7c32511",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/css/default.css": {
+		"sha256": "69651448894fbdf0861e41325c81ca458e855b4b88a914a215101cd156ca4d83",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/css/component.css": {
+		"sha256": "3585f64d4619fc12db464dde7f9cc962ae74f13c2dfa1b870504944eed8948d7",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/css/styles.css?v=1.0": null,
+	"https://idouble.github.io/Binary-Calculator-JavaScript/css/bootstrap-grid.css": {
+		"sha256": "99d051f612d72bc1fc0179873191ab1eecdee946379e52da6330bf7cf7360b84",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/css/bootstrap-switch.css": {
+		"sha256": "a2f64647b74153f18bdf1e845c3b3023d8b601f1fa2da2113a192a8ba2894741",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://idouble.github.io/Binary-Calculator-JavaScript/css/bootstrap.css": {
+		"sha256": "2686b3eb98da7faabad4d6776e42d303a60fb6e1620b37dc6ca0f89abd02f1f5",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://use.fontawesome.com/releases/v5.0.13/css/all.css": {
+		"sha256": "43730866612149a27f49159d7c4f19185c8694bb91bf41abc884a6fe1346e96e",
+		"type": "text/css",
+		"cors": null
+	},
+	"https://2kabhishek.github.io/projects/": {
+		"sha256": "ab8c462af11cc8f4b0a2cccbf5b0a0b5b4424fd3b976306f72a6a8bd33c307e5",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://2kabhishek.github.io/projects/script.js": {
+		"sha256": "7360a2fbc672d28401742f7fcce8f84557ebbb54763e6dc2aeca2c51d14472f9",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdn.jsdelivr.net/npm/devicon@2.17.0/devicon.min.css": {
+		"sha256": "fe6b37ed6edcbb9172c0c7739c5dc52f4ca7cc033ed9e8f665ed4ac67a9950fe",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap": {
+		"sha256": "e5adcf579dc71783b053150776876000dc2becc3efb3fda492ea324929ee00b4",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://2kabhishek.github.io/projects/style.css": {
+		"sha256": "ae3e1e02947cda4db3329c8abdf73b5127dd8a6c7cb7350414b70095df14e820",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/": {
+		"sha256": "08a0c1e4dd784cfba66430e148b8fd7accd3358d50395891bee6ce2e821885b1",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js": {
+		"sha256": "66f3a07e1fa9b64a686b66381e4458dbc8abf3dbbff954720c4eec07b84411c2",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js": {
+		"sha256": "0a34a87842c539c1f4feec56bba982fd596b73500046a6e6fe38a22260c6577b",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://code.jquery.com/jquery-3.3.1.slim.min.js": {
+		"sha256": "dde76b9b2b90d30eb97fc81f06caa8c338c97b688cea7d2729c88f529f32fbb1",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/libs/jquery-3.4.1.min.js": {
+		"sha256": "0925e8ad7bd971391a8b1e98be8e87a6971919eb5b60c196485941c3c1df089a",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/libs/anime.min.js": {
+		"sha256": "f7c439ef85646d5f8f9315c229280bea356af66ad56d2eee09d03ebedd2c2d2f",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/libs/vanilla-tilt.js": {
+		"sha256": "8fa490924dd1bf84dd813b97c189e615ed0031eb9c8ae48cec81bb59916e5341",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/app.js": {
+		"sha256": "130602b3904e05d746cdc3902bfbb6221c95965c07046347384f2701af14ff49",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/libs/jquery.waypoints.min.js": {
+		"sha256": "368daab67b1a5b2b2802edbbac79a2aa4ba992a2ebf9c67b98ad784d8004018c",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/sounds.js": {
+		"sha256": "23649d39bc8526acadb0f653484c6e2d6cc405099f97d2a5cea48633621a4ed5",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/js/animation-waypoints.js": {
+		"sha256": "f2faee7fe38b2556f56a40b0eba0b7dcf5878b796990c715ce7bdeeba12ffc2e",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Roboto&display=swap": {
+		"sha256": "c42e0644a6b9300d3b9cde022e9ff4505d8c1c0d43df7bbb382fde81998e8148",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Raleway&display=swap": {
+		"sha256": "b773499d6b3c094529e57b089b5290661b5e854faf7b845a85dfe43071490098",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Quicksand&display=swap": {
+		"sha256": "006b7cb30e2ed5563470e3caecdecfa1dff29fc12f5b1b2f8f178e134e365561",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.css": {
+		"sha256": "c374efba54279628793f04e10ebf5d0c1b4dbc36b3f4132d9235f01d64ca5c8e",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Turret+Road&display=swap": {
+		"sha256": "9711616d5bdcee1a6750aeddd2d3c568315f36a0b37900d63781f37ae7c6981d",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Fascinate+Inline&display=swap": {
+		"sha256": "1848157fd35d58be36e0d1a934959917c873d4874f8cdbf3fc48c8c31cddad52",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Satisfy&display=swap": {
+		"sha256": "c66f56fdd25bebe08a28c02a8c6446d603c3f990ebdb718e2820c8e9c43570a6",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css": {
+		"sha256": "799aeb25cc0373fdee0e1b1db7ad6c2f6a0e058dfadaa3379689f583213190bd",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css": {
+		"sha256": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/css/styles.css": {
+		"sha256": "9b7644010f22c1ff3ad28902608338a4d2473a4ee2d2b4c0db1c58c940d0fc40",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://bennycarlsson.github.io/MyPortfolio-Hacktoberfest2019/animation/title.css": {
+		"sha256": "1142a17ceac9480638316c2b41268ed2534f9c816d946dc23b7cb1d006ad48f5",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kaushalsahu07.github.io/weather/": {
+		"sha256": "1fdf08f62e4fed766b39d3957eaed3d63c1040ae6742a3fbe6f6bd058e66d895",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kaushalsahu07.github.io/weather/js/main.js": {
+		"sha256": "8da61b349f4caa932e2badee75ab66225b1c130f4a8153d126bf322276bc86b6",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	},
+	"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css": {
+		"sha256": "1edb1725a9ea8ca4dcf2f5508cee183218aa1685e47c1b23056717f754f58ebf",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://kaushalsahu07.github.io/weather/css/style.css": {
+		"sha256": "02c00d7c07aad04696518a382694ed2af0b1467f69062d7ac032fb14351bf4dd",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://akryum.github.io/vue-googlemaps/": {
+		"sha256": "207983a312a9b14ea3f59eca71c6df07194c540be9c90e1907e09fc7ee0097a9",
+		"type": "text/html; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,400italic": {
+		"sha256": "a95ce4ef8ac4db70a3a1747fa5328a2bc743714375882aaa3107b3f0c1e1be10",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://fonts.googleapis.com/icon?family=Material+Icons": {
+		"sha256": "07bd90fa08501eef587462beb0d267aef595c95292e002a30c5cd5a20b4af211",
+		"type": "text/css; charset=utf-8",
+		"cors": "*"
+	},
+	"https://akryum.github.io/vue-googlemaps/build.js": {
+		"sha256": "a0071f6c5df47bbf90ec86c9c2f1e53743415c231bcd636ee5bc42169c272b37",
+		"type": "application/javascript; charset=utf-8",
+		"cors": "*"
+	}
+}

@@ -1,7 +1,13 @@
 import type { BrowserContext, Page } from "playwright";
 import assert from "node:assert/strict";
 
-export async function toolbar(context: BrowserContext, page: Page, base: string) {
+export async function toolbar(
+	context: BrowserContext,
+	page: Page,
+	base: string,
+	name = "Fox Dive",
+	path = "popup.html",
+) {
 	const instance = context.browser();
 	assert(instance, "Expected a Chromium browser for toolbar automation");
 	const browser = await instance.newBrowserCDPSession();
@@ -11,8 +17,8 @@ export async function toolbar(context: BrowserContext, page: Page, base: string)
 	assert(tab, "Could not find the test tab");
 	const { targetId } = tab;
 	const { extensions } = await browser.send("Extensions.getExtensions");
-	const extension = extensions.find((e) => e.name === "Fox Dive");
-	assert(extension, "Fox Dive was not loaded");
+	const extension = extensions.find((e) => e.name === name);
+	assert(extension, name + " was not loaded");
 	const { id } = extension;
 
 	async function open() {
@@ -20,7 +26,7 @@ export async function toolbar(context: BrowserContext, page: Page, base: string)
 		let popup;
 		for (let i = 0; i < 50 && !popup; i++) {
 			popup = (await browser.send("Target.getTargets")).targetInfos.find(
-				(t) => t.url === "chrome-extension://" + id + "/popup.html",
+				(t) => t.url === "chrome-extension://" + id + "/" + path,
 			);
 			if (!popup) await page.waitForTimeout(40);
 		}
