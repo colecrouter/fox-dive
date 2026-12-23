@@ -63,11 +63,21 @@ vp exec playwright install chromium
 vp run verify
 ```
 
-On Linux a fresh CI machine may need Playwright's `--with-deps` option. Verification runs Vite+ lint, strict TSRS checks, rustfmt checks, a complete build, the catalog and engine tests, the CLI, the playground and both extension toolbar actions. [CI](.github/workflows/verify.yml) uses this same entry point. For a shorter run use `vp run test` without Chromium, or `vp run validate` for detector development. Use `vp run format` to format production sources.
+On Linux a fresh CI machine may need Playwright's `--with-deps` option. [CI](.github/workflows/verify.yml) runs the same `vp run verify` command.
+
+| Command | What runs | Playwright Chromium |
+| --- | --- | --- |
+| `vp run validate` | Compile the catalogues, check types and verify fingerprint checksums | No |
+| `vp run build` | Validate and build the release artifacts | No |
+| `vp run test` | Build and run the Node tests, including boolean detector fixtures | No |
+| `vp run test:fixtures` | Compile the catalogues and check HTML detector fixtures in inert documents | Yes |
+| `vp run verify` | Lint, formatting checks, Rust checks, both test suites and browser smoke tests | Yes |
+
+Use `vp run format` to format production sources. For focused detector work, `vp run catalog ID` checks one entry's examples locally with JSDOM.
 
 ## Research boundary
 
-The [research archive](docs/research/archive.md) preserves the experiments behind the catalogue. Ordinary builds and tests need only the workspace install. Use `vp run optional install rendered` for browser recipes or `vp run optional install fingerprints` for reference extraction and bundle evaluation. Replace `install` with `clean` to free the space afterwards. `vp run optional clean all` removes both sets of optional dependencies while preserving the root install, lockfiles and fixtures.
+The [research archive](docs/research/archive.md) preserves the experiments behind the catalogue. Ordinary builds and Node tests need no optional fixture installs. Use `vp run optional install rendered` for browser recipes or `vp run optional install fingerprints` for reference extraction and bundle evaluation. Replace `install` with `clean` to free the space afterwards. `vp run optional clean all` removes both sets of optional dependencies while preserving the root install, lockfiles and fixtures.
 
 Validation repacks human-readable reference data and verifies it against the [reviewed SHA-256 checksums](tools/fingerprints/review.json). Promote fingerprint changes explicitly with their input inventory and regression evidence. The inventory records direct reference inputs and does not replace a third-party license audit before publishing.
 
@@ -84,4 +94,8 @@ New native ESM sources use `.mts` with explicit import extensions and erasable t
 
 Open the repository root in VS Code for [catalogue JSON validation](catalog/README.md#editor-validation). The workspace maps filenames to local schemas. No per-file schema fields or editor extensions are required.
 
-The root prepare script applies the Effect language service to workspace TypeScript for editors and to TSRS for command-line checks. In VS Code select the workspace TypeScript 7 version when prompted. Check `vp exec tsrs --version` and `vp exec tsc --version` for the Effect build suffix. Update the compiler and [Effect tooling](https://github.com/Effect-TS/tsgo) together. Keep the Oxlint and Oxfmt overrides until both Vite+ commands pass on Linux without AVX2.
+The root prepare script patches both TypeScript and TSRS with the [Effect language service](https://github.com/Effect-TS/tsgo). The [VS Code settings](.vscode/settings.json) select the [TSRS SDK](https://github.com/oxc-project/tsrs/blob/main/docs/LSP.md#editor-setup) on Linux and macOS. Accept the workspace SDK prompt in a trusted checkout. On Windows, use the native TSRS platform directory described in the SDK guide. Check `vp exec tsrs --version` for the Effect build suffix. Update the compiler and Effect tooling together.
+
+The [Vite+ extension pack](https://viteplus.dev/guide/ide-integration) includes Oxc, which runs the workspace formatter and linter using [vite.config.ts](vite.config.ts). JavaScript, TypeScript and CSS format on save. For JSON, HTML, Markdown and YAML, use Format Document. Avoid incidental changes to fingerprint references because their exact bytes are recorded. VS Code delegates Svelte and Rust to their language extensions. The repository format check uses rsvelte and rustfmt for those files.
+
+Keep the Oxlint and Oxfmt overrides until both Vite+ commands pass on Linux without AVX2.

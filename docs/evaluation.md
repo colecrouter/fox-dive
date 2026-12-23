@@ -27,7 +27,11 @@ Run `vp run evaluate --help` for the supported flags. Invalid invocations fail b
 
 For trusted development cases with the [browser prerequisites](#comparing-development-cases) installed, try parallel rendering with `vp run evaluate bootstrap --render --jobs 2`. Rendering defaults to one page. The optional `--jobs` flag accepts 1–4 with `--render` or `--runtime-diff`. A single Chromium process uses an isolated page per recipe and reports rows in recipe order. Parallelism affects timing, so use the default for comparable timings. The first recipe failure stops the batch and releases its pages and browser.
 
-Development uses HTML fixtures and previously disclosed pilot cases. Boolean fixtures remain scoring tests under vp run validate. Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
+The [catalogue fixture loader](../tools/catalog/fixtures.mts) splits examples by input type. `vp run test` scores boolean signals directly. `vp run test:fixtures` sends the HTML examples to one Chromium page, parses a fresh inert document for each and runs the extension collector with empty timing data. It blocks external requests and leaves fixture scripts inert. Both suites check the target technology independently of secondary matches.
+
+Focused development evaluation uses JSDOM for static HTML and includes previously disclosed pilot cases. Use `--render` for trusted application recipes that require script execution.
+
+Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
 
 ```json
 [{"pattern":"late script","source":"https://example.org/docs","expected":true,"html":"","requests":[{"name":"https://example.org/sdk.js","initiatorType":"script"}]}]

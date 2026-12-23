@@ -76,7 +76,7 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 
 - [ ] Run `vp run catalog ID` or `vp run catalog /tmp/ID` for a draft. Append an HTML path in a separate run to explain page findings. HTML inspection skips the fixture suite and cannot observe live globals, request history or executed scripts.
 - [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/evaluation/index.mts ID --json` for individual reasons.
-- [ ] Run `vp run validate` for the installed catalog and `vp run verify` for production integration. In parallel trials the coordinator runs full checks after merging. Report results, unsupported cases and remaining risks. Keep holdout inputs, labels and scoring thresholds separate from authoring.
+- [ ] Run `vp run validate` for the installed catalog. Use `vp run test:fixtures` for HTML cases in Chromium and `vp run test` for boolean cases and Node tests. The full `vp run verify` includes both suites and production integration. In parallel trials the coordinator runs full checks after merging. Report results, unsupported cases and remaining risks. Keep holdout inputs, labels and scoring thresholds separate from authoring.
 
 ## Who verifies what?
 

@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { compile } from "./compile.mts";
 import { snapshot } from "@fox-dive/testing";
-import { inspect } from "@fox-dive/engine";
-import { technologies, rules as pageRules } from "@fox-dive/technologies/generated";
+import { assertDetection, detectorFixtures } from "./fixtures.mts";
 import { lookup } from "@fox-dive/fingerprints";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -22,35 +21,10 @@ import {
 import { join, matchesGlob, resolve } from "node:path";
 import { checked, entryDir, loadCatalog, loadEntry } from "./source.mts";
 
-// HTML fixtures exercise collection and scoring. Boolean fixtures bypass the
-// collector so the rule can be tested independently of browser behavior.
-for (const [name, { id }] of Object.entries(technologies)) {
-	if (!pageRules.some((r) => r.name === name)) continue;
-	test("detector " + id, () => {
-		const examples = JSON.parse(read(join(entryDir(id), "fixtures.json"), "utf8"));
-		for (const key of ["positive", "negative"]) {
-			assert(Array.isArray(examples[key]) && examples[key].length);
-			for (const example of examples[key]) {
-				let signals = example;
-				if (typeof example === "string") {
-					const { window } = new JSDOM(example, {
-						url: "https://example.org/",
-					});
-					try {
-						signals = snapshot(window).page;
-					} finally {
-						window.close();
-					}
-				}
-				const hits = inspect(null, [], signals);
-				assert.equal(
-					hits.some((f) => "id" in f && f.id === id && f.name === name),
-					key === "positive",
-					JSON.stringify({ example, hits }),
-				);
-			}
-		}
-	});
+// Boolean examples test scoring without a browser. The Chromium suite exercises
+// the HTML examples using the same cases and the same assertions.
+for (const input of detectorFixtures().signals) {
+	test(input.label, () => assertDetection(input, input.example));
 }
 
 test("a shared probe runs once but each technology scores it independently", () => {
