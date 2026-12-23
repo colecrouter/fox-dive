@@ -63,7 +63,13 @@ Use `vp run fingerprints sources ID` to see the eligible source names and varian
 
 Use `aliases` only for reviewed module moves between releases. A mapping from a previous module path to its current path unifies matching function names before include and exclude filters. See the Redux file above. Unknown paths, unused exclusions, empty reasons and chained aliases fail validation. Excluding a function retains the original observation for future collision review. This does not automatically exclude other functions that call or inline it.
 
-The compiler checks the complete ownership index, including experimental references, background packages, sibling distributions and tree-shaken export controls. It rejects missing observations or ownership conflicts. A reviewed key with ambiguous source attribution stays out of the grouped payload. The [audit](../labs/fingerprint-inventory/audit.md) identified four exceptions. React Redux, D3 Shape, clsx and fast-deep-equal retain their original independent votes. Compact records and the separate signals index keep their original formats.
+The compiler checks the complete ownership index, including experimental references, background packages, sibling distributions and tree-shaken export controls. It rejects missing observations or ownership conflicts. All full records use grouped votes. Unresolved keys stay in the research inventory. Compact records and the separate signals index keep their original formats.
+
+The [attribution audit](../labs/fingerprint-inventory/audit.md) led to three optional selection fields. Each requires reviewed source names and fails if unused. None overrides ownership or admits an arbitrary key.
+
+- `recover` lists functions for which another build of the same file maps the exact same key to one function. Only a missing enclosing span is recoverable. See [clsx](../catalog/technologies/c/clsx/javascript/selection.json).
+- `shared` lists a single set of equivalent functions in one module. An ambiguous key must map to the exact set. All variants of those functions share the first name, even individually attributed variants. See [D3 Shape](../catalog/technologies/d/d3-shape/javascript/selection.json).
+- `commonjs` names the sole function exported by a strict CommonJS module. The tracer checks the original assignment and the generated wrapper assignment. [Fast-deep-equal](../catalog/technologies/f/fast-deep-equal/javascript/selection.json) has just two groups, the implementation and its export wrapper. This is a compound packaging signal. The two parts are correlated and the normal reader can combine them across files. Keep this experimental and check derivative packages.
 
 ## Refresh observations
 

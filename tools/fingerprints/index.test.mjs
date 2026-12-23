@@ -100,3 +100,38 @@ test("explain retains rejected observations with both original owners", () => {
 	assert.deepEqual([...new Set(rows.map((r) => r.technology))].sort(), ["angular", "svelte"]);
 	assert(rows.every((r) => r.index === "observations" && r.paths.length));
 });
+test("source repairs require a matching trace in the same file and reject conflicts", () => {
+	const fn = "foo/a.js#f",
+		paths = ["node_modules/foo/a.js"];
+	const named = { name: fn, paths },
+		gap = { reason: "no enclosing function", paths };
+	const policy = selection({ recover: [fn] }, "foo");
+	assert.throws(() => policy.finish(), /unused/);
+	for (const rows of [
+		[gap],
+		[named, { ...gap, paths: ["node_modules/foo/b.js"] }],
+		[named, gap, { name: "foo/a.js#g", paths }],
+		[named, { ...gap, reason: "outside module" }],
+	])
+		assert(policy.resolve(rows).reason);
+	assert.deepEqual(policy.resolve([gap, named]), { fn });
+	policy.finish();
+});
+test("shared functions require the reviewed set and collapse individual variants", () => {
+	const [a, b, c] = ["a", "b", "c"].map((name) => ({ name: "foo/file.js#" + name }));
+	const policy = selection({ shared: [a.name, b.name] }, "foo");
+	assert(policy.resolve([a, b, c]).reason);
+	assert.deepEqual(policy.resolve([b, a]), { fn: a.name });
+	assert.deepEqual(policy.resolve([b]), { fn: a.name });
+	policy.finish();
+	assert.throws(() => selection({ shared: [a.name, "foo/other.js#b"] }, "foo"));
+});
+test("CommonJS boundary requires a verified export for this exact source", () => {
+	const fn = "foo/index.js#equal";
+	const policy = selection({ commonjs: fn }, "foo");
+	const gap = { paths: ["node_modules/foo/index.js"], reason: "no enclosing function" };
+	assert(policy.resolve([gap]).reason);
+	assert(policy.resolve([{ ...gap, exportOf: fn + "2" }]).reason);
+	assert.deepEqual(policy.resolve([{ ...gap, exportOf: fn }]), { fn: fn + " [module.exports]" });
+	policy.finish();
+});

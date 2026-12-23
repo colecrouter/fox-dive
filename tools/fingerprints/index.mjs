@@ -94,7 +94,7 @@ function assets(values) {
 			order(snapshot.order, Object.keys(values)).map((name) => ({
 				name,
 				base: records ? [...records.get(name).votes.keys()] : values[name],
-				votes: records && !records.get(name).legacy ? records.get(name).votes : null,
+				votes: records ? records.get(name).votes : null,
 			})),
 		),
 		"compact.bin": pack(order(snapshot.compact, compact.keys()).map((k) => compact.get(k))),
@@ -178,10 +178,10 @@ switch (action) {
 		assert(d, "Unknown technology");
 		const records = plan(groups);
 		for (const name of names(d)) {
-			const { votes, legacy } = records.get(name);
+			const { votes } = records.get(name);
 			const counts = Object.create(null);
-			if (!legacy) for (const fn of votes.values()) counts[fn] = (counts[fn] ?? 0) + 1;
-			console.log(JSON.stringify({ name, legacy, keys: votes.size, functions: counts }, null, 2));
+			for (const fn of votes.values()) counts[fn] = (counts[fn] ?? 0) + 1;
+			console.log(JSON.stringify({ name, keys: votes.size, functions: counts }, null, 2));
 		}
 		break;
 	}

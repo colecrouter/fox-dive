@@ -55,18 +55,51 @@ test("group widths round trip and malformed records fail closed", () => {
 	bytes[26] = 1;
 	assert.throws(() => lookup(bytes), /group ID/);
 });
-test("production keeps exceptions ungrouped and ships only traced Redux variants", () => {
+test("production groups formerly ambiguous keys and ships only traced Redux variants", () => {
 	const find = lookup(read("dist/extension/db.bin"));
 	assert.equal(find("6598299cc819994783d97fa9"), undefined);
 	const first = find("bd508ed5e7614c68c6a26bd7")[0];
 	assert.equal(first.name, "redux");
 	assert.equal(typeof first.vote, "number");
 	assert.equal(first.vote, find("cc38c287f54144d5789abadc")[0].vote);
-	for (const id of ["react-redux", "d3-shape"]) {
-		const keys = read(
-			"catalog/technologies/" + id[0] + "/" + id + "/javascript/fingerprints.txt",
-			"utf8",
-		).match(/^[0-9a-f]{24}$/gm);
-		for (const h of keys) assert.deepEqual(find(h), [{ name: id, mask: 1 }]);
+	for (const [name, key] of [
+		["react-redux", "e6da5e05dcad91e922f76880"],
+		["d3-shape", "657f6bb3fa72ad8803be3a05"],
+	]) {
+		const [entry] = find(key);
+		assert.equal(entry.name, name);
+		assert.equal(typeof entry.vote, "number");
+	}
+});
+test("experimental small packages require two distinct roles across builds", () => {
+	const dev = lookup(read("dist/development/catalog.bin"));
+	const prod = lookup(read("dist/extension/db.bin"));
+	for (const [name, roles] of [
+		[
+			"clsx",
+			[
+				[
+					"37a2d92c3629c242ee572399",
+					"7ffbaf97e03edf087e7cdad5",
+					"83f1d82389af79a8303cba37",
+					"2fbb9ee679c9de2a5c5fe4ee",
+				],
+				["da739806defbeacf2bf09f81", "ba2430141eb03a32772f2d88", "629bc524a4a4f1f1129c44bd"],
+			],
+		],
+		[
+			"fast-deep-equal",
+			[
+				["7e3e73c83867eef47c121eee", "ea56e51520e49a524bd3a6b5", "4b466fd5238ea69b8738d1ff"],
+				["d00ddae9f12eb2a1e4783deb", "4ed3cef94ae850acc6f2cbef", "8f12e3072b58d62cf0cfecf9"],
+			],
+		],
+	]) {
+		roles.forEach((keys, index) => {
+			for (const key of keys) {
+				assert.equal(prod(key), undefined);
+				assert.deepEqual(dev(key), [{ name, mask: 1, vote: name === "clsx" ? 1 - index : index }]);
+			}
+		});
 	}
 });

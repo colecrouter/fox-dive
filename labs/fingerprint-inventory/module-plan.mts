@@ -8,6 +8,7 @@ export type Row = {
   key: string;
   offset: number;
   boundaryMatch?: boolean;
+  exportOf?: string;
   paths: string[];
   name?: string;
   line?: number;

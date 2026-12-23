@@ -4,8 +4,6 @@ import { load, recipes, verifyInputs } from "./observations.mjs";
 import { owner } from "./owner.mjs";
 import { names, json } from "./source.mjs";
 
-// Attribution gaps recorded in labs/fingerprint-inventory/audit.md.
-export const legacy = new Set(["react-redux", "d3-shape", "clsx", "fast-deep-equal"]);
 const root = (entry) => entry.match(/^(@[^/]+\/)?[^/]+/)[0];
 function add(map, key, value) {
 	if (!map.has(key)) map.set(key, new Set());
@@ -68,10 +66,12 @@ export function selection(config, id) {
 		"Expected selection object",
 	);
 	assert(
-		Object.keys(config).every((k) => ["include", "exclude", "aliases"].includes(k)),
+		Object.keys(config).every((k) =>
+			["include", "exclude", "aliases", "recover", "shared", "commonjs"].includes(k),
+		),
 		"Unknown selection field",
 	);
-	const { include, exclude = {}, aliases = {} } = config;
+	const { include, exclude = {}, aliases = {}, recover = [], shared = [], commonjs } = config;
 	assert(
 		include === undefined ||
 			(Array.isArray(include) &&
@@ -102,8 +102,57 @@ export function selection(config, id) {
 		paths.add(from);
 		paths.add(to);
 	}
+	for (const list of [recover, shared, commonjs === undefined ? [] : [commonjs]]) {
+		assert(
+			Array.isArray(list) &&
+				list.every((fn) => typeof fn === "string" && /^[^#]+#[^#]+$/.test(fn)) &&
+				new Set(list).size === list.length,
+			"Expected distinct qualified functions",
+		);
+	}
+	assert(
+		shared.length !== 1 && new Set(shared.map((fn) => fn.split("#")[0])).size <= 1,
+		"Expected shared functions in one module",
+	);
 	const pending = new Set([...(include ?? []), ...Object.keys(exclude)]);
+	const unused = new Set([
+		...recover.map((fn) => "recover " + fn),
+		...shared.map((fn) => "shared " + fn),
+	]);
+	if (commonjs) unused.add("commonjs " + commonjs);
 	return {
+		resolve(rows) {
+			const names = new Set();
+			const gaps = [];
+			for (const row of rows) {
+				if (!row.reason) names.add(row.name);
+				else if (row.reason !== "no enclosing function" || row.paths.length !== 1)
+					return { reason: row.reason };
+				else if (commonjs && row.exportOf === commonjs) {
+					names.add(commonjs + " [module.exports]");
+					unused.delete("commonjs " + commonjs);
+				} else gaps.push(row);
+			}
+			const [fn] = names;
+			if (gaps.length) {
+				// An exact key traced in another build of the same physical file can
+				// repair an unmapped span, never an owner conflict or a different file.
+				if (
+					names.size !== 1 ||
+					!recover.includes(fn) ||
+					!rows.every((row) => row.paths.length === 1 && row.paths[0] === gaps[0].paths[0])
+				)
+					return { reason: "no enclosing function" };
+				unused.delete("recover " + fn);
+			}
+			if (names.size > 1) {
+				if (names.size !== shared.length || !shared.every((n) => names.has(n)))
+					return { reason: "ambiguous source" };
+				for (const n of shared) unused.delete("shared " + n);
+			}
+			// Collapse even unambiguous variants of a shared implementation.
+			return { fn: shared.includes(fn) ? shared[0] : fn };
+		},
 		canonical(fn) {
 			const [path] = fn.split("#");
 			paths.delete(path);
@@ -119,6 +168,7 @@ export function selection(config, id) {
 			return exclude[fn];
 		},
 		finish() {
+			assert(!unused.size, id + " unused attribution " + [...unused]);
 			assert(!paths.size, id + " unknown module aliases " + [...paths]);
 			assert(!pending.size, id + " unknown selections " + [...pending]);
 		},
@@ -144,16 +194,16 @@ export function plan(approved) {
 				if (b.role === "sibling" || (runtime && b.role !== "primary")) continue;
 				for (const r of b.rows) {
 					if (!keys.has(r.key)) continue;
-					if (r.reason) {
-						rejected.set(r.key, r.reason);
-						continue;
-					}
 					const source = owner(r.paths[0]);
-					if (source !== expected && !(b.role === "alternate" && source === root(b.entry))) {
+					if (
+						(!r.reason || r.reason === "no enclosing function") &&
+						source !== expected &&
+						!(b.role === "alternate" && source === root(b.entry))
+					) {
 						rejected.set(r.key, "different owner");
 						continue;
 					}
-					add(candidates, r.key, r.name);
+					add(candidates, r.key, r);
 				}
 			}
 			const votes = new Map();
@@ -170,16 +220,13 @@ export function plan(approved) {
 				assert(valid && !negative.has(key), name + " unverified ownership " + key);
 				const choices = candidates.get(key);
 				if (!choices && !rejected.has(key)) throw Error(name + " missing observation " + key);
-				if (legacy.has(d.id)) {
-					votes.set(key, key);
-					continue;
-				}
 				if (rejected.has(key)) continue;
-				if (choices.size !== 1) {
-					rejected.set(key, "ambiguous source");
+				const resolved = filter.resolve([...choices]);
+				if (resolved.reason) {
+					rejected.set(key, resolved.reason);
 					continue;
 				}
-				const fn = filter.canonical([...choices][0]);
+				const fn = filter.canonical(resolved.fn);
 				const reason = filter.reason(fn);
 				if (reason) {
 					rejected.set(key, reason);
@@ -187,7 +234,7 @@ export function plan(approved) {
 				}
 				votes.set(key, fn);
 			}
-			records.set(name, { votes, rejected, legacy: legacy.has(d.id) });
+			records.set(name, { votes, rejected });
 		}
 		filter.finish();
 	}

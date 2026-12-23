@@ -1,0 +1,9 @@
+{
+  "aliases": {
+    "clsx/dist/clsx.m.js": "clsx/dist/clsx.mjs"
+  },
+  "recover": [
+    "clsx/dist/clsx.mjs#r",
+    "clsx/dist/clsx.m.js#r"
+  ]
+}

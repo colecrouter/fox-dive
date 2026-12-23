@@ -1,0 +1,7 @@
+{
+  "shared": [
+    "d3-shape/dist/d3-shape.mjs#line.context",
+    "d3-shape/dist/d3-shape.mjs#area.context",
+    "d3-shape/dist/d3-shape.mjs#link.context"
+  ]
+}

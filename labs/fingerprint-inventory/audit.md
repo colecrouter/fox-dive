@@ -1,6 +1,6 @@
 # Catalogue-wide module feasibility
 
-**Recommendation.** Pilot migration one package at a time. Keep the existing React Redux, D3 Shape, clsx and fast-deep-equal records pending attribution review. This preserved every Confirmed match and Probable finding in the development replay. The exception list was chosen after inspecting this replay and needs independent testing.
+**Original recommendation (superseded by the attribution review below).** Pilot migration one package at a time. Keep the existing React Redux, D3 Shape, clsx and fast-deep-equal records pending attribution review. This preserved every Confirmed match and Probable finding in the development replay. The exception list was chosen after inspecting this replay and needs independent testing.
 
 [Package results](audit.csv) use the shipping run for supported packages and the full development run for experimental packages. Each row includes family and runtime records associated with that package. The maximum group count applies to one record.
 
@@ -62,7 +62,7 @@ For parallel extraction, pass a zero-based shard number and total shard count af
 
 ## Production follow-up
 
-The grouped build now keeps the four exceptions above. The Redux selection also aliases two equivalent ESM paths after source attribution. This prevents the same function in Redux 4 and 5 from counting twice. The package table records the original feasibility simulation before that alias.
+The initial grouped build kept the four exceptions above. The Redux selection also aliases two equivalent ESM paths after source attribution. This prevents the same function in Redux 4 and 5 from counting twice. The package table records the original feasibility simulation before that alias.
 
 Run these checks against built assets and a materialized quality corpus.
 
@@ -75,3 +75,11 @@ node labs/fingerprint-inventory/verify.mts --require-parity
 The production and development readers returned the same finding IDs, levels and runtime match levels as the corresponding ungrouped snapshots on all 1,014 inputs. The actual extension database grew from 634,862 to 639,754 bytes. The development database grew from 659,687 to 666,066 bytes. Neither ZIP includes research inventories.
 
 One local Node 26 run compared both layouts with the same reader, alternating order per input. Median production scan time was 2.83 ms for the old layout and 2.85 ms grouped. The 95th percentiles were 26.01 and 24.76 ms. Median initialization over 20 timed runs was 6.15 and 5.43 ms. These timings exclude disk reads and browser acquisition. They are a local regression check, insufficient to claim a performance improvement.
+
+## Attribution review
+
+The four raw-vote exceptions have been removed. React Redux and clsx recover an exact key from another build of the same file. The clsx helper and public function also share their respective groups across releases. D3 Shape counts its equivalent line, area and link context accessors once. Experimental fast-deep-equal requires its sole function and the traced CommonJS export shape. Repeated builds of either role alone cannot satisfy the threshold.
+
+Production (639,907 bytes) and development (666,232 bytes) each preserved all finding IDs, levels and runtime match levels on the same 1,014 inputs, including the four secondary AJV findings. This adds 153 and 166 bytes respectively to the first grouped build. These are regression inputs used to design the policies.
+
+Run `node labs/fingerprint-inventory/four/replay.mts` after building for the [independent sample](four/README.md). Both layouts detected 10 of 16 positives and zero of 16 controls. No package changed status. These cases are now disclosed regression data.

@@ -61,6 +61,24 @@ export function functions(source: string) {
   });
   return spans.sort((a, b) => a.end - a.start - (b.end - b.start));
 }
+// Only recognize a strict CommonJS module containing one named function export.
+// The wrapper must repeat that assignment through its second parameter.
+function soleExport(body: ReturnType<typeof tree>["body"], receiver: string) {
+  if (body?.length !== 2 || body[0].directive !== "use strict") return;
+  const expr = body[1].expression;
+  if (
+    expr?.operator === "=" &&
+    expr.left.type === "MemberExpression" &&
+    !expr.left.computed &&
+    expr.left.object.type === "Identifier" &&
+    expr.left.object.name === receiver &&
+    expr.left.property.name === "exports" &&
+    expr.right.type === "FunctionExpression" &&
+    expr.right.id
+  )
+    return expr.right;
+}
+
 export function trace(
   sources: Map<string, { source: string; label: string }>,
   js: string,
@@ -126,8 +144,25 @@ export function trace(
           : undefined;
       const span = anchored ?? enclosing;
       if (anchored && anchored !== enclosing) row.boundaryMatch = true;
-      if (!span || min === max) row.reason = "no enclosing function";
-      else {
+      if (!span || min === max) {
+        row.reason = "no enclosing function";
+        const wrapper = fn as Fn & {
+          params: { type: string; name: string }[];
+          body: ReturnType<typeof tree>;
+        };
+        if (
+          !span &&
+          min < max &&
+          spans.length === 1 &&
+          wrapper.params.length === 2 &&
+          wrapper.params[1].type === "Identifier" &&
+          soleExport(wrapper.body.body, wrapper.params[1].name)
+        ) {
+          const original = soleExport(tree(sources.get(paths[0])!.source).body, "module");
+          if (original && min < original.start && max >= original.start && max < original.end)
+            row.exportOf = label + original.id.name;
+        }
+      } else {
         row.name = label + span.name;
         row.line = span.line;
       }

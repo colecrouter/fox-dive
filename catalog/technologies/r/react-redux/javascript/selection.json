@@ -1,0 +1,5 @@
+{
+  "recover": [
+    "react-redux/dist/react-redux.mjs#getContext"
+  ]
+}
