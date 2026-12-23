@@ -21,6 +21,8 @@ The offline `ms` field times detection on supplied inputs. HTML timing excludes 
 
 ## Checks and benchmarks
 
+The [public deployment pilot](deployments.md) documents Phase 7 sampling, label boundaries and the opt-in live checks. Run those checks before comparing predictions on the pinned routes.
+
 Production CI runs `vp run verify`. See the [research archive](research/archive.md) for historical replays. The [current evaluation inputs](../tools/evaluation/fixtures/) keep development cases separate from baseline and holdout cases. The [pilot](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
 
 The pilot counts Probable and Confirmed for recall. Its confirmed precision check uses the lower endpoint of a two-sided 95% Wilson interval. Related examples can violate independence. Thresholds, sample design and changes to a frozen corpus warrant separate review. Current evidence falls short of the 90% recall and 99% precision-evidence targets. Expansion remains paused.

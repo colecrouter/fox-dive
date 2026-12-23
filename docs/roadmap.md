@@ -30,10 +30,10 @@ The automated checks do not establish complete accessibility or test the browser
 
 The workspace tools, shared packages, extension, scan CLI and tests use strict TypeScript. The playground remains JavaScript. The CLI uses Effect platform services. Editor and CI validation share [catalogue schemas](../catalog/README.md#editor-validation). Fingerprint packs are generated from reviewed inputs and checked against [digests](../tools/fingerprints/review.json).
 
-## 7 — Real-world validation (next)
+## 7 — Real-world validation (in progress)
 
-1. Sample repositories with linked public deployments. Record the deployed revision where verifiable, sampling method and uncertainty. Separate development and blind cases.
-2. Compare Fox Dive and Wappalyzer on the same pages. Use independent evidence for labels. A dependency listing alone cannot establish what reached the browser.
+1. **7.1 complete.** The [public deployment pilot](deployments.md) records 24 candidates, 14 pinned routes and 30 explicit route and technology labels across development and blind splits.
+2. **7.2 next.** Compare Fox Dive and Wappalyzer on the same pages. Use independent evidence for labels. A dependency listing alone cannot establish what reached the browser.
 3. Report coverage, false positives, scan time and acquisition failures separately for ordinary and optional reload scans.
 4. Rank missing technologies and capabilities by observed impact. Evaluate fingerprint utility by replaying candidate removals against fixed positives and controls. Preserve collision history.
 

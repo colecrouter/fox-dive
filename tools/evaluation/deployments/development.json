@@ -1,0 +1,96 @@
+{
+	"javascript-game1": {
+		"labels": {
+			"jquery": true,
+			"bootstrap": true
+		},
+		"evidence": "The two local vendor scripts carry the upstream jQuery 3.2.1 and Bootstrap 4 beta distribution banners and implementations.",
+		"assets": [
+			{
+				"src": "vendor/jquery/jquery-3.2.1.min.js",
+				"sha256": "87083882cc6015984eb0411a99d3981817f5dc5c90ba24f0940420c5548d82de"
+			},
+			{
+				"src": "vendor/bootstrap/js/bootstrap.min.js",
+				"sha256": "0e25895d7caaf355a53d19c37c69a06198f668e5422b211d27597ed93983b80b"
+			}
+		]
+	},
+	"javascript-game2": {
+		"labels": {
+			"react": false,
+			"vue": false,
+			"jquery": false
+		},
+		"evidence": "The only script builds the game grid with DOM methods and handles keyboard input directly. No framework runtime or script loader in the document or app.js.",
+		"assets": [
+			{
+				"src": "app.js",
+				"sha256": "c6ff704ee296363674382827fc34781ee28713164bab2ae257bc45d4972a8ed5"
+			}
+		]
+	},
+	"weather-app1": {
+		"labels": {
+			"react": false,
+			"vue": false,
+			"jquery": false
+		},
+		"evidence": "The landing page links to separate demos. Its only script draws particles on canvas and updates a cursor with DOM APIs. No library runtime or script loader.",
+		"assets": [
+			{
+				"src": "res/script.js",
+				"sha256": "4e38cf2575b0b04c57da62b6602b5ddf324464eaec25498605f3cb11c13f53b8"
+			}
+		]
+	},
+	"reactjs2": {
+		"labels": {
+			"react": true,
+			"next-js": true
+		},
+		"evidence": "The framework chunk includes the React production runtime and React DOM. The main chunk implements Next.js hydration using the page data.",
+		"assets": [
+			{
+				"src": "/_next/static/chunks/framework-114634acb84f8baa.js",
+				"sha256": "cc76e8d9def9ded50761a877750bab9afab8d4873351a0088e44811c8a4f54e3"
+			},
+			{
+				"src": "/_next/static/chunks/main-dc1c692d63c50e17.js",
+				"sha256": "d4fa6191cc6b0b2e1f00efde5834f37557df2f242dda4e4c81b75350abf33784"
+			}
+		]
+	},
+	"vuejs2": {
+		"labels": {
+			"vue": true,
+			"nuxt": true
+		},
+		"evidence": "The vendor chunk implements Vue 2.5.17 including instance setup and mounting. The app chunk consumes Nuxt state and mounts the root application.",
+		"assets": [
+			{
+				"src": "/awesome-cheatsheets/_nuxt/vendor.8c8c4b8e213271f210af.js",
+				"sha256": "cb1cd528010aa07d8cfcd22d54f2c087be3ad2d8c2a95757c27df9e708359990"
+			},
+			{
+				"src": "/awesome-cheatsheets/_nuxt/app.b7fbba3d0b8c9da004ba.js",
+				"sha256": "1e380ca003f49318747caaa88799608add9179fc04f0dd47836f0fd7fa4ae148"
+			}
+		]
+	},
+	"portfolio1": {
+		"labels": {},
+		"evidence": "Verified Masonry distribution. No assertion for the selected targets.",
+		"assets": [
+			{
+				"src": "logic/lib/masonry.js",
+				"sha256": "367d6afdfc741fb48d2d9310e47c3924b693459a74c882c0fc545ec5ed7d55d2"
+			}
+		]
+	},
+	"reactjs1": {
+		"labels": {},
+		"evidence": "The book title refers to React. The page loads Docsify from an unpinned external CDN. No verified target.",
+		"assets": []
+	}
+}

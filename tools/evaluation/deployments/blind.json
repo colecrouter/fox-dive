@@ -1,0 +1,168 @@
+{
+	"calculator3": {
+		"labels": {
+			"react": true
+		},
+		"evidence": "The entry module imports React and React DOM 18.3.1 and mounts the calculator component using the client root API.",
+		"assets": [
+			{
+				"src": "./src/app.js?v=14",
+				"sha256": "cca54c3c3ab9be13117fecffbc838f3893a57863dcca2cbe84e3611a0a926cc8"
+			}
+		]
+	},
+	"calculator4": {
+		"labels": {
+			"jquery": true,
+			"bootstrap": true
+		},
+		"evidence": "Local distributions identify jQuery 3.3.1 and Bootstrap 4.1.1. Calculator logic selects the operand controls with jQuery and the page loads Bootstrap styles and scripts.",
+		"assets": [
+			{
+				"src": "js/jquery-3.3.1.min.js",
+				"sha256": "e6e69af9f1bdd10621b3778c13a15fdd8c451a56583e8e1426ff32fa17b23681"
+			},
+			{
+				"src": "js/jquery.pubsub.js",
+				"sha256": "f2a66b59aa8a02d3eca85b03e9dc5561ed90fa4b365bffaaa66dc601611f4bbf"
+			},
+			{
+				"src": "js/bignumber.js",
+				"sha256": "d99c4ec0e75620c5d238aa941055635a8d1152831536e1015b49ccb591ef9d93"
+			},
+			{
+				"src": "js/clipboard.js",
+				"sha256": "ce94fba6cfd5c32c8c4792d541d4412da423a354761bd1ef0090602b5b95d1d3"
+			},
+			{
+				"src": "js/cleave.js",
+				"sha256": "7e1b5eb70fbfed490670ac62fefe12b0abf239f7ba564d41bfde80e1a1219439"
+			},
+			{
+				"src": "js/bootstrap.js",
+				"sha256": "a4831a4b67fc1bebf996bbf08711e8404bc155a7e581aa42e74991b4cfec5993"
+			},
+			{
+				"src": "js/bootstrap.bundle.js",
+				"sha256": "54491fcc7087dac3145622f773753513c67ac4988465b1a2095b3dae149ed554"
+			},
+			{
+				"src": "js/bootstrap-switch.js",
+				"sha256": "939ee7e060ad5d6126e0e08c0401433b1cebac8b15a26fe000ef9357d9c66d59"
+			},
+			{
+				"src": "js/scripts.js",
+				"sha256": "6d6cbcdcd6b8f896f7037494ea4d4c7ee65803bcdad40093a42adddbf7c32511"
+			}
+		]
+	},
+	"javascript-game3": {
+		"labels": {
+			"three-js": true
+		},
+		"evidence": "The import map resolves Three.js to release 0.160.0. The game module imports it and creates the scene and WebGL renderer.",
+		"assets": [
+			{
+				"src": "./js/game.js",
+				"sha256": "ad7929f7c5176d09b2a57d261181975423272f2ba1de32459ebe8c3bdf0286a0"
+			}
+		]
+	},
+	"portfolio3": {
+		"labels": {
+			"react": false,
+			"vue": false,
+			"jquery": false,
+			"bootstrap": false,
+			"next-js": false,
+			"nuxt": false
+		},
+		"evidence": "One plain script fetches public repository data and builds and filters DOM nodes directly. Vue appears as a language icon only. No framework mount, loader, jQuery or Bootstrap in the initial HTML, script or local CSS. External CSS provides fonts and Devicon.",
+		"assets": [
+			{
+				"src": "script.js",
+				"sha256": "7360a2fbc672d28401742f7fcce8f84557ebbb54763e6dc2aeca2c51d14472f9"
+			}
+		]
+	},
+	"portfolio4": {
+		"labels": {
+			"jquery": true
+		},
+		"evidence": "Local jQuery 3.4.1 powers the Waypoints integration. External CDN scripts match the integrity attributes for Bootstrap 4.3.1 and jQuery Slim 3.3.1. Bootstrap is excluded from scoring because its distribution is external.",
+		"assets": [
+			{
+				"src": "js/libs/anime.min.js",
+				"sha256": "f7c439ef85646d5f8f9315c229280bea356af66ad56d2eee09d03ebedd2c2d2f"
+			},
+			{
+				"src": "js/libs/jquery-3.4.1.min.js",
+				"sha256": "0925e8ad7bd971391a8b1e98be8e87a6971919eb5b60c196485941c3c1df089a"
+			},
+			{
+				"src": "js/libs/jquery.waypoints.min.js",
+				"sha256": "368daab67b1a5b2b2802edbbac79a2aa4ba992a2ebf9c67b98ad784d8004018c"
+			},
+			{
+				"src": "js/libs/vanilla-tilt.js",
+				"sha256": "8fa490924dd1bf84dd813b97c189e615ed0031eb9c8ae48cec81bb59916e5341"
+			},
+			{
+				"src": "js/app.js",
+				"sha256": "130602b3904e05d746cdc3902bfbb6221c95965c07046347384f2701af14ff49"
+			},
+			{
+				"src": "js/sounds.js",
+				"sha256": "23649d39bc8526acadb0f653484c6e2d6cc405099f97d2a5cea48633621a4ed5"
+			},
+			{
+				"src": "js/animation-waypoints.js",
+				"sha256": "f2faee7fe38b2556f56a40b0eba0b7dcf5878b796990c715ce7bdeeba12ffc2e"
+			},
+			{
+				"src": "https://code.jquery.com/jquery-3.3.1.slim.min.js",
+				"sha256": "dde76b9b2b90d30eb97fc81f06caa8c338c97b688cea7d2729c88f529f32fbb1",
+				"external": true
+			},
+			{
+				"src": "https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js",
+				"sha256": "66f3a07e1fa9b64a686b66381e4458dbc8abf3dbbff954720c4eec07b84411c2",
+				"external": true
+			},
+			{
+				"src": "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js",
+				"sha256": "0a34a87842c539c1f4feec56bba982fd596b73500046a6e6fe38a22260c6577b",
+				"external": true
+			}
+		]
+	},
+	"vuejs3": {
+		"labels": {
+			"vue": true
+		},
+		"evidence": "The sole bundle includes Vue 2.5.21 with its component lifecycle and mount implementation. The entry creates the root instance with a router and store on the page app element.",
+		"assets": [
+			{
+				"src": "./build.js",
+				"sha256": "a0071f6c5df47bbf90ec86c9c2f1e53743415c231bcd636ee5bc42169c272b37"
+			}
+		]
+	},
+	"weather-app3": {
+		"labels": {
+			"react": false,
+			"vue": false,
+			"jquery": false,
+			"bootstrap": false,
+			"next-js": false,
+			"nuxt": false
+		},
+		"evidence": "One plain script requests geolocation and forecast data and updates the DOM directly. No framework mount, loader, jQuery or Bootstrap in the initial HTML, script or local CSS. External styles provide icons and a font.",
+		"assets": [
+			{
+				"src": "js/main.js",
+				"sha256": "8da61b349f4caa932e2badee75ab66225b1c130f4a8153d126bf322276bc86b6"
+			}
+		]
+	}
+}
