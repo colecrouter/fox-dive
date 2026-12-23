@@ -7,10 +7,14 @@ test("all layers have distinct placeholders and libraries override layers", (t) 
 	const dom = new JSDOM();
 	globalThis.document = dom.window.document;
 	t.after(() => {
-		delete globalThis.document;
+		Reflect.deleteProperty(globalThis, "document");
 		dom.window.close();
 	});
-	const row = (layer, library = false) => ({ info: { layers: [layer] }, library });
+	const row = (layer: string, library = false) => ({
+		finding: {},
+		info: { layers: [layer] },
+		library,
+	});
 	const layers = [
 		"client",
 		"server",

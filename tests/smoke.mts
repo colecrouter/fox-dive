@@ -1,6 +1,7 @@
+import type { Finding } from "../packages/engine/types.mts";
 import { discover } from "@fox-dive/browser/discover";
-import { plan, rules, technologies } from "@fox-dive/technologies/generated";
-import { toolbar } from "./toolbar.mjs";
+import { plan, rules, technologies, layers, functions } from "@fox-dive/technologies/generated";
+import { toolbar } from "./toolbar.mts";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -9,6 +10,10 @@ import assert from "node:assert/strict";
 import { render } from "../tools/evaluation/render.node.mts";
 import { cpSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+
+// Injected by addScriptTag before the page callbacks run.
+declare const collect: typeof discover;
+
 // Exercise the development runner without installing any pilot dependencies.
 const draft = mkdtempSync(resolve(tmpdir(), "fox-render-"));
 try {
@@ -24,7 +29,11 @@ try {
 			},
 		]),
 	);
-	const [row] = await render(["docusaurus"], { plan, rules, technologies }, draft);
+	const [row] = await render(
+		["docusaurus"],
+		{ plan, rules, technologies, layers, functions },
+		draft,
+	);
 	assert(row.matched);
 	assert(row.documentSignals.length);
 } finally {
@@ -53,14 +62,11 @@ try {
 	const script = await timing.addScriptTag({
 		url: "https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js",
 	});
-	await script.evaluate((el) => el.remove());
+	await script.evaluate((el) => el.parentNode?.removeChild(el));
 	await timing.addScriptTag({ content: "globalThis.collect=" + discover.toString() });
 	assert.equal(await timing.locator("script[src]").count(), 0);
 	assert.equal(
-		await timing.evaluate(
-			(config) => globalThis.collect(config).page.elementplusDistribution,
-			plan,
-		),
+		await timing.evaluate((config) => collect(config).page.elementplusDistribution, plan),
 		true,
 	);
 	await timing.close();
@@ -81,9 +87,12 @@ try {
 	await nested.addScriptTag({ content: "globalThis.collect=" + discover.toString() });
 	const isolated = await nested.evaluate(
 		(config) => ({
-			observed: performance.getEntriesByName("https://example.invalid/shop.js")[0].serverTiming
-				.length,
-			signals: globalThis.collect(config).page,
+			observed: (
+				performance.getEntriesByName(
+					"https://example.invalid/shop.js",
+				)[0] as PerformanceResourceTiming
+			).serverTiming.length,
+			signals: collect(config).page,
 		}),
 		plan,
 	);
@@ -111,26 +120,27 @@ try {
 				.getEntriesByType("resource")
 				.filter((e) => e.name.startsWith("https://www.facebook.com/tr")).length === 2,
 	);
-	const observed = await delivery.evaluate((p) => globalThis.collect(p).page, plan);
+	const observed = await delivery.evaluate((p) => collect(p).page, plan);
 	assert(observed.metaPixelImg && observed.metaPixelBeacon);
 	await delivery.close();
 	const page = await browser.newPage();
 	await page.goto(new URL("../dist/playground/index.html", import.meta.url).href);
-	const results = () => page.locator("pre").evaluate((el) => JSON.parse(el.textContent));
+	const results = (): Promise<Finding[]> =>
+		page.locator("pre").evaluate((el) => JSON.parse(el.textContent));
 	assert((await results()).some((f) => f.id === "sveltekit"));
 	await page.fill(
 		"textarea",
-		'<script>window.executed=true</script><meta name="generator" content="Docusaurus v3">',
+		'<script>Reflect.get(window,"executed")=true</script><meta name="generator" content="Docusaurus v3">',
 	);
 	await page.click("button");
 	assert((await results()).some((f) => f.id === "docusaurus"));
-	assert.equal(await page.evaluate(() => window.executed), undefined);
+	assert.equal(await page.evaluate(() => Reflect.get(window, "executed")), undefined);
 	// Replay the server markup in Chromium as well as the offline evaluator.
 	const frameworks = ["django", "laravel", "rails", "spring"];
 	for (const id of frameworks) {
 		const root = resolve("catalog/technologies", id[0], id);
-		const fixtures = JSON.parse(readFileSync(join(root, "fixtures.json")));
-		const cases = JSON.parse(readFileSync(join(root, "evaluation.json")));
+		const fixtures = JSON.parse(readFileSync(join(root, "fixtures.json"), "utf8"));
+		const cases = JSON.parse(readFileSync(join(root, "evaluation.json"), "utf8"));
 		for (const expected of [true, false]) {
 			for (const html of fixtures[expected ? "positive" : "negative"])
 				cases.push({ html, expected });
@@ -159,12 +169,14 @@ try {
 	await browser.close();
 }
 
-const cli = JSON.parse(
-	execFileSync(process.execPath, ["dist/cli/index.mjs", "tests/example.html"]),
+const cli: { findings: Finding[]; scripts: unknown[] } = JSON.parse(
+	execFileSync(process.execPath, ["dist/cli/index.mjs", "tests/example.html"], {
+		encoding: "utf8",
+	}),
 );
 assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed match"));
 assert.equal(cli.scripts.length, 1);
-let delivery = {
+let delivery: Record<string, string> = {
 	"X-Powered-By": "Next.js",
 	Server: "Cloudflare",
 	"CF-Cache-Status": "DYNAMIC",
@@ -178,9 +190,11 @@ const server = createServer((req, res) => {
 		'<section data-bs-toggle="modal" class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}</script>',
 	);
 });
-await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
 try {
-	const base = "http://127.0.0.1:" + server.address().port;
+	const address = server.address();
+	assert(address && typeof address !== "string");
+	const base = "http://127.0.0.1:" + address.port;
 	for (const name of ["extension", "extension-compact", "granted"]) {
 		const granted = name === "granted";
 		const dir = granted ? mkdtempSync(resolve(tmpdir(), "fox-granted-")) : resolve("dist", name);
@@ -188,7 +202,7 @@ try {
 			// Model an already granted optional permission without automating a consent prompt.
 			cpSync("dist/extension", dir, { recursive: true });
 			const path = resolve(dir, "manifest.json");
-			const manifest = JSON.parse(readFileSync(path));
+			const manifest = JSON.parse(readFileSync(path, "utf8"));
 			assert.deepEqual(manifest.optional_permissions, ["webRequest"]);
 			manifest.permissions.push(...manifest.optional_permissions);
 			delete manifest.optional_permissions;
@@ -381,7 +395,7 @@ try {
 				assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
 			}
 			// A fresh extension document must restore only the display preferences.
-			const url = await popup.evaluate("location.href");
+			const url = await popup.evaluate<string>("location.href");
 			const fresh = await context.newPage();
 			await fresh.goto(url);
 			await fresh.getByRole("button", { name: "Settings" }).press("Enter");

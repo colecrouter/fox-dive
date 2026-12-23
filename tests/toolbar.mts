@@ -1,11 +1,20 @@
+import type { BrowserContext, Page } from "playwright";
 import assert from "node:assert/strict";
-export async function toolbar(context, page, base) {
-	const browser = await context.browser().newBrowserCDPSession();
-	const { targetId } = (
+
+export async function toolbar(context: BrowserContext, page: Page, base: string) {
+	const instance = context.browser();
+	assert(instance, "Expected a Chromium browser for toolbar automation");
+	const browser = await instance.newBrowserCDPSession();
+	const tab = (
 		await browser.send("Target.getTargets", { filter: [{ type: "tab" }] })
 	).targetInfos.find((t) => t.type === "tab" && t.url.startsWith(base));
+	assert(tab, "Could not find the test tab");
+	const { targetId } = tab;
 	const { extensions } = await browser.send("Extensions.getExtensions");
-	const { id } = extensions.find((e) => e.name === "Fox Dive");
+	const extension = extensions.find((e) => e.name === "Fox Dive");
+	assert(extension, "Fox Dive was not loaded");
+	const { id } = extension;
+
 	async function open() {
 		await browser.send("Extensions.triggerAction", { id, targetId });
 		let popup;
@@ -20,11 +29,13 @@ export async function toolbar(context, page, base) {
 			targetId: popup.targetId,
 			flatten: false,
 		});
+
+		// Commands share a CDP connection. Match both the popup session and request ID.
 		let seq = 0;
-		function send(method, params = {}) {
+		function send<T = unknown>(method: string, params = {}) {
 			const req = ++seq;
-			return new Promise((ok, fail) => {
-				function receive(e) {
+			return new Promise<T>((ok, fail) => {
+				function receive(e: { sessionId: string; message: string }) {
 					if (e.sessionId !== sessionId) return;
 					const data = JSON.parse(e.message);
 					if (data.id !== req) return;
@@ -41,8 +52,11 @@ export async function toolbar(context, page, base) {
 					.catch(fail);
 			});
 		}
-		async function evaluate(expression, userGesture = false) {
-			const r = await send("Runtime.evaluate", {
+		async function evaluate<T = unknown>(expression: string, userGesture = false) {
+			const r = await send<{
+				exceptionDetails?: { exception: { description: string } };
+				result: { value: T };
+			}>("Runtime.evaluate", {
 				expression,
 				userGesture,
 				returnByValue: true,
@@ -58,7 +72,7 @@ export async function toolbar(context, page, base) {
 						'document.readyState==="complete" && !document.querySelector("#again").disabled',
 					)
 				)
-					return evaluate("document.body.innerText");
+					return evaluate<string>("document.body.innerText");
 				await page.waitForTimeout(50);
 			}
 			throw Error("Timeout");

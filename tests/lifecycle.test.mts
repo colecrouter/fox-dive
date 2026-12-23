@@ -6,6 +6,7 @@ import { definitions, names } from "../tools/fingerprints/source.mts";
 import { loadCatalog } from "../tools/catalog/source.mts";
 import { technologies, version } from "../packages/technologies/dist/production.mjs";
 const { entries } = loadCatalog();
+
 test("application bundles and CLI use the production catalog", () => {
 	assert.deepEqual(
 		Object.values(technologies)
@@ -17,7 +18,9 @@ test("application bundles and CLI use the production catalog", () => {
 			.sort(),
 	);
 	const result = JSON.parse(
-		execFileSync(process.execPath, ["dist/cli/index.mjs", "tests/example.html"]),
+		execFileSync(process.execPath, ["dist/cli/index.mjs", "tests/example.html"], {
+			encoding: "utf8",
+		}),
 	);
 	assert.equal(result.version, version);
 	for (const file of [
@@ -27,6 +30,7 @@ test("application bundles and CLI use the production catalog", () => {
 	])
 		assert(read("dist/" + file, "utf8").includes(version), file);
 });
+
 test("production indexes include exactly the supported reference groups", () => {
 	for (const [db, extension] of [
 		["catalog", "extension"],
@@ -46,7 +50,7 @@ test("production indexes include exactly the supported reference groups", () => 
 			}
 		}
 		const wanted = definitions
-			.filter((d) => entries.find((e) => e.id === d.id).status === "supported")
+			.filter((d) => entries.find((e) => e.id === d.id)?.status === "supported")
 			.flatMap((d) => (db === "catalog" ? names(d) : d.compact ? [d.compact.name] : []));
 		assert.deepEqual(labels.sort(), wanted.sort());
 	}

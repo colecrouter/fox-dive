@@ -1,3 +1,4 @@
+import type { Plan, Check } from "../packages/technologies/types.mts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
@@ -10,7 +11,12 @@ const css = [{ key: "theme", customPropertyPrefix: "--fox-", minimum: 2 }];
 const requests = [
 	{ key: "metric", hosts: ["metrics.example.org"], prefix: "/ping/", initiator: "fetch" },
 ];
-function collect(plan, html = "", entries = [], configure = () => {}) {
+function collect(
+	plan: Partial<Plan>,
+	html = "",
+	entries: { name: string; initiatorType: string }[] = [],
+	configure: (doc: Document) => void = () => {},
+) {
 	const { window } = new JSDOM(html, { url: "https://example.org" });
 	try {
 		configure(window.document);
@@ -32,13 +38,14 @@ test("CSS signatures count distinct declarations across nested rules, not values
 		true,
 	);
 });
+
 test("Unreadable sheets and truncated walks report incomplete coverage without suppressing other rules", () => {
 	const blocked = {
 		get cssRules() {
 			throw new Error("SecurityError");
 		},
 	};
-	const cyclic = {};
+	const cyclic: { cssRules: unknown[] } = { cssRules: [] };
 	cyclic.cssRules = [cyclic];
 	const r = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
 		Object.defineProperty(doc, "adoptedStyleSheets", { value: [blocked, cyclic] });
@@ -53,6 +60,7 @@ test("Unreadable sheets and truncated walks report incomplete coverage without s
 		}),
 	);
 });
+
 test("Passive requests match host, path and initiator without retaining beacon URLs", () => {
 	const entries = [
 		"https://metrics.example.org.invalid/ping/a",
@@ -72,6 +80,7 @@ test("Passive requests match host, path and initiator without retaining beacon U
 	assert.deepEqual(result.scripts, []);
 	assert.equal(JSON.stringify(result).includes("secret"), false);
 });
+
 test("Catalog checks compile to browser evidence with distinct resource and CSS signals", () => {
 	const checks = [...css, { ...requests[0], tag: "request" }].map((rule) => ({
 		...rule,
@@ -87,6 +96,7 @@ test("Catalog checks compile to browser evidence with distinct resource and CSS 
 	assert.equal(result.page.metric, true);
 	assert.equal(result.page.theme, true);
 });
+
 test("Probe parameters select evidence without relying on technology names", () => {
 	const probes = Object.entries({
 		prefix: { attributePrefixes: ["data-x-", "data-y-"] },
@@ -129,17 +139,17 @@ test("Runtime checks return only planned own bindings without invoking getters",
 			},
 		});
 		const el = window.document.querySelector("main");
-		el.widget$abc = true;
-		el.onFoo = () => {};
+		assert(el);
+		Object.assign(el, { widget$abc: true, onFoo: () => {} });
 		const checks = Object.entries({
 			exists: { global: "marker" },
 			typed: { global: "marker", type: "function" },
 			mount: { elementPrefixes: ["widget$"] },
 			paired: { element: ["onFoo"], requiresDocument: "delegate" },
 		}).map(([key, runtime]) => ({ key, runtime }));
-		const probe = window.eval("(" + runtime.toString() + ")");
+		const probe = window.eval("(" + runtime.toString() + ")") as typeof runtime;
 		assert.deepEqual({ ...probe(checks) }, { exists: true, mount: true });
-		window.document.delegate = true;
+		Object.assign(window.document, { delegate: true });
 		assert.equal(probe(checks).paired, true);
 		assert.equal(called, false);
 	} finally {
@@ -156,7 +166,7 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 		distributions: ["unpkg", "jsdelivr"],
 		assets: ["script", "stylesheet"],
 	};
-	const make = (c) =>
+	const make = (c: Check) =>
 		compile([{ name: "Demo", id: "demo", layers: ["client"], functions: ["ui"], checks: [c] }])
 			.plan;
 	const plan = make(check);
@@ -212,12 +222,12 @@ test("CSS fingerprints require distinct exact selector and declaration pairs", (
 		minimum: 3,
 		cssPatterns,
 	};
-	const make = (...checks) =>
+	const make = (...checks: Check[]) =>
 		compile([{ id: "demo", name: "Demo", layers: ["client"], functions: ["ui"], checks }]);
 	const { plan, technologies } = make(check);
 	assert.deepEqual(technologies.Demo.observability.page.theme, ["css"]);
 	const [a, b, c] = cssPatterns.map((p) => p.selector + " { color: " + p.value + "; }");
-	const scan = (css) => collect(plan, "<style>" + css + "</style>").page;
+	const scan = (css: string) => collect(plan, "<style>" + css + "</style>").page;
 	assert.deepEqual(scan(a.repeat(100) + b), {});
 	assert.deepEqual(scan(a + b + c.replace("--demo-c", "--other")), {});
 	assert.deepEqual(scan(a + b + c.replace("color", "background")), {});
@@ -235,7 +245,7 @@ test("CSS fingerprints require distinct exact selector and declaration pairs", (
 		};
 		Object.defineProperty(doc, "adoptedStyleSheets", { value: [blocked, sheet] });
 	});
-	assert.equal(split.coverage.css.unreadable, 1);
+	assert.equal(split.coverage.css?.unreadable, 1);
 	assert.deepEqual(split.page, { theme: true });
 	for (const patch of [
 		{ minimum: 2 },

@@ -2,14 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { products } from "@fox-dive/engine";
 import { compile } from "../tools/catalog/compile.mts";
-const hit = (id, name, level = "Confirmed match", file = 0) => ({
-	id,
-	name,
-	level,
-	kind: "technology",
-	files: [file],
-	why: ["example"],
-});
+import { hit } from "./fixtures.mts";
+
 test("adapters and cores share a product without inventing package evidence", () => {
 	const adapter = hit("tanstack-react-query", "@tanstack/react-query", "Probable", 1);
 	const core = hit("tanstack-query", "Query");
@@ -26,8 +20,9 @@ test("adapters and cores share a product without inventing package evidence", ()
 	assert.equal(adapter.level, "Probable");
 	assert.equal(products([adapter, { ...core, level: "Probable" }])[0].level, "Probable");
 });
+
 test("only explicitly attributed runtime evidence can support product findings", () => {
-	const runtime = (name) => hit("npm:" + name, name, "Runtime only");
+	const runtime = (name: string) => hit("npm:" + name, name, "Runtime only");
 	const [bug] = products([runtime("@bugsnag/browser")]);
 	assert(bug.layers.includes("integration"));
 	assert.equal(bug.name, "Bugsnag");
@@ -37,8 +32,9 @@ test("only explicitly attributed runtime evidence can support product findings",
 	assert.equal(products([runtime("motion-utils"), runtime("motion-dom")])[0].level, "Probable");
 	assert.equal(products([runtime("@bugsnag/core")])[0].name, "@bugsnag/core");
 });
+
 test("product roots are explicit, resolvable and one level deep", () => {
-	const entry = (id, product) => ({
+	const entry = (id: string, product?: string) => ({
 		id,
 		name: id,
 		componentOf: product,
@@ -76,6 +72,7 @@ test("Redux integrations retain evidence under one product and keep React separa
 		["redux", "@reduxjs/toolkit", "react-redux", "redux-thunk"],
 	);
 });
+
 test("a single module never fabricates an umbrella package or renderer", () => {
 	for (const [id, name, label] of [
 		["lit-html", "lit-html", "Lit"],
@@ -95,6 +92,7 @@ test("a single module never fabricates an umbrella package or renderer", () => {
 
 import { inspect } from "@fox-dive/engine";
 import { technologies, layers, functions } from "@fox-dive/technologies";
+
 test("layers support lookup and compatibility never implies a finding", () => {
 	const hits = inspect(null, [], { astroIsland: true });
 	assert.equal(hits.length, 1);
@@ -110,6 +108,7 @@ test("layers support lookup and compatibility never implies a finding", () => {
 		"timing",
 	]);
 });
+
 test("every catalog relationship points to a known ID and every page signal has a channel", () => {
 	const ids = new Set(Object.values(technologies).map((t) => t.id));
 	for (const t of Object.values(technologies)) {
@@ -157,7 +156,7 @@ test("popup exposes every component independently without a parent match", () =>
 		const rows = popupRows([hit(entry.id, name)]);
 		assert.equal(rows.length, 1);
 		assert.equal(rows[0].name, entry.label ?? name);
-		assert.equal(rows[0].info.id, entry.id);
+		assert.equal(rows[0].info?.id, entry.id);
 		assert.equal(rows[0].library, true);
 	}
 });

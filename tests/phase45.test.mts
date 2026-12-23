@@ -1,10 +1,13 @@
+import type { Check } from "../packages/technologies/types.mts";
+import type { Finding } from "../packages/engine/types.mts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
 import { compile } from "../tools/catalog/compile.mts";
 import { snapshot } from "@fox-dive/testing";
 import { JSDOM } from "jsdom";
-const make = (checks) =>
+
+const make = (checks: Omit<Check, "key" | "reason">[]) =>
 	compile([
 		{
 			id: "demo",
@@ -19,6 +22,7 @@ const make = (checks) =>
 			})),
 		},
 	]).plan;
+
 test("only selected exact header values produce boolean evidence", () => {
 	const check = { responseHeader: { name: "x-powered-by", equals: "demo" } };
 	const plan = make([check]);
@@ -42,13 +46,14 @@ test("only selected exact header values produce boolean evidence", () => {
 	assert.throws(() => selectedHeaders({ cookie: "secret" }));
 	assert.throws(() => make([{ responseHeader: { name: "authorization", equals: "demo" } }]));
 });
+
 test("comments require real nodes and import maps require an exact CDN package match", () => {
 	const plan = make([
 		{ probe: { comment: { start: "Begin demo", paired: true, end: "End demo" } } },
 		{ probe: { importMap: "demo" } },
 		{ package: "demo", distributions: ["unpkg"], assets: ["script"], files: ["index.js"] },
 	]);
-	const collect = (html) => {
+	const collect = (html: string) => {
 		const { window } = new JSDOM(html, { url: "https://example.org/" });
 		try {
 			return snapshot(window, plan);
@@ -60,7 +65,7 @@ test("comments require real nodes and import maps require an exact CDN package m
 		item0: true,
 	});
 	assert.deepEqual(collect("<pre><!-- Begin demo --><!-- End demo --></pre>").page, {});
-	const input = (url) =>
+	const input = (url: string) =>
 		collect('<script type="importmap">' + JSON.stringify({ imports: { demo: url } }) + "</script>");
 	const hit = input("https://unpkg.com/demo@2/index.js");
 	assert.deepEqual(hit.page, { item1: true });
@@ -71,14 +76,16 @@ test("comments require real nodes and import maps require an exact CDN package m
 });
 
 import { reloadSignals } from "../apps/extension/reload.mts";
+
 test("reload matches one request, returns only booleans and detaches on success or redirect", async () => {
 	function event() {
-		const listeners = new Set();
+		type Listener = (...args: unknown[]) => void;
+		const listeners = new Set<Listener>();
 		return {
 			listeners,
-			addListener: (fn) => listeners.add(fn),
-			removeListener: (fn) => listeners.delete(fn),
-			emit: (...args) => {
+			addListener: (fn: Listener) => listeners.add(fn),
+			removeListener: (fn: Listener) => listeners.delete(fn),
+			emit: (...args: unknown[]) => {
 				for (const fn of listeners) fn(...args);
 			},
 		};
@@ -95,7 +102,7 @@ test("reload matches one request, returns only booleans and detaches on success 
 	const nav = { requestId: "1", url: tab.url, method: "GET" };
 	const plan = make([{ responseHeader: { name: "server", equals: "demo" } }]);
 	for (const redirect of [false, true]) {
-		const result = reloadSignals(tab, plan, api);
+		const result = reloadSignals(tab, plan, api as unknown as Parameters<typeof reloadSignals>[2]);
 		onBeforeRequest.emit(nav);
 		onCompleted.emit({ ...nav, requestId: "2" });
 		onUpdated.emit(3, { status: "complete" }, tab);
@@ -114,6 +121,7 @@ test("reload matches one request, returns only booleans and detaches on success 
 			assert.equal(e.listeners.size, 0);
 	}
 });
+
 test("form action checks enforce domain labels, method, path and email field", () => {
 	const plan = make([
 		{ probe: { postForm: { domain: "vendor.example", path: "/signup", field: "EMAIL" } } },
@@ -139,6 +147,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 test("CLI matches selected response JSON without reporting raw fields", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-header-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -148,7 +157,7 @@ test("CLI matches selected response JSON without reporting raw fields", (t) => {
 		encoding: "utf8",
 	});
 	assert(!output.includes("private-value"));
-	const hit = JSON.parse(output).findings.find((f) => f.id === "next-js");
+	const hit = JSON.parse(output).findings.find((f: Finding) => f.id === "next-js");
 	assert.equal(hit.level, "Probable");
 	assert.deepEqual(hit.signals, [{ key: "nextPowered", channels: ["responseHeaders"] }]);
 });
@@ -195,13 +204,13 @@ test("CLI keeps delivery and framework declarations independent", (t) => {
 		});
 		assert.doesNotMatch(output, /1\.24\.0|Ubuntu/);
 		const { findings } = JSON.parse(output);
-		assert.deepEqual(findings.map((hit) => hit.id).sort(), expected);
-		assert.ok(findings.every((hit) => hit.level === "Probable"));
+		assert.deepEqual(findings.map((hit: Finding) => hit.id).sort(), expected);
+		assert.ok(findings.every((hit: Finding) => hit.level === "Probable"));
 	}
 });
 
 test("cache alternatives share one signal and reject ambiguous or overlapping values", () => {
-	const field = (equals) => ({ responseHeader: { name: "x-cache", equals } });
+	const field = (equals: string | string[]) => ({ responseHeader: { name: "x-cache", equals } });
 	const plan = make([field(["hit from demo", "miss from demo"])]);
 	for (const value of [" HIT from Demo ", "Miss from demo"])
 		assert.deepEqual(responseSignals(plan, selectedHeaders({ "X-Cache": value })), { item0: true });
@@ -214,8 +223,10 @@ test("cache alternatives share one signal and reject ambiguous or overlapping va
 		),
 		{},
 	);
-	for (const values of [[], ["hit"], ["hit", "hit"], ["hit", "bad "], ["hit", 2]])
+	for (const values of [[], ["hit"], ["hit", "hit"], ["hit", "bad "]])
 		assert.throws(() => make([field(values)]));
+	// @ts-expect-error Non-string header alternatives must fail runtime validation.
+	assert.throws(() => make([field(["hit", 2])]));
 	assert.throws(() => make([field(["hit", "miss"]), field("hit")]));
 	assert.throws(() => selectedHeaders({ "cf-ray": "opaque" }));
 	assert.throws(() => selectedHeaders({ "x-request-id": "opaque" }));
@@ -225,15 +236,15 @@ test("CLI reports forwarded cache declarations without inferring a hidden platfo
 	const dir = mkdtempSync(join(tmpdir(), "fox-cache-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "response.json");
-	const scan = (headers) => {
+	const scan = (headers: Record<string, string>) => {
 		writeFileSync(file, JSON.stringify(headers));
 		const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
 			encoding: "utf8",
 		});
 		assert.doesNotMatch(output, /PRERENDER|DYNAMIC|Miss from cloudfront/);
 		const { findings } = JSON.parse(output);
-		assert.ok(findings.every((hit) => hit.level === "Probable"));
-		return findings.map((hit) => hit.id).sort();
+		assert.ok(findings.every((hit: Finding) => hit.level === "Probable"));
+		return findings.map((hit: Finding) => hit.id).sort();
 	};
 	const edge = { Server: "Cloudflare", "CF-Cache-Status": "DYNAMIC" };
 	assert.deepEqual(scan({ ...edge, "X-Vercel-Cache": "PRERENDER" }), ["cloudflare", "vercel"]);
@@ -245,12 +256,13 @@ test("CLI reports forwarded cache declarations without inferring a hidden platfo
 test("Fastly cache chains require aligned fields and expose only a boolean", () => {
 	const field = { responseHeader: { cacheChain: "fastly" } };
 	const plan = make([field]);
-	const data = {
+	const data: Record<string, string> = {
 		"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
 		"X-Cache": "HIT, MISS",
 		"X-Cache-Hits": "2, 0",
 	};
-	const check = (changes) => responseSignals(plan, selectedHeaders({ ...data, ...changes }));
+	const check = (changes: Record<string, string>) =>
+		responseSignals(plan, selectedHeaders({ ...data, ...changes }));
 	assert.deepEqual(check({}), { item0: true });
 	for (const key of Object.keys(data)) {
 		assert.deepEqual(check({ [key]: "" }), {});
@@ -283,7 +295,7 @@ test("CLI identifies shielded delivery without emitting cache identifiers", (t) 
 	assert.doesNotMatch(report, /cache-jfk|cache-ord|HIT, HIT/);
 	assert.deepEqual(
 		JSON.parse(report)
-			.findings.map((hit) => hit.id)
+			.findings.map((hit: Finding) => hit.id)
 			.sort(),
 		["fastly", "netlify"],
 	);
@@ -295,7 +307,7 @@ test("CLI distinguishes static IIS headers from Web Forms markup", (t) => {
 	const file = join(dir, "headers.json");
 	const page = join(dir, "form.html");
 	writeFileSync(file, JSON.stringify({ Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" }));
-	const scan = (...files) => {
+	const scan = (...files: string[]) => {
 		const report = execFileSync(
 			process.execPath,
 			["dist/cli/index.mjs", "--headers", file, ...files],
@@ -305,7 +317,7 @@ test("CLI distinguishes static IIS headers from Web Forms markup", (t) => {
 		);
 		assert.doesNotMatch(report, /10\.0|private-state/);
 		return JSON.parse(report)
-			.findings.map((hit) => hit.id)
+			.findings.map((hit: Finding) => hit.id)
 			.sort();
 	};
 	assert.deepEqual(scan(), ["iis"]);
@@ -362,7 +374,7 @@ test("CLI reports presence without echoing identifiers or versions", (t) => {
 		});
 		assert.doesNotMatch(report, /private-marker/);
 		assert.deepEqual(
-			JSON.parse(report).findings.map((hit) => hit.id),
+			JSON.parse(report).findings.map((hit: Finding) => hit.id),
 			[id],
 		);
 	}

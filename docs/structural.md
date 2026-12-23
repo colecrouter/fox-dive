@@ -32,13 +32,13 @@ The helpers are intentionally shallow. Subtree facts may include nested function
 
 ## Verification
 
-A module can include local Rust tests with `detects::<Detector>(source)`. The [Solid example](../catalog/technologies/s/solid/javascript/structural.rs) includes a near miss. The [parser tests](../tests/parser.test.mjs) also exercise WASM, binding substitutions and reset behavior.
+A module can include local Rust tests with `detects::<Detector>(source)`. The [Solid example](../catalog/technologies/s/solid/javascript/structural.rs) includes a near miss. The [parser tests](../tests/parser.test.mts) also exercise WASM, binding substitutions and reset behavior.
 
 ```sh
 cargo test --locked --features native
 rustfmt --edition 2021 --check catalog/technologies/*/*/javascript/structural.rs
 vp run build
-node --test tests/parser.test.mjs
+node --test tests/parser.test.mts
 ```
 
 These checks establish the specified behavior on known examples. Independent application samples are still necessary to estimate how often bundlers preserve the structure. The legacy benchmark API in [legacy.rs](../crates/fingerprint/src/legacy.rs) scores historical feature snapshots separately from the production shape registry.

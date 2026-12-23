@@ -30,6 +30,7 @@ const row = {
 	expected: true,
 };
 const requests = [{ name: "https://example.org/sdk", initiatorType: "script" }];
+
 test("separate weak evidence, strong matches and collisions", () => {
 	const weak = score(row, config);
 	const hit = score({ ...row, requests }, config);
@@ -41,39 +42,47 @@ test("separate weak evidence, strong matches and collisions", () => {
 	assert.equal(s.recall, 0.5);
 	assert.equal(s.falsePositives, 1);
 	assert.equal(s.wrongConfirmed, 1);
-	assert(s.lower95 < 0.5);
+	assert(s.lower95 !== null && s.lower95 < 0.5);
 	assert.equal(summary([]).lower95, null);
 });
+
 test("a renamed pattern does not change the example identity", () => {
 	assert.equal(signature(row), signature({ ...row, pattern: "different", expected: false }));
 	assert.notEqual(signature(row), signature({ ...row, requests }));
 	assert.throws(() => score({ ...row, js: "void 0" }, config));
+	// @ts-expect-error Exercise runtime rejection of a non-boolean label.
 	assert.throws(() => score({ ...row, expected: 1 }, config));
 });
 
 import { globSync, readFileSync } from "node:fs";
 import { basename, dirname } from "node:path";
-import { plan, rules, technologies } from "@fox-dive/technologies/generated";
+import { plan, rules, technologies, layers, functions } from "@fox-dive/technologies/generated";
+
 test("catalog evaluation examples preserve labeled page behavior", () => {
 	for (const file of globSync("catalog/technologies/*/*/evaluation.json")) {
 		const id = basename(dirname(file));
-		for (const input of JSON.parse(readFileSync(file))) {
+		for (const input of JSON.parse(readFileSync(file, "utf8"))) {
 			if (input.bundle) continue; // The optional trainer has its own dependency tree.
-			const row = score({ ...input, id }, { plan, rules, technologies });
+			const row = score({ ...input, id }, { plan, rules, technologies, layers, functions });
 			assert.equal(row.matched, row.expected, id + " " + row.pattern);
 		}
 	}
 });
 
 import { matrix, freeze, compare } from "../tools/evaluation/research.mts";
+
 test("a firing check can overlap controls without a target match", () => {
 	const a = score(row, config),
 		b = score({ ...row, requests, expected: false }, config);
 	const m = matrix(
 		{
+			id: "example",
+			name: "Example",
+			layers: ["client"],
+			functions: ["ui"],
 			checks: [
-				{ selector: "main", key: "appRoot" },
-				{ hosts: ["example.org"], tag: "request", key: "requestExample" },
+				{ selector: "main", key: "appRoot", reason: "root" },
+				{ hosts: ["example.org"], tag: "request", key: "requestExample", reason: "request" },
 			],
 		},
 		[a, b],
@@ -86,11 +95,15 @@ test("a firing check can overlap controls without a target match", () => {
 	assert.equal(m.css.status, "unavailable");
 	assert.equal(m.runtime.status, "untested");
 });
+
 test("fixed outcomes include control regressions and exclude added cases", () => {
 	const ids = ["example"];
 	const a = score(row, config),
 		b = score({ ...row, requests, expected: false }, config);
-	const baseline = freeze(ids, { rows: [a, { ...b, matched: false, level: null }] });
+	const baseline = freeze(ids, {
+		version: "test",
+		rows: [a, { ...b, matched: false, level: null }],
+	});
 	const extra = score({ ...row, html: "<article/>" }, config);
 	const current = [b, extra, { ...a, matched: true, level: "Probable" }];
 	const result = compare(ids, baseline, current);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { runtime } from "@fox-dive/browser/runtime";
 import { snapshot } from "../tools/evaluation/runtime-diff.mts";
 import { readFileSync } from "node:fs";
-import Ajv from "ajv";
+import { Ajv } from "ajv";
 
 test("runtime paths resolve own sibling keys, compare strictly and fail locally", (t) => {
 	const root = Object.create({ inherited: true });
@@ -27,9 +27,9 @@ test("runtime paths resolve own sibling keys, compare strictly and fail locally"
 			return "v1";
 		},
 	});
-	globalThis.window = { root };
+	Object.assign(globalThis, { window: { root } });
 	t.after(() => {
-		delete globalThis.window;
+		Reflect.deleteProperty(globalThis, "window");
 	});
 	const dynamic = { keyFrom: "version" };
 	const rules = {
@@ -51,35 +51,40 @@ test("runtime paths resolve own sibling keys, compare strictly and fail locally"
 	);
 	assert.equal(reads, 0);
 });
+
 test("schema bounds dynamic paths", () => {
 	const validate = new Ajv().compile(
-		JSON.parse(readFileSync("catalog/schemas/runtime.schema.json")),
+		JSON.parse(readFileSync("catalog/schemas/runtime.schema.json", "utf8")),
 	);
-	const accepts = (path) =>
+	const accepts = (path: unknown) =>
 		validate([
 			{ key: "test", specificity: "supporting", reason: "test", runtime: { global: "SDK", path } },
 		]);
 	assert(accepts([{ keyFrom: "version" }, "name"]));
 	for (const bad of [[], [{}], [{ keyFrom: "" }], Array(13).fill("x")]) assert(!accepts(bad));
 });
+
 test("development diff finds additions, mutations and removals without serializing objects or reading getters", (t) => {
 	const obj = { n: 1, old: true };
-	globalThis.window = { obj };
+	const scope: { obj: typeof obj; added?: Record<string, unknown> } = { obj };
+	Object.assign(globalThis, { window: scope });
 	t.after(() => {
-		delete globalThis.window;
+		Reflect.deleteProperty(globalThis, "window");
 	});
 	const watch = ["obj"];
 	const before = snapshot({ watch });
+	assert(before.roots);
 	obj.n = 2;
-	delete obj.old;
-	window.added = {
+	Reflect.deleteProperty(obj, "old");
+	scope.added = {
 		token: "sensitive",
 		get danger() {
 			throw Error("getter");
 		},
 	};
-	window.added.cycle = window.added;
+	scope.added.cycle = scope.added;
 	const diff = snapshot({ before, watch });
+	assert(diff.changes);
 	assert(!JSON.stringify(diff).includes("sensitive"));
 	assert.deepEqual(
 		diff.changes.map((c) => [c.path.join("."), c.kind]).sort(),
@@ -92,8 +97,7 @@ test("development diff finds additions, mutations and removals without serializi
 			["obj.old", "removed"],
 		].sort(),
 	);
-	assert.equal(
-		snapshot({ before, watch, values: true }).changes.find((c) => c.path[1] === "n").value,
-		2,
-	);
+	const changed = snapshot({ before, watch, values: true }).changes?.find((c) => c.path[1] === "n");
+	assert(changed && "value" in changed);
+	assert.equal(changed.value, 2);
 });

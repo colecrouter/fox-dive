@@ -6,13 +6,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sourceMapPackages } from "@fox-dive/engine/source-map";
 import { inspect, addPackageObservations } from "@fox-dive/engine";
-const map = (sources, sourceRoot = "") => ({
+const map = (sources: unknown[], sourceRoot = "") => ({
 	version: 3,
 	sources,
 	sourceRoot,
 	names: [],
 	mappings: "AAAA",
 });
+
 test("source paths preserve exact package boundaries across layouts", () => {
 	const index = {
 		version: 3,
@@ -44,6 +45,7 @@ test("source paths preserve exact package boundaries across layouts", () => {
 		["react", "@sentry/browser", "axios", "@reduxjs/toolkit"],
 	);
 });
+
 test("malformed maps and external sections fail without disclosing content", () => {
 	assert.throws(() => sourceMapPackages("private"), /^Error: Invalid source map JSON$/);
 	for (const value of [
@@ -53,13 +55,16 @@ test("malformed maps and external sections fail without disclosing content", () 
 	])
 		assert.throws(() => sourceMapPackages(JSON.stringify(value)));
 });
+
 test("declarations cannot promote or duplicate an existing finding", () => {
 	const hits = inspect(null, [], { scoped: true });
 	const hit = hits.find((f) => f.id === "svelte");
+	assert(hit);
 	assert.equal(hit.level, "Review");
 	const observation = { package: "svelte", channel: "sourceMap", input: 1 };
 	addPackageObservations(hits, [observation, observation, { ...observation, input: 2 }]);
 	assert.equal(hits.length, 1);
+	assert(hit);
 	assert.equal(hit.level, "Review");
 	assert.deepEqual(
 		hit.signals.filter((s) => s.key === "package").map((s) => s.input),
@@ -67,6 +72,7 @@ test("declarations cannot promote or duplicate an existing finding", () => {
 	);
 	assert.deepEqual(hit.files, []);
 });
+
 test("CLI only reports supported packages, grouped without source content or file paths", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-map-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -89,7 +95,7 @@ test("CLI only reports supported packages, grouped without source content or fil
 	assert.deepEqual(result.scripts, []);
 	assert.equal(result.sourceMaps, 1);
 	assert.deepEqual(
-		result.findings.map((f) => f.id),
+		result.findings.map((f: { id: string }) => f.id),
 		["redux-toolkit"],
 	);
 	assert.equal(result.products[0].id, "redux");

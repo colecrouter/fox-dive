@@ -13,12 +13,16 @@ import { mergePage } from "@fox-dive/engine/rules";
 import * as production from "../../packages/technologies/dist/production.mjs";
 import { score, summary } from "../../tools/evaluation/score.mts";
 
-const local = (name) => new URL(name, import.meta.url);
-const read = (file) => JSON.parse(readFileSync(file));
+// Injected by addScriptTag before the page callbacks run.
+declare const collect: typeof discover;
+
+const local = (name: string) => new URL(name, import.meta.url);
+const read = (file: URL) => JSON.parse(readFileSync(file, "utf8"));
 const inputs = read(local("blind.json"));
 
 // Keep the original exclusions even when development examples now overlap.
-const old = new Map(read(local("results.json")).rows.map((row) => [row.pattern, row]));
+const baselineRows: ReturnType<typeof score>[] = read(local("results.json")).rows;
+const old = new Map(baselineRows.map((row) => [row.pattern, row]));
 const allowed = new Set([...responseFields, ...presenceFields]);
 const rows = [];
 const { plan, rules, technologies } = production;
@@ -31,8 +35,8 @@ try {
 		const { id, pattern, expected, html, source, responseHeaders = {} } = input;
 		assert.equal(typeof html, "string");
 		assert(input.rationale && source && !input.js && !input.requests && !input.serverTiming);
-		if (!old.has(pattern)) continue;
 		const baseline = old.get(pattern);
+		if (!baseline) continue;
 		assert.equal(id, baseline.id);
 		assert.equal(expected, baseline.expected);
 		const selected = Object.entries(responseHeaders).filter(([name]) =>
@@ -46,14 +50,14 @@ try {
 		const signals = await page.evaluate(
 			({ plan, html }) => {
 				const doc = new DOMParser().parseFromString(html, "text/html");
-				return globalThis.collect(plan, doc, new URL("https://fixture.invalid/"), {
+				return collect(plan, doc, new URL("https://fixture.invalid/"), {
 					getEntriesByType: () => [],
 				}).page;
 			},
 			{ plan, html },
 		);
 		const browserLevel = () => {
-			const hits = [];
+			const hits: Parameters<typeof mergePage>[0] = [];
 			mergePage(hits, signals, rules);
 			return hits.find((h) => technologies[h.name].id === id)?.level ?? null;
 		};
@@ -68,5 +72,6 @@ assert.equal(new Set(rows.map((row) => row.pattern)).size, old.size);
 console.log(summary(rows));
 for (const row of rows) {
 	const before = old.get(row.pattern);
+	assert(before);
 	if (row.level !== before.level) console.log(row.pattern, before.level, "->", row.level);
 }

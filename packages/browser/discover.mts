@@ -14,7 +14,7 @@ type Coverage = {
 export function discover(
 	plan: Plan,
 	document = globalThis.document,
-	location = globalThis.location,
+	location: Pick<Location, "origin" | "host"> = globalThis.location,
 	performance: { getEntriesByType: (type: string) => unknown[] } = globalThis.performance,
 ) {
 	const scripts: Script[] = [],

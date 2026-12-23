@@ -22,9 +22,10 @@ const example = {
 	],
 };
 const compiled = compile([example]);
+
 test("navigation timing is bounded and never reads descriptions or subresource metrics", () => {
 	const { window } = new JSDOM("");
-	const metric = (name) => ({
+	const metric = (name: string) => ({
 		name,
 		get description() {
 			throw Error("private");
@@ -33,7 +34,7 @@ test("navigation timing is bounded and never reads descriptions or subresource m
 			throw Error("unused");
 		},
 	});
-	const collect = (serverTiming) =>
+	const collect = (serverTiming: unknown) =>
 		discover(compiled.plan, window.document, window.location, {
 			getEntriesByType: (type) =>
 				type === "navigation"
@@ -47,12 +48,13 @@ test("navigation timing is bounded and never reads descriptions or subresource m
 			network: true,
 		});
 		const long = collect([...Array(128).fill(metric("edge")), metric("app")]);
-		assert(long.coverage.serverTiming.truncated);
+		assert(long.coverage.serverTiming?.truncated);
 		assert.deepEqual(long.page, {});
 	} finally {
 		window.close();
 	}
 });
+
 test("one weak vote for a metric group, with distinct evaluation inputs", () => {
 	const row = {
 		id: "example",
@@ -75,6 +77,7 @@ test("one weak vote for a metric group, with distinct evaluation inputs", () => 
 	assert.deepEqual(hit.serverTimingSignals, ["network"]);
 	assert.deepEqual(compiled.technologies.Example.observability.page.network, ["serverTiming"]);
 });
+
 test("reject repeated, malformed, or overweight timing signals", () => {
 	for (const patch of [
 		{ specificity: "distinctive" },
@@ -105,7 +108,7 @@ test("same-origin images share the weak asset vote and never load scripts", () =
 		reason: "Asset",
 	};
 	const { plan } = compile([{ ...example, combinations: undefined, checks: [asset] }]);
-	const collect = (html) => {
+	const collect = (html: string) => {
 		const { window } = new JSDOM(html, { url: "https://site.example/" });
 		try {
 			return discover(plan, window.document, window.location, { getEntriesByType: () => [] });
@@ -126,7 +129,7 @@ test("same-origin images share the weak asset vote and never load scripts", () =
 	])
 		assert.deepEqual(collect('<img src="' + src + '">').page, {});
 	const limited = collect("<img>".repeat(400) + image);
-	assert(limited.coverage.images.truncated);
+	assert(limited.coverage.images?.truncated);
 	assert.deepEqual(limited.page, {});
 	assert.throws(
 		() => compile([{ ...example, checks: [{ ...asset, specificity: "distinctive" }] }]),

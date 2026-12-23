@@ -71,7 +71,7 @@ Timing entries can be evicted or cleared. A match establishes neither successful
 
 Runtime results come from the page world and are untrusted. The popup accepts only true booleans for declared runtime keys. A matching name can be imitated and an absent one can be hidden. Live probes run in the extension and in explicitly rendered development applications.
 
-[Collector tests](../tests/evidence.test.mjs) exercise these boundaries with synthetic signals and controls.
+[Collector tests](../tests/evidence.test.mts) exercise these boundaries with synthetic signals and controls.
 
 ## Package CDN evidence
 

@@ -7,7 +7,7 @@ import { inspect } from "@fox-dive/engine";
 import { encode } from "../tools/fingerprints/grouped.mts";
 import { hashes, wasm } from "../tools/fingerprints/hashes.mts";
 
-function record(votes, name = "redux") {
+function record(votes: Map<string, string>, name = "redux") {
 	const { width, bytes } = encode(votes);
 	const count = Buffer.alloc(8);
 	count.writeUInt32LE(votes.size + width * 2 ** 30, 4);
@@ -27,7 +27,7 @@ test("variants vote once within and across scripts, with raw evidence preserved"
 	assert.equal(new Set(keys).size, 3);
 	const votes = new Map(keys.map((k, i) => [k, i === 2 ? "b" : "a"]));
 	const scan = await engine(wasm, record(votes), []);
-	const seen = [];
+	const seen: Parameters<NonNullable<Parameters<typeof scan>[1]>>[] = [];
 	assert.deepEqual(scan(sources.slice(0, 2), (...args) => seen.push(args)).hits, []);
 	assert.equal(seen.length, 1);
 	assert(keys.includes(seen[0][1]));
@@ -39,6 +39,7 @@ test("variants vote once within and across scripts, with raw evidence preserved"
 	assert.equal(hit.id, "redux");
 	assert.deepEqual(hit.files, [0, 1, 2]);
 });
+
 test("group widths round trip and malformed records fail closed", () => {
 	for (const n of [256, 257, 2714]) {
 		const votes = new Map(
@@ -46,7 +47,7 @@ test("group widths round trip and malformed records fail closed", () => {
 		);
 		const db = record(votes);
 		const find = lookup(db);
-		assert.equal(new Set([...votes.keys()].map((key) => find(key)[0].vote)).size, n);
+		assert.equal(new Set([...votes.keys()].map((key) => find(key)![0].vote)).size, n);
 		assert.throws(() => lookup(db.subarray(0, -5)));
 		db.writeUInt32LE(0xc0000001, 10);
 		assert.throws(() => lookup(db), /width/);
@@ -55,22 +56,24 @@ test("group widths round trip and malformed records fail closed", () => {
 	bytes[26] = 1;
 	assert.throws(() => lookup(bytes), /group ID/);
 });
+
 test("production groups formerly ambiguous keys and ships only traced Redux variants", () => {
 	const find = lookup(read("dist/extension/db.bin"));
 	assert.equal(find("6598299cc819994783d97fa9"), undefined);
-	const first = find("bd508ed5e7614c68c6a26bd7")[0];
+	const first = find("bd508ed5e7614c68c6a26bd7")![0];
 	assert.equal(first.name, "redux");
 	assert.equal(typeof first.vote, "number");
-	assert.equal(first.vote, find("cc38c287f54144d5789abadc")[0].vote);
+	assert.equal(first.vote, find("cc38c287f54144d5789abadc")![0].vote);
 	for (const [name, key] of [
 		["react-redux", "e6da5e05dcad91e922f76880"],
 		["d3-shape", "657f6bb3fa72ad8803be3a05"],
 	]) {
-		const [entry] = find(key);
+		const [entry] = find(key)!;
 		assert.equal(entry.name, name);
 		assert.equal(typeof entry.vote, "number");
 	}
 });
+
 test("experimental small packages require two distinct roles across builds", () => {
 	const dev = lookup(read("dist/development/catalog.bin"));
 	const prod = lookup(read("dist/extension/db.bin"));
@@ -94,7 +97,7 @@ test("experimental small packages require two distinct roles across builds", () 
 				["d00ddae9f12eb2a1e4783deb", "4ed3cef94ae850acc6f2cbef", "8f12e3072b58d62cf0cfecf9"],
 			],
 		],
-	]) {
+	] as const) {
 		roles.forEach((keys, index) => {
 			for (const key of keys) {
 				assert.equal(prod(key), undefined);

@@ -1,3 +1,4 @@
+import { emptyScan, type Scanner, hit } from "./fixtures.mts";
 import { popupRows } from "../apps/extension/results.mts";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -7,14 +8,14 @@ import { inspect } from "@fox-dive/engine";
 import { mergePage } from "@fox-dive/engine/rules";
 import { compile } from "../tools/catalog/compile.mts";
 
-function matches(page, rules) {
-	const hits = [];
+function matches(page: Record<string, boolean>, rules?: Parameters<typeof mergePage>[2]) {
+	const hits: Parameters<typeof mergePage>[0] = [];
 	mergePage(hits, page, rules);
 	return hits.map(({ name, level }) => [name, level]);
 }
 
 test("styles supplying classes and repeated generic elements do not identify Element Plus", () => {
-	const scan = (html) => {
+	const scan = (html: string) => {
 		const { window } = new JSDOM(html);
 		try {
 			return matches(snapshot(window).page);
@@ -62,6 +63,7 @@ const example = {
 	})),
 };
 const pair = { allOf: ["a", "b"], specificity: "distinctive" };
+
 test("only named combinations qualify, strongest wins regardless of order", () => {
 	const possible = { allOf: ["b", "c"], specificity: "supporting" };
 	const identifying = { allOf: ["a", "c"], specificity: "identifying" };
@@ -70,7 +72,8 @@ test("only named combinations qualify, strongest wins regardless of order", () =
 		[identifying, possible, pair],
 	]) {
 		const { rules } = compile([{ ...example, combinations }]);
-		const check = (keys) => matches(Object.fromEntries([...keys].map((k) => [k, true])), rules);
+		const check = (keys: string) =>
+			matches(Object.fromEntries([...keys].map((k) => [k, true])), rules);
 		assert.deepEqual(check("ad"), []);
 		assert.deepEqual(check("bc"), [["Example", "Possible"]]);
 		assert.deepEqual(check("ab"), [["Example", "Probable"]]);
@@ -78,6 +81,7 @@ test("only named combinations qualify, strongest wins regardless of order", () =
 	}
 	assert.deepEqual(matches({ a: true, b: true, c: true, d: true }, compile([example]).rules), []);
 });
+
 test("reject ambiguous scoring declarations and legacy weights", () => {
 	for (const allOf of [["a"], ["a", "a"], ["a", "unknown"], ["b", "a"]])
 		assert.throws(
@@ -95,7 +99,7 @@ test("reject ambiguous scoring declarations and legacy weights", () => {
 
 test("popup hides review hints and keeps implementation observations separate", () => {
 	const levels = ["Confirmed match", "Probable", "Possible", "Review", "Observed"];
-	const rows = popupRows(levels.map((level, i) => ({ level, name: String(i), id: String(i) })));
+	const rows = popupRows(levels.map((level, i) => hit(String(i), String(i), level)));
 	assert.deepEqual(
 		rows.map((r) => r.confidence),
 		["Confirmed", "Likely", "Possible", "Observed"],
@@ -103,7 +107,7 @@ test("popup hides review hints and keeps implementation observations separate", 
 });
 
 test("popup preserves match strength for shared code and independent runtimes", () => {
-	const scan = (_, vote) => {
+	const scan: Scanner = (_, vote) => {
 		for (const name of [
 			"family:Lodash",
 			"runtime:motion-utils",
@@ -111,11 +115,12 @@ test("popup preserves match strength for shared code and independent runtimes", 
 			"core-js",
 			"family:core-js",
 		])
-			for (let i = 0; i < 8; i++) vote(name, String(i), 1);
-		return { shapes: ["runtime:motion-dom"] };
+			for (let i = 0; i < 8; i++) vote!(name, String(i), 1);
+		return { ...emptyScan, shapes: ["runtime:motion-dom"] };
 	};
 	const hits = inspect(scan, [{ code: "" }]);
-	const display = (items) => popupRows(items).map(({ name, confidence }) => [name, confidence]);
+	const display = (items: typeof hits) =>
+		popupRows(items).map(({ name, confidence }) => [name, confidence]);
 	assert.deepEqual(display(hits), [
 		["@solidjs/signals", "Confirmed"],
 		["core-js", "Confirmed"],
@@ -124,6 +129,7 @@ test("popup preserves match strength for shared code and independent runtimes", 
 		["motion-utils", "Confirmed"],
 	]);
 	const family = hits.find((f) => f.id === "family:core-js");
+	assert(family);
 	assert.equal(family.level, "Family only");
 	assert.deepEqual(display([family]), [["core-js", "Confirmed"]]);
 });

@@ -1,3 +1,4 @@
+import type { Browser, Page, BrowserContextOptions } from "playwright";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,16 +12,22 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import { catalogReader } from "../tools/catalog/reader.mts";
 import { loadCatalog } from "../tools/catalog/source.mts";
-import { BrowserLauncher, renderBatch } from "../tools/evaluation/browser.mts";
+import { BrowserLauncher, EvaluationError, renderBatch } from "../tools/evaluation/browser.mts";
 import { prepareEvaluation, printSummary } from "../tools/evaluation/report.mts";
 import { prepareRecipe } from "../tools/evaluation/render.mts";
 
 const recipes = ["one", "two", "three"].map((pattern) => ({ id: "example", pattern }));
 
-function batch(observe, jobs = 2) {
-	const events = [];
+type Observe = (
+	browser: Browser,
+	page: Page,
+	recipe: (typeof recipes)[number],
+) => Promise<{ pattern: string; signature: string }>;
+
+function batch(observe: Observe, jobs = 2) {
+	const events: string[] = [];
 	const browser = {
-		async newPage(options) {
+		async newPage(options: BrowserContextOptions) {
 			assert.deepEqual(options, { serviceWorkers: "block" });
 			events.push("open");
 			return {
@@ -35,14 +42,22 @@ function batch(observe, jobs = 2) {
 	};
 	const program = renderBatch(
 		recipes,
-		(...args) => Effect.tryPromise({ try: () => observe(...args), catch: (error) => error }),
+		(...args) =>
+			Effect.tryPromise({
+				try: () => observe(...args),
+				catch: (error) =>
+					new EvaluationError({
+						message: error instanceof Error ? error.message : String(error),
+						cause: error,
+					}),
+			}),
 		jobs,
-	).pipe(Effect.provideService(BrowserLauncher, { launch: async () => browser }));
+	).pipe(Effect.provideService(BrowserLauncher, { launch: async () => browser as Browser }));
 	return { events, program };
 }
 
 test("parallel pages are bounded, isolated and reported in recipe order", async () => {
-	const first = Promise.withResolvers();
+	const first = Promise.withResolvers<void>();
 	const { events, program } = batch(async (_, page, { pattern }) => {
 		assert.ok(page);
 		if (pattern === "one") await first.promise;
@@ -60,18 +75,18 @@ test("parallel pages are bounded, isolated and reported in recipe order", async 
 test("recipe failure interrupts siblings and closes pages before the browser", async () => {
 	const { events, program } = batch(async (_, __, { pattern }) => {
 		if (pattern === "two") throw Error("broken input");
-		return new Promise(() => {});
+		return new Promise<never>(() => {});
 	});
 	await assert.rejects(Effect.runPromise(program), /example \/ two: broken input/);
 	assert.deepEqual(events, ["open", "open", "page", "page", "browser"]);
 });
 
 test("cancelling evaluation releases the active page and browser", async () => {
-	const started = Promise.withResolvers();
+	const started = Promise.withResolvers<void>();
 	const controller = new AbortController();
 	const { events, program } = batch(async () => {
 		started.resolve();
-		return new Promise(() => {});
+		return new Promise<never>(() => {});
 	}, 1);
 	const run = Effect.runPromise(program, { signal: controller.signal });
 	await started.promise;
@@ -85,7 +100,7 @@ test("identical browser inputs still fail the run", async () => {
 	await assert.rejects(Effect.runPromise(program), /Repeated browser input two/);
 });
 
-function cli(root, ...flags) {
+function cli(root: string, ...flags: string[]) {
 	const result = spawnSync(
 		process.execPath,
 		["tools/evaluation/index.mts", "demo", "--json", ...flags],
@@ -119,10 +134,11 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 	t.after(() => rmSync(root, { recursive: true, force: true }));
 	const dir = join(root, "technologies/d/demo");
 	mkdirSync(dir, { recursive: true });
-	const save = (name, value) => writeFileSync(join(dir, name + ".json"), JSON.stringify(value));
+	const save = (name: string, value: unknown) =>
+		writeFileSync(join(dir, name + ".json"), JSON.stringify(value));
 	save("technology", { name: "Demo", layers: ["client"], functions: ["ui"], status: "supported" });
 	save("fixtures", { positive: ['<div class="demo"></div>'], negative: ["<div></div>"] });
-	const rule = (selector) =>
+	const rule = (selector: string) =>
 		save("dom", [{ key: "demo", selector, reason: "Demo marker.", specificity: "identifying" }]);
 	rule(".demo");
 	const file = join(root, "snapshot.json");
@@ -147,8 +163,7 @@ test("Effect and synchronous readers decode the same catalogue", async () => {
 			const reader = yield* catalogReader;
 			return yield* reader.loadCatalog();
 		}).pipe(
-			Effect.provide(ConfigProvider.layer(ConfigProvider.fromUnknown({}))),
-			Effect.provide(NodeServices.layer),
+			Effect.provide([ConfigProvider.layer(ConfigProvider.fromUnknown({})), NodeServices.layer]),
 		),
 	);
 	assert.deepEqual(catalog, loadCatalog());
@@ -157,7 +172,7 @@ test("Effect and synchronous readers decode the same catalogue", async () => {
 test("injected configuration, files and console drive a complete evaluation", async () => {
 	const root = join(tmpdir(), "fox-virtual");
 	const dir = join(root, "technologies", "d", "demo");
-	const files = new Map([
+	const files = new Map<string, unknown>([
 		[
 			"technology.json",
 			{ name: "Demo", layers: ["client"], functions: ["ui"], status: "supported" },
@@ -168,8 +183,8 @@ test("injected configuration, files and console drive a complete evaluation", as
 		],
 		["fixtures.json", { positive: ['<div class="demo"></div>'], negative: ["<div></div>"] }],
 	]);
-	const lines = [];
-	const writes = [];
+	const lines: string[] = [];
+	const writes: [string, { rows: unknown[] }, string | undefined][] = [];
 	const run = Effect.gen(function* () {
 		const { finish } = yield* prepareEvaluation({ id: "demo", split: "development" });
 		const report = yield* finish([], { live: false, save: "virtual.json" });
@@ -180,12 +195,14 @@ test("injected configuration, files and console drive a complete evaluation", as
 		Effect.gen(function* () {
 			const fs = yield* FileSystem.FileSystem;
 			const output = yield* Console.Console;
+			const metadata = yield* fs.stat(import.meta.filename);
 			const memory = FileSystem.makeNoop({
 				readDirectory: (file) =>
 					Effect.succeed(
 						file === dir ? [...files.keys()] : file.endsWith("technologies") ? ["d"] : ["demo"],
 					),
-				stat: (file) => Effect.succeed({ type: file.endsWith(".json") ? "File" : "Directory" }),
+				stat: (file) =>
+					Effect.succeed({ ...metadata, type: file.endsWith(".json") ? "File" : "Directory" }),
 				exists: (file) => Effect.succeed(files.has(file.slice(dir.length + 1))),
 				readFileString: (file) =>
 					file.startsWith(dir)
@@ -193,7 +210,7 @@ test("injected configuration, files and console drive a complete evaluation", as
 						: fs.readFileString(file),
 				writeFileString: (file, text, options) =>
 					Effect.sync(() => {
-						writes.push([file, JSON.parse(text), options.flag]);
+						writes.push([file, JSON.parse(text), options?.flag]);
 					}),
 			});
 			yield* run.pipe(
@@ -216,6 +233,10 @@ test("injected configuration, files and console drive a complete evaluation", as
 test("stylesheet recipes load the package version and CSS from the injected filesystem", async () => {
 	const result = await Effect.runPromise(
 		prepareRecipe({
+			id: "virtual",
+			pattern: "cdn stylesheet",
+			expected: true,
+			ready: ".test",
 			package: "virtual",
 			stylesheet: { file: "style.css", cdn: true },
 			html: "",

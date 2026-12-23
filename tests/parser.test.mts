@@ -5,7 +5,7 @@ import { engine } from "@fox-dive/parser";
 const run = await engine(
 	read("dist/assets/engine.wasm"),
 	read("dist/assets/compact.bin"),
-	JSON.parse(read("dist/assets/signals.json")),
+	JSON.parse(read("dist/assets/signals.json", "utf8")),
 );
 const rx = `function C(){}function B(){}
 C.prototype.lift=function(op){let out=new C;out.source=this;out.operator=op;return out}
@@ -54,7 +54,7 @@ for (const [name, code, changes] of [
 			["let s,t", "let Object,s,t"],
 		],
 	],
-]) {
+] as const) {
 	test(name + " resolves shared bindings", () => assert.deepEqual(run([code]).shapes, [name]));
 	for (const [before, after] of changes)
 		test(name + " rejects " + after, () =>

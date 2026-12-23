@@ -9,7 +9,7 @@ for (const [dir, archive] of [
 	["dist/extension-compact", "dist/fox-dive.zip"],
 ]) {
 	test(`${archive} contains the unpacked extension at its root`, () => {
-		const files = readdirSync(dir, { recursive: true })
+		const files = readdirSync(dir, { recursive: true, encoding: "utf8" })
 			.filter((name) => statSync(join(dir, name)).isFile())
 			.map((name) => name.split(sep).join("/"));
 		const entries = [...ZipEntry.read(readFileSync(archive))];
@@ -31,8 +31,8 @@ for (const [dir, archive] of [
 }
 
 test("full and compact packages differ only in their fingerprint database", () => {
-	const files = (dir) =>
-		readdirSync(dir, { recursive: true })
+	const files = (dir: string) =>
+		readdirSync(dir, { recursive: true, encoding: "utf8" })
 			.filter((f) => statSync(join(dir, f)).isFile())
 			.sort();
 	const full = "dist/extension",
