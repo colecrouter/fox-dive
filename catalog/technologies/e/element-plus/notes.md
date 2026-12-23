@@ -6,7 +6,7 @@ Element UI shares the el-button namespace. The homepage pairs these classes with
 
 Icon candidate from the publisher's HTML is [here](https://element-plus.org/images/element-plus-logo-small.svg). No asset copied or rights assumed.
 
-Follow-up from [local Chromium cases](../../../../labs/pilot/cases.mjs) using element-plus 2.14.10, checked against element-ui 2.15.14 on Vue 2.7.16. Vue 3 app contains an Element button with accessibility state and a label. This pattern contributes probable evidence only.
+Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/cases.mjs) using element-plus 2.14.10, checked against element-ui 2.15.14 on Vue 2.7.16. Vue 3 app contains an Element button with accessibility state and a label. This pattern contributes probable evidence only.
 
 ## Development review, 2026-12-20 22:37:50 UTC
 
@@ -32,4 +32,4 @@ Started 2026-12-22 19:38 UTC. Frozen markup and rendered baseline 14/16 positive
 
 One fingerprint iteration matched three additional rendered positives (full distribution, styled ElSwitch and styled ElRate) from 0/3 before adding rules. Five added browser controls stayed clear, including Element UI 2.15.14. Two inline threshold examples matched and the near-miss stayed clear. Fixed results stayed 14/16 with 0/17 target control activations. Vue remained visible on mounted examples and Bootstrap on its own control. The original unstyled ElSwitch and ElRate misses remain missing rules for markup and have no supplied theme to inspect.
 
-Three distinct selectors must match within a single switch or rating fingerprint. Compared 2.14.10 with 2.9.7. Both full themes and both component builds matched at Probable. Button-only CSS lacked these patterns. See the [cross-release replay](../../../../labs/workflow/css/README.md). A copied theme can survive removal of the component library. No independent evaluation.
+Three distinct selectors must match within a single switch or rating fingerprint. Compared 2.14.10 with 2.9.7. Both full themes and both component builds matched at Probable. Button-only CSS lacked these patterns. See the [cross-release replay](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/css/README.md). A copied theme can survive removal of the component library. No independent evaluation.

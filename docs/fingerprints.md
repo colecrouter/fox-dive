@@ -65,7 +65,7 @@ Use `aliases` only for reviewed module moves between releases. A mapping from a 
 
 The compiler checks the complete ownership index, including experimental references, background packages, sibling distributions and tree-shaken export controls. It rejects missing observations or ownership conflicts. All full records use grouped votes. Unresolved keys stay in the research inventory. Compact records and the separate signals index keep their original formats.
 
-The [attribution audit](../labs/fingerprint-inventory/audit.md) led to three optional selection fields. Each requires reviewed source names and fails if unused. None overrides ownership or admits an arbitrary key.
+The [attribution audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/audit.md) led to three optional selection fields. Each requires reviewed source names and fails if unused. None overrides ownership or admits an arbitrary key.
 
 - `recover` lists functions for which another build of the same file maps the exact same key to one function. Only a missing enclosing span is recoverable. See [clsx](../catalog/technologies/c/clsx/javascript/selection.json).
 - `shared` lists a single set of equivalent functions in one module. An ambiguous key must map to the exact set. All variants of those functions share the first name, even individually attributed variants. See [D3 Shape](../catalog/technologies/d/d3-shape/javascript/selection.json).
@@ -89,9 +89,7 @@ The optional trainer has isolated tool, reference and comparison dependency tree
 
 ```sh
 vp run build
-for tree in training training/current training/inputs; do
-  npm ci --prefix "tools/fingerprints/$tree" --ignore-scripts --legacy-peer-deps --no-audit --no-fund
-done
+vp run optional install fingerprints
 vp run fingerprints collect
 vp run fingerprints train dist/candidate
 vp run fingerprints diff dist/candidate
@@ -112,4 +110,4 @@ Source maps can attribute inlined dependencies incorrectly. Similar implementati
 
 ## Framework ownership
 
-[Vue](../catalog/technologies/v/vue/javascript/references.json) uses ownerPackages for exact packages whose mapped code can count as Vue. This includes the renderer, runtime core and compilers. The shared and reactivity modules can ship independently. A broad ownerScopes rule would also claim those utilities. The [product audit](../labs/workflow/products/README.md) exercises both sides of that boundary. Product grouping runs after matching and does not affect training.
+[Vue](../catalog/technologies/v/vue/javascript/references.json) uses ownerPackages for exact packages whose mapped code can count as Vue. This includes the renderer, runtime core and compilers. The shared and reactivity modules can ship independently. A broad ownerScopes rule would also claim those utilities. The [product audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/products/README.md) exercises both sides of that boundary. Product grouping runs after matching and does not affect training.

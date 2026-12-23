@@ -1,9 +1,0 @@
-[
-  {
-    "key": "bootstrapTheme",
-    "customPropertyPrefix": "--bs-",
-    "minimum": 8,
-    "weight": 3,
-    "reason": "Multiple Bootstrap theme properties."
-  }
-]

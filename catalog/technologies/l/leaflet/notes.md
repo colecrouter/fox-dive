@@ -8,7 +8,7 @@ Markup and resource checks cannot establish a JS bundle import, active execution
 
 ## Development trial
 
-Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 1.9.4](https://cdn.jsdelivr.net/npm/leaflet@1.9.4/) in labs/pilot. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.
+Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 1.9.4](https://cdn.jsdelivr.net/npm/leaflet@1.9.4/) in tools/evaluation/rendered. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.
 
 The disclosed vendor script suggests a missing rule. A directory and matching filename support probable attribution. A lone leaflet.js could describe print workflows. Import maps are an unsupported mechanism because inline probes skip nonexecutable scripts. A subsequent module request could expose the CDN URL.
 

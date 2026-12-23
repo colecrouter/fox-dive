@@ -39,7 +39,7 @@ The [current grouping function](../packages/engine/products.mts) rolls component
 | Preact Signals | @preact/signals | Distinguish the Preact adapter from @preact/signals-core. |
 | TanStack Query | @tanstack/react-query | Distinguish the React adapter from @tanstack/query-core. |
 
-There are 17 component edges, 16 in production. Separating them recovers 16 individually addressable identities across the production catalogue. Keep relationship data for reference. The [worker](../apps/extension/worker.mjs) returns individual findings to the [popup](../apps/extension/results.mjs). The [CLI](../apps/cli/index.mts) and [playground](../apps/playground/index.mjs) retain the product summary. Preserve the [earlier product benchmark](../labs/workflow/quality/README.md) separately from package counts.
+There are 17 component edges, 16 in production. Separating them recovers 16 individually addressable identities across the production catalogue. Keep relationship data for reference. The [worker](../apps/extension/worker.mjs) returns individual findings to the [popup](../apps/extension/results.mjs). The [CLI](../apps/cli/index.mts) and [playground](../apps/playground/index.mjs) retain the product summary. Preserve the [earlier product benchmark](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/quality/README.md) separately from package counts.
 
 Two further runtime mappings need care. Bugsnag maps @bugsnag/browser and Motion maps motion-dom, framer-motion and motion-utils. These lack separate catalogue identities. Preserve the observed names and levels without creating package detections from a parent match. Review runtime confidence separately. Descriptions remain optional.
 

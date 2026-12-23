@@ -1,6 +1,6 @@
 # Markdown rendering
 
-The [bundle audit](../../../../labs/workflow/quality/results.md) covers two releases per renderer. A shipped parser does not prove it rendered the document. See [the lifecycle review](../../../../docs/lifecycle.md) for attribution concerns.
+The [bundle audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/quality/results.md) covers two releases per renderer. A shipped parser does not prove it rendered the document. See [the lifecycle review](../../../../docs/lifecycle.md) for attribution concerns.
 
 Compared the locked current packages [markdown-it](https://github.com/markdown-it/markdown-it) 15.1.1 and [Marked](https://github.com/markedjs/marked) 18.4.2 with default options. Calling markdown-it's render and Marked's parse separately on each input produced identical strings for all six.
 

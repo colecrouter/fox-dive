@@ -13,7 +13,7 @@ Separate rendered applications, inert HTML, passive requests and bundled JavaScr
 
 ## Checks and benchmarks
 
-Production CI runs vp run verify. The optional vp run labs command uses [research prerequisites](../labs/README.md) to replay historical JavaScript and application behavior. The [pilot](../labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
+Production CI runs vp run verify. See the [research archive](research/archive.md) for historical replays. The [current evaluation inputs](../tools/evaluation/fixtures/) keep development cases separate from baseline and holdout cases. The [pilot](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
 
 The pilot counts Probable and Confirmed for recall. Its confirmed precision check uses the lower endpoint of a two-sided 95% Wilson interval. Related examples can violate independence. Thresholds, sample design and changes to a frozen corpus warrant separate review. Current evidence falls short of the 90% recall and 99% precision-evidence targets. Expansion remains paused.
 
@@ -42,11 +42,11 @@ A bundle row replaces html and requests with `"bundle": {"entry": "zustand/middl
 Choose a new path once per trial. This example measures what the browser cases add to an existing set. To include existing browser cases in the fixed set, also use `--render` on the first command.
 
 ```sh
-npm ci --prefix labs/pilot --legacy-peer-deps --ignore-scripts
+vp run optional install rendered
 vp exec playwright install chromium
-mkdir -p labs/generated/research
-vp run evaluate bootstrap --freeze labs/generated/research/before.json
-vp run evaluate bootstrap --render --compare labs/generated/research/before.json
+mkdir -p dist/research
+vp run evaluate bootstrap --freeze dist/research/before.json
+vp run evaluate bootstrap --render --compare dist/research/before.json
 ```
 
 The first command that scores cases creates an exclusive snapshot of input digests, labels, outcomes and build identifiers. Keep this file across iterations. Comparison rejects edited snapshots, a different ID selection, missing or changed inputs and changed labels. It matches by content even after renaming a pattern. Browser identity includes built assets, package version, readiness and interaction settings. Keep the browser version stable as well. Checksums catch accidental drift. Independent review still owns labels, semantic duplication and the decision to replace a snapshot.
@@ -63,7 +63,7 @@ An observed positive takes precedence over a manual status. Other cells default 
 
 Only run reviewed, trusted [browser recipes](../catalog/technologies/e/element-plus/browser.json). The optional flag executes HTML and bundled code. Each recipe gets a fresh Chromium context. The runner serves local assets at fixture URLs, blocks service workers and aborts other routed requests. CDN URLs are fulfilled from installed files. This is a test harness for trusted code. It does not measure live network behavior.
 
-The entry can import pilot dependencies and mount into `root`. The named package must contribute emitted bytes for script cases. A stylesheet can use a CDN URL and be removed after loading to isolate timing evidence. The runner optionally clicks, waits for the ready selector to be attached and records the live document, runtime and resource signals. Choose a state that proves the intended interaction completed. JSON includes the first 2,048 characters of body markup for diagnosis. The runner scores page evidence only. Use separate bundle recipes for static JS analysis. Review package attribution and controls manually. See the [first trial](../labs/workflow/rendered.md).
+The entry can import pilot dependencies and mount into `root`. The named package must contribute emitted bytes for script cases. A stylesheet can use a CDN URL and be removed after loading to isolate timing evidence. The runner optionally clicks, waits for the ready selector to be attached and records the live document, runtime and resource signals. Choose a state that proves the intended interaction completed. JSON includes the first 2,048 characters of body markup for diagnosis. The runner scores page evidence only. Use separate bundle recipes for static JS analysis. Review package attribution and controls manually. See the [first trial](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/rendered.md).
 
 ## Investigating runtime evidence
 

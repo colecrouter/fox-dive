@@ -4,7 +4,7 @@ Each entry has an editorial status in technology.json. A supported detector ship
 
 ## Review decisions
 
-I reviewed the 169 entries against their function, evidence channels, development examples where available, [reference builds](../labs/workflow/quality/results.md) and [application attribution flags](../labs/workflow/quality/applications.json). The [entry inventory](lifecycle-inventory.md) records the inputs and decisions. These are provisional editorial judgments. No new independent accuracy assessment took place.
+I reviewed the 169 entries against their function, evidence channels, development examples where available, [reference builds](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/quality/results.md) and [application attribution flags](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/quality/applications.json). The [entry inventory](lifecycle-inventory.md) records the inputs and decisions. These are provisional editorial judgments. No new independent accuracy assessment took place.
 
 - Retain useful page, service, document and framework observations at their current scope. A script reference can be inert. Some early entries have just one positive example. Prioritize those for broader controls before expanding claims.
 - Keep product components when they explain a useful finding. Keep Floating UI Core as the group root despite its limited standalone coverage. Keep Valibot and Fast XML Parser for the builds they can identify. Keep Lodash at family scope. Sparse matches alone do not show incorrect attribution.
@@ -31,4 +31,4 @@ These counts describe the full development catalog. The 156 supported entries in
 
 Phase 4.5 added [opt-in response header checks](network-evidence.md), timing and document evidence. Cookie names and request headers are deferred pending concrete attribution cases. Product design remains a later discussion.
 
-The [Phase 4.6 optimization review](../labs/workflow/optimization/README.md) updates the development counts, documents independent cases and traces ambiguous experimental matches. The [supported inventory](../labs/workflow/optimization/inventory.md) records follow-up priorities.
+The [Phase 4.6 optimization review](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/optimization/README.md) updates the development counts, documents independent cases and traces ambiguous experimental matches. The [supported inventory](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/optimization/inventory.md) records follow-up priorities.

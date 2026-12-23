@@ -16,7 +16,7 @@
 		"test": "vp run build && node --test tests/*.test.*",
 		"verify": "vp run lint && vp run format:check && cargo fmt --all --check && node tools/check-structural.mts && cargo test --locked --features native && vp run test && node tests/smoke.mjs",
 		"lint": "vp lint apps packages tools tests && rsvelte lint -c apps/extension/rsvelte-lint.json apps/extension",
-		"labs": "npm --prefix labs run verify",
+		"optional": "node tools/optional.mts",
 		"format": "vp fmt package.json tsconfig.json vite.config.ts apps packages tools tests && cargo fmt --all && rsvelte format -c apps/extension/rsvelte-format.json \"apps/extension/**/*.svelte\"",
 		"fingerprints": "node tools/fingerprints/index.mts",
 		"catalog": "node tools/catalog/build.mts && node tools/catalog/inspect.mts",

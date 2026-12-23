@@ -51,4 +51,4 @@ Acquisition includes tab discovery and script reads. The worker initializes the 
 
 ## Rebuild and test
 
-Run `npm run verify` from the [repository root](../../README.md). The [browser lab](../../labs/extension/README.md) covers lazy imports, malformed scripts and cross-origin acquisition.
+Run `npm run verify` from the [repository root](../../README.md). The [archived browser lab](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/extension/README.md) covered lazy imports, malformed scripts and cross-origin acquisition.

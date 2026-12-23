@@ -67,7 +67,9 @@ On Linux a fresh CI machine may need Playwright's `--with-deps` option. Verifica
 
 ## Research boundary
 
-The [labs](labs/README.md) have a separate npm lockfile and generated data. Experiments operate on private copies. Validation repacks human-readable reference data and verifies it against the [reviewed SHA-256 checksums](tools/fingerprints/review.json). Promote fingerprint changes explicitly with their input inventory and regression evidence. The inventory records direct reference inputs and does not replace a third-party license audit before publishing.
+The [research archive](docs/research/archive.md) preserves the experiments behind the catalogue. Ordinary builds and tests need only the workspace install. Use `vp run optional install rendered` for browser recipes or `vp run optional install fingerprints` for reference extraction and bundle evaluation. Replace `install` with `clean` to free the space afterwards. `vp run optional clean all` removes both sets of optional dependencies while preserving the root install, lockfiles and fixtures.
+
+Validation repacks human-readable reference data and verifies it against the [reviewed SHA-256 checksums](tools/fingerprints/review.json). Promote fingerprint changes explicitly with their input inventory and regression evidence. The inventory records direct reference inputs and does not replace a third-party license audit before publishing.
 
 
 ## TypeScript and editor setup
@@ -78,7 +80,7 @@ Run `vp run dev` from the repository root for [extension development](apps/exten
 
 The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. Use `vp run lint` to run rsvelte’s `svelte/valid-compile` rule, which treats compiler diagnostics as errors. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
 
-New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. The isolated fingerprint trainer has its own strict project. After [installing training dependencies](docs/fingerprints.md#retrain-the-full-index), run `vp exec tsrs --noEmit -p tools/fingerprints/training`. CI checks it separately so ordinary builds need no reference packages. Research labs keep their own dependency trees.
+New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. The isolated fingerprint trainer has its own strict project. After [installing training dependencies](docs/fingerprints.md#retrain-the-full-index), run `vp exec tsrs --noEmit -p tools/fingerprints/training`. CI checks it separately so ordinary builds need no reference packages.
 
 Open the repository root in VS Code for [catalogue JSON validation](catalog/README.md#editor-validation). The workspace maps filenames to local schemas. No per-file schema fields or editor extensions are required.
 

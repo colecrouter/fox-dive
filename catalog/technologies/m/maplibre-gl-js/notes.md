@@ -6,7 +6,7 @@ This check inspects main-document markup. It cannot establish a JS bundle import
 
 [Icon candidate](https://maplibre.org/favicon.ico) from the project site. Review rights before redistribution.
 
-Follow-up from [local Chromium cases](../../../../labs/pilot/cases.mjs) using maplibre-gl 6.23.0, checked against maplibre-gl 1.15.3 which emits both prefixes. Anchored maplibregl marker with its default SVG. This pattern contributes probable evidence only.
+Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/cases.mjs) using maplibre-gl 6.23.0, checked against maplibre-gl 1.15.3 which emits both prefixes. Anchored maplibregl marker with its default SVG. This pattern contributes probable evidence only.
 
 ## Development trial
 

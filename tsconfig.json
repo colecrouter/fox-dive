@@ -35,6 +35,7 @@
 					{
 						"include": [
 							"apps/cli/index.mts",
+							"tools/optional.mts",
 							"tools/evaluation/index.mts",
 							"tools/evaluation/render.node.mts"
 						],
@@ -42,6 +43,7 @@
 							"allowedUnstableApis": [
 								"@effect/platform-node/NodeRuntime",
 								"@effect/platform-node/NodeServices",
+								"effect/process",
 								"effect/cli",
 								"effect/FileSystem",
 								"effect/Path"

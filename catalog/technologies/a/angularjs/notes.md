@@ -6,7 +6,7 @@ The docs page declares ng-app. Angular applications using ng-version do not impl
 
 Icon candidate from the publisher's HTML is [here](https://angularjs.org/favicon.ico). No asset copied or rights assumed.
 
-Follow-up from [local Chromium cases](../../../../labs/pilot/cases.mjs) using angular 1.8.3 with programmatic bootstrap. An AngularJS scope contains a compiled text binding. This pattern contributes probable evidence only.
+Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/cases.mjs) using angular 1.8.3 with programmatic bootstrap. An AngularJS scope contains a compiled text binding. This pattern contributes probable evidence only.
 
 ## Development trial
 

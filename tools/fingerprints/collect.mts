@@ -12,7 +12,7 @@ export function collect(arg?: string) {
 	assert(selected.length, "Unknown reference ID");
 	const scratch = mkdtempSync(join(tmpdir(), "fox-collect-"));
 	try {
-		execFileSync(process.execPath, ["labs/fingerprint-inventory/audit-collect.mts", scratch], {
+		execFileSync(process.execPath, ["tools/fingerprints/training/audit-collect.mts", scratch], {
 			stdio: "inherit",
 			env: { ...process.env, FOX_REFERENCE: check ? "" : (arg ?? "") },
 		});

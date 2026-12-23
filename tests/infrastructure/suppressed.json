@@ -1,0 +1,23 @@
+[
+	{
+		"id": "asp-net",
+		"pattern": "hidden",
+		"expected": true,
+		"html": "Hello World!",
+		"source": "Loopback ASP.NET response, selected fields only"
+	},
+	{
+		"id": "php",
+		"pattern": "hidden",
+		"expected": true,
+		"html": "ok",
+		"source": "Loopback PHP response, selected fields only"
+	},
+	{
+		"id": "caddy",
+		"pattern": "suppressed",
+		"expected": true,
+		"html": "ok",
+		"source": "Loopback Caddy response, selected fields only"
+	}
+]

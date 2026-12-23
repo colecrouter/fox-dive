@@ -1,0 +1,232 @@
+[
+	{
+		"id": "leaflet",
+		"source": [
+			"https://leafletjs.com/examples/quick-start/",
+			"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+		],
+		"positive": [
+			"<div id=\"location\" class=\"leaflet-container leaflet-touch\"><div class=\"leaflet-pane leaflet-map-pane\"><div class=\"leaflet-pane leaflet-tile-pane\"></div></div></div>",
+			"<script type=\"importmap\">{\"imports\":{\"leaflet\":\"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js\"}}</script>",
+			"<script src=\"/vendor/leaflet/leaflet.js\"></script><div id=\"map\"></div>"
+		],
+		"negative": [
+			"<a href=\"/print/leaflet.pdf\" class=\"leaflet-download\">Print leaflet</a>",
+			"<div id=\"map\" class=\"ol-viewport\"><canvas></canvas></div>"
+		]
+	},
+	{
+		"id": "mapbox-gl-js",
+		"source": [
+			"https://docs.mapbox.com/mapbox-gl-js/example/simple-map/",
+			"https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css"
+		],
+		"positive": [
+			"<div id=\"town\" class=\"mapboxgl-map\"><div class=\"mapboxgl-canvas-container mapboxgl-interactive\"><canvas class=\"mapboxgl-canvas\"></canvas></div></div>",
+			"<script src=\"https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js\"></script>",
+			"<div id=\"atlas\"></div><script>const atlas = new mapboxgl.Map({container:'atlas',style:'/style.json'});</script>"
+		],
+		"negative": [
+			"<div class=\"maplibregl-map\"><canvas class=\"maplibregl-canvas\"></canvas></div>",
+			"<img src=\"https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/0,0,3/512x512\" alt=\"Mapbox map\">"
+		]
+	},
+	{
+		"id": "maplibre-gl-js",
+		"source": [
+			"https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/",
+			"https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.css"
+		],
+		"positive": [
+			"<div id=\"town\" class=\"maplibregl-map\"><div class=\"maplibregl-canvas-container maplibregl-interactive\"><canvas class=\"maplibregl-canvas\"></canvas></div></div>",
+			"<script src=\"https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js\"></script>",
+			"<div id=\"atlas\"></div><script>const atlas = new maplibregl.Map({container:'atlas',style:'/style.json'});</script>"
+		],
+		"negative": [
+			"<div class=\"mapboxgl-map\"><canvas class=\"mapboxgl-canvas\"></canvas></div>",
+			"<a href=\"https://maplibre.org/maplibre-gl-js/docs/\">MapLibre GL JS examples</a>"
+		]
+	},
+	{
+		"id": "swiper",
+		"source": ["https://swiperjs.com/get-started", "https://swiperjs.com/element"],
+		"positive": [
+			"<div class=\"swiper swiper-initialized swiper-horizontal\"><div class=\"swiper-wrapper\"><article class=\"swiper-slide swiper-slide-active\">Sails</article></div></div>",
+			"<swiper-container slides-per-view=\"2\"><swiper-slide>May</swiper-slide><swiper-slide>June</swiper-slide></swiper-container>",
+			"<script src=\"https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js\"></script>"
+		],
+		"negative": [
+			"<div class=\"carousel slide\"><div class=\"carousel-inner\"><div class=\"carousel-item active\">Swim</div></div></div>",
+			"<button id=\"card-swiper\">Connect card swiper</button>"
+		]
+	},
+	{
+		"id": "codemirror",
+		"source": [
+			"https://codemirror.net/examples/styling/",
+			"https://codemirror.net/5/lib/codemirror.css"
+		],
+		"positive": [
+			"<div class=\"cm-editor cm-focused\"><div class=\"cm-scroller\"><div class=\"cm-content\" contenteditable=\"true\"><div class=\"cm-line\">a = 2</div></div></div></div>",
+			"<div class=\"CodeMirror cm-s-default\"><div class=\"CodeMirror-scroll\"><div class=\"CodeMirror-lines\"></div></div></div>",
+			"<link rel=\"stylesheet\" href=\"/5/lib/codemirror.css\"><script src=\"/5/lib/codemirror.js\"></script>"
+		],
+		"negative": [
+			"<div class=\"cm-content\"><p>Community management</p></div>",
+			"<a href=\"https://codemirror.net/\">CodeMirror</a><textarea id=\"editor\"></textarea>"
+		]
+	},
+	{
+		"id": "monaco-editor",
+		"source": [
+			"https://microsoft.github.io/monaco-editor/playground.html",
+			"https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.css",
+			"https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"
+		],
+		"positive": [
+			"<div class=\"monaco-editor no-user-select vs-dark\" role=\"code\"><div class=\"overflow-guard\"><textarea class=\"inputarea\"></textarea></div></div>",
+			"<script src=\"https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js\"></script>",
+			"<div id=\"src\"></div><script>monaco.editor.create(document.getElementById(\"src\"), {language:\"javascript\"});</script>"
+		],
+		"negative": [
+			"<pre style=\"font-family:Monaco,monospace\">CODE</pre>",
+			"<div class=\"editor\"><textarea class=\"inputarea\">Monaco</textarea></div>"
+		]
+	},
+	{
+		"id": "quill",
+		"source": [
+			"https://quilljs.com/docs/quickstart",
+			"https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"
+		],
+		"positive": [
+			"<div class=\"ql-container ql-snow\"><div class=\"ql-editor\" contenteditable=\"true\"><p>Write</p></div></div>",
+			"<script src=\"https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js\"></script>",
+			"<div id=\"body\"></div><script>const draft = new Quill('#body',{theme:'bubble'});</script>"
+		],
+		"negative": [
+			"<div class=\"editor\" contenteditable=\"true\"><p>Quill pens</p></div>",
+			"<img src=\"/icons/quill.svg\" class=\"quill\" alt=\"Write\">"
+		]
+	},
+	{
+		"id": "ace",
+		"source": [
+			"https://ace.c9.io/",
+			"https://cdn.jsdelivr.net/npm/ace-builds@1.39.1/src-min-noconflict/ace.js"
+		],
+		"positive": [
+			"<div class=\"ace_editor ace-tm\"><div class=\"ace_scroller\"><div class=\"ace_content\"><div class=\"ace_layer ace_text-layer\"></div></div></div></div>",
+			"<script src=\"/ace-builds/src-noconflict/ace.js\"></script>",
+			"<pre id=\"query\">SELECT 1</pre><script>const db = ace.edit(\"query\");</script>"
+		],
+		"negative": [
+			"<div class=\"ace card\" data-rank=\"ace\">A</div>",
+			"<script src=\"/assets/js/ace-admin.min.js\"></script><div class=\"ace-nav\"></div>"
+		]
+	},
+	{
+		"id": "katex",
+		"source": [
+			"https://katex.org/docs/browser",
+			"https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.css"
+		],
+		"positive": [
+			"<span class=\"katex\"><span class=\"katex-mathml\"><math><mi>y</mi></math></span><span class=\"katex-html\" aria-hidden=\"true\">y</span></span>",
+			"<script defer src=\"https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js\"></script>",
+			"<link href=\"/math/katex-swap.min.css\" rel=\"stylesheet\"><script>katex.render(\"x\",target)</script>"
+		],
+		"negative": [
+			"<math display=\"block\"><mi>x</mi></math>",
+			"<a href=\"https://katex.org/docs/browser\">KaTeX installation</a>"
+		]
+	},
+	{
+		"id": "mathjax",
+		"source": [
+			"https://docs.mathjax.org/en/latest/web/start.html",
+			"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+		],
+		"positive": [
+			"<mjx-container class=\"MathJax\" jax=\"CHTML\"><mjx-math class=\"MJX-TEX\"><mjx-mi>x</mjx-mi></mjx-math></mjx-container>",
+			"<script defer src=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\"></script>",
+			"<script async src=\"/static/es5/tex-chtml.js\"></script><p>\\\\(z\\\\)</p>"
+		],
+		"negative": [
+			"<span class=\"katex\"><span class=\"katex-html\">z</span></span>",
+			"<pre>npm install mathjax</pre>"
+		]
+	},
+	{
+		"id": "gatsby",
+		"source": ["https://www.gatsbyjs.com/"],
+		"positive": [
+			"<meta name=\"generator\" content=\"Gatsby 4.24.6\"/>",
+			"<div id=\"___gatsby\"><div style=\"outline:none\" tabindex=\"-1\" id=\"gatsby-focus-wrapper\"><main>Contact</main></div></div>",
+			"<script id=\"gatsby-script-loader\">window.pagePath=\"/about/\";window.___webpackCompilationHash=\"99adc320\";</script>"
+		],
+		"negative": [
+			"<article id=\"gatsby\"><h1>The Great Gatsby</h1></article>",
+			"<div id=\"___next\"><a href=\"/migrate-from-gatsby\">Migrating from Gatsby</a></div>"
+		]
+	},
+	{
+		"id": "hugo",
+		"source": ["https://gohugo.io/", "https://adityatelange.github.io/hugo-PaperMod/"],
+		"positive": [
+			"<meta name=generator content=\"Hugo 0.172.4\">",
+			"<footer>Powered by <a href=\"https://gohugo.io/?utm_source=papermod\" rel=\"noopener\" target=\"_blank\">Hugo</a> &amp; <a href=\"https://github.com/adityatelange/hugo-PaperMod/\">PaperMod</a></footer>",
+			"<meta content=\"Hugo 0.112.7\" name=\"generator\" />"
+		],
+		"negative": [
+			"<meta name=\"author\" content=\"Hugo Martin\">",
+			"<a href=\"https://gohugo.io/\">Hugo tutorials</a>"
+		]
+	},
+	{
+		"id": "jekyll",
+		"source": [
+			"https://jekyllrb.com/",
+			"https://github.com/jekyll/jekyll-seo-tag/blob/master/lib/template.html",
+			"https://www.mathjax.org/"
+		],
+		"positive": [
+			"<meta name=\"generator\" content=\"Jekyll v4.4.1\" />",
+			"<!-- Begin Jekyll SEO tag v2.8.0 --><title>Board</title><!-- End Jekyll SEO tag -->",
+			"<meta content=\"Jekyll v3.10.0\" name=\"generator\">"
+		],
+		"negative": [
+			"<meta name=\"description\" content=\"Jekyll v4.4.1 release notes\">",
+			"<p>Dr Jekyll and Mr Hyde</p><a href=\"https://jekyllrb.com/\">See also Jekyll</a>"
+		]
+	},
+	{
+		"id": "mkdocs",
+		"source": ["https://www.mkdocs.org/", "https://squidfunk.github.io/mkdocs-material/"],
+		"positive": [
+			"<meta name=generator content=\"mkdocs-1.6.1, mkdocs-material-9.8.2\">",
+			"<footer>Roadmap</footer><!--\nMkDocs version : 1.5.3\nBuild Date UTC : 2024-08-30 12:33:35.584562+00:00\n-->",
+			"<script src=\"js/base.js\"></script><script src=\"search/main.js\"></script><div class=\"modal\" id=\"mkdocs_search_modal\" role=\"dialog\"></div>"
+		],
+		"negative": [
+			"<pre>mkdocs build --clean</pre><a href=\"/mkdocs.yml\">Example config</a>",
+			"<meta name=\"generator\" content=\"Sphinx 7.2.6\"><script src=\"search/main.js\"></script>"
+		]
+	},
+	{
+		"id": "hexo",
+		"source": [
+			"https://hexo.io/",
+			"https://raw.githubusercontent.com/hexojs/hexo-theme-landscape/master/layout/_partial/footer.ejs"
+		],
+		"positive": [
+			"<meta name=\"generator\" content=\"Hexo 8.1.2\">",
+			"<footer><div id=\"footer-info\">Powered by <a href=\"https://hexo.io/\" target=\"_blank\">Hexo</a></div></footer>",
+			"<meta content=\"Hexo 5.4.0\" name=\"generator\" />"
+		],
+		"negative": [
+			"<h2>Install Hexo</h2><code>npm install -g hexo-cli</code>",
+			"<a href=\"https://hexo.io/\">Hexo themes</a><meta name=\"generator\" content=\"Hugo 0.97.1\">"
+		]
+	}
+]

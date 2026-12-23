@@ -10,4 +10,4 @@ One iteration on frozen development examples moved from 0/4 to 3/4 positives at 
 
 Express and Vercel appeared on their respective layered examples. No Caddy evidence remained on the plain response with Server removed.
 
-The frozen counts include the suppressed response in [the infrastructure replay](../../../../labs/workflow/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.
+The frozen counts include the suppressed response in [the infrastructure replay](../../../../tests/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.

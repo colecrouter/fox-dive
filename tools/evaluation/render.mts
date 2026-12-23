@@ -25,7 +25,7 @@ const origin = "https://fixture.invalid/";
 export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (recipe: Recipe) {
 	const fs = yield* FileSystem.FileSystem;
 	const path = yield* Path.Path;
-	const root = path.resolve("labs/pilot");
+	const root = path.resolve("tools/evaluation/rendered");
 	const { package: pkg, entry, stylesheet } = recipe;
 	const dependency = (file: string) => path.join(root, "node_modules", pkg ?? "", file);
 	const version = pkg
@@ -36,7 +36,7 @@ export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (reci
 	const js = origin + "app.js";
 	if (entry) {
 		const result = yield* Effect.tryPromise(async () => {
-			// Resolve the isolated pilot install from its own package boundary.
+			// Resolve the isolated renderer install from its own package boundary.
 			const { build } = createRequire(path.join(root, "package.json"))("esbuild");
 			return build({
 				absWorkingDir: root,

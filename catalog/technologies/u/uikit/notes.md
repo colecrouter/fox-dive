@@ -6,7 +6,7 @@ The docs use uk-navbar-container with uk-navbar-left. A bare UK-prefixed class i
 
 Icon candidate from the publisher's HTML is [here](https://getuikit.com/images/favicon.png). No asset copied or rights assumed.
 
-Follow-up from [local Chromium cases](../../../../labs/pilot/cases.mjs) using uikit 3.25.33. UIkit alert directive and initialized class on the same element. This pattern contributes probable evidence only.
+Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/cases.mjs) using uikit 3.25.33. UIkit alert directive and initialized class on the same element. This pattern contributes probable evidence only.
 
 ## Phase 4.6, 2026-12-21
 

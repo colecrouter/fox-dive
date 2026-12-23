@@ -7,7 +7,7 @@ const { build } = createRequire(training)("esbuild");
 // while still allowing unrelated parts of the package to be tree-shaken.
 export async function bundles(split: string, current: string) {
 	const { default: cases }: { default: Record<string, Record<string, [string, string][]>> } =
-		await import("../../labs/workflow/bundles-" + split + ".mjs");
+		await import("./fixtures/bundles-" + split + ".json", { with: { type: "json" } });
 	const results = [];
 	for (const [id, sides] of Object.entries(cases)) {
 		for (const [side, pairs] of Object.entries(sides)) {

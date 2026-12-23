@@ -12,7 +12,7 @@ Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and pl
 | 6.1–6.3 | Lookup taxonomy, confidence wording and popup |
 | 6.4–6.5 | Vite+, strict TypeScript tooling and Effect-based evaluation |
 | 6.6–6.8 | Svelte popup, category sections, original artwork and WXT packaging |
-| Fingerprint infrastructure | [Source attribution and grouped voting](fingerprints.md) across the full catalogue, with [independent validation](../labs/fingerprint-inventory/audit.md) |
+| Fingerprint infrastructure | [Source attribution and grouped voting](fingerprints.md) across the full catalogue, with [independent validation](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/audit.md) |
 
 ## 6.9 — Popup completion (complete)
 
@@ -45,6 +45,6 @@ The workspace tools, shared packages and scan CLI use strict TypeScript. The CLI
 
 ## Research and deferred decisions
 
-- Investigate the [six independent misses](../labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.
+- Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.
 - Revisit automated catalogue license review after the contribution policy has seen practical use.
 - Defer dark mode, additional product surfaces, commercial hosting and telemetry until there is evidence of demand. No remote reporting is planned for ordinary scans.

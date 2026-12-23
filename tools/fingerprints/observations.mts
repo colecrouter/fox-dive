@@ -25,9 +25,10 @@ export const recipes = [
 const digest = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 const tools = [
 	"crates/fingerprint/src/extract.rs",
+	"tools/fingerprints/hashes.mts",
 	"Cargo.lock",
-	"labs/fingerprint-inventory/trace.mts",
-	"labs/fingerprint-inventory/audit-collect.mts",
+	"tools/fingerprints/training/trace.mts",
+	"tools/fingerprints/training/audit-collect.mts",
 	...[
 		"owner.mts",
 		"training/bundle.mts",

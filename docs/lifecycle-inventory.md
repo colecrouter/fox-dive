@@ -1,6 +1,6 @@
 # December 2026 lifecycle inventory
 
-See the [review](lifecycle.md) for decision criteria, attribution concerns and limitations. Development counts show strong positives over expected positives and the number of controls. The separate [historical build audit](../labs/workflow/quality/results.md) counts grouped product matches. A dash means no corresponding cases. Channels reflect implemented checks.
+See the [review](lifecycle.md) for decision criteria, attribution concerns and limitations. Development counts show strong positives over expected positives and the number of controls. The separate [historical build audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/quality/results.md) counts grouped product matches. A dash means no corresponding cases. Channels reflect implemented checks.
 
 | Entry | Status | Functions | Channels | Development | Controls | Product builds |
 | --- | --- | --- | --- | ---: | ---: | ---: |

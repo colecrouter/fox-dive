@@ -5,7 +5,7 @@ import { lookup } from "@fox-dive/fingerprints";
 import { engine } from "@fox-dive/parser";
 import { inspect } from "@fox-dive/engine";
 import { encode } from "../tools/fingerprints/grouped.mts";
-import { hashes, wasm } from "../labs/fingerprint-inventory/inventory.mts";
+import { hashes, wasm } from "../tools/fingerprints/hashes.mts";
 
 function record(votes, name = "redux") {
 	const { width, bytes } = encode(votes);

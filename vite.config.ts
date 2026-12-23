@@ -6,7 +6,6 @@ export default defineConfig({
 		ignorePatterns: [
 			"apps/extension/.wxt/**",
 			"apps/extension/**/*.svelte",
-			"labs/**",
 			"dist/**",
 			"**/dist/**",
 			"tools/fingerprints/training/inputs/**",
@@ -47,7 +46,6 @@ export default defineConfig({
 		ignorePatterns: [
 			"apps/extension/.wxt/**",
 			"apps/extension/**/*.svelte",
-			"labs/**",
 			"dist/**",
 			"**/dist/**",
 		],

@@ -10,7 +10,7 @@ One iteration on frozen development examples moved from 0/5 to 4/5 positives at 
 
 Both IIS examples identified Microsoft IIS. Only the paired [Web Forms state](https://learn.microsoft.com/en-us/archive/msdn-magazine/2003/february/cutting-edge-the-asp-net-view-state) example identified ASP.NET. The selector checks hidden field names within one POST form without inspecting values. Archived markup can outlive the application.
 
-The frozen counts include the suppressed response in [the infrastructure replay](../../../../labs/workflow/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.
+The frozen counts include the suppressed response in [the infrastructure replay](../../../../tests/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.
 
 ## Phase 5.7
 

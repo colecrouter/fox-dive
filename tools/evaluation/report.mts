@@ -63,7 +63,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	const path = yield* Path.Path;
 	const { loadCatalog, loadEntry, entryDir } = yield* catalogReader;
 	const ids =
-		id === "trial" ? yield* readJson<string[]>(path.join("labs", "workflow", "cohort.json")) : [id];
+		id === "trial"
+			? yield* readJson<string[]>(path.join("tools", "evaluation", "fixtures", "cohort.json"))
+			: [id];
 	const catalog = yield* loadCatalog();
 	if (draft) {
 		const entry = yield* loadEntry(path.resolve(draft));
@@ -107,7 +109,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		}
 		for (const file of ["libraries", "services", "ui"])
 			for (const row of (yield* readJson<Legacy[]>(
-				path.join("labs", "pilot", "blind", file + ".json"),
+				path.join("tools", "evaluation", "fixtures", "development", file + ".json"),
 			)).filter(keep)) {
 				for (const type of ["positive", "negative"] as const)
 					row[type].forEach((html, i) =>
@@ -122,7 +124,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			}
 	} else
 		inputs.push(
-			...(yield* readJson<Input[]>(path.join("labs", "workflow", split + ".json"))).filter(keep),
+			...(yield* readJson<Input[]>(
+				path.join("tools", "evaluation", "fixtures", split + ".json"),
+			)).filter(keep),
 		);
 	let scan: Awaited<ReturnType<typeof engine>> | undefined, assets: string | undefined;
 	if (split !== "development" || inputs.some((x) => x.bundle || x.js)) {

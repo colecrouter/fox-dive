@@ -34,7 +34,7 @@ The [CLI](../apps/cli/index.mts) uses Effect CLI for arguments and Effect platfo
 | tools/catalog/ | Compilation, validation, scaffolding and draft inspection |
 | tools/fingerprints/ | Reference training, inspection, comparison and packing |
 | tests/ | Integration, browser and analyzer behavior |
-| labs/ | Research, archived experiments, performance measurements and independently installed evaluation suites |
+| [Research archive](research/archive.md) | Prior experiments and their findings. Active evaluation inputs live under tools/evaluation and regression cases under tests. |
 
 ## Current limits
 

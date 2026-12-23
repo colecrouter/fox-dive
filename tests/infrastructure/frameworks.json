@@ -1,0 +1,30 @@
+[
+	{
+		"id": "laravel",
+		"pattern": "Blade token without Livewire",
+		"expected": true,
+		"html": "<form method=\"post\"><input type=\"hidden\" name=\"_token\" value=\"example\" autocomplete=\"off\"></form>",
+		"source": "Laravel 10.50.5 csrf_field with placeholder value"
+	},
+	{
+		"id": "django",
+		"pattern": "plain template without form",
+		"expected": true,
+		"html": "<main>Hello</main>",
+		"source": "Django template without csrf_token"
+	},
+	{
+		"id": "rails",
+		"pattern": "custom application parameter",
+		"expected": true,
+		"html": "<meta name=\"csrf-param\" content=\"custom_param\"><meta name=\"csrf-token\" content=\"example\">",
+		"source": "Action View 6.1.7.3 helper with customized parameter"
+	},
+	{
+		"id": "spring",
+		"pattern": "custom token header",
+		"expected": true,
+		"html": "<meta name=\"_csrf_parameter\" content=\"_csrf\"><meta name=\"_csrf_header\" content=\"X-CUSTOM\"><meta name=\"_csrf\" content=\"example\">",
+		"source": "Spring Security 6.5.5 JSP helper with customized header"
+	}
+]

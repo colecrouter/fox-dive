@@ -1,1 +1,0 @@
-import {path as x} from 'd3-path';globalThis.demo=x

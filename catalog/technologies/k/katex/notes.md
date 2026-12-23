@@ -8,7 +8,7 @@ No icon was verified.
 
 ## Development trial
 
-Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 0.19.1](https://cdn.jsdelivr.net/npm/katex@0.19.1/) in labs/pilot. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.
+Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 0.19.1](https://cdn.jsdelivr.net/npm/katex@0.19.1/) in tools/evaluation/rendered. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.
 
 The disclosed misses indicate missing rules for CDN script delivery and local swap CSS with inline rendering. [Output modes](https://katex.org/docs/options) include single-format markup. Require internal structure because a wrapper alone can be a placeholder. Native MathML or an inline code example alone is ambiguous.
 

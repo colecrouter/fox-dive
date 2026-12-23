@@ -119,7 +119,7 @@ The same optional document scan now recognizes five further products. All findin
 
 The ordinary scan can identify Web Forms without a reload. It looks for hidden `__VIEWSTATE` and either `__EVENTVALIDATION` or `__VIEWSTATEGENERATOR` in the same POST form. Values are never needed. A static copy can preserve these markers. IIS can send [an ASP.NET custom header](https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/) on static content, so the header alone produces no framework finding.
 
-Loopback tests on 21 December 2026 used Ubuntu Apache 2.4.58, Caddy 2.6.2, PHP 8.1.31 and an ASP.NET Core application built with the .NET 10 SDK. The three misses were plain pages with Server removed in Caddy, expose_php disabled in PHP or AddServerHeader disabled in Kestrel. The totals include these three known positives. The [suppression cases](../labs/workflow/infrastructure/suppressed.json) retain their original labels in a [separate test](../tests/infrastructure.test.mjs) that checks abstention. The catalogue examples cover the 17 detectable positives and 26 controls. IIS and classic Web Forms used controlled examples. These figures describe development replay only.
+Loopback tests on 21 December 2026 used Ubuntu Apache 2.4.58, Caddy 2.6.2, PHP 8.1.31 and an ASP.NET Core application built with the .NET 10 SDK. The three misses were plain pages with Server removed in Caddy, expose_php disabled in PHP or AddServerHeader disabled in Kestrel. The totals include these three known positives. The [suppression cases](../tests/infrastructure/suppressed.json) retain their original labels in a [separate test](../tests/infrastructure.test.mjs) that checks abstention. The catalogue examples cover the 17 detectable positives and 26 controls. IIS and classic Web Forms used controlled examples. These figures describe development replay only.
 
 ### Cookie decision
 
@@ -138,7 +138,7 @@ These four Probable findings work in ordinary scans, the markup playground and l
 
 Local helper runs used Laravel 10.50.5 with Livewire 3.8.15, Django 5.2.20, Rails Action View 6.1.7.3 and Spring Security taglibs 6.5.5. The selectors check field names, structure and public configuration constants. They do not read token values or parse component state. Turbo alone is insufficient for Rails. Spring Security output cannot distinguish Spring Boot from other Spring applications.
 
-On 21 December 2026, fixed development examples matched 12/12 positives and 0/20 target controls. The [additional replay](../labs/workflow/infrastructure/frameworks.json) preserves four known positives with ambiguous markup. Including those gives 12/16 positives. The [abstention tests](../tests/infrastructure.test.mjs) keep the ambiguous cases below threshold. These are controlled examples, not independent accuracy measurements.
+On 21 December 2026, fixed development examples matched 12/12 positives and 0/20 target controls. The [additional replay](../tests/infrastructure/frameworks.json) preserves four known positives with ambiguous markup. Including those gives 12/16 positives. The [abstention tests](../tests/infrastructure.test.mjs) keep the ambiguous cases below threshold. These are controlled examples, not independent accuracy measurements.
 
 ### Cookie decision
 
@@ -146,7 +146,7 @@ A Django request that called get_token could set csrftoken even when the respons
 
 ## Phase 5.6 — independent validation
 
-The [blind validation report](../labs/workflow/infrastructure/validation/README.md) covers all 18 Phase 5 technologies. On independently authored synthetic examples, 22/51 positives matched with selected headers and 4/51 matched from markup alone. Neither mode triggered a target match on 51 controls. Nine of the 22 hits reused development header combinations. The report separates those cases and documents all 29 misses. These are offline and inert Chromium replays. Live reload coverage remains unmeasured.
+The [blind validation report](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/infrastructure/validation/README.md) covers all 18 Phase 5 technologies. On independently authored synthetic examples, 22/51 positives matched with selected headers and 4/51 matched from markup alone. Neither mode triggered a target match on 51 controls. Nine of the 22 hits reused development header combinations. The report separates those cases and documents all 29 misses. These are offline and inert Chromium replays. Live reload coverage remains unmeasured.
 
 ## Phase 5.7 — targeted improvements
 
@@ -158,7 +158,7 @@ Five proposals remain deferred. Akamai's composite X-Cache diagnostic needs more
 
 WordPress uses PHP. A static export can preserve WordPress markup after deployment to a static host. The catalogue describes that relationship without creating a separate Probable PHP finding from WordPress alone. Existing PHP form evidence can still refer to a linked endpoint.
 
-Across 13 development entries the fixed cases retained 53/53 positives and 0/77 target control activations. Added examples matched 26/26 positives and 0/29 controls. The [regression replay](../labs/workflow/infrastructure/validation/regression.mjs) holds the original 102 scored cases fixed. Run `node labs/workflow/infrastructure/validation/regression.mjs` after building. The revised catalogue matched 30/51 positives with 0/51 control activations. Offline and inert Chromium levels agreed. All eight recoveries were Probable. These examples informed development, so the original blind estimate remains separate.
+Across 13 development entries the fixed cases retained 53/53 positives and 0/77 target control activations. Added examples matched 26/26 positives and 0/29 controls. The [regression replay](../tests/infrastructure/regression.mjs) holds the original 102 scored cases fixed. Run `node tests/infrastructure/regression.mjs` after building. The revised catalogue matched 30/51 positives with 0/51 control activations. Offline and inert Chromium levels agreed. All eight recoveries were Probable. These examples informed development, so the original blind estimate remains separate.
 
 ## Phase 5.8 — sourcing deployment examples
 
@@ -170,4 +170,4 @@ For a validation set, sample across stacks and keep unsuccessful joins in the de
 
 ### Controlled deployment results
 
-The [live extension trial](../labs/workflow/infrastructure/live/README.md) exercised seven technologies on local HTTP servers. Two pinned GitHub Pages documents supplied inert content. On 22 successful routes the ordinary scan matched 2/24 expected technology and route pairs. The opt-in reload matched 17/24. Six remaining misses had suppressed declarations and one was a plain Django view. The separate 404 correctly reported unavailable headers. No rescan retained stale header evidence. Managed provider coverage and the prevalence of suppressed headers on public sites remain unknown.
+The [live extension trial](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/infrastructure/live/README.md) exercised seven technologies on local HTTP servers. Two pinned GitHub Pages documents supplied inert content. On 22 successful routes the ordinary scan matched 2/24 expected technology and route pairs. The opt-in reload matched 17/24. Six remaining misses had suppressed declarations and one was a plain Django view. The separate 404 correctly reported unavailable headers. No rescan retained stale header evidence. Managed provider coverage and the prevalence of suppressed headers on public sites remain unknown.

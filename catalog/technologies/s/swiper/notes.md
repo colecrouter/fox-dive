@@ -8,7 +8,7 @@ Markup and resource checks cannot establish a JS bundle import, active execution
 
 ## Development trial
 
-Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 14.5.0](https://cdn.jsdelivr.net/npm/swiper@14.5.0/) in labs/pilot. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.
+Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 14.5.0](https://cdn.jsdelivr.net/npm/swiper@14.5.0/) in tools/evaluation/rendered. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.
 
 Both disclosed misses indicate missing rules for [Swiper Element](https://swiperjs.com/element) and the CDN bundle. Paired custom tags expose the component despite shadow DOM. Inert templates can reproduce this, so keep it probable. A plain swiper class can precede initialization or belong to a different slider.
 
