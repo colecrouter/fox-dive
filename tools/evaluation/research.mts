@@ -14,6 +14,12 @@ export const channels = [
 	"runtime",
 	"javascript",
 ];
+
+/**
+ * Count cases where a channel fired, once per case even if several keys fired.
+ * A page check can fire on a control without producing a finding. Bundle rows
+ * expose a target outcome instead of per-function keys, so use matched there.
+ */
 export function matrix(
 	entry: import("../../packages/technologies/types.mts").Entry,
 	rows: Row[],

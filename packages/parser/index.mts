@@ -1,6 +1,8 @@
 import { lookup } from "@fox-dive/fingerprints";
+
 const enc = new TextEncoder(),
 	dec = new TextDecoder();
+
 /** Create a reusable scanner over one WASM instance. Each call resets its buffers. Copy evidence before another scan reuses the output memory. */
 export async function engine(
 	bytes: Uint8Array,
@@ -35,6 +37,8 @@ export async function engine(
 		let store = false;
 		w.reset();
 		for (const src of chunks) {
+			// Three bytes per UTF-16 code unit bounds UTF-8 output. A surrogate pair
+			// uses two units. Create the view after reserve(), which can grow memory.
 			const cap = src.length * 3,
 				p = w.reserve(cap);
 			const { written } = enc.encodeInto(src, new Uint8Array(w.memory.buffer, p, cap));
@@ -58,6 +62,7 @@ export async function engine(
 				}
 			}
 		}
+
 		const parsed = performance.now();
 		const len = legacy ? w.finish(true) : w.hashes();
 		const data = JSON.parse(dec.decode(new Uint8Array(w.memory.buffer, w.output(), len)));
@@ -76,6 +81,9 @@ export async function engine(
 					? ["Zustand"]
 					: []
 				: names.filter((name) => name !== "svelteEffects" && name !== "memoHint");
+
+		// Group numbers are local to a package. Collapse build variants within
+		// this call, then pass the ID on so inspect() can deduplicate across files.
 		const seenVotes = new Map();
 		let signalCount = 0;
 		for (const hash of hashes) {
@@ -96,6 +104,9 @@ export async function engine(
 				if (mask & 2) c[1]++;
 			}
 		}
+
+		// These hits describe this invocation. The page engine uses the evidence
+		// callback instead so two files can jointly meet a threshold.
 		const exact = Object.keys(counts).filter((k) => counts[k][0] >= 2 || counts[k][1] >= 8);
 		if (legacy) {
 			const known = new Set(exact);

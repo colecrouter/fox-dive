@@ -9,6 +9,7 @@ import { mergePage } from "@fox-dive/engine/rules";
 import { inspect } from "@fox-dive/engine";
 
 export const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+
 /** Identify the observed input independently of its label. Changing a label must not silently create a fresh case. */
 export function signature({ id, html, js, requests = [], responseHeaders, serverTiming }: Input) {
 	return digest([
@@ -20,6 +21,12 @@ export function signature({ id, html, js, requests = [], responseHeaders, server
 		...(serverTiming ? [serverTiming] : []),
 	]);
 }
+
+/**
+ * Replay one labeled input. A bundle goes through the parser and engine.
+ * HTML uses an inert document with only the observations supplied by the case.
+ * The timer covers detection and excludes fixture setup and attribution replays.
+ */
 export function score(
 	input: Input,
 	compiled: ReturnType<typeof import("../catalog/compile.mts").compile>,
@@ -44,6 +51,7 @@ export function score(
 			(!js || !requests.length),
 		"Invalid resource observations",
 	);
+
 	const { plan, rules, technologies } = compiled;
 	const name = Object.keys(technologies).find((k) => technologies[k].id === id);
 	assert(name, "Unknown technology " + id);
@@ -53,6 +61,7 @@ export function score(
 		signals: Record<string, unknown> = {},
 		coverage = {},
 		ms;
+
 	if (js !== undefined) {
 		const files: { code: string; error?: string }[] = [{ code: js }];
 		const start = performance.now();
@@ -79,6 +88,7 @@ export function score(
 				Object.assign(signals, responseSignals(plan, selectedHeaders(input.responseHeaders)));
 			mergePage(hits, signals, rules);
 			ms = performance.now() - start;
+
 			// Attribute shared CDN keys independently. Synthetic observations must
 			// never be counted as evidence collected from the document itself.
 			documentSignals = Object.keys(
@@ -96,6 +106,9 @@ export function score(
 			window.close();
 		}
 	}
+
+	// Environment names one primary input. Keep separate signal lists because
+	// the same HTML case can also supply requests, headers and server timings.
 	return finding(
 		{
 			id,
@@ -129,6 +142,12 @@ export function score(
 		ms,
 	);
 }
+
+/**
+ * Compare the target alone against its label. Other technologies may genuinely
+ * coexist on a page. Keep those findings for review without scoring them as
+ * collisions. An issue is a starting point for investigating the case.
+ */
 export function finding<T extends { expected: boolean }>(
 	input: T,
 	name: string,
@@ -162,6 +181,12 @@ export function finding<T extends { expected: boolean }>(
 		ms,
 	};
 }
+
+/**
+ * Recall and false positives include Probable and Confirmed matches.
+ * lower95 is the Wilson lower bound for precision among Confirmed matches
+ * alone. With no confirmed cases there is no estimate.
+ */
 export function summary(rows: Pick<Row, "matched" | "expected" | "level">[]) {
 	const positives = rows.filter((x) => x.expected);
 	const hits = positives.filter((x) => x.matched).length;

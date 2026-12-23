@@ -71,7 +71,15 @@ The [attribution audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d
 - `shared` lists a single set of equivalent functions in one module. An ambiguous key must map to the exact set. All variants of those functions share the first name, even individually attributed variants. See [D3 Shape](../catalog/technologies/d/d3-shape/javascript/selection.json).
 - `commonjs` names the sole function exported by a strict CommonJS module. The tracer checks the original assignment and the generated wrapper assignment. [Fast-deep-equal](../catalog/technologies/f/fast-deep-equal/javascript/selection.json) has just two groups, the implementation and its export wrapper. This is a compound packaging signal. The two parts are correlated and the normal reader can combine them across files. Keep this experimental and check derivative packages.
 
+### How a generated key gets a source name
+
+The [tracer](../tools/fingerprints/training/trace.mts) compares keys from the runtime parser with functions located by the training extractor. The runtime establishes which keys can match during a scan. The extractor supplies source positions. A key found by only one side stays in the observations with a reason such as `runtime only` or `extractor only`.
+
+For each generated function the tracer examines source map points within its span. If the minifier points into an intermediate bundle, it follows the parent map back to the original modules. Points from multiple files make ownership ambiguous. Within one file, an inlined helper can move some points outside the enclosing source function. When both ends of the generated function map exactly to the boundaries of a source function, the tracer prefers that function and flags any disagreement with the enclosing span.
+
 ## Refresh observations
+
+The [shared input list](../tools/fingerprints/observations.mts) hashes entire files. Even a comment in the tracer changes the shared digest. Keep explanatory edits here when the extraction code is unchanged. A stale shared digest requires a full collection. Updating the digest alone would leave the cached observations unverified.
 
 Normal builds require no reference installations. For extraction, use the training setup below and a previously built engine. Run `vp run fingerprints collect ID` for a change confined to one reference recipe. Run `vp run fingerprints collect` after shared dependency locks or extractor inputs change. This rebuilds all observations. Commit the changed compressed files and shared receipt along with the reviewed inputs. A selection-only edit needs no recollection. CI runs `vp run fingerprints collect --check` in a temporary output directory and compares the decompressed results. This catches modified inventories even when input stamps appear current.
 

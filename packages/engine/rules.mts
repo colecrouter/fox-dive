@@ -2,7 +2,9 @@ import type { Evidence } from "./types.mts";
 import type { Rule } from "../technologies/types.mts";
 import { rules } from "@fox-dive/technologies/generated";
 export { rules };
+
 const priority = ["Confirmed match", "Probable", "Possible", "Review"];
+
 /** Merge page evidence in place. Prerequisites use the strongest known match and supporting evidence requires an explicit combination. */
 export function mergePage(
 	findings: Evidence[],
@@ -28,6 +30,9 @@ export function mergePage(
 		if (level !== "Review" || r.review || byName.has(r.name))
 			eligible.set(r.name, { ...r, level, matched });
 	}
+
+	// A bundle hit and a page rule can name the same technology. Preserve
+	// both explanations and upgrade only comparable confidence levels.
 	function add(
 		name: string,
 		level: string,
@@ -51,10 +56,13 @@ export function mergePage(
 			byName.set(name, item);
 		}
 	}
+
 	const strong = (n: string) =>
 		["Confirmed match", "Probable"].includes(byName.get(n)?.level ?? "");
-	// Resolve positive prerequisites to a fixed point. An exclusion only
-	// suppresses weaker page evidence. Never discard direct bundle evidence.
+
+	// Try stronger candidates first. A newly added match or implied parent
+	// can satisfy a prerequisite skipped earlier, so retry pending rules until
+	// no more qualify. Exclusions block pending rules and never erase a hit.
 	const pending = [...eligible.values()].sort(
 		(a, b) => priority.indexOf(a.level) - priority.indexOf(b.level) || a.name.localeCompare(b.name),
 	);

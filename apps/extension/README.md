@@ -47,8 +47,14 @@ External scripts may be **requested again** from their original URLs, including 
 
 Limits are 300 entries, 2 Mi UTF-16 code units of inline text, 12 MiB per external response and 32 MiB of total body data. Six fetches can run at once with a six-second per-request and fifteen-second overall acquisition deadline. A worker timeout stops scans after thirty seconds. Restricted tabs and unsupported URLs cannot be analyzed. Bad scripts are skipped individually.
 
-Acquisition includes tab discovery and script reads. The worker initializes the engine concurrently. Total includes worker startup, initialization and messaging, so the displayed parts need not add up to total.
+### Reading scan timings
+
+- **Acquisition** includes tab discovery, page probes and script reads. On **Reload & scan** it also includes time waiting for permission and navigation.
+- **Analysis** measures the engine call after the worker has both the scripts and the initialized parser.
+- **Total** measures elapsed time from the start of the scan until the popup receives the report. It includes worker startup and messaging. Engine initialization overlaps script downloads, so acquisition and analysis may add up to less than the total.
+
+When comparing scans, record whether the popup was already open and whether a permission prompt appeared. A rescan can reuse the worker and initialized engine.
 
 ## Rebuild and test
 
-Run `npm run verify` from the [repository root](../../README.md). The [archived browser lab](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/extension/README.md) covered lazy imports, malformed scripts and cross-origin acquisition.
+Run `vp run verify` from the [repository root](../../README.md). The [archived browser lab](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/extension/README.md) covered lazy imports, malformed scripts and cross-origin acquisition.

@@ -6,7 +6,9 @@ const byId = new Map(entries.map((meta) => [meta.id, meta]));
 const parents = new Set(entries.flatMap((meta) => meta.relationships.componentOf ?? []));
 const alphabetic = new Intl.Collator("en", { sensitivity: "base" });
 
-// inspect already combines repeated evidence. Keep each identity and its own level.
+/** Preserve individual packages for lookup. Unlike the CLI product summary,
+ * the popup keeps components separate and uses matchLevel for the confidence
+ * of a shared runtime or family whose exact package is unresolved. */
 export function popupRows(findings: Finding[]) {
 	const confirmed = new Set(
 		findings.filter((f) => f.level === "Confirmed match").map((f) => f.name),

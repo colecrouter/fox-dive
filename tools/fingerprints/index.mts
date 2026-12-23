@@ -10,10 +10,14 @@ import { definitions, snapshot, names, json } from "./source.mts";
 
 import { load, recipes } from "./observations.mts";
 import { plan, encode } from "./grouped.mts";
+
+// Keep extraction optional. A normal build reads the reviewed text and trace data.
 const [action, arg] = process.argv.slice(2);
 const receipt = "tools/fingerprints/review.json";
 const groups: Groups = Object.create(null);
 const compact = new Map();
+
+// These commands prepare inputs that may not yet pass the checks below.
 if (action === "collect") {
 	(await import("./collect.mts")).collect(arg);
 	process.exit(0);
@@ -23,10 +27,14 @@ if (action === "lock") {
 	console.log(refreshLocks(definitions), "reference locks updated");
 	process.exit(0);
 }
+
 const hash = /^[0-9a-f]{24}$/;
 const digest = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
 let signals: string[] | undefined;
 const sources = snapshot.comparisonPackages.map(comparisonSource);
+
+// A package may own multiple records. Consume section names in recipe order
+// so a missing or renamed section cannot silently reassign the following keys.
 for (const d of definitions) {
 	const meta = json(d.dir + "/../technology.json");
 	if (action === "production" && meta.status !== "supported") continue;
@@ -57,6 +65,7 @@ for (const d of definitions) {
 		assert(signals?.every((h) => hash.test(h)));
 	}
 }
+
 sources.sort(
 	(a, b) =>
 		inputRoots.indexOf(a.input) - inputRoots.indexOf(b.input) ||
@@ -68,6 +77,13 @@ function order(original: string[], keys: Iterable<string>) {
 	const positions = new Map(original.map((k, i) => [k, i]));
 	return [...keys].sort((a, b) => (positions.get(a) ?? Infinity) - (positions.get(b) ?? Infinity));
 }
+
+/**
+ * Write a NUL-terminated name and three tables in lookup order (both, base,
+ * expanded). Each little-endian header stores a 30-bit key count and a 2-bit
+ * group ID width. Only grouped base tables append IDs after the 12-byte keys.
+ * The nth ID belongs to the nth key. Keep this layout in sync with lookup().
+ */
 function pack(
 	records: {
 		name: string;
@@ -98,6 +114,10 @@ function pack(
 	}
 	return Buffer.concat(parts);
 }
+
+// The review receipt covers the ungrouped reference set. Runtime builds
+// apply source selection and group equivalent functions in the full pack.
+// Compact records come from their own seeds and bypass that selection.
 function assets(values: Groups) {
 	const records = ["production", "development"].includes(action) ? plan(values) : null;
 	return {
@@ -113,6 +133,7 @@ function assets(values: Groups) {
 		"provenance.json": Buffer.from(JSON.stringify({ sources }, null, 2) + "\n"),
 	};
 }
+
 function write(target: string, values: Groups) {
 	mkdirSync(target, { recursive: true });
 	for (const [name, bytes] of Object.entries(assets(values))) {
@@ -120,6 +141,9 @@ function write(target: string, values: Groups) {
 		console.log(name, bytes.length, digest(bytes));
 	}
 }
+
+/** Decode ungrouped reference packs for diff. Grouped runtime packs use
+ * the high header bits for ID widths and must go through lookup() instead. */
 function unpack(bytes: Buffer) {
 	const result = Object.create(null);
 	let i = 0;
@@ -139,6 +163,7 @@ function unpack(bytes: Buffer) {
 	}
 	return result;
 }
+
 function diff(a: Buffer, b: Buffer) {
 	const left = unpack(a),
 		right = unpack(b);

@@ -66,6 +66,9 @@ async function acquire(scripts: AcquiredScript[]) {
 				while (true) {
 					const { value, done } = await reader.read();
 					if (done) break;
+
+					// Charge bytes as they arrive, including partial downloads that later
+					// fail. Only publish code after the stream finishes within budget.
 					size += value.length;
 					remaining -= value.length;
 					if (size > limit || remaining < 0) {
@@ -89,6 +92,9 @@ async function acquire(scripts: AcquiredScript[]) {
 	await Promise.all(Array.from({ length: 6 }, nextScript));
 }
 
+/** Downloads and engine startup run concurrently. Acquisition measures the
+ * downloads, while analysis starts when both are ready. Their sum can omit
+ * cold startup time. Return script metadata only, leaving source in the worker. */
 export async function analyze({ data }: MessageEvent<ScanRequest>) {
 	const scripts: AcquiredScript[] = data.scripts;
 

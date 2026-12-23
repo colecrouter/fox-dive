@@ -11,9 +11,17 @@ A technology's coverage and the strength of a particular finding answer differen
 
 Separate rendered applications, inert HTML, passive requests and bundled JavaScript into identifiable cohorts. Record unavailable inputs and abstentions. Label targets before inspecting predictions. Include different usage patterns, near neighbors, versions and negative examples. Exclude duplicate development examples and inspect secondary findings. Once a result informs a change, that case becomes regression evidence.
 
+## Reading a case result
+
+The [scorer](../tools/evaluation/score.mts) compares one target with its label. A positive counts as a hit at Probable or Confirmed. On a negative, the same levels count as a false positive. Other technologies go in `other` for review. A case labeled for React alone says nothing about whether Vue is present.
+
+A `weak evidence` result means the engine returned the target below the evaluation threshold. An `unmatched` result means the engine returned no target and the scorer saw no partial CSS coverage flag. Neither establishes why the case failed. Inspect the signals and acquisition limits before changing a detector.
+
+The offline `ms` field times detection on supplied inputs. HTML timing excludes JSDOM setup and the extra passes used to attribute signals to individual channels. For end-to-end measurements use the [popup timings](../apps/extension/README.md#reading-scan-timings) and report ordinary scans and reloads separately.
+
 ## Checks and benchmarks
 
-Production CI runs vp run verify. See the [research archive](research/archive.md) for historical replays. The [current evaluation inputs](../tools/evaluation/fixtures/) keep development cases separate from baseline and holdout cases. The [pilot](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
+Production CI runs `vp run verify`. See the [research archive](research/archive.md) for historical replays. The [current evaluation inputs](../tools/evaluation/fixtures/) keep development cases separate from baseline and holdout cases. The [pilot](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
 
 The pilot counts Probable and Confirmed for recall. Its confirmed precision check uses the lower endpoint of a two-sided 95% Wilson interval. Related examples can violate independence. Thresholds, sample design and changes to a frozen corpus warrant separate review. Current evidence falls short of the 90% recall and 99% precision-evidence targets. Expansion remains paused.
 

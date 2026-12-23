@@ -9,6 +9,8 @@ declare const chrome: typeof import("wxt/browser").browser;
 type Notify = (message: string) => void;
 let worker: Worker | undefined;
 
+// The popup runs one scan at a time. Each request replaces the worker's
+// handlers. Keep the warm worker on success and discard it on timeout or error.
 function analyze(request: ScanRequest, status: Notify) {
 	return new Promise<ScanResult>((resolve, reject) => {
 		worker ??= new Worker("worker.js", { type: "module" });
@@ -38,6 +40,9 @@ function analyze(request: ScanRequest, status: Notify) {
 	});
 }
 
+/** Count visible technologies separately from implementation observations.
+ * Skipped scripts include both failed entries and overflow that never reached
+ * the worker. Only successfully analyzed entries contribute to the byte total. */
 function summarize(
 	{ findings, scripts, acquisition, analysis }: ScanResult,
 	overflow: number,
@@ -73,6 +78,11 @@ function summarize(
 	};
 }
 
+/**
+ * Scan the active tab once. Request optional access while the click is still
+ * active, then collect the document after any reload. Discovery time includes
+ * the permission prompt and navigation, which can dominate a reload scan.
+ */
 export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 	const start = performance.now();
 	if (deep && !(await chrome.permissions.request({ permissions: ["webRequest"] })))
@@ -102,6 +112,8 @@ export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 			throw Error("This page does not allow script inspection.");
 		});
 	const { host, scripts, overflow, page, coverage } = frame.result;
+
+	// Avoid merging headers into a different URL if navigation raced discovery.
 	if (deep) {
 		const current = await chrome.tabs.get(tab.id);
 		if (current.url !== tab.url || current.status !== "complete")

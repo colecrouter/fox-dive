@@ -23,6 +23,10 @@ export const recipes = [
 	{ id: "_background", package: "", references: snapshot.background, exports: [] },
 ];
 const digest = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
+
+// Every cached observation depends on these exact file bytes, including
+// comments. Keep explanations of the tracing algorithm in docs/fingerprints.md
+// so documentation edits do not require rebuilding the entire corpus.
 const tools = [
 	"crates/fingerprint/src/extract.rs",
 	"tools/fingerprints/hashes.mts",
@@ -38,8 +42,11 @@ const tools = [
 		"training/inputs/package-lock.json",
 	].map((f) => "tools/fingerprints/" + f),
 ].map((f) => digest(read(f)));
+
 export const receipt = directory + "/inputs.sha256";
 export const shared = digest(JSON.stringify(tools)) + "\n";
+
+/** Check the shared collector and dependency versions once for the corpus. */
 export function verifyInputs() {
 	assert.equal(
 		read(receipt, "utf8"),
@@ -47,10 +54,14 @@ export function verifyInputs() {
 		"Shared inputs changed. Run vp run fingerprints collect",
 	);
 }
+
+/** Track each recipe separately so an entry edit invalidates only its own cache. */
 export function stamp(d: Recipe) {
 	const config = "dir" in d ? digest(read(d.dir + "/references.json")) : snapshot.background;
 	return digest(JSON.stringify(config));
 }
+
+/** Read the saved build observations and controls for one unchanged recipe. */
 export function load(d: Recipe): Inventory {
 	const data = JSON.parse(gunzipSync(read(directory + "/" + d.id + ".gz")).toString());
 	assert(data.id === d.id && data.stamp === stamp(d), "Stale reference observations for " + d.id);

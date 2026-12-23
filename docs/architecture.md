@@ -9,6 +9,16 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 3. [Fingerprint tooling](../tools/fingerprints/) reproduces the packed indexes from the catalog. Training is a separate, optional operation. [Fingerprint lookup](../packages/fingerprints/index.mts) maps function keys back to reference groups.
 4. [Build orchestration](../tools/build.mts) validates sources and reference checksums, builds WASM and bundles the CLI and playground with Vite+. [WXT](../apps/extension/wxt.config.ts) compiles the popup and dedicated worker, generates the manifest and packages both extension variants. Only the fingerprint database differs. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mts) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
 
+### Which assets am I looking at?
+
+| Directory | Purpose |
+| --- | --- |
+| `dist/reference` | Ungrouped reference data reproduced during fingerprint verification. Compare these files against the [reviewed digests](../tools/fingerprints/review.json). |
+| `dist/development` | Evaluation assets for the full catalogue, including experimental detectors. |
+| `dist/assets` | Production assets for the CLI and extension builds. WXT copies either `catalog.bin` or `compact.bin` into the extension as `db.bin`. |
+
+The [build script](../tools/build.mts) saves the full WASM binary before building a filtered one when needed. Both Cargo invocations write to the same path. For a reproducible scan, use the WASM, signals and index from the same output directory.
+
 ## Following a check through the compiler
 
 Take [React’s legacy mount check](../catalog/technologies/r/react/dom.json). The author keeps the selector, signal key, strength and explanation together. The [compiler](../tools/catalog/compile.mts) separates them because different parts of a scan need different information.
@@ -23,13 +33,13 @@ A declaration can appear in both the full and production catalogues. The [build]
 
 The development [evaluation command](../tools/evaluation/cli.mts) uses Effect 4 for argument handling and error reporting. The [browser service](../tools/evaluation/browser.mts) scopes Chromium and individual pages to each run, accepts a replacement launcher for tests, and limits parallel work. [Report generation](../tools/evaluation/report.mts) uses Effect FileSystem, Path, Config and Console services. The [catalogue reader](../tools/catalog/reader.mts) shares [validation and assembly](../tools/catalog/entry.mts) with the synchronous build tools.
 
-The CLI and [historical replay adapter](../tools/evaluation/render.node.mts) provide Node services at the entry points. Lint guards against direct filesystem, path, process and console access in the migrated modules. Node assertions, synchronous snapshot hashing and the isolated esbuild module loader remain in use. Only the evaluation CLI opts into the unstable Effect CLI API. The shipped scanner and extension have no Effect runtime dependency.
+The CLI and [historical replay adapter](../tools/evaluation/render.node.mts) provide Node services at the entry points. Lint guards against direct filesystem, path, process and console access in the migrated modules. Node assertions, synchronous snapshot hashing and the isolated esbuild module loader remain in use. The evaluator, [offline CLI](../apps/cli/index.mts) and [optional dependency installer](../tools/optional.mts) use Effect CLI. The shared detection engine and browser extension run without Effect.
 
 ## From evidence to a finding
 
 The [extension](../apps/extension/README.md) requests a main-frame scan on demand. The [collector](../packages/browser/discover.mts) gathers scripts and boolean signals from the document, readable CSS rules and resource timing entries. A separate [runtime probe](../packages/browser/runtime.mts) returns declared boolean signals. Page code can influence both. No continuous network monitoring runs.
 
-The worker analyzes available scripts with WASM. [The engine](../packages/engine/index.mts) deduplicates function votes across files, records structural matches and preserves contributing file indexes. [Page scoring](../packages/engine/rules.mts) merges evidence and resolves relationships. The generated metadata supplies names, layers, functions, outgoing relationships and per-signal observability. Catalog entries that formerly fell back to npm-prefixed IDs now use their catalog IDs. Shared family and runtime results can still lack an individual entry.
+The [popup scan](../apps/extension/scan.mts) sends script candidates and boolean evidence to a [worker](../apps/extension/worker.mts). The worker fetches eligible external scripts while loading the WASM parser and fingerprint index. It keeps failed entries in place so a finding’s file indexes still point to the right scripts. [The engine](../packages/engine/index.mts) deduplicates function votes across files, records structural matches and preserves contributing file indexes. [Page scoring](../packages/engine/rules.mts) merges evidence and resolves relationships. The generated metadata supplies names, layers, functions, outgoing relationships and per-signal observability. The [popup](../apps/extension/results.mts) displays individual packages, including components. The CLI also provides a [product summary](../packages/engine/products.mts) that groups related findings after scoring. Grouping cannot raise a component’s confidence or satisfy another detector’s prerequisites.
 
 The [CLI](../apps/cli/index.mts) uses Effect CLI for arguments and Effect platform services for local files and paths. It accepts local HTML, JavaScript, source maps and selected response headers. The package executable loads the built command from `dist/cli`. Its scan report goes to stdout and invocation errors go to stderr. The [playground](../apps/playground/) previews markup. Neither acquires live global bindings. [Testing](../packages/testing/) adapts simulated documents to the same collector.
 
@@ -42,10 +52,11 @@ The [CLI](../apps/cli/index.mts) uses Effect CLI for arguments and Effect platfo
 | apps/ | Acquisition environment, permissions, interaction and output |
 | tools/build.mts | Release orchestration |
 | tools/catalog/ | Compilation, validation, scaffolding and draft inspection |
+| tools/evaluation/ | Offline replay, browser recipes, case comparisons and reporting |
 | tools/fingerprints/ | Reference training, inspection, comparison and packing |
 | tests/ | Integration, browser and analyzer behavior |
 | [Research archive](research/archive.md) | Prior experiments and their findings. Active evaluation inputs live under tools/evaluation and regression cases under tests. |
 
 ## Current limits
 
-The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. The compact index and Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS detection currently counts custom properties. [Selected document response fields](network-evidence.md) are opt-in. Storage, request bodies and ongoing monitoring have no acquisition channel. Adding tags alone never enables those sources.
+The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. The compact index and Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS checks count distinct custom property names or match selector and declaration patterns in readable stylesheets. Cross-origin restrictions and pruning can hide those patterns. [Selected document response fields](network-evidence.md) are opt-in. Storage, request bodies and ongoing monitoring have no acquisition channel. Adding tags alone never enables those sources.
