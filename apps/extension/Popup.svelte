@@ -94,7 +94,9 @@
 		{#if row.info?.website}
 			<p>
 				{row.info.description ?? ""}
-				<a href={row.info.website} target="_blank" rel="noopener noreferrer">Official site ↗</a>
+				<a href={row.info.website} target="_blank" rel="external noopener noreferrer">
+					Official site ↗
+				</a>
 			</p>
 		{/if}
 	</details>
