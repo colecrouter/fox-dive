@@ -8,5 +8,6 @@
   ],
   "description": "Online payment and checkout components.",
   "website": "https://stripe.com",
+  "icon": "icon.svg",
   "status": "supported"
 }

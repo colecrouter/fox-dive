@@ -114,3 +114,10 @@ export async function scan(deep, hostChanged, status) {
 	if (!probe?.result) result.title += " · Runtime checks unavailable";
 	return result;
 }
+
+// This checks the grant only. Observers exist solely during an explicit reload.
+export async function headerAccess(remove = false) {
+	const grant = { permissions: ["webRequest"] };
+	if (remove) await chrome.permissions.remove(grant);
+	return chrome.permissions.contains(grant);
+}

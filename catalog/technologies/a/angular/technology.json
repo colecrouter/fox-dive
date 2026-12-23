@@ -9,5 +9,6 @@
   ],
   "website": "https://angular.dev/",
   "package": "@angular/core",
+  "icon": "icon.svg",
   "status": "supported"
 }

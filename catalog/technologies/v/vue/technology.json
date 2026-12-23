@@ -9,5 +9,6 @@
   ],
   "website": "https://vuejs.org/",
   "package": "vue",
+  "icon": "icon.svg",
   "status": "supported"
 }

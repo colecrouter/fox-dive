@@ -7,5 +7,6 @@
     "cdn"
   ],
   "website": "https://developers.cloudflare.com/fundamentals/reference/http-headers/",
+  "icon": "icon.svg",
   "status": "supported"
 }

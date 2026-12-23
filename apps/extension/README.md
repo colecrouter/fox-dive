@@ -9,7 +9,9 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 3. On a regular HTTP or HTTPS tab, click **Fox Dive** in the Extensions menu. Keep the popup open during the scan.
 4. Expand a finding to see the evidence and contributing scripts. Expand **Scan details** to check timings, coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
 
-Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards its state.
+Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards the report. If the browser retains the optional grant, use **Settings → Remove header access** to revoke it. A grant never enables automatic reloads or background monitoring.
+
+**Settings** saves only two display choices in the popup’s local storage. **Compact rows** fits more results on screen. **Reduce motion** disables transitions and animations. The system’s reduced-motion preference always takes priority. Neither option changes detection or hides results.
 
 Results share one scrolling area with a heading and count for each populated category. Technologies appear alphabetically under their first catalogue layer, with libraries in a final section of their own. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
 
@@ -33,7 +35,7 @@ An isolated weak hint such as a Svelte-style class stays out of the popup. The e
 
 Open Graph, Priority Hints and Shopify cart markup appear under **Implementation details** as **Observed**. They do not count toward the stack total. Observations describe markup and do not verify checkout behavior or metadata completeness.
 
-The [catalog](../../catalog/README.md) stores optional labels, official websites, descriptions and local icon paths separately from detection. The popup shows supplied links and descriptions. Icons are reserved for future use. No third-party icons are fetched.
+The [catalog](../../catalog/README.md) stores optional labels, official websites, descriptions and local icon paths separately from detection. The popup shows supplied links and descriptions. The popup uses bundled technology icons and category outlines for missing or unreadable artwork. [Font Awesome credits](public/ICON-CREDITS.txt) ship in both archives. No third-party icons are fetched.
 
 The eleven compact bundle targets are Angular, Effect, jQuery, MobX, TanStack Query, Redux Toolkit, RxJS, Solid, Svelte, Vue and Zustand. Both builds also use [page rules](../../catalog/README.md). A separate on-demand check in the page’s own JavaScript environment looks for framework bindings and returns boolean flags. The analyzer does not evaluate downloaded scripts, inspect source maps or infer versions.
 

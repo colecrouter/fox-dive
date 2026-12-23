@@ -13,3 +13,7 @@ One iteration on fixed development inputs recovered 3/3 missing-rule cases from 
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/5 controls. [Welcome templates](https://github.com/laravel/laravel/blob/12.x/resources/views/welcome.blade.php) change between releases. Documentation and training links in a resource directory can copy the same structure. Test a copied link set and keep it below threshold.
 
 One development pass retained 3/3 positives with 0/5 control activations. The added control stayed clear. No secondary findings.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/laravel.svg), © 2026 Fonticons, Inc. The path is unchanged. The fill is recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

@@ -2,7 +2,7 @@
 	import { onMount } from "svelte";
 	import { technologyIcon } from "./icons.mts";
 	import { popupSections } from "./results.mjs";
-	import { scan } from "./scan.mjs";
+	import { scan, headerAccess } from "./scan.mjs";
 
 	type Report = Awaited<ReturnType<typeof scan>>;
 	type Row = Report["rows"][number];
@@ -11,6 +11,43 @@
 	let status = $state("Reading this tab…");
 	let busy = $state(true);
 	let report = $state.raw<Report>();
+
+	let settings = $state(false);
+	let granted = $state(false);
+	let permissionMessage = $state("");
+	let saveError = $state(false);
+	type Preference = "compact" | "reduceMotion";
+
+	function readPreference(key: Preference) {
+		try {
+			return localStorage.getItem(key) === "true";
+		} catch {
+			return false;
+		}
+	}
+	let compact = $state(readPreference("compact"));
+	let reduceMotion = $state(readPreference("reduceMotion"));
+
+	function save(key: Preference, enabled: boolean) {
+		try {
+			localStorage.setItem(key, String(enabled));
+		} catch {
+			saveError = true;
+		}
+	}
+
+	async function checkAccess(remove = false) {
+		try {
+			granted = await headerAccess(remove);
+			permissionMessage = remove
+				? granted
+					? "Access is still enabled."
+					: "Header access removed."
+				: "";
+		} catch {
+			permissionMessage = "Manage header access in the browser’s extension settings.";
+		}
+	}
 
 	function icon(summary: HTMLElement, row: Row) {
 		summary.prepend(technologyIcon(row, icons[row.finding.id]));
@@ -35,6 +72,7 @@
 			status = error instanceof Error ? error.message : String(error);
 		} finally {
 			busy = false;
+			if (settings) void checkAccess();
 		}
 	}
 	onMount(() => {
@@ -63,7 +101,7 @@
 {/snippet}
 
 <header>Fox Dive</header>
-<main>
+<main class={{ compact, still: reduceMotion }}>
 	<div class="toolbar">
 		<strong id="host" dir="auto">{host}</strong>
 		<button id="again" disabled={busy} onclick={() => run()} title="Rescan" aria-label="Rescan">
@@ -85,15 +123,75 @@
 			id="deep"
 			disabled={busy}
 			onclick={() => run(true)}
-			title="Reload this tab to check document response headers"
+			aria-describedby="reload-help"
+			title="Save your work first. Reload this tab to check document response headers."
 		>
 			Reload &amp; scan
 		</button>
 	</div>
 
-	<h1 id="status" role="status" data-busy={busy}>{status}</h1>
+	<div class="summary-line">
+		<h1
+			id="status"
+			role="status"
+			aria-atomic="true"
+			data-busy={busy}
+			class={{ error: !busy && !report }}
+		>
+			{status}
+		</h1>
+		<button
+			id="settings"
+			aria-expanded={settings}
+			aria-controls="preferences"
+			onclick={() => {
+				settings = !settings;
+				if (settings) void checkAccess();
+			}}
+		>
+			Settings
+		</button>
+	</div>
+	<section id="preferences" hidden={!settings} aria-label="Settings">
+		<div class="options">
+			<label>
+				<input
+					id="compact"
+					type="checkbox"
+					bind:checked={compact}
+					onchange={(event) => save("compact", event.currentTarget.checked)}
+				/>Compact rows
+			</label>
+			<label>
+				<input
+					id="motion"
+					type="checkbox"
+					bind:checked={reduceMotion}
+					onchange={(event) => save("reduceMotion", event.currentTarget.checked)}
+				/>Reduce motion
+			</label>
+		</div>
+		{#if saveError}<p role="alert">Changes only apply until you close this popup.</p>{/if}
+		<p id="reload-help">
+			Reload &amp; scan reloads this tab and checks its document response headers. Save your work
+			first. Ordinary scans skip header access.
+		</p>
+		{#if granted}
+			<button id="revoke" disabled={busy} onclick={() => checkAccess(true)}>
+				Remove header access
+			</button>
+		{/if}
+		<p role="status">{permissionMessage}</p>
+	</section>
 	{#if report}
-		<section id="content">
+		<section id="content" aria-label="Scan report">
+			{#if !report.rows.length}
+				<p class="hint">
+					{report.missed
+						? "Some scripts were unavailable. Open Scan details to see what was skipped."
+						: "Try opening another part of the site, then rescan once it loads."}
+				</p>
+			{/if}
 			<div id="results" role="region" aria-label="Detected technologies">
 				{#each popupSections(report.rows) as section, index}
 					<section
@@ -149,6 +247,8 @@
 				</div>
 			</details>
 		</section>
+	{:else if !busy}
+		<p class="hint">Use Rescan on a regular web page to try again without reloading.</p>
 	{/if}
 </main>
 <footer>Local analysis · Main frame only · No scan history</footer>

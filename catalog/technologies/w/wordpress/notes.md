@@ -19,3 +19,7 @@ Focused fixtures passed by 16:39:10 CST during the shared three-entry run (77 se
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 6/6 positives and 0/8 controls. WordPress uses PHP at the publishing layer. A static export may preserve WordPress markers with no PHP server. Mention the language in the description and keep runtime inference separate.
 
 One development pass retained 6/6 positives with 0/8 control activations. No secondary findings.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/wordpress-simple.svg), © 2026 Fonticons, Inc. The path is unchanged. The fill is recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

@@ -19,3 +19,7 @@ One acquisition iteration recovered the known image case, raising fixed positive
 ## Explicit scoring
 
 The 22 December 2026 scoring pass retained 7/7 development positives and 0/10 controls, plus 1/1 rendered positive and 0/2 rendered controls. A single URL can supply both the CDN and asset path keys. Never combine these keys to qualify a cart or timing hint. Cart plus timing plus either asset clue yields Possible. This deliberately abstains from attributing cart functionality to a platform until stronger evidence qualifies.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/shopify.svg), © 2026 Fonticons, Inc. The path is unchanged. The fill is recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

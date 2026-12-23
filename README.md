@@ -40,6 +40,8 @@ Only explicitly supplied files are read. The CLI and extension do not follow map
 
 ## Find your way around
 
+See the [roadmap](docs/roadmap.md) for product milestones, validation plans and deferred research.
+
 - [Architecture](docs/architecture.md) traces a scan and the build from source to output.
 - [Catalog](catalog/README.md) describes technology identity, layers, functions, scoring and relationships.
 - [Lifecycle](docs/lifecycle.md) explains production eligibility and the [research backlog](docs/backlog.md).

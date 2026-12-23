@@ -278,35 +278,37 @@ summary > svg {
 	border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
-	.category {
-		animation: appear 180ms ease-out calc(var(--order) * 24ms) backwards;
-	}
-	#status[data-busy="true"]::before {
-		animation: spin 850ms linear infinite;
-	}
-	button,
-	summary {
-		transition:
-			background-color 130ms,
-			color 130ms;
-	}
-	button:enabled:active {
-		transform: translateY(1px);
-	}
-	summary::after {
-		transition: transform 150ms ease;
-	}
-	@supports (interpolate-size: allow-keywords) {
-		.technology::details-content {
-			interpolate-size: allow-keywords;
-			overflow: clip;
-			height: 0;
-			transition:
-				height 160ms ease,
-				content-visibility 160ms allow-discrete;
+	main:not(.still) {
+		.category {
+			animation: appear 180ms ease-out calc(var(--order) * 24ms) backwards;
 		}
-		.technology[open]::details-content {
-			height: auto;
+		#status[data-busy="true"]::before {
+			animation: spin 850ms linear infinite;
+		}
+		button,
+		summary {
+			transition:
+				background-color 130ms,
+				color 130ms;
+		}
+		button:enabled:active {
+			transform: translateY(1px);
+		}
+		summary::after {
+			transition: transform 150ms ease;
+		}
+		@supports (interpolate-size: allow-keywords) {
+			.technology::details-content {
+				interpolate-size: allow-keywords;
+				overflow: clip;
+				height: 0;
+				transition:
+					height 160ms ease,
+					content-visibility 160ms allow-discrete;
+			}
+			.technology[open]::details-content {
+				height: auto;
+			}
 		}
 	}
 }
@@ -320,4 +322,72 @@ summary > svg {
 	to {
 		transform: rotate(1turn);
 	}
+}
+
+.summary-line,
+.options,
+.options label {
+	display: flex;
+	align-items: center;
+}
+.summary-line {
+	justify-content: space-between;
+	margin: 4px 10px 7px 14px;
+	gap: 8px;
+}
+.summary-line h1 {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+#settings,
+#revoke {
+	height: 28px;
+	color: #125568;
+	background: transparent;
+	border: none;
+	padding: 0 6px;
+}
+#settings:hover,
+#settings[aria-expanded="true"],
+#revoke:hover {
+	background: #e1f0f2;
+}
+#preferences {
+	background: #f5f9fa;
+	border-top: 1px solid #dce9ec;
+	padding: 4px 0;
+}
+.options {
+	padding: 0 14px 4px;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.options label {
+	min-height: 32px;
+	font-size: 12px;
+	font-weight: 600;
+	gap: 6px;
+	cursor: pointer;
+}
+.options input {
+	margin: 0;
+	accent-color: #125568;
+	outline-offset: 2px;
+}
+#revoke {
+	margin: 0 8px 4px;
+}
+#preferences p:empty {
+	display: none;
+}
+.compact .technology summary {
+	min-height: 30px;
+	padding-block: 4px;
+}
+#deep:focus-visible {
+	outline-color: white;
+	outline-offset: -4px;
+}
+.technology a:focus-visible {
+	outline-offset: 2px;
 }

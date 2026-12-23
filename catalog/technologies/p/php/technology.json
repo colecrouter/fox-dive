@@ -7,5 +7,6 @@
     "runtime"
   ],
   "website": "https://www.php.net/manual/en/ini.core.php#ini.expose-php",
+  "icon": "icon.svg",
   "status": "supported"
 }

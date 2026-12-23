@@ -1,0 +1,46 @@
+# Fox Dive roadmap
+
+Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and playground support development and evaluation. The [product direction](product-direction.md) describes the popup and the [detector backlog](backlog.md) tracks individual technologies.
+
+## Completed milestones
+
+| Phase | Delivered |
+| --- | --- |
+| 1–3 | Local detection engine, bundled JavaScript fingerprints and evaluation workflow |
+| 4 | Catalogue expansion, lifecycle rules and independent validation |
+| 5 | Network, hosting, server, optional response header and stylesheet evidence |
+| 6.1–6.3 | Lookup taxonomy, confidence wording and popup |
+| 6.4–6.5 | Vite+, strict TypeScript tooling and Effect-based evaluation |
+| 6.6–6.8 | Svelte popup, category sections, original artwork and WXT packaging |
+| Fingerprint infrastructure | [Source attribution and grouped voting](fingerprints.md) across the full catalogue, with [independent validation](../labs/fingerprint-inventory/audit.md) |
+
+## 6.9 — Popup completion (complete)
+
+- Expand bundled icons, retain category fallbacks and measure package growth.
+- Review progress, partial coverage, empty results and recovery from failures.
+- Persist display preferences locally without recording visits or results.
+- Check keyboard access, focus visibility, accessible names and reduced motion.
+- Keep ordinary scans permission-light. Explain optional document header access, reload effects and permission removal.
+
+Both release variants retain the same permission contract. [Popup checks](../tests/smoke.mjs) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. Eleven bundled technology icons total 11,202 bytes. Other entries use category fallbacks.
+
+The automated checks do not establish complete accessibility or test the browser’s native permission dialog.
+
+## 7 — Real-world validation (next)
+
+1. Sample repositories with linked public deployments. Record the deployed revision where verifiable, sampling method and uncertainty. Separate development and blind cases.
+2. Compare Fox Dive and Wappalyzer on the same pages. Use independent evidence for labels. A dependency listing alone cannot establish what reached the browser.
+3. Report coverage, false positives, scan time and acquisition failures separately for ordinary and optional reload scans.
+4. Rank missing technologies and capabilities by observed impact. Evaluate fingerprint utility by replaying candidate removals against fixed positives and controls. Preserve collision history.
+
+## 8 — Release preparation
+
+- Choose a project license, assemble third-party notices and review privacy and store requirements.
+- Automate versioning and release packaging. Prepare store artwork, onboarding and documentation.
+- Evaluate Firefox support and document platform differences.
+
+## Research and deferred decisions
+
+- Investigate the [six independent misses](../labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.
+- Revisit automated catalogue license review after the contribution policy has seen practical use.
+- Defer dark mode, additional product surfaces, commercial hosting and telemetry until there is evidence of demand. No remote reporting is planned for ordinary scans.

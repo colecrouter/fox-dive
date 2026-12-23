@@ -199,7 +199,7 @@ try {
 			const report = await popup.report();
 			assert.ok(
 				await popup.evaluate(`(async () => {
-        const image = document.querySelector("#results summary img");
+        const image = document.querySelector('#results summary img[src="icons/bootstrap.png"]');
         await image.decode();
         const placeholder = document.querySelector("#results summary svg");
         return image.src === chrome.runtime.getURL("icons/bootstrap.png") &&
@@ -229,6 +229,32 @@ try {
 				"none",
 			);
 			await popup.send("Emulation.setEmulatedMedia", { features: [] });
+			await popup.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+			await popup.evaluate('document.querySelector("#settings").focus()');
+			for (const type of ["rawKeyDown", "keyUp"])
+				await popup.send("Input.dispatchKeyEvent", {
+					type,
+					key: " ",
+					code: "Space",
+					windowsVirtualKeyCode: 32,
+				});
+			assert.equal(
+				await popup.evaluate('document.querySelector("#settings").ariaExpanded'),
+				"true",
+			);
+			assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), granted);
+			assert.ok(
+				await popup.evaluate(`(async()=>{
+        const row = document.querySelector(".technology summary");
+        const height = row.offsetHeight;
+        document.querySelector("#compact").click();
+        document.querySelector("#motion").click();
+        await Promise.resolve();
+        return row.offsetHeight < height && getComputedStyle(document.querySelector(".category")).animationName === "none" &&
+          localStorage.compact === "true" && localStorage.reduceMotion === "true";
+      })()`),
+			);
+			await popup.evaluate('document.querySelector("#settings").click()');
 			assert.doesNotMatch(report, /scripts analyzed/);
 			await popup.evaluate('document.querySelector("#coverage summary").click()');
 			assert.match(await popup.report(), /1 of 1 scripts analyzed/);
@@ -324,6 +350,36 @@ try {
           document.querySelector("#deep").getBoundingClientRect().top > 0;
       })()`),
 			);
+			if (!granted) {
+				// Model declining the optional prompt without granting any access.
+				await popup.evaluate(
+					`chrome.permissions.request = async () => false;
+          document.getElementById("deep").click()`,
+					true,
+				);
+				assert.match(await popup.report(), /Header access declined/);
+				await popup.evaluate('document.getElementById("again").click()');
+				assert.match(await popup.report(), /SvelteKit/);
+				await page.evaluate(() => {
+					document.head.replaceChildren();
+					document.body.replaceChildren();
+				});
+				await popup.evaluate('document.getElementById("again").click()');
+				assert.match(await popup.report(), /No scripts found/);
+				assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
+			}
+			// A fresh extension document must restore only the display preferences.
+			const url = await popup.evaluate("location.href");
+			const fresh = await context.newPage();
+			await fresh.goto(url);
+			await fresh.getByRole("button", { name: "Settings" }).press("Enter");
+			assert.ok(await fresh.getByLabel("Compact rows").isChecked());
+			assert.ok(await fresh.getByLabel("Reduce motion").isChecked());
+			assert.deepEqual(await fresh.evaluate(() => Object.keys(localStorage).sort()), [
+				"compact",
+				"reduceMotion",
+			]);
+			await fresh.close();
 			console.log(name + " toolbar passed");
 		} finally {
 			await context.close();

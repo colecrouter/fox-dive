@@ -42,3 +42,21 @@ test("full and compact packages differ only in their fingerprint database", () =
 		if (file !== "db.bin")
 			assert.ok(readFileSync(join(full, file)).equals(readFileSync(join(compact, file))), file);
 });
+
+test("bundled brand artwork has local credits and no active or remote content", () => {
+	const root = "dist/extension";
+	const credits = readFileSync(join(root, "ICON-CREDITS.txt"), "utf8");
+	assert.match(credits, /Fonticons, Inc\./);
+	assert.match(credits, /CC BY 4\.0/);
+	const sources = credits.split("\n").filter((line) => line.includes(" = "));
+	assert.ok(sources.length);
+	for (const source of sources) {
+		const [id] = source.split(" = ");
+		const svg = readFileSync(join(root, "icons", id + ".svg"), "utf8");
+		assert.match(svg, /^<svg /);
+		assert.doesNotMatch(
+			svg,
+			/<(?:script|foreignObject|image|style)\b|\bon\w+\s*=|href\s*=|url\s*\(/i,
+		);
+	}
+});

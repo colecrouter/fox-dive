@@ -9,5 +9,6 @@
   ],
   "website": "https://react.dev/",
   "package": "react",
+  "icon": "icon.svg",
   "status": "supported"
 }

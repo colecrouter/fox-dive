@@ -8,5 +8,6 @@
   ],
   "description": "Publishing platform built with PHP. Static exports can retain WordPress markup.",
   "website": "https://wordpress.org",
+  "icon": "icon.svg",
   "status": "supported"
 }

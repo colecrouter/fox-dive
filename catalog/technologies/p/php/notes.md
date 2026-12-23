@@ -17,3 +17,7 @@ The frozen counts include the suppressed response in [the infrastructure replay]
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/5 controls. Test WordPress exports with and without an independent PHP declaration. A generator alone cannot establish a live runtime.
 
 One development pass retained 3/3 positives with 0/5 control activations. Added cases matched 1/1 positives and 0/1 controls. Secondary findings across the set included Apache HTTP Server, Netlify, WordPress, nginx.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/php.svg), © 2026 Fonticons, Inc. The path is unchanged. The fill is recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

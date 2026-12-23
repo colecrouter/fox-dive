@@ -1,0 +1,16 @@
+Technology icons from Font Awesome Free 7.3.1 by Fonticons, Inc.
+Copyright 2026 Fonticons, Inc. Licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/FortAwesome/Font-Awesome/tree/7.3.1/svgs/brands
+SVG paths preserved. Recolored for the light popup and consolidated attribution here.
+
+react = react.svg
+vue = vuejs.svg
+angular = angular.svg
+wordpress = wordpress-simple.svg
+shopify = shopify.svg
+stripe = stripe-s.svg
+cloudflare = cloudflare.svg
+php = php.svg
+laravel = laravel.svg
+font-awesome = font-awesome.svg
