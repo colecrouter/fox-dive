@@ -1,3 +1,4 @@
+import { canonical } from "./names.mts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -54,12 +55,6 @@ assert.equal(
 );
 assert.notEqual(reports[0].name, reports[1].name, "Expected two different extensions");
 
-// Match product spellings, never infer a parent from a child framework.
-const canonical = (name: string) =>
-	name
-		.toLowerCase()
-		.replace(/[^a-z0-9]/g, "")
-		.replace(/^(vue|nuxt)js$/, "$1");
 for (const split of ["development", "blind"] as const) {
 	const judgments: Record<string, Judgment> = (
 		await import("../../tools/evaluation/deployments/" + split + ".json", {

@@ -1,0 +1,985 @@
+{
+	"chromium": "161.0.8219.4",
+	"rows": [
+		{
+			"key": "javascript-game1",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [262, 106, 145],
+				"analyzed": 11,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [86, 36, 49],
+				"analyzed": 11,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [179, 138, 41],
+				"analyzed": 11,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "javascript-game2",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [98, 46, 29],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": [],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [30, 26, 3],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": [],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [70, 67, 2],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": [],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "portfolio1",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [1257, 1194, 46],
+				"analyzed": 17,
+				"candidates": 18,
+				"overflow": 0,
+				"failures": [[3, "HTTP 404"]],
+				"names": ["Font Awesome"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [135, 113, 20],
+				"analyzed": 17,
+				"candidates": 18,
+				"overflow": 0,
+				"failures": [[3, "HTTP 404"]],
+				"names": ["Font Awesome"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [2094, 2082, 12],
+				"analyzed": 17,
+				"candidates": 18,
+				"overflow": 0,
+				"failures": [[3, "HTTP 404"]],
+				"names": ["Font Awesome"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "weather-app1",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [83, 47, 15],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [13, 12, 1],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [75, 73, 2],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "reactjs1",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [124, 44, 58],
+				"analyzed": 2,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Prism"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [45, 18, 26],
+				"analyzed": 2,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Prism"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [117, 94, 23],
+				"analyzed": 2,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Prism"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "reactjs2",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [262, 72, 174],
+				"analyzed": 9,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [[10, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [162, 27, 135],
+				"analyzed": 9,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [[10, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [295, 199, 94],
+				"analyzed": 9,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [[10, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "vuejs2",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [201, 61, 127],
+				"analyzed": 6,
+				"candidates": 7,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [84, 24, 59],
+				"analyzed": 6,
+				"candidates": 7,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [356, 305, 51],
+				"analyzed": 6,
+				"candidates": 7,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "javascript-game3",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [1291, 984, 292],
+				"analyzed": 5,
+				"candidates": 5,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Three.js"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [197, 89, 107],
+				"analyzed": 5,
+				"candidates": 5,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Three.js"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [883, 703, 180],
+				"analyzed": 5,
+				"candidates": 5,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Three.js"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "calculator3",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [189, 79, 96],
+				"analyzed": 13,
+				"candidates": 13,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API", "React", "React DOM", "htm"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [63, 24, 38],
+				"analyzed": 13,
+				"candidates": 13,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API", "React", "React DOM", "htm"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [160, 120, 40],
+				"analyzed": 13,
+				"candidates": 13,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API", "React", "React DOM", "htm"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "calculator4",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [226, 93, 121],
+				"analyzed": 10,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Bootstrap", "Font Awesome", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [96, 31, 64],
+				"analyzed": 10,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Bootstrap", "Font Awesome", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [215, 147, 68],
+				"analyzed": 10,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Bootstrap", "Font Awesome", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "portfolio3",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [94, 55, 20],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [18, 16, 2],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [86, 84, 1],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "portfolio4",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [415, 204, 188],
+				"analyzed": 10,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [
+					[4, "Blocked or unavailable"],
+					[5, "Blocked or unavailable"]
+				],
+				"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [149, 66, 82],
+				"analyzed": 10,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [
+					[4, "Blocked or unavailable"],
+					[5, "Blocked or unavailable"]
+				],
+				"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [465, 368, 96],
+				"analyzed": 10,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [
+					[4, "Blocked or unavailable"],
+					[5, "Blocked or unavailable"]
+				],
+				"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "weather-app3",
+			"pass": 1,
+			"dialogs": 2,
+			"cold": {
+				"ms": [81, 40, 16],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Font Awesome", "cdnjs"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [15, 13, 1],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Font Awesome", "cdnjs"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": null
+		},
+		{
+			"key": "vuejs3",
+			"pass": 1,
+			"dialogs": 0,
+			"cold": {
+				"ms": [214, 58, 143],
+				"analyzed": 1,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [[2, "Blocked or unavailable"]],
+				"names": ["Google Font API", "JSZip", "Vue"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [104, 28, 76],
+				"analyzed": 1,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [[2, "Blocked or unavailable"]],
+				"names": ["Google Font API", "JSZip", "Vue"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [217, 134, 82],
+				"analyzed": 1,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [[2, "Blocked or unavailable"]],
+				"names": ["Google Font API", "JSZip", "Vue"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "vuejs3",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [221, 66, 130],
+				"analyzed": 1,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [[2, "Blocked or unavailable"]],
+				"names": ["Google Font API", "JSZip", "Vue"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [119, 21, 98],
+				"analyzed": 1,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [[2, "Blocked or unavailable"]],
+				"names": ["Google Font API", "JSZip", "Vue"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [216, 134, 82],
+				"analyzed": 1,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [[2, "Blocked or unavailable"]],
+				"names": ["Google Font API", "JSZip", "Vue"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "weather-app3",
+			"pass": 2,
+			"dialogs": 2,
+			"cold": {
+				"ms": [115, 59, 21],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Font Awesome", "cdnjs"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [36, 27, 4],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Font Awesome", "cdnjs"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": null
+		},
+		{
+			"key": "portfolio4",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [370, 190, 163],
+				"analyzed": 10,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [
+					[4, "Blocked or unavailable"],
+					[5, "Blocked or unavailable"]
+				],
+				"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [187, 107, 79],
+				"analyzed": 10,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [
+					[4, "Blocked or unavailable"],
+					[5, "Blocked or unavailable"]
+				],
+				"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [506, 419, 86],
+				"analyzed": 10,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [
+					[4, "Blocked or unavailable"],
+					[5, "Blocked or unavailable"]
+				],
+				"names": ["Bootstrap", "Font Awesome", "Google Font API", "cdnjs", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "portfolio3",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [206, 111, 44],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [38, 34, 3],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [182, 177, 5],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "calculator4",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [275, 101, 156],
+				"analyzed": 10,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Bootstrap", "Font Awesome", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [140, 58, 82],
+				"analyzed": 10,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Bootstrap", "Font Awesome", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [319, 217, 101],
+				"analyzed": 10,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Bootstrap", "Font Awesome", "jQuery"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "calculator3",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [172, 69, 88],
+				"analyzed": 13,
+				"candidates": 13,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API", "React", "React DOM", "htm"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [61, 24, 36],
+				"analyzed": 13,
+				"candidates": 13,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API", "React", "React DOM", "htm"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [159, 122, 37],
+				"analyzed": 13,
+				"candidates": 13,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API", "React", "React DOM", "htm"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "javascript-game3",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [1228, 965, 250],
+				"analyzed": 5,
+				"candidates": 5,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Three.js"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [160, 50, 110],
+				"analyzed": 5,
+				"candidates": 5,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Three.js"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [583, 420, 163],
+				"analyzed": 5,
+				"candidates": 5,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Three.js"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "vuejs2",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [167, 52, 103],
+				"analyzed": 6,
+				"candidates": 7,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [69, 18, 50],
+				"analyzed": 6,
+				"candidates": 7,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [312, 265, 47],
+				"analyzed": 6,
+				"candidates": 7,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "JSZip", "Lodash", "Nuxt", "Vue"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "reactjs2",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [301, 103, 183],
+				"analyzed": 9,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [[10, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [189, 57, 132],
+				"analyzed": 9,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [[10, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [344, 210, 134],
+				"analyzed": 9,
+				"candidates": 10,
+				"overflow": 0,
+				"failures": [[10, "Blocked or unavailable"]],
+				"names": ["Google Analytics", "Next.js", "React", "React DOM", "Tailwind CSS", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "reactjs1",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [153, 65, 60],
+				"analyzed": 2,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Prism"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [49, 15, 34],
+				"analyzed": 2,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Prism"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [109, 85, 23],
+				"analyzed": 2,
+				"candidates": 2,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Prism"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "weather-app1",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [79, 41, 14],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [17, 15, 1],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [65, 63, 1],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": ["Google Font API"],
+				"partialCSS": true,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "portfolio1",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [1300, 1238, 48],
+				"analyzed": 17,
+				"candidates": 18,
+				"overflow": 0,
+				"failures": [[3, "HTTP 404"]],
+				"names": ["Font Awesome"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [106, 90, 14],
+				"analyzed": 17,
+				"candidates": 18,
+				"overflow": 0,
+				"failures": [[3, "HTTP 404"]],
+				"names": ["Font Awesome"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [2004, 1991, 13],
+				"analyzed": 17,
+				"candidates": 18,
+				"overflow": 0,
+				"failures": [[3, "HTTP 404"]],
+				"names": ["Font Awesome"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "javascript-game2",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [148, 84, 46],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": [],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [26, 19, 7],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": [],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [71, 69, 2],
+				"analyzed": 1,
+				"candidates": 1,
+				"overflow": 0,
+				"failures": [],
+				"names": [],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		},
+		{
+			"key": "javascript-game1",
+			"pass": 2,
+			"dialogs": 0,
+			"cold": {
+				"ms": [231, 110, 102],
+				"analyzed": 11,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"warm": {
+				"ms": [91, 38, 53],
+				"analyzed": 11,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			},
+			"reload": {
+				"ms": [178, 134, 43],
+				"analyzed": 11,
+				"candidates": 12,
+				"overflow": 0,
+				"failures": [[1, "Blocked or unavailable"]],
+				"names": ["Bootstrap", "Font Awesome", "Google Analytics", "cdnjs", "jQuery"],
+				"partialCSS": false,
+				"runtimeUnavailable": false
+			}
+		}
+	]
+}

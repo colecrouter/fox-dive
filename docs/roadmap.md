@@ -34,8 +34,8 @@ The workspace tools, shared packages, extension, scan CLI and tests use strict T
 
 1. **7.1 complete.** The [public deployment pilot](deployments.md) records 24 candidates, 14 pinned routes and 30 explicit route and technology labels across development and blind splits.
 2. **7.2 complete.** The [paired popup comparison](comparison.md) found missing ES module inputs and timing-sensitive results. Keep the original blind comparison separate from the two diagnostic repeats.
-3. **7.3 next.** Report coverage, false positives, scan time and acquisition failures separately for ordinary and optional reload scans.
-4. Rank missing technologies and capabilities by observed impact. Evaluate fingerprint utility by replaying candidate removals against fixed positives and controls. Preserve collision history.
+3. **7.3 complete.** [Scan measurements](scan-performance.md) cover two passes over 14 routes and 102 controlled infrastructure cases. Reload recovered 26 target positives in the controlled set. Track popup interruptions and missing replay resources separately from detector misses.
+4. **7.4 next.** Rank missing technologies and capabilities by observed impact. Evaluate fingerprint utility by replaying candidate removals against fixed positives and controls. Preserve collision history.
 
 ## 8 — Release preparation
 

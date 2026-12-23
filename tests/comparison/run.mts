@@ -1,9 +1,7 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { X509Certificate, createHash } from "node:crypto";
-import { createServer } from "node:https";
+import { replay } from "./server.mts";
 import { chromium } from "playwright";
 import { routes, digest } from "../../tools/evaluation/deployments/cohort.mts";
 import { toolbar } from "../toolbar.mts";
@@ -16,58 +14,8 @@ const root = resolve(extension);
 const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 const fox = manifest.name === "Fox Dive";
 assert(fox || manifest.short_name === "Wappalyzer");
-const cache: Record<string, { sha256: string; type: string; cors: string | null } | null> =
-	JSON.parse(readFileSync(join(dir, "cache.json"), "utf8"));
-const hosts = new Set(Object.keys(cache).map((u) => new URL(u).hostname));
-
-// Preserve original origins, including cross-origin fetch restrictions. Only
-// this temporary browser profile trusts the short-lived replay certificate.
-const prefix = fox ? "fox" : "wappalyzer";
-const key = join(dir, prefix + ".key.pem"),
-	cert = join(dir, prefix + ".cert.pem");
-execFileSync(
-	"openssl",
-	[
-		"req",
-		"-x509",
-		"-newkey",
-		"rsa:2048",
-		"-nodes",
-		"-days",
-		"1",
-		"-subj",
-		"/CN=localhost",
-		"-keyout",
-		key,
-		"-out",
-		cert,
-	],
-	{ stdio: "ignore" },
-);
-const spki = createHash("sha256")
-	.update(new X509Certificate(readFileSync(cert)).publicKey.export({ format: "der", type: "spki" }))
-	.digest("base64");
-const served = new Set<string>();
-const server = createServer({ key: readFileSync(key), cert: readFileSync(cert) }, (req, res) => {
-	const asset = cache["https://" + req.headers.host + req.url];
-	if (!asset || req.method !== "GET") {
-		res.writeHead(404).end();
-		return;
-	}
-	assert.match(asset.sha256, /^[0-9a-f]{64}$/);
-	const bytes = readFileSync(join(dir, asset.sha256));
-	assert.equal(digest(bytes), asset.sha256);
-	if (asset.cors) res.setHeader("Access-Control-Allow-Origin", asset.cors);
-	res.setHeader("Content-Type", asset.type);
-	served.add("https://" + req.headers.host + req.url);
-	res.end(bytes);
-});
-await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
-const address = server.address();
-assert(address && typeof address !== "string");
-const mappings = [...hosts]
-	.map((h) => "MAP " + h + " 127.0.0.1:" + address.port)
-	.concat("MAP * ~NOTFOUND");
+const session = await replay(dir, fox ? "fox" : "wappalyzer");
+const { cache, served } = session;
 const cases = [...routes("development"), ...routes("blind")].filter(
 	(row) => !only || row.key === only,
 );
@@ -83,10 +31,7 @@ async function predict({ key, route, sha256 }: (typeof cases)[number]) {
 			"--enable-unsafe-extension-debugging",
 			"--disable-extensions-except=" + root,
 			"--load-extension=" + root,
-			"--no-proxy-server",
-			"--disable-quic",
-			"--host-resolver-rules=" + mappings.join(","),
-			"--ignore-certificate-errors-spki-list=" + spki,
+			...session.args,
 		],
 	});
 	try {
@@ -178,7 +123,5 @@ try {
 		{ flag: "wx" },
 	);
 } finally {
-	server.close();
-	rmSync(key);
-	rmSync(cert);
+	session.close();
 }
