@@ -182,10 +182,12 @@ let delivery: Record<string, string> = {
 	"CF-Cache-Status": "DYNAMIC",
 	"X-Vercel-Cache": "PRERENDER",
 };
+let interrupt = false;
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
 	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
+	if (interrupt) res.write('<script>alert("Location unavailable")</script>');
 	res.end(
 		'<section data-bs-toggle="modal" class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}</script>',
 	);
@@ -406,6 +408,29 @@ try {
 				"reduceMotion",
 			]);
 			await fresh.close();
+			if (granted) {
+				await page.bringToFront();
+				const retry = await open();
+				await retry.report();
+				interrupt = true;
+				const dialog = page.waitForEvent("dialog", { timeout: 5000 });
+				await retry.evaluate('document.getElementById("deep").click()', true);
+				const alert = await dialog;
+				assert.equal(alert.message(), "Location unavailable");
+				interrupt = false;
+				await alert.dismiss();
+				await page.waitForLoadState();
+				const recovered = await open();
+				const ordinary = await recovered.report();
+				assert.match(ordinary, /Reload scan interrupted/);
+				assert.match(ordinary, /SvelteKit/);
+				assert.doesNotMatch(ordinary, /Document response headers checked|Netlify/);
+				await recovered.evaluate('document.getElementById("again").click()');
+				assert.doesNotMatch(await recovered.report(), /Reload scan interrupted/);
+				await recovered.evaluate('document.getElementById("deep").click()', true);
+				assert.match(await recovered.report(), /Document response headers checked/);
+				assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
+			}
 			console.log(name + " toolbar passed");
 		} finally {
 			await context.close();

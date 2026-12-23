@@ -1,0 +1,34 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Reviewed archive methods in browser builds, older releases, scheduling shims, compression dependencies and competing ZIP libraries. See notes.md."
+  },
+  "dom": {
+    "status": "not applicable",
+    "reason": "Download links and archive names cannot attribute the implementation."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Archive operations do not supply distinctive visual components."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "A versioned distribution URL might cover unreadable scripts. It cannot disambiguate code inside an anonymous bundle."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed CDN loader might leave a timing entry. This trial uses local bundle inputs only."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "A global JSZip constructor may be available for script builds. No initialization or execution is needed for the static package claim."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Document timing does not identify a client archive library."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Document headers cannot identify the library generating an archive in the browser."
+  }
+}

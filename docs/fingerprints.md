@@ -63,6 +63,8 @@ Use `vp run fingerprints sources ID` to see the eligible source names and varian
 }
 ```
 
+For a distribution with embedded dependencies, `include` can also list exact qualified functions such as `pkg/dist.js#reader`. See [JSZip](../catalog/technologies/j/jszip/javascript/selection.json). Names apply after alias resolution. Each selected function includes all its reviewed variants. A module and a function from that same module cannot both be included. Explicitly including and excluding the same function also fails. Preserve the full observation history and replay old releases before narrowing a selection.
+
 Use `aliases` only for reviewed module moves between releases. A mapping from a previous module path to its current path unifies matching function names before include and exclude filters. See the Redux file above. Unknown paths, unused exclusions, empty reasons and chained aliases fail validation. Excluding a function retains the original observation for future collision review. This does not automatically exclude other functions that call or inline it.
 
 The compiler checks the complete ownership index, including experimental references, background packages, sibling distributions and tree-shaken export controls. It rejects missing observations or ownership conflicts. All full records use grouped votes. Unresolved keys stay in the research inventory. Compact records and the separate signals index keep their original formats.

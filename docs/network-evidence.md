@@ -10,6 +10,10 @@ The original navigation has usually finished by the time someone opens the popup
 - **Reload & scan** requests optional webRequest access and reloads the selected tab. Save unsaved work first. Keep the popup open. Permission may persist, but the listeners exist only during this operation. The popup checks one main-frame GET for the same URL, ignoring the fragment. It waits for a successful response and tab completion, then removes the listeners. Failures, redirects, timeout or closing the popup can prevent a result. A reload can use the cache or return different content.
 - **Offline** accepts a small JSON object of selected fields with `vp run scan --headers response.json page.html`. Supply only fields belonging to that document. The CLI cannot verify provenance. No network access is needed.
 
+A page alert can close the popup during reload. After dismissing it, reopen Fox Dive for an ordinary scan. A one-time hint identifies the interrupted scan and explains how to retry. No automatic second reload occurs. Header evidence from the interrupted operation is discarded.
+
+During an explicit reload the popup writes one local marker containing the tab ID and a two-minute expiry. Normal success and handled failures clear it. If the popup disappears, the marker is consumed on reopening the same tab, overwritten by another reload or discarded as expired on the next ordinary scan. It can remain on disk unused until then. It contains no URL, headers or results. Private tabs and blocked storage skip the hint. Scanning still works.
+
 Only catalogued fields can match. The prototype uses an exact X-Powered-By declaration for Next.js. Proxy settings can remove or forge this clue. The extension receives the headers Chrome exposes for that response and reduces them to boolean matches in the popup. It does not store or forward raw headers. Cookie names, authentication, request header collection, persistent host permissions and background monitoring remain outside this release. Revisit request fields with a specific attribution case. A request can identify the caller instead of the host.
 
 ## Development results

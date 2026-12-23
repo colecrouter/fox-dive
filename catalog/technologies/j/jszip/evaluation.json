@@ -1,0 +1,79 @@
+[
+  {
+    "expected": true,
+    "pattern": "jszip browser bundle",
+    "bundle": {
+      "entry": "jszip",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/jszip"
+  },
+  {
+    "expected": true,
+    "pattern": "jszip/dist/jszip.js browser bundle",
+    "bundle": {
+      "entry": "jszip/dist/jszip.js",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/jszip"
+  },
+  {
+    "expected": true,
+    "pattern": "jszip loadAsync browser bundle",
+    "bundle": {
+      "entry": "jszip",
+      "exports": [
+        "loadAsync"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/jszip"
+  },
+  {
+    "expected": false,
+    "pattern": "setimmediate browser bundle",
+    "bundle": {
+      "entry": "setimmediate",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/setimmediate"
+  },
+  {
+    "expected": false,
+    "pattern": "immediate browser bundle",
+    "bundle": {
+      "entry": "immediate",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/immediate"
+  },
+  {
+    "expected": false,
+    "pattern": "pako browser bundle",
+    "bundle": {
+      "entry": "pako",
+      "exports": [
+        "deflate"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/pako"
+  },
+  {
+    "expected": false,
+    "pattern": "fflate browser bundle",
+    "bundle": {
+      "entry": "fflate",
+      "exports": [
+        "zipSync"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/fflate"
+  }
+]

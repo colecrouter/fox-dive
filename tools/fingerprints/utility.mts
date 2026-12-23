@@ -81,6 +81,17 @@ export async function audit(
 		holdout: await bundles("holdout", current),
 	};
 	const collision = await collisionCases();
+	// JSZip pins an older pako than the top-level development control. Keep
+	// these separate so compression code never selects the shim experiment.
+	const compression = ["pako", "pako.min", "pako_inflate.min", "pako_deflate.min"].map((name) => ({
+		id: "jszip",
+		pattern: name,
+		expected: false,
+		js: readFileSync(
+			join(current, "node_modules/jszip/node_modules/pako/dist", name + ".js"),
+			"utf8",
+		),
+	}));
 	const sites = cache ? disclosures(cache) : [];
 	if (cache) assert.equal(sites.length, 2);
 
@@ -169,6 +180,7 @@ export async function audit(
 			baseline: score(fixed.baseline),
 			holdout: score(fixed.holdout),
 			collision: score(collision),
+			compression: score(compression),
 			siteHits: cache ? sites.filter((s) => matches(s.js, "jszip")).map((s) => s.url) : null,
 		});
 	}

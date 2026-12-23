@@ -187,6 +187,12 @@
 	</section>
 	{#if report}
 		<section id="content" aria-label="Scan report">
+			{#if report.interrupted}
+				<p class="hint" role="status">
+					Reload scan interrupted. These results exclude response headers. Dismiss any page dialogs
+					before trying Reload &amp; scan again.
+				</p>
+			{/if}
 			{#if !report.rows.length}
 				<p class="hint">
 					{report.missed

@@ -77,3 +77,39 @@ export function reloadSignals(tab: { id: number; url: string }, plan: Plan, api 
 		}
 	});
 }
+
+// A page dialog can destroy the entire popup before the reload promise settles.
+// Keep at most one retry hint. Never persist the URL, headers or scan results.
+// Only the tab that started the reload may consume a recent hint.
+const key = "pendingReload";
+const retryWindowMs = 120_000;
+export function takeInterruption(tabId: number) {
+	try {
+		const value = localStorage.getItem(key);
+		if (!value) return false;
+		const [id, until] = value.split("/");
+		const remaining = Number(until) - Date.now();
+		const recent = remaining > 0 && remaining <= retryWindowMs;
+		if (!recent || id === String(tabId)) localStorage.removeItem(key);
+		return recent && id === String(tabId);
+	} catch {
+		return false;
+	}
+}
+
+export function beginReload(tabId: number) {
+	const value = tabId + "/" + (Date.now() + retryWindowMs);
+	try {
+		localStorage.setItem(key, value);
+	} catch {
+		// Storage may be blocked. The scan must still run.
+		return () => {};
+	}
+	return () => {
+		try {
+			if (localStorage.getItem(key) === value) localStorage.removeItem(key);
+		} catch {
+			// A storage failure must never replace a scan result.
+		}
+	};
+}

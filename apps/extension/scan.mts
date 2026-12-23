@@ -1,5 +1,5 @@
 import type { ScanRequest, ScanResult, WorkerReply } from "./messages.mts";
-import { reloadSignals } from "./reload.mts";
+import { reloadSignals, beginReload, takeInterruption } from "./reload.mts";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
 import { popupRows } from "./results.mts";
@@ -96,10 +96,27 @@ export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 		throw Error("Open an HTTP or HTTPS page to scan.");
 	hostChanged(new URL(tab.url).host);
 
+	const interrupted = !deep && !tab.incognito && takeInterruption(tab.id);
+	const finish = deep && !tab.incognito ? beginReload(tab.id) : undefined;
+	try {
+		const report = await inspectTab({ id: tab.id, url: tab.url }, deep, hostChanged, status, start);
+		return { ...report, interrupted };
+	} finally {
+		finish?.();
+	}
+}
+
+async function inspectTab(
+	tab: { id: number; url: string },
+	deep: boolean,
+	hostChanged: Notify,
+	status: Notify,
+	start: number,
+) {
 	let headers;
 	if (deep) {
 		status("Reloading to check response headers…");
-		headers = await reloadSignals({ id: tab.id, url: tab.url }, plan);
+		headers = await reloadSignals(tab, plan);
 	}
 
 	const [frame] = await chrome.scripting

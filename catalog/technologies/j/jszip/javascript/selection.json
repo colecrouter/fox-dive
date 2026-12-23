@@ -1,0 +1,33 @@
+{
+  "include": [
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>._compressWorker",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.closedSource",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.createWorkerFrom",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.file",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.findExtraFieldUnicodeComment",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.findExtraFieldUnicodePath",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.folder",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.generateInternalStream",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.generateWorker",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.getCompressedWorker",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.getContentWorker",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.handleUTF8",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.internalStream",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.n.clone",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.lastIndexOfSignature",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.openedSource",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.parseZIP64ExtraField",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.prepareNextSource",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.processAttributes",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readAndCheckSignature",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readBlockEndOfCentral",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readBlockZip64EndOfCentral",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readBlockZip64EndOfCentralLocator",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readCentralDir",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readCentralPart",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readEndOfCentral",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readExtraFields",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readLocalFiles",
+    "jszip/dist/jszip.min.js#<anonymous>.<anonymous>.readLocalPart"
+  ]
+}

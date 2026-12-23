@@ -1,6 +1,8 @@
 # Phase 7.4 validation priorities
 
-Keep the current fingerprint index pending a narrow JSZip correction. Removing keys that never appeared in the export builds lost two known Zustand detections. Removing just the groups implicated by a standalone dependency cleared two reproducible false positives without losing a measured positive.
+**Follow-up.** The [JSZip investigation](../catalog/technologies/j/jszip/notes.md) found a second collision with pako. The revised selection retains 56 JSZip keys. The [popup recovery check](../tests/smoke.mts) now exercises a local alert and manual retry. The rankings and measurements below describe the original audit at `2443712`. Use that revision to reproduce the original numbers.
+
+The initial recommendation was to keep the index pending a narrow JSZip correction. Removing keys that never appeared in the export builds lost two known Zustand detections. Removing just the groups implicated by a standalone dependency cleared two reproducible false positives without losing a measured positive.
 
 ## What to investigate first
 

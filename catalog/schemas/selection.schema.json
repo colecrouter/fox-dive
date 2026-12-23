@@ -7,7 +7,7 @@
 			"type": "array",
 			"items": {
 				"type": "string",
-				"pattern": "^[^#\\s][^#]*$"
+				"pattern": "^[^#\\s][^#]*(?:#[^#\\s][^#]*)?$"
 			},
 			"minItems": 1,
 			"uniqueItems": true

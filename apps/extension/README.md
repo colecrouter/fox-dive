@@ -11,6 +11,8 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 
 Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards the report. If the browser retains the optional grant, use **Settings → Remove header access** to revoke it. A grant never enables automatic reloads or background monitoring.
 
+If a page dialog closes the popup during a reload, dismiss it and reopen Fox Dive. The new scan runs without response headers. A [short-lived retry hint](../../docs/network-evidence.md) uses the tab ID and expiry in local storage. Only another explicit click can reload the page again.
+
 **Settings** saves only two display choices in the popup’s local storage. **Compact rows** fits more results on screen. **Reduce motion** disables transitions and animations. The system’s reduced-motion preference always takes priority. Neither option changes detection or hides results.
 
 Results share one scrolling area with a heading and count for each populated category. Technologies appear alphabetically under their first catalogue layer, with libraries in a final section of their own. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.

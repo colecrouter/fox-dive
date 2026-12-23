@@ -70,7 +70,7 @@ function research() {
 	return { owners, negative, controls, entries };
 }
 
-// Select modules only after global ownership and function attribution.
+// Select modules or individual functions only after global ownership and function attribution.
 export function selection(config: Selection, id: string) {
 	assert(
 		config && typeof config === "object" && !Array.isArray(config),
@@ -87,9 +87,9 @@ export function selection(config: Selection, id: string) {
 		include === undefined ||
 			(Array.isArray(include) &&
 				include.length &&
-				include.every((s) => typeof s === "string" && s.trim() && !s.includes("#")) &&
+				include.every((s) => typeof s === "string" && /^[^#\s][^#]*(?:#[^#\s][^#]*)?$/.test(s)) &&
 				new Set(include).size === include.length),
-		"Expected distinct module paths",
+		"Expected distinct module paths or qualified functions",
 	);
 	assert(
 		exclude && typeof exclude === "object" && !Array.isArray(exclude),
@@ -125,6 +125,12 @@ export function selection(config: Selection, id: string) {
 		shared.length !== 1 && new Set(shared.map((fn) => fn.split("#")[0])).size <= 1,
 		"Expected shared functions in one module",
 	);
+	// A whole-module entry would silently override a narrower selection.
+	for (const fn of include ?? []) {
+		if (!fn.includes("#")) continue;
+		assert(!include?.includes(fn.split("#")[0]), "Redundant function selection");
+		assert(!Object.hasOwn(exclude, fn), "Conflicting function selection");
+	}
 	const pending = new Set([...(include ?? []), ...Object.keys(exclude)]);
 	const unused = new Set([
 		...recover.map((fn) => "recover " + fn),
@@ -173,7 +179,10 @@ export function selection(config: Selection, id: string) {
 		},
 		reason(fn: string) {
 			const path = fn.split("#")[0];
-			if (include && !include.includes(path)) return "module not selected";
+			if (include && !include.includes(path)) {
+				if (!include.includes(fn)) return "module or function not selected";
+				pending.delete(fn);
+			}
 			pending.delete(path);
 			if (!Object.hasOwn(exclude, fn)) return;
 			assert(typeof exclude[fn] === "string" && exclude[fn].trim(), "Missing exclusion reason");

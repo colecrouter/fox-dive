@@ -75,7 +75,7 @@ test("comments require real nodes and import maps require an exact CDN package m
 	assert.deepEqual(collect('<script type="importmap">{</script>').page, {});
 });
 
-import { reloadSignals } from "../apps/extension/reload.mts";
+import { beginReload, takeInterruption, reloadSignals } from "../apps/extension/reload.mts";
 
 test("reload matches one request, returns only booleans and detaches on success or redirect", async () => {
 	function event() {
@@ -378,4 +378,33 @@ test("CLI reports presence without echoing identifiers or versions", (t) => {
 			[id],
 		);
 	}
+});
+
+test("reload hints are tab-scoped, single-use and expire even after an abrupt close", (t) => {
+	const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+	const dom = new JSDOM("", { url: "https://example.invalid" });
+	t.after(() => {
+		dom.window.close();
+		if (original) Object.defineProperty(globalThis, "localStorage", original);
+		else Reflect.deleteProperty(globalThis, "localStorage");
+	});
+	const storage = dom.window.localStorage;
+	Object.defineProperty(globalThis, "localStorage", { configurable: true, value: storage });
+	const finish = beginReload(1);
+	beginReload(2);
+	finish();
+	assert.equal(takeInterruption(1), false);
+	assert.equal(takeInterruption(2), true);
+	assert.equal(takeInterruption(2), false);
+
+	storage.setItem("pendingReload", "2/" + (Date.now() - 1));
+	assert.equal(takeInterruption(2), false);
+	assert.equal(storage.length, 0);
+	Object.defineProperty(globalThis, "localStorage", {
+		get() {
+			throw Error("blocked");
+		},
+	});
+	beginReload(3)();
+	assert.equal(takeInterruption(3), false);
 });

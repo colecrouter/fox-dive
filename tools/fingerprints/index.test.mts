@@ -85,7 +85,7 @@ test("source selections reject unknown modules and require exclusion reasons", (
 		{ include: ["pkg/a.js"], exclude: { "pkg/a.js#f": "shared helper" } },
 		"pkg",
 	);
-	assert.equal(filter.reason("pkg/b.js#f"), "module not selected");
+	assert.equal(filter.reason("pkg/b.js#f"), "module or function not selected");
 	assert.equal(filter.reason("pkg/a.js#g"), undefined);
 	assert.throws(() => filter.finish(), /unknown selections/);
 	assert.equal(filter.reason("pkg/a.js#f"), "shared helper");
@@ -138,4 +138,22 @@ test("CommonJS boundary requires a verified export for this exact source", () =>
 	assert(policy.resolve([{ ...gap, exportOf: fn + "2" }]).reason);
 	assert.deepEqual(policy.resolve([{ ...gap, exportOf: fn }]), { fn: fn + " [module.exports]" });
 	policy.finish();
+});
+
+test("prebundled distributions can select exact functions without admitting dependencies", () => {
+	const fn = "pkg/dist.js#reader";
+	const policy = selection({ include: [fn, "pkg/core.js"] }, "pkg");
+	assert.equal(policy.reason("pkg/dist.js#shim"), "module or function not selected");
+	assert.equal(policy.reason("pkg/core.js#helper"), undefined);
+	assert.throws(() => policy.finish(), /unknown selections/);
+	assert.equal(policy.reason(fn), undefined);
+	policy.finish();
+	assert.throws(() => selection({ include: [fn, "pkg/dist.js"] }, "pkg"), /Redundant/);
+	assert.throws(
+		() => selection({ include: [fn], exclude: { [fn]: "collision" } }, "pkg"),
+		/Conflicting/,
+	);
+	for (const name of ["pkg#", "#f", "pkg#a#b"]) {
+		assert.throws(() => selection({ include: [name] }, "pkg"), /module paths/);
+	}
 });
