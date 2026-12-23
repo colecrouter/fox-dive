@@ -36,6 +36,14 @@ vp run fingerprints diff dist/repacked
 
 `inspect` reports manifest data and group sizes and digests. `explain` looks up the supplied key across indexes. `generate` packs the reviewed catalog data offline. `verify` checks package identity and lock values for training dependencies and compares all four resulting files with the committed assets byte for byte. `diff` compares the working catalog to another directory, printing changed file digests and per-record addition and removal counts. Its direction is working catalog to comparison directory. Differences are informational. Verification returns a failure status on drift.
 
+## Versions and ownership
+
+Keep one technology ID across releases. In `references.json`, use `current` for additional entry points from the current installation and `references` for extra paths or version aliases in the inputs installation. For example, [React](../catalog/technologies/r/react/javascript/references.json) uses the `react17` alias alongside `react`. The [lock](../catalog/technologies/r/react/javascript/references.lock) resolves each input to a release. A version listed under `hundred/older` is an evaluation input and does not automatically contribute fingerprints.
+
+For an update, compare a usage pattern that previously failed with one that already worked. Look for changes across the entire candidate set. The trainer combines keys for one package across releases. The lock records direct inputs at the entry level, so document specific release observations in `notes.md` when attribution matters. See the [reference review checklist](../CONTRIBUTING.md#4-review-reference-fingerprints-when-applicable).
+
+**An empty `explain` result does not prove uniqueness.** For example, the Angular and Svelte candidate sets both contained `52946eccc7e01e0ef02d12fc` in the December 2026 audit. Neither approved set contained it. Full training rebuilds ownership from the reference inputs, including functions that do not ship. The current `verify` command checks snapshot consistency only. Retain the extraction recipes and comparison inputs when trimming a reviewed selection.
+
 ## Starting a reference entry
 
 Build the current production WASM before changing the catalog. Add the pinned npm package with npm install --prefix tools/fingerprints/training/current --save-exact --ignore-scripts --legacy-peer-deps package@version, substituting an actual package and release. Run `vp run fingerprint:new id package export "Display name"` with a new ID and a named export. Multiple exports use a comma-separated argument such as `of,from,Observable`. The scaffolder writes the manifest, generated lock and an empty fingerprint group. For an existing technology, add the reference files alongside its other evidence and set its package field.

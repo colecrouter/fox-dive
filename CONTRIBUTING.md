@@ -1,34 +1,36 @@
 # Contributing to Fox Dive
 
-The [build instructions](README.md#build) cover prerequisites. For page rules only, Node 26.8 or newer and `vp install --frozen-lockfile` at the root suffice. See the [architecture](docs/architecture.md) for ownership and the [catalog reference](catalog/README.md) for file formats.
-
-## Catalog changes
-
-- [ ] Identify the technology, [layers and functions](catalog/README.md#layers-functions-and-evidence) and scope of the claim. Review scaffold defaults for the actual deployment modes. Record public sources, versions, known lookalikes and limitations in the entry's notes.md. Check rights before adding artwork or copied data.
-- [ ] Choose an existing evidence source. For a hostname-based starting point, `vp run detector:new example-widget "Example Widget" cdn.example.org` creates an entry without overwriting one. Its synthetic examples demonstrate wiring only. A standalone draft directory named after its ID can also be tested outside the repository.
-- [ ] Supply at least two distinct usage patterns and a plausible negative control in fixtures.json for page evidence. Include a near neighbor or version variation where relevant. For JavaScript, use the [structural tests](docs/structural.md) or [reference workflow](docs/fingerprints.md). For references, edit `references.json`, regenerate provenance with `vp run fingerprints lock` and review the candidate `fingerprints.txt` diff, including affected families and shared runtimes.
-- [ ] Run `vp run catalog example-widget` or `vp run catalog /tmp/example-widget` for a draft. Run the command a second time with a local HTML path appended to explain page findings on that input. This mode skips the fixture suite. Drafts replace the same ID in memory. No live globals, request history or JavaScript evaluation are supplied. Check the reported level and secondary findings.
-- [ ] Run `vp run validate` for the installed catalog and `vp run verify` for production integration. Report what was tested, missed, inaccessible or left unevaluated. Preserve the benchmark thresholds and disclose any proposed changes separately.
+Follow the [build instructions](README.md#build) for workspace setup. If you are changing a technology definition using existing evidence, start with the [catalog checklist](#catalog-changes). Page-only inspection needs Node 26.8 or newer and `vp install --frozen-lockfile` at the root. Only reference extraction and bundle evaluations need the separate training dependencies.
 
 ## Engineering changes
 
 New evidence operators affect the source schema, compiler, collector or parser, and tests. Include an example and a control, document acquisition limits, and check both the extension and offline behavior. Keep expensive work conditional on declared checks. Use `vp run format` for production JS and Rust. A changed catalog Rust module also accepts `rustfmt --edition 2021 path/to/structural.rs`. Include reproduction steps and test results for bug fixes and application changes.
 
-## Who verifies what?
+Use the [architecture guide](docs/architecture.md) to locate the affected components. Test a new evidence primitive separately before relying on it in a detector. Run `vp run verify` from the root before submitting. Explain any changes to permissions, runtime cost, privacy or benchmark thresholds separately.
 
-| Owner | Observable result |
-| --- | --- |
-| Contributor | Source links, rationale, behavior on examples, uncovered cases and changes to permissions or cost |
-| Local catalog tooling | Source format, relationships, page fixture presence and matches, reference snapshot consistency |
-| CI | [Verification workflow](.github/workflows/verify.yml) runs lint, formatting checks, Rust tests, validation, builds, engine tests and browser smoke tests |
-| Independent evaluator | Unseen examples and near neighbors collected without reading the author's rules or fixtures. Record the revision and corpus before scoring |
-| Reviewer | Evidence specificity, meaningful example diversity, false positives, attribution, confidence, licensing, privacy and benchmark interpretation |
+Changes to fingerprint normalization need a comparison between the trainer and the shipping parser. Re-extract the same inputs, inspect changes to ownership and shared code, and explain any gained or lost detections. Repacking existing keys cannot test a parser change.
 
-A passing fixture suite establishes behavior on those inputs only. CI does not certify accuracy, benchmark budgets or independent coverage. [Evaluation](docs/evaluation.md) distinguishes those responsibilities. Catalog Rust modules execute as part of the analyzer and require code review.
+## Catalog changes
 
-## Choosing evidence
+Use the [catalog reference](catalog/README.md) for file formats. Replace `ID` with the technology ID in the commands below.
 
-These priorities are heuristics. Cost depends on the collector, page size and checks already enabled. The [profiles](docs/research/profiles.md) describe where to start by technology.
+### 1. Define the claim and check the source
+
+- [ ] Read the [research profile](docs/research/profiles.md). Record sources, observed versions, distribution variants, lookalikes and limits in the entry’s `notes.md`. Explain why you rejected tempting weak signals.
+- [ ] Choose [layers and functions](catalog/README.md#layers-functions-and-evidence) that help someone find the technology. Check whether a component can identify the [parent product](catalog/README.md#product-names-and-component-evidence). Keep independently useful matches visible.
+- [ ] Check the origin and rights for every contributed snippet, fixture, icon or copied dataset before adding it to the repository.
+
+**Proprietary products are eligible for detection.** For example, an independently written Shopify rule can use public markup or a distinctive resource path and a synthetic fixture. No copy of Shopify’s implementation is needed.
+
+For third-party material, provide a stable source link, exact release or revision, file path where available, license or permission, and any modifications. Preserve applicable copyright, license and notice text with the contribution. Identify independently authored examples as such. If permission to redistribute is unclear, leave the material out and submit the detection rule with original fixtures where possible. Refer custom terms, copyleft obligations and proposed exceptions to maintainers for review before inclusion. Review notices for the repository and each shipped artifact separately.
+
+### 2. Establish a baseline
+
+- [ ] For an existing entry, run `vp run evaluate ID --freeze /tmp/ID-before.json` before editing. Use a fresh path outside the entry. Record the starting revision, time and counts. Include `--render` throughout for existing trusted browser cases. If there are no evaluation cases, record that gap.
+- [ ] For a new entry, choose an existing evidence source. For example, `vp run detector:new example-widget "Example Widget" cdn.example.org` scaffolds a host-based rule. Review its defaults and replace synthetic starter examples. For a new reference package, [build the current WASM first](docs/fingerprints.md#starting-a-reference-entry).
+- [ ] For parallel work, use a draft directory named after the ID and run `vp run evaluate ID --draft path/to/ID`. Drafts replace page rules in memory. Rust modules and reference fingerprints require a build.
+
+### 3. Choose and implement evidence
 
 | Priority | Evidence | Typical noise risk | Expected incremental work |
 | --- | --- | --- | --- |
@@ -40,12 +42,32 @@ These priorities are heuristics. Cost depends on the collector, page size and ch
 
 Prefer the strongest available source for the profile. Generic utilities, copied snippets and unused imports can mislead. Multiple views of one asset provide correlated evidence. Behavioral probing and active HTTP interception are outside this workflow. See [focused evaluation](docs/evaluation.md) for measured results and limits.
 
-For batch work, evaluate an unpublished entry with `vp run evaluate ID --draft path/to/ID`. This mode substitutes just the page rules in memory. It cannot compile a draft Rust module or train an unpublished reference library. Include alternative rendered usage and passive requests when relevant. Compare the same input set before and after changes. Adding more easy examples can inflate the overall percentage.
+- [ ] Prefer the cheapest reliable combination. For page rules, supply at least two distinct usage patterns and a plausible negative control in `fixtures.json`. For research trials, aim for three distinct positives and three controls where available. Include an alternate release or distribution and explain coverage gaps.
+- [ ] Include rendered usage and observed resource cases where relevant. For [runtime differences](docs/evaluation.md#investigating-runtime-evidence), compare initialization with a core-only control, a wrapper and another release. Check whether shared dependencies produce the same signal.
+- [ ] For JavaScript, follow the [structural tests](docs/structural.md) or the reference steps below. Catalog Rust modules execute inside the analyzer and require code review.
 
-### Comparing a detector change
+### 4. Review reference fingerprints when applicable
 
-[Development comparisons](docs/evaluation.md#comparing-development-cases) keep the original positives and controls fixed. Capture them with `--freeze PATH` and use `--compare PATH` on each iteration. Include `--render` throughout for existing trusted browser scenarios. Check the matrix for evidence shared with controls. Reviewers can reproduce the comparison from the starting revision and inspect new failures separately. CI validates recipe formats and exercises the browser harness. Running the full optional application scenarios remains a local research check.
+- [ ] Record the exact version that supplied each reference. A version describes provenance. Matching a function from jQuery 3.7.1 does not establish that a site runs 3.7.1. Record other releases tested and their outcomes separately.
+- [ ] When adding a release, identify the coverage gap it fills. Keep earlier references that provide distinct coverage. Use the [reference workflow](docs/fingerprints.md#versions-and-ownership) for alternate inputs. Preserve each source attribution even when the same key appears in several releases.
+- [ ] Review `references.json`, refresh changed dependencies or aliases with `vp run fingerprints lock`, and inspect the lock diff. [Retrain](docs/fingerprints.md#retrain-the-full-index) after input or export changes. Review the full candidate diff for displaced matches, shared runtimes and family attribution.
+- [ ] Explain which usage paths the selection covers. Test a different export, a small tree-shaken bundle and a near neighbor where possible. A key missing from the shipped index may already have conflicting owners. A key unseen in one test corpus may still matter to another API.
+- [ ] Promote only reviewed text and regenerate the snapshots from that selection. Rebuild before evaluating the changed index.
 
-For SDKs and frameworks, [runtime differences](docs/evaluation.md#investigating-runtime-evidence) can expose versioned registries and shared dependencies. Compare initialization with a core-only control, a wrapper and an alternative version. Keep private-field limitations and the exact scope of the product claim in the technology notes.
+### 5. Compare and submit
 
-For [product naming](catalog/README.md#product-names-and-component-evidence), check what a component alone can establish. Compare a core-only bundle, a wrapper and a neighboring product. Preserve evidence for independently useful libraries. The [product audit](labs/workflow/products/README.md) covers grouping and shared code.
+- [ ] Run `vp run catalog ID` or `vp run catalog /tmp/ID` for a draft. Append an HTML path in a separate run to explain page findings. HTML inspection skips the fixture suite and cannot observe live globals, request history or executed scripts.
+- [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/evaluation/index.mjs ID --json` for individual reasons.
+- [ ] Run `vp run validate` for the installed catalog and `vp run verify` for production integration. In parallel trials the coordinator runs full checks after merging. Report results, unsupported cases and remaining risks. Keep holdout inputs, labels and scoring thresholds separate from authoring.
+
+## Who verifies what?
+
+| Owner | Observable result |
+| --- | --- |
+| Contributor | Source links, rationale, behavior on examples, uncovered cases and changes to permissions or cost |
+| Local catalog tooling | Source format, relationships, page fixture presence and matches, reference snapshot consistency |
+| CI | [Verification workflow](.github/workflows/verify.yml) runs lint, formatting checks, Rust tests, validation, builds, engine tests and browser smoke tests |
+| Independent evaluator | Unseen examples and near neighbors collected without reading the author's rules or fixtures. Record the revision and corpus before scoring |
+| Reviewer | Evidence specificity, meaningful example diversity, false positives, attribution, confidence, licensing, privacy and benchmark interpretation |
+
+A passing fixture suite establishes behavior on those inputs only. CI does not certify accuracy, benchmark budgets or independent coverage. [Evaluation](docs/evaluation.md) distinguishes those responsibilities.
