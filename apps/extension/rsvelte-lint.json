@@ -1,1 +1,7 @@
-{ "rules": { "svelte/valid-compile": "error" } }
+{
+	"rules": {
+		"svelte/valid-compile": "error",
+		"svelte/require-each-key": "error",
+		"svelte/no-navigation-without-resolve": "off"
+	}
+}

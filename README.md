@@ -88,7 +88,7 @@ Use `vp run typecheck` to generate catalogue inputs and run TSRS without emittin
 
 Run `vp run dev` from the repository root for [extension development](apps/extension/README.md#development). Load `dist/extension-dev` unpacked and keep the command running for hot updates. Use `vp run build` for the release folders and ZIPs.
 
-The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. Use `vp run lint` to run rsvelte’s `svelte/valid-compile` rule, which treats compiler diagnostics as errors. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
+The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. The [popup lint configuration](apps/extension/rsvelte-lint.json) explicitly requires keyed each blocks and treats compiler diagnostics as errors so the CLI and editor agree. The popup links to external websites and has no SvelteKit router, so the SvelteKit navigation rule is disabled. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
 
 New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. The isolated fingerprint trainer has its own strict project. After [installing training dependencies](docs/fingerprints.md#retrain-the-full-index), run `vp exec tsrs --noEmit -p tools/fingerprints/training`. CI checks it separately so ordinary builds need no reference packages.
 

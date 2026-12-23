@@ -85,10 +85,10 @@
 		<summary {@attach (node) => icon(node, row)}>
 			{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
 		</summary>
-		{#each row.finding.why as reason}
+		{#each row.finding.why as reason, i (i)}
 			<p>{reason}</p>
 		{/each}
-		{#each row.finding.files as index}
+		{#each row.finding.files as index (index)}
 			<div class="source">#{index + 1} {scripts[index].label}</div>
 		{/each}
 		{#if row.info?.website}
@@ -193,14 +193,14 @@
 				</p>
 			{/if}
 			<div id="results" role="region" aria-label="Detected technologies">
-				{#each popupSections(report.rows) as section, index}
+				{#each popupSections(report.rows) as section, index (section.id)}
 					<section
 						class="category"
 						aria-labelledby={"heading-" + section.id}
 						style:--order={Math.min(index, 4)}
 					>
 						<h2 id={"heading-" + section.id}>{section.label}<span>{section.rows.length}</span></h2>
-						{#each section.rows as row}
+						{#each section.rows as row (row.finding.id)}
 							{@render technology(row, report.scripts)}
 						{/each}
 					</section>
@@ -212,7 +212,7 @@
 						Implementation details ({report.observations.length})
 					</summary>
 					<div id="observations">
-						{#each report.observations as row}
+						{#each report.observations as row (row.finding.id)}
 							{@render technology(row, report.scripts)}
 						{/each}
 					</div>
@@ -237,7 +237,7 @@
 					)}
 				</strong>
 				<div id="files">
-					{#each report.scripts as script, i}
+					{#each report.scripts as script, i (i)}
 						<div class="file">
 							<span>#{i + 1} {script.label}</span>
 							<span class={{ error: !!script.error }}>{script.error || bytes(script.bytes)}</span>
