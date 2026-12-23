@@ -51,7 +51,7 @@ Keep the readable selections and the broader evidence separately. A source-only 
 
 ## Expanded validation
 
-Run `node labs/fingerprint-inventory/verify.mts` after the setup above. It tests offline selection, checks fresh collection byte for byte and compares the frozen selections with the built extension. Add `--keys` for per-key diagnostics. The optional `--require-parity` rejects any lost shipping match on a positive. The current experiment fails this migration criterion. Unexpected trial hits on controls always fail validation.
+Run `node labs/fingerprint-inventory/verify.mts` after the setup above. It tests offline selection, checks fresh collection byte for byte and compares the frozen selections with the built extension. Add `--keys` for per-key diagnostics. The optional `--require-parity` rejects any lost shipping match on a positive. This check now applies to the module selection. The original two-function result is reported separately. Unexpected trial hits on controls always fail validation.
 
 The fourth inventory adds Redux Toolkit 2.16.0 (409 observations, 7,735 bytes). Four selected variants also occur in Toolkit. All map to its Redux dependency. Reclassifying them as Toolkit functions would incorrectly suppress those votes.
 
@@ -68,4 +68,36 @@ All four trial matches were also shipping matches. The two middle rows retain sh
 
 All 94 shipping Redux keys occurred in successful matches and none appeared in controls. Removing one key at a time changed at least one detection for only four keys. Keeping just those four preserved 12 of 39 matches. Individual removal cannot establish which sets can be removed together.
 
-Keep production unchanged. The next experiment should let contributors review a pinned module or export and its derived function inventory together, with source-level exclusions, alternate releases and transformed builds. Require comparison of the complete proposed set and fresh independent cases before migration. The lab does not replace full training or automate license review.
+## Module-level selection
+
+The [selection](modules/selection.json) names the published ESM files in Redux 5.0.1 and 4.2.1. The separate [lock](modules/package-lock.json) pins both archives and transitive dependencies. No validation cases supply keys. The module collector uses whole-package imports only, reads the selected files as text and discards the temporary install. The compressed inventory retains generated offsets, path attribution, module digests, function names, lines and rejection reasons. It adds 3,277 bytes to the repository.
+
+From the root, after the setup above, run the following commands as needed.
+
+```sh
+# Offline summary and one function's variants
+node labs/fingerprint-inventory/module-plan.mts
+node labs/fingerprint-inventory/module-plan.mts createStore.dispatch
+
+# Inspect a rejected key, then retrieve readable source from both locked releases
+node labs/fingerprint-inventory/module-plan.mts 6598299cc819994783d97fa9
+node labs/fingerprint-inventory/module-collect.mts --source createStore.dispatch
+
+# Regenerate after changing module inputs, then require clean replay and parity
+node labs/fingerprint-inventory/module-collect.mts
+node labs/fingerprint-inventory/verify.mts --require-parity
+```
+
+Source inspection requires the npm archives or a populated cache. It checks regenerated observations against the committed bytes before printing source. An exclusion such as `"exclude": { "createStore.dispatch": "Reason for review" }` removes all votes assigned to that exact name without recollection. It does not remove a containing function or every function that calls it. Unknown names and empty reasons fail.
+
+The collector maps esbuild and SWC output back to the smallest enclosing function in the selected file. SWC can inline code from another function. Where the mapped span crosses function boundaries, the collector accepts a function only when both generated boundaries map exactly to its source boundaries in that same file. Before that adjustment, all three SWC combineReducers imports missed. Those failures informed development and cannot serve as blind evidence.
+
+| Selection | Hits on 60 mapped positives | Hits on 12 controls |
+| --- | ---: | ---: |
+| Two reviewed functions | 4 | 0 |
+| Two reviewed modules | 39 | 0 |
+| Shipping catalogue | 39 | 0 |
+
+The module plan retains 92 of 94 shipping keys, all from the existing set, in 18 function groups. It rejects 20 other keys outside the selected modules and two shipping keys with ambiguous or missing function attribution. The two omissions changed no result in this matrix. Nine compose builds together give one vote. The 1,214-byte grouped record costs 68 bytes more than a 94-key record in the original layout.
+
+**Limits.** All 21 shipping misses remain. Names are a heuristic across versions. Renames can split votes and anonymous siblings can share a group. Ownership checks cover the lab inventories, not the whole training corpus. The package name, base-vote rule and single-package encoding remain Redux-specific. Keep production unchanged pending independent cases and a second package with multiple source modules. The lab does not automate license review.

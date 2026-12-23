@@ -12,6 +12,9 @@ import { scanner } from "./scan.mts";
 const require = createRequire(resolve("tools/fingerprints/training/package.json"));
 const { minify } = require("@swc/core");
 const { decodedMappings, TraceMap, originalPositionFor } = require("@jridgewell/trace-mapping");
+import { loadModules, modulePlan } from "./module-plan.mts";
+const moduleVotes = modulePlan(loadModules()).votes;
+const scanModules = await scanner(pack(moduleVotes));
 const inventories = ids.map((id) => load(id));
 const trial = await scanner(pack(plan(inventories)));
 const redux = inventories.find((x) => x.id === "redux")!;
@@ -65,7 +68,7 @@ const seen = new Set<string>(),
   decisive = new Set<string>(),
   controls = new Set<string>();
 console.log(
-  "Columns: readable, minified, SWC. Each shows mapped Redux (+/-), shipping hit (Y/N), trial votes.",
+  "Columns: readable, minified, SWC. Each shows mapped Redux (+/-), shipping hit (Y/N), snippet/module votes.",
 );
 try {
   for (const f of ["package.json", "package-lock.json"])
@@ -78,6 +81,7 @@ try {
   const ref = await es(dir, code("redux", "*"), false);
   const transformed = await minify(ref.js, { compress: true, mangle: true, ecma: 2022 });
   for (const h of hashes(transformed.code)) fullKeys.add(h);
+  const composeChunks: string[] = [];
   for (const [pkg, name] of cases) {
     const input = code(pkg, name);
     const readable = await es(dir, input, false, true);
@@ -123,16 +127,23 @@ try {
       const esOnly = passes(esKeys),
         withSwc = passes(fullKeys);
       const result = trial([js]);
-      rows.push({ pkg, name, build, present, old, passes, esOnly, withSwc, ...result });
-      scores.push((present ? "+" : "-") + (old ? "Y" : "N") + result.votes);
+      if (name === "compose") composeChunks.push(js);
+      const modules = scanModules([js]);
+      rows.push({ modules, pkg, name, build, present, old, passes, esOnly, withSwc, ...result });
+      scores.push((present ? "+" : "-") + (old ? "Y" : "N") + result.votes + "/" + modules.votes);
     }
     console.log(pkg, name, scores.join(" "));
   }
+  assert.equal(composeChunks.length, 9);
+  assert.deepEqual(scanModules(composeChunks), { legacy: true, votes: 1, matched: false });
+  console.log("Nine compose builds give one module vote");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
 console.log({
   catalog: catalog.size,
+  selectedKeys: moduleVotes.size,
+  selectedOutsideCatalog: [...moduleVotes.keys()].filter((h) => !catalog.has(h)).length,
   seen: seen.size,
   inMatches: contributing.size,
   individuallyDecisive: decisive.size,
@@ -157,8 +168,10 @@ for (const present of [true, false]) {
     esOnly: group.filter((r) => r.esOnly).length,
     withSwc: group.filter((r) => r.withSwc).length,
     trial: group.filter((r) => r.matched).length,
-    lost: group.filter((r) => r.old && !r.matched).length,
-    gained: group.filter((r) => !r.old && r.matched).length,
+    modules: group.filter((r) => r.modules.matched).length,
+    moduleVotesOnControls: group.filter((r) => !r.present && r.modules.votes).length,
+    lost: group.filter((r) => r.old && !r.modules.matched).length,
+    gained: group.filter((r) => !r.old && r.modules.matched).length,
   });
 }
 console.log(
@@ -166,12 +179,12 @@ console.log(
   rows.filter((r) => r.old && !r.withSwc).map((r) => [r.pkg, r.name, r.build]),
 );
 assert(
-  rows.every((r) => r.present || !r.matched),
+  rows.every((r) => r.present || (!r.matched && !r.modules.matched)),
   "Unexpected control activation",
 );
 if (process.argv.includes("--require-parity")) {
   assert(
-    rows.every((r) => !r.present || !r.old || r.matched),
-    "Trial loses shipping detections",
+    rows.every((r) => !r.present || !r.old || r.modules.matched),
+    "Module selection loses shipping detections",
   );
 }
