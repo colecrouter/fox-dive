@@ -144,6 +144,36 @@ try {
 	const signals = await delivery.evaluate((p) => collect(p), plan);
 	assert(signals.page.sentryEnvelope && signals.page.sentryLoader);
 	assert.doesNotMatch(JSON.stringify(signals), /ingest\.us|sentry_key/);
+
+	// All requests are fulfilled locally. Remove the script to isolate timing evidence.
+	const sdk = await delivery.addScriptTag({
+		url: "https://d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.min.js",
+	});
+	await sdk.evaluate((el) => el.parentNode?.removeChild(el));
+	await delivery.evaluate(async () => {
+		const response = await fetch("https://sessions.bugsnag.com/?private_session=hidden", {
+			method: "POST",
+			body: "test",
+		});
+		await response.text();
+		await new Promise<void>((resolve, reject) => {
+			const xhr = new XMLHttpRequest();
+			xhr.open("POST", "https://notify.bugsnag.com/");
+			xhr.onload = () => resolve();
+			xhr.onerror = () => reject(new Error("Mock notification failed"));
+			xhr.send("test");
+		});
+	});
+	await delivery.waitForFunction(() =>
+		["notify", "sessions"].every((host) =>
+			performance
+				.getEntriesByType("resource")
+				.some((e) => e.name.startsWith("https://" + host + ".bugsnag.com/")),
+		),
+	);
+	const bugsnag = await delivery.evaluate((p) => collect(p), plan);
+	assert(bugsnag.page.bugsnagCdn && bugsnag.page.bugsnagNotify && bugsnag.page.bugsnagSessions);
+	assert.doesNotMatch(JSON.stringify(bugsnag), /bugsnag\.com|private_session/);
 	await delivery.close();
 	const page = await browser.newPage();
 	await page.goto(new URL("../dist/playground/index.html", import.meta.url).href);

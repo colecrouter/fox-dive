@@ -205,10 +205,13 @@ function indexCheck(
 		assert(
 			!(path && prefix) && (!path || path.startsWith("/")) && (!prefix || prefix.startsWith("/")),
 		);
-		// Only fixed tokens are allowed. A token starts a path segment and
+		// Only fixed tokens are allowed. Each path segment may contain one token that
 		// consumes a single value, leaving the rest of the path literal.
 		for (const segment of (path ?? prefix ?? "").split("/")) {
-			assert(/^(?:\{(?:digits|version|hex32)\})?[^{}]*$/.test(segment), id + " invalid path token");
+			assert(
+				/^[^{}]*(?:\{(?:digits|version|hex32)\}[^{}]*)?$/.test(segment),
+				id + " invalid path token",
+			);
 		}
 		for (const host of hosts) {
 			const numbered = tag === "request" && /^[a-z-]*\{digits\}\./.test(host);

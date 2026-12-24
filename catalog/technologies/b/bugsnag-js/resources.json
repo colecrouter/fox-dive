@@ -1,0 +1,76 @@
+[
+  {
+    "key": "bugsnagCdn",
+    "hosts": [
+      "d2wy8f7a9ursnm.cloudfront.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v{digits}/bugsnag.min.js",
+    "specificity": "distinctive",
+    "reason": "A versioned Bugsnag CDN script was referenced or observed."
+  },
+  {
+    "key": "bugsnagCdnDebug",
+    "hosts": [
+      "d2wy8f7a9ursnm.cloudfront.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v{digits}/bugsnag.js",
+    "specificity": "distinctive",
+    "reason": "A versioned Bugsnag CDN script was referenced or observed."
+  },
+  {
+    "key": "bugsnagCdnPinned",
+    "hosts": [
+      "d2wy8f7a9ursnm.cloudfront.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v{version}/bugsnag.min.js",
+    "specificity": "distinctive",
+    "reason": "A versioned Bugsnag CDN script was referenced or observed."
+  },
+  {
+    "key": "bugsnagCdnPinnedDebug",
+    "hosts": [
+      "d2wy8f7a9ursnm.cloudfront.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v{version}/bugsnag.js",
+    "specificity": "distinctive",
+    "reason": "A versioned Bugsnag CDN script was referenced or observed."
+  },
+  {
+    "key": "bugsnagNotify",
+    "hosts": [
+      "notify.bugsnag.com"
+    ],
+    "tag": "request",
+    "initiator": [
+      "xmlhttprequest",
+      "fetch",
+      "beacon"
+    ],
+    "path": "/",
+    "specificity": "distinctive",
+    "reason": "The browser observed a request to the hosted Bugsnag notify endpoint."
+  },
+  {
+    "key": "bugsnagSessions",
+    "hosts": [
+      "sessions.bugsnag.com"
+    ],
+    "tag": "request",
+    "initiator": [
+      "xmlhttprequest",
+      "fetch",
+      "beacon"
+    ],
+    "path": "/",
+    "specificity": "distinctive",
+    "reason": "The browser observed a request to the hosted Bugsnag sessions endpoint."
+  }
+]

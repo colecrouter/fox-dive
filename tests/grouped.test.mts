@@ -123,8 +123,8 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
-test("Bugsnag runtime retains notifier votes without claiming stack utilities", () => {
-	// Representative keys from the disclosed Airbrake and stacktrace-js
+test("Bugsnag runtime retains notifier votes without claiming shared helpers", () => {
+	// Representative keys from stack utilities, serialization and Raven.js
 	// bundles. A shared helper must contribute nothing, even across chunks.
 	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
 		const find = lookup(read(path));
@@ -136,6 +136,12 @@ test("Bugsnag runtime retains notifier votes without claiming stack utilities", 
 			"77849672eda57fc33e6ffd96", // parseV8OrIE
 			"86b3c70b1da37b3fbf0741dc", // StackGenerator backtrace
 			"c3a223fa577276d07ac8c23a", // anonymous generator wrapper
+			"bd77dadabcb592dc726ba950", // prepareObjForSerialization
+			"fb069c48152a438f4ec2d04a", // isDescendent
+			"6cc73d0cc219880654429954", // safeJsonStringify
+			"60bbcb3993200b345ada33cd", // visit
+			"c477c3b3c1ea901fad3bc231", // shouldRedact
+			"a3b26413474e708ab7d6ff16", // Raven.js isError
 		])
 			assert.equal(runtime(key), undefined, key);
 

@@ -47,3 +47,34 @@ A clean install with lifecycle scripts disabled and esbuild 0.25.5 reproduced th
 | SHA256SUMS (samples, labels, recipes and retained input metadata) | `838cb3f2bdae4ad5972dec970cf18630298004117abdbf2a6d4c1db633163a5c` |
 | Labels | `cb28cd55c567d7204e2dad0036a9f719a44f2781ded9983b9100be07551dd987` |
 | Predictions | `9068104e5af4accfc11e1c0d7300ef081bd2fac2481b4acffb6a0390b7b1f1d4` |
+
+## Hosted delivery and shared helpers
+
+Started 2026-12-24 01:43 UTC. The evaluator had no resource cases at entry.
+The [CDN guide](https://docs.bugsnag.com/platforms/javascript/cdn-guide/) and
+[version pinning FAQ](https://docs.bugsnag.com/platforms/javascript/faq/)
+describe major and pinned SDK paths. Require the exact distribution host and
+filename. A filename alone, documentation link or source map is ambiguous.
+Check script declarations and timing entries under the same key.
+
+The [hosted services](https://docs.bugsnag.com/security/responsible-disclosure/)
+include notify and sessions. The 7.17.0 and 9.1.0 browser builds use XHR to
+the root paths. Accept observed XHR, fetch and beacon traffic there. Ignore
+query data, other paths and image loads. Timing cannot establish successful
+delivery or identify the wrapper. Custom proxies and missing timing entries
+can hide traffic. No SDK initialization or live reporting is required.
+
+The frozen development set went from 0/8 to 8/8 positives in one detector
+iteration. All eight misses were missing rules. All eleven controls stayed
+clear. Each positive produced the expected Probable result without secondary
+hits. The browser smoke test intercepts all traffic locally and exercises
+a removed script, XHR and fetch. These examples do not measure live recall.
+
+Excluded the five serializer groups and the Raven error helper above.
+The packed runtime dropped from 419 keys in 147 groups to 406 in 141.
+Replaying the disclosed set retained 9/9 positives plus the overlapping
+distribution. False positives fell from 1/12 to 0/12. Combined control
+votes fell from six to zero. This is regression evidence after disclosure.
+The 9.1.0 wrapper still matched 129 groups while the 5.1.0 distribution
+matched only 12. A high count on a complete build does not establish which
+groups are dispensable across versions and transformations.

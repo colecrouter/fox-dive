@@ -1,0 +1,110 @@
+[
+  {
+    "pattern": "script d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.min.js",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "xmlhttprequest notify.bugsnag.com/",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://notify.bugsnag.com/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch sessions.bugsnag.com/?cache=1",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sessions.bugsnag.com/?cache=1",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "beacon notify.bugsnag.com/",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://notify.bugsnag.com/",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "pattern": "img sessions.bugsnag.com/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sessions.bugsnag.com/",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch notify.bugsnag.com.invalid/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://notify.bugsnag.com.invalid/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch sessions.bugsnag.com/docs",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sessions.bugsnag.com/docs",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.js",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch example.org/?host=notify.bugsnag.com",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/?host=notify.bugsnag.com",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

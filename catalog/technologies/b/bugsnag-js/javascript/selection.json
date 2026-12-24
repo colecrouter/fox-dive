@@ -3,8 +3,8 @@
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>": "Shared with the standalone stack-generator build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.<anonymous>": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
-    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.StackFrame$$fromString": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.StackFrame": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.StackFrame$$fromString": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.setEvalOrigin": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.toString": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.StackGenerator$$backtrace": "Shared with the standalone stack-generator build. Not specific to Bugsnag.",
@@ -19,6 +19,12 @@
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera11.<anonymous>": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera9": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
     "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseV8OrIE": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
-    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseV8OrIE.<anonymous>": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag."
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseV8OrIE.<anonymous>": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>._$safeJsonStringify_6": "Shared with the standalone safe JSON serializer.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.__isError_8": "Shared error check in Raven.js.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.isDescendent": "Shared with the standalone safe JSON serializer.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.prepareObjForSerialization": "Shared with the standalone safe JSON serializer.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.prepareObjForSerialization.visit": "Shared with the standalone safe JSON serializer.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.shouldRedact": "Shared with the standalone safe JSON serializer."
   }
 }

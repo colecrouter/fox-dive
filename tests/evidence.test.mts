@@ -308,10 +308,12 @@ test("numbered request hosts and paths require exact label and segment boundarie
 
 test("a versioned or keyed script can be declared and observed under one signal", () => {
 	for (const [pattern, path] of [
+		["/v{digits}/app.js", "/v7/app.js"],
+		["/v{version}/app.js", "/v7.1.0/app.js"],
 		["/{version}/bundle.", "/1.2.3/bundle.min.js"],
 		["/{hex32}.min.js", "/" + "a".repeat(32) + ".min.js"],
 	]) {
-		const filter = pattern.includes("version") ? { prefix: pattern } : { path: pattern };
+		const filter = pattern.endsWith(".") ? { prefix: pattern } : { path: pattern };
 		const { plan } = compile([
 			{
 				id: "demo",
@@ -341,5 +343,14 @@ test("a versioned or keyed script can be declared and observed under one signal"
 		])
 			assert.deepEqual(result.page, { asset: true });
 		assert.deepEqual(collect(plan, html.replace(path, "/wrong" + path)).page, {});
+		if (path.startsWith("/v")) {
+			for (const invalid of [
+				path.replace("v", ""),
+				path.replace("v", "V"),
+				path + ".map",
+				path.replace("7", ""),
+			])
+				assert.deepEqual(collect(plan, html.replace(path, invalid)).page, {});
+		}
 	}
 });

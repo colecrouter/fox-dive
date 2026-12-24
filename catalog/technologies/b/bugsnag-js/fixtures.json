@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.min.js\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/v8/bugsnag.js\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/v9.0.0/bugsnag.min.js?cache=1\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/v7.17.0/bugsnag.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net.invalid/v9/bugsnag.js\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/latest/bugsnag.js\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/v9/bugsnag.min.js.map\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/v9/other.js\"></script>",
+    "<script src=\"https://d2wy8f7a9ursnm.cloudfront.net/9/bugsnag.js\"></script>",
+    "<a href=\"https://notify.bugsnag.com/\">Report</a>"
+  ]
+}

@@ -65,7 +65,7 @@ A request check uses the current Resource Timing buffer. Hosts are exact lower-c
 
 For a script that may disappear after loading, combine `"tag": "script"` and `"initiator": "script"`. The markup and timing observations share one key, so seeing both earns one vote. The [Sentry rules](../catalog/technologies/s/sentry-browser/resources.json) use this for loader and browser SDK scripts.
 
-Request hosts can end their first label with `{digits}`, optionally preceded by lowercase letters or hyphens. For example, `o{digits}.ingest.example.org` accepts `o123.ingest.example.org` and rejects extra subdomains. Numbered hosts reject credentials and nondefault ports. Paths and prefixes can start a segment with one of three tokens. The remaining text is literal.
+Request hosts can end their first label with `{digits}`, optionally preceded by lowercase letters or hyphens. For example, `o{digits}.ingest.example.org` accepts `o123.ingest.example.org` and rejects extra subdomains. Numbered hosts reject credentials and nondefault ports. Each segment in a path or prefix can contain one token, including after a literal prefix such as `v{version}`. The remaining text is literal.
 
 | Token | Matches |
 | --- | --- |

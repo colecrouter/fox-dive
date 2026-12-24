@@ -122,9 +122,13 @@ export function discover(
 			if (!rest.startsWith("/")) return false;
 			rest = rest.slice(1);
 			let literal = segment;
-			if (segment.startsWith("{")) {
+			// A token may follow a literal prefix such as the v in v7.1.0.
+			const start = segment.indexOf("{");
+			if (start !== -1) {
+				if (!rest.startsWith(segment.slice(0, start))) return false;
+				rest = rest.slice(start);
 				const end = segment.indexOf("}") + 1;
-				const token = segment.slice(0, end);
+				const token = segment.slice(start, end);
 				const value =
 					token === "{digits}"
 						? /^\d+/.exec(rest)

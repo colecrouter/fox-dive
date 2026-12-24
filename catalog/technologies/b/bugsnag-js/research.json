@@ -12,12 +12,12 @@
     "reason": "The notifier requires no distinctive stylesheet."
   },
   "resources": {
-    "status": "untested",
-    "reason": "Hosted notifier URLs may help with inaccessible distributions. This review isolates bundled code."
+    "status": "investigated",
+    "reason": "Checked major and pinned CDN scripts against lookalike hosts, paths and filenames."
   },
   "timing": {
-    "status": "untested",
-    "reason": "An observed request could identify the service independently. No telemetry was sent in this trial."
+    "status": "investigated",
+    "reason": "Checked SDK loads and hosted notification and session requests. Custom proxies remain outside coverage."
   },
   "runtime": {
     "status": "untested",
