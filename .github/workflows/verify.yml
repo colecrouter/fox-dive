@@ -2,9 +2,7 @@ name: Verify Fox Dive
 on:
   push:
     branches: ["**"]
-    tags: ["v*"]
   pull_request:
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,41 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: voidzero-dev/setup-vp@v1.23.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version-file: .nvmrc
-          cache: true
-          run-install: false
-      - run: rustup target add wasm32-unknown-unknown
-      - run: rustup component add rustfmt
-      - run: vp install --frozen-lockfile
-      - run: vp exec playwright install --with-deps chromium
-      - name: Verify ordinary changes
-        if: github.event_name != 'workflow_dispatch' && github.ref_type != 'tag'
-        run: vp run verify
-      - name: Verify and reproduce a release candidate
-        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-        run: |
-          vp run release
-          vp run release:browser
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: vp run verify
       - name: Reproduce source observations from pinned packages
         run: |
           vp run optional install fingerprints
           vp exec tsrs --noEmit -p tools/fingerprints/training
           vp run fingerprints collect --check
-      - uses: actions/upload-artifact@v4
-        if: github.event_name != 'workflow_dispatch' && github.ref_type != 'tag'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fox-dive
           path: |
             dist/*.zip
             dist/provenance.json
             dist/playground/index.html
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-        with:
-          name: fox-dive-candidate-${{ github.sha }}
-          path: dist/release/
           if-no-files-found: error

@@ -1,0 +1,16 @@
+name: Set up Fox Dive
+description: Install the locked workspace, Rust targets and Chromium
+runs:
+  using: composite
+  steps:
+    - uses: voidzero-dev/setup-vp@v1.23.1
+      with:
+        node-version-file: .nvmrc
+        cache: true
+        run-install: false
+    - shell: bash
+      run: |
+        rustup target add wasm32-unknown-unknown
+        rustup component add rustfmt
+        vp install --frozen-lockfile
+        vp exec playwright install --with-deps chromium

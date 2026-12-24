@@ -49,6 +49,34 @@ A separate headed Chromium run used the compact build on a local HTTPS page with
 
 ## CI and publication
 
-Branch pushes and pull requests run normal verification. A manual **Verify Fox Dive** run or a pushed `vX.Y.Z` tag runs the release command and the browser rehearsal instead. A tag must match the product version. Both paths also reproduce fingerprint observations. CI uploads the candidate as `fox-dive-candidate-COMMIT` only after all checks succeed, with read-only repository permissions.
+[Verify Fox Dive](../.github/workflows/verify.yml) runs on branch pushes and pull requests. It verifies the workspace, reproduces the pinned fingerprint observations and saves test artifacts. Pushing a tag alone does not trigger publication.
 
-Before public distribution, review [attribution](../THIRD_PARTY_NOTICES.md), [privacy disclosures](store-privacy.md) and the outstanding [release checklist](roadmap.md). Record the chosen ZIP's digest and test the exact artifact intended for submission.
+Before distribution, complete the [attribution review](../THIRD_PARTY_NOTICES.md), [privacy disclosures](store-privacy.md) and [listing](store.md). Check that the tagged commit includes the release workflow. Use a new version for each distinct package.
+
+1. Commit the version change, push the branch and check verification.
+2. Publish a GitHub Release with a tag matching the product version, such as `v0.1.0`. Saving a draft does nothing. Publishing a prerelease runs the GitHub path only.
+3. [Release Fox Dive](../.github/workflows/release.yml) checks out the release commit, reproduces both builds, runs the browser rehearsal and checks the fingerprint observations. It hands one candidate artifact to two independent jobs by artifact ID.
+
+| Job | What happens on a retry |
+| --- | --- |
+| Attach GitHub release files | Attaches both ZIPs, the playground, provenance and checksums. Skips existing files with matching SHA-256 digests. Stops on conflicts. The release must allow asset uploads after publication. |
+| Submit compact ZIP to Chrome Web Store | Checks the store before uploading. Accepts the same version already published or pending review. Stops on a newer version, conflicting submission or unfinished upload. Requests publication upon approval using the existing listing's distribution settings. |
+
+In the Actions run, [rerun the failed job](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) to reuse the verified candidate without repeating a successful destination. If the artifact has expired, rebuild from the release commit and check the digests before retrying. Chrome acceptance for review does not guarantee approval. Check the Developer Dashboard for the final result. Record the submitted digest and verify signed installation and updates.
+
+### Chrome setup
+
+The [Chrome Web Store API](https://developer.chrome.com/docs/webstore/api) requires an existing listing. Create the item and upload the first compact ZIP in the Developer Dashboard. Complete the listing and privacy fields there. If that version has already been submitted, the Chrome job can recognize it on retry.
+
+Enable the Chrome Web Store API in Google Cloud and [link a service account](https://developer.chrome.com/docs/webstore/service-accounts) to the publisher. Configure [GitHub OIDC with Workload Identity Federation](https://github.com/google-github-actions/auth#setup) for that account. Restrict impersonation to this repository's release workflow, its release tags and the `chrome-web-store` environment. Limit who can publish releases and create release tags.
+
+Set these GitHub environment **variables** in `chrome-web-store`. The job obtains a short-lived token with the Chrome Web Store scope. No stored Google key or refresh token is needed.
+
+| Variable | Value |
+| --- | --- |
+| `GOOGLE_WORKLOAD_IDENTITY_PROVIDER` | Full provider resource name from Google Cloud |
+| `GOOGLE_SERVICE_ACCOUNT` | Linked service account email |
+| `CHROME_PUBLISHER_ID` | Publisher ID from the Developer Dashboard |
+| `CHROME_ITEM_ID` | 32-letter extension ID of the existing listing |
+
+Until this is configured, the Chrome job will fail independently on a stable release. The GitHub assets job can still succeed.

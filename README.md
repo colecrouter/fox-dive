@@ -38,7 +38,7 @@ The [build](tools/build.mts) compiles and validates detector declarations, build
 | `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
 The Effect CLI accepts at most one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
-For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise both ZIPs in Chromium.
+For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise both ZIPs in Chromium. Branch pushes and pull requests run verification. Publishing a GitHub Release starts [independently retryable distribution jobs](docs/releases.md#ci-and-publication) for GitHub assets and the Chrome Web Store.
 
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 

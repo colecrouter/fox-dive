@@ -45,7 +45,7 @@ Further detector work belongs in the catalogue backlog. This includes private Po
 
 1. **8.1 — Licensing and attribution.** [MIT license](../LICENSE) selected. [Source credits and packaged notices](../THIRD_PARTY_NOTICES.md) implemented. Review the two GSAP reference releases before public distribution.
 2. **8.2 — Privacy and permissions.** [Packaged policy](../PRIVACY.md) and [store disclosures](store-privacy.md) prepared. Verify the public policy URL, publisher contact and store installation disclosure before submission.
-3. **8.3 — Release automation.** [Versioning and candidate builds](releases.md) synchronize product versions, compare two builds byte for byte and generate checksums. Manual and version-tag CI runs prepare artifacts without publishing.
+3. **8.3 — Release automation.** [Versioning and candidate builds](releases.md) synchronize product versions, compare two builds byte for byte and generate checksums. Branch pushes and pull requests run verification. Publishing a GitHub Release builds one candidate for independent GitHub asset and Chrome submission jobs. Prereleases skip Chrome.
 4. **8.4 — Firefox assessment.** [Desktop trials](firefox.md) confirmed ordinary scans on Firefox 162. Header reloads timed out without host access. Keep the first release Chromium-only.
 5. **8.5 — Store materials.** [Listing copy and artwork generator](store.md) prepared for the compact build. The [first-scan guide](../README.md#try-the-chromium-extension) covers installation, results and optional reloads.
 6. **8.6 — Release candidate.** [0.1.0 rehearsal](releases.md#010-rehearsal) covered clean Chromium installation, unpacked upgrades and ordinary, reload and follow-up scans for both archives. Signed store distribution remains untested.
