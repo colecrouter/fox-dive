@@ -1,4 +1,8 @@
 {
+  "javascript": {
+    "status": "investigated",
+    "reason": "Checked browser exports including offline transport against core, alternative SDKs and idb-keyval. Exclude both parts of the shared IndexedDB wrapper."
+  },
   "runtime": {
     "status": "investigated",
     "reason": "Versioned client metadata identifies the product across SDKs. A paired loader API is probable. A bare carrier can originate from core-only context operations."

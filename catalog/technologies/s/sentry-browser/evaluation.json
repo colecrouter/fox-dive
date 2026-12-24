@@ -66,6 +66,17 @@
     }
   },
   {
+    "pattern": "@sentry/browser makeBrowserOfflineTransport",
+    "expected": true,
+    "source": "npm @sentry/browser",
+    "bundle": {
+      "entry": "@sentry/browser",
+      "exports": [
+        "makeBrowserOfflineTransport"
+      ]
+    }
+  },
+  {
     "pattern": "@sentry/core captureException",
     "expected": false,
     "source": "npm @sentry/core",

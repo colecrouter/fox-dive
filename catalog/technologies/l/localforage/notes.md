@@ -33,7 +33,7 @@ The nine 1.x hits covered 1.0.4, 1.2.10, 1.3.3, 1.4.3, 1.5.7, 1.6.0, 1.7.4, 1.8.
 
 Controls covered lie 3.1.1 with storage and WebSQL, Dexie, idb-keyval, store.js, localstorage-slim, an external adapter and Cordova driver code. The original false positive was the esbuild storage bundle with lie (eight votes). The WebSQL variant had one vote. After exclusion every control had zero votes. Pooling the ten controls into a single scan was a separate diagnostic. The sample is too small to estimate web-wide accuracy.
 
-Both indexes also reported sentry-browser in the two idb-keyval 6.2.2 controls (legacy store migration and draft autosave). Neither recipe imported Sentry. Investigate this separately before changing attribution. These cases are now disclosed.
+Both indexes also reported sentry-browser in the two idb-keyval 6.2.2 controls (legacy store migration and draft autosave). Neither recipe imported Sentry. The [Sentry follow-up](../../s/sentry-browser/notes.md#indexeddb-attribution) traced both hits to a shared IndexedDB request wrapper. These cases are now disclosed.
 
 Browser applications used esbuild 0.25.10 with either its own minifier or Terser 5.43.1. The frozen SHA-256 digests identify the independent batch and prediction record.
 

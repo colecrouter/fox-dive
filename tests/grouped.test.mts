@@ -106,3 +106,19 @@ test("experimental small packages require two distinct roles across builds", () 
 		});
 	}
 });
+
+test("idb-keyval request handling supplies no Sentry votes", () => {
+	// The wrapper and its Promise executor used to meet the two-vote threshold
+	// together. Check both published and minified variants without installing SDKs.
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		for (const key of [
+			"11c2422f3b1d6b92aef68b4b",
+			"dae0c5a8ad9b6d4fdc1951b4",
+			"b27ebe94e163f93a304030fc",
+			"9d484ad533422d302ea489f8",
+		]) {
+			assert.ok(!find(key)?.some((hit) => hit.name === "@sentry/browser"), key);
+		}
+	}
+});

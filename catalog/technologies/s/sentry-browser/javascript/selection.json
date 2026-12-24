@@ -1,0 +1,6 @@
+{
+  "exclude": {
+    "@sentry/browser/build/npm/esm/prod/transports/offline.js#promisifyRequest": "IndexedDB request wrapper shared with idb-keyval 5.1.3 and 6.2.2.",
+    "@sentry/browser/build/npm/esm/prod/transports/offline.js#promisifyRequest.<anonymous>": "The Promise executor inside the same shared IndexedDB wrapper also matches standalone idb-keyval."
+  }
+}
