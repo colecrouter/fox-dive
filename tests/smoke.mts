@@ -281,11 +281,11 @@ try {
 				await popup.evaluate(`(async () => {
         const image = document.querySelector('#results summary img[src="icons/bootstrap.png"]');
         await image.decode();
-        const placeholder = document.querySelector("#results summary svg");
+        const svelte = document.querySelectorAll('#results summary img[src="icons/svelte.svg"]');
+        await Promise.all([...svelte].map(icon=>icon.decode()));
         return image.src === chrome.runtime.getURL("icons/bootstrap.png") &&
           image.alt === "" && image.width === 20 && image.height === 20 &&
-          placeholder.getAttribute("aria-hidden") === "true" &&
-          placeholder.getBoundingClientRect().width === 20;
+          svelte.length === 2 && [...svelte].every(icon => icon.width === 20 && icon.height === 20);
       })()`),
 			);
 			assert.match(report, /SvelteKit\nConfirmed/);

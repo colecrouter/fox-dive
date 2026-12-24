@@ -13,3 +13,7 @@ Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/bl
 Started 20:09 UTC. Fixed 4/5 positives and 0/6 control matches. UIkit 3.25.33 navbar and data-prefixed sticky directives. Reject sticky alone or an arbitrary navbar. https://getuikit.com/docs/navbar Compare component markup against shared framework behavior. No stylesheet alone establishes a mount.
 
 One iteration. On fixed inputs, 5/5 positives and 0/6 controls matched. On added inputs, 2/2 positives and 0/3 controls matched. No secondary matches. After initialization in browser.json, runtime changes by case were programmatic sticky navbar (0), unrelated navbar (0). The rendered markup distinguishes the controls. No new runtime probe emerged.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/uikit.svg), © 2026 Fonticons, Inc. Recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

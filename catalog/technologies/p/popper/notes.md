@@ -18,3 +18,7 @@ createPopper. jQuery 3.7.1 and Bootstrap 4.6.2 with and without bundled
 Popper exposed neither. The embedded copy is an intentional coverage
 gap. Locally bundled imports also stayed private. No new fingerprint
 selection was attempted.
+
+## Popup icon
+
+[Popper website artwork](https://github.com/floating-ui/popper.js.org/blob/f72c93116d58f7ab7626b2a0dcbb668c0f86c81e/src/images/popper-logo.svg), rendered at 40 × 40 px. The site repository’s MIT notice ships in the icon credits.

@@ -4,6 +4,17 @@ https://creativecommons.org/licenses/by/4.0/
 https://github.com/FortAwesome/Font-Awesome/tree/7.3.1/svgs/brands
 SVG paths preserved. Recolored for the light popup and consolidated attribution here.
 
+react-dom = react.svg
+tailwindcss = tailwind-css.svg
+wix = wix.svg
+webflow = webflow.svg
+uikit = uikit.svg
+sveltekit = svelte.svg
+svelte = svelte.svg
+paypal = paypal.svg
+hotjar = hotjar.svg
+drupal = drupal.svg
+apple-pay = apple-pay.svg
 react = react.svg
 vue = vuejs.svg
 angular = angular.svg
@@ -19,6 +30,36 @@ Bootstrap (bootstrap.png)
 Unmodified Bootstrap 5.3 favicon from the Bootstrap team.
 https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png
 https://getbootstrap.com/docs/5.3/about/brand/
+
+Redux and Redux Toolkit (redux.svg)
+Original Redux project logo, CC0.
+https://github.com/reduxjs/redux/blob/abb5f892f7e46849e5ca9bc13e75cfbc944a71b6/logo/logo.svg
+https://github.com/reduxjs/redux/blob/master/LICENSE-logo.md
+
+Popper (popper.png)
+Popper website logo rendered at 40 × 40 px.
+https://github.com/floating-ui/popper.js.org/blob/f72c93116d58f7ab7626b2a0dcbb668c0f86c81e/src/images/popper-logo.svg
+The MIT License (MIT)
+
+Copyright (c) 2015 gatsbyjs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 Third-party names and marks belong to their respective owners.
 Their use identifies technologies and does not imply endorsement.

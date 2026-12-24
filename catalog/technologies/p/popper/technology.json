@@ -9,5 +9,6 @@
   ],
   "website": "https://popper.js.org/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.png"
 }

@@ -10,5 +10,6 @@
   "website": "https://svelte.dev/",
   "package": "svelte",
   "structuralReason": "Svelte effect diagnostics and reaction properties occur together.",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

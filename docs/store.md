@@ -22,7 +22,7 @@ Curious whether a site uses SvelteKit or a particular JavaScript library? Open F
 
 Each result shows a confidence label. Expand a result to see what matched. A match can come from code shipped with the page even if the page never runs it. Open Scan details to see which scripts Fox Dive could read.
 
-If a feature loads only after you open it, try it and then rescan. Close the popup to discard the report. In Settings you can fit more results on screen, reduce motion or remove optional header access.
+If a feature loads only after you open it, try it and then rescan. Close the popup to discard the report. You can remove optional header access in Settings.
 
 ## Generate the artwork
 
@@ -41,10 +41,10 @@ The [generator](../tools/store.mts) writes the following files to `dist/store/`,
 | `icon128.png` | 128 × 128 | Existing packaged icon |
 | `01-results.png` | 1280 × 800 | First screenshot, ordinary scan |
 | `02-evidence.png` | 1280 × 800 | Expanded SvelteKit match |
-| `03-settings.png` | 1280 × 800 | Compact rows and reload explanation |
+| `03-libraries.png` | 1280 × 800 | Redux Toolkit match and contributing script |
 | `small.png` | 440 × 280 | Small promotional tile |
 | `marquee.png` | 1400 × 560 | Marquee promotional tile |
 
-Playwright intercepts the demo page locally in a temporary Chromium profile. The screenshots show the actual toolbar popup with synthetic page signals, including the inline example from the smoke test. They illustrate the interface and do not measure accuracy. The promotional tiles reuse the [fox illustration](../apps/extension/hero.svg).
+Playwright intercepts the demo page locally in a temporary Chromium profile. The screenshots show the actual toolbar popup with synthetic page signals, including the inline example from the smoke test. Generation stops if any result in the demo uses a placeholder or has a broken icon. The last two screenshots use compact rows to fit the expanded results. They illustrate the interface and do not measure accuracy. The promotional tiles reuse the [fox illustration](../apps/extension/hero.svg).
 
 Check the [store image guidance](https://developer.chrome.com/docs/webstore/images) and [listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) before upload. Review the three screenshots in order at full and half size. Check for clipping, missing icons, stale button names and unexpected page information. If the expanded build is selected, recapture its popup before submission.

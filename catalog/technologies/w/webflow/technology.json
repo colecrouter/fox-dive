@@ -9,5 +9,6 @@
   ],
   "description": "Visual site builder and content management platform.",
   "website": "https://webflow.com",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

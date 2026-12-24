@@ -8,5 +8,6 @@
   ],
   "package": "react-dom",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

@@ -1,7 +1,7 @@
 // Generate listing materials separately from the release ZIPs. Only the bundled
 // extension sees the fixture. No public website or personal browser profile is used.
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { toolbar } from "../tests/toolbar.mts";
@@ -40,6 +40,14 @@ try {
 	assert.match(report, /Redux Toolkit/);
 	assert.match(report, /SvelteKit/);
 	assert.match(report, /Bootstrap/);
+	// The popup deliberately falls back to outlines on missing or broken icons.
+	// Catch that here, where every example should have reviewed artwork.
+	const missing = await popup.evaluate<string[]>(`(async()=>{
+    const rows=[...document.querySelectorAll("#results summary")];
+    await Promise.allSettled(rows.map(row=>row.querySelector("img")?.decode()));
+    return rows.filter(row=>!row.querySelector("img")?.naturalWidth).map(row=>row.innerText);
+  })()`);
+	assert.deepEqual(missing, [], "Missing store artwork for " + missing.join(", "));
 
 	// Capture all states before opening a design canvas, which would close the popup.
 	async function capture() {
@@ -67,8 +75,10 @@ try {
 	);
 	const detail = await capture();
 	await popup.evaluate(`document.querySelector("#results details[open] summary").click();
-    document.querySelector("#settings").click()`);
-	const settings = await capture();
+    const library = [...document.querySelectorAll("#results summary")].find(row=>row.textContent.includes("Redux Toolkit"));
+    library.click()`);
+
+	const library = await capture();
 
 	const canvas = await context.newPage();
 	async function render(name: string, width: number, height: number, html: string) {
@@ -131,7 +141,7 @@ try {
 		"01-results",
 		list,
 		"What powers<br><span>this page?</span>",
-		"Find frameworks and libraries in the current tab, including code bundled into JavaScript.",
+		"See the frameworks and libraries behind a page in one click.",
 	);
 	await screenshot(
 		"02-evidence",
@@ -140,11 +150,12 @@ try {
 		"Expand a result to see the clues behind its confidence label.",
 	);
 	await screenshot(
-		"03-settings",
-		settings,
-		"Choose when<br><span>to reload.</span>",
-		"Ordinary scans leave the page in place. Save your work before checking response headers.",
+		"03-libraries",
+		library,
+		"Look inside<br><span>JavaScript.</span>",
+		"Find libraries by their code, even when the script name gives nothing away.",
 	);
+	rmSync(resolve(output, "03-settings.png"), { force: true });
 	copyFileSync(resolve(dir, "icon128.png"), resolve(output, "icon128.png"));
 } finally {
 	await context.close();

@@ -28,7 +28,7 @@ These files supply upstream notices where the installed packages or minimal tool
 
 ## Technology icons
 
-[Icon credits](apps/extension/public/ICON-CREDITS.txt) identify each recolored [Font Awesome Free](https://fontawesome.com/license/free) SVG, its source and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). The unmodified Bootstrap favicon has its [own source and brand guidance](catalog/technologies/b/bootstrap/notes.md). Technology names and marks identify their respective products. No endorsement is implied.
+[Icon credits](apps/extension/public/ICON-CREDITS.txt) identify each recolored [Font Awesome Free](https://fontawesome.com/license/free) SVG, its source and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). The unmodified Bootstrap favicon has its [own source and brand guidance](catalog/technologies/b/bootstrap/notes.md). The [Redux logo](catalog/technologies/r/redux/notes.md) is shared with Redux Toolkit. The [Popper icon](catalog/technologies/p/popper/notes.md) is a raster rendering of the website logo. The packaged credits include its source and the website repository’s MIT notice. Technology names and marks identify their respective products. No endorsement is implied.
 
 ## Fingerprint inputs
 

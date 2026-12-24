@@ -13,3 +13,7 @@ Started 16:37:53 CST with 1/3 positives and 0/5 false positives. Compared the ge
 Iteration 1 covered 4/5 positives with 0/8 false positives. The inline loader was a missing rule. The remaining legacy event-only call has ambiguous attribution. A local function can accept exactly the same arguments, as the added control demonstrates. Stopped because inline substring checks cannot resolve that binding. No secondary findings. No live execution tested.
 
 Focused fixtures passed by 16:39:10 CST during the shared three-entry run (77 seconds elapsed). Counts include development regressions and author cases only.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/hotjar.svg), © 2026 Fonticons, Inc. Recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

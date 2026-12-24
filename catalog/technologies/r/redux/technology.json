@@ -11,5 +11,6 @@
   "website": "https://redux.js.org/",
   "description": "Redux state management and integrations.",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

@@ -85,11 +85,11 @@ test("bundled brand artwork has local credits and no active or remote content", 
 	const credits = readFileSync(join(root, "ICON-CREDITS.txt"), "utf8");
 	assert.match(credits, /Fonticons, Inc\./);
 	assert.match(credits, /CC BY 4\.0/);
-	const sources = credits.split("\n").filter((line) => line.includes(" = "));
-	assert.ok(sources.length);
-	for (const source of sources) {
-		const [id] = source.split(" = ");
-		const svg = readFileSync(join(root, "icons", id + ".svg"), "utf8");
+	// Several catalogue IDs can share one file. Inspect every shipped SVG,
+	// including assets outside the Font Awesome attribution list.
+	for (const file of readdirSync(join(root, "icons"))) {
+		if (!file.endsWith(".svg")) continue;
+		const svg = readFileSync(join(root, "icons", file), "utf8");
 		assert.match(svg, /^<svg /);
 		assert.doesNotMatch(
 			svg,
@@ -130,7 +130,13 @@ test("release outputs retain the project license and distinguish references from
 			assert.ok(notices.includes(notice), notice);
 		const credits = readFileSync(join(dir, "ICON-CREDITS.txt"), "utf8");
 		for (const icon of readdirSync(join(dir, "icons")))
-			assert.ok(credits.includes(icon.endsWith(".svg") ? icon.slice(0, -4) + " = " : icon), icon);
+			assert.ok(
+				credits.includes("(" + icon + ")") ||
+					credits
+						.split("\n")
+						.some((line) => icon === line.split(" = ")[0] + ".svg" && line.includes(" = ")),
+				icon,
+			);
 	}
 });
 

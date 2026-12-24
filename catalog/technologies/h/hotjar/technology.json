@@ -8,5 +8,6 @@
   ],
   "description": "Session recordings, surveys and interaction heatmaps.",
   "website": "https://www.hotjar.com",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

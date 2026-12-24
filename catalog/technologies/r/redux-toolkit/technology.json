@@ -12,5 +12,6 @@
   "structuralReason": "The slice reducer and initial-state getter use the same reducer binding.",
   "componentOf": "redux",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

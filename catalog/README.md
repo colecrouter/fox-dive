@@ -113,6 +113,15 @@ Only supported entries ship. A supported entry must retain supported scoring tar
 
 After building the production catalogue, run `node tools/catalog/favicon.mts bootstrap vue` to list candidate favicons from the specified official sites. Only this optional development command contacts those sites. It reads HTML without running scripts. Review the artwork and usage terms before copying an asset. Record its source and attribution in the entry's notes. Set `icon` to the local PNG or self-contained SVG filename. Use a reviewed static asset without scripts or external references. Prefer a compact vector or a roughly 40 px square raster for the 20 px display.
 
+For Font Awesome Free, unpack `@fortawesome/fontawesome-free@7.3.1` outside the checkout. Pass the directory containing its package.json to the [offline importer](../tools/catalog/brand.mts). The first command lists exact name matches among production entries without artwork. Check the identity, license and color before importing a specific icon. The second command shows the argument order using SvelteKit as an example. Existing icons are protected from replacement.
+
+```sh
+node tools/catalog/brand.mts /path/to/package
+node tools/catalog/brand.mts /path/to/package sveltekit svelte ff3e00
+```
+
+The importer accepts a single path and records the local SVG, catalogue metadata, source note and packaged credit. Review those files together. Run `vp run verify`, inspect the icon sizes and regenerate the [store screenshots](../docs/store.md) if a featured technology changed. The extension never downloads icons at scan time.
+
 Both extension packages share the production catalogue. Each packages identical files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
 
 ## Editor validation

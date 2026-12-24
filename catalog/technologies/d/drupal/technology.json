@@ -8,5 +8,6 @@
   ],
   "description": "Content management platform for structured websites.",
   "website": "https://www.drupal.org",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

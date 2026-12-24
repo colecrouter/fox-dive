@@ -9,5 +9,6 @@
   ],
   "description": "Hosted website builder and content management platform.",
   "website": "https://www.wix.com",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

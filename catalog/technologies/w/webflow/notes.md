@@ -11,3 +11,7 @@ Evidence checked 2026-12-20 against [source 1](https://webflow.com). Fixtures ar
 Started 20:09 UTC. Fixed 3/4 positives and 0/5 control matches. Exported sites can lose generator and root IDs. Require two different asset conventions, not a lone filename or a query. Moved exports still indicate a build tool only. https://help.webflow.com/
 
 Two iterations. The second excluded query-string lookalikes. On fixed inputs, 4/4 positives and 0/5 controls matched. On added inputs, 1/1 positives and 0/3 controls matched. No secondary matches.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/webflow.svg), © 2026 Fonticons, Inc. Recolored for the light popup. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

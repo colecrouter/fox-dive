@@ -8,5 +8,6 @@
   ],
   "description": "Wallet checkout integration for the web.",
   "website": "https://developer.apple.com/apple-pay/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }
