@@ -4,7 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 const { entries } = loadCatalog();
 const byStatus = Object.groupBy(entries, (d) => d.status!);
 console.log("# Detector research backlog\n");
-console.log("Generated with `npm run --silent backlog`. See [review criteria](lifecycle.md).\n");
+console.log(
+	"Generated with `vp exec node tools/catalog/backlog.mts`. See [review criteria](lifecycle.md).\n",
+);
 for (const status of ["supported", "experimental", "research", "retired"]) {
 	const group = byStatus[status] ?? [];
 	console.log("## " + status + " (" + group.length + ")" + (group.length ? "\n" : ""));

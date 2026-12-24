@@ -2,16 +2,16 @@
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the checks, evidence priorities and review roles. [Evaluation](docs/evaluation.md) describes limits and setup.
 
-1. Read the [research profile](docs/research/profiles.md) and [catalog format](catalog/README.md). Run `npm run evaluate -- ID` before editing. Record the initial counts and start time.
+1. Read the [research profile](docs/research/profiles.md) and [catalog format](catalog/README.md). Run `vp run evaluate ID` before editing. Record the initial counts and start time.
 2. Inventory available signals, likely distribution variants, public sources and lookalikes in the entry's notes.md. Record why a tempting weak signal was rejected.
 3. Collect at least three distinct positive usage patterns and three plausible controls where available. Exercise an alternative release or distribution. Record gaps explicitly. Keep meaningful regression cases.
-4. Implement the cheapest reliable combination. Use `npm run evaluate -- ID` after each iteration. Inspect reasons and secondary hits with `npm run --silent evaluate -- ID --json`. Classify each miss as missing rule, unavailable acquisition, unsupported mechanism, removed code, ambiguous attribution, invalid label or regression. A tool's unmatched label is a symptom.
+4. Implement the cheapest reliable combination. Use `vp run evaluate ID` after each iteration. Inspect reasons and secondary hits with `vp exec node tools/evaluation/index.mts ID --json`. Classify each miss as missing rule, unavailable acquisition, unsupported mechanism, removed code, ambiguous attribution, invalid label or regression. A tool's unmatched label is a symptom.
 5. Stop when covered, when further progress requires another capability, or after two iterations without reliable gains. Record counts, iterations, limitations and remaining risks. A justified abstention is acceptable.
 6. Run focused fixtures and report failures. The coordinator runs full verification on the merged catalog. For solo work run the full checks in CONTRIBUTING.md.
 
 During a trial, authors use development cases only. Leave baseline and holdout inputs, thresholds, previous labels and scoring code to independent review. Record suspected labeling errors for adjudication. Never count a disclosed failure as fresh evidence after tuning. A new evidence primitive needs a separately tested engine change. Respect existing signing instructions and do not commit unless requested.
 
-For parallel authoring, keep entries in an isolated directory whose basename is the technology ID. Use `npm run evaluate -- ID --draft path/to/ID`. The coordinator merges reviewed files after the focused checks pass. A broken selector in a shared catalog can block every contributor. Include a rendered variation and an observed resource case when applicable, and record why each unavailable evidence source could change the result. Compare a fixed set of earlier cases separately from newly added examples.
+For parallel authoring, keep entries in an isolated directory whose basename is the technology ID. Use `vp run evaluate ID --draft path/to/ID`. The coordinator merges reviewed files after the focused checks pass. A broken selector in a shared catalog can block every contributor. Include a rendered variation and an observed resource case when applicable, and record why each unavailable evidence source could change the result. Compare a fixed set of earlier cases separately from newly added examples.
 
 For development runs, add `--freeze PATH` before editing and `--compare PATH` on subsequent runs. Keep the snapshot outside the entry. Include `--render` on both runs for existing trusted browser cases. Use the [matrix](docs/evaluation.md#reading-the-research-matrix) to choose an alternative that bypasses a successful check. Record channel gaps in research.json. Review control activations, fixed regressions and added failures separately. A perfect development score still needs independent evaluation.
 

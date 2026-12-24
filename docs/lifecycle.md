@@ -14,7 +14,7 @@ I reviewed the 169 entries against their function, evidence channels, developmen
 
 ## Fixed development comparison
 
-Started 2026-12-21 13:26 UTC on d19543c. One metadata and packaging iteration. For each of the 79 entries with fixture, evaluation or browser inputs, run `npm run --silent evaluate -- ID --freeze PATH --json` before editing and substitute `--compare PATH` afterwards. Include `--render` for the 13 trusted browser entries on both runs. Keep separate paths outside the catalog. The other 90 entries rely on existing reference research. Boolean fixture maps run in validation separately.
+Started 2026-12-21 13:26 UTC on d19543c. One metadata and packaging iteration. For each of the 79 entries with fixture, evaluation or browser inputs, run `vp exec node tools/evaluation/index.mts ID --freeze PATH --json` before editing and substitute `--compare PATH` afterwards. Include `--render` for the 13 trusted browser entries on both runs. Keep separate paths outside the catalog. The other 90 entries rely on existing reference research. Boolean fixture maps run in validation separately.
 
 The original and final development catalogs compiled to 8009c743faadccde. Both scored 299/345 strong positives and 0/415 strong control matches across 612 markup, 71 timing, 47 Chromium and 30 bundle cases. No changed classifications, reasons or secondary findings, no added cases and no regressions. Individual checks activated on controls for Alpine, AngularJS, Element Plus, htmx, KaTeX, Sentry, Tailwind, Turbo and WordPress. They stayed below threshold. Secondary findings include expected integrations and bundled dependencies such as mitt. They are outside the target control count.
 

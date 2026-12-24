@@ -25,6 +25,8 @@ vp run build
 vp run scan tests/example.html
 ```
 
+Workspace commands live in the [Vite+ task configuration](vite.config.ts). Run `vp run` to list them or `vp run --dry-run build` to inspect the build order. Pass arguments directly after the task name, for example `vp run catalog vue`.
+
 The [build](tools/build.mts) compiles and validates detector declarations, builds the [Rust parser](crates/fingerprint) with Cargo's locked dependencies, and uses Vite+ with WXT for the extension bundles and ZIPs. It emits a SHA-256 inventory in `dist/provenance.json`. No research installation, training corpus or prebuilt WASM is required.
 
 | Output | Use |
@@ -107,7 +109,7 @@ New native ESM sources use `.mts` with explicit import extensions and erasable t
 
 Open the repository root in VS Code for [catalogue JSON validation](catalog/README.md#editor-validation). The workspace maps filenames to local schemas. No per-file schema fields or editor extensions are required.
 
-The root prepare script patches both TypeScript and TSRS with the [Effect language service](https://github.com/Effect-TS/tsgo). The [VS Code settings](.vscode/settings.json) select the [TSRS SDK](https://github.com/oxc-project/tsrs/blob/main/docs/LSP.md#editor-setup) on Linux and macOS. Accept the workspace SDK prompt in a trusted checkout. On Windows, use the native TSRS platform directory described in the SDK guide. Check `vp exec tsrs --version` for the Effect build suffix. Update the compiler and Effect tooling together.
+After installing dependencies, run `vp run prepare` if you want editor diagnostics before the first build. The `dev`, `typecheck` and `build` tasks automatically run this prerequisite to patch TypeScript and TSRS with the [Effect language service](https://github.com/Effect-TS/tsgo). The [VS Code settings](.vscode/settings.json) select the [TSRS SDK](https://github.com/oxc-project/tsrs/blob/main/docs/LSP.md#editor-setup) on Linux and macOS. Accept the workspace SDK prompt in a trusted checkout. On Windows, use the native TSRS platform directory described in the SDK guide. Check `vp exec tsrs --version` for the Effect build suffix. Update the compiler and Effect tooling together.
 
 The [Vite+ extension pack](https://viteplus.dev/guide/ide-integration) includes Oxc, which runs the workspace formatter and linter using [vite.config.ts](vite.config.ts). JavaScript, TypeScript and CSS format on save. For JSON, HTML, Markdown and YAML, use Format Document. Avoid incidental changes to fingerprint references because their exact bytes are recorded. VS Code delegates Svelte and Rust to their language extensions. The repository format check uses rsvelte and rustfmt for those files.
 

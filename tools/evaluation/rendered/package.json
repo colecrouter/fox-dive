@@ -2,13 +2,6 @@
 	"name": "fox-dive-pilot",
 	"private": true,
 	"type": "module",
-	"scripts": {
-		"test": "node render.mjs && node audit.mjs && node evaluate.mjs && node holdout.mjs",
-		"evaluate": "node evaluate.mjs",
-		"audit": "node audit.mjs",
-		"gate": "node gate.mjs",
-		"holdout": "node holdout.mjs"
-	},
 	"dependencies": {
 		"@codemirror/view": "6.44.3",
 		"@emotion/react": "11.14.0",

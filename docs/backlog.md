@@ -1,6 +1,6 @@
 # Detector research backlog
 
-Generated with `npm run --silent backlog`. See [review criteria](lifecycle.md).
+Generated with `vp exec node tools/catalog/backlog.mts`. See [review criteria](lifecycle.md).
 
 ## supported (177)
 

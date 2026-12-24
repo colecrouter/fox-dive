@@ -8,11 +8,8 @@ import { join, resolve } from "node:path";
 const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 	execFileSync(cmd, args, { stdio: "inherit", ...options });
 
-// WXT watches extension sources. Even a dev session needs a fresh catalogue,
-// but only a release build runs the full validation and fingerprint receipt check.
+// Vite+ prepares the catalogue for both tasks and validates fingerprints for production.
 const dev = process.argv.includes("--dev");
-if (dev) run("node", ["tools/catalog/build.mts"]);
-else run("vp", ["run", "validate"]);
 
 // The production catalogue determines which structural detectors can ship.
 const target = "wasm32-unknown-unknown";

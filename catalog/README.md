@@ -105,7 +105,7 @@ A product reference resolves in one hop. A root ID identifies the group even if 
 
 ## Lifecycle
 
-Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `vp run --silent backlog > docs/backlog.md`.
+Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `vp exec node tools/catalog/backlog.mts > docs/backlog.md`.
 
 Only supported entries ship. A supported entry must retain supported scoring targets and its product root. Optional integrations to unavailable targets drop out of the production graph. The build filters the page plan, structural registry, reference groups, runtime and family records and compact assets. Evaluation and catalog inspection keep the full development catalog. Rebuild after changing status.
 

@@ -1,6 +1,75 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+	run: {
+		// Builds share generated files, and release checks must inspect the current artifacts.
+		cache: false,
+		tasks: {
+			prepare: "effect-tsgo patch --typescript --tsrs",
+			"catalog:build": "node tools/catalog/build.mts",
+			typecheck: {
+				dependsOn: ["prepare", "catalog:build"],
+				command: ["tsrs --noEmit", "rsvelte typecheck"],
+			},
+			validate: {
+				dependsOn: ["typecheck"],
+				command: "node tools/fingerprints/index.mts verify",
+			},
+			build: { dependsOn: ["validate"], command: "node tools/build.mts" },
+			dev: { dependsOn: ["prepare", "catalog:build"], command: "node tools/build.mts --dev" },
+			scan: "node dist/cli/index.mjs",
+
+			lint: [
+				"vp lint apps packages tools tests",
+				"rsvelte lint -c apps/extension/rsvelte-lint.json apps/extension",
+			],
+			format: [
+				"vp fmt package.json tsconfig.json vite.config.ts apps packages tools tests",
+				"cargo fmt --all",
+				'rsvelte format -c apps/extension/rsvelte-format.json "apps/extension/**/*.svelte"',
+			],
+			"format:check": [
+				"vp fmt --check package.json tsconfig.json vite.config.ts apps packages tools tests",
+				'rsvelte format -c apps/extension/rsvelte-format.json --check "apps/extension/**/*.svelte"',
+			],
+			test: {
+				dependsOn: ["build"],
+				command:
+					"node --test tools/catalog/catalog.test.mts tools/fingerprints/index.test.mts tests/*.test.mts",
+			},
+			"test:fixtures": {
+				dependsOn: ["catalog:build"],
+				command: "node --test tests/browser/fixtures.test.mts",
+			},
+			verify: [
+				"vp run lint",
+				"vp run format:check",
+				"cargo fmt --all --check",
+				"node tools/check-structural.mts",
+				"cargo test --locked --features native",
+				"vp run test",
+				"node --test tests/browser/fixtures.test.mts",
+				"node tests/smoke.mts",
+			],
+
+			optional: "node tools/optional.mts",
+			catalog: { dependsOn: ["catalog:build"], command: "node tools/catalog/inspect.mts" },
+			"detector:new": "node tools/catalog/new.mts",
+			fingerprints: "node tools/fingerprints/index.mts",
+			"fingerprint:new": "node tools/fingerprints/new.mts",
+			evaluate: "node tools/evaluation/index.mts",
+			backlog: "node tools/catalog/backlog.mts",
+
+			store: "node tools/store.mts",
+			"release:bump": "node tools/version.mts",
+			release: "node tools/release.mts",
+			"release:check": "node tools/release.mts --check",
+			"release:browser": {
+				dependsOn: ["release:check"],
+				command: "node tests/release-browser.mts",
+			},
+		},
+	},
 	fmt: {
 		useTabs: true,
 		ignorePatterns: [
