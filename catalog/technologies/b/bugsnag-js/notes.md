@@ -78,3 +78,55 @@ votes fell from six to zero. This is regression evidence after disclosure.
 The 9.1.0 wrapper still matched 129 groups while the 5.1.0 distribution
 matched only 12. A high count on a complete build does not establish which
 groups are dispensable across versions and transformations.
+
+## Independent hosted delivery and serializer validation
+
+On 2026-12-24 at 01:50 UTC the development baseline was 8/8 positives
+and 0/11 false positives. An independent author prepared 32 cases without
+access to the repository or earlier samples. We froze d628d13 (production
+catalogue d3887af2dfde349b) and reproduced predictions before opening
+labels. JSDOM supplied markup and synthetic resource timing to discovery.
+The production parser read acquired JavaScript without executing it.
+A positive required a Bugsnag error monitoring product finding. Performance
+monitoring, integrations alone and standalone serializers were controls.
+
+| Sample | Full hits | Compact hits | False positives in either |
+| --- | ---: | ---: | ---: |
+| All submitted cases | 13/16 | 7/16 | 0/16 |
+| After overlap review | 9/12 | 4/12 | 0/16 |
+| Acquired JS after review | 5/5 | 0/5 | 0/6 |
+| URL evidence after review | 4/7 | 4/7 | 0/10 |
+
+The initial whole-input comparison missed repeats inside neutral page
+markup. After scoring we excluded one byte-identical 9.1.0 browser build
+and three development observations matching by channel, host and path
+after resolving relative URLs and ignoring queries (v9 script tag, notify
+XHR and sessions fetch). All four were positives detected by the full
+build. Related releases and transport variations remain correlated.
+
+The full index retained the legacy 4.7.3 minified SDK and browser bundles
+of @bugsnag/js 6.5.2, 7.25.0, 8.2.0 and 9.1.0. Replaying JS alone against
+the pre-exclusion index also found those five but misidentified three
+standalone serializer cases. With the current index, readable 5.0.0 and
+6.1.0 serializers share one residual find vote. Minified 6.1.0 has zero.
+Pooling every control still produced just one Bugsnag vote, below the
+two-vote threshold. Sentry was the only secondary product on controls.
+The compact index lacked matching JS evidence on all six notifier builds.
+
+All three full-build misses were missing URL rules. They covered
+@bugsnag/browser 9.1.0 dist/bugsnag.min.js on jsDelivr and dist/bugsnag.js
+on unpkg, plus bugsnag-js 4.7.3 dist/bugsnag.js on unpkg. A separate
+post-disclosure check supplied the published files and found all three
+with the full index. Actual script acquisition and live endpoint traffic
+were outside this trial. Keep these cases as disclosed evidence for any
+follow-up. No thresholds, rules or fingerprints changed during validation.
+
+A clean install with lifecycle scripts disabled and esbuild 0.25.9
+reproduced the manifest, labels and twelve JS checksums. SHA-256 receipts
+for the external trial follow.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Input and label checksum list including all scripts | `3dff3d7cd5db4a870e60d1fad963ba4cbb5addb16c2741322c4f24a42575ccf0` |
+| Labels | `f6f7337072602e3c4385c9bf7a15b0d1fd5e6b46a5ba30f29bd6aad411d7c25a` |
+| Predictions before overlap review | `6b54857ab83ffccad9ab6aee8f53f0b324dbef9fbf4e2f35564e23d060e50fcb` |
