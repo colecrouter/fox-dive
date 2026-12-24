@@ -18,4 +18,27 @@ Install the [optional fingerprint dependencies](../../../../docs/fingerprints.md
 
 Directly scanning the four distributed files under dist for both 1.10.0 and the integrity-checked [1.9.0 archive](javascript/references.lock) retained all eight matches with at least 107 votes each. Readable and minified JSZip and lie files supplied zero votes both as published and after SWC minification. No sample code was executed.
 
-The utility replay retained 210 supported export pairs, 16/18 fixed positives and 0/18 false positives. The existing Zustand misses were unchanged. These are regression and development checks. Independent coverage of custom driver builds, other Promise libraries and older releases remains unknown.
+The utility replay retained 210 supported export pairs, 16/18 fixed positives and 0/18 false positives. The existing Zustand misses were unchanged. These are regression and development checks.
+
+## Independent validation
+
+On 2026-12-24 an independent author prepared 20 distinct files without access to the detectors, prior samples or predictions. Labels describe inclusion of the localForage core. A driver or external global alone is negative. We froze predictions from fae2741 and 2a0bb67 before reading labels. Each file was parsed separately without execution. A second build from the same installed dependencies reproduced all checksums and rescoring reproduced the predictions.
+
+| Index | Positives detected | False positives | Votes across combined controls |
+| --- | ---: | ---: | ---: |
+| fae2741 | 9/10 | 1/10 | 8 |
+| 2a0bb67 | 9/10 | 0/10 | 0 |
+
+The nine 1.x hits covered 1.0.4, 1.2.10, 1.3.3, 1.4.3, 1.5.7, 1.6.0, 1.7.4, 1.8.1 and 1.10.0. Inputs included published builds with and without the Promise shim, application bundles, source entries and a Cordova driver integration. Both indexes missed the 0.9.3 minified distribution with one distinct vote against a threshold of two. This is an older-release coverage gap. Any tuning on that file counts as development work.
+
+Controls covered lie 3.1.1 with storage and WebSQL, Dexie, idb-keyval, store.js, localstorage-slim, an external adapter and Cordova driver code. The original false positive was the esbuild storage bundle with lie (eight votes). The WebSQL variant had one vote. After exclusion every control had zero votes. Pooling the ten controls into a single scan was a separate diagnostic. The sample is too small to estimate web-wide accuracy.
+
+Both indexes also reported sentry-browser in the two idb-keyval 6.2.2 controls (legacy store migration and draft autosave). Neither recipe imported Sentry. Investigate this separately before changing attribution. These cases are now disclosed.
+
+Browser applications used esbuild 0.25.10 with either its own minifier or Terser 5.43.1. The frozen SHA-256 digests identify the independent batch and prediction record.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| SHA256SUMS | `0c7b4f70273d7cec6a3a27b878a810f56e20779ada7dd192c5687146439abb92` |
+| Labels | `9f895289ddf83b83c97e7092e7590dc68e04171f6ead11beed3ddef9b2580668` |
+| Predictions | `1cd2bb82cf0da40b7a1854ae9929d7a7809b92b66ac21395ddcb221d3606585b` |
