@@ -1,0 +1,24 @@
+[
+  {
+    "key": "jsdelivrAsset",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "resource",
+    "reason": "The page references an asset on the jsDelivr CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jsdelivrRequest",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "request",
+    "initiator": [
+      "script",
+      "link"
+    ],
+    "reason": "A script or link load was observed on the jsDelivr CDN.",
+    "specificity": "distinctive"
+  }
+]

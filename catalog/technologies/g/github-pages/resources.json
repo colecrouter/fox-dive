@@ -1,0 +1,8 @@
+[
+  {
+    "key": "githubPagesHost",
+    "documentSubdomain": "github.io",
+    "reason": "The document is on a default GitHub Pages account domain.",
+    "specificity": "distinctive"
+  }
+]

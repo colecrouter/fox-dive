@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked script, module and stylesheet references against host and link lookalikes."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Checked script and link initiators. Unobserved imports may be missed."
+  }
+}

@@ -6,6 +6,7 @@ export type Check = {
 	specificity?: string;
 	selector?: string;
 	hosts?: string[];
+	documentSubdomain?: string;
 	probe?: Probe;
 	runtime?: Runtime;
 	responseHeader?:
@@ -81,6 +82,7 @@ type Host = { key: string; tag?: string; path?: string; prefix?: string };
 export type Plan = {
 	selectors: Record<string, string>;
 	hosts: Record<string, Host[]>;
+	documentSubdomains?: Record<string, string>;
 	paths: { key: string; contains: string }[];
 	probes?: { key: string; probe: Probe }[];
 	runtime?: { key: string; runtime: Runtime }[];

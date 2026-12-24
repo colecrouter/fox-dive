@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "factory exposed",
+    "expected": true,
+    "html": "<main></main><script>window.Popper={createPopper(){}}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "legacy modifier",
+    "expected": true,
+    "html": "<main></main><script>window.Popper={Defaults:{modifiers:{preventOverflow:{fn(){}}}}}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "unrelated binding",
+    "expected": false,
+    "html": "<main></main><script>window.Popper={}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "unrelated factory",
+    "expected": false,
+    "html": "<main></main><script>window.createPopper=()=>{}</script>",
+    "ready": "main"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "GitHub Pages",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://pages.github.com/",
+  "status": "supported"
+}

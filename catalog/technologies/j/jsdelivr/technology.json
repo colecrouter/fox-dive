@@ -1,0 +1,11 @@
+{
+  "name": "jsDelivr",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "website": "https://www.jsdelivr.com/",
+  "status": "supported"
+}

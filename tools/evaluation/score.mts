@@ -11,7 +11,15 @@ import { inspect } from "@fox-dive/engine";
 export const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
 /** Identify the observed input independently of its label. Changing a label must not silently create a fresh case. */
-export function signature({ id, html, js, requests = [], responseHeaders, serverTiming }: Input) {
+export function signature({
+	id,
+	documentUrl,
+	html,
+	js,
+	requests = [],
+	responseHeaders,
+	serverTiming,
+}: Input) {
 	return digest([
 		id,
 		html?.trim(),
@@ -19,6 +27,7 @@ export function signature({ id, html, js, requests = [], responseHeaders, server
 		requests.map((r) => [r.name, r.initiatorType]),
 		...(responseHeaders ? [{ responseHeaders }] : []),
 		...(serverTiming ? [serverTiming] : []),
+		...(documentUrl ? [{ documentUrl }] : []),
 	]);
 }
 
@@ -71,7 +80,7 @@ export function score(
 	} else {
 		// The markup cohort never executes or downloads scripts. Timing entries are supplied data.
 		const { window } = new JSDOM(html, {
-			url: "https://fixture.invalid/",
+			url: input.documentUrl ?? "https://fixture.invalid/",
 			virtualConsole: new VirtualConsole(),
 		});
 		try {

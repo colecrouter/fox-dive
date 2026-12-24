@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "script cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "expected": true,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "link cdn.jsdelivr.net/npm/demo@1/style.css",
+    "expected": true,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/demo@1/style.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "script cdn.jsdelivr.net.example.org/main.js",
+    "expected": false,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net.example.org/main.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch example.org/?url=cdn.jsdelivr.net",
+    "expected": false,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/?url=cdn.jsdelivr.net",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

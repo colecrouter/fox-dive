@@ -78,6 +78,10 @@
 							"maxLength": 256,
 							"pattern": "^[^\\r\\n]*$"
 						}
+					},
+					"documentUrl": {
+						"type": "string",
+						"pattern": "^https?://[^/\\s]+"
 					}
 				},
 				"additionalProperties": false

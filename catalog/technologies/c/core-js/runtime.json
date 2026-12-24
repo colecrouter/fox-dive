@@ -1,0 +1,16 @@
+[
+  {
+    "key": "coreJsGlobalMode",
+    "runtime": {
+      "global": "__core-js_shared__",
+      "path": [
+        "versions",
+        "0",
+        "mode"
+      ],
+      "equals": "global"
+    },
+    "reason": "The first core-js registry entry declares global mode.",
+    "specificity": "distinctive"
+  }
+]

@@ -10,6 +10,7 @@ const checkFields = new Set([
 	"reason",
 	"selector",
 	"hosts",
+	"documentSubdomain",
 	"probe",
 	"runtime",
 	"responseHeader",
@@ -99,6 +100,7 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 			check.package,
 			check.selector,
 			check.hosts,
+			check.documentSubdomain,
 			check.contains,
 			check.probe || check.runtime,
 			check.customPropertyPrefix,
@@ -151,6 +153,16 @@ function indexCheck(
 		id + " package options require package",
 	);
 
+	if (check.documentSubdomain) {
+		const domain = check.documentSubdomain;
+		assert(
+			/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]+$/.test(domain),
+			id + " invalid document domain",
+		);
+		claim(signatures, id, ["documentSubdomain", domain]);
+		(plan.documentSubdomains ??= Object.create(null))[domain] = key;
+		return;
+	}
 	if (responseHeader) return indexHeader(plan, signatures, id, key, responseHeader);
 	if (serverTiming) return indexTiming(plan, signatures, id, key, serverTiming);
 	if (pkg) return indexPackage(plan, id, check, pkg);

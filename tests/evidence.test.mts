@@ -354,3 +354,48 @@ test("a versioned or keyed script can be declared and observed under one signal"
 		}
 	}
 });
+
+test("document hosting requires one label on the page itself", () => {
+	function build(domain: string) {
+		return compile([
+			{
+				id: "demo",
+				name: "Demo",
+				layers: ["infrastructure"],
+				functions: ["hosting"],
+				checks: [
+					{
+						key: "hosted",
+						reason: "Provider domain",
+						specificity: "distinctive",
+						documentSubdomain: domain,
+					},
+				],
+			},
+		]).plan;
+	}
+	assert.throws(() => build("example..org"));
+	const plan = build("example.org");
+	for (const [url, expected] of [
+		["https://team-2.example.org/app", true],
+		["https://example.org/", false],
+		["https://team.example.org.invalid/", false],
+		["https://a.b.example.org/", false],
+		["https://name.example.org:8080/", false],
+		["https://-bad.example.org/", false],
+		["https://other.test/", false],
+	] as const) {
+		const { window: w } = new JSDOM(
+			'<base href="https://team.example.org/"><script src="app.js"></script>',
+			{ url },
+		);
+		try {
+			for (const doc of [w.document, w.document.implementation.createHTMLDocument()]) {
+				const { page } = discover(plan, doc, w.location, { getEntriesByType: () => [] });
+				assert.equal(!!page.hosted, expected && doc === w.document, url);
+			}
+		} finally {
+			w.close();
+		}
+	}
+});

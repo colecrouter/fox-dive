@@ -1,0 +1,62 @@
+[
+  {
+    "key": "popperMinCdnjs",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/popper.js/{version}/umd/popper.min.js",
+    "reason": "A versioned Popper UMD script was referenced or observed on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "popperCdnjs",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/popper.js/{version}/umd/popper.js",
+    "reason": "A versioned Popper UMD script was referenced or observed on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "popperLegacy",
+    "package": "popper.js",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/umd/popper.js",
+      "dist/umd/popper.min.js"
+    ],
+    "reason": "A popper.js positioning bundle was referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "popperCore",
+    "package": "@popperjs/core",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/umd/popper.js",
+      "dist/umd/popper.min.js",
+      "dist/umd/popper-lite.js",
+      "dist/umd/popper-lite.min.js",
+      "dist/umd/popper-base.js",
+      "dist/umd/popper-base.min.js"
+    ],
+    "reason": "A @popperjs/core positioning bundle was referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
+  }
+]

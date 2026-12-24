@@ -1,0 +1,13 @@
+{
+  "name": "Popper",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "positioning"
+  ],
+  "website": "https://popper.js.org/",
+  "status": "supported",
+  "library": true
+}

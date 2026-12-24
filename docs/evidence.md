@@ -43,6 +43,8 @@ A depth limit of 32 and a combined budget of 100,000 sheets, rules, declarations
 
 ## Resource references and requests
 
+`documentSubdomain` matches exactly one DNS label before the specified domain on an HTTP(S) document with a default port. Only the actual document location counts. A base URL, iframe, link or asset cannot establish the hosting provider. Static evaluation cases may specify `documentUrl` to set the inert document location without making a request.
+
 [Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A `contains` check looks for a path fragment followed by at least one further character.
 
 A supporting path check can opt into `sameOriginImages: true`. For images the path must start with the declared fragment and contain a suffix. The collector inspects src on the first 400 images, resolves relative paths against the document base and compares origins against the page. It skips credentials, non-HTTP URLs and inputs over 8,192 characters. It reports truncation under coverage.images. Scripts and images share the same vote. Images never enter script acquisition. Offline HTML resolves against a synthetic origin, so absolute first-party URLs can be missed.

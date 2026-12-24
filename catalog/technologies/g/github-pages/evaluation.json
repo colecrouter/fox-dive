@@ -1,0 +1,65 @@
+[
+  {
+    "pattern": "reader.github.io/",
+    "expected": true,
+    "source": "Synthetic document location",
+    "documentUrl": "https://reader.github.io/",
+    "html": ""
+  },
+  {
+    "pattern": "example-team.github.io/project/",
+    "expected": true,
+    "source": "Synthetic document location",
+    "documentUrl": "https://example-team.github.io/project/",
+    "html": "<main>App</main>"
+  },
+  {
+    "pattern": "docs42.github.io/manual/v1/index.html",
+    "expected": true,
+    "source": "Synthetic document location",
+    "documentUrl": "https://docs42.github.io/manual/v1/index.html",
+    "html": ""
+  },
+  {
+    "pattern": "github.io/",
+    "expected": false,
+    "source": "Synthetic document location",
+    "documentUrl": "https://github.io/",
+    "html": ""
+  },
+  {
+    "pattern": "example.github.io.invalid/",
+    "expected": false,
+    "source": "Synthetic document location",
+    "documentUrl": "https://example.github.io.invalid/",
+    "html": ""
+  },
+  {
+    "pattern": "example.org/",
+    "expected": false,
+    "source": "Synthetic document location",
+    "documentUrl": "https://example.org/",
+    "html": "<base href=\"https://reader.github.io/\"><script src=\"app.js\"></script>"
+  },
+  {
+    "pattern": "github.com/reader/project",
+    "expected": false,
+    "source": "Synthetic document location",
+    "documentUrl": "https://github.com/reader/project",
+    "html": ""
+  },
+  {
+    "pattern": "example.org/?host=reader.github.io",
+    "expected": false,
+    "source": "Synthetic document location",
+    "documentUrl": "https://example.org/?host=reader.github.io",
+    "html": ""
+  },
+  {
+    "pattern": "nested.reader.github.io/",
+    "expected": false,
+    "source": "Synthetic document location",
+    "documentUrl": "https://nested.reader.github.io/",
+    "html": ""
+  }
+]

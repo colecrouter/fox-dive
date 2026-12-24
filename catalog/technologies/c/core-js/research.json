@@ -1,0 +1,10 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "Compared global and pure registrations. Missing or pure-first version records cannot establish the global distribution."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Compared full and selective builds, the pure sibling and both pinned Vue bundles. The registry string alone is shared."
+  }
+}

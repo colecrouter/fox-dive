@@ -134,6 +134,29 @@
 					}
 				},
 				"required": ["key", "specificity", "reason", "package", "distributions", "assets"]
+			},
+			{
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"key": {
+						"type": "string",
+						"minLength": 1,
+						"pattern": "^[a-z][a-zA-Z0-9]*$"
+					},
+					"specificity": {
+						"enum": ["supporting", "distinctive", "identifying"]
+					},
+					"reason": {
+						"type": "string",
+						"minLength": 1
+					},
+					"documentSubdomain": {
+						"type": "string",
+						"pattern": "^[a-z0-9.-]+[.][a-z]+$"
+					}
+				},
+				"required": ["key", "specificity", "reason", "documentSubdomain"]
 			}
 		]
 	}

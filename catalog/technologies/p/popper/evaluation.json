@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "script cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js",
+    "expected": true,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script unpkg.com/@popperjs/core@2/dist/umd/popper-lite.min.js",
+    "expected": true,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@popperjs/core@2/dist/umd/popper-lite.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch unpkg.com/popper.js@1/dist/umd/popper.js",
+    "expected": false,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/popper.js@1/dist/umd/popper.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.min.js",
+    "expected": false,
+    "source": "Synthetic Resource Timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

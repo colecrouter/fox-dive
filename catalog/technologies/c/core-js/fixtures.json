@@ -1,0 +1,12 @@
+{
+  "positive": [
+    {
+      "coreJsGlobalMode": true
+    }
+  ],
+  "negative": [
+    {
+      "coreJsGlobalMode": false
+    }
+  ]
+}

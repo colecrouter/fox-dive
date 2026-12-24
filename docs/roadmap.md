@@ -37,13 +37,18 @@ The workspace tools, shared packages, extension, scan CLI and tests use strict T
 3. **7.3 complete.** [Scan measurements](scan-performance.md) cover two passes over 14 routes and 102 controlled infrastructure cases. Reload recovered 26 target positives in the controlled set. Track popup interruptions and missing replay resources separately from detector misses.
 4. **7.4 complete.** The [ranked follow-ups and fingerprint replay](validation-priorities.md) prioritize JSZip attribution and interrupted reloads. Broad pruning lost coverage. The initial audit left the shipping index and collision history unchanged.
 
-The [JSZip follow-up](../catalog/technologies/j/jszip/notes.md) restricts votes to reviewed functions and retains collision history. [Popup recovery](network-evidence.md) explains interrupted reloads on reopening and keeps retries explicit. The next catalogue candidates are GitHub Pages, jsDelivr, core-js and Popper.
+The [JSZip follow-up](../catalog/technologies/j/jszip/notes.md) restricts votes to reviewed functions and retains collision history. [Popup recovery](network-evidence.md) explains interrupted reloads on reopening and keeps retries explicit. The final catalogue pass covered [GitHub Pages](../catalog/technologies/g/github-pages/notes.md), [jsDelivr](../catalog/technologies/j/jsdelivr/notes.md), [core-js](../catalog/technologies/c/core-js/notes.md) and [Popper](../catalog/technologies/p/popper/notes.md). These are development checks. The original blind results remain unchanged.
+
+Further detector work belongs in the catalogue backlog. This includes private Popper bundles, older core-js registries and compact fingerprint coverage. None blocks Phase 8.
 
 ## 8 — Release preparation (next)
 
-- Choose a project license, assemble third-party notices and review privacy and store requirements.
-- Automate versioning and release packaging. Prepare store artwork, onboarding and documentation.
-- Evaluate Firefox support and document platform differences.
+1. **8.1 — Licensing and attribution.** Choose the project license and assemble third-party notices for source and release artifacts.
+2. **8.2 — Privacy and permissions.** Review data handling, requested permissions and store disclosures.
+3. **8.3 — Release automation.** Automate versioning, reproducible packaging and artifact checks.
+4. **8.4 — Firefox assessment.** Evaluate compatibility and document platform differences.
+5. **8.5 — Store materials.** Prepare artwork, onboarding and public documentation.
+6. **8.6 — Release candidate.** Verify packaged builds, installation, updates and essential scan flows.
 
 ## Research and deferred decisions
 

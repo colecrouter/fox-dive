@@ -33,6 +33,26 @@ export function discover(
 
 	const page: Record<string, boolean> = {};
 
+	// Only a live document has a location. A detached timing replay, a base
+	// element or an asset on the provider's domain cannot establish hosting.
+	const site = document.location;
+	if (
+		plan.documentSubdomains &&
+		site &&
+		!site.port &&
+		(site.protocol === "https:" || site.protocol === "http:")
+	) {
+		const host = site.hostname;
+		const dot = host.indexOf(".");
+		const domain = host.slice(dot + 1);
+		if (
+			dot > 0 &&
+			/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(host.slice(0, dot)) &&
+			Object.hasOwn(plan.documentSubdomains, domain)
+		)
+			page[plan.documentSubdomains[domain]] = true;
+	}
+
 	// The same script can appear in markup and resource timing. Deduplicate
 	// by URL without the fragment and omit query parameters from display labels.
 	function external(raw: string, declared = false) {

@@ -2,7 +2,7 @@
 
 Generated with `npm run --silent backlog`. See [review criteria](lifecycle.md).
 
-## supported (174)
+## supported (177)
 
 ## experimental (5)
 

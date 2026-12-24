@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js\"></script>",
+    "<script src=\"https://unpkg.com/popper.js@1.14.7/dist/umd/popper.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js.map\"></script>",
+    "<script src=\"https://unpkg.com/@popperjs/core@2/dist/umd/enums.js\"></script>",
+    "<script src=\"https://unpkg.com/bootstrap@4.6.2/dist/js/bootstrap.min.js\"></script>",
+    "<script src=\"https://unpkg.com/popper.js-extra/dist/umd/popper.js\"></script>",
+    "<div data-popper-placement=\"bottom\"></div>"
+  ]
+}

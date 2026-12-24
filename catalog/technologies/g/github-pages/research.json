@@ -1,0 +1,6 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked default account and project URLs. Custom domains need independent evidence."
+  }
+}

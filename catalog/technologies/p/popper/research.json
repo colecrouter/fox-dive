@@ -1,0 +1,18 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked cdnjs and npm CDNs across both major distributions."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Checked removed scripts and downloads."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Checked UMD factory and legacy modifier paths. Local bindings are inaccessible."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Private Popper bundles and embedded Bootstrap copies require separate attribution research."
+  }
+}

@@ -15,6 +15,7 @@ export type Input = {
 	expected: boolean;
 	source: string;
 	html?: string;
+	documentUrl?: string;
 	js?: string;
 	bundle?: { entry: string; exports: string[] };
 	requests?: { name: string; initiatorType: string }[];

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "global 2.x",
+    "expected": true,
+    "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[{version:\"2.6.12\",mode:\"global\"}]}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "global 3.x",
+    "expected": true,
+    "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[{version:\"3.41.0\",mode:\"global\"}]}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "global then pure",
+    "expected": true,
+    "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[{mode:\"global\"},{mode:\"pure\"}]}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "pure package",
+    "expected": false,
+    "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[{mode:\"pure\"}]}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "legacy store",
+    "expected": false,
+    "html": "<main></main><script>window[\"__core-js_shared__\"]={keys:{}}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "empty history",
+    "expected": false,
+    "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[]}</script>",
+    "ready": "main"
+  }
+]

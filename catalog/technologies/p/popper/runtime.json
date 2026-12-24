@@ -1,0 +1,29 @@
+[
+  {
+    "key": "popperCreate",
+    "runtime": {
+      "global": "Popper",
+      "path": [
+        "createPopper"
+      ],
+      "type": "function"
+    },
+    "reason": "Popper exposes the createPopper factory.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "popperDefaults",
+    "runtime": {
+      "global": "Popper",
+      "path": [
+        "Defaults",
+        "modifiers",
+        "preventOverflow",
+        "fn"
+      ],
+      "type": "function"
+    },
+    "reason": "Popper exposes the legacy default placement configuration.",
+    "specificity": "distinctive"
+  }
+]
