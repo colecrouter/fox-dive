@@ -1,0 +1,26 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Checked direct and wrapped notifier builds, alternate distributions, standalone stack utilities and competing reporters. Runtime evidence supports the product without identifying the exact wrapper."
+  },
+  "dom": {
+    "status": "not applicable",
+    "reason": "Error reporting does not require a user interface."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The notifier requires no distinctive stylesheet."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "Hosted notifier URLs may help with inaccessible distributions. This review isolates bundled code."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "An observed request could identify the service independently. No telemetry was sent in this trial."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "A browser global could identify some distributions. Static package attribution does not require initializing the notifier."
+  }
+}

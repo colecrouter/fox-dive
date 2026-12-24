@@ -52,7 +52,7 @@ The only changed classification was idb-keyval 6.3.0. Its two votes disappeared.
 
 ### Secondary findings
 
-The popup would show @bugsnag/browser as Confirmed on Airbrake 2.1.9 (18 votes) and stacktrace-js 2.0.2 (20 votes). Neither build's esbuild input metadata listed a Bugsnag module. Both included stackframe and error-stack-parser. Investigate shared code before assigning a cause. These cases are now disclosed.
+The popup would show @bugsnag/browser as Confirmed on Airbrake 2.1.9 (18 votes) and stacktrace-js 2.0.2 (20 votes). Neither build's esbuild input metadata listed a Bugsnag module. Both included stackframe and error-stack-parser. The [Bugsnag follow-up](../../b/bugsnag-js/notes.md#shared-stack-utilities) reproduced the votes with standalone stack utilities. These cases are now disclosed.
 
 ### Reproduction record
 

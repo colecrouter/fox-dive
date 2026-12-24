@@ -122,3 +122,27 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 		}
 	}
 });
+
+test("Bugsnag runtime retains notifier votes without claiming stack utilities", () => {
+	// Representative keys from the disclosed Airbrake and stacktrace-js
+	// bundles. A shared helper must contribute nothing, even across chunks.
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		const runtime = (key: string) =>
+			find(key)?.find((hit) => hit.name === "runtime:@bugsnag/browser");
+		for (const key of [
+			"8ffbefb1cda27afff504afa3", // StackFrame
+			"fe22fa174b83367ba62242c8", // ErrorStackParser
+			"77849672eda57fc33e6ffd96", // parseV8OrIE
+			"86b3c70b1da37b3fbf0741dc", // StackGenerator backtrace
+			"c3a223fa577276d07ac8c23a", // anonymous generator wrapper
+		])
+			assert.equal(runtime(key), undefined, key);
+
+		// createBugsnagError and notify in the matching browser SDK bundle.
+		const create = runtime("0471cdcaece96d62710c7555");
+		const notify = runtime("d2ee45ef0fdabab1590ec30d");
+		assert(create && notify);
+		assert.notEqual(create.vote, notify.vote);
+	}
+});

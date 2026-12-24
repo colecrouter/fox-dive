@@ -1,0 +1,24 @@
+{
+  "exclude": {
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>": "Shared with the standalone stack-generator build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.<anonymous>": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.StackFrame$$fromString": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.StackFrame": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.setEvalOrigin": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.<anonymous>.toString": "Shared with the standalone stackframe build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.<anonymous>.StackGenerator$$backtrace": "Shared with the standalone stack-generator build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$extractLocation": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parse": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseFFOrSafari": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseFFOrSafari.<anonymous>": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera10": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera11": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera11.<anonymous>": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseOpera9": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseV8OrIE": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag.",
+    "@bugsnag/browser/dist/bugsnag.js#<anonymous>.ErrorStackParser.ErrorStackParser$$parseV8OrIE.<anonymous>": "Shared with the standalone error-stack-parser build. Not specific to Bugsnag."
+  }
+}
