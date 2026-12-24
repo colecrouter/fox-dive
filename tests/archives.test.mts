@@ -1,13 +1,44 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
 import test from "node:test";
 import { checkBundledModules } from "../tools/notices.mts";
+import { productVersion } from "../tools/version.mts";
 import { ZipEntry } from "node:zlib";
 
-for (const [dir, archive] of [
-	["dist/extension", "dist/fox-dive-100.zip"],
-	["dist/extension-compact", "dist/fox-dive.zip"],
+const version = productVersion(".");
+test("release provenance identifies this product, parser, indexes and locks", () => {
+	const record = JSON.parse(readFileSync("dist/provenance.json", "utf8"));
+	assert.equal(record.product, version);
+	for (const file of [
+		"Cargo.lock",
+		"package-lock.json",
+		"dist/assets/catalog.bin",
+		"dist/assets/compact.bin",
+		"dist/assets/engine.wasm",
+		"dist/assets/signals.json",
+	])
+		assert.equal(
+			record.assets[file],
+			createHash("sha256").update(readFileSync(file)).digest("hex"),
+			file,
+		);
+});
+
+test("CLI reports the product version", () => {
+	assert.equal(
+		execFileSync(process.execPath, ["dist/cli/index.mjs", "--version"], {
+			encoding: "utf8",
+		}).trim(),
+		"fox-dive v" + version,
+	);
+});
+
+for (const [dir, archive, index] of [
+	["dist/extension", "dist/fox-dive-100.zip", "catalog.bin"],
+	["dist/extension-compact", "dist/fox-dive.zip", "compact.bin"],
 ]) {
 	test(`${archive} contains the unpacked extension at its root`, () => {
 		const files = readdirSync(dir, { recursive: true, encoding: "utf8" })
@@ -15,9 +46,13 @@ for (const [dir, archive] of [
 			.map((name) => name.split(sep).join("/"));
 		const entries = [...ZipEntry.read(readFileSync(archive))];
 		assert.deepEqual(entries.map((entry) => entry.name).sort(), files.sort());
-		assert.deepEqual(
-			JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")),
-			JSON.parse(readFileSync("tests/extension-manifest.json", "utf8")),
+		assert.deepEqual(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")), {
+			...JSON.parse(readFileSync("tests/extension-manifest.json", "utf8")),
+			version,
+		});
+		assert.ok(
+			readFileSync(join(dir, "db.bin")).equals(readFileSync(join("dist/assets", index))),
+			index,
 		);
 		assert.deepEqual(readFileSync(join(dir, "PRIVACY.txt")), readFileSync("PRIVACY.md"));
 		for (const asset of ["engine.wasm", "signals.json"]) {

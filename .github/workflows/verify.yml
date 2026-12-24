@@ -1,5 +1,10 @@
 name: Verify Fox Dive
-on: [push, pull_request]
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -17,17 +22,29 @@ jobs:
       - run: rustup component add rustfmt
       - run: vp install --frozen-lockfile
       - run: vp exec playwright install --with-deps chromium
-      - run: vp run verify
+      - name: Verify ordinary changes
+        if: github.event_name != 'workflow_dispatch' && github.ref_type != 'tag'
+        run: vp run verify
+      - name: Verify and reproduce a release candidate
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+        run: vp run release
       - name: Reproduce source observations from pinned packages
         run: |
           vp run optional install fingerprints
           vp exec tsrs --noEmit -p tools/fingerprints/training
           vp run fingerprints collect --check
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'workflow_dispatch' && github.ref_type != 'tag'
         with:
           name: fox-dive
           path: |
             dist/*.zip
             dist/provenance.json
             dist/playground/index.html
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+        with:
+          name: fox-dive-candidate-${{ github.sha }}
+          path: dist/release/
           if-no-files-found: error

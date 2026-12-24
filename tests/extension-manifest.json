@@ -1,7 +1,6 @@
 {
 	"manifest_version": 3,
 	"name": "Fox Dive",
-	"version": "0.1.0",
 	"description": "Identify technologies on the active page locally. Scans inspect page content and may request HTTPS scripts again.",
 	"permissions": ["activeTab", "scripting"],
 	"optional_permissions": ["webRequest"],
