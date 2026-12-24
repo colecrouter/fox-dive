@@ -9,7 +9,7 @@ export type Observation = {
 	offset?: number;
 };
 type Inventory = {
-	builds: { role: string; variant: string; entry: string; rows: Observation[] }[];
+	builds: { dir: string; role: string; variant: string; entry: string; rows: Observation[] }[];
 	controls: { truth: string[]; keys: string[] }[];
 };
 import { createHash } from "node:crypto";

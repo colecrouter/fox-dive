@@ -11,42 +11,8 @@ const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 // Vite+ prepares the catalogue for both tasks and validates fingerprints for production.
 const dev = process.argv.includes("--dev");
 
-// The production catalogue determines which structural detectors can ship.
-const target = "wasm32-unknown-unknown";
-const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
-const development = "dist/development";
-const { technologies } = await import("../packages/technologies/dist/production.mjs");
-
-function hasStructure(d: { observability: { javascript: readonly string[] } }) {
-	return d.observability.javascript.includes("structural");
-}
-const structural = Object.values(technologies)
-	.filter(hasStructure)
-	.map((d) => d.id);
-
-// Build every Rust detector for evaluation first, even if the shell has a filter set.
-run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: undefined } });
-const { target_directory } = JSON.parse(
-	execFileSync("cargo", ["metadata", "--format-version=1", "--no-deps", "--locked"], {
-		encoding: "utf8",
-	}),
-);
-
-const assets = "dist/assets";
-mkdirSync(assets, { recursive: true });
-mkdirSync(development, { recursive: true });
-const wasm = join(target_directory, target, "release/fingerprint.wasm");
-
-// Both Cargo invocations write the same file. Save the unrestricted build
-// before a filtered rebuild can overwrite it.
-copyFileSync(wasm, development + "/engine.wasm");
+const { target, assets, development } = await import("./wasm.mts");
 run("node", ["tools/fingerprints/index.mts", "development", development]);
-
-// Reuse the first binary when every structural detector is supported.
-const { technologies: full } = await import("@fox-dive/technologies/generated");
-if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id)))
-	run("cargo", args, { env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") } });
-copyFileSync(wasm, assets + "/engine.wasm");
 run("node", ["tools/fingerprints/index.mts", "production", assets]);
 await import("./catalog/provenance.mts");
 copyFileSync("LICENSE", join(assets, "LICENSE.txt"));

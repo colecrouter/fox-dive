@@ -157,3 +157,92 @@ test("prebundled distributions can select exact functions without admitting depe
 		assert.throws(() => selection({ include: [name] }, "pkg"), /module paths/);
 	}
 });
+
+import { references, variants } from "./author.mts";
+import { inspector } from "./inspect.mts";
+import { hashes } from "./hashes.mts";
+import type { research } from "./grouped.mts";
+
+test("reference blocks share attribution and never run pasted code", () => {
+	const header = `/**
+ * @package example
+ * @version 1.0.0
+ * @source https://example.org/file.js
+ * @license MIT
+ */`;
+	const source = header + "\nfunction first() {}\n/** @line 23 */\nconst second = x => x;";
+	const refs = references(source);
+	assert.deepEqual(
+		refs.map((r) => r.name),
+		["first", "second"],
+	);
+	assert.equal(refs[0].origin, refs[1].origin);
+	assert.throws(() => references("function missing() {}"), /Missing attribution/);
+	assert.throws(() => references(source.replace("@license MIT", "")), /Missing @license/);
+	assert.throws(() => references(source.replace("https:", "http:")), /HTTPS/);
+	assert.throws(() => references(source + "\nthrow new Error()"), /Only function/);
+	assert.throws(() => references(source + header), /without a function/);
+});
+
+test("authored variants require a matching release and unique upstream ownership", async (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-dive-author-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const d = { id: "rxjs", package: "rxjs", exports: ["of"], dir };
+	refreshLocks([d]);
+	const version = checkLock(d)[0].version;
+	const body =
+		"function example(a){ return a.active ? a.entries.map(item=>item.id+item.name+item.total+item.tax+item.price) : a.other.concat(a.list).filter(item=>item.enabled) }";
+	const header = `/**
+ * @package rxjs
+ * @version ${version}
+ * @source https://example.org/file.js
+ * @license Apache-2.0
+ */
+`;
+	const outputs = await variants(body, hashes);
+	const keys = [...new Set(outputs.map((v) => v.key!))];
+	assert(keys.length && keys.every(Boolean));
+	const rows = keys.map((key) => ({
+		key,
+		paths: ["node_modules/rxjs/index.js"],
+		name: "rxjs/index.js#example",
+		offset: 1,
+	}));
+	const inventory: ReturnType<typeof research> = {
+		owners: new Map(keys.map((k) => [k, new Set(["rxjs"])])),
+		negative: new Set(),
+		controls: new Map(),
+		entries: [
+			{
+				d,
+				data: {
+					builds: [{ dir: "current", role: "primary", entry: "rxjs", variant: "readable", rows }],
+					controls: [],
+				},
+				siblings: new Set(),
+				primary: new Map(),
+			},
+		],
+	};
+	const inspect = inspector(d, { rxjs: [] }, inventory, hashes);
+	const report = await inspect(header + body + "\n" + body.replace("example", "other"));
+	assert.deepEqual(report.errors, []);
+	const approved = await inspector(d, { rxjs: keys }, inventory, hashes)(header + body);
+	assert.deepEqual(approved.errors, []);
+	assert.deepEqual(approved.additions, []);
+	assert.match(approved.lines.join("\n"), /already approved/);
+	assert.deepEqual(report.additions, keys);
+	assert.match(report.lines.join("\n"), /duplicate/);
+	assert.match(report.lines.at(-1)!, /across 1 source groups/);
+	assert((await inspect(header.replace(version, "0.0.0") + body)).errors.length);
+	assert((await inspect(header + "function tiny() {}")).errors.length);
+	assert((await inspect(header + body.replace("active", "changed"))).errors.length);
+	await assert.rejects(inspect(header.replace("rxjs", "another") + body), /@package/);
+	for (const k of keys) inventory.owners.get(k)!.add("other");
+	const conflict = await inspect(header + body);
+	assert(conflict.errors.length);
+	assert.deepEqual(conflict.additions, []);
+	assert.match(conflict.lines.join("\n"), /shared with other/);
+	for (const k of keys) inventory.negative.add(k);
+	assert.match((await inspect(header + body)).lines.join("\n"), /background collision/);
+});

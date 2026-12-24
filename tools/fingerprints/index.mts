@@ -2,17 +2,17 @@ import type { Groups } from "./source.mts";
 // Training dependencies live in an isolated install with their own typecheck.
 const trainingModule = "./training/train.mts";
 import { inputRoots, checkLock, refreshLocks, comparisonSource } from "./locks.mts";
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { globSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { definitions, snapshot, names, json } from "./source.mts";
 
 import { load, recipes } from "./observations.mts";
-import { plan, encode } from "./grouped.mts";
+import { plan, research, encode } from "./grouped.mts";
 
-// Keep extraction optional. A normal build reads the reviewed text and trace data.
-const [action, arg] = process.argv.slice(2);
+// Bulk training stays optional. Builds compile attributed functions against local observations.
+const [action, arg, ...options] = process.argv.slice(2);
 const receipt = "tools/fingerprints/review.json";
 const groups: Groups = Object.create(null);
 const compact = new Map();
@@ -42,9 +42,15 @@ for (const d of definitions) {
 	sources.push(...checkLock(d));
 	const expected = names(d);
 	let current;
-	for (const line of readFileSync(d.dir + "/fingerprints.txt", "utf8")
-		.trim()
-		.split(/\r?\n/)) {
+	const legacy = d.dir + "/fingerprints.txt";
+	assert(
+		existsSync(legacy) || existsSync(d.dir + "/references.js"),
+		d.id + " missing reference inputs",
+	);
+	const text = existsSync(legacy)
+		? readFileSync(legacy, "utf8")
+		: expected.map((n) => "[" + n + "]").join("\n");
+	for (const line of text.trim().split(/\r?\n/)) {
 		if (line.startsWith("[")) {
 			current = expected.shift();
 			assert(
@@ -63,6 +69,44 @@ for (const d of definitions) {
 		assert(!signals);
 		signals = json(d.dir + "/signals.json");
 		assert(signals?.every((h) => hash.test(h)));
+	}
+}
+
+// Authoring shares the observation index and vote resolver with the packer.
+// Plain inspect remains the machine-readable package inventory.
+const pathFor = (d: (typeof definitions)[number]) => d.dir + "/references.js";
+const paths = new Set(definitions.map(pathFor));
+for (const file of globSync("catalog/technologies/*/*/javascript/references.js"))
+	assert(paths.has(file), file + " requires references.json");
+const authored = definitions.filter(
+	(d) => Object.hasOwn(groups, d.package) && existsSync(pathFor(d)),
+);
+const preview = action === "inspect" && options.length > 0;
+if (preview || authored.length) {
+	const { inspector, inspectFile } = await import("./inspect.mts");
+	// Verification runs before the regular build on a fresh checkout.
+	if (!existsSync("dist/assets/engine.wasm")) await import("../wasm.mts");
+	const { hashes } = await import("./hashes.mts");
+	const inventory = research();
+	if (preview) {
+		const d = definitions.find((d) => d.id === arg || d.package === arg);
+		assert(d, "Unknown technology");
+		const watch = options.includes("--watch");
+		const rest = options.filter((x) => x !== "--watch");
+		assert(
+			rest.length === 0 || (rest.length === 2 && rest[0] === "--file"),
+			"Use inspect ID [--file PATH] [--watch]",
+		);
+		await inspectFile(rest[1] ?? pathFor(d), inspector(d, groups, inventory, hashes), watch);
+		if (!watch) process.exit(0);
+		// The file watcher keeps Node alive. Do not fall through to metadata inspection.
+		await new Promise<never>(() => {});
+	}
+	for (const d of authored) {
+		const path = pathFor(d);
+		const report = await inspector(d, groups, inventory, hashes)(readFileSync(path, "utf8"));
+		assert(!report.errors.length, path + "\n" + report.errors.join("\n"));
+		groups[d.package].push(...report.additions);
 	}
 }
 
@@ -322,6 +366,6 @@ switch (action) {
 	}
 	default:
 		throw Error(
-			"Use utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id>, explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+			"Use utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
 		);
 }

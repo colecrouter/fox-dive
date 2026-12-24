@@ -1,0 +1,135 @@
+import assert from "node:assert/strict";
+import { parse, type Comment, type Expression } from "acorn";
+import { transform } from "esbuild";
+import { minify } from "@swc/core";
+import { extractTree } from "./training/extract.mts";
+
+type Origin = { package: string; version: string; source: string; license: string };
+export type Reference = { origin: Origin; name: string; line: number; code: string };
+
+// Parse the file as data. Never import, evaluate or resolve imports from contributed JS.
+export function references(text: string): Reference[] {
+	const comments: Comment[] = [];
+	const tree = parse(text, {
+		ecmaVersion: "latest",
+		sourceType: "module",
+		locations: true,
+		onComment: comments,
+	});
+	const result: Reference[] = [];
+	let origin: Origin | undefined,
+		previous = 0,
+		unused = false;
+	let cursor = 0;
+	for (const statement of tree.body) {
+		// Consume comments once, including any JSDoc inside the preceding body.
+		while (cursor < comments.length && comments[cursor].end <= statement.start) {
+			const comment = comments[cursor++];
+			if (comment.start < previous || comment.type !== "Block" || !comment.value.startsWith("*"))
+				continue;
+			const fields = new Map<string, string>();
+			for (const line of comment.value.split("\n")) {
+				const tag = line
+					.trim()
+					.replace(/^\*\s*/, "")
+					.match(/^@(\S+)\s*(.*)$/);
+				if (!tag) continue;
+				const [, key, value] = tag;
+				assert(!fields.has(key), "Duplicate @" + key);
+				fields.set(key, value.trim());
+			}
+			if (!fields.size) continue;
+			if (fields.has("line")) {
+				assert(/^[1-9]\d*$/.test(fields.get("line")!), "Invalid @line");
+				fields.delete("line");
+				if (!fields.size) continue;
+			}
+			assert(!unused, "Attribution without a function");
+			for (const key of ["package", "version", "source", "license"])
+				assert(fields.get(key), "Missing @" + key + " in attribution");
+			assert(fields.size === 4, "Unknown attribution tag");
+			origin = Object.fromEntries(fields) as Origin;
+			const url = new URL(origin.source);
+			assert(
+				url.protocol === "https:" && !url.username && !url.password,
+				"Expected HTTPS @source without credentials",
+			);
+			unused = true;
+		}
+		const line = statement.loc!.start.line;
+		assert(origin, "Missing attribution before line " + line);
+		let fn: Expression | typeof statement = statement;
+		let name: string | undefined;
+		if (statement.type === "VariableDeclaration" && statement.declarations.length === 1) {
+			const decl = statement.declarations[0];
+			assert(
+				decl.id.type === "Identifier" && decl.init,
+				"Expected a named function at line " + line,
+			);
+			name = decl.id.name;
+			fn = decl.init;
+		} else if (statement.type === "ExpressionStatement") fn = statement.expression;
+		assert(
+			fn.type === "FunctionDeclaration" ||
+				fn.type === "FunctionExpression" ||
+				fn.type === "ArrowFunctionExpression",
+			"Only function references are allowed at line " + line,
+		);
+		result.push({
+			origin,
+			name: name ?? fn.id?.name ?? "<anonymous>",
+			line,
+			code: text.slice(fn.start, fn.end),
+		});
+		unused = false;
+		previous = statement.end;
+	}
+	assert(result.length, "Paste an attributed function");
+	assert(
+		!comments.some((c) => c.start >= previous && c.value.includes("@package")),
+		"Attribution without a function",
+	);
+	return result;
+}
+
+// Keep an expression live during isolated minification. Nested keys are informative
+// only. Selecting every hash returned by WASM would silently admit unrelated helpers.
+export async function variants(code: string, hashes: (js: string) => string[]) {
+	const expression = "(" + code + ");";
+	const js = "globalThis.demo=" + expression;
+	const outputs = [
+		["original", expression],
+		[
+			"esbuild",
+			(await transform(js, { target: "es2022", minify: true, legalComments: "none" })).code,
+		],
+		["SWC", (await minify(js, { compress: true, mangle: true, ecma: 2022 })).code],
+	];
+	return outputs.map(([variant, source]) => {
+		const tree = parse(source, { ecmaVersion: "latest", sourceType: "module" });
+		const expression = tree.body[0];
+		assert(
+			tree.body.length === 1 && expression.type === "ExpressionStatement",
+			"Unexpected transformation",
+		);
+		const value = expression.expression;
+		const fn = value.type === "AssignmentExpression" ? value.right : value;
+		let key: string | undefined;
+		let nested = 0;
+		extractTree(tree, (node, hash) => {
+			if (node === fn) key = hash;
+			else nested++;
+		});
+		const runtime = hashes(source);
+		return {
+			variant,
+			key,
+			nested,
+			reason: !key
+				? "below extraction threshold"
+				: !runtime.includes(key)
+					? "extractor only"
+					: undefined,
+		};
+	});
+}

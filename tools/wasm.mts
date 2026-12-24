@@ -1,0 +1,44 @@
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+// The production catalogue determines which structural detectors can ship.
+export const target = "wasm32-unknown-unknown";
+const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
+export const development = "dist/development";
+const { technologies } = await import("../packages/technologies/dist/production.mjs");
+
+function hasStructure(d: { observability: { javascript: readonly string[] } }) {
+	return d.observability.javascript.includes("structural");
+}
+const structural = Object.values(technologies)
+	.filter(hasStructure)
+	.map((d) => d.id);
+
+// Build every Rust detector for evaluation first, even if the shell has a filter set.
+execFileSync("cargo", args, {
+	stdio: "inherit",
+	env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: undefined },
+});
+const { target_directory } = JSON.parse(
+	execFileSync("cargo", ["metadata", "--format-version=1", "--no-deps", "--locked"], {
+		encoding: "utf8",
+	}),
+);
+
+export const assets = "dist/assets";
+mkdirSync(assets, { recursive: true });
+mkdirSync(development, { recursive: true });
+const wasm = join(target_directory, target, "release/fingerprint.wasm");
+
+// Both Cargo invocations write the same file. Save the unrestricted build
+// before a filtered rebuild can overwrite it.
+copyFileSync(wasm, development + "/engine.wasm");
+
+// Reuse the first binary when every structural detector is supported.
+const { technologies: full } = await import("@fox-dive/technologies/generated");
+if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id)))
+	execFileSync("cargo", args, {
+		stdio: "inherit",
+		env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") },
+	});
+copyFileSync(wasm, assets + "/engine.wasm");

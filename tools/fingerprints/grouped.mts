@@ -21,7 +21,7 @@ function add<T>(map: Map<string, Set<T>>, key: string, value: T) {
 
 // Resolve ownership *before* applying selections. Even a rejected function
 // or an experimental package can invalidate a previously unique signature.
-function research() {
+export function research() {
 	verifyInputs();
 	const owners = new Map<string, Set<string>>(),
 		negative = new Set<string>(),
@@ -198,8 +198,12 @@ export function selection(config: Selection, id: string) {
 }
 
 /** Check approved keys against all known owners before selecting functions. Rejected observations remain available for collision review. */
-export function plan(approved: Record<string, string[]>) {
-	const { owners, negative, controls, entries } = research();
+export function plan(
+	approved: Record<string, string[]>,
+	inventory = research(),
+	drafts?: ReadonlySet<string>,
+) {
+	const { owners, negative, controls, entries } = inventory;
 	const records = new Map<string, { votes: Map<string, string>; rejected: Map<string, string> }>();
 
 	for (const { d, data, siblings, primary } of entries) {
@@ -248,10 +252,32 @@ export function plan(approved: Record<string, string[]>) {
 						: unique &&
 							!siblings.has(key) &&
 							(!controls.has(key) || controls.get(key)!.has(expected));
+				// An inspector must explain rejected drafts without weakening the assertion
+				// for the approved inventory, including on production builds.
+				if (drafts?.has(key) && (!valid || negative.has(key))) {
+					const others = [...(labels ?? [])].filter((label) => label !== expected);
+					rejected.set(
+						key,
+						negative.has(key)
+							? "background collision"
+							: siblings.has(key)
+								? "shared with sibling"
+								: others.length
+									? "shared with " + others.join(", ")
+									: !labels?.size
+										? "unobserved"
+										: "control conflict",
+					);
+					continue;
+				}
 				assert(valid && !negative.has(key), name + " unverified ownership " + key);
 
 				const choices = candidates.get(key);
 				if (rejected.has(key)) continue;
+				if (!choices && drafts?.has(key)) {
+					rejected.set(key, "unobserved in this entry");
+					continue;
+				}
 				assert(choices, name + " missing observation " + key);
 				const resolved = filter.resolve([...choices]);
 				if (resolved.reason) {
