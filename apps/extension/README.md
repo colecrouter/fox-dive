@@ -45,7 +45,7 @@ The eleven compact bundle targets are Angular, Effect, jQuery, MobX, TanStack Qu
 
 The isolated script reads executable inline script text and collects script URLs from the main document and script-initiated Resource Timing entries. This can include previously loaded lazy chunks. Entries lost from the timing buffer, other frames, worker code, unrequested routes and generated code may be missed.
 
-External scripts may be **requested again** from their original URLs, including query parameters. Requests prefer cached responses, omit credentials and referrers and reject redirects. The bytes can differ from those the page ran. Cross-origin responses generally need CORS permission. Query strings and fragments are omitted from displayed names. No source or findings are sent to an analysis service.
+HTTP script URLs still contribute page evidence, but the worker skips their bodies. External HTTPS scripts may be **requested again** from their original URLs, including query parameters. Requests prefer cached responses, omit credentials and referrers and reject redirects. The bytes can differ from those the page ran. Cross-origin responses generally need CORS permission. Query strings and fragments are omitted from displayed names. No source or findings are sent to an analysis service.
 
 Limits are 300 entries, 2 Mi UTF-16 code units of inline text, 12 MiB per external response and 32 MiB of total body data. Six fetches can run at once with a six-second per-request and fifteen-second overall acquisition deadline. A worker timeout stops scans after thirty seconds. Restricted tabs and unsupported URLs cannot be analyzed. Bad scripts are skipped individually.
 

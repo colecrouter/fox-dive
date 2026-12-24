@@ -32,6 +32,12 @@ async function acquire(scripts: AcquiredScript[]) {
 		while (next < scripts.length) {
 			const item = scripts[next++];
 			if (!item.url) continue;
+			// Keep HTTP references as page evidence without repeating a potentially
+			// sensitive path or query over an unencrypted connection.
+			if (!item.url.startsWith("https://")) {
+				item.error = "HTTPS required";
+				continue;
+			}
 			if (remaining <= 0) {
 				item.error = "Scan size limit";
 				continue;

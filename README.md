@@ -2,6 +2,8 @@
 
 Fox Dive detects technologies using page evidence and JavaScript fingerprints. The Chromium extension scans the current tab on demand. An offline CLI and a markup playground use the same detector catalog.
 
+[Extension privacy policy](PRIVACY.md) · [Chrome Web Store disclosures](docs/store-privacy.md)
+
 ## Build
 
 Use Node 26.8 or newer with npm and Rust stable with Cargo and rustfmt. With nvm, run `nvm install` in the repository root. Archive tests use the experimental ZIP reader in `node:zlib`, so an experimental warning is expected. Install the [Vite+ CLI](https://viteplus.dev/guide/) for workspace commands. Vite+ selects npm from the root lockfile. Run from the repository root.

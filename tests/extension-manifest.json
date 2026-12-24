@@ -2,16 +2,16 @@
 	"manifest_version": 3,
 	"name": "Fox Dive",
 	"version": "0.1.0",
-	"description": "Inspect the current page\u2019s JavaScript for bundled libraries using local static analysis.",
+	"description": "Identify technologies on the active page locally. Scans inspect page content and may request HTTPS scripts again.",
 	"permissions": ["activeTab", "scripting"],
 	"optional_permissions": ["webRequest"],
 	"action": {
-		"default_title": "Scan JavaScript with Fox Dive",
+		"default_title": "Identify page technologies with Fox Dive",
 		"default_icon": { "16": "icon16.png", "24": "icon24.png", "32": "icon32.png" },
 		"default_popup": "popup.html"
 	},
 	"content_security_policy": {
-		"extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+		"extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https:"
 	},
 	"icons": {
 		"16": "icon16.png",

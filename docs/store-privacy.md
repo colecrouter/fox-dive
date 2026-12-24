@@ -1,0 +1,36 @@
+# Chrome Web Store privacy review
+
+Reviewed December 24, 2026 for the full and compact Chromium builds. These are proposed dashboard answers for the publisher to confirm against the final package. No listing has been submitted.
+
+## Single purpose and prominent listing copy
+
+> Identify the technologies behind the page you choose. Opening Fox Dive inspects the active tab's main document, scripts, styles and resource activity on your device. It may request HTTPS scripts again from their original hosts, including URL query strings. Fox Dive keeps no scan history and sends no reports to the developer. Optional Reload & scan reloads the page to check selected document response headers. Save your work first.
+
+Keep this explanation near the start of the listing. The popup links to a packaged copy of the [privacy policy](../PRIVACY.md) and its settings explain the optional reload. Avoid claims that the extension is offline or makes no requests. Chrome's [User Data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) covers disclosure even for local processing.
+
+## Permission justifications
+
+| Dashboard field | Proposed explanation |
+| --- | --- |
+| `activeTab` | When the user opens the popup, temporarily access the selected tab's URL and origin to identify its technologies. No persistent host access is requested. |
+| `scripting` | Run packaged checks in the main frame on request. The isolated collector reads markup, script sources, CSS and timing information. A second check in the same document's main world tests known runtime properties and returns boolean flags. |
+| `webRequest` (optional) | Only Reload & scan listens for the selected tab's main document request. Check the response of a successful same-URL GET for server, framework and cache signals unavailable from markup. Listeners stop on completion, failure, timeout or popup closure. The grant can persist and can be removed in Settings. |
+| Host permissions | None declared. The HTTP and HTTPS patterns in the reload listener filter events within granted access. They do not grant access to all sites. |
+
+The [manifest](../apps/extension/wxt.config.ts) declares no background service worker, persistent content scripts, storage, history, cookies or tabs permission. [Temporary tab access](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) permits the tab operations used here. The [reload observer](../apps/extension/reload.mts) uses the [webRequest API](https://developer.chrome.com/docs/extensions/reference/api/webRequest) without blocking or changing requests.
+
+## Data usage and remote code
+
+- **Web history** covers the selected page address and resource URLs. Fox Dive has no browsing history database access. Script hosts can see repeat requests and their query strings.
+- **Website content** covers document structure, attributes, readable CSS, scripts, runtime signals and the optional response checks. Page data may incidentally contain sensitive information. Fox Dive does not seek authentication information, form values, personal communications, precise location or user interaction histories.
+- **Remote code — No.** The [worker](../apps/extension/worker.mts) parses downloaded JavaScript as text. Only packaged code executes as extension logic. The parser, catalogue, icons and fingerprint database ship in the ZIP. The CSP allows WebAssembly compilation for the packaged parser. The extension does not interpret remote commands, follow script redirects or download rule updates. See [Manifest V3 requirements](https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements).
+- **Use and transfers.** No sale, profiling, credit decisions, advertising, remote analytics or developer access to scans. Repeat script requests go to the page's script hosts, with credentials and referrers omitted. Reloading uses normal browser navigation. Publisher links open on request. The [policy](../PRIVACY.md) distinguishes local preferences and the interruption hint from browser-managed caching.
+
+Disclose Web history and Website content in the [Privacy practices tab](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy). Recheck the live definitions and certifications before signing. The publisher must confirm that all data uses and transfers meet the [Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
+
+## Before submission
+
+1. After the repository becomes public, verify that [the policy URL](https://github.com/colecrouter/fox-dive/blob/main/PRIVACY.md) and the project homepage link work signed out. Use a stable public HTTPS copy if the repository stays private. Keep the Limited Use statement visible. Confirm the listing has a working developer contact.
+2. Run `vp run verify`. [Archive checks](../tests/archives.test.mts) pin both manifests and compare the packaged policy with the published source. [Request checks](../tests/privacy.test.mts) exercise HTTPS-only acquisition and inspect worker replies. [Toolbar tests](../tests/smoke.mts) check the local link and model granted access.
+3. On a clean Chrome profile, check the native permission dialog. Decline once and confirm ordinary rescans still work. Grant on a second attempt, check one successful reload, remove access in Settings and confirm a subsequent reload requests it again. Inspect network traffic on a controlled page. Confirm only expected script requests, navigation and user-selected links leave the browser.
+4. Compare the final listing, dashboard answers and policy to the chosen ZIP. Revisit this review before adding new permissions, destinations, retained data or telemetry.

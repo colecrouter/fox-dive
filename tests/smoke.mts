@@ -322,6 +322,14 @@ try {
 				await popup.evaluate('document.querySelector("#settings").ariaExpanded'),
 				"true",
 			);
+			assert.ok(
+				await popup.evaluate(`(async () => {
+        const link = document.querySelector("footer a");
+        const url = new URL(link.href);
+        return url.origin === location.origin && url.pathname === "/PRIVACY.txt" &&
+          (await (await fetch(url)).text()).includes("Fox Dive extension privacy policy");
+      })()`),
+			);
 			assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), granted);
 			assert.ok(
 				await popup.evaluate(`(async()=>{

@@ -44,8 +44,8 @@ Further detector work belongs in the catalogue backlog. This includes private Po
 ## 8 — Release preparation (in progress)
 
 1. **8.1 — Licensing and attribution.** [MIT license](../LICENSE) selected. [Source credits and packaged notices](../THIRD_PARTY_NOTICES.md) implemented. Review the two GSAP reference releases before public distribution.
-2. **8.2 — Privacy and permissions (next).** Review data handling, requested permissions and store disclosures.
-3. **8.3 — Release automation.** Automate versioning, reproducible packaging and artifact checks.
+2. **8.2 — Privacy and permissions.** [Packaged policy](../PRIVACY.md) and [store disclosures](store-privacy.md) prepared. Verify the public policy URL, publisher contact and native permission prompt before submission.
+3. **8.3 — Release automation (next).** Automate versioning, reproducible packaging and artifact checks.
 4. **8.4 — Firefox assessment.** Evaluate compatibility and document platform differences.
 5. **8.5 — Store materials.** Prepare artwork, onboarding and public documentation.
 6. **8.6 — Release candidate.** Verify packaged builds, installation, updates and essential scan flows.

@@ -19,6 +19,7 @@ for (const [dir, archive] of [
 			JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")),
 			JSON.parse(readFileSync("tests/extension-manifest.json", "utf8")),
 		);
+		assert.deepEqual(readFileSync(join(dir, "PRIVACY.txt")), readFileSync("PRIVACY.md"));
 		for (const asset of ["engine.wasm", "signals.json"]) {
 			assert.ok(
 				readFileSync(join(dir, asset)).equals(readFileSync(join("dist/assets", asset))),

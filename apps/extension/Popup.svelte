@@ -259,4 +259,7 @@
 		<p class="hint">Use Rescan on a regular web page to try again without reloading.</p>
 	{/if}
 </main>
-<footer>Local analysis · Main frame only · No scan history</footer>
+<footer>
+	Local scan · May request page scripts ·
+	<a href="./PRIVACY.txt" target="_blank" rel="external noopener noreferrer">Privacy</a>
+</footer>

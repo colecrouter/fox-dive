@@ -18,12 +18,13 @@ export default defineConfig({
 	manifest: {
 		name: "Fox Dive",
 		description:
-			"Inspect the current page’s JavaScript for bundled libraries using local static analysis.",
+			"Identify technologies on the active page locally. Scans inspect page content and may request HTTPS scripts again.",
 		permissions: ["activeTab", "scripting"],
 		optional_permissions: ["webRequest"],
 		action: { default_icon: { 16: "icon16.png", 24: "icon24.png", 32: "icon32.png" } },
 		content_security_policy: {
-			extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+			extension_pages:
+				"script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https:",
 		},
 		icons: { 16: "icon16.png", 32: "icon32.png", 48: "icon48.png", 128: "icon128.png" },
 	},
@@ -55,6 +56,7 @@ export default defineConfig({
 	}),
 	hooks: {
 		"build:publicAssets"(_, files) {
+			files.push({ relativeDest: "PRIVACY.txt", absoluteSrc: resolve(root, "PRIVACY.md") });
 			for (const relativeDest of [
 				"LICENSE.txt",
 				"engine.wasm",
