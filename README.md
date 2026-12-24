@@ -98,3 +98,7 @@ The root prepare script patches both TypeScript and TSRS with the [Effect langua
 The [Vite+ extension pack](https://viteplus.dev/guide/ide-integration) includes Oxc, which runs the workspace formatter and linter using [vite.config.ts](vite.config.ts). JavaScript, TypeScript and CSS format on save. For JSON, HTML, Markdown and YAML, use Format Document. Avoid incidental changes to fingerprint references because their exact bytes are recorded. VS Code delegates Svelte and Rust to their language extensions. The repository format check uses rsvelte and rustfmt for those files.
 
 Keep the Oxlint and Oxfmt overrides until both Vite+ commands pass on Linux without AVX2.
+
+## License
+
+Fox Dive's original code and catalogue are [MIT licensed](LICENSE), copyright © 2026 Cole Crouter. See [third-party notices and branding](THIRD_PARTY_NOTICES.md) for exclusions, artwork credits and packaged notices.

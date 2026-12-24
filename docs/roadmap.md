@@ -41,10 +41,10 @@ The [JSZip follow-up](../catalog/technologies/j/jszip/notes.md) restricts votes 
 
 Further detector work belongs in the catalogue backlog. This includes private Popper bundles, older core-js registries and compact fingerprint coverage. None blocks Phase 8.
 
-## 8 — Release preparation (next)
+## 8 — Release preparation (in progress)
 
-1. **8.1 — Licensing and attribution.** Choose the project license and assemble third-party notices for source and release artifacts.
-2. **8.2 — Privacy and permissions.** Review data handling, requested permissions and store disclosures.
+1. **8.1 — Licensing and attribution.** [MIT license](../LICENSE) selected. [Source credits and packaged notices](../THIRD_PARTY_NOTICES.md) implemented. Review the two GSAP reference releases before public distribution.
+2. **8.2 — Privacy and permissions (next).** Review data handling, requested permissions and store disclosures.
 3. **8.3 — Release automation.** Automate versioning, reproducible packaging and artifact checks.
 4. **8.4 — Firefox assessment.** Evaluate compatibility and document platform differences.
 5. **8.5 — Store materials.** Prepare artwork, onboarding and public documentation.

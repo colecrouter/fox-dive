@@ -2,6 +2,7 @@ import { defineConfig } from "wxt";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { resolve } from "node:path";
 import { technologies } from "../../packages/technologies/dist/production.mjs";
+import { checkBundledModules } from "../../tools/notices.mts";
 import { packageIcons } from "../../tools/catalog/icons.mts";
 
 const root = resolve("../..");
@@ -31,7 +32,16 @@ export default defineConfig({
 	outDirTemplate: compact ? "extension-compact{{modeSuffix}}" : "extension{{modeSuffix}}",
 	zip: { artifactTemplate: compact ? "fox-dive.zip" : "fox-dive-100.zip" },
 	vite: () => ({
-		plugins: [svelte({ configFile: false })],
+		plugins: [
+			svelte({ configFile: false }),
+			{
+				name: "fox-dive-notices",
+				generateBundle(_, bundle) {
+					for (const file of Object.values(bundle))
+						if (file.type === "chunk") checkBundledModules(file.modules, true);
+				},
+			},
+		],
 		build: { target: "chrome120" },
 		define: { __TECHNOLOGY_ICONS__: JSON.stringify(icons.icons) },
 		resolve: {
@@ -46,12 +56,17 @@ export default defineConfig({
 	hooks: {
 		"build:publicAssets"(_, files) {
 			for (const relativeDest of [
+				"LICENSE.txt",
 				"engine.wasm",
 				"signals.json",
 				...new Set(Object.values(icons.icons)),
 			]) {
 				files.push({ relativeDest, absoluteSrc: resolve(assets, relativeDest) });
 			}
+			files.push({
+				relativeDest: "THIRD_PARTY_NOTICES.txt",
+				absoluteSrc: resolve(assets, "extension-notices.txt"),
+			});
 			files.push({
 				relativeDest: "db.bin",
 				absoluteSrc: resolve(assets, compact ? "compact.bin" : "catalog.bin"),

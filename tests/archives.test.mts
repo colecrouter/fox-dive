@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
 import test from "node:test";
+import { checkBundledModules } from "../tools/notices.mts";
 import { ZipEntry } from "node:zlib";
 
 for (const [dir, archive] of [
@@ -59,4 +60,63 @@ test("bundled brand artwork has local credits and no active or remote content", 
 			/<(?:script|foreignObject|image|style)\b|\bon\w+\s*=|href\s*=|url\s*\(/i,
 		);
 	}
+});
+
+test("release outputs retain the project license and distinguish references from bundled code", () => {
+	const license = readFileSync("LICENSE", "utf8");
+	assert.match(license, /Copyright \(c\) 2026 Cole Crouter/);
+	assert.ok(readFileSync("dist/playground/index.html", "utf8").includes(license));
+	const cli = readFileSync("dist/cli/THIRD_PARTY_NOTICES.txt", "utf8");
+	const { sources } = JSON.parse(readFileSync("dist/assets/provenance.json", "utf8"));
+	for (const { name, version, license, resolved } of sources)
+		assert.ok(cli.includes(name + "@" + version + " | " + license + " | " + resolved));
+	for (const notice of [
+		"The Rust Project Contributors",
+		"oxc_parser@",
+		"Boshen",
+		"Unicode",
+		"Apache License",
+	])
+		assert.ok(cli.includes(notice), notice);
+	assert.ok(!cli.includes("Extension JavaScript"));
+	for (const dir of ["dist/cli", "dist/extension", "dist/extension-compact"]) {
+		assert.equal(readFileSync(join(dir, "LICENSE.txt"), "utf8"), license);
+		if (dir === "dist/cli") continue;
+		const notices = readFileSync(join(dir, "THIRD_PARTY_NOTICES.txt"), "utf8");
+		assert.ok(notices.startsWith(cli));
+		for (const notice of [
+			"Svelte Contributors",
+			"wxt@",
+			"2023 Aaron",
+			"Vite contributors",
+			"ICON-CREDITS.txt",
+		])
+			assert.ok(notices.includes(notice), notice);
+		const credits = readFileSync(join(dir, "ICON-CREDITS.txt"), "utf8");
+		for (const icon of readdirSync(join(dir, "icons")))
+			assert.ok(credits.includes(icon.endsWith(".svg") ? icon.slice(0, -4) + " = " : icon), icon);
+	}
+});
+
+test("only reviewed third-party modules can contribute JavaScript to bundles", () => {
+	const rendered = { renderedLength: 1 };
+	checkBundledModules(
+		{
+			"/app/node_modules/svelte/src/internal.js": rendered,
+			"/app/node_modules/unused/index.js": { renderedLength: 0 },
+		},
+		true,
+	);
+	assert.throws(
+		() => checkBundledModules({ "/app/node_modules/svelte/index.js": rendered }),
+		/notice/,
+	);
+	assert.throws(
+		() =>
+			checkBundledModules(
+				{ "C:\\app\\node_modules\\wxt\\node_modules\\extra\\index.js": rendered },
+				true,
+			),
+		/notice/,
+	);
 });

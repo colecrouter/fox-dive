@@ -1,5 +1,7 @@
 # Contributing to Fox Dive
 
+Submit original code and catalogue contributions under the project's [MIT license](LICENSE). Keep third-party terms intact and update the [source and release notices](THIRD_PARTY_NOTICES.md) when adding or changing distributed material.
+
 Follow the [build instructions](README.md#build) for workspace setup. If you are changing a technology definition using existing evidence, start with the [catalog checklist](#catalog-changes). Page-only inspection needs Node 26.8 or newer and `vp install --frozen-lockfile` at the root. Only reference extraction and bundle evaluations need the separate training dependencies.
 
 ## Engineering changes

@@ -1,3 +1,4 @@
+import { checkBundledModules, writeNotices } from "./notices.mts";
 import { build } from "vite-plus";
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, chmodSync, rmSync } from "node:fs";
@@ -51,6 +52,8 @@ if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id
 copyFileSync(wasm, assets + "/engine.wasm");
 run("node", ["tools/fingerprints/index.mts", "production", assets]);
 await import("./catalog/provenance.mts");
+copyFileSync("LICENSE", join(assets, "LICENSE.txt"));
+writeNotices(assets, target);
 
 const cwd = "apps/extension";
 if (dev) {
@@ -91,6 +94,7 @@ async function bundle(entry: string, format: "es" | "iife" = "es") {
 	const { output } = bundles[0];
 	if (output.length !== 1 || output[0].type !== "chunk")
 		throw Error("Expected single bundle for " + entry);
+	checkBundledModules(output[0].modules);
 	return output[0].code;
 }
 
@@ -98,6 +102,8 @@ for (const name of ["cli", "playground"]) {
 	rmSync("dist/" + name, { recursive: true, force: true });
 	mkdirSync("dist/" + name);
 }
+for (const file of ["LICENSE.txt", "THIRD_PARTY_NOTICES.txt"])
+	copyFileSync(join(assets, file), join("dist/cli", file));
 const cli = await bundle("cli/index");
 writeFileSync("dist/cli/index.mjs", cli);
 chmodSync("dist/cli/index.mjs", 0o755);
@@ -105,5 +111,7 @@ const playground = await bundle("playground/index", "iife");
 const html = readFileSync("apps/playground/index.html", "utf8");
 writeFileSync(
 	"dist/playground/index.html",
-	html.replace("<!-- entry -->", () => playground),
+	html
+		.replace("<!-- entry -->", () => playground)
+		.replace("<!-- license -->", () => "<!--\n" + readFileSync("LICENSE", "utf8") + "-->"),
 );

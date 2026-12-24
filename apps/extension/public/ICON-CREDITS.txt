@@ -14,3 +14,11 @@ cloudflare = cloudflare.svg
 php = php.svg
 laravel = laravel.svg
 font-awesome = font-awesome.svg
+
+Bootstrap (bootstrap.png)
+Unmodified Bootstrap 5.3 favicon from the Bootstrap team.
+https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png
+https://getbootstrap.com/docs/5.3/about/brand/
+
+Third-party names and marks belong to their respective owners.
+Their use identifies technologies and does not imply endorsement.
