@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Match document hosts, declared assets or existing Resource Timing entries. These checks issue no requests.",
 	"type": "array",
 	"minItems": 1,
 	"uniqueItems": true,
@@ -10,22 +11,27 @@
 				"additionalProperties": false,
 				"properties": {
 					"key": {
+						"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 						"type": "string",
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
 					"specificity": {
+						"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
+						"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 						"type": "string",
 						"minLength": 1
 					},
 					"contains": {
+						"description": "Literal pathname fragment beginning with / in a script, stylesheet or preload URL. At least one character must follow the fragment.",
 						"type": "string",
 						"minLength": 1
 					},
 					"sameOriginImages": {
+						"description": "Set true to also check same-origin images. For images, contains must match the beginning of the pathname.",
 						"const": true
 					}
 				},
@@ -36,18 +42,22 @@
 				"additionalProperties": false,
 				"properties": {
 					"key": {
+						"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 						"type": "string",
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
 					"specificity": {
+						"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
+						"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 						"type": "string",
 						"minLength": 1
 					},
 					"hosts": {
+						"description": "Exact lowercase hostnames without scheme or path. Request rules may end the first label with {digits}, e.g. o{digits}.ingest.example.org.",
 						"type": "array",
 						"minItems": 1,
 						"uniqueItems": true,
@@ -57,17 +67,21 @@
 						}
 					},
 					"tag": {
+						"description": "Use script or stylesheet for that element type, resource to include both and preloads, or request for Resource Timing entries.",
 						"enum": ["resource", "request", "script", "stylesheet"]
 					},
 					"prefix": {
+						"description": "Beginning of the pathname including the leading slash. Use instead of path. Each segment may contain one {digits}, {version} or {hex32} token.",
 						"type": "string",
 						"minLength": 1
 					},
 					"path": {
+						"description": "Full pathname including the leading slash and any trailing slash. Excludes the query and fragment. Use instead of prefix, e.g. /api/{digits}/envelope/.",
 						"type": "string",
 						"minLength": 1
 					},
 					"initiator": {
+						"description": "Exact Resource Timing initiator type or list of alternatives for request rules. For script tags only the string script is allowed, to also detect removed scripts.",
 						"oneOf": [
 							{
 								"type": "string",
@@ -92,22 +106,27 @@
 				"additionalProperties": false,
 				"properties": {
 					"key": {
+						"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 						"type": "string",
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
 					"specificity": {
+						"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
+						"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 						"type": "string",
 						"minLength": 1
 					},
 					"package": {
+						"description": "Exact lowercase npm name, including any scope. Supply the name without a version, CDN prefix or filename.",
 						"type": "string",
 						"pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$"
 					},
 					"distributions": {
+						"description": "CDNs whose npm URLs to recognize for this package. Select unpkg, jsdelivr or both.",
 						"type": "array",
 						"minItems": 1,
 						"uniqueItems": true,
@@ -116,6 +135,7 @@
 						}
 					},
 					"assets": {
+						"description": "Asset types to accept for the package. Choose script, stylesheet or both.",
 						"type": "array",
 						"minItems": 1,
 						"uniqueItems": true,
@@ -124,6 +144,7 @@
 						}
 					},
 					"files": {
+						"description": "Optional allowlist of exact paths within the package, e.g. dist/browser.min.js. Omit the leading slash and package name. Cover every enabled asset type and no others.",
 						"type": "array",
 						"minItems": 1,
 						"uniqueItems": true,
@@ -140,18 +161,22 @@
 				"additionalProperties": false,
 				"properties": {
 					"key": {
+						"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 						"type": "string",
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
 					"specificity": {
+						"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
+						"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 						"type": "string",
 						"minLength": 1
 					},
 					"documentSubdomain": {
+						"description": "Base domain of a hosted service, e.g. example.org. Matches a page at one subdomain level such as shop.example.org, excluding the apex and deeper hosts.",
 						"type": "string",
 						"pattern": "^[a-z0-9.-]+[.][a-z]+$"
 					}

@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Page-world checks for window or element properties. Only match flags leave the page.",
 	"type": "array",
 	"minItems": 1,
 	"uniqueItems": true,
@@ -8,31 +9,38 @@
 		"additionalProperties": false,
 		"properties": {
 			"key": {
+				"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 				"type": "string",
 				"minLength": 1,
 				"pattern": "^[a-z][a-zA-Z0-9]*$"
 			},
 			"specificity": {
+				"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 				"enum": ["supporting", "distinctive", "identifying"]
 			},
 			"reason": {
+				"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 				"type": "string",
 				"minLength": 1
 			},
 			"runtime": {
+				"description": "Choose a window property path, exact element property names or element property prefixes. The collector does not invoke getters.",
 				"oneOf": [
 					{
 						"type": "object",
 						"additionalProperties": false,
 						"properties": {
 							"global": {
+								"description": "Exact own property name on window, e.g. jQuery for window.jQuery. Put nested names in path.",
 								"type": "string",
 								"minLength": 1
 							},
 							"type": {
+								"description": "Required JavaScript typeof result for the final value. Null never qualifies as an object.",
 								"enum": ["function", "object", "string", "number", "boolean"]
 							},
 							"path": {
+								"description": "Follow up to 12 own data properties after global. Each step is a literal property name or a keyFrom lookup. Omit to check the global itself.",
 								"type": "array",
 								"minItems": 1,
 								"maxItems": 12,
@@ -47,6 +55,7 @@
 											"type": "object",
 											"properties": {
 												"keyFrom": {
+													"description": "Read this sibling property on the current object and use its string value as the next property name. The value must be 1 to 128 characters.",
 													"type": "string",
 													"minLength": 1,
 													"maxLength": 128
@@ -59,6 +68,7 @@
 								}
 							},
 							"equals": {
+								"description": "Require strict equality with this string, number or boolean. Cannot be combined with startsWith.",
 								"anyOf": [
 									{
 										"type": "string"
@@ -72,6 +82,7 @@
 								]
 							},
 							"startsWith": {
+								"description": "Require a string beginning with this literal prefix, up to 128 characters. Cannot be combined with equals.",
 								"type": "string",
 								"minLength": 1,
 								"maxLength": 128
@@ -81,8 +92,12 @@
 						"not": {
 							"required": ["equals", "startsWith"],
 							"properties": {
-								"equals": {},
-								"startsWith": {}
+								"equals": {
+									"description": "Require strict equality with this string, number or boolean. Cannot be combined with startsWith."
+								},
+								"startsWith": {
+									"description": "Require a string beginning with this literal prefix, up to 128 characters. Cannot be combined with equals."
+								}
 							}
 						}
 					},
@@ -91,6 +106,7 @@
 						"additionalProperties": false,
 						"properties": {
 							"element": {
+								"description": "Match any listed own JavaScript property name on a sampled DOM element. These are property names, not HTML attributes.",
 								"type": "array",
 								"minItems": 1,
 								"uniqueItems": true,
@@ -100,6 +116,7 @@
 								}
 							},
 							"requiresDocument": {
+								"description": "Also require this exact own property on document before checking elements.",
 								"type": "string",
 								"minLength": 1
 							}
@@ -111,6 +128,7 @@
 						"additionalProperties": false,
 						"properties": {
 							"elementPrefixes": {
+								"description": "Match any listed prefix of an own property name on a sampled element. Useful for keys with generated suffixes.",
 								"type": "array",
 								"minItems": 1,
 								"uniqueItems": true,
@@ -120,6 +138,7 @@
 								}
 							},
 							"requiresDocument": {
+								"description": "Also require this exact own property on document before checking elements.",
 								"type": "string",
 								"minLength": 1
 							}
@@ -129,12 +148,14 @@
 				]
 			},
 			"probe": {
+				"description": "Optional inline-script alternative for this same key. Either observation suffices and matching both counts once.",
 				"oneOf": [
 					{
 						"type": "object",
 						"additionalProperties": false,
 						"properties": {
 							"inlineAll": {
+								"description": "Literal, case-sensitive fragments that must all occur in the same inline script. Separate scripts cannot satisfy the list together.",
 								"type": "array",
 								"minItems": 1,
 								"uniqueItems": true,
@@ -151,6 +172,7 @@
 						"additionalProperties": false,
 						"properties": {
 							"inlineAny": {
+								"description": "Match if an inline script contains at least one of these literal, case-sensitive fragments.",
 								"type": "array",
 								"minItems": 1,
 								"uniqueItems": true,

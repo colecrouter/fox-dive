@@ -24,12 +24,12 @@ export default defineConfig({
 				"rsvelte lint -c apps/extension/rsvelte-lint.json apps/extension",
 			],
 			format: [
-				"vp fmt package.json tsconfig.json vite.config.ts apps packages tools tests",
+				"vp fmt package.json tsconfig.json vite.config.ts apps catalog/schemas packages tools tests",
 				"cargo fmt --all",
 				'rsvelte format -c apps/extension/rsvelte-format.json "apps/extension/**/*.svelte"',
 			],
 			"format:check": [
-				"vp fmt --check package.json tsconfig.json vite.config.ts apps packages tools tests",
+				"vp fmt --check package.json tsconfig.json vite.config.ts apps catalog/schemas packages tools tests",
 				'rsvelte format -c apps/extension/rsvelte-format.json --check "apps/extension/**/*.svelte"',
 			],
 			test: {

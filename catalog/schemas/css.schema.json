@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Checks against readable stylesheets. Count distinct custom property names or selector and declaration matches.",
 	"type": "array",
 	"minItems": 1,
 	"uniqueItems": true,
@@ -8,27 +9,33 @@
 		"additionalProperties": false,
 		"properties": {
 			"key": {
+				"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 				"type": "string",
 				"minLength": 1,
 				"pattern": "^[a-z][a-zA-Z0-9]*$"
 			},
 			"specificity": {
+				"description": "Supporting needs a combination. Distinctive yields Probable. Identifying yields Confirmed and is allowed only for custom property checks.",
 				"enum": ["supporting", "distinctive", "identifying"]
 			},
 			"reason": {
+				"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 				"type": "string",
 				"minLength": 1
 			},
 			"customPropertyPrefix": {
+				"description": "Case-sensitive start of a CSS custom property name, including the two leading hyphens, e.g. --el-.",
 				"type": "string",
 				"minLength": 1,
 				"pattern": "^--[a-zA-Z0-9_-]+$"
 			},
 			"minimum": {
+				"description": "Distinct matches required. A prefix defaults to one property name. For cssPatterns supply 3 to 32, no more than the number of distinct selectors.",
 				"type": "integer",
 				"minimum": 1
 			},
 			"cssPatterns": {
+				"description": "List 3 to 32 rules with distinct selectors. Each selector counts once even across repeated declarations. Use supporting or distinctive specificity.",
 				"type": "array",
 				"minItems": 3,
 				"maxItems": 32,
@@ -39,16 +46,19 @@
 					"required": ["selector", "property", "value"],
 					"properties": {
 						"selector": {
+							"description": "Exact CSSOM selector text up to 128 characters. Use class selectors joined directly or separated by a single space, e.g. .menu .item.",
 							"type": "string",
 							"maxLength": 128,
 							"pattern": "^\\.[a-zA-Z_][a-zA-Z0-9_-]*(?: ?\\.[a-zA-Z_][a-zA-Z0-9_-]*)*$"
 						},
 						"property": {
+							"description": "Lowercase CSS property name up to 64 characters, e.g. background-color. Omit the colon.",
 							"type": "string",
 							"maxLength": 64,
 							"pattern": "^[a-z][a-z0-9-]*$"
 						},
 						"value": {
+							"description": "Exact trimmed CSSOM property value up to 128 characters, e.g. var(--el-rate-fill-color). Use browser serialization without a trailing semicolon.",
 							"type": "string",
 							"minLength": 1,
 							"maxLength": 128
@@ -66,11 +76,13 @@
 				"required": ["cssPatterns", "minimum"],
 				"properties": {
 					"minimum": {
+						"description": "Distinct matches required. A prefix defaults to one property name. For cssPatterns supply 3 to 32, no more than the number of distinct selectors.",
 						"type": "integer",
 						"minimum": 3,
 						"maximum": 32
 					},
 					"specificity": {
+						"description": "Supporting needs a combination. Distinctive yields Probable. Identifying yields Confirmed and is allowed only for custom property checks.",
 						"enum": ["supporting", "distinctive"]
 					}
 				}

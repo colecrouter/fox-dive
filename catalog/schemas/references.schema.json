@@ -1,34 +1,37 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Inputs and ownership rules for extracting JavaScript fingerprints and checking for collisions across packages.",
 	"type": "object",
 	"additionalProperties": false,
 	"required": ["package", "exports"],
 	"properties": {
 		"package": {
+			"description": "Primary npm package name, including scope where applicable. The lock records the resolved version.",
 			"type": "string",
 			"pattern": "^(@[a-zA-Z0-9._-]+/)?[a-zA-Z0-9_-][a-zA-Z0-9._-]*$"
 		},
 		"references": {
+			"description": "Additional import paths or version aliases from training/inputs, e.g. react17. These contribute reference candidates for the same package.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
 			"items": {
 				"type": "string",
 				"pattern": "^(@[a-zA-Z0-9._-]+/)?[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*$"
-			},
-			"description": "Additional entry points from training/inputs."
+			}
 		},
 		"current": {
+			"description": "Additional entry points from training/current. Use for alternate paths in the current installation.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
 			"items": {
 				"type": "string",
 				"pattern": "^(@[a-zA-Z0-9._-]+/)?[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*$"
-			},
-			"description": "Additional entry points from training/current."
+			}
 		},
 		"ownerScopes": {
+			"description": "npm scope prefixes to attribute to this package, including @ and the trailing slash. Review all packages covered by a broad scope.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -38,6 +41,7 @@
 			}
 		},
 		"siblings": {
+			"description": "Related entry points from training/inputs used to separate shared family code from package-specific fingerprints.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -47,13 +51,16 @@
 			}
 		},
 		"family": {
+			"description": "Group name for fingerprints shared with sibling distributions. Supply the name without the family: prefix.",
 			"type": "string",
 			"minLength": 1
 		},
 		"familyOnly": {
+			"description": "Set true to put even package-specific keys in the family group when the exact package cannot be reliably distinguished.",
 			"type": "boolean"
 		},
 		"runtimes": {
+			"description": "Dependency package names whose code should be tracked separately as runtime evidence. Set product confidence in technology.json.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -63,6 +70,7 @@
 			}
 		},
 		"exports": {
+			"description": "Distinct export identifiers to bundle independently as collision controls. Include representative tree-shaken uses.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -70,10 +78,10 @@
 				"type": "string",
 				"pattern": "^[a-zA-Z_$][a-zA-Z0-9_$]*$",
 				"description": "Export exercised in collision controls."
-			},
-			"description": "Each export is bundled independently for collision checks."
+			}
 		},
 		"ownerPackages": {
+			"description": "Additional exact npm package names to attribute to this owner. Do not claim another detector\u2019s primary package.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,

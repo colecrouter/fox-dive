@@ -1,9 +1,11 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Rules for combining page signals and resolving relationships with other catalogue entries.",
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
 		"implies": {
+			"description": "Technology IDs to report as Probable when this entry has a strong page match. Avoid circular implications.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -14,6 +16,7 @@
 			}
 		},
 		"excludes": {
+			"description": "IDs of competing technologies. A strong match for any of them suppresses this page finding.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -24,6 +27,7 @@
 			}
 		},
 		"requires": {
+			"description": "Prerequisite technology IDs. Every target must have a strong finding before this page rule can match. Avoid cycles.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -34,12 +38,15 @@
 			}
 		},
 		"review": {
+			"description": "Set true to retain uncombined supporting hints for diagnostics. Review findings stay out of the popup.",
 			"const": true
 		},
 		"kind": {
+			"description": "Use implementation for an observed document feature such as Open Graph. It reports Observed instead of a technology confidence level.",
 			"const": "implementation"
 		},
 		"combinations": {
+			"description": "Alternative sets of complementary supporting signals. Only the strongest satisfied set counts. Avoid combining multiple views of one resource.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -49,6 +56,7 @@
 				"required": ["allOf", "specificity"],
 				"properties": {
 					"allOf": {
+						"description": "At least two distinct supporting check keys from this entry. All must match. Reordering a set does not create a new combination.",
 						"type": "array",
 						"minItems": 2,
 						"uniqueItems": true,
@@ -58,6 +66,7 @@
 						}
 					},
 					"specificity": {
+						"description": "Result when all keys match. Supporting yields Possible, distinctive yields Probable and identifying yields Confirmed.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					}
 				}

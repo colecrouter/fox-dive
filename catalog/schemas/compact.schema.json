@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Legacy compact fingerprint groups. Keep the common keys separate from those specific to one tier.",
 	"type": "object",
 	"required": ["name", "both", "base", "expanded"],
 	"additionalProperties": false,
@@ -8,24 +9,41 @@
 			"type": "array",
 			"items": {
 				"type": "string",
-				"pattern": "^[a-f0-9]{24}$"
+				"pattern": "^[a-f0-9]{24}$",
+				"description": "A 24-character lowercase hexadecimal fingerprint key. List each key once in its applicable tier."
 			},
 			"uniqueItems": true
 		}
 	},
 	"properties": {
 		"name": {
+			"description": "Package or group name used to identify this entry in the compact index.",
 			"type": "string",
 			"minLength": 1
 		},
 		"both": {
-			"$ref": "#/definitions/tier"
+			"description": "Fingerprint keys used in both base and expanded selections. List shared keys here once.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/tier"
+				}
+			]
 		},
 		"base": {
-			"$ref": "#/definitions/tier"
+			"description": "Additional keys used only in the base selection. Use an empty array if there are none.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/tier"
+				}
+			]
 		},
 		"expanded": {
-			"$ref": "#/definitions/tier"
+			"description": "Additional keys used only in the expanded selection. Use an empty array if there are none.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/tier"
+				}
+			]
 		}
 	}
 }

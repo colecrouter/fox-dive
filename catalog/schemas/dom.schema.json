@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Checks against document markup. Choose a CSS selector or one specialized probe per check.",
 	"type": "array",
 	"minItems": 1,
 	"uniqueItems": true,
@@ -10,18 +11,22 @@
 				"additionalProperties": false,
 				"properties": {
 					"key": {
+						"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 						"type": "string",
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
 					"specificity": {
+						"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
+						"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 						"type": "string",
 						"minLength": 1
 					},
 					"selector": {
+						"description": "Valid CSS selector up to 256 characters. A single matching DOM element is sufficient. Use css.json to inspect stylesheet declarations.",
 						"type": "string",
 						"minLength": 1
 					}
@@ -33,24 +38,29 @@
 				"additionalProperties": false,
 				"properties": {
 					"key": {
+						"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 						"type": "string",
 						"minLength": 1,
 						"pattern": "^[a-z][a-zA-Z0-9]*$"
 					},
 					"specificity": {
+						"description": "Strength of one match. Supporting needs a combination, distinctive yields Probable, and identifying yields Confirmed. Repetition adds no strength.",
 						"enum": ["supporting", "distinctive", "identifying"]
 					},
 					"reason": {
+						"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 						"type": "string",
 						"minLength": 1
 					},
 					"probe": {
+						"description": "Choose one document test for evidence a selector cannot express, such as an inline script fragment or a comment marker.",
 						"oneOf": [
 							{
 								"type": "object",
 								"additionalProperties": false,
 								"properties": {
 									"attributePrefixes": {
+										"description": "Match if an element has an attribute name beginning with any listed prefix, e.g. x-. Values are ignored.",
 										"type": "array",
 										"minItems": 1,
 										"uniqueItems": true,
@@ -67,6 +77,7 @@
 								"additionalProperties": false,
 								"properties": {
 									"cartForm": {
+										"description": "Set true to match a same-origin form action targeting the cart or cart/add route, including supported locale and .js variants.",
 										"const": true
 									}
 								},
@@ -77,19 +88,23 @@
 								"additionalProperties": false,
 								"properties": {
 									"classPrefix": {
+										"description": "Literal start of a class token. The remaining characters must be lowercase ASCII letters or digits and satisfy min and max.",
 										"type": "string",
 										"minLength": 1,
 										"pattern": "^[a-zA-Z0-9_-]+$"
 									},
 									"min": {
+										"description": "Minimum suffix length after classPrefix, inclusive. Use at least one character.",
 										"type": "integer",
 										"minimum": 1
 									},
 									"max": {
+										"description": "Maximum suffix length after classPrefix, inclusive. Choose a value at least as large as min.",
 										"type": "integer",
 										"minimum": 1
 									},
 									"digit": {
+										"description": "Set true to require at least one digit in the suffix of the class token.",
 										"type": "boolean"
 									}
 								},
@@ -100,6 +115,7 @@
 								"additionalProperties": false,
 								"properties": {
 									"inlineAll": {
+										"description": "Literal, case-sensitive fragments that must all occur in the same inline script. Separate scripts cannot satisfy the list together.",
 										"type": "array",
 										"minItems": 1,
 										"uniqueItems": true,
@@ -116,6 +132,7 @@
 								"additionalProperties": false,
 								"properties": {
 									"inlineAny": {
+										"description": "Match if an inline script contains at least one of these literal, case-sensitive fragments.",
 										"type": "array",
 										"minItems": 1,
 										"uniqueItems": true,
@@ -132,21 +149,25 @@
 								"additionalProperties": false,
 								"properties": {
 									"comment": {
+										"description": "Identify an HTML comment by its opening text and optional closing marker. Supply comment contents without delimiters.",
 										"type": "object",
 										"additionalProperties": false,
 										"required": ["start"],
 										"properties": {
 											"start": {
+												"description": "Literal prefix of the comment text, 8 to 96 characters.",
 												"type": "string",
 												"minLength": 8,
 												"maxLength": 96
 											},
 											"end": {
+												"description": "Literal closing text, 6 to 96 characters. By default it must occur after the prefix in the same comment.",
 												"type": "string",
 												"minLength": 6,
 												"maxLength": 96
 											},
 											"paired": {
+												"description": "Set true to require a later, separate comment whose entire text equals end.",
 												"type": "boolean"
 											}
 										}
@@ -159,6 +180,7 @@
 								"additionalProperties": false,
 								"properties": {
 									"importMap": {
+										"description": "Exact import specifier in an import map. Its target must resolve to a recognized HTTPS script for the same npm package.",
 										"type": "string",
 										"pattern": "^(@[a-z0-9_-]+/)?[a-z0-9_.-]+$"
 									}
@@ -171,19 +193,23 @@
 								"required": ["postForm"],
 								"properties": {
 									"postForm": {
+										"description": "Match an HTTPS POST form with the specified destination and named email input. The form is never submitted.",
 										"type": "object",
 										"additionalProperties": false,
 										"required": ["domain", "path", "field"],
 										"properties": {
 											"domain": {
+												"description": "Lowercase host without scheme or port. The host itself and its subdomains qualify.",
 												"type": "string",
 												"pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
 											},
 											"path": {
+												"description": "Exact action pathname including the leading slash. Query parameters and fragments are ignored.",
 												"type": "string",
 												"pattern": "^/[a-zA-Z0-9_/-]+$"
 											},
 											"field": {
+												"description": "Exact name attribute of an email input inside the form.",
 												"type": "string",
 												"pattern": "^[a-zA-Z0-9_-]+$"
 											}

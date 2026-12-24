@@ -1,10 +1,12 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Match navigation timing or selected document response headers. The compiler assigns specificity for each channel.",
 	"definitions": {
 		"value": {
 			"type": "string",
 			"pattern": "^[a-z0-9](?:[a-z0-9./_-]| [a-z0-9]){0,63}$",
-			"maxLength": 64
+			"maxLength": 64,
+			"description": "Lowercase response token up to 64 characters, without spaces or a header name."
 		}
 	},
 	"type": "array",
@@ -15,15 +17,18 @@
 		"additionalProperties": false,
 		"properties": {
 			"key": {
+				"description": "Stable signal ID, e.g. alpineScope. Start with a lowercase letter and use only letters and digits. Refer to this exact key in combinations and fixtures.",
 				"type": "string",
 				"minLength": 1,
 				"pattern": "^[a-z][a-zA-Z0-9]*$"
 			},
 			"reason": {
+				"description": "Short explanation shown with a match. Describe the observable evidence and leave out claims about how the site uses the technology.",
 				"type": "string",
 				"minLength": 1
 			},
 			"serverTiming": {
+				"description": "Require all 2 to 16 distinct metric names among the first 128 navigation metrics. Names are case-sensitive. This supporting check needs corroboration.",
 				"type": "array",
 				"items": {
 					"type": "string",
@@ -34,6 +39,7 @@
 				"uniqueItems": true
 			},
 			"responseHeader": {
+				"description": "Distinctive document response evidence. Choose a presence marker, the Fastly cache chain, or a field name and accepted value.",
 				"type": "object",
 				"additionalProperties": false,
 				"oneOf": [
@@ -61,6 +67,7 @@
 				],
 				"properties": {
 					"present": {
+						"description": "Match one allowed field by presence only. The value must be a single valid token and is never returned as an identifier.",
 						"enum": [
 							"x-akamai-request-id",
 							"x-amz-cf-id",
@@ -71,9 +78,11 @@
 						]
 					},
 					"cacheChain": {
+						"description": "Use fastly to check the combined cache response fields. A generic cache hit alone is insufficient.",
 						"const": "fastly"
 					},
 					"name": {
+						"description": "Lowercase response field to compare with equals. Choose a field on the allowlist.",
 						"enum": [
 							"server",
 							"x-powered-by",
@@ -84,12 +93,15 @@
 						]
 					},
 					"allowModules": {
+						"description": "Set true with server and allowVersion to accept trailing versioned OpenSSL, mod_ssl or PHP modules.",
 						"const": true
 					},
 					"allowVersion": {
+						"description": "Allow a slash and dotted version after one product token, e.g. nginx/1.24.0. Only available for server and x-powered-by with a single equals string.",
 						"const": true
 					},
 					"equals": {
+						"description": "Exact lowercase normalized value or 2 to 16 distinct alternatives. Use plain tokens up to 64 characters, without wildcards.",
 						"oneOf": [
 							{
 								"$ref": "#/definitions/value"

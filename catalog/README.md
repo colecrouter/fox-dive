@@ -126,6 +126,8 @@ Both extension packages share the production catalogue. Each packages identical 
 
 ## Editor validation
 
-Open the repository root in VS Code with the built-in JSON language features enabled. [Workspace associations](../.vscode/settings.json) select the [local draft-07 schemas](schemas/) for each file under `catalog/technologies`. Both flat page rules and nested `rules.json` files are covered. Use completion inside an object to see allowed keys. Check the Problems panel for errors. Leave `$schema` out of the data itself, including arrays.
+Open the repository root in VS Code with the built-in JSON language features enabled. [Workspace associations](../.vscode/settings.json) select the [local draft-07 schemas](schemas/) for each file under `catalog/technologies`. Both flat page rules and nested `rules.json` files are covered. Use completion inside an object to see allowed keys and hover over a property for its purpose, expected values and constraints. Check the Problems panel for errors. Leave `$schema` out of the data itself, including arrays.
 
-Run `vp run validate` for schema and compilation checks. The catalogue suite in `vp run test` also verifies every data file matches exactly one editor association. The compiler also checks constraints that span files, including relationship targets, duplicate signals and fingerprint ownership. When adding a file format, update the schema, workspace mapping and both readers together.
+Run `vp run validate` for schema and compilation checks. The catalogue suite in `vp run test` also verifies every data file matches exactly one editor association. The compiler also checks constraints that span files, including relationship targets, duplicate signals and fingerprint ownership. Give each schema and each property a plain-text `description`. In draft-07, put a shared `$ref` inside `allOf` so the field’s own description remains visible. Run `vp run format` to format the schemas with Oxfmt.
+
+When adding a file format, update the schema, workspace mapping and both readers together.

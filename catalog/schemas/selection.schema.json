@@ -1,9 +1,11 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Select reviewed JavaScript source functions for shipping. Use vp run fingerprints sources ID to inspect available names.",
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
 		"include": {
+			"description": "Restrict selection to module paths or module#function names after alias resolution. Include either a whole module or specific functions from it. Omit to keep all eligible functions.",
 			"type": "array",
 			"items": {
 				"type": "string",
@@ -13,6 +15,7 @@
 			"uniqueItems": true
 		},
 		"aliases": {
+			"description": "Map previous module paths to current paths for reviewed moves between releases. Applied before filtering. Chained aliases are invalid.",
 			"type": "object",
 			"propertyNames": {
 				"type": "string",
@@ -24,6 +27,7 @@
 			}
 		},
 		"exclude": {
+			"description": "Map module#function names to nonempty review reasons. Removes their variants from selection while preserving observations for collision review.",
 			"type": "object",
 			"propertyNames": {
 				"type": "string",
@@ -35,6 +39,7 @@
 			}
 		},
 		"recover": {
+			"description": "List module#function names eligible for missing-span recovery. Another build of the same file must map the identical key to one function.",
 			"type": "array",
 			"items": {
 				"type": "string",
@@ -43,6 +48,7 @@
 			"uniqueItems": true
 		},
 		"shared": {
+			"description": "Two or more equivalent module#function names in one module. An ambiguous key must match the exact set. All variants share the first name and count together.",
 			"type": "array",
 			"items": {
 				"type": "string",
@@ -52,6 +58,7 @@
 			"uniqueItems": true
 		},
 		"commonjs": {
+			"description": "Qualified module#function name of the sole export of a strict CommonJS module. The tracer verifies both original and wrapper assignments.",
 			"type": "string",
 			"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
 		}

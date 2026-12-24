@@ -1,31 +1,72 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Record investigation decisions for each evidence channel. This file documents coverage and does not contribute matches.",
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
 		"dom": {
-			"$ref": "#/definitions/decision"
+			"description": "Rendered markup, attributes, comments and inline script markers. Record which patterns distinguish the technology from lookalikes.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"css": {
-			"$ref": "#/definitions/decision"
+			"description": "Readable stylesheet declarations and custom properties. Note any cross-origin access or build limitations.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"resources": {
-			"$ref": "#/definitions/decision"
+			"description": "Declared resource URLs such as script sources and stylesheet links. Explain whether stable identifying paths exist.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"timing": {
-			"$ref": "#/definitions/decision"
+			"description": "Passive Resource Timing observations. Record relevant requests and when they appear or disappear.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"runtime": {
-			"$ref": "#/definitions/decision"
+			"description": "Page-world globals or element properties. Specify any initialization needed to observe them.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"javascript": {
-			"$ref": "#/definitions/decision"
+			"description": "Bundled code fingerprints and structural checks. Note the builds or releases examined and any shared code.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"serverTiming": {
-			"$ref": "#/definitions/decision"
+			"description": "Navigation Server-Timing metric names. Record whether characteristic combinations were available.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		},
 		"responseHeaders": {
-			"$ref": "#/definitions/decision"
+			"description": "Selected document response headers. Explain whether capture was possible and which fields were informative.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/decision"
+				}
+			]
 		}
 	},
 	"definitions": {
@@ -35,9 +76,11 @@
 			"required": ["status", "reason"],
 			"properties": {
 				"status": {
+					"description": "Use investigated for completed checks, unavailable for inaccessible evidence, not applicable for irrelevant channels and untested for pending work.",
 					"enum": ["investigated", "unavailable", "not applicable", "untested"]
 				},
 				"reason": {
+					"description": "Explain the decision with a concrete observation, limitation or outstanding test. Include why any plausible weak signal was rejected.",
 					"type": "string",
 					"pattern": "\\S"
 				}

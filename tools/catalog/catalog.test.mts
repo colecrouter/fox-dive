@@ -240,6 +240,24 @@ test("production drops inactive probes and optional edges, rejects missing depen
 	}
 });
 
+test("catalogue schemas document every property for editor hover and completion", () => {
+	function check(node: unknown, path: string) {
+		if (!node || typeof node !== "object") return;
+		if ("properties" in node && node.properties && typeof node.properties === "object") {
+			for (const [key, field] of Object.entries(node.properties)) {
+				assert.match(field.description ?? "", /\S/, path + ".properties." + key);
+			}
+		}
+		for (const [key, child] of Object.entries(node)) check(child, path + "." + key);
+	}
+
+	for (const file of globSync("catalog/schemas/*.schema.json")) {
+		const schema = JSON.parse(read(file, "utf8"));
+		assert.match(schema.description ?? "", /\S/, file);
+		check(schema, file);
+	}
+});
+
 /** Keep editor associations and CI on exactly the same local schema files. */
 
 test("every catalogue JSON file has one matching workspace schema and validates", () => {

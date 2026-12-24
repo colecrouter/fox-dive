@@ -1,37 +1,46 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Identity, lookup tags, lifecycle and product relationships for one catalogue entry. The directory name supplies its ID.",
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
 		"name": {
+			"description": "Technology name used in findings. Keep spelling and capitalization recognizable, e.g. React Redux.",
 			"type": "string",
 			"minLength": 1
 		},
 		"website": {
+			"description": "Official HTTPS project or product URL. Use a stable landing page contributors can verify.",
 			"type": "string",
 			"minLength": 1
 		},
 		"description": {
+			"description": "Brief plain-language summary of the technology itself. Avoid claims about its use on a detected page.",
 			"type": "string",
 			"minLength": 1
 		},
 		"label": {
+			"description": "Optional public product name when the detector name is ambiguous, e.g. TanStack Query for Query. Defaults to the entry name.",
 			"type": "string",
 			"minLength": 1
 		},
 		"icon": {
+			"description": "Local .svg or .png filename using lowercase letters, digits and hyphens, e.g. react-redux.svg. Omit to use the placeholder.",
 			"type": "string",
 			"minLength": 1
 		},
 		"package": {
+			"description": "npm package name associated with this detector, including the scope where applicable. Omit the version.",
 			"type": "string",
 			"minLength": 1
 		},
 		"structuralReason": {
+			"description": "Explanation attached to a structural JavaScript match. Name the distinctive code structure that was recognized.",
 			"type": "string",
 			"minLength": 1
 		},
 		"productRuntimes": {
+			"description": "Map runtime package names declared in references.json to product evidence. Runtime only keeps attribution at the runtime level. Probable allows a product finding.",
 			"type": "object",
 			"minProperties": 1,
 			"additionalProperties": {
@@ -39,6 +48,7 @@
 			}
 		},
 		"functions": {
+			"description": "One or more distinct lookup tags, e.g. markdown and rendering. Choose terms users would search for. Order carries no priority.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -106,6 +116,7 @@
 			}
 		},
 		"layers": {
+			"description": "Broad lookup categories, e.g. client for a frontend library. Choose where users would look for the technology, regardless of where it could execute.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -123,10 +134,12 @@
 			}
 		},
 		"componentOf": {
+			"description": "ID of the root technology for product grouping after scoring. Only one hop is allowed. A component match does not establish a separate parent match.",
 			"type": "string",
 			"pattern": "^[a-z][a-z0-9-]*$"
 		},
 		"integratesWith": {
+			"description": "Distinct IDs of optional integrations. These relationships neither require nor infer a match.",
 			"type": "array",
 			"minItems": 1,
 			"uniqueItems": true,
@@ -136,13 +149,16 @@
 			}
 		},
 		"status": {
+			"description": "Only supported entries ship. Use research for investigation, experimental for trials and retired for withdrawn entries. Explain each of these in statusReason.",
 			"enum": ["research", "experimental", "supported", "retired"]
 		},
 		"statusReason": {
+			"description": "Required unless supported. Explain the evidence gap, experimental limitation or reason for retirement.",
 			"type": "string",
 			"pattern": "\\S"
 		},
 		"library": {
+			"description": "Set true to list this entry after the main results. Omit for ordinary ordering. This has no scoring effect.",
 			"const": true
 		}
 	},
@@ -150,6 +166,7 @@
 	"if": {
 		"properties": {
 			"status": {
+				"description": "Only supported entries ship. Use research for investigation, experimental for trials and retired for withdrawn entries. Explain each of these in statusReason.",
 				"const": "supported"
 			}
 		}

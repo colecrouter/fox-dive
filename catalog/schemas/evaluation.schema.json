@@ -1,5 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Development cases for one technology. Supply either a page with optional observations or a JavaScript bundle recipe.",
 	"type": "array",
 	"minItems": 1,
 	"items": {
@@ -9,20 +10,25 @@
 				"required": ["pattern", "expected", "source", "html"],
 				"properties": {
 					"pattern": {
+						"description": "Short case name used in evaluation reports. Describe the usage or lookalike being tested.",
 						"type": "string",
 						"minLength": 1
 					},
 					"expected": {
+						"description": "Set true for a case that should detect this entry and false for a control that should stay unmatched.",
 						"type": "boolean"
 					},
 					"source": {
+						"description": "Provenance of this example, such as a project URL, package release or description of a hand-written control.",
 						"type": "string",
 						"minLength": 1
 					},
 					"html": {
+						"description": "HTML to inspect without executing page scripts. Use browser.json when the example needs a running application.",
 						"type": "string"
 					},
 					"requests": {
+						"description": "Synthetic Resource Timing entries for this page. The evaluator supplies these observations without fetching the URLs.",
 						"type": "array",
 						"minItems": 1,
 						"items": {
@@ -30,10 +36,12 @@
 							"required": ["name", "initiatorType"],
 							"properties": {
 								"name": {
+									"description": "Resource URL as recorded by the browser, including scheme, host and pathname.",
 									"type": "string",
 									"minLength": 1
 								},
 								"initiatorType": {
+									"description": "Exact browser initiator type, e.g. script, fetch or xmlhttprequest. Use the value the real request would produce.",
 									"type": "string",
 									"minLength": 1
 								}
@@ -43,6 +51,7 @@
 						"uniqueItems": true
 					},
 					"serverTiming": {
+						"description": "Simulate up to 128 distinct navigation Server-Timing metric names. Supply names only, without durations or descriptions.",
 						"type": "array",
 						"items": {
 							"type": "string",
@@ -53,6 +62,7 @@
 						"uniqueItems": true
 					},
 					"responseHeaders": {
+						"description": "Map allowed lowercase document response field names to synthetic single-line values up to 256 characters. Avoid real identifiers.",
 						"type": "object",
 						"minProperties": 1,
 						"propertyNames": {
@@ -80,6 +90,7 @@
 						}
 					},
 					"documentUrl": {
+						"description": "Absolute HTTP or HTTPS page URL for hostname and origin checks. Include the intended subdomain for hosted service cases.",
 						"type": "string",
 						"pattern": "^https?://[^/\\s]+"
 					}
@@ -91,26 +102,32 @@
 				"required": ["pattern", "expected", "source", "bundle"],
 				"properties": {
 					"pattern": {
+						"description": "Short case name used in evaluation reports. Describe the usage or lookalike being tested.",
 						"type": "string",
 						"minLength": 1
 					},
 					"expected": {
+						"description": "Set true for a case that should detect this entry and false for a control that should stay unmatched.",
 						"type": "boolean"
 					},
 					"source": {
+						"description": "Provenance of this example, such as a project URL, package release or description of a hand-written control.",
 						"type": "string",
 						"minLength": 1
 					},
 					"bundle": {
+						"description": "Build a minified JavaScript example from installed training inputs. Use this instead of an HTML case.",
 						"type": "object",
 						"required": ["entry", "exports"],
 						"properties": {
 							"entry": {
+								"description": "Import specifier for the installed package or subpath, e.g. rxjs/operators. Use a dependency alias for an alternate release.",
 								"type": "string",
 								"minLength": 1,
 								"pattern": "^(@[\\w.-]+/)?[\\w-][\\w.-]*(/[\\w-][\\w.-]*)*$"
 							},
 							"exports": {
+								"description": "Distinct JavaScript exports to retain in the bundle. Use names or import aliases such as default as client.",
 								"type": "array",
 								"minItems": 1,
 								"items": {

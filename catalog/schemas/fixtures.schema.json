@@ -1,11 +1,26 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Quick regression cases for page rules. Provide at least one example of each outcome.",
 	"type": "object",
 	"required": ["positive", "negative"],
 	"additionalProperties": false,
 	"properties": {
-		"positive": { "$ref": "#/definitions/examples" },
-		"negative": { "$ref": "#/definitions/examples" }
+		"positive": {
+			"description": "Examples that must detect this entry. Supply HTML strings for collection or maps of check keys to booleans for scoring.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/examples"
+				}
+			]
+		},
+		"negative": {
+			"description": "Controls that must leave this entry unmatched. Use plausible lookalike markup or boolean maps with incomplete evidence.",
+			"allOf": [
+				{
+					"$ref": "#/definitions/examples"
+				}
+			]
+		}
 	},
 	"definitions": {
 		"examples": {
@@ -14,8 +29,19 @@
 			"uniqueItems": true,
 			"items": {
 				"oneOf": [
-					{ "type": "string", "minLength": 1 },
-					{ "type": "object", "minProperties": 1, "additionalProperties": { "type": "boolean" } }
+					{
+						"type": "string",
+						"minLength": 1,
+						"description": "HTML fragment evaluated by the page collector."
+					},
+					{
+						"type": "object",
+						"minProperties": 1,
+						"additionalProperties": {
+							"type": "boolean"
+						},
+						"description": "Map check keys to boolean results to test scoring without collecting a document."
+					}
 				]
 			}
 		}
