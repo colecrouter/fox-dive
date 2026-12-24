@@ -106,5 +106,65 @@
         "initiatorType": "fetch"
       }
     ]
+  },
+  {
+    "pattern": "script unpkg.com/@bugsnag/browser@9.1.0/dist/bugsnag.js",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@bugsnag/browser@9.1.0/dist/bugsnag.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script cdn.jsdelivr.net/npm/bugsnag-js@4.7.3/dist/bugsnag.min.js?rev=2",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/bugsnag-js@4.7.3/dist/bugsnag.min.js?rev=2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch unpkg.com/@bugsnag/browser@9.1.0/dist/bugsnag.js",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@bugsnag/browser@9.1.0/dist/bugsnag.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script cdn.jsdelivr.net/npm/@bugsnag/plugin-react@9/dist/bugsnag.js",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@bugsnag/plugin-react@9/dist/bugsnag.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script example.org/?src=https://unpkg.com/bugsnag-js/dist/bugsnag.js",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/?src=https://unpkg.com/bugsnag-js/dist/bugsnag.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

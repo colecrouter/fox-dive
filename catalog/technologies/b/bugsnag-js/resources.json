@@ -72,5 +72,39 @@
     "path": "/",
     "specificity": "distinctive",
     "reason": "The browser observed a request to the hosted Bugsnag sessions endpoint."
+  },
+  {
+    "key": "bugsnagBrowserCdn",
+    "package": "@bugsnag/browser",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/bugsnag.js",
+      "dist/bugsnag.min.js"
+    ],
+    "reason": "The @bugsnag/browser bundle was referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "bugsnagLegacyCdn",
+    "package": "bugsnag-js",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/bugsnag.js",
+      "dist/bugsnag.min.js"
+    ],
+    "reason": "The bugsnag-js browser bundle was referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
   }
 ]

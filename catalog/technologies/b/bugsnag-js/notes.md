@@ -130,3 +130,30 @@ for the external trial follow.
 | Input and label checksum list including all scripts | `3dff3d7cd5db4a870e60d1fad963ba4cbb5addb16c2741322c4f24a42575ccf0` |
 | Labels | `f6f7337072602e3c4385c9bf7a15b0d1fd5e6b46a5ba30f29bd6aad411d7c25a` |
 | Predictions before overlap review | `6b54857ab83ffccad9ab6aee8f53f0b324dbef9fbf4e2f35564e23d060e50fcb` |
+
+## npm CDN delivery
+
+Started 2026-12-24 01:55 UTC with 8/8 development positives and 0/11 false
+positives. Inspected the published [@bugsnag/browser 9.1.0](https://www.npmjs.com/package/@bugsnag/browser/v/9.1.0)
+and [bugsnag-js 4.7.3](https://www.npmjs.com/package/bugsnag-js/v/4.7.3)
+packages retained by the independent trial. Both ship dist/bugsnag.js
+and dist/bugsnag.min.js. The legacy browser field points to the former
+while its main entry targets Node. Require the browser file on unpkg or
+jsDelivr. A package prefix alone could match a different product, a
+source map or an internal module. Script declarations and observed script
+loads can identify delivery even when the body is unavailable. Neither
+establishes initialization. No UI or runtime global is required.
+
+With the additional cases frozen, one rule iteration recovered six missing
+URL matches (8/14 to 14/14) and retained 0/19 false positives. All hits
+were Probable with the expected reasons and no secondary findings. The
+controls include a performance sibling, a plugin, the legacy Node entry,
+a source map and a fetch of the correct URL without a script initiator.
+
+Replaying all 32 disclosed cases against production a7b358e5a4bec2f2
+changed only the three npm CDN misses in each build. Both recognized
+10/10 URL positives. Overall the full build found 16/16 positives and
+compact found 10/16, with 0/16 false positives in both. Compact still
+missed the six JS-only cases. This replay measures regression coverage
+after disclosure. Custom mirrors and rewritten paths still require a
+different signal or access to the script body.

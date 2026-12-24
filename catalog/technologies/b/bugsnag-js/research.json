@@ -13,11 +13,11 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "Checked major and pinned CDN scripts against lookalike hosts, paths and filenames."
+    "reason": "Checked hosted scripts and current and legacy browser files on unpkg and jsDelivr against lookalike hosts, packages and paths."
   },
   "timing": {
     "status": "investigated",
-    "reason": "Checked SDK loads and hosted notification and session requests. Custom proxies remain outside coverage."
+    "reason": "Checked hosted and npm CDN script loads and hosted notification and session requests. Custom proxies remain outside coverage."
   },
   "runtime": {
     "status": "untested",
