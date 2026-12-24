@@ -13,6 +13,7 @@
 		"detector:new": "node tools/catalog/new.mts",
 		"validate": "vp run typecheck && node tools/fingerprints/index.mts verify",
 		"build": "node tools/build.mts",
+		"store": "node tools/store.mts",
 		"release:bump": "node tools/version.mts",
 		"release": "node tools/release.mts",
 		"release:check": "node tools/release.mts --check",

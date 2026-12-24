@@ -47,8 +47,8 @@ Further detector work belongs in the catalogue backlog. This includes private Po
 2. **8.2 — Privacy and permissions.** [Packaged policy](../PRIVACY.md) and [store disclosures](store-privacy.md) prepared. Verify the public policy URL, publisher contact and native permission prompt before submission.
 3. **8.3 — Release automation.** [Versioning and candidate builds](releases.md) synchronize product versions, compare two builds byte for byte and generate checksums. Manual and version-tag CI runs prepare artifacts without publishing.
 4. **8.4 — Firefox assessment.** [Desktop trials](firefox.md) confirmed ordinary scans on Firefox 162. Header reloads timed out without host access. Keep the first release Chromium-only.
-5. **8.5 — Store materials (next).** Prepare artwork, onboarding and public documentation.
-6. **8.6 — Release candidate.** Verify packaged builds, installation, updates and essential scan flows.
+5. **8.5 — Store materials.** [Listing copy and artwork generator](store.md) prepared for the compact build. The [first-scan guide](../README.md#try-the-chromium-extension) covers installation, results and optional reloads.
+6. **8.6 — Release candidate (next).** Verify packaged builds, installation, updates and essential scan flows.
 
 ## Research and deferred decisions
 

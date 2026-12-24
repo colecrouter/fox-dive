@@ -1,8 +1,18 @@
 # Fox Dive
 
-Fox Dive detects technologies using page evidence and JavaScript fingerprints. The Chromium extension scans the current tab on demand. An offline CLI and a markup playground use the same detector catalog.
+Fox Dive identifies frameworks, libraries and services on the page you’re viewing. It can recognize some libraries inside bundled JavaScript, even when the filename is just `app.js`.
 
-[Extension privacy policy](PRIVACY.md) · [Chrome Web Store disclosures](docs/store-privacy.md)
+## Try the Chromium extension
+
+Fox Dive is in development. To try it locally, [build the project](#build) or extract a trusted Fox Dive extension ZIP. In `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select `dist/extension-compact/` or the extracted folder containing `manifest.json`.
+
+1. Open a regular website and choose **Fox Dive** from the Extensions menu. Keep the popup open while it scans. Scans run on your device and may request HTTPS scripts again from their original hosts, including URL query strings.
+2. Browse results by category. Libraries appear last. Expand a name to see what matched. **Confirmed**, **Likely** and **Possible** describe the strength of the evidence. Even a confirmed match can come from unused code.
+3. Missing something? Check **Scan details** for skipped scripts. If the site loads a feature on demand, open that feature and scan again.
+
+**Reload & scan** can find server clues in document response headers. Save your work first. This action requests optional access and reloads the tab. You can remove header access in **Settings** and keep using ordinary scans.
+
+Closing the popup discards the report. Fox Dive keeps no scan history. See the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions, display options and limitations.
 
 ## Build
 
@@ -44,7 +54,7 @@ Only explicitly supplied files are read. The CLI and extension do not follow map
 
 ## Find your way around
 
-See the [roadmap](docs/roadmap.md) for product milestones, validation plans and deferred research.
+See the [store listing and artwork](docs/store.md), [Chrome Web Store disclosures](docs/store-privacy.md) and [roadmap](docs/roadmap.md) for product milestones, validation plans and deferred research.
 
 - [Architecture](docs/architecture.md) traces a scan and the build from source to output.
 - [Catalog](catalog/README.md) describes technology identity, layers, functions, scoring and relationships.
