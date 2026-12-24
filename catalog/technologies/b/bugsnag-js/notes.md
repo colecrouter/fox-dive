@@ -21,4 +21,29 @@ The regular evaluator returned no cases and wrote no snapshot. For this comparis
 - For the paired builds use esbuild in browser mode with ESM output and legal comments disabled. Assign the default import to window.reporter for @bugsnag/browser, @bugsnag/js and each standalone utility. Re-export init for @sentry/browser 11.28.0. Use the package versions above. The [packed-index regression](../../../../tests/grouped.test.mts) checks representative utility and notifier keys in both development and production.
 - The utility replay retained 210 supported export pairs, 16/18 fixed positives and zero false positives in 18 controls. Both previously missed Zustand cases remained unresolved.
 
-The nine positives cover two SDK releases and several builds of the same implementation. These are regression checks. Independent validation still needs fresh cases, especially older or customized builds.
+The nine positives cover two SDK releases and several builds of the same implementation. These are regression checks.
+
+## Independent validation
+
+On 2026-12-24 an independent author prepared 22 scripts without access to the detector or prior samples. We excluded sample 17 before scoring because its SHA-256 matched the minified 9.1.0 distribution used in development. Both indexes detected that repeat. The remaining 21 files were byte-distinct from the checked development and previous blind inputs. Several control packages were already known, so the batch tests new builds as well as new packages.
+
+Predictions were frozen before opening labels. Each script was parsed separately with the same production parser. The runtime finding and Probable Bugsnag product mapping agreed in every case. Positive labels required the browser error notifier itself. An unrelated package under the same npm scope did not qualify.
+
+| Index | Notifier hits | False positives |
+| --- | ---: | ---: |
+| c5c01a7 | 9/9 | 7/12 |
+| 0da6ea2 | 9/9 | 1/12 |
+
+The positives covered @bugsnag/browser 5.1.0, 6.4.3, 7.17.0 and 8.4.0 plus @bugsnag/js 5.2.0, 6.5.2, 7.25.0, 8.10.0 and 9.1.0. Five applications configured custom endpoints. The weakest positive retained 12 votes. The revised index cleared all votes from stacktrace-js, stacktrace-gps, Airbrake, error-stack-parser, Rollbar and stackframe. Both indexes rejected stacktrace-parser, TraceKit, Sentry, browser-performance and Raven individually.
+
+**Remaining collision.** Standalone @bugsnag/safe-json-stringify 6.1.0 contributed five votes to both indexes. The retained inputs contain only the serializer and the application entry. Votes trace to the stringify wrapper, prepareObjForSerialization, its nested visit function, isDescendent and shouldRedact. Raven 3.27.2 separately matched one generic error helper. Combining all controls in one diagnostic scan still triggered Bugsnag with six votes. These are now disclosed cases. Preserve the blind result when testing any correction.
+
+The secondary Preact finding on Sentry 8.50.0 is consistent with the retained feedback bundle's source map, which lists Preact and its hooks.
+
+A clean install with lifecycle scripts disabled and esbuild 0.25.5 reproduced the batch checksums and both sets of predictions. No sample was executed. SHA-256 digests identify the frozen artifacts.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| SHA256SUMS (samples, labels, recipes and retained input metadata) | `838cb3f2bdae4ad5972dec970cf18630298004117abdbf2a6d4c1db633163a5c` |
+| Labels | `cb28cd55c567d7204e2dad0036a9f719a44f2781ded9983b9100be07551dd987` |
+| Predictions | `9068104e5af4accfc11e1c0d7300ef081bd2fac2481b4acffb6a0390b7b1f1d4` |
