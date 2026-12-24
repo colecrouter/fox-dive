@@ -168,8 +168,8 @@
   },
   {
     "pattern": "https://o123.ingest.sentry.io/api/123/envelope/",
-    "expected": false,
-    "source": "synthetic timing",
+    "expected": true,
+    "source": "Synthetic timing, relabeled for Sentry service presence",
     "html": "",
     "requests": [
       {
@@ -211,6 +211,162 @@
       {
         "name": "https://cdn.jsdelivr.net/npm/@sentry/react@10.22.0/build/esm/index.js",
         "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script https://js.sentry-cdn.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.min.js",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.sentry-cdn.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script https://browser.sentry-cdn.com/11.29.0/bundle.tracing.min.js",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://browser.sentry-cdn.com/11.29.0/bundle.tracing.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://js.sentry-cdn.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.min.js",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.sentry-cdn.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "xmlhttprequest https://o234.ingest.us.sentry.io/api/456/envelope/?sentry_version=7",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o234.ingest.us.sentry.io/api/456/envelope/?sentry_version=7",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "beacon https://o9.ingest.de.sentry.io/api/7/envelope/",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o9.ingest.de.sentry.io/api/7/envelope/",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://org.ingest.sentry.io/api/123/envelope/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://org.ingest.sentry.io/api/123/envelope/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://other.o123.ingest.sentry.io/api/123/envelope/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://other.o123.ingest.sentry.io/api/123/envelope/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://o123.ingest.sentry.io.invalid/api/123/envelope/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o123.ingest.sentry.io.invalid/api/123/envelope/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://o123.ingest.sentry.io/api/xyz/envelope/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o123.ingest.sentry.io/api/xyz/envelope/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://o123.ingest.sentry.io/api/123/projects/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o123.ingest.sentry.io/api/123/projects/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://o123.ingest.sentry.io/api/123/envelope/extra",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o123.ingest.sentry.io/api/123/envelope/extra",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch https://example.org/?url=https://o123.ingest.sentry.io/api/123/envelope/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/?url=https://o123.ingest.sentry.io/api/123/envelope/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "img https://o123.ingest.sentry.io/api/123/envelope/",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://o123.ingest.sentry.io/api/123/envelope/",
+        "initiatorType": "img"
       }
     ]
   }

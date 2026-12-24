@@ -61,7 +61,19 @@ A supporting path check can opt into `sameOriginImages: true`. For images the pa
 ]
 ```
 
-A request check uses the current Resource Timing buffer. Hosts are exact lower-case hostnames. An optional `path` matches the full pathname, while `prefix` matches its beginning. The optional `initiator` matches the browser's initiator type exactly. The check ignores query strings and fragments and emits only a boolean. Existing script acquisition separately retains script URLs for analysis.
+A request check uses the current Resource Timing buffer. Hosts are exact lower-case hostnames by default. An optional `path` matches the full pathname, while `prefix` matches its beginning. The optional `initiator` accepts one browser initiator type or a nonempty list of alternatives. Each match is exact. The check ignores query strings and fragments and emits only a boolean. Existing script acquisition separately retains script URLs for analysis.
+
+For a script that may disappear after loading, combine `"tag": "script"` and `"initiator": "script"`. The markup and timing observations share one key, so seeing both earns one vote. The [Sentry rules](../catalog/technologies/s/sentry-browser/resources.json) use this for loader and browser SDK scripts.
+
+Request hosts can end their first label with `{digits}`, optionally preceded by lowercase letters or hyphens. For example, `o{digits}.ingest.example.org` accepts `o123.ingest.example.org` and rejects extra subdomains. Numbered hosts reject credentials and nondefault ports. Paths and prefixes can start a segment with one of three tokens. The remaining text is literal.
+
+| Token | Matches |
+| --- | --- |
+| `{digits}` | One or more ASCII decimal digits |
+| `{version}` | Three dot-separated decimal numbers |
+| `{hex32}` | 32 hexadecimal characters |
+
+Use a full path such as `/api/{digits}/envelope/` to require the trailing slash and reject suffixes. A prefix such as `/{version}/bundle.` accepts any continuation. These tokens cannot span a slash. No arbitrary regular expression is evaluated.
 
 Timing entries can be evicted or cleared. A match establishes neither successful delivery nor active use. No extra network requests or extension permissions are needed for this check. Offline scans and markup previews supply no timing entries. HTTP headers and bodies are outside its scope.
 

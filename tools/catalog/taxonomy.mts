@@ -9,7 +9,7 @@ export function channelsFor(c: import("../../packages/technologies/types.mts").C
 	if (c.selector || c.probe) channels.push("dom");
 	if (c.customPropertyPrefix || c.cssPatterns) channels.push("css");
 	if (c.package || c.contains || (c.hosts && c.tag !== "request")) channels.push("resources");
-	if (c.package || c.tag === "request") channels.push("timing");
+	if (c.package || c.tag === "request" || c.initiator === "script") channels.push("timing");
 	if (c.responseHeader) channels.push("responseHeaders");
 	if (c.serverTiming) channels.push("serverTiming");
 	if (c.runtime) channels.push("runtime");

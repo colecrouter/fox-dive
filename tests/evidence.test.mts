@@ -259,3 +259,87 @@ test("CSS fingerprints require distinct exact selector and declaration pairs", (
 		assert.throws(() => make({ ...check, ...patch }));
 	assert.throws(() => make(check, { ...check, key: "same" }), /duplicate CSS/);
 });
+
+test("numbered request hosts and paths require exact label and segment boundaries", () => {
+	const rule = {
+		key: "receipt",
+		reason: "Example",
+		specificity: "distinctive",
+		tag: "request",
+		hosts: ["t{digits}.events.example.org"],
+		path: "/api/{digits}/submit/",
+		initiator: ["fetch", "xmlhttprequest", "beacon"],
+	};
+	const build = (check: Check) =>
+		compile([{ id: "demo", name: "Demo", layers: ["client"], functions: ["ui"], checks: [check] }])
+			.plan;
+	const plan = build(rule);
+	const base = "https://t123.events.example.org/api/456/submit/";
+	for (const initiatorType of rule.initiator) {
+		const result = collect(plan, "", [{ name: base + "?secret", initiatorType }]);
+		assert.deepEqual(result.page, { receipt: true });
+		assert.deepEqual(result.scripts, []);
+		assert(!JSON.stringify(result).includes("secret"));
+	}
+	for (const name of [
+		base.replace("t123", "t"),
+		base.replace("t123", "t{digits}"),
+		base.replace("t123", "a.t123"),
+		base.replace(".org", ".org.invalid"),
+		base.replace("456", ""),
+		base.replace("456", "4x"),
+		base.replace("456", "%34"),
+		base + "extra",
+		base.replace("https://", "https://user@"),
+		base.replace(".org", ".org:8080"),
+		base.replace("456", "4/5"),
+	])
+		assert.deepEqual(collect(plan, "", [{ name, initiatorType: "fetch" }]).page, {}, name);
+	assert.deepEqual(collect(plan, "", [{ name: base, initiatorType: "img" }]).page, {});
+	for (const change of [
+		{ hosts: ["*.example.org"] },
+		{ hosts: ["{any}.example.org"] },
+		{ path: "/{id}" },
+		{ initiator: [] },
+		{ initiator: ["fetch", "fetch"] },
+	])
+		assert.throws(() => build({ ...rule, ...change }));
+});
+
+test("a versioned or keyed script can be declared and observed under one signal", () => {
+	for (const [pattern, path] of [
+		["/{version}/bundle.", "/1.2.3/bundle.min.js"],
+		["/{hex32}.min.js", "/" + "a".repeat(32) + ".min.js"],
+	]) {
+		const filter = pattern.includes("version") ? { prefix: pattern } : { path: pattern };
+		const { plan } = compile([
+			{
+				id: "demo",
+				name: "Demo",
+				layers: ["client"],
+				functions: ["ui"],
+				checks: [
+					{
+						key: "asset",
+						reason: "Example",
+						specificity: "distinctive",
+						tag: "script",
+						initiator: "script",
+						hosts: ["cdn.example.org"],
+						...filter,
+					},
+				],
+			},
+		]);
+		const name = "https://cdn.example.org" + path;
+		const html = '<script src="' + name + '"></script>';
+		const timing = [{ name, initiatorType: "script" }];
+		for (const result of [
+			collect(plan, html),
+			collect(plan, "", timing),
+			collect(plan, html, timing),
+		])
+			assert.deepEqual(result.page, { asset: true });
+		assert.deepEqual(collect(plan, html.replace(path, "/wrong" + path)).page, {});
+	}
+});

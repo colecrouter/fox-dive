@@ -32,5 +32,44 @@
     ],
     "reason": "Sentry React SDK entry referenced or observed on an npm CDN.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "sentryLoader",
+    "hosts": [
+      "js.sentry-cdn.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/{hex32}.min.js",
+    "specificity": "distinctive",
+    "reason": "A keyed Sentry loader script was referenced or observed."
+  },
+  {
+    "key": "sentryBrowserBundle",
+    "hosts": [
+      "browser.sentry-cdn.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "prefix": "/{version}/bundle.",
+    "specificity": "distinctive",
+    "reason": "A versioned Sentry browser bundle was referenced or observed."
+  },
+  {
+    "key": "sentryEnvelope",
+    "hosts": [
+      "o{digits}.ingest.sentry.io",
+      "o{digits}.ingest.us.sentry.io",
+      "o{digits}.ingest.de.sentry.io"
+    ],
+    "tag": "request",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ],
+    "path": "/api/{digits}/envelope/",
+    "specificity": "distinctive",
+    "reason": "The browser observed a request to a hosted Sentry envelope endpoint."
   }
 ]

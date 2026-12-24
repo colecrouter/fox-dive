@@ -105,7 +105,11 @@ try {
 		r.fulfill(
 			r.request().isNavigationRequest()
 				? { contentType: "text/html", body: "<main></main>" }
-				: { body: "ok", headers: { "access-control-allow-origin": "*" } },
+				: {
+						body: "void 0;",
+						contentType: "application/javascript",
+						headers: { "access-control-allow-origin": "*" },
+					},
 		),
 	);
 	await delivery.goto("https://example.invalid/");
@@ -122,6 +126,24 @@ try {
 	);
 	const observed = await delivery.evaluate((p) => collect(p).page, plan);
 	assert(observed.metaPixelImg && observed.metaPixelBeacon);
+	// The route above fulfills every request locally. Check actual Chromium
+	// initiators, including a script no longer present in the document.
+	const loader = await delivery.addScriptTag({
+		url: "https://js.sentry-cdn.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.min.js",
+	});
+	await loader.evaluate((el) => el.parentNode?.removeChild(el));
+	await delivery.evaluate(async () => {
+		await fetch("https://o123.ingest.us.sentry.io/api/456/envelope/?sentry_key=hidden", {
+			method: "POST",
+			body: "test",
+		});
+	});
+	await delivery.waitForFunction(() =>
+		performance.getEntriesByType("resource").some((e) => e.name.includes("/envelope/")),
+	);
+	const signals = await delivery.evaluate((p) => collect(p), plan);
+	assert(signals.page.sentryEnvelope && signals.page.sentryLoader);
+	assert.doesNotMatch(JSON.stringify(signals), /ingest\.us|sentry_key/);
 	await delivery.close();
 	const page = await browser.newPage();
 	await page.goto(new URL("../dist/playground/index.html", import.meta.url).href);

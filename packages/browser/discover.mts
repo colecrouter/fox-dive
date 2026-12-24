@@ -109,13 +109,49 @@ export function discover(
 		page[check.key] = true;
 	}
 
+	// Match only the parsed pathname. Preserve the fast literal path for
+	// existing rules and never interpret catalogue strings as regular expressions.
+	function matchesPath(pathname: string, check: { path?: string; prefix?: string }) {
+		const pattern = check.path ?? check.prefix;
+		if (!pattern) return true;
+		if (!pattern.includes("{"))
+			return check.path ? pathname === pattern : pathname.startsWith(pattern);
+
+		let rest = pathname;
+		for (const segment of pattern.split("/").slice(1)) {
+			if (!rest.startsWith("/")) return false;
+			rest = rest.slice(1);
+			let literal = segment;
+			if (segment.startsWith("{")) {
+				const end = segment.indexOf("}") + 1;
+				const token = segment.slice(0, end);
+				const value =
+					token === "{digits}"
+						? /^\d+/.exec(rest)
+						: token === "{version}"
+							? /^\d+\.\d+\.\d+/.exec(rest)
+							: token === "{hex32}"
+								? /^[a-f0-9]{32}/i.exec(rest)
+								: null;
+				if (!value) return false;
+				rest = rest.slice(value[0].length);
+				literal = segment.slice(end);
+			}
+			if (!rest.startsWith(literal)) return false;
+			rest = rest.slice(literal.length);
+		}
+		return check.prefix !== undefined || !rest;
+	}
+
 	// Timing entries describe resources already observed by the browser. Never
 	// turn an image, beacon or fetch observation into a script acquisition.
-	const requests = new Map();
+	const requests = new Map<string, NonNullable<Plan["requests"]>>();
+	let numberedHosts = false;
 	for (const check of plan.requests ?? []) {
 		for (const host of check.hosts) {
+			numberedHosts ||= host.includes("{digits}");
 			if (!requests.has(host)) requests.set(host, []);
-			requests.get(host).push(check);
+			requests.get(host)!.push(check);
 		}
 	}
 	for (const entry of performance.getEntriesByType("resource") as PerformanceResourceTiming[]) {
@@ -130,11 +166,19 @@ export function discover(
 		if (!["https:", "http:"].includes(url.protocol)) continue;
 		if (entry.initiatorType === "script") packageAsset(url, "script");
 		if (entry.initiatorType === "link") packageAsset(url, "stylesheet");
-		for (const check of requests.get(url.hostname) ?? []) {
-			if (check.initiator && check.initiator !== entry.initiatorType) continue;
-			if (check.path && check.path !== url.pathname) continue;
-			if (check.prefix && !url.pathname.startsWith(check.prefix)) continue;
-			page[check.key] = true;
+		// Normalize only a numeric suffix on the first label. The remaining
+		// hostname must match exactly, including every regional label.
+		if (url.hostname.includes("{")) continue;
+		const hosts = [url.hostname];
+		if (numberedHosts && !url.username && !url.password && !url.port) {
+			const numbered = url.hostname.replace(/^([a-z-]*)\d+\./, "$1{digits}.");
+			if (numbered !== url.hostname) hosts.push(numbered);
+		}
+		for (const host of hosts) {
+			for (const check of requests.get(host) ?? []) {
+				if (check.initiator && check.initiator !== entry.initiatorType) continue;
+				if (matchesPath(url.pathname, check)) page[check.key] = true;
+			}
 		}
 	}
 
@@ -410,9 +454,7 @@ export function discover(
 		for (const check of Object.hasOwn(plan.hosts, h) ? plan.hosts[h] : []) {
 			if (check.tag === "script" && el.tagName !== "SCRIPT") continue;
 			if (check.tag === "stylesheet" && el.rel !== "stylesheet") continue;
-			if (check.path && p !== check.path) continue;
-			if (check.prefix && !p.startsWith(check.prefix)) continue;
-			page[check.key] = true;
+			if (matchesPath(p, check)) page[check.key] = true;
 		}
 	}
 

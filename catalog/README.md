@@ -15,6 +15,8 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | fixtures.json | Positive and negative arrays of HTML strings or boolean signal maps for page checks |
 | notes.md | Research sources, caveats and examples |
 
+See [resource references and requests](../docs/evidence.md#resource-references-and-requests) for numbered hosts, path tokens and script timing.
+
 Each page source accepts either a flat file or a directory with rules.json. Having both is invalid. [Plausible](technologies/p/plausible/resources.json) shows a hostname with a path prefix. [SvelteKit](technologies/s/sveltekit/) combines resources, DOM and an implication. [RxJS](technologies/r/rxjs/javascript/) combines structural and reference detection.
 
 ## Layers, functions and evidence

@@ -14,5 +14,13 @@
   "css": {
     "status": "not applicable",
     "reason": "No stylesheet required for initialization."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked versioned browser bundles and keyed loader scripts alongside npm CDN entries. Custom domains and unpublished paths remain outside these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Check observed scripts and hosted envelope requests. A full timing buffer, delayed events, blockers and first-party tunnels can hide activity."
   }
 }

@@ -118,7 +118,12 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 		check.hosts || (!check.tag && !check.path && !check.prefix),
 		id + " host filter without hosts",
 	);
-	assert(!check.initiator || check.tag === "request", id + " initiator needs request");
+	assert(
+		!check.initiator ||
+			check.tag === "request" ||
+			(check.tag === "script" && check.initiator === "script"),
+		id + " invalid timing initiator",
+	);
 	assert(
 		check.minimum === undefined || check.customPropertyPrefix || check.cssPatterns,
 		id + " minimum needs CSS",
@@ -191,6 +196,7 @@ function indexCheck(
 	}
 
 	if (hosts) {
+		assert(!Array.isArray(initiator) || initiator.length > 0, id + " empty initiators");
 		assert(
 			Array.isArray(hosts) &&
 				hosts.length &&
@@ -199,19 +205,45 @@ function indexCheck(
 		assert(
 			!(path && prefix) && (!path || path.startsWith("/")) && (!prefix || prefix.startsWith("/")),
 		);
-		for (const host of hosts) {
-			assert(/^[a-z0-9.-]+\.[a-z]+$/.test(host));
-			if (tag !== "request") (plan.hosts[host] ??= []).push({ key, tag, path, prefix });
+		// Only fixed tokens are allowed. A token starts a path segment and
+		// consumes a single value, leaving the rest of the path literal.
+		for (const segment of (path ?? prefix ?? "").split("/")) {
+			assert(/^(?:\{(?:digits|version|hex32)\})?[^{}]*$/.test(segment), id + " invalid path token");
 		}
+		for (const host of hosts) {
+			const numbered = tag === "request" && /^[a-z-]*\{digits\}\./.test(host);
+			assert(
+				/^[a-z0-9.-]+\.[a-z]+$/.test(numbered ? host.replace("{digits}", "0") : host),
+				id + " invalid host",
+			);
+			if (tag !== "request") {
+				(plan.hosts[host] ??= []).push({ key, tag, path, prefix });
+				claim(signatures, id, [host, tag, path, prefix]);
+			}
+		}
+
+		// A script rule may also observe removed scripts via the same key.
+		if (tag === "request" || initiator === "script") {
+			for (const kind of Array.isArray(initiator) ? initiator : [initiator]) {
+				assert(
+					kind === undefined || (typeof kind === "string" && kind.length),
+					id + " invalid initiator",
+				);
+				for (const host of hosts) claim(signatures, id, [host, "request", path, prefix, kind]);
+				(plan.requests ??= []).push({ key, hosts, path, prefix, initiator: kind });
+			}
+		}
+		return;
 	}
 
-	// Requests are matched against timing entries, which also carry an initiator.
-	if (tag === "request")
-		(plan.requests ??= []).push({ key, hosts: hosts!, path, prefix, initiator });
-
-	for (const value of hosts ?? [selector ?? contains ?? customPropertyPrefix]) {
-		claim(signatures, id, [value, tag, path, prefix, initiator, minimum]);
-	}
+	claim(signatures, id, [
+		selector ?? contains ?? customPropertyPrefix,
+		tag,
+		path,
+		prefix,
+		initiator,
+		minimum,
+	]);
 }
 
 /** A list of allowed header values is one signal. Reserve each value individually

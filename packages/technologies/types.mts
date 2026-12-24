@@ -21,7 +21,7 @@ export type Check = {
 	customPropertyPrefix?: string;
 	cssPatterns?: { selector: string; property: string; value: string }[];
 	minimum?: number;
-	initiator?: string;
+	initiator?: string | string[];
 	package?: string;
 	distributions?: string[];
 	assets?: string[];
