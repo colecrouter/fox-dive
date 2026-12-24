@@ -2,7 +2,7 @@ Technology icons from Font Awesome Free 7.3.1 by Fonticons, Inc.
 Copyright 2026 Fonticons, Inc. Licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 https://github.com/FortAwesome/Font-Awesome/tree/7.3.1/svgs/brands
-SVG paths preserved. Recolored for the light popup and consolidated attribution here.
+Original SVG paths and attribution comments preserved. Recolored for the light popup.
 
 react-dom = react.svg
 tailwindcss = tailwind-css.svg

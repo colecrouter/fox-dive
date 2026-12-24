@@ -37,25 +37,30 @@ if (!id) {
 	const creditsFile = "apps/extension/public/ICON-CREDITS.txt";
 	const credits = readFileSync(creditsFile, "utf8");
 	const heading =
-		"SVG paths preserved. Recolored for the light popup and consolidated attribution here.\n\n";
+		"Original SVG paths and attribution comments preserved. Recolored for the light popup.\n\n";
 	assert(
 		credits.includes(heading) &&
 			credits.includes("Font Awesome Free " + version) &&
 			!credits.split("\n").some((line) => line.startsWith(id + " = ")),
 	);
 
-	// Reconstruct only the view box and path. Reject extra shapes or attributes.
+	// Validate the entire SVG before changing only the path fill. Keep the upstream notice intact.
 	const original = readFileSync(join(brands, slug + ".svg"), "utf8").trim();
 	const match =
-		/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="(0 0 \d+ \d+)"><!--[^<>]*--><path fill="currentColor" d="([MmLlHhVvCcSsQqTtAaZz0-9., +-]+)"\/><\/svg>$/.exec(
+		/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+"><!--! Font Awesome Free [^<>]*--><path fill="currentColor" d="[MmLlHhVvCcSsQqTtAaZz0-9., +-]+"\/><\/svg>$/.exec(
 			original,
 		);
-	assert(match, "Review unsupported artwork manually");
+	assert(
+		match &&
+			original.includes("<!--! Font Awesome Free " + version + " by @fontawesome ") &&
+			original.includes("Icons: CC BY 4.0"),
+		"Review unsupported artwork manually",
+	);
 	const source =
 		"https://github.com/FortAwesome/Font-Awesome/blob/" + version + "/svgs/brands/" + slug + ".svg";
 	writeFileSync(
 		asset,
-		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${match[1]}"><path fill="#${color}" d="${match[2]}"/></svg>\n`,
+		original.replace('<path fill="currentColor"', `<path fill="#${color}"`) + "\n",
 	);
 	writeFileSync(file, JSON.stringify({ ...metadata, icon: "icon.svg" }, null, 2) + "\n");
 	writeFileSync(creditsFile, credits.replace(heading, heading + id + " = " + slug + ".svg\n"));

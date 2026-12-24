@@ -22,7 +22,7 @@ Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and pl
 - Check keyboard access, focus visibility, accessible names and reduced motion.
 - Keep site access temporary. Explain the install-time webRequest permission and the effects of an optional reload.
 
-Both release variants retain the same permission contract. [Popup checks](../tests/smoke.mts) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. The current 22 bundled icons cover 25 technologies and total 22,067 bytes. Other entries use category fallbacks.
+Both release variants retain the same permission contract. [Popup checks](../tests/smoke.mts) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. The current 22 bundled icons cover 25 technologies and total 26,076 bytes including the embedded Font Awesome notices. Other entries use category fallbacks.
 
 The automated checks do not establish complete accessibility or test Chrome Web Store installation.
 

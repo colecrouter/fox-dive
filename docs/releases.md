@@ -38,6 +38,8 @@ A second profile starts with a copy labeled 0.0.1 and saves the compact display 
 
 Tested on Linux with Chromium 161.0.8219.4 on December 24, 2026. Both variants passed clean installation and unpacked upgrade checks. A separate upgrade from the previous local build with optional header permission, relabeled 0.0.1, also passed for both. The compact build is the target of the [listing](store.md).
 
+The following digests identify the initial rehearsal before the embedded Font Awesome notices were restored. Use `dist/release/SHA256SUMS` for the current build.
+
 | ZIP | Local SHA-256 |
 | --- | --- |
 | Compact | `936aeb9abb51753d85058b02efd7b99222f22e304d90d1d3715e7bb1680f6456` |

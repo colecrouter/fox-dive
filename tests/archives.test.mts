@@ -85,17 +85,29 @@ test("bundled brand artwork has local credits and no active or remote content", 
 	const credits = readFileSync(join(root, "ICON-CREDITS.txt"), "utf8");
 	assert.match(credits, /Fonticons, Inc\./);
 	assert.match(credits, /CC BY 4\.0/);
+	// Check every credited source, including aliases that deduplicate at packaging time.
+	const notice =
+		"<!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->";
+	const artwork = new Set<string>();
+	for (const [, id] of credits.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm)) {
+		const svg = readFileSync(join("catalog/technologies", id[0], id, "icon.svg"), "utf8");
+		assert.ok(svg.includes(notice), id);
+		artwork.add(svg);
+	}
+	assert.ok(artwork.size);
 	// Several catalogue IDs can share one file. Inspect every shipped SVG,
 	// including assets outside the Font Awesome attribution list.
 	for (const file of readdirSync(join(root, "icons"))) {
 		if (!file.endsWith(".svg")) continue;
 		const svg = readFileSync(join(root, "icons", file), "utf8");
+		artwork.delete(svg);
 		assert.match(svg, /^<svg /);
 		assert.doesNotMatch(
 			svg,
 			/<(?:script|foreignObject|image|style)\b|\bon\w+\s*=|href\s*=|url\s*\(/i,
 		);
 	}
+	assert.equal(artwork.size, 0, "Missing credited artwork from the bundle");
 });
 
 test("release outputs retain the project license and distinguish references from bundled code", () => {

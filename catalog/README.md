@@ -120,7 +120,7 @@ node tools/catalog/brand.mts /path/to/package
 node tools/catalog/brand.mts /path/to/package sveltekit svelte ff3e00
 ```
 
-The importer accepts a single path and records the local SVG, catalogue metadata, source note and packaged credit. Review those files together. Run `vp run verify`, inspect the icon sizes and regenerate the [store screenshots](../docs/store.md) if a featured technology changed. The extension never downloads icons at scan time.
+The importer accepts a single SVG path, preserves the original Font Awesome attribution comment, changes only the fill color and records the local SVG, catalogue metadata, source note and packaged credit. Review those files together. Run `vp run verify`, inspect the icon sizes and regenerate the [store screenshots](../docs/store.md) if a featured technology changed. The extension never downloads icons at scan time.
 
 Both extension packages share the production catalogue. Each packages identical files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
 
