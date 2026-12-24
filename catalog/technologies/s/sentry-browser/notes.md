@@ -36,3 +36,30 @@ One iteration excluded [both function groups](javascript/selection.json) after o
 - The production utility replay retained 210 supported export pairs and 16/18 fixed positives with no false positives in 18 controls. The prior Zustand misses were unchanged.
 
 These are development and regression results. The localForage batch informed the fix and cannot serve as blind validation for Sentry. Coverage of custom offline transports and other SDK versions remains uncertain.
+
+## Independent validation
+
+On 2026-12-24 an independent author prepared 22 distinct scripts without access to the detectors or earlier cases. Labels cover presence of the browser SDK in the delivered JavaScript. Predictions for facca7f and ccd0c39 were frozen before opening labels. Both used the same production parser and scoring rules. A clean install and rebuild reproduced every checksum and every prediction. No sample JavaScript was executed.
+
+| Index | SDK hits | False positives | Votes across combined controls |
+| --- | ---: | ---: | ---: |
+| facca7f | 8/10 | 1/12 | 2 |
+| ccd0c39 | 8/10 | 0/12 | 0 |
+
+Both indexes found the 6.19.7 debug distribution and application bundles using 7.60.0, 7.120.4, 8.55.2, 9.47.2, 10.78.2 and 11.29.0 (two builds). The tested integrations included tracing and replay. The 11.29.0 CommonJS case retained 38 of 40 votes. Both indexes missed the 4.6.6 minified and 5.30.0 ES6 distributions with zero votes. These are legacy fingerprint coverage gaps. Lowering the vote threshold would not help.
+
+The only changed classification was idb-keyval 6.3.0. Its two votes disappeared. The remaining controls covered Dexie, Workbox background sync, Airbrake, Rollbar, Bugsnag, localForage, stacktrace-js, Amplitude, Segment, Datadog logs and p-queue. Combining all controls in one scan was a separate diagnostic. This trial does not measure live initialization, page-only breadcrumbs coverage or web-wide accuracy.
+
+### Secondary findings
+
+The popup would show @bugsnag/browser as Confirmed on Airbrake 2.1.9 (18 votes) and stacktrace-js 2.0.2 (20 votes). Neither build's esbuild input metadata listed a Bugsnag module. Both included stackframe and error-stack-parser. Investigate shared code before assigning a cause. These cases are now disclosed.
+
+### Reproduction record
+
+Applications used esbuild 0.25.5. SHA-256 digests identify the frozen inputs and results. The checksum manifest covers the scripts, recipe, dependencies, retained input metadata and labels.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| SHA256SUMS | `27f31a93174f3a90af8ff30a52decac0f8698b37143bd5592c91578db914a0d0` |
+| Labels | `22bd68babb35f78ad68b26718825fe012308b2a6b5fc428deed8aad77798eba3` |
+| Predictions | `e41368da7f0613d15544493063388b35b5517be176842c981881d07ab7928a00` |
