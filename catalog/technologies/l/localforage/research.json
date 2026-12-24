@@ -1,0 +1,34 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Compared ordinary and nopromises builds across two releases with JSZip, lie, immediate and idb. See notes.md."
+  },
+  "dom": {
+    "status": "not applicable",
+    "reason": "A storage API does not require distinctive markup."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The storage drivers do not style a user interface."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "A global localforage binding could identify a script build. Module imports need not expose it. This trial uses inert bundles only."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "Versioned CDN paths could cover inaccessible distributions but cannot distinguish helpers in a renamed bundle."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed loader could leave a resource entry. Local bundle tests have no network activity."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Document timing does not identify client storage libraries."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Document headers do not identify client storage libraries."
+  }
+}

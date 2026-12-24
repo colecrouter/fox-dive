@@ -14,7 +14,7 @@ Started 2026-12-23 23:23 UTC from `2443712`. There were no development cases. Fr
 
 [Selection](javascript/selection.json) keeps 56 of 559 keys in 29 of 155 groups. Selected code covers archive entries, ZIP64 metadata, central directories, generation and streaming. The minified file also contains dependencies, so ownership of the file alone is insufficient. Keep the full source observations for collision review. Check qualified names again when updating the reference.
 
-The final development run retained 3/3 positives (29, 16 and 29 distinct votes) with 0/4 false positives. Secondary hits stayed unchanged. The unminified distribution includes pako and also triggered localForage, which needs separate attribution review. Standalone pako and fflate identified themselves. The [utility replay](../../../../docs/validation-priorities.md#repeat-the-audit) retained 210 supported export pairs and 16/18 fixed positives with 0/18 errors. All four JSZip variants matched. Three standalone shim variants and four pako 1.0.11 distributions produced zero JSZip hits.
+The final development run retained 3/3 positives (29, 16 and 29 distinct votes) with 0/4 false positives. Secondary hits stayed unchanged. The unminified distribution includes pako and also triggered localForage, which was subsequently traced to [shared Promise code](../../l/localforage/notes.md). Standalone pako and fflate identified themselves. The [utility replay](../../../../docs/validation-priorities.md#repeat-the-audit) retained 210 supported export pairs and 16/18 fixed positives with 0/18 errors. All four JSZip variants matched. Three standalone shim variants and four pako 1.0.11 distributions produced zero JSZip hits.
 
 ## Independent validation
 

@@ -1,0 +1,23 @@
+{
+  "exclude": {
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.<anonymous>.<anonymous>": "Shared by the readable JSZip and lie distributions before minification.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>": "Ambiguous anonymous group also matched in the JSZip browser bundle.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.<anonymous>": "Ambiguous anonymous group also matched in the JSZip browser bundle.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.<anonymous>.nextTick": "Scheduler also present in standalone immediate.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.Promise": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.QueueItem": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.all": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.all.allResolver": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.all.allResolver.resolveFromAll": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.getThen": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.race": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.race.resolver": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.reject": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.resolve": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.safelyResolveThenable": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.then": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.tryCatch": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.unwrap": "Bundled lie Promise implementation, independent of the storage drivers.",
+    "localforage/dist/localforage.js#<anonymous>.<anonymous>.unwrap.<anonymous>": "Bundled lie Promise implementation, independent of the storage drivers."
+  }
+}

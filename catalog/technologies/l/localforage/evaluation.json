@@ -1,0 +1,101 @@
+[
+  {
+    "expected": true,
+    "pattern": "localforage browser bundle",
+    "bundle": {
+      "entry": "localforage",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/localforage"
+  },
+  {
+    "expected": true,
+    "pattern": "localforage/dist/localforage.min.js browser bundle",
+    "bundle": {
+      "entry": "localforage/dist/localforage.min.js",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/localforage"
+  },
+  {
+    "expected": true,
+    "pattern": "localforage/dist/localforage.nopromises.js browser bundle",
+    "bundle": {
+      "entry": "localforage/dist/localforage.nopromises.js",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/localforage"
+  },
+  {
+    "expected": true,
+    "pattern": "localforage/dist/localforage.nopromises.min.js browser bundle",
+    "bundle": {
+      "entry": "localforage/dist/localforage.nopromises.min.js",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/localforage"
+  },
+  {
+    "expected": false,
+    "pattern": "jszip/dist/jszip.js browser bundle",
+    "bundle": {
+      "entry": "jszip/dist/jszip.js",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/jszip"
+  },
+  {
+    "expected": false,
+    "pattern": "jszip browser bundle",
+    "bundle": {
+      "entry": "jszip",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/jszip"
+  },
+  {
+    "expected": false,
+    "pattern": "lie browser bundle",
+    "bundle": {
+      "entry": "lie",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/lie"
+  },
+  {
+    "expected": false,
+    "pattern": "immediate browser bundle",
+    "bundle": {
+      "entry": "immediate",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/immediate"
+  },
+  {
+    "expected": false,
+    "pattern": "idb browser bundle",
+    "bundle": {
+      "entry": "idb",
+      "exports": [
+        "openDB"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/idb"
+  }
+]
