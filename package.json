@@ -17,6 +17,7 @@
 		"release:bump": "node tools/version.mts",
 		"release": "node tools/release.mts",
 		"release:check": "node tools/release.mts --check",
+		"release:browser": "vp run release:check && node tests/release-browser.mts",
 		"scan": "node dist/cli/index.mjs",
 		"test": "vp run build && node --test tools/catalog/catalog.test.mts tools/fingerprints/index.test.mts tests/*.test.mts",
 		"test:fixtures": "node tools/catalog/build.mts && node --test tests/browser/fixtures.test.mts",

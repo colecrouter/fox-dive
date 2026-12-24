@@ -47,7 +47,7 @@ if (!id) {
 	// Reconstruct only the view box and path. Reject extra shapes or attributes.
 	const original = readFileSync(join(brands, slug + ".svg"), "utf8").trim();
 	const match =
-		/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="(0 0 \d+ \d+)"><!--[^<>]*--><path fill="currentColor" d="([MmLlHhVvCcSsQqTtAaZz0-9., +\-]+)"\/><\/svg>$/.exec(
+		/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="(0 0 \d+ \d+)"><!--[^<>]*--><path fill="currentColor" d="([MmLlHhVvCcSsQqTtAaZz0-9., +-]+)"\/><\/svg>$/.exec(
 			original,
 		);
 	assert(match, "Review unsupported artwork manually");

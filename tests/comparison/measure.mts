@@ -1,46 +1,22 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { tmpdir } from "node:os";
+import { resolve } from "node:path";
 import { chromium, type Page } from "playwright";
 import { toolbar } from "../toolbar.mts";
 
-/** Model an existing grant in a disposable copy, as in the smoke test.
- * Keep the production popup, worker, WASM and database untouched. */
+/** Measure the unmodified package in a fresh browser profile. */
 export async function profile(args: string[]) {
-	const dir = mkdtempSync(join(tmpdir(), "fox-measure-"));
-	try {
-		cpSync("dist/extension", dir, { recursive: true });
-		const file = join(dir, "manifest.json");
-		const manifest = JSON.parse(readFileSync(file, "utf8"));
-		assert.deepEqual(manifest.optional_permissions, ["webRequest"]);
-		manifest.permissions.push("webRequest");
-		delete manifest.optional_permissions;
-		writeFileSync(file, JSON.stringify(manifest));
-		const context = await chromium.launchPersistentContext("", {
-			channel: "chromium",
-			headless: true,
-			args: [
-				"--enable-unsafe-extension-debugging",
-				"--disable-extensions-except=" + dir,
-				"--load-extension=" + dir,
-				...args,
-			],
-		});
-		return {
-			context,
-			close: async () => {
-				try {
-					await context.close();
-				} finally {
-					rmSync(dir, { recursive: true, force: true });
-				}
-			},
-		};
-	} catch (error) {
-		rmSync(dir, { recursive: true, force: true });
-		throw error;
-	}
+	const dir = resolve("dist/extension");
+	const context = await chromium.launchPersistentContext("", {
+		channel: "chromium",
+		headless: true,
+		args: [
+			"--enable-unsafe-extension-debugging",
+			"--disable-extensions-except=" + dir,
+			"--load-extension=" + dir,
+			...args,
+		],
+	});
+	return { context, close: () => context.close() };
 }
 
 export type Scan = {

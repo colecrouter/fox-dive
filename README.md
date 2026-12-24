@@ -10,7 +10,7 @@ Fox Dive is in development. To try it locally, [build the project](#build) or ex
 2. Browse results by category. Libraries appear last. Expand a name to see what matched. **Confirmed**, **Likely** and **Possible** describe the strength of the evidence. Even a confirmed match can come from unused code.
 3. Missing something? Check **Scan details** for skipped scripts. If the site loads a feature on demand, open that feature and scan again.
 
-**Reload & scan** can find server clues in document response headers. Save your work first. This action requests optional access and reloads the tab. You can remove header access in **Settings** and keep using ordinary scans.
+**Reload & scan** can find server clues in document response headers. Save your work first. Fox Dive declares the webRequest permission at installation. Only this action starts the header check and reloads the tab.
 
 Closing the popup discards the report. Fox Dive keeps no scan history. See the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions, display options and limitations.
 
@@ -38,7 +38,7 @@ The [build](tools/build.mts) compiles and validates detector declarations, build
 | `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
 The Effect CLI accepts at most one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
-For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs.
+For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise both ZIPs in Chromium.
 
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 

@@ -20,11 +20,11 @@ Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and pl
 - Review progress, partial coverage, empty results and recovery from failures.
 - Persist display preferences locally without recording visits or results.
 - Check keyboard access, focus visibility, accessible names and reduced motion.
-- Keep ordinary scans permission-light. Explain optional document header access, reload effects and permission removal.
+- Keep site access temporary. Explain the install-time webRequest permission and the effects of an optional reload.
 
-Both release variants retain the same permission contract. [Popup checks](../tests/smoke.mts) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. Eleven bundled technology icons total 11,202 bytes. Other entries use category fallbacks.
+Both release variants retain the same permission contract. [Popup checks](../tests/smoke.mts) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. The current 22 bundled icons cover 25 technologies and total 22,067 bytes. Other entries use category fallbacks.
 
-The automated checks do not establish complete accessibility or test the browser’s native permission dialog.
+The automated checks do not establish complete accessibility or test Chrome Web Store installation.
 
 ## Engineering maintenance after 6.9
 
@@ -41,14 +41,14 @@ The [JSZip follow-up](../catalog/technologies/j/jszip/notes.md) restricts votes 
 
 Further detector work belongs in the catalogue backlog. This includes private Popper bundles, older core-js registries and compact fingerprint coverage. None blocks Phase 8.
 
-## 8 — Release preparation (in progress)
+## 8 — Release preparation (local candidate verified)
 
 1. **8.1 — Licensing and attribution.** [MIT license](../LICENSE) selected. [Source credits and packaged notices](../THIRD_PARTY_NOTICES.md) implemented. Review the two GSAP reference releases before public distribution.
-2. **8.2 — Privacy and permissions.** [Packaged policy](../PRIVACY.md) and [store disclosures](store-privacy.md) prepared. Verify the public policy URL, publisher contact and native permission prompt before submission.
+2. **8.2 — Privacy and permissions.** [Packaged policy](../PRIVACY.md) and [store disclosures](store-privacy.md) prepared. Verify the public policy URL, publisher contact and store installation disclosure before submission.
 3. **8.3 — Release automation.** [Versioning and candidate builds](releases.md) synchronize product versions, compare two builds byte for byte and generate checksums. Manual and version-tag CI runs prepare artifacts without publishing.
 4. **8.4 — Firefox assessment.** [Desktop trials](firefox.md) confirmed ordinary scans on Firefox 162. Header reloads timed out without host access. Keep the first release Chromium-only.
 5. **8.5 — Store materials.** [Listing copy and artwork generator](store.md) prepared for the compact build. The [first-scan guide](../README.md#try-the-chromium-extension) covers installation, results and optional reloads.
-6. **8.6 — Release candidate (next).** Verify packaged builds, installation, updates and essential scan flows.
+6. **8.6 — Release candidate.** [0.1.0 rehearsal](releases.md#010-rehearsal) covered clean Chromium installation, unpacked upgrades and ordinary, reload and follow-up scans for both archives. Signed store distribution remains untested.
 
 ## Research and deferred decisions
 

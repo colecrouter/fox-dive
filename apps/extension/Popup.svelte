@@ -2,7 +2,7 @@
 	import { onMount } from "svelte";
 	import { technologyIcon } from "./icons.mts";
 	import { popupSections } from "./results.mts";
-	import { scan, headerAccess } from "./scan.mts";
+	import { scan } from "./scan.mts";
 
 	type Report = Awaited<ReturnType<typeof scan>>;
 	type Row = Report["rows"][number];
@@ -13,8 +13,6 @@
 	let report = $state.raw<Report>();
 
 	let settings = $state(false);
-	let granted = $state(false);
-	let permissionMessage = $state("");
 	let saveError = $state(false);
 	type Preference = "compact" | "reduceMotion";
 
@@ -33,19 +31,6 @@
 			localStorage.setItem(key, String(enabled));
 		} catch {
 			saveError = true;
-		}
-	}
-
-	async function checkAccess(remove = false) {
-		try {
-			granted = await headerAccess(remove);
-			permissionMessage = remove
-				? granted
-					? "Access is still enabled."
-					: "Header access removed."
-				: "";
-		} catch {
-			permissionMessage = "Manage header access in the browser’s extension settings.";
 		}
 	}
 
@@ -72,7 +57,6 @@
 			status = error instanceof Error ? error.message : String(error);
 		} finally {
 			busy = false;
-			if (settings) void checkAccess();
 		}
 	}
 	onMount(() => {
@@ -148,7 +132,6 @@
 			aria-controls="preferences"
 			onclick={() => {
 				settings = !settings;
-				if (settings) void checkAccess();
 			}}
 		>
 			Settings
@@ -178,12 +161,6 @@
 			Reload &amp; scan reloads this tab and checks its document response headers. Save your work
 			first. Ordinary scans skip header access.
 		</p>
-		{#if granted}
-			<button id="revoke" disabled={busy} onclick={() => checkAccess(true)}>
-				Remove header access
-			</button>
-		{/if}
-		<p role="status">{permissionMessage}</p>
 	</section>
 	{#if report}
 		<section id="content" aria-label="Scan report">

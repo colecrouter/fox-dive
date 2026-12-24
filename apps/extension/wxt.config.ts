@@ -19,8 +19,7 @@ export default defineConfig({
 		name: "Fox Dive",
 		description:
 			"Identify technologies on the active page locally. Scans inspect page content and may request HTTPS scripts again.",
-		permissions: ["activeTab", "scripting"],
-		optional_permissions: ["webRequest"],
+		permissions: ["activeTab", "scripting", "webRequest"],
 		action: { default_icon: { 16: "icon16.png", 24: "icon24.png", 32: "icon32.png" } },
 		content_security_policy: {
 			extension_pages:

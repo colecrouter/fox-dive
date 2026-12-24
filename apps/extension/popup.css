@@ -339,8 +339,7 @@ summary > svg {
 	margin: 0;
 	overflow-wrap: anywhere;
 }
-#settings,
-#revoke {
+#settings {
 	height: 28px;
 	color: #125568;
 	background: transparent;
@@ -348,8 +347,7 @@ summary > svg {
 	padding: 0 6px;
 }
 #settings:hover,
-#settings[aria-expanded="true"],
-#revoke:hover {
+#settings[aria-expanded="true"] {
 	background: #e1f0f2;
 }
 #preferences {
@@ -373,12 +371,6 @@ summary > svg {
 	margin: 0;
 	accent-color: #125568;
 	outline-offset: 2px;
-}
-#revoke {
-	margin: 0 8px 4px;
-}
-#preferences p:empty {
-	display: none;
 }
 .compact .technology summary {
 	min-height: 30px;

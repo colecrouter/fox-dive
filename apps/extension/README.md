@@ -9,7 +9,7 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 3. On a regular HTTP or HTTPS tab, click **Fox Dive** in the Extensions menu. Keep the popup open during the scan.
 4. Expand a finding to see the evidence and contributing scripts. Expand **Scan details** to check timings, coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
 
-Ordinary scans use activeTab and scripting. **Reload & scan** requests optional webRequest access to check selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards the report. If the browser retains the optional grant, use **Settings → Remove header access** to revoke it. A grant never enables automatic reloads or background monitoring.
+Ordinary scans use activeTab and scripting. The extension declares webRequest at install time. Only **Reload & scan** listens for selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards the report.
 
 If a page dialog closes the popup during a reload, dismiss it and reopen Fox Dive. The new scan runs without response headers. A [short-lived retry hint](../../docs/network-evidence.md) uses the tab ID and expiry in local storage. Only another explicit click can reload the page again.
 
@@ -51,11 +51,11 @@ Limits are 300 entries, 2 Mi UTF-16 code units of inline text, 12 MiB per extern
 
 ### Reading scan timings
 
-- **Acquisition** includes tab discovery, page probes and script reads. On **Reload & scan** it also includes time waiting for permission and navigation.
+- **Acquisition** includes tab discovery, page probes and script reads. On **Reload & scan** it also includes time waiting for navigation.
 - **Analysis** measures the engine call after the worker has both the scripts and the initialized parser.
 - **Total** measures elapsed time from the start of the scan until the popup receives the report. It includes worker startup and messaging. Engine initialization overlaps script downloads, so acquisition and analysis may add up to less than the total.
 
-When comparing scans, record whether the popup was already open and whether a permission prompt appeared. A rescan can reuse the worker and initialized engine.
+When comparing scans, record whether the popup was already open and whether the scan included navigation. A rescan can reuse the worker and initialized engine.
 
 ## Rebuild and test
 

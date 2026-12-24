@@ -1,5 +1,7 @@
 # Firefox desktop assessment
 
+This trial predates the Chromium move to install-time webRequest in Phase 8.6. Use the revision below to reproduce it. Retest the new manifest before drawing conclusions about current Firefox behavior.
+
 Keep the first release Chromium-only. Firefox 162 can run the ordinary scan from the same compact bundle. A Firefox preview could reuse that bundle and hide **Reload & scan** and its permission settings. Shipping the current controls would let users reload a page and wait 20 seconds for a result that never arrives.
 
 ## What worked

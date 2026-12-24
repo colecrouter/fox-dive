@@ -27,7 +27,9 @@ jobs:
         run: vp run verify
       - name: Verify and reproduce a release candidate
         if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
-        run: vp run release
+        run: |
+          vp run release
+          vp run release:browser
       - name: Reproduce source observations from pinned packages
         run: |
           vp run optional install fingerprints

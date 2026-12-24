@@ -78,16 +78,9 @@ function summarize(
 	};
 }
 
-/**
- * Scan the active tab once. Request optional access while the click is still
- * active, then collect the document after any reload. Discovery time includes
- * the permission prompt and navigation, which can dominate a reload scan.
- */
+/** Discovery time includes navigation only when the user requests a reload. */
 export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 	const start = performance.now();
-	if (deep && !(await chrome.permissions.request({ permissions: ["webRequest"] })))
-		throw Error("Header access declined. Rescan still works.");
-
 	const [tab] = await chrome.tabs.query({
 		active: true,
 		currentWindow: true,
@@ -161,11 +154,4 @@ async function inspectTab(
 		result.title += " · Partial stylesheet coverage";
 	if (!probe?.result) result.title += " · Runtime checks unavailable";
 	return result;
-}
-
-// This checks the grant only. Observers exist solely during an explicit reload.
-export async function headerAccess(remove = false) {
-	const grant = { permissions: ["webRequest"] };
-	if (remove) await chrome.permissions.remove(grant);
-	return chrome.permissions.contains(grant);
 }

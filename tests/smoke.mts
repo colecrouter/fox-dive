@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { render } from "../tools/evaluation/render.node.mts";
-import { cpSync, readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 
 // Injected by addScriptTag before the page callbacks run.
@@ -228,12 +228,13 @@ const cli: { findings: Finding[]; scripts: unknown[] } = JSON.parse(
 );
 assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed match"));
 assert.equal(cli.scripts.length, 1);
-let delivery: Record<string, string> = {
+const initialHeaders = {
 	"X-Powered-By": "Next.js",
 	Server: "Cloudflare",
 	"CF-Cache-Status": "DYNAMIC",
 	"X-Vercel-Cache": "PRERENDER",
 };
+let delivery: Record<string, string> = initialHeaders;
 let interrupt = false;
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
@@ -249,19 +250,9 @@ try {
 	const address = server.address();
 	assert(address && typeof address !== "string");
 	const base = "http://127.0.0.1:" + address.port;
-	for (const name of ["extension", "extension-compact", "granted"]) {
-		const granted = name === "granted";
-		const dir = granted ? mkdtempSync(resolve(tmpdir(), "fox-granted-")) : resolve("dist", name);
-		if (granted) {
-			// Model an already granted optional permission without automating a consent prompt.
-			cpSync("dist/extension", dir, { recursive: true });
-			const path = resolve(dir, "manifest.json");
-			const manifest = JSON.parse(readFileSync(path, "utf8"));
-			assert.deepEqual(manifest.optional_permissions, ["webRequest"]);
-			manifest.permissions.push(...manifest.optional_permissions);
-			delete manifest.optional_permissions;
-			writeFileSync(path, JSON.stringify(manifest));
-		}
+	for (const name of ["extension", "extension-compact"]) {
+		delivery = initialHeaders;
+		const dir = resolve("dist", name);
 		const context = await chromium.launchPersistentContext("", {
 			channel: "chromium",
 			headless: true,
@@ -330,7 +321,7 @@ try {
           (await (await fetch(url)).text()).includes("Fox Dive extension privacy policy");
       })()`),
 			);
-			assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), granted);
+			assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), false);
 			assert.ok(
 				await popup.evaluate(`(async()=>{
         const row = document.querySelector(".technology summary");
@@ -353,60 +344,58 @@ try {
 			assert.ok(report.indexOf("SvelteKit") < report.indexOf("Redux Toolkit"));
 			assert.doesNotMatch(report, /private-value/);
 			assert.doesNotMatch(report, /Next\.js|Vercel|Cloudflare/);
-			if (granted) {
+			await popup.evaluate('document.getElementById("deep").click()', true);
+			const deep = await popup.report();
+			assert.match(deep, /Next\.js\nLikely/);
+			assert.match(deep, /Cloudflare\nLikely/);
+			assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
+			assert.match(deep, /Vercel\nLikely/);
+			assert.match(deep, /Document response headers checked/);
+			delivery = {
+				Server: "Netlify",
+				"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+				"X-Cache": "HIT, HIT",
+				"X-Cache-Hits": "1, 7",
+			};
+			await popup.evaluate('document.getElementById("deep").click()', true);
+			const layered = await popup.report();
+			assert.match(layered, /Fastly\nLikely/);
+			assert.match(layered, /Netlify\nLikely/);
+			assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
+			for (const [banner, provider] of [
+				["AkamaiGHost", "Akamai"],
+				["railway-edge", "Railway"],
+				["Caddy", "Caddy"],
+				["Kestrel", "ASP.NET"],
+			]) {
+				delivery = { Server: banner };
 				await popup.evaluate('document.getElementById("deep").click()', true);
-				const deep = await popup.report();
-				assert.match(deep, /Next\.js\nLikely/);
-				assert.match(deep, /Cloudflare\nLikely/);
-				assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
-				assert.match(deep, /Vercel\nLikely/);
-				assert.match(deep, /Document response headers checked/);
-				delivery = {
-					Server: "Netlify",
-					"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
-					"X-Cache": "HIT, HIT",
-					"X-Cache-Hits": "1, 7",
-				};
-				await popup.evaluate('document.getElementById("deep").click()', true);
-				const layered = await popup.report();
-				assert.match(layered, /Fastly\nLikely/);
-				assert.match(layered, /Netlify\nLikely/);
-				assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
-				for (const [banner, provider] of [
-					["AkamaiGHost", "Akamai"],
-					["railway-edge", "Railway"],
-					["Caddy", "Caddy"],
-					["Kestrel", "ASP.NET"],
-				]) {
-					delivery = { Server: banner };
-					await popup.evaluate('document.getElementById("deep").click()', true);
-					const fresh = await popup.report();
-					assert.ok(fresh.includes(provider + "\nLikely"));
-					assert.doesNotMatch(fresh, /Fastly|Netlify/);
-				}
-				delivery = { Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" };
-				await popup.evaluate('document.getElementById("deep").click()', true);
-				const staticPage = await popup.report();
-				assert.match(staticPage, /Microsoft IIS\nLikely/);
-				assert.doesNotMatch(staticPage, /ASP\.NET/);
-				delivery = { Server: "Apache/2.4.58 (Ubuntu)", "X-Powered-By": "PHP/8.1.31" };
-				await popup.evaluate('document.getElementById("deep").click()', true);
-				const phpPage = await popup.report();
-				assert.match(phpPage, /Apache HTTP Server\nLikely/);
-				assert.match(phpPage, /PHP\nLikely/);
-				assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
-				delivery = { "X-Nf-Request-Id": "hidden-marker", "X-AspNet-Version": "4.0.30319" };
-				await popup.evaluate('document.getElementById("deep").click()', true);
-				const markers = await popup.report();
-				assert.match(markers, /Netlify\nLikely/);
-				assert.match(markers, /ASP\.NET\nLikely/);
-				assert.doesNotMatch(markers, /hidden-marker|4\.0\.30319|Apache HTTP Server/);
-				await popup.evaluate('document.getElementById("again").click()');
-				assert.doesNotMatch(
-					await popup.report(),
-					/ASP\.NET|Netlify|Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
-				);
+				const fresh = await popup.report();
+				assert.ok(fresh.includes(provider + "\nLikely"));
+				assert.doesNotMatch(fresh, /Fastly|Netlify/);
 			}
+			delivery = { Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" };
+			await popup.evaluate('document.getElementById("deep").click()', true);
+			const staticPage = await popup.report();
+			assert.match(staticPage, /Microsoft IIS\nLikely/);
+			assert.doesNotMatch(staticPage, /ASP\.NET/);
+			delivery = { Server: "Apache/2.4.58 (Ubuntu)", "X-Powered-By": "PHP/8.1.31" };
+			await popup.evaluate('document.getElementById("deep").click()', true);
+			const phpPage = await popup.report();
+			assert.match(phpPage, /Apache HTTP Server\nLikely/);
+			assert.match(phpPage, /PHP\nLikely/);
+			assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
+			delivery = { "X-Nf-Request-Id": "hidden-marker", "X-AspNet-Version": "4.0.30319" };
+			await popup.evaluate('document.getElementById("deep").click()', true);
+			const markers = await popup.report();
+			assert.match(markers, /Netlify\nLikely/);
+			assert.match(markers, /ASP\.NET\nLikely/);
+			assert.doesNotMatch(markers, /hidden-marker|4\.0\.30319|Apache HTTP Server/);
+			await popup.evaluate('document.getElementById("again").click()');
+			assert.doesNotMatch(
+				await popup.report(),
+				/ASP\.NET|Netlify|Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
+			);
 			// Stress the packaged layout without changing the scan fixture.
 			assert.ok(
 				await popup.evaluate(`(async () => {
@@ -438,24 +427,13 @@ try {
           document.querySelector("#deep").getBoundingClientRect().top > 0;
       })()`),
 			);
-			if (!granted) {
-				// Model declining the optional prompt without granting any access.
-				await popup.evaluate(
-					`chrome.permissions.request = async () => false;
-          document.getElementById("deep").click()`,
-					true,
-				);
-				assert.match(await popup.report(), /Header access declined/);
-				await popup.evaluate('document.getElementById("again").click()');
-				assert.match(await popup.report(), /SvelteKit/);
-				await page.evaluate(() => {
-					document.head.replaceChildren();
-					document.body.replaceChildren();
-				});
-				await popup.evaluate('document.getElementById("again").click()');
-				assert.match(await popup.report(), /No scripts found/);
-				assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
-			}
+			await page.evaluate(() => {
+				document.head.replaceChildren();
+				document.body.replaceChildren();
+			});
+			await popup.evaluate('document.getElementById("again").click()');
+			assert.match(await popup.report(), /No scripts found/);
+			assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
 			// A fresh extension document must restore only the display preferences.
 			const url = await popup.evaluate<string>("location.href");
 			const fresh = await context.newPage();
@@ -468,33 +446,30 @@ try {
 				"reduceMotion",
 			]);
 			await fresh.close();
-			if (granted) {
-				await page.bringToFront();
-				const retry = await open();
-				await retry.report();
-				interrupt = true;
-				const dialog = page.waitForEvent("dialog", { timeout: 5000 });
-				await retry.evaluate('document.getElementById("deep").click()', true);
-				const alert = await dialog;
-				assert.equal(alert.message(), "Location unavailable");
-				interrupt = false;
-				await alert.dismiss();
-				await page.waitForLoadState();
-				const recovered = await open();
-				const ordinary = await recovered.report();
-				assert.match(ordinary, /Reload scan interrupted/);
-				assert.match(ordinary, /SvelteKit/);
-				assert.doesNotMatch(ordinary, /Document response headers checked|Netlify/);
-				await recovered.evaluate('document.getElementById("again").click()');
-				assert.doesNotMatch(await recovered.report(), /Reload scan interrupted/);
-				await recovered.evaluate('document.getElementById("deep").click()', true);
-				assert.match(await recovered.report(), /Document response headers checked/);
-				assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
-			}
+			await page.bringToFront();
+			const retry = await open();
+			await retry.report();
+			interrupt = true;
+			const dialog = page.waitForEvent("dialog", { timeout: 5000 });
+			await retry.evaluate('document.getElementById("deep").click()', true);
+			const alert = await dialog;
+			assert.equal(alert.message(), "Location unavailable");
+			interrupt = false;
+			await alert.dismiss();
+			await page.waitForLoadState();
+			const recovered = await open();
+			const ordinary = await recovered.report();
+			assert.match(ordinary, /Reload scan interrupted/);
+			assert.match(ordinary, /SvelteKit/);
+			assert.doesNotMatch(ordinary, /Document response headers checked|Netlify/);
+			await recovered.evaluate('document.getElementById("again").click()');
+			assert.doesNotMatch(await recovered.report(), /Reload scan interrupted/);
+			await recovered.evaluate('document.getElementById("deep").click()', true);
+			assert.match(await recovered.report(), /Document response headers checked/);
+			assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
 			console.log(name + " toolbar passed");
 		} finally {
 			await context.close();
-			if (granted) rmSync(dir, { recursive: true, force: true });
 		}
 	}
 } finally {
