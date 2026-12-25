@@ -36,7 +36,7 @@ The [reference workflow](docs/fingerprints.md) records package names, releases, 
 
 A package's metadata describes that upstream release. It does not establish permission to redistribute its source. Fox Dive ships derived lookup data and independently authored detection rules. Keep upstream bundles out of contributions and follow the [contribution policy](CONTRIBUTING.md) for exceptions.
 
-**Release review item.** The [GSAP references](catalog/technologies/g/gsap/javascript/references.lock) identify 3.14.2 and 3.15.1 under a [custom license](https://gsap.com/standard-license/). Both published tarballs matched the recorded SHA-512 values. Each README points to the same terms. Sections I–III discuss use in digital interfaces and restrictions on competing visual animation tools. Fox Dive identifies technology and ships no GSAP implementation. The terms do not expressly discuss offline fingerprint extraction or publication of the resulting lookup keys. Confirm that use before public distribution. This inventory does not grant permission to copy or relicense upstream code.
+**GSAP fingerprint review.** Fox Dive accepts public distribution of the derived lookup hashes from [GSAP 3.14.2 and 3.15.1](catalog/technologies/g/gsap/javascript/references.lock). Both published tarballs matched their recorded SHA-512 values and both READMEs point to the [GSAP Standard License](https://gsap.com/standard-license/). Fox Dive uses these hashes to identify GSAP and ships no GSAP implementation. The license does not explicitly address fingerprinting. This project decision covers only the derived hashes. Copying GSAP source into the repository requires a separate review.
 
 ## Updating notices
 

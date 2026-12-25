@@ -43,7 +43,7 @@ Further detector work belongs in the catalogue backlog. This includes private Po
 
 ## 8 — Release preparation (local candidate verified)
 
-1. **8.1 — Licensing and attribution.** [MIT license](../LICENSE) selected. [Source credits and packaged notices](../THIRD_PARTY_NOTICES.md) implemented. Review the two GSAP reference releases before public distribution.
+1. **8.1 — Licensing and attribution.** [MIT license](../LICENSE) selected. [Source credits and packaged notices](../THIRD_PARTY_NOTICES.md) implemented. [GSAP fingerprint review](../THIRD_PARTY_NOTICES.md#fingerprint-inputs) complete for public distribution of the derived hashes.
 2. **8.2 — Privacy and permissions.** [Packaged policy](../PRIVACY.md) and [store disclosures](store-privacy.md) prepared. Verify the public policy URL, publisher contact and store installation disclosure before submission.
 3. **8.3 — Release automation.** [Versioning and candidate builds](releases.md) synchronize product versions, compare two builds byte for byte and generate checksums. Branch pushes and pull requests run verification. Publishing a GitHub Release builds one candidate for independent GitHub asset and Chrome submission jobs. Prereleases skip Chrome.
 4. **8.4 — Firefox assessment.** [Desktop trials](firefox.md) confirmed ordinary scans on Firefox 162. Header reloads timed out without host access. Keep the first release Chromium-only.
