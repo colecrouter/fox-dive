@@ -1,11 +1,12 @@
 import { writeFileSync, mkdirSync } from "node:fs";
-import { lockText } from "./locks.mts";
+import { lockText, resolveSources } from "./locks.mts";
 import assert from "node:assert/strict";
 import { entryDir } from "../catalog/source.mts";
 
-const [, , id, pkg, list, name = pkg] = process.argv;
+const [, , id, pkg, list, name = pkg, ...extra] = process.argv;
 assert(
-	id &&
+	!extra.length &&
+		id &&
 		/^[a-z][a-z0-9-]*$/.test(id) &&
 		pkg &&
 		list &&
@@ -14,6 +15,7 @@ assert(
 	'Usage: vp run fingerprint:new id package export[,export...] "Display name"',
 );
 const reference = { package: pkg, exports: [...new Set(list.split(","))] };
+const [input] = resolveSources(reference);
 const lock = lockText(reference);
 const dir = entryDir(id, "catalog");
 mkdirSync("catalog/technologies/" + id[0], { recursive: true });
@@ -24,7 +26,7 @@ const save = (file: string, data: unknown) =>
 save("technology.json", {
 	name,
 	status: "research",
-	statusReason: "Replace scaffold examples with reviewed evidence and controls.",
+	statusReason: "Add attributed functions and review bundle coverage and controls.",
 	layers: ["client"],
 	functions: ["utilities"],
 	library: true,
@@ -32,7 +34,23 @@ save("technology.json", {
 });
 save("javascript/references.json", reference);
 writeFileSync(dir + "/javascript/references.lock", lock, { flag: "wx" });
-writeFileSync(dir + "/javascript/fingerprints.txt", "[" + pkg + "]\n", { flag: "wx" });
-console.log(
-	dir + " created without accepted fingerprints. See docs/fingerprints.md for training and review.",
+// A header alone deliberately fails reference review. The watcher accepts
+// edits once the contributor supplies an attributed, observed function.
+writeFileSync(
+	dir + "/javascript/references.js",
+	`// Verify the source and license against the actual file before adding code.
+// Keep applicable upstream notices alongside this file.
+/**
+ * @package ${pkg}
+ * @version ${input.version}
+ * @source ${input.resolved}
+ * @license ${input.license ?? ""}
+ */
+`,
+	{ flag: "wx" },
 );
+console.log(dir + " created with an attribution template and no accepted fingerprints.");
+console.log(
+	"Collect observations before authoring. See docs/fingerprints.md#starting-a-reference-entry.",
+);
+console.log("Then run vp run fingerprints inspect " + id + " --watch");

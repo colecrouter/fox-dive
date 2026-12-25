@@ -56,6 +56,8 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 
 **9.2 — Scan experience (complete).** [Early page matches](scan-performance.md#phase-92--first-visible-match) appear during slow acquisition. Rescans label previous results and keep matching rows open. Interrupted reload hints survive incomplete recovery scans. The final report still evaluates the full evidence set.
 
+**9.3 — Contributor experience (complete).** The [contributor rehearsal](research/contribution-trial.md#phase-93--contributor-rehearsal) covers isolated page drafts, passive requests, shared-host controls and a reference authoring replay. The [walkthrough](../CONTRIBUTING.md#try-a-page-detector) includes a deliberate regression and recovery. New reference entries start with attributed JavaScript.
+
 ## Research and deferred decisions
 
 - Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.

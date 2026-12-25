@@ -2,7 +2,7 @@
 
 Submit original code and catalogue contributions under the project's [MIT license](LICENSE). Keep third-party terms intact and update the [source and release notices](THIRD_PARTY_NOTICES.md) when adding or changing distributed material.
 
-Follow the [build instructions](README.md#build) for workspace setup. If you are changing a technology definition using existing evidence, start with the [catalog checklist](#catalog-changes). Page-only inspection needs Node 26.8 or newer and `vp install --frozen-lockfile` at the root. Only reference extraction and bundle evaluations need the separate training dependencies.
+Follow the [build instructions](README.md#build) for workspace setup. If you are changing a technology definition using existing evidence, start with the [catalog checklist](#catalog-changes). Page-only inspection needs Node 26.8 or newer and `vp install --frozen-lockfile` at the root. Only reference extraction and bundle evaluations need the separate training dependencies. For a first contribution, try the [isolated example](#try-a-page-detector).
 
 ## Engineering changes
 
@@ -46,8 +46,33 @@ Keep required notices with material retained in the repository. Review each rele
 ### 2. Establish a baseline
 
 - [ ] For an existing entry, run `vp run evaluate ID --freeze /tmp/ID-before.json` before editing. Use a fresh path outside the entry. Record the starting revision, time and counts. Include `--render` throughout for existing trusted browser cases. If there are no evaluation cases, record that gap.
-- [ ] For a new entry, choose an existing evidence source. For example, `vp run detector:new example-widget "Example Widget" cdn.example.org` scaffolds a host-based rule. Review its defaults and replace synthetic starter examples. For a new reference package, [build the current WASM first](docs/fingerprints.md#starting-a-reference-entry).
+- [ ] For a new entry, choose an existing evidence source. Start a [page detector](#try-a-page-detector) or [prepare a reference package](docs/fingerprints.md#starting-a-reference-entry). Record the first evaluation before tuning the rule.
 - [ ] For parallel work, use a draft directory named after the ID and run `vp run evaluate ID --draft path/to/ID`. Drafts replace page rules in memory. Rust modules and reference fingerprints require a build.
+
+#### Try a page detector
+
+Run this example from the repository root in a POSIX shell. It creates a fictional integration in a temporary directory. No browser, Rust build or training install is needed. The first evaluation builds the catalog modules automatically.
+
+```sh
+work=$(mktemp -d)
+draft="$work/example-widget"
+vp run detector:new example-widget "Example Widget" cdn.example.org --prefix /widget/ --draft "$draft"
+vp run evaluate example-widget --draft "$draft" --freeze "$work/before.json"
+vp run catalog "$draft"
+```
+
+Expect three positive matches and no matches on four controls. `catalog` runs the HTML fixtures. `evaluate` also tests a removed script and an image request using simulated Resource Timing. To see why a shared CDN needs a constrained path, delete the `prefix` property in the draft's `resources.json` and rerun the comparison. The control with the path in its query should now trigger.
+
+```sh
+vp run evaluate example-widget --draft "$draft" --compare "$work/before.json"
+vp exec node tools/evaluation/index.mts example-widget --draft "$draft" --json
+```
+
+The comparison should exit with `Regression against saved snapshot`. Restore `"prefix": "/widget/",` before the reason in the resource rule and repeat the comparison. Expect `retained 7`. The JSON report includes the evidence behind each match.
+
+For a real entry, use a fresh directory and ID. Omit `--draft` to write directly under `catalog/technologies/<initial>/<id>/`. Both modes refuse to overwrite existing directories. Use `--prefix` for a literal path such as `/widget/`. Omitting it matches every script on the host. Review whether the host is dedicated, whether passive requests identify the product, and whether the default integration and UI tags fit.
+
+Replace the starter cases with your own examples before freezing the cases you intend to measure. Keep the snapshot outside the entry. Fill in `notes.md`, document channel gaps in `research.json` and leave the status at `research` until reviewed. For a draft, copy only the entry into its [catalog location](catalog/README.md) before running the full checks. Never submit the fictional example.
 
 ### 3. Choose and implement evidence
 
@@ -79,8 +104,8 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 - [ ] Review `references.json`, refresh changed dependencies or aliases with `vp run fingerprints lock`, and inspect the lock diff. [Retrain](docs/fingerprints.md#retrain-the-full-index) after input or export changes. Review the full candidate diff for displaced matches, shared runtimes and family attribution.
 - [ ] Explain which usage paths the selection covers. Test a different export, a small tree-shaken bundle and a near neighbor where possible. A key missing from the shipped index may already have conflicting owners. A key unseen in one test corpus may still matter to another API.
 - [ ] For suspected shared helpers, [declare scoped comparisons](docs/fingerprints.md#compare-shared-code) and run `vp run fingerprints comparisons ID`. Commit the generated comparison lock. Review `inspect ID` overlaps against positive and control bundles before changing selection.
-- [ ] [Refresh source observations](docs/fingerprints.md#refresh-observations) after recipe changes. Inspect grouped votes with `vp run fingerprints sources ID` and document module aliases or exclusions.
-- [ ] [Author selected functions](docs/fingerprints.md#author-a-reference) in `javascript/references.js`. Run `vp run fingerprints inspect ID --watch` while editing. Check the original, transformed forms, competing owners and resolved group. For [exact build variants](docs/fingerprints.md#existing-build-variants), paste each observed form separately. Preserve attribution for adaptations. Keep unapproved source outside Git with `--file PATH`.
+- [ ] [Refresh source observations](docs/fingerprints.md#refresh-observations) after recipe changes. Document module aliases or exclusions. For a new entry, collect observations before pasting any functions.
+- [ ] [Author selected functions](docs/fingerprints.md#author-a-reference) in `javascript/references.js`. Run `vp run fingerprints inspect ID --watch` while editing. Check the original, transformed forms, competing owners and resolved group. For [exact build variants](docs/fingerprints.md#existing-build-variants), paste each observed form separately. Preserve attribution for adaptations. Keep unapproved source outside Git with `--file PATH`. Once the source has eligible functions, inspect grouped votes with `vp run fingerprints sources ID`.
 - [ ] For removals, [compare detections before and after filtering](docs/validation-priorities.md#fingerprint-removal-replay). Preserve collision observations and explain lost positives and control changes. A low hit count alone does not justify deletion.
 - [ ] Promote only reviewed text. Compare against the previous reference directory before running `vp run fingerprints review` to refresh [checksums](tools/fingerprints/review.json). Rebuild before evaluating the changed index.
 

@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { compile } from "./compile.mts";
-import { snapshot } from "@fox-dive/testing";
+import { discover } from "@fox-dive/browser/discover";
+import { references } from "../fingerprints/author.mts";
 import { assertDetection, detectorFixtures } from "./fixtures.mts";
 import { lookup } from "@fox-dive/fingerprints";
 import { tmpdir } from "node:os";
@@ -11,6 +12,7 @@ import { mergePage } from "@fox-dive/engine/rules";
 import { supportedEntries } from "./lifecycle.mts";
 import settings from "../../.vscode/settings.json" with { type: "json" };
 import {
+	existsSync,
 	globSync,
 	mkdirSync,
 	mkdtempSync,
@@ -105,28 +107,50 @@ test("packed index agrees with every original record, including shared hashes", 
 	assert.throws(() => lookup(db.subarray(0, -1)));
 });
 
-test("scaffold, compile and exercise an external detector without engine edits", () => {
+test("scaffold installed and isolated page rules, including passive requests", (t) => {
 	const cwd = mkdtempSync(join(tmpdir(), "fox-dive-"));
-	try {
-		const root = join(cwd, "catalog/technologies/s");
-		mkdirSync(root, { recursive: true });
-		const args = [resolve("tools/catalog/new.mts"), "sample", "Sample", "cdn.example.org"];
-		execFileSync(process.execPath, args, { cwd });
-		assert.throws(() => execFileSync(process.execPath, args, { cwd, stdio: "pipe" }));
-		const { plan, rules } = compile([loadEntry(join(root, "sample"))]);
-		const examples = JSON.parse(read(join(root, "sample/fixtures.json"), "utf8"));
-		for (const k of ["positive", "negative"]) {
-			const { window } = new JSDOM(examples[k][0]);
-			const hits: import("../../packages/engine/types.mts").Evidence[] = [];
-			mergePage(hits, snapshot(window, plan).page, rules);
-			window.close();
-			assert.deepEqual(
-				hits.map((x) => x.name),
-				k === "positive" ? ["Sample"] : [],
-			);
+	t.after(() => rmSync(cwd, { recursive: true, force: true }));
+	const args = [resolve("tools/catalog/new.mts"), "sample", "Sample", "cdn.example.org"];
+	const run = (...extra: string[]) =>
+		execFileSync(process.execPath, [...args, ...extra], { cwd, stdio: "pipe" });
+	const installed = entryDir("sample", join(cwd, "catalog"));
+	const draft = join(cwd, "my drafts", "sample");
+	assert.throws(() => run("--draft", join(cwd, "wrong")), /must end in sample/);
+	assert.throws(() => run("--prefix", "/sdk/?bad"), /literal pathname/);
+	assert.throws(() => run("--typo"), /Unknown option/);
+	run("--draft", draft, "--prefix", "/widget/");
+	assert(!existsSync(installed));
+	assert.throws(() => run("--draft", draft), /EEXIST/);
+	run();
+	assert.throws(() => run(), /EEXIST/);
+
+	for (const dir of [draft, installed]) {
+		const entry = loadEntry(dir);
+		assert.equal(entry.status, "research");
+		assert(existsSync(join(dir, "notes.md")));
+		const { plan, rules } = compile([entry]);
+		function detected(html: string, requests: unknown[] = []) {
+			const { window } = new JSDOM(html, { url: "https://example.org/" });
+			try {
+				const { page } = discover(plan, window.document, window.location, {
+					getEntriesByType: (type) => (type === "resource" ? requests : []),
+				});
+				const hits: import("../../packages/engine/types.mts").Evidence[] = [];
+				mergePage(hits, page, rules);
+				return hits.some((hit) => hit.name === "Sample");
+			} finally {
+				window.close();
+			}
 		}
-	} finally {
-		rmSync(cwd, { recursive: true, force: true });
+		const examples = JSON.parse(read(join(dir, "fixtures.json"), "utf8"));
+		for (const k of ["positive", "negative"])
+			for (const html of examples[k]) assert.equal(detected(html), k === "positive", html);
+		for (const row of JSON.parse(read(join(dir, "evaluation.json"), "utf8")))
+			assert.equal(detected(row.html, row.requests), row.expected, row.pattern);
+		assert.equal(
+			detected('<script src="https://cdn.example.org/other.js"></script>'),
+			dir === installed,
+		);
 	}
 });
 
@@ -209,8 +233,18 @@ test("reference scaffold reads a pinned dependency and protects existing entries
 		package: "rxjs",
 		exports: ["of", "from", "Observable"],
 	});
-	assert.equal(read(join(js, "fingerprints.txt"), "utf8"), "[rxjs]\n");
-	assert(JSON.parse(read(join(js, "references.lock"), "utf8")).sources[0].integrity);
+	const input = JSON.parse(read(join(js, "references.lock"), "utf8")).sources[0];
+	assert(input.integrity);
+	assert(!existsSync(join(js, "fingerprints.txt")));
+	const header = read(join(js, "references.js"), "utf8");
+	assert.throws(() => references(header), /Paste an attributed function/);
+	const [ref] = references(header + "function example(value) { return value; }");
+	assert.deepEqual(ref.origin, {
+		package: "rxjs",
+		version: input.version,
+		source: input.resolved,
+		license: input.license,
+	});
 	assert.throws(() => execFileSync(process.execPath, args, { cwd, stdio: "pipe" }));
 });
 

@@ -57,7 +57,7 @@ export default defineConfig({
 			"detector:new": "node tools/catalog/new.mts",
 			fingerprints: "node tools/fingerprints/index.mts",
 			"fingerprint:new": "node tools/fingerprints/new.mts",
-			evaluate: "node tools/evaluation/index.mts",
+			evaluate: { dependsOn: ["catalog:build"], command: "node tools/evaluation/index.mts" },
 			backlog: "node tools/catalog/backlog.mts",
 
 			store: "node tools/store.mts",

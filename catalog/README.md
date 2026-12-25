@@ -1,6 +1,6 @@
 # Technology catalog
 
-An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, for example [sveltekit](technologies/s/sveltekit/). The [schemas](schemas/) define the accepted data. Source discovery happens in [source.mjs](../tools/catalog/source.mts).
+An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, for example [sveltekit](technologies/s/sveltekit/). The [schemas](schemas/) define the accepted data. Source discovery happens in [source.mts](../tools/catalog/source.mts). Start with the [isolated detector walkthrough](../CONTRIBUTING.md#try-a-page-detector).
 
 | Entry file | Meaning |
 | --- | --- |
@@ -13,6 +13,9 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | detection.json | Explicit combinations, diagnostic review flag, kind and relationships by ID |
 | javascript/ | [Structural modules](../docs/structural.md), [reference configuration, generated locks and reviewed fingerprints](../docs/fingerprints.md) |
 | fixtures.json | Positive and negative arrays of HTML strings or boolean signal maps for page checks |
+| evaluation.json | Labeled development cases, including simulated requests and response headers |
+| browser.json | Trusted local browser recipes for rendered evaluation |
+| research.json | Coverage decisions and remaining gaps by evidence channel |
 | notes.md | Research sources, caveats and examples |
 
 See [resource references and requests](../docs/evidence.md#resource-references-and-requests) for numbered hosts, path tokens and script timing.
