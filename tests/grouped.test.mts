@@ -123,6 +123,28 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
+test("Solid 1.x transition functions keep distinct votes across readable and minified builds", () => {
+	// TanStack Query Devtools 5.108.9 retains the three minified forms.
+	// The callback nested inside updateComputation must not add another vote.
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		const solid = (key: string) => find(key)?.find((hit) => hit.name === "solid-js");
+		const votes = new Set<number>();
+		for (const [source, minified] of [
+			["563d5ab3b827eab5212f6135", "24fe6896c03b58c45613de0f"], // deferred update
+			["d82553cbfbb8934c5f5c593a", "82986dc9534b98b7da4932c0"], // runUpdates
+			["10b96dbc8aaec5d30b70e1f7", "87286ebaed2b50fdc6634ed3"], // transition commit
+		]) {
+			const vote = solid(source)?.vote;
+			assert(typeof vote === "number");
+			assert.equal(solid(minified)?.vote, vote);
+			votes.add(vote);
+		}
+		assert.equal(votes.size, 3);
+		assert.equal(solid("934efd2abc33e26fac9d6e96"), undefined);
+	}
+});
+
 test("GSAP core votes stay distinct and standalone ScrollTrigger contributes neither shared key", () => {
 	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
 		const find = lookup(read(path));

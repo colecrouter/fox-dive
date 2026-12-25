@@ -6002,3 +6002,86 @@
 		onOpt,
 	);
 });
+
+/**
+ * @package solid-js
+ * @version 1.9.9
+ * @source https://unpkg.com/solid-js@1.9.9/dist/solid.js
+ * @license MIT
+ */
+
+// Deferred transition update (updateComputation.<anonymous>).
+/** @line 679 */
+() => {
+	runUpdates(() => {
+		Transition && (Transition.running = true);
+		Listener = Owner = node;
+		runComputation(node, node.tValue, time);
+		Listener = Owner = null;
+	}, false);
+};
+/** @line 679 */
+() => {
+	M(() => {
+		(o && (o.running = !0), (p = d = e), Ue(e, e.tValue, t), (p = d = null));
+	}, !1);
+};
+
+// Batched update and error handling (runUpdates).
+/** @line 793 */
+(function runUpdates(fn, init) {
+	if (Updates) return fn();
+	let wait = false;
+	if (!init) Updates = [];
+	if (Effects) wait = true;
+	else Effects = [];
+	ExecCount++;
+	try {
+		const res = fn();
+		completeUpdates(wait);
+		return res;
+	} catch (err) {
+		if (!wait) Effects = null;
+		Updates = null;
+		handleError(err);
+	}
+});
+/** @line 793 */
+(function M(e, t) {
+	if (v) return e();
+	let r = !1;
+	(t || (v = []), P ? (r = !0) : (P = []), fe++);
+	try {
+		let n = e();
+		return (Vt(r), n);
+	} catch (n) {
+		(r || (P = null), (v = null), ne(n));
+	}
+});
+
+// Commit pending transition values (completeUpdates.<anonymous>).
+/** @line 827 */
+() => {
+	for (const d of disposed) cleanNode(d);
+	for (const v of sources) {
+		v.value = v.tValue;
+		if (v.owned) {
+			for (let i = 0, len = v.owned.length; i < len; i++) cleanNode(v.owned[i]);
+		}
+		if (v.tOwned) v.owned = v.tOwned;
+		delete v.tValue;
+		delete v.tOwned;
+		v.tState = 0;
+	}
+	setTransPending(false);
+};
+/** @line 827 */
+() => {
+	for (let i of s) z(i);
+	for (let i of n) {
+		if (((i.value = i.tValue), i.owned))
+			for (let u = 0, l = i.owned.length; u < l; u++) z(i.owned[u]);
+		(i.tOwned && (i.owned = i.tOwned), delete i.tValue, delete i.tOwned, (i.tState = 0));
+	}
+	qe(!1);
+};

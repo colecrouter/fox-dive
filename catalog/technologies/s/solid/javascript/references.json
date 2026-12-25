@@ -3,5 +3,8 @@
   "exports": [
     "createMemo"
   ],
+  "references": [
+    "solid1"
+  ],
   "sourceVariants": "exact"
 }

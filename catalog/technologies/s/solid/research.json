@@ -1,4 +1,8 @@
 {
+  "javascript": {
+    "status": "investigated",
+    "reason": "Compared Solid 1.x update functions across readable and minified builds with 2.x and standalone reactive libraries. See notes.md."
+  },
   "timing": {
     "status": "untested",
     "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
