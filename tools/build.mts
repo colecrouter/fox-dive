@@ -20,13 +20,11 @@ writeNotices(assets, target);
 
 const cwd = "apps/extension";
 if (dev) {
-	run("wxt", [], { cwd, env: { ...process.env, FOX_COMPACT: "0" } });
+	run("wxt", [], { cwd });
 	process.exit(0);
 }
 
-// Both ZIPs use the production detector set. WXT selects the fingerprint pack.
-for (const compact of ["0", "1"])
-	run("wxt", ["zip"], { cwd, env: { ...process.env, FOX_COMPACT: compact } });
+run("wxt", ["zip"], { cwd });
 
 /** Redirect both catalogue import paths to production. The callers below
  * write one executable or embed one script, so extra chunks would be lost. */

@@ -19,9 +19,9 @@ Results share one scrolling area with a heading and count for each populated cat
 
 ## Development
 
-After [workspace setup](../../README.md#build), run `vp run dev` from the repository root. It prepares the catalogue, both fingerprint indexes and WASM, then starts WXT. In a Chromium development profile, disable any other Fox Dive copy and load `dist/extension-dev` unpacked. Keep WXT running. Open the popup on a regular site to see Svelte and CSS edits immediately. Restart the command after changing generated catalogue inputs or Rust code.
+After [workspace setup](../../README.md#build), run `vp run dev` from the repository root. It prepares the catalogue, the production fingerprint index and WASM, then starts WXT. In a Chromium development profile, disable any other Fox Dive copy and load `dist/extension-dev` unpacked. Keep WXT running. Open the popup on a regular site to see Svelte and CSS edits immediately. Restart the command after changing generated catalogue inputs or Rust code.
 
-The development manifest adds tabs, localhost access and a background worker for reloads. Distribute only the two release ZIPs produced by `vp run build`. Their manifests are checked against the [release contract](../../tests/extension-manifest.json).
+The development manifest adds tabs, localhost access and a background worker for reloads. Distribute only the release ZIP produced by `vp run build`. Its manifest is checked against the [release contract](../../tests/extension-manifest.json).
 
 WXT uses the workspace Vite+ installation. The root linkedom override selects htmlparser2 11 for the patched domutils dependency. Recheck the override on WXT upgrades.
 
@@ -37,9 +37,9 @@ An isolated weak hint such as a Svelte-style class stays out of the popup. The e
 
 Open Graph, Priority Hints and Shopify cart markup appear under **Implementation details** as **Observed**. They do not count toward the stack total. Observations describe markup and do not verify checkout behavior or metadata completeness.
 
-The [catalog](../../catalog/README.md) stores optional labels, official websites, descriptions and local icon paths separately from detection. The popup shows supplied links and descriptions. The popup uses bundled technology icons and category outlines for missing or unreadable artwork. [Font Awesome credits](public/ICON-CREDITS.txt) ship in both archives. No third-party icons are fetched.
+The [catalog](../../catalog/README.md) stores optional labels, official websites, descriptions and local icon paths separately from detection. The popup shows supplied links and descriptions. The popup uses bundled technology icons and category outlines for missing or unreadable artwork. [Font Awesome credits](public/ICON-CREDITS.txt) ship in the extension ZIP. No third-party icons are fetched.
 
-The eleven compact bundle targets are Angular, Effect, jQuery, MobX, TanStack Query, Redux Toolkit, RxJS, Solid, Svelte, Vue and Zustand. Both builds also use [page rules](../../catalog/README.md). A separate on-demand check in the page’s own JavaScript environment looks for framework bindings and returns boolean flags. The analyzer does not evaluate downloaded scripts, inspect source maps or infer versions.
+The extension uses the same production JavaScript index as the CLI alongside [page rules](../../catalog/README.md). A separate on-demand check in the page’s own JavaScript environment looks for framework bindings and returns boolean flags. The analyzer does not evaluate downloaded scripts, inspect source maps or infer versions.
 
 ## Acquisition and limitations
 

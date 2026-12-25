@@ -7,7 +7,7 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 1. [Catalog discovery](../tools/catalog/source.mts) resolves entries and checks their JSON Schemas. The [compiler](../tools/catalog/compile.mts) checks selectors, signal keys and relationships. It builds an acquisition plan, scoring rules and technology metadata. [Build](../tools/catalog/build.mts) emits the generated module in packages/technologies/dist. The adjacent package exposes that data to consumers.
 2. [Cargo discovery](../crates/fingerprint/build.rs) registers catalog Rust modules. Oxc parsing and common binding helpers live in [the Rust crate](../crates/fingerprint/src/). The [parser adapter](../packages/parser/index.mts) owns the WASM interface.
 3. [Fingerprint tooling](../tools/fingerprints/) reproduces the packed indexes from the catalog. Training is a separate, optional operation. [Fingerprint lookup](../packages/fingerprints/index.mts) maps function keys back to reference groups.
-4. [Vite+ tasks](../vite.config.ts) validate sources and reference checksums before the [build script](../tools/build.mts) builds WASM and bundles the CLI and playground with Vite+. [WXT](../apps/extension/wxt.config.ts) compiles the popup and dedicated worker, generates the manifest and packages both extension variants. Only the fingerprint database differs. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mts) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
+4. [Vite+ tasks](../vite.config.ts) validate sources and reference checksums before the [build script](../tools/build.mts) builds WASM and bundles the CLI and playground with Vite+. [WXT](../apps/extension/wxt.config.ts) compiles the popup and dedicated worker, generates the manifest and packages the extension. The catalog version covers the compiled page rules, metadata and tag vocabularies. Separate [inventory](../tools/catalog/provenance.mts) hashes identify the WASM and fingerprint assets. A catalog version alone cannot identify a complete release.
 
 ### Which assets am I looking at?
 
@@ -15,7 +15,7 @@ One [catalog entry](../catalog/README.md) owns each technology's identity and de
 | --- | --- |
 | `dist/reference` | Ungrouped reference data reproduced during fingerprint verification. Compare these files against the [reviewed digests](../tools/fingerprints/review.json). |
 | `dist/development` | Evaluation assets for the full catalogue, including experimental detectors. |
-| `dist/assets` | Production assets for the CLI and extension builds. WXT copies either `catalog.bin` or `compact.bin` into the extension as `db.bin`. |
+| `dist/assets` | Production assets for the CLI and extension. WXT copies `catalog.bin` into the extension as `db.bin`. |
 
 The [build script](../tools/build.mts) saves the full WASM binary before building a filtered one when needed. Both Cargo invocations write to the same path. For a reproducible scan, use the WASM, signals and index from the same output directory.
 
@@ -59,4 +59,4 @@ The [CLI](../apps/cli/index.mts) uses Effect CLI for arguments and Effect platfo
 
 ## Current limits
 
-The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. The compact index and Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS checks count distinct custom property names or match selector and declaration patterns in readable stylesheets. Cross-origin restrictions and pruning can hide those patterns. [Selected document response fields](network-evidence.md) are opt-in. Storage, request bodies and ongoing monitoring have no acquisition channel. Adding tags alone never enables those sources.
+The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS checks count distinct custom property names or match selector and declaration patterns in readable stylesheets. Cross-origin restrictions and pruning can hide those patterns. [Selected document response fields](network-evidence.md) are opt-in. Storage, request bodies and ongoing monitoring have no acquisition channel. Adding tags alone never enables those sources.

@@ -31,7 +31,7 @@ The eight-entry comparison used frozen development inputs with rendered Leaflet 
 | Next.js | Document response declaration | Can be disabled or rewritten |
 | reCAPTCHA | Enterprise script on either recognized host | Other distribution paths need separate validation |
 
-Chromium smoke tests use local responses, including intercepted image and beacon requests. Both extension packages run with their shipped permissions. The [release check](releases.md) exercises the initial scan, one reload and a subsequent ordinary scan that drops the header result.
+Chromium smoke tests use local responses, including intercepted image and beacon requests. The extension runs with its shipped permissions. The [release check](releases.md) exercises the initial scan, one reload and a subsequent ordinary scan that drops the header result.
 
 ## Phase 5 pilot — document delivery and application layers
 

@@ -83,27 +83,26 @@ test("reject invalid or ambiguous declarations", () => {
 });
 
 test("packed index agrees with every original record, including shared hashes", () => {
-	for (const path of ["dist/reference/catalog.bin", "dist/reference/compact.bin"]) {
-		const db = read(path),
-			find = lookup(db),
-			expected = new Map();
-		for (let pos = 0; pos < db.length;) {
-			const end = db.indexOf(0, pos),
-				name = db.toString("utf8", pos, end);
-			pos = end + 1;
-			for (const mask of [3, 1, 2]) {
-				const n = db.readUInt32LE(pos);
-				pos += 4;
-				for (let i = 0; i < n; i++, pos += 12) {
-					const hash = db.toString("hex", pos, pos + 12);
-					if (!expected.has(hash)) expected.set(hash, []);
-					expected.get(hash).push({ name, mask });
-				}
+	const path = "dist/reference/catalog.bin";
+	const db = read(path),
+		find = lookup(db),
+		expected = new Map();
+	for (let pos = 0; pos < db.length;) {
+		const end = db.indexOf(0, pos),
+			name = db.toString("utf8", pos, end);
+		pos = end + 1;
+		for (const mask of [3, 1, 2]) {
+			const n = db.readUInt32LE(pos);
+			pos += 4;
+			for (let i = 0; i < n; i++, pos += 12) {
+				const hash = db.toString("hex", pos, pos + 12);
+				if (!expected.has(hash)) expected.set(hash, []);
+				expected.get(hash).push({ name, mask });
 			}
 		}
-		for (const [hash, hits] of expected) assert.deepEqual(find(hash), hits);
-		assert.throws(() => lookup(db.subarray(0, -1)));
 	}
+	for (const [hash, hits] of expected) assert.deepEqual(find(hash), hits);
+	assert.throws(() => lookup(db.subarray(0, -1)));
 });
 
 test("scaffold, compile and exercise an external detector without engine edits", () => {

@@ -107,7 +107,7 @@ A product reference resolves in one hop. A root ID identifies the group even if 
 
 Every technology.json requires a [status](../docs/lifecycle.md). Scaffolds start in research. Supply a nonblank statusReason for research, experimental or retired entries. Review usefulness, ownership, alternatives and controls before promotion. Record unexplored channels in research.json and regenerate the [backlog](../docs/backlog.md) with `vp exec node tools/catalog/backlog.mts > docs/backlog.md`.
 
-Only supported entries ship. A supported entry must retain supported scoring targets and its product root. Optional integrations to unavailable targets drop out of the production graph. The build filters the page plan, structural registry, reference groups, runtime and family records and compact assets. Evaluation and catalog inspection keep the full development catalog. Rebuild after changing status.
+Only supported entries ship. A supported entry must retain supported scoring targets and its product root. Optional integrations to unavailable targets drop out of the production graph. The build filters the page plan, structural registry, reference groups, runtime records and family records. Evaluation and catalog inspection keep the full development catalog. Rebuild after changing status.
 
 ## Popup icons
 
@@ -122,7 +122,7 @@ node tools/catalog/brand.mts /path/to/package sveltekit svelte ff3e00
 
 The importer accepts a single SVG path, preserves the original Font Awesome attribution comment, changes only the fill color and records the local SVG, catalogue metadata, source note and packaged credit. Review those files together. Run `vp run verify`, inspect the icon sizes and regenerate the [store screenshots](../docs/store.md) if a featured technology changed. The extension never downloads icons at scan time.
 
-Both extension packages share the production catalogue. Each packages identical files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
+The extension packages identical icon files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
 
 ## Editor validation
 

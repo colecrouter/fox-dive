@@ -32,7 +32,6 @@ export const catalogReader = Effect.gen(function* () {
 	for (const type of [
 		"technology",
 		"references",
-		"compact",
 		"selection",
 		"browser",
 		"evaluation",

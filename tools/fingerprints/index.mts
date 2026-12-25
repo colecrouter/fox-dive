@@ -16,7 +16,6 @@ import { plan, research, encode } from "./grouped.mts";
 const [action, arg, ...options] = process.argv.slice(2);
 const receipt = "tools/fingerprints/review.json";
 const groups: Groups = Object.create(null);
-const compact = new Map();
 
 // These commands prepare inputs that may not yet pass the checks below.
 if (action === "comparisons" || (action === "collect" && arg === "--check")) {
@@ -53,7 +52,7 @@ const digest = (b: Buffer | string) => createHash("sha256").update(b).digest("he
 let signals: string[] | undefined;
 const sources = snapshot.comparisonPackages.map(comparisonSource);
 
-// Historical compact tiers and Solid signals preserve their own ordering
+// Solid signals preserve their own ordering
 // and thresholds. They never add candidates to the full ownership census.
 async function seed(path: string) {
 	if (!existsSync("dist/assets/engine.wasm")) await import("../wasm.mts");
@@ -102,18 +101,6 @@ for (const d of definitions) {
 		}
 	}
 	assert(!expected.length, d.id + " incomplete fingerprint groups");
-	if (d.compact) {
-		assert.deepEqual(Object.keys(d.compact), ["name"], "Compact tiers require source");
-		for (const tier of ["both", "base", "expanded"] as const) {
-			const path = d.dir + "/compact-" + tier + ".js";
-			d.compact[tier] = existsSync(path) ? await seed(path) : [];
-		}
-		assert(
-			d.compact.both.length + d.compact.base.length + d.compact.expanded.length,
-			"Empty compact entry " + d.id,
-		);
-		compact.set(d.package, d.compact);
-	}
 	if (existsSync(d.dir + "/signals.js")) {
 		assert(!signals);
 		signals = await seed(d.dir + "/signals.js");
@@ -255,7 +242,6 @@ function pack(
 
 // The review receipt covers the ungrouped reference set. Runtime builds
 // apply source selection and group equivalent functions in the full pack.
-// Compact records come from their own seeds and bypass that selection.
 function assets(values: Groups) {
 	const records = ["production", "development"].includes(action) ? plan(values) : null;
 	return {
@@ -266,7 +252,6 @@ function assets(values: Groups) {
 				votes: records ? records.get(name)!.votes : null,
 			})),
 		),
-		"compact.bin": pack(order(snapshot.compact, compact.keys()).map((k) => compact.get(k))),
 		"signals.json": Buffer.from(JSON.stringify(signals ?? [])),
 		"provenance.json": Buffer.from(JSON.stringify({ sources }, null, 2) + "\n"),
 	};
@@ -422,7 +407,6 @@ switch (action) {
 	case "inspect": {
 		const d = definitions.find((d) => d.id === arg || d.package === arg);
 		assert(d, "Unknown technology");
-		const { compact, ...definition } = d;
 		const controls = comparisons(d);
 		const records = controls.size ? plan(groups) : undefined;
 		const overlaps = [];
@@ -447,10 +431,9 @@ switch (action) {
 		console.log(
 			JSON.stringify(
 				{
-					...definition,
+					...d,
 					...(controls.size ? { overlaps } : {}),
 					sources: checkLock(d),
-					compact: compact?.name,
 					groups: names(d).map((name) => ({
 						name,
 						count: groups[name].length,
@@ -480,10 +463,6 @@ switch (action) {
 						source: records.get(name)!.votes.get(arg),
 						rejected: records.get(name)!.rejected.get(arg),
 					});
-			if (d.compact)
-				for (const tier of ["both", "base", "expanded"] as const)
-					if (d.compact[tier].includes(arg))
-						matches.push({ technology: d.id, group: d.compact.name, index: "compact", tier });
 			if (existsSync(d.dir + "/signals.js") && signals?.includes(arg))
 				matches.push({ technology: d.id, index: "signals" });
 		}

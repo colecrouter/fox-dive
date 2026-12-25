@@ -7,7 +7,6 @@ import { packageIcons } from "../../tools/catalog/icons.mts";
 
 const root = resolve("../..");
 const assets = resolve(root, "dist/assets");
-const compact = process.env.FOX_COMPACT === "1";
 const icons = packageIcons(technologies, resolve(root, "catalog/technologies"), assets);
 console.log(icons.unique, "unique technology icons,", icons.bytes, "bytes");
 if (icons.bytes > icons.unique * 1024) console.warn("Average icon exceeds 1 KiB");
@@ -29,8 +28,8 @@ export default defineConfig({
 	},
 	webExt: { disabled: true },
 	outDir: resolve(root, "dist"),
-	outDirTemplate: compact ? "extension-compact{{modeSuffix}}" : "extension{{modeSuffix}}",
-	zip: { artifactTemplate: compact ? "fox-dive.zip" : "fox-dive-100.zip" },
+	outDirTemplate: "extension{{modeSuffix}}",
+	zip: { artifactTemplate: "fox-dive.zip" },
 	vite: () => ({
 		plugins: [
 			svelte({ configFile: false }),
@@ -70,7 +69,7 @@ export default defineConfig({
 			});
 			files.push({
 				relativeDest: "db.bin",
-				absoluteSrc: resolve(assets, compact ? "compact.bin" : "catalog.bin"),
+				absoluteSrc: resolve(assets, "catalog.bin"),
 			});
 		},
 	},

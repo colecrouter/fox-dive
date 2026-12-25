@@ -14,29 +14,28 @@ export type Definition = {
 	sourceVariants?: "exact";
 	family?: string;
 	familyOnly?: boolean;
-	compact?: { name: string; both: string[]; base: string[]; expanded: string[] };
 };
-import { globSync, readFileSync, existsSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { dirname, basename } from "node:path";
 import { checked } from "../catalog/source.mts";
 import assert from "node:assert/strict";
 
 export const json = (path: string) => JSON.parse(readFileSync(path, "utf8"));
-export const snapshot: Record<"comparisonPackages" | "background" | "order" | "compact", string[]> =
-	json("tools/fingerprints/snapshot.json");
+export const snapshot: Record<"comparisonPackages" | "background" | "order", string[]> = json(
+	"tools/fingerprints/snapshot.json",
+);
 export const definitions: Definition[] = globSync(
 	"catalog/technologies/*/*/javascript/references.json",
 )
 	.sort()
 	.map((path) => {
 		const dir = dirname(path);
-		const d = checked("references", path) as Omit<Definition, "dir" | "id" | "compact">;
+		const d = checked("references", path) as Omit<Definition, "dir" | "id">;
 		const id = basename(dirname(dir));
 		return {
 			...d,
 			id,
 			dir,
-			compact: existsSync(dir + "/compact.json") ? json(dir + "/compact.json") : null,
 		};
 	});
 assert.equal(

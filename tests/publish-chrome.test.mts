@@ -3,7 +3,7 @@ import test from "node:test";
 import { submitChrome } from "../tools/publish-chrome.mts";
 
 const env = { CHROME_TOKEN: "test", CHROME_PUBLISHER_ID: "sample", CHROME_ITEM_ID: "a".repeat(32) };
-const zip = Buffer.from("compact candidate");
+const zip = Buffer.from("extension candidate");
 const revision = (state: string, crxVersion: string) => ({
 	state,
 	distributionChannels: [{ crxVersion }],

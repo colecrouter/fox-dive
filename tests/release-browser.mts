@@ -1,5 +1,5 @@
-// Exercise the versioned ZIPs after release:check has compared every entry with
-// the local build. Use a separate Chromium profile per variant and install path.
+// Check a clean install and a persistent profile upgraded from the last compact release.
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -7,10 +7,31 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { ZipEntry } from "node:zlib";
 import { chromium } from "playwright";
-import { productVersion } from "../tools/version.mts";
+import { extensionArchive, nextVersion, productVersion } from "../tools/version.mts";
 import { toolbar } from "./toolbar.mts";
 
 const version = productVersion(".");
+const previous = "0.1.0";
+
+async function previousArchive() {
+	const file = process.env.FOX_PREVIOUS_ZIP;
+	let bytes: Buffer;
+	if (file) bytes = readFileSync(file);
+	else {
+		const response = await fetch(
+			`https://github.com/colecrouter/fox-dive/releases/download/v${previous}/fox-dive-${previous}-compact.zip`,
+		);
+		assert(response.ok, "Cannot fetch previous ZIP, set FOX_PREVIOUS_ZIP to a local copy");
+		bytes = Buffer.from(await response.arrayBuffer());
+	}
+	// Authenticate the historical fixture against the release checksum before unpacking.
+	assert.equal(
+		createHash("sha256").update(bytes).digest("hex"),
+		"f4c6cfbdac742bf63c973ee44db96774c98c014abaaeff75749714021a967ec1",
+	);
+	return bytes;
+}
+
 const work = mkdtempSync(join(tmpdir(), "fox-dive-candidate-"));
 let loads = 0;
 const server = createServer((request, response) => {
@@ -68,8 +89,18 @@ async function scan(
 		const id = await popup.evaluate<string>("chrome.runtime.id");
 		assert.equal(
 			await popup.evaluate("chrome.runtime.getManifest().version"),
-			stage === "prior" ? "0.0.1" : version,
+			stage === "prior" ? previous : version,
 		);
+		// A retained preference alone cannot tell us which index Chromium loaded.
+		const digest = await popup.evaluate<string>(`(async () => {
+			const response = await fetch(chrome.runtime.getURL("db.bin"));
+			const hash = await crypto.subtle.digest("SHA-256", await response.arrayBuffer());
+			return new Uint8Array(hash).toHex();
+		})()`);
+		const production = createHash("sha256")
+			.update(readFileSync("dist/assets/catalog.bin"))
+			.digest("hex");
+		assert.equal(digest === production, stage !== "prior", "Unexpected installed index");
 		assert.match(results, /SvelteKit\nConfirmed/);
 		assert.match(results, /Redux Toolkit\nLikely/);
 		assert.doesNotMatch(results, /Express|headers checked/);
@@ -107,26 +138,20 @@ try {
 	const address = server.address();
 	assert(address && typeof address !== "string");
 	const base = "http://127.0.0.1:" + address.port + "/";
-	for (const variant of ["compact", "full"]) {
-		const name = "fox-dive-" + version + "-" + variant + ".zip";
-		console.log(name);
-		const zip = readFileSync(join("dist/release", name));
-		const dir = join(work, variant);
-		extract(zip, dir);
-		await scan(base, dir, join(work, variant + "-clean"), "clean");
+	nextVersion(previous, version);
+	const name = extensionArchive(version);
+	const zip = readFileSync(join("dist/release", name));
+	const dir = join(work, "extension");
+	extract(zip, dir);
+	await scan(base, dir, join(work, "clean"), "clean");
 
-		// There is no published predecessor. Seed a lower version in a second
-		// profile, then replace the entire directory with the untouched candidate.
-		const manifest = join(dir, "manifest.json");
-		const prior = JSON.parse(readFileSync(manifest, "utf8"));
-		prior.version = "0.0.1";
-		writeFileSync(manifest, JSON.stringify(prior));
-		const profile = join(work, variant + "-upgrade");
-		const id = await scan(base, dir, profile, "prior");
-		extract(zip, dir);
-		assert.equal(await scan(base, dir, profile, "updated"), id);
-		console.log(name, "clean install and unpacked upgrade passed");
-	}
+	// Keep the unpacked path stable so Chromium preserves the extension ID and storage.
+	const profile = join(work, "upgrade");
+	extract(await previousArchive(), dir);
+	const id = await scan(base, dir, profile, "prior");
+	extract(zip, dir);
+	assert.equal(await scan(base, dir, profile, "updated"), id);
+	console.log(name, "clean install and unpacked upgrade passed");
 } finally {
 	server.close();
 	rmSync(work, { recursive: true, force: true });

@@ -16,7 +16,6 @@ test("release provenance identifies this product, parser, indexes and locks", ()
 		"Cargo.lock",
 		"package-lock.json",
 		"dist/assets/catalog.bin",
-		"dist/assets/compact.bin",
 		"dist/assets/engine.wasm",
 		"dist/assets/signals.json",
 	])
@@ -36,48 +35,33 @@ test("CLI reports the product version", () => {
 	);
 });
 
-for (const [dir, archive, index] of [
-	["dist/extension", "dist/fox-dive-100.zip", "catalog.bin"],
-	["dist/extension-compact", "dist/fox-dive.zip", "compact.bin"],
-]) {
-	test(`${archive} contains the unpacked extension at its root`, () => {
-		const files = readdirSync(dir, { recursive: true, encoding: "utf8" })
-			.filter((name) => statSync(join(dir, name)).isFile())
-			.map((name) => name.split(sep).join("/"));
-		const entries = [...ZipEntry.read(readFileSync(archive))];
-		assert.deepEqual(entries.map((entry) => entry.name).sort(), files.sort());
-		assert.deepEqual(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")), {
-			...JSON.parse(readFileSync("tests/extension-manifest.json", "utf8")),
-			version,
-		});
-		assert.ok(
-			readFileSync(join(dir, "db.bin")).equals(readFileSync(join("dist/assets", index))),
-			index,
-		);
-		assert.deepEqual(readFileSync(join(dir, "PRIVACY.txt")), readFileSync("PRIVACY.md"));
-		for (const asset of ["engine.wasm", "signals.json"]) {
-			assert.ok(
-				readFileSync(join(dir, asset)).equals(readFileSync(join("dist/assets", asset))),
-				asset,
-			);
-		}
-		for (const entry of entries) {
-			assert.ok(entry.contentSync().equals(readFileSync(join(dir, entry.name))), entry.name);
-		}
+test("dist/fox-dive.zip contains the unpacked extension at its root", () => {
+	const dir = "dist/extension",
+		archive = "dist/fox-dive.zip",
+		index = "catalog.bin";
+	const files = readdirSync(dir, { recursive: true, encoding: "utf8" })
+		.filter((name) => statSync(join(dir, name)).isFile())
+		.map((name) => name.split(sep).join("/"));
+	const entries = [...ZipEntry.read(readFileSync(archive))];
+	assert.deepEqual(entries.map((entry) => entry.name).sort(), files.sort());
+	assert.deepEqual(JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")), {
+		...JSON.parse(readFileSync("tests/extension-manifest.json", "utf8")),
+		version,
 	});
-}
-
-test("full and compact packages differ only in their fingerprint database", () => {
-	const files = (dir: string) =>
-		readdirSync(dir, { recursive: true, encoding: "utf8" })
-			.filter((f) => statSync(join(dir, f)).isFile())
-			.sort();
-	const full = "dist/extension",
-		compact = "dist/extension-compact";
-	assert.deepEqual(files(full), files(compact));
-	for (const file of files(full))
-		if (file !== "db.bin")
-			assert.ok(readFileSync(join(full, file)).equals(readFileSync(join(compact, file))), file);
+	assert.ok(
+		readFileSync(join(dir, "db.bin")).equals(readFileSync(join("dist/assets", index))),
+		index,
+	);
+	assert.deepEqual(readFileSync(join(dir, "PRIVACY.txt")), readFileSync("PRIVACY.md"));
+	for (const asset of ["engine.wasm", "signals.json"]) {
+		assert.ok(
+			readFileSync(join(dir, asset)).equals(readFileSync(join("dist/assets", asset))),
+			asset,
+		);
+	}
+	for (const entry of entries) {
+		assert.ok(entry.contentSync().equals(readFileSync(join(dir, entry.name))), entry.name);
+	}
 });
 
 test("bundled brand artwork has local credits and no active or remote content", () => {
@@ -127,7 +111,7 @@ test("release outputs retain the project license and distinguish references from
 	])
 		assert.ok(cli.includes(notice), notice);
 	assert.ok(!cli.includes("Extension JavaScript"));
-	for (const dir of ["dist/cli", "dist/extension", "dist/extension-compact"]) {
+	for (const dir of ["dist/cli", "dist/extension"]) {
 		assert.equal(readFileSync(join(dir, "LICENSE.txt"), "utf8"), license);
 		if (dir === "dist/cli") continue;
 		const notices = readFileSync(join(dir, "THIRD_PARTY_NOTICES.txt"), "utf8");

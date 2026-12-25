@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Draft for the compact Chromium build. Nothing here submits or publishes an extension.
+Draft for the Chromium build. Nothing here submits or publishes an extension.
 
 ## Dashboard fields
 
@@ -34,7 +34,7 @@ vp run build
 vp run store
 ```
 
-The [generator](../tools/store.mts) writes the following files to `dist/store/`, outside both extension archives. Keep the source artwork and generator in Git. Regenerate the PNGs from the candidate build and retain the reviewed images with the submission.
+The [generator](../tools/store.mts) writes the following files to `dist/store/`, outside the extension archive. Keep the source artwork and generator in Git. Regenerate the PNGs from the candidate build and retain the reviewed images with the submission.
 
 | Filename | Pixels | Use |
 | --- | --- | --- |

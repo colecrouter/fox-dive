@@ -68,7 +68,7 @@ jobs:
           done
 
   chrome:
-    name: Submit compact ZIP to Chrome Web Store
+    name: Submit ZIP to Chrome Web Store
     if: ${{ !github.event.release.prerelease }}
     needs: build
     runs-on: ubuntu-latest

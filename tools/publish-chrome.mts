@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
-import { nextVersion, productVersion } from "./version.mts";
+import { extensionArchive, nextVersion, productVersion } from "./version.mts";
 
 type Revision = {
 	state: string;
@@ -104,6 +104,6 @@ export async function submitChrome(
 if (import.meta.main) {
 	const version = productVersion(".");
 	assert.equal(process.env.GITHUB_REF, "refs/tags/v" + version);
-	const zip = readFileSync("dist/release/fox-dive-" + version + "-compact.zip");
+	const zip = readFileSync("dist/release/" + extensionArchive(version));
 	console.log("Chrome Web Store", version, await submitChrome(version, zip));
 }

@@ -4,7 +4,7 @@ import { readFileSync as read } from "node:fs";
 import { engine } from "@fox-dive/parser";
 const run = await engine(
 	read("dist/assets/engine.wasm"),
-	read("dist/assets/compact.bin"),
+	read("dist/assets/catalog.bin"),
 	JSON.parse(read("dist/assets/signals.json", "utf8")),
 );
 const rx = `function C(){}function B(){}

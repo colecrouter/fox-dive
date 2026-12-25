@@ -22,7 +22,7 @@ Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and pl
 - Check keyboard access, focus visibility, accessible names and reduced motion.
 - Keep site access temporary. Explain the install-time webRequest permission and the effects of an optional reload.
 
-Both release variants retain the same permission contract. [Popup checks](../tests/smoke.mts) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. The current 22 bundled icons cover 25 technologies and total 26,076 bytes including the embedded Font Awesome notices. Other entries use category fallbacks.
+The extension retains the same permission contract. [Popup checks](../tests/smoke.mts) cover ordinary scans, optional reloads, recovery, layout, keyboard interaction and preferences. The initial 6.9 builds added 8,240 bytes per ZIP over aa9d3c5. The current 22 bundled icons cover 25 technologies and total 26,076 bytes including the embedded Font Awesome notices. Other entries use category fallbacks.
 
 The automated checks do not establish complete accessibility or test Chrome Web Store installation.
 
@@ -39,7 +39,7 @@ The workspace tools, shared packages, extension, scan CLI and tests use strict T
 
 The [JSZip follow-up](../catalog/technologies/j/jszip/notes.md) restricts votes to reviewed functions and retains collision history. [Popup recovery](network-evidence.md) explains interrupted reloads on reopening and keeps retries explicit. The final catalogue pass covered [GitHub Pages](../catalog/technologies/g/github-pages/notes.md), [jsDelivr](../catalog/technologies/j/jsdelivr/notes.md), [core-js](../catalog/technologies/c/core-js/notes.md) and [Popper](../catalog/technologies/p/popper/notes.md). These are development checks. The original blind results remain unchanged.
 
-Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/technologies/g/gsap/notes.md) and [Bugsnag](../catalog/technologies/b/bugsnag-js/notes.md#browser-reference-reduction) reductions kept 30 of 966 production keys. Private Popper bundles, older core-js registries and compact fingerprint coverage remain open. None blocks Phase 8.
+Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/technologies/g/gsap/notes.md) and [Bugsnag](../catalog/technologies/b/bugsnag-js/notes.md#browser-reference-reduction) reductions kept 30 of 966 production keys. Private Popper bundles and older core-js registries remain open. Phase 9.1 retired the compact index. None blocks Phase 8.
 
 ## 8 — Release preparation (local candidate verified)
 
@@ -52,7 +52,7 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 
 ## 9 — Product maturity
 
-**9.1 — Distribution strategy (evaluated).** The [release comparison](research/distribution.md) recommends a single full index for the next version. [Solid 1.x compatibility](../catalog/technologies/s/solid/notes.md#solid-1x-compatibility) is restored in the full index. The [localForage review](../catalog/technologies/l/localforage/notes.md#core-attribution-phase-91) cleared all three partial imports. Consolidate packaging and test upgrades from the submitted 0.1.0 compact build next.
+**9.1 — Distribution strategy (complete).** The [release comparison](research/distribution.md) led to one full index for 0.2.0. [Solid 1.x compatibility](../catalog/technologies/s/solid/notes.md#solid-1x-compatibility) is restored in the full index. The [localForage review](../catalog/technologies/l/localforage/notes.md#core-attribution-phase-91) cleared all three partial imports. The [release rehearsal](releases.md#check-installation-and-updates) passed a clean install and an unpacked upgrade from the released 0.1.0 compact ZIP. A signed store upgrade remains untested.
 
 ## Research and deferred decisions
 

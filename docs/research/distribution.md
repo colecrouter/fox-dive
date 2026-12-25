@@ -1,6 +1,6 @@
 # Phase 9.1 — Choosing the shipping index
 
-**Recommendation for the next release.** Ship one full index after preserving Solid 1.x coverage. Keep the submitted 0.1.0 package unchanged. The full build found more libraries even among the eleven compact targets. A direct switch also lost a verified Solid match.
+**Decision for 0.2.0.** Ship one full index. The comparison below uses 0.1.0 and identified a Solid regression that we resolved before consolidation. The submitted 0.1.0 package remains unchanged.
 
 ## What differs
 
@@ -15,7 +15,7 @@ The [0.1.0 release](https://github.com/colecrouter/fox-dive/releases/tag/v0.1.0)
 
 The last row uses the allocations in [lookup](../../packages/fingerprints/index.mts) for one initialized scanner. It excludes object overhead, WASM, temporary buffers and the rest of Chromium. Records can name families and runtimes. They are not a count of visible technologies.
 
-The [original compact experiments](https://github.com/colecrouter/fox-dive/tree/4ce9771/resilience) selected a small set of signals for specific builds. Today the [compiler](../../tools/fingerprints/index.mts) packs independent attributed seeds for compact and applies ownership and function grouping to full. Of 198 distinct compact keys, 80 are absent from full. A key shared across indexes need not have the same owner or vote semantics.
+The [original compact experiments](https://github.com/colecrouter/fox-dive/tree/4ce9771/resilience) selected a small set of signals for specific builds. The [0.1.0 compiler](https://github.com/colecrouter/fox-dive/blob/v0.1.0/tools/fingerprints/index.mts) packs independent attributed seeds for compact and applies ownership and function grouping to full. Of 198 distinct compact keys, 80 are absent from full. A key shared across indexes need not have the same owner or vote semantics.
 
 ## Detection replay
 
@@ -38,7 +38,7 @@ Use the release WASM, signals and each database with the matching [engine](../..
 
 Replayed all seven published npm projects from the [historical corpus](https://github.com/colecrouter/fox-dive/blob/4ce9771/resilience/corpus.json), verifying all eleven script digests. The three separate GitHub application builds were not included. Compare only the mapped targets. Both detected MobX in Redoc and Vue in Scalar. Full gained Svelte in rrweb Player. Only compact found Solid in TanStack Query Devtools 5.108.9, with four keys from one chunk. Its source map identifies Solid 1.9.20.
 
-The [full references](../../catalog/technologies/s/solid/javascript/references.lock) cover Solid 2.0.4 and 2.0.5. The [compact source](../../catalog/technologies/s/solid/javascript/compact-base.js) comes from 1.9.9. Test the published dist/solid.js from 1.6.16, 1.7.12, 1.8.22, 1.9.9 and 1.9.20, both original and esbuild-minified. Compact detected all five minified scripts, full detected none, and neither recognized the five readable scripts.
+The [full references](https://github.com/colecrouter/fox-dive/blob/v0.1.0/catalog/technologies/s/solid/javascript/references.lock) cover Solid 2.0.4 and 2.0.5. The [compact source](https://github.com/colecrouter/fox-dive/blob/v0.1.0/catalog/technologies/s/solid/javascript/compact-base.js) comes from 1.9.9. Test the published dist/solid.js from 1.6.16, 1.7.12, 1.8.22, 1.9.9 and 1.9.20, both original and esbuild-minified. Compact detected all five minified scripts, full detected none, and neither recognized the five readable scripts.
 
 An offline trial added only the eight-key compact Solid record to full (114 bytes). It restored all five minified hits and the Devtools hit. This experiment bypasses source review. Before shipping, trace the legacy functions through the normal ownership and grouping process and test independent Solid 1.x builds and lookalikes. Keep the minimum defensible set. Check localForage partial imports separately.
 
@@ -55,8 +55,10 @@ Use the two published ZIPs in separate fresh Chromium 161 profiles, switching wh
 
 The five-bundle page includes React, Vue, GSAP, axios and Bugsnag. Compact reported Vue alone. Full reported all five. The large page adds jQuery, Angular, Effect, RxJS, Sentry, JSZip and MobX. Both skipped Sentry at the inline acquisition limit. Compact reported six technologies and full reported eleven. This small sample measures local processing on one machine. It does not establish a latency bound or include real network delays.
 
-## Migration checklist
+## Migration to one index
 
 1. [Solid compatibility verified](../../catalog/technologies/s/solid/notes.md#solid-1x-compatibility). The production implementation uses six traced variants of three functions and adds 78 bytes. The [localForage follow-up](../../catalog/technologies/l/localforage/notes.md#core-attribution-phase-91) also cleared the three partial imports without losing any previously detected positive.
-2. Use one default database for development, releases, browser tests and the store. Exercise an upgrade from the actual 0.1.0 compact package with saved preferences. Keep the existing store item and the user-facing Compact rows option.
-3. Retire the duplicate build, archive selection, compact seeds and review receipt fields after parity checks. Update publishing, artwork generation, docs and asset assertions together. Keep historical releases reproducible at their tags.
+2. Development, the CLI, toolbar tests and store artwork use the same production index. The unpacked extension and the single release ZIP must contain an exact copy of that index. Research evaluation still includes experimental entries separately.
+3. The compact seeds, schema, review checksum and build switch were retired. Use the [0.1.0 tag](https://github.com/colecrouter/fox-dive/tree/v0.1.0) to reproduce either historical archive.
+
+The 0.2.0 candidate reproduced byte for byte with a fresh Cargo target. Its packaged database matched the pre-consolidation full index exactly. On Linux, Chromium 161.0.8219.4 passed a clean install and an unpacked upgrade from the checksum-verified 0.1.0 compact release. The extension ID and Compact rows preference persisted. The popup loaded the production database after the upgrade and passed ordinary, reload and follow-up scans. This rehearsal does not test Chrome Web Store delivery.

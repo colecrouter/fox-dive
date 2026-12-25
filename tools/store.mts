@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { toolbar } from "../tests/toolbar.mts";
 
-const dir = resolve("dist/extension-compact");
+const dir = resolve("dist/extension");
 const output = resolve("dist/store");
 mkdirSync(output, { recursive: true });
 const hero = readFileSync("apps/extension/hero.svg").toString("base64");

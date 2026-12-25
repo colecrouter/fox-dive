@@ -4,35 +4,34 @@ Start from the [build prerequisites](../README.md#build) and a clean checkout of
 
 ## Choose a version
 
-Keep the current version when rehearsing a build. To advance a release, run one of `vp run release:bump patch`, `vp run release:bump minor`, `vp run release:bump major` or supply an explicit higher version such as `vp run release:bump 0.2.0`.
+Keep the current version when rehearsing a build. To advance a release, run one of `vp run release:bump patch`, `vp run release:bump minor`, `vp run release:bump major` or supply an explicit higher version such as `vp run release:bump 0.3.0`.
 
 The command checks the current versions first, then updates the root, CLI and extension package manifests and their root lockfile records. Internal workspace dependencies, the parser crate and historical evaluation reports have independent versions. Review and commit the changes before tagging. Use three numeric components compatible with npm and [Chrome's version rules](https://developer.chrome.com/docs/extensions/reference/manifest/version). Each component must be at most 65535. Leading zeros, prerelease suffixes and 0.0.0 are rejected.
 
 ## Build and check
 
-Run `vp run release` to execute the full verification suite, rebuild with a fresh Cargo target directory and compare both ZIPs, the playground and provenance byte for byte. The second build reuses the checkout and installed packages. The comparison checks reproducibility within the same toolchain and environment. Different compiler versions and platforms can change the output.
+Run `vp run release` to execute the full verification suite, rebuild with a fresh Cargo target directory and compare the extension ZIP, the playground and provenance byte for byte. The second build reuses the checkout and installed packages. The comparison checks reproducibility within the same toolchain and environment. Different compiler versions and platforms can change the output.
 
 After success, `dist/release/` contains the following files. The next successful run replaces this generated directory.
 
 | File | Contents |
 | --- | --- |
-| `fox-dive-VERSION-full.zip` | Expanded index from `catalog.bin` |
-| `fox-dive-VERSION-compact.zip` | Compact index from `compact.bin` |
+| `fox-dive-VERSION.zip` | Expanded index from `catalog.bin` |
 | `fox-dive-VERSION-playground.html` | Standalone markup playground |
 | `fox-dive-VERSION-provenance.json` | Product and catalogue versions, toolchain, lock and asset digests, reference inputs |
-| `SHA256SUMS` | SHA-256 digests of those four files |
+| `SHA256SUMS` | SHA-256 digests of those three files |
 
-The CLI remains a workspace tool. The two extension variants share their manifest and version. Choose one variant per store listing. Keep the full ZIP and compact ZIP distinguishable when sharing them for testing.
+The CLI remains a workspace tool. GitHub and Chrome receive the same extension ZIP. Keep the existing store item so updates reach current users.
 
 Run `vp run release:check` against the existing build to recheck archive contents, privacy and license files, versions, database assignments and the complete candidate directory. On Linux, check a downloaded artifact independently with `sha256sum -c SHA256SUMS` from the extracted directory. A checksum file delivered alongside the binaries detects corruption. Use the trusted CI run and source commit to establish origin.
 
 ## Check installation and updates
 
-Run `vp run release:browser` after `vp run release`. It first runs `release:check`, then the [browser rehearsal](../tests/release-browser.mts) extracts both versioned ZIPs into temporary directories. Each variant runs as the only extension in a clean Playwright Chromium profile.
+Run `vp run release:browser` after `vp run release`. It first runs `release:check`, then the [browser rehearsal](../tests/release-browser.mts) extracts the versioned ZIP and runs it as the only extension in a clean Playwright Chromium profile.
 
 The first scan must recognize SvelteKit and Redux Toolkit on a local fixture without reloading it. **Reload & scan** must load the document exactly once more and identify Express from its response header. **Rescan** must drop Express without another navigation.
 
-A second profile starts with a copy labeled 0.0.1 and saves the compact display preference. After Chromium exits, the check replaces the entire extension directory with the untouched candidate, reopens the same profile and checks the extension ID, version, preference and scan flows. This exercises unpacked upgrades. Once a signed predecessor exists, also update it through the store and verify the browser's installation disclosures and retained preferences.
+The rehearsal downloads the 0.1.0 compact ZIP from GitHub and verifies its pinned SHA-256 before extraction. For offline use, set `FOX_PREVIOUS_ZIP` to a local copy of that archive. A second profile starts with this released build and saves the **Compact rows** preference. After Chromium exits, the check replaces the entire extension directory with the untouched candidate, reopens the same profile and checks the extension ID, version, preference and scan flows. This exercises unpacked upgrades. Once a signed predecessor exists, also update it through the store and verify the browser's installation disclosures and retained preferences.
 
 ## 0.1.0 rehearsal
 
@@ -56,19 +55,19 @@ A separate headed Chromium run used the compact build on a local HTTPS page with
 Before distribution, complete the [attribution review](../THIRD_PARTY_NOTICES.md), [privacy disclosures](store-privacy.md) and [listing](store.md). Check that the tagged commit includes the release workflow. Use a new version for each distinct package.
 
 1. Commit the version change, push the branch and check verification.
-2. Publish a GitHub Release with a tag matching the product version, such as `v0.1.0`. Saving a draft does nothing. Publishing a prerelease runs the GitHub path only.
-3. [Release Fox Dive](../.github/workflows/release.yml) checks out the release commit, reproduces both builds, runs the browser rehearsal and checks the fingerprint observations. It hands one candidate artifact to two independent jobs by artifact ID.
+2. Publish a GitHub Release with a tag matching the product version, such as `v0.2.0`. Saving a draft does nothing. Publishing a prerelease runs the GitHub path only.
+3. [Release Fox Dive](../.github/workflows/release.yml) checks out the release commit, reproduces the candidate, runs the browser rehearsal and checks the fingerprint observations. It hands one candidate artifact to two independent jobs by artifact ID.
 
 | Job | What happens on a retry |
 | --- | --- |
-| Attach GitHub release files | Attaches both ZIPs, the playground, provenance and checksums. Skips existing files with matching SHA-256 digests. Stops on conflicts. The release must allow asset uploads after publication. |
-| Submit compact ZIP to Chrome Web Store | Checks the store before uploading. Accepts the same version already published or pending review. Stops on a newer version, conflicting submission or unfinished upload. Requests publication upon approval using the existing listing's distribution settings. |
+| Attach GitHub release files | Attaches the extension ZIP, the playground, provenance and checksums. Skips existing files with matching SHA-256 digests. Stops on conflicts. The release must allow asset uploads after publication. |
+| Submit ZIP to Chrome Web Store | Checks the store before uploading. Accepts the same version already published or pending review. Stops on a newer version, conflicting submission or unfinished upload. Requests publication upon approval using the existing listing's distribution settings. |
 
 In the Actions run, [rerun the failed job](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) to reuse the verified candidate without repeating a successful destination. If the artifact has expired, rebuild from the release commit and check the digests before retrying. Chrome acceptance for review does not guarantee approval. Check the Developer Dashboard for the final result. Record the submitted digest and verify signed installation and updates.
 
 ### Chrome setup
 
-The [Chrome Web Store API](https://developer.chrome.com/docs/webstore/api) requires an existing listing. Create the item and upload the first compact ZIP in the Developer Dashboard. Complete the listing and privacy fields there. If that version has already been submitted, the Chrome job can recognize it on retry.
+The [Chrome Web Store API](https://developer.chrome.com/docs/webstore/api) requires an existing listing. For a new listing only, create the item and upload the first extension ZIP in the Developer Dashboard. Complete the listing and privacy fields there. If that version has already been submitted, the Chrome job can recognize it on retry.
 
 Enable the Chrome Web Store API in Google Cloud and [link a service account](https://developer.chrome.com/docs/webstore/service-accounts) to the publisher. Configure [GitHub OIDC with Workload Identity Federation](https://github.com/google-github-actions/auth#setup) for that account. Restrict impersonation to this repository's release workflow, its release tags and the `chrome-web-store` environment. Limit who can publish releases and create release tags.
 

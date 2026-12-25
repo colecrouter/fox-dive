@@ -4,7 +4,7 @@ Fox Dive identifies frameworks, libraries and services on the page you’re view
 
 ## Try the Chromium extension
 
-Fox Dive is in development. To try it locally, [build the project](#build) or extract a trusted Fox Dive extension ZIP. In `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select `dist/extension-compact/` or the extracted folder containing `manifest.json`.
+Fox Dive is in development. To try it locally, [build the project](#build) or extract a trusted Fox Dive extension ZIP. In `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select `dist/extension/` or the extracted folder containing `manifest.json`.
 
 1. Open a regular website and choose **Fox Dive** from the Extensions menu. Keep the popup open while it scans. Scans run on your device and may request HTTPS scripts again from their original hosts, including URL query strings.
 2. Browse results by category. Libraries appear last. Expand a name to see what matched. **Confirmed**, **Likely** and **Possible** describe the strength of the evidence. Even a confirmed match can come from unused code.
@@ -27,20 +27,19 @@ vp run scan tests/example.html
 
 Workspace commands live in the [Vite+ task configuration](vite.config.ts). Run `vp run` to list them or `vp run --dry-run build` to inspect the build order. Pass arguments directly after the task name, for example `vp run catalog vue`.
 
-The [build](tools/build.mts) compiles and validates detector declarations, builds the [Rust parser](crates/fingerprint) with Cargo's locked dependencies, and uses Vite+ with WXT for the extension bundles and ZIPs. It emits a SHA-256 inventory in `dist/provenance.json`. No research installation, training corpus or prebuilt WASM is required.
+The [build](tools/build.mts) compiles and validates detector declarations, builds the [Rust parser](crates/fingerprint) with Cargo's locked dependencies, and uses Vite+ with WXT for the extension bundle and ZIP. It emits a SHA-256 inventory in `dist/provenance.json`. No research installation, training corpus or prebuilt WASM is required.
 
 | Output | Use |
 | --- | --- |
 | `dist/extension/` | Select Load unpacked on chrome://extensions with Developer mode enabled |
-| `dist/extension-compact/` | Same page detectors with a smaller JS index |
-| `dist/fox-dive-100.zip`, `dist/fox-dive.zip` | Expanded and compact extension archives |
+| `dist/fox-dive.zip` | Chromium extension with the production fingerprint index |
 | `dist/playground/index.html` | Open locally to inspect inert HTML |
 | `dist/cli/index.mjs` | Node CLI, with the sibling assets folder and installed workspace dependencies (Effect, its Node platform and jsdom) |
 | `dist/assets/` | Compiled WASM and versioned fingerprint inputs |
 | `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
 The Effect CLI accepts at most one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
-For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise both ZIPs in Chromium. Branch pushes and pull requests run verification. Publishing a GitHub Release starts [independently retryable distribution jobs](docs/releases.md#ci-and-publication) for GitHub assets and the Chrome Web Store.
+For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise a clean install and upgrade in Chromium. Branch pushes and pull requests run verification. Publishing a GitHub Release starts [independently retryable distribution jobs](docs/releases.md#ci-and-publication) for GitHub assets and the Chrome Web Store.
 
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 
@@ -101,7 +100,7 @@ Validation repacks human-readable reference data and verifies it against the [re
 
 Use `vp run typecheck` to generate catalogue inputs and run TSRS without emitting JavaScript. The build and verification paths include this check. Use `vp run test` for the Node test suite. For machine-readable scan output use `vp exec node dist/cli/index.mjs tests/example.html` to avoid task banners.
 
-Run `vp run dev` from the repository root for [extension development](apps/extension/README.md#development). Load `dist/extension-dev` unpacked and keep the command running for hot updates. Use `vp run build` for the release folders and ZIPs.
+Run `vp run dev` from the repository root for [extension development](apps/extension/README.md#development). Load `dist/extension-dev` unpacked and keep the command running for hot updates. Use `vp run build` for the release folder and ZIP.
 
 The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. The [popup lint configuration](apps/extension/rsvelte-lint.json) explicitly requires keyed each blocks and treats compiler diagnostics as errors so the CLI and editor agree. Mark external links with the `external` token in `rel` so the navigation rule can recognize dynamic website URLs. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
 

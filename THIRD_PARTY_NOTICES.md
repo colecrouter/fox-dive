@@ -8,7 +8,7 @@ Run `vp run build` from the workspace root. The [notice generator](tools/notices
 
 | Output | Included material |
 | --- | --- |
-| Both extension ZIPs and unpacked directories | `LICENSE.txt`, `THIRD_PARTY_NOTICES.txt` and `ICON-CREDITS.txt` at the root |
+| Extension ZIP and unpacked directory | `LICENSE.txt`, `THIRD_PARTY_NOTICES.txt` and `ICON-CREDITS.txt` at the root |
 | CLI and parser assets | `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt` in both `dist/cli` and `dist/assets` |
 | Standalone markup playground | MIT text embedded in the HTML source |
 
@@ -32,7 +32,7 @@ These files supply upstream notices where the installed packages or minimal tool
 
 ## Fingerprint inputs
 
-The [reference workflow](docs/fingerprints.md) records package names, releases, source URLs, integrity values and upstream license labels in catalogue locks. The generated notice lists direct production references and comparison packages separately from bundled software. The expanded and compact builds share the inventory. Some inputs only inform collision checks. The inventory cannot reconstruct the complete history of older compact keys.
+The [reference workflow](docs/fingerprints.md) records package names, releases, source URLs, integrity values and upstream license labels in catalogue locks. The generated notice lists direct production references and comparison packages separately from bundled software. Some inputs only inform collision checks.
 
 A package's metadata describes that upstream release. It does not establish permission to redistribute its source. Fox Dive ships derived lookup data and independently authored detection rules. Keep upstream bundles out of contributions and follow the [contribution policy](CONTRIBUTING.md) for exceptions.
 

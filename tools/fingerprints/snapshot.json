@@ -106,19 +106,6 @@
 		"family:Lodash",
 		"family:core-js"
 	],
-	"compact": [
-		"rxjs",
-		"effect",
-		"jquery",
-		"@angular/core",
-		"vue",
-		"svelte",
-		"solid-js",
-		"@tanstack/query-core",
-		"zustand",
-		"mobx",
-		"@reduxjs/toolkit"
-	],
 	"background": [
 		"tslib",
 		"@babel/runtime/helpers/extends",

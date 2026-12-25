@@ -49,7 +49,7 @@ test("version bump synchronizes product manifests and lock entries only", (t) =>
 });
 
 test("a candidate cannot change bytes or add or lose files between builds", () => {
-	const files = new Map([["full.zip", Buffer.from("one")]]);
+	const files = new Map([["extension.zip", Buffer.from("one")]]);
 	compareArtifacts(files, new Map(files));
 	assert.throws(() => compareArtifacts(files, new Map()), /file set/);
 	assert.throws(
@@ -57,7 +57,7 @@ test("a candidate cannot change bytes or add or lose files between builds", () =
 		/file set/,
 	);
 	assert.throws(
-		() => compareArtifacts(files, new Map(files).set("full.zip", Buffer.from("two"))),
-		/full.zip/,
+		() => compareArtifacts(files, new Map(files).set("extension.zip", Buffer.from("two"))),
+		/extension.zip/,
 	);
 });

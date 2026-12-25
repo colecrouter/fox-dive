@@ -58,6 +58,10 @@ export function productVersion(root: string, change?: string) {
 	return version;
 }
 
+export function extensionArchive(version: string) {
+	return "fox-dive-" + version + ".zip";
+}
+
 if (import.meta.main) {
 	assert(process.argv.length === 3, "Usage: vp run release:bump patch|minor|major|X.Y.Z");
 	console.log("Fox Dive", productVersion(".", process.argv[2]));

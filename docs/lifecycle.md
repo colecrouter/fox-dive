@@ -18,7 +18,7 @@ Started 2026-12-21 13:26 UTC on d19543c. One metadata and packaging iteration. F
 
 The original and final development catalogs compiled to 8009c743faadccde. Both scored 299/345 strong positives and 0/415 strong control matches across 612 markup, 71 timing, 47 Chromium and 30 bundle cases. No changed classifications, reasons or secondary findings, no added cases and no regressions. Individual checks activated on controls for Alpine, AngularJS, Element Plus, htmx, KaTeX, Sentry, Tailwind, Turbo and WordPress. They stayed below threshold. Secondary findings include expected integrations and bundled dependencies such as mitt. They are outside the target control count.
 
-These counts describe the full development catalog. The 156 supported entries include 87 reference packages. Separate minified browser builds of Joi and markdown-it matched only in development. Marked matched in both development and the production CLI. The packaging tests check both indexes and application versions.
+These counts describe the full development catalog. The 156 supported entries include 87 reference packages. Separate minified browser builds of Joi and markdown-it matched only in development. Marked matched in both development and the production CLI. The packaging tests check the production index and application versions.
 
 ### Triage of the 46 positives outside the strong count
 

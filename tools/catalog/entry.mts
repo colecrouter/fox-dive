@@ -68,10 +68,8 @@ export function decodeEntry(
 	if (exists(research)) checked("research", research);
 	const fixtures = join(dir, "fixtures.json");
 	if (exists(fixtures)) checked("fixtures", fixtures);
-	for (const type of ["compact", "selection"]) {
-		const file = join(dir, "javascript", type + ".json");
-		if (exists(file)) checked(type, file);
-	}
+	const selection = join(dir, "javascript", "selection.json");
+	if (exists(selection)) checked("selection", selection);
 
 	const policy = join(dir, "detection.json");
 	const checks = [];

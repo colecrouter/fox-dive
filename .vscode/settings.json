@@ -48,10 +48,6 @@
 			"url": "./catalog/schemas/browser.schema.json"
 		},
 		{
-			"fileMatch": ["/catalog/technologies/*/*/javascript/compact.json"],
-			"url": "./catalog/schemas/compact.schema.json"
-		},
-		{
 			"fileMatch": [
 				"/catalog/technologies/*/*/css.json",
 				"/catalog/technologies/*/*/css/rules.json"

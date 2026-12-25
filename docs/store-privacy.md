@@ -1,6 +1,6 @@
 # Chrome Web Store privacy review
 
-Reviewed December 24, 2026 for the full and compact Chromium builds. These are proposed dashboard answers for the publisher to confirm against the final package. No listing has been submitted.
+The 0.1.0 compact build was submitted for review. The unified extension retains its permission contract. Confirm these dashboard answers against the final package before each submission.
 
 ## Single purpose and prominent listing copy
 
@@ -31,6 +31,6 @@ Disclose Web history and Website content in the [Privacy practices tab](https://
 ## Before submission
 
 1. After the repository becomes public, verify that [the policy URL](https://github.com/colecrouter/fox-dive/blob/main/PRIVACY.md) and the project homepage link work signed out. Use a stable public HTTPS copy if the repository stays private. Keep the Limited Use statement visible. Confirm the listing has a working developer contact.
-2. Run `vp run verify`. [Archive checks](../tests/archives.test.mts) pin both manifests and compare the packaged policy with the published source. [Request checks](../tests/privacy.test.mts) exercise HTTPS-only acquisition and inspect worker replies. [Toolbar tests](../tests/smoke.mts) check the local link and exercise both unmodified builds. Run `vp run release:browser` against the candidate ZIPs.
+2. Run `vp run verify`. [Archive checks](../tests/archives.test.mts) pin the release manifest and compare the packaged policy with the published source. [Request checks](../tests/privacy.test.mts) exercise HTTPS-only acquisition and inspect worker replies. [Toolbar tests](../tests/smoke.mts) check the local link and exercise the unmodified build. Run `vp run release:browser` against the candidate ZIP.
 3. On a clean Chrome profile, review the store installation disclosure. Confirm the initial scan does not reload the tab. Choose Reload & scan, verify one successful reload and check that Rescan drops header-only results. Inspect network traffic on a controlled page. Confirm only expected script requests, navigation and user-selected links leave the browser.
 4. Compare the final listing, dashboard answers and policy to the chosen ZIP. Revisit this review before adding new permissions, destinations, retained data or telemetry.

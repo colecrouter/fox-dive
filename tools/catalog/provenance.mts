@@ -7,7 +7,6 @@ const { sources } = JSON.parse(read("dist/assets/provenance.json", "utf8"));
 const assets = Object.fromEntries(
 	[
 		"dist/assets/catalog.bin",
-		"dist/assets/compact.bin",
 		"dist/assets/engine.wasm",
 		"dist/assets/signals.json",
 		"Cargo.lock",

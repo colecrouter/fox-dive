@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { productVersion } from "./version.mts";
+import { extensionArchive, productVersion } from "./version.mts";
 
 const version = productVersion(".");
 const destination = "dist/release";
@@ -17,13 +17,12 @@ export function checkTag(tag: string | undefined, release: string) {
 }
 
 // Use a fixed set, never a glob over dist that could include an older archive.
-// Run after the archive tests have checked the unpacked contents and index roles.
+// Run after the archive tests have checked the unpacked contents and production index.
 function artifacts() {
 	const files = new Map<string, Buffer>();
 	const prefix = "fox-dive-" + version;
+	files.set(extensionArchive(version), readFileSync("dist/fox-dive.zip"));
 	for (const [name, source] of [
-		["full.zip", "fox-dive-100.zip"],
-		["compact.zip", "fox-dive.zip"],
 		["playground.html", "playground/index.html"],
 		["provenance.json", "provenance.json"],
 	])
@@ -70,12 +69,7 @@ function release() {
 	// missing second archive cannot pass as a reproducible build.
 	const target = mkdtempSync(join(tmpdir(), "fox-dive-release-"));
 	try {
-		for (const file of [
-			"fox-dive-100.zip",
-			"fox-dive.zip",
-			"provenance.json",
-			"playground/index.html",
-		])
+		for (const file of ["fox-dive.zip", "provenance.json", "playground/index.html"])
 			rmSync(join("dist", file));
 		run("build", { ...process.env, CARGO_TARGET_DIR: target });
 		compareArtifacts(verified, artifacts());

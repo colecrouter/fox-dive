@@ -250,26 +250,26 @@ try {
 	const address = server.address();
 	assert(address && typeof address !== "string");
 	const base = "http://127.0.0.1:" + address.port;
-	for (const name of ["extension", "extension-compact"]) {
-		delivery = initialHeaders;
-		const dir = resolve("dist", name);
-		const context = await chromium.launchPersistentContext("", {
-			channel: "chromium",
-			headless: true,
-			args: [
-				"--enable-unsafe-extension-debugging",
-				"--disable-extensions-except=" + dir,
-				"--load-extension=" + dir,
-			],
-		});
-		try {
-			const page = context.pages()[0];
-			await page.goto(base);
-			const open = await toolbar(context, page, base);
-			const popup = await open();
-			const report = await popup.report();
-			assert.ok(
-				await popup.evaluate(`(async () => {
+	const name = "extension";
+	delivery = initialHeaders;
+	const dir = resolve("dist", name);
+	const context = await chromium.launchPersistentContext("", {
+		channel: "chromium",
+		headless: true,
+		args: [
+			"--enable-unsafe-extension-debugging",
+			"--disable-extensions-except=" + dir,
+			"--load-extension=" + dir,
+		],
+	});
+	try {
+		const page = context.pages()[0];
+		await page.goto(base);
+		const open = await toolbar(context, page, base);
+		const popup = await open();
+		const report = await popup.report();
+		assert.ok(
+			await popup.evaluate(`(async () => {
         const image = document.querySelector('#results summary img[src="icons/bootstrap.png"]');
         await image.decode();
         const svelte = document.querySelectorAll('#results summary img[src="icons/svelte.svg"]');
@@ -278,10 +278,10 @@ try {
           image.alt === "" && image.width === 20 && image.height === 20 &&
           svelte.length === 2 && [...svelte].every(icon => icon.width === 20 && icon.height === 20);
       })()`),
-			);
-			assert.match(report, /SvelteKit\nConfirmed/);
-			assert.ok(
-				await popup.evaluate(`(() => {
+		);
+		assert.match(report, /SvelteKit\nConfirmed/);
+		assert.ok(
+			await popup.evaluate(`(() => {
           const sections = [...document.querySelectorAll("#results .category")];
           return sections.at(-1).querySelector("h2").id === "heading-library" &&
             sections.at(-1).textContent.includes("Redux Toolkit") &&
@@ -291,39 +291,36 @@ try {
                 Number(heading.querySelector("span").textContent) === section.querySelectorAll("details").length;
             });
         })()`),
-			);
-			await popup.send("Emulation.setEmulatedMedia", {
-				features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+		);
+		await popup.send("Emulation.setEmulatedMedia", {
+			features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+		});
+		assert.equal(
+			await popup.evaluate('getComputedStyle(document.querySelector(".category")).animationName'),
+			"none",
+		);
+		await popup.send("Emulation.setEmulatedMedia", { features: [] });
+		await popup.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+		await popup.evaluate('document.querySelector("#settings").focus()');
+		for (const type of ["rawKeyDown", "keyUp"])
+			await popup.send("Input.dispatchKeyEvent", {
+				type,
+				key: " ",
+				code: "Space",
+				windowsVirtualKeyCode: 32,
 			});
-			assert.equal(
-				await popup.evaluate('getComputedStyle(document.querySelector(".category")).animationName'),
-				"none",
-			);
-			await popup.send("Emulation.setEmulatedMedia", { features: [] });
-			await popup.send("Emulation.setFocusEmulationEnabled", { enabled: true });
-			await popup.evaluate('document.querySelector("#settings").focus()');
-			for (const type of ["rawKeyDown", "keyUp"])
-				await popup.send("Input.dispatchKeyEvent", {
-					type,
-					key: " ",
-					code: "Space",
-					windowsVirtualKeyCode: 32,
-				});
-			assert.equal(
-				await popup.evaluate('document.querySelector("#settings").ariaExpanded'),
-				"true",
-			);
-			assert.ok(
-				await popup.evaluate(`(async () => {
+		assert.equal(await popup.evaluate('document.querySelector("#settings").ariaExpanded'), "true");
+		assert.ok(
+			await popup.evaluate(`(async () => {
         const link = document.querySelector("footer a");
         const url = new URL(link.href);
         return url.origin === location.origin && url.pathname === "/PRIVACY.txt" &&
           (await (await fetch(url)).text()).includes("Fox Dive extension privacy policy");
       })()`),
-			);
-			assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), false);
-			assert.ok(
-				await popup.evaluate(`(async()=>{
+		);
+		assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), false);
+		assert.ok(
+			await popup.evaluate(`(async()=>{
         const row = document.querySelector(".technology summary");
         const height = row.offsetHeight;
         document.querySelector("#compact").click();
@@ -332,73 +329,73 @@ try {
         return row.offsetHeight < height && getComputedStyle(document.querySelector(".category")).animationName === "none" &&
           localStorage.compact === "true" && localStorage.reduceMotion === "true";
       })()`),
-			);
-			await popup.evaluate('document.querySelector("#settings").click()');
-			assert.doesNotMatch(report, /scripts analyzed/);
-			await popup.evaluate('document.querySelector("#coverage summary").click()');
-			assert.match(await popup.report(), /1 of 1 scripts analyzed/);
-			await popup.evaluate('document.querySelector("#coverage summary").click()');
-			assert.match(report, /Shopify\nLikely/);
-			assert.match(report, /Redux Toolkit\nLikely/);
-			assert.doesNotMatch(report, /\bRedux\n/);
-			assert.ok(report.indexOf("SvelteKit") < report.indexOf("Redux Toolkit"));
-			assert.doesNotMatch(report, /private-value/);
-			assert.doesNotMatch(report, /Next\.js|Vercel|Cloudflare/);
+		);
+		await popup.evaluate('document.querySelector("#settings").click()');
+		assert.doesNotMatch(report, /scripts analyzed/);
+		await popup.evaluate('document.querySelector("#coverage summary").click()');
+		assert.match(await popup.report(), /1 of 1 scripts analyzed/);
+		await popup.evaluate('document.querySelector("#coverage summary").click()');
+		assert.match(report, /Shopify\nLikely/);
+		assert.match(report, /Redux Toolkit\nLikely/);
+		assert.doesNotMatch(report, /\bRedux\n/);
+		assert.ok(report.indexOf("SvelteKit") < report.indexOf("Redux Toolkit"));
+		assert.doesNotMatch(report, /private-value/);
+		assert.doesNotMatch(report, /Next\.js|Vercel|Cloudflare/);
+		await popup.evaluate('document.getElementById("deep").click()', true);
+		const deep = await popup.report();
+		assert.match(deep, /Next\.js\nLikely/);
+		assert.match(deep, /Cloudflare\nLikely/);
+		assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
+		assert.match(deep, /Vercel\nLikely/);
+		assert.match(deep, /Document response headers checked/);
+		delivery = {
+			Server: "Netlify",
+			"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+			"X-Cache": "HIT, HIT",
+			"X-Cache-Hits": "1, 7",
+		};
+		await popup.evaluate('document.getElementById("deep").click()', true);
+		const layered = await popup.report();
+		assert.match(layered, /Fastly\nLikely/);
+		assert.match(layered, /Netlify\nLikely/);
+		assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
+		for (const [banner, provider] of [
+			["AkamaiGHost", "Akamai"],
+			["railway-edge", "Railway"],
+			["Caddy", "Caddy"],
+			["Kestrel", "ASP.NET"],
+		]) {
+			delivery = { Server: banner };
 			await popup.evaluate('document.getElementById("deep").click()', true);
-			const deep = await popup.report();
-			assert.match(deep, /Next\.js\nLikely/);
-			assert.match(deep, /Cloudflare\nLikely/);
-			assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
-			assert.match(deep, /Vercel\nLikely/);
-			assert.match(deep, /Document response headers checked/);
-			delivery = {
-				Server: "Netlify",
-				"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
-				"X-Cache": "HIT, HIT",
-				"X-Cache-Hits": "1, 7",
-			};
-			await popup.evaluate('document.getElementById("deep").click()', true);
-			const layered = await popup.report();
-			assert.match(layered, /Fastly\nLikely/);
-			assert.match(layered, /Netlify\nLikely/);
-			assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
-			for (const [banner, provider] of [
-				["AkamaiGHost", "Akamai"],
-				["railway-edge", "Railway"],
-				["Caddy", "Caddy"],
-				["Kestrel", "ASP.NET"],
-			]) {
-				delivery = { Server: banner };
-				await popup.evaluate('document.getElementById("deep").click()', true);
-				const fresh = await popup.report();
-				assert.ok(fresh.includes(provider + "\nLikely"));
-				assert.doesNotMatch(fresh, /Fastly|Netlify/);
-			}
-			delivery = { Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" };
-			await popup.evaluate('document.getElementById("deep").click()', true);
-			const staticPage = await popup.report();
-			assert.match(staticPage, /Microsoft IIS\nLikely/);
-			assert.doesNotMatch(staticPage, /ASP\.NET/);
-			delivery = { Server: "Apache/2.4.58 (Ubuntu)", "X-Powered-By": "PHP/8.1.31" };
-			await popup.evaluate('document.getElementById("deep").click()', true);
-			const phpPage = await popup.report();
-			assert.match(phpPage, /Apache HTTP Server\nLikely/);
-			assert.match(phpPage, /PHP\nLikely/);
-			assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
-			delivery = { "X-Nf-Request-Id": "hidden-marker", "X-AspNet-Version": "4.0.30319" };
-			await popup.evaluate('document.getElementById("deep").click()', true);
-			const markers = await popup.report();
-			assert.match(markers, /Netlify\nLikely/);
-			assert.match(markers, /ASP\.NET\nLikely/);
-			assert.doesNotMatch(markers, /hidden-marker|4\.0\.30319|Apache HTTP Server/);
-			await popup.evaluate('document.getElementById("again").click()');
-			assert.doesNotMatch(
-				await popup.report(),
-				/ASP\.NET|Netlify|Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
-			);
-			// Stress the packaged layout without changing the scan fixture.
-			assert.ok(
-				await popup.evaluate(`(async () => {
+			const fresh = await popup.report();
+			assert.ok(fresh.includes(provider + "\nLikely"));
+			assert.doesNotMatch(fresh, /Fastly|Netlify/);
+		}
+		delivery = { Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" };
+		await popup.evaluate('document.getElementById("deep").click()', true);
+		const staticPage = await popup.report();
+		assert.match(staticPage, /Microsoft IIS\nLikely/);
+		assert.doesNotMatch(staticPage, /ASP\.NET/);
+		delivery = { Server: "Apache/2.4.58 (Ubuntu)", "X-Powered-By": "PHP/8.1.31" };
+		await popup.evaluate('document.getElementById("deep").click()', true);
+		const phpPage = await popup.report();
+		assert.match(phpPage, /Apache HTTP Server\nLikely/);
+		assert.match(phpPage, /PHP\nLikely/);
+		assert.doesNotMatch(phpPage, /8\.1\.31|Ubuntu|Microsoft IIS/);
+		delivery = { "X-Nf-Request-Id": "hidden-marker", "X-AspNet-Version": "4.0.30319" };
+		await popup.evaluate('document.getElementById("deep").click()', true);
+		const markers = await popup.report();
+		assert.match(markers, /Netlify\nLikely/);
+		assert.match(markers, /ASP\.NET\nLikely/);
+		assert.doesNotMatch(markers, /hidden-marker|4\.0\.30319|Apache HTTP Server/);
+		await popup.evaluate('document.getElementById("again").click()');
+		assert.doesNotMatch(
+			await popup.report(),
+			/ASP\.NET|Netlify|Next\.js|Vercel|Cloudflare|Railway|Apache HTTP Server|PHP/,
+		);
+		// Stress the packaged layout without changing the scan fixture.
+		assert.ok(
+			await popup.evaluate(`(async () => {
         const hero = new Image();
         hero.src = getComputedStyle(document.querySelector("header")).backgroundImage.slice(5, -2);
         await hero.decode();
@@ -426,51 +423,50 @@ try {
           document.querySelector("footer").getBoundingClientRect().bottom <= 600 &&
           document.querySelector("#deep").getBoundingClientRect().top > 0;
       })()`),
-			);
-			await page.evaluate(() => {
-				document.head.replaceChildren();
-				document.body.replaceChildren();
-			});
-			await popup.evaluate('document.getElementById("again").click()');
-			assert.match(await popup.report(), /No scripts found/);
-			assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
-			// A fresh extension document must restore only the display preferences.
-			const url = await popup.evaluate<string>("location.href");
-			const fresh = await context.newPage();
-			await fresh.goto(url);
-			await fresh.getByRole("button", { name: "Settings" }).press("Enter");
-			assert.ok(await fresh.getByLabel("Compact rows").isChecked());
-			assert.ok(await fresh.getByLabel("Reduce motion").isChecked());
-			assert.deepEqual(await fresh.evaluate(() => Object.keys(localStorage).sort()), [
-				"compact",
-				"reduceMotion",
-			]);
-			await fresh.close();
-			await page.bringToFront();
-			const retry = await open();
-			await retry.report();
-			interrupt = true;
-			const dialog = page.waitForEvent("dialog", { timeout: 5000 });
-			await retry.evaluate('document.getElementById("deep").click()', true);
-			const alert = await dialog;
-			assert.equal(alert.message(), "Location unavailable");
-			interrupt = false;
-			await alert.dismiss();
-			await page.waitForLoadState();
-			const recovered = await open();
-			const ordinary = await recovered.report();
-			assert.match(ordinary, /Reload scan interrupted/);
-			assert.match(ordinary, /SvelteKit/);
-			assert.doesNotMatch(ordinary, /Document response headers checked|Netlify/);
-			await recovered.evaluate('document.getElementById("again").click()');
-			assert.doesNotMatch(await recovered.report(), /Reload scan interrupted/);
-			await recovered.evaluate('document.getElementById("deep").click()', true);
-			assert.match(await recovered.report(), /Document response headers checked/);
-			assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
-			console.log(name + " toolbar passed");
-		} finally {
-			await context.close();
-		}
+		);
+		await page.evaluate(() => {
+			document.head.replaceChildren();
+			document.body.replaceChildren();
+		});
+		await popup.evaluate('document.getElementById("again").click()');
+		assert.match(await popup.report(), /No scripts found/);
+		assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
+		// A fresh extension document must restore only the display preferences.
+		const url = await popup.evaluate<string>("location.href");
+		const fresh = await context.newPage();
+		await fresh.goto(url);
+		await fresh.getByRole("button", { name: "Settings" }).press("Enter");
+		assert.ok(await fresh.getByLabel("Compact rows").isChecked());
+		assert.ok(await fresh.getByLabel("Reduce motion").isChecked());
+		assert.deepEqual(await fresh.evaluate(() => Object.keys(localStorage).sort()), [
+			"compact",
+			"reduceMotion",
+		]);
+		await fresh.close();
+		await page.bringToFront();
+		const retry = await open();
+		await retry.report();
+		interrupt = true;
+		const dialog = page.waitForEvent("dialog", { timeout: 5000 });
+		await retry.evaluate('document.getElementById("deep").click()', true);
+		const alert = await dialog;
+		assert.equal(alert.message(), "Location unavailable");
+		interrupt = false;
+		await alert.dismiss();
+		await page.waitForLoadState();
+		const recovered = await open();
+		const ordinary = await recovered.report();
+		assert.match(ordinary, /Reload scan interrupted/);
+		assert.match(ordinary, /SvelteKit/);
+		assert.doesNotMatch(ordinary, /Document response headers checked|Netlify/);
+		await recovered.evaluate('document.getElementById("again").click()');
+		assert.doesNotMatch(await recovered.report(), /Reload scan interrupted/);
+		await recovered.evaluate('document.getElementById("deep").click()', true);
+		assert.match(await recovered.report(), /Document response headers checked/);
+		assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
+		console.log(name + " toolbar passed");
+	} finally {
+		await context.close();
 	}
 } finally {
 	server.close();

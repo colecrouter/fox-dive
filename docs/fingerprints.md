@@ -109,9 +109,9 @@ The current RxJS configuration uses exact build variants.
 
 Each export is exercised in a separate bundle for collision checks. Adding `"from"` or `"Observable"` tests more usage patterns. The trainer extracts candidate functions from broader package builds, so the export list does not limit detection to those APIs.
 
-- For the independent compact index, `compact.json` names the record. Keep ordered attributed functions in `compact-base.js`, `compact-expanded.js` or `compact-both.js` according to the existing tier. Omit empty files. [Solid](../catalog/technologies/s/solid/javascript/) also supplies the separate ordered `signals.js`. Each function is compiled exactly as supplied. These historical seeds have their own receipt checks and do not participate in full-index ownership selection.
+- [Solid](../catalog/technologies/s/solid/javascript/) supplies the separate ordered `signals.js`. Each function is compiled exactly as supplied. These historical seeds have their own receipt checks and do not participate in full-index ownership selection.
 - [Snapshot settings](../tools/fingerprints/snapshot.json) retain the original binary ordering and list shared background examples. New entries are discovered by filename and appended automatically. The order arrays exist only for byte compatibility.
-- The [review file](../tools/fingerprints/review.json) records the SHA-256 digests of the ungrouped catalogue, compact index, signals and input provenance. The [runtime package](../packages/fingerprints/) contains only the reader and its manifest. The full production and development builds compile grouped records offline from reviewed keys and observations. Their inventory covers direct reference inputs. It does not guarantee licensing or attribute every individual fingerprint to an exact release.
+- The [review file](../tools/fingerprints/review.json) records the SHA-256 digests of the ungrouped catalogue, signals and input provenance. The [runtime package](../packages/fingerprints/) contains only the reader and its manifest. The full production and development builds compile grouped records offline from reviewed keys and observations. Their inventory covers direct reference inputs. It does not guarantee licensing or attribute every individual fingerprint to an exact release.
 
 ## Inspect and reproduce
 
@@ -174,7 +174,7 @@ For a distribution with embedded dependencies, `include` can also list exact qua
 
 Use `aliases` only for reviewed module moves between releases. A mapping from a previous module path to its current path unifies matching function names before include and exclude filters. See the Redux file above. Unknown paths, unused exclusions, empty reasons and chained aliases fail validation. Excluding a function retains the original observation for future collision review. This does not automatically exclude other functions that call or inline it.
 
-The compiler checks the complete ownership index, including experimental references, background packages, sibling distributions and tree-shaken export controls. It rejects missing observations or ownership conflicts. All full records use grouped votes. Unresolved keys stay in the research inventory. Compact records and the separate signals index keep their original formats.
+The compiler checks the complete ownership index, including experimental references, background packages, sibling distributions and tree-shaken export controls. It rejects missing observations or ownership conflicts. All full records use grouped votes. Unresolved keys stay in the research inventory. The separate signals index retains its original format.
 
 The [attribution audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/audit.md) led to three optional selection fields. Each requires reviewed source names and fails if unused. None overrides ownership or admits an arbitrary key.
 
@@ -215,7 +215,7 @@ vp run fingerprints diff dist/candidate
 vp run fingerprints sources rxjs
 ```
 
-`train` writes one candidate text file per technology and four packed outputs. The compact and signals assets are repacked from reviewed seeds. Their historical selection has no independent training recipe here. Older package versions in the inventory were evaluation inputs and play no role in training. The historical input labels `hundred/current` and `catalog/inputs` correspond to the current and inputs lockfiles under [training](../tools/fingerprints/training/).
+`train` writes one candidate text file per technology and three packed outputs. Solid signals are repacked from reviewed seeds. Their historical selection has no independent training recipe here. Older package versions in the inventory were evaluation inputs and play no role in training. The historical input labels `hundred/current` and `catalog/inputs` correspond to the current and inputs lockfiles under [training](../tools/fingerprints/training/).
 
 Each reference is bundled with esbuild in two configurations. SWC minifies the unminified build as a third example. Acorn supplies source positions for mapping function ownership through both stages. The extractor walks function bodies in postorder, recording node types, operators, literal values and noncomputed member names. It retains bodies with at least 24 tokens and takes the first 12 bytes of SHA-256 over serialized tokens. The WASM extractor computes keys for background and training controls. A candidate must have a unique owner, survive background subtraction and agree with the package membership of every training bundle in which it appears. Sibling and runtime pools can attribute shared code more broadly.
 

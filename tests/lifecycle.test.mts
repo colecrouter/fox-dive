@@ -23,35 +23,26 @@ test("application bundles and CLI use the production catalog", () => {
 		}),
 	);
 	assert.equal(result.version, version);
-	for (const file of [
-		"extension/worker.js",
-		"extension-compact/worker.js",
-		"playground/index.html",
-	])
+	for (const file of ["extension/worker.js", "playground/index.html"])
 		assert(read("dist/" + file, "utf8").includes(version), file);
 });
 
-test("production indexes include exactly the supported reference groups", () => {
-	for (const [db, extension] of [
-		["catalog", "extension"],
-		["compact", "extension-compact"],
-	]) {
-		const bytes = read("dist/assets/" + db + ".bin");
-		assert.deepEqual(read("dist/" + extension + "/db.bin"), bytes);
-		const labels = [];
-		for (let offset = 0; offset < bytes.length;) {
-			const end = bytes.indexOf(0, offset);
-			assert(end > offset);
-			labels.push(bytes.toString("utf8", offset, end));
-			offset = end + 1;
-			for (let i = 0; i < 3; i++) {
-				const header = bytes.readUInt32LE(offset);
-				offset += 4 + (12 + (header >>> 30)) * (header & 0x3fffffff);
-			}
+test("production index includes exactly the supported reference groups", () => {
+	const bytes = read("dist/assets/catalog.bin");
+	assert.deepEqual(read("dist/extension/db.bin"), bytes);
+	const labels = [];
+	for (let offset = 0; offset < bytes.length;) {
+		const end = bytes.indexOf(0, offset);
+		assert(end > offset);
+		labels.push(bytes.toString("utf8", offset, end));
+		offset = end + 1;
+		for (let i = 0; i < 3; i++) {
+			const header = bytes.readUInt32LE(offset);
+			offset += 4 + (12 + (header >>> 30)) * (header & 0x3fffffff);
 		}
-		const wanted = definitions
-			.filter((d) => entries.find((e) => e.id === d.id)?.status === "supported")
-			.flatMap((d) => (db === "catalog" ? names(d) : d.compact ? [d.compact.name] : []));
-		assert.deepEqual(labels.sort(), wanted.sort());
 	}
+	const wanted = definitions
+		.filter((d) => entries.find((e) => e.id === d.id)?.status === "supported")
+		.flatMap(names);
+	assert.deepEqual(labels.sort(), wanted.sort());
 });
