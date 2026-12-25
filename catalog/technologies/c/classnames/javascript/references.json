@@ -2,5 +2,6 @@
   "package": "classnames",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

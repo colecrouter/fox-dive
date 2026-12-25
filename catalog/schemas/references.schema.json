@@ -99,6 +99,10 @@
 				"type": "string",
 				"pattern": "^(@[a-zA-Z0-9._-]+/)?[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*$"
 			}
+		},
+		"sourceVariants": {
+			"enum": ["exact"],
+			"description": "Use exact when references.js already supplies the observed build variants. Each function must match a locked observation on its own. Omit to also try esbuild and SWC transforms for each pasted function."
 		}
 	}
 }

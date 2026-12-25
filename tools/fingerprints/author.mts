@@ -21,8 +21,33 @@ function method(value: Expression) {
 		return { name: prop.key.name, fn: prop.value };
 }
 
+// A constructor using super() or a body referencing private fields cannot
+// stand alone. Accept only bare private declarations and one function.
+function wrapped(value: Expression) {
+	if (
+		value.type !== "ClassExpression" ||
+		value.id ||
+		(value.superClass &&
+			!(value.superClass.type === "Identifier" && value.superClass.name === "Object"))
+	)
+		return;
+	const members = value.body.body.filter(
+		(m) => !(m.type === "PropertyDefinition" && m.key.type === "PrivateIdentifier" && !m.value),
+	);
+	if (members.length !== 1) return;
+	const [m] = members;
+	if (m.type === "MethodDefinition" && m.kind === "constructor")
+		return { name: "constructor", fn: m.value };
+	if (m.type !== "StaticBlock" || m.body.length !== 1 || m.body[0].type !== "ExpressionStatement")
+		return;
+	const inner = m.body[0].expression;
+	if (inner.type === "FunctionExpression" || inner.type === "ArrowFunctionExpression")
+		return { name: "<anonymous>", fn: inner };
+	return method(inner);
+}
+
 // Parse the file as data. Never import, evaluate or resolve imports from contributed JS.
-export function references(text: string): Reference[] {
+export function references(text: string, exact = false): Reference[] {
 	const comments: Comment[] = [];
 	const tree = parse(text, {
 		ecmaVersion: "latest",
@@ -83,7 +108,13 @@ export function references(text: string): Reference[] {
 			name = decl.id.name;
 			fn = decl.init;
 		} else if (statement.type === "ExpressionStatement") fn = statement.expression;
-		const member = fn.type === "ObjectExpression" ? method(fn) : undefined;
+		const member =
+			fn.type === "ObjectExpression"
+				? method(fn)
+				: fn.type === "ClassExpression"
+					? wrapped(fn)
+					: undefined;
+		assert(exact || fn.type !== "ClassExpression", "Class context requires exact variants");
 		assert(
 			member ||
 				fn.type === "FunctionDeclaration" ||
@@ -106,6 +137,23 @@ export function references(text: string): Reference[] {
 		"Attribution without a function",
 	);
 	return result;
+}
+
+// Extract the authored outer function only. Parsing the wrapper preserves
+// private fields. Checking against WASM prevents extractor-only approvals.
+export function exactKey(code: string, hashes: (js: string) => string[]) {
+	const source = "(" + code + ");";
+	const tree = parse(source, { ecmaVersion: "latest", sourceType: "module" });
+	const statement = tree.body[0];
+	assert(statement.type === "ExpressionStatement");
+	const value = statement.expression;
+	const fn = wrapped(value)?.fn ?? method(value)?.fn ?? value;
+	let key: string | undefined;
+	extractTree(tree, (node, k) => {
+		if (node === fn) key = k;
+	});
+	assert(key && hashes(source).includes(key), "No runtime fingerprint for outer function");
+	return key;
 }
 
 // Keep an expression live during isolated minification. Nested keys are informative

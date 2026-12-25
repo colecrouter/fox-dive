@@ -2,5 +2,6 @@
   "package": "rxjs",
   "exports": [
     "of"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

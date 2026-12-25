@@ -7,5 +7,6 @@
     "motion-dom",
     "motion-utils",
     "framer-motion"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

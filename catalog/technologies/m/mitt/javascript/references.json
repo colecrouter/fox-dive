@@ -2,5 +2,6 @@
   "package": "mitt",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

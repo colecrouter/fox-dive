@@ -1,16 +1,3 @@
 {
-  "name": "Angular",
-  "both": [],
-  "base": [
-    "04caace058ba386b47204c66",
-    "06f661a9a1f54c3851056679",
-    "096d032a4df1ce5b5ba9a194",
-    "099ce46c7ec883f139c7c210",
-    "27fbaa1c5bb49a5f69e5b639",
-    "4f69d89fd6e6f31b85238213",
-    "66cf4b5e1853c09ddb4624e8",
-    "8a8bb0e84c7e29cf4412af47",
-    "97262653cf8960c574817ef8"
-  ],
-  "expanded": []
+  "name": "Angular"
 }

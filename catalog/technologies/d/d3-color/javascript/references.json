@@ -2,5 +2,6 @@
   "package": "d3-color",
   "exports": [
     "rgb"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

@@ -2,5 +2,6 @@
   "package": "react-router",
   "exports": [
     "createBrowserRouter"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

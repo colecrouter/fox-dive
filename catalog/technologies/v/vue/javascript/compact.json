@@ -1,13 +1,3 @@
 {
-  "name": "Vue",
-  "both": [],
-  "base": [
-    "2bc5e00d3f8a9ebf841b27e6",
-    "2d4d03962ffdfa922035b738",
-    "68e453c154959d6d14918faf",
-    "a35a2469221582356015807d",
-    "b85ee5b463ca24d9b86adbb6",
-    "bfedfd17564246556a19fb34"
-  ],
-  "expanded": []
+  "name": "Vue"
 }

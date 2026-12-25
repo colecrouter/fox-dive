@@ -2,5 +2,6 @@
   "package": "canvas-confetti",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

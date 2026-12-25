@@ -9,5 +9,6 @@
     "lodash.isequal"
   ],
   "family": "Lodash",
-  "familyOnly": true
+  "familyOnly": true,
+  "sourceVariants": "exact"
 }

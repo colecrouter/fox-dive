@@ -302,3 +302,54 @@ test("scoring separates repeated votes, module diversity, attribution and overla
 	const result = scoringPolicies(groups);
 	assert(result.three && result.diverse && result.named && result.discount);
 });
+
+import { exactKey } from "./author.mts";
+import { exactInspector } from "./exact.mts";
+import { definitions } from "./source.mts";
+import { research as loadResearch } from "./grouped.mts";
+
+test("exact references accept isolated class contexts and attribute only the outer function", () => {
+	const header = `/**
+ * @package example
+ * @version 1.0.0
+ * @source https://example.org/file.js
+ * @license MIT
+ */`;
+	const body = "this.value = x.one + x.two + x.three + x.four + x.five + x.six + x.seven + x.eight";
+	for (const code of [
+		"(class extends Object {constructor(x){super();" + body + "}});",
+		"(class {#key; static {({method(x){this.#key=x;" + body + "}});}});",
+	]) {
+		const [ref] = references(header + code, true);
+		assert(hashes(code).includes(exactKey(ref.code, hashes)));
+		assert.throws(() => references(header + code), /exact variants/);
+	}
+	for (const code of [
+		"(class { static {run()} });",
+		"(class { constructor(){} other(){} });",
+		"(class { #key=run(); constructor(){} });",
+	])
+		assert.throws(() => references(header + code, true), /Only function/);
+	const child = "function(x){" + body + "}";
+	const outer = "function(){return " + child + "}";
+	assert.notEqual(exactKey(outer, hashes), exactKey(child, hashes));
+	assert.throws(() => exactKey(outer, () => [exactKey(child, hashes)]), /outer function/);
+});
+
+test("exact sources retain observed vote order and reject duplicate keys or stale versions", async () => {
+	const d = definitions.find((d) => d.id === "mitt")!;
+	const inspect = exactInspector(d, loadResearch(), hashes);
+	const text = readFileSync(d.dir + "/references.js", "utf8");
+	const report = await inspect(text);
+	assert.deepEqual(report.errors, []);
+	assert.equal(report.keys.size, 2);
+	const [first, second] = references(text, true);
+	const header = text.slice(0, text.indexOf("/** @line"));
+	const reversed = header + "(" + second.code + ");(" + first.code + ");";
+	assert.deepEqual((await inspect(reversed)).groups, report.groups);
+	await assert.rejects(inspect(text + "(" + first.code + ");"), /Duplicate/);
+	await assert.rejects(
+		inspect(text.replace(/@version .*/, "@version 0.0.0")),
+		/Unobserved release/,
+	);
+});

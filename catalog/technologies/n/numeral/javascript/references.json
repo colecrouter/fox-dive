@@ -2,5 +2,6 @@
   "package": "numeral",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

@@ -2,5 +2,6 @@
   "package": "culori",
   "exports": [
     "converter"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

@@ -7,5 +7,6 @@
     "react",
     "react17"
   ],
-  "family": "React"
+  "family": "React",
+  "sourceVariants": "exact"
 }

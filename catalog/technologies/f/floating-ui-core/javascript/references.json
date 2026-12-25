@@ -2,5 +2,6 @@
   "package": "@floating-ui/core",
   "exports": [
     "computePosition"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

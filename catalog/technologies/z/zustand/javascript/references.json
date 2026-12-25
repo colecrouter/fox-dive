@@ -8,5 +8,6 @@
     "zustand/middleware",
     "zustand/vanilla",
     "zustand/react"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

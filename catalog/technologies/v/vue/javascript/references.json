@@ -8,5 +8,6 @@
     "@vue/runtime-core",
     "@vue/compiler-core",
     "@vue/compiler-dom"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

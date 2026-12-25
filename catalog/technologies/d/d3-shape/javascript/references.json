@@ -2,5 +2,6 @@
   "package": "d3-shape",
   "exports": [
     "line"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

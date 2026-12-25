@@ -2,5 +2,6 @@
   "package": "@preact/signals",
   "exports": [
     "signal"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

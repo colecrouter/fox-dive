@@ -8,5 +8,6 @@
     "react-dom/client",
     "reactdom17"
   ],
-  "family": "React"
+  "family": "React",
+  "sourceVariants": "exact"
 }

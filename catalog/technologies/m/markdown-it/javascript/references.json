@@ -2,5 +2,6 @@
   "package": "markdown-it",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

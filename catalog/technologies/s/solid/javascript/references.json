@@ -2,5 +2,6 @@
   "package": "solid-js",
   "exports": [
     "createMemo"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

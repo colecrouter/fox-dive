@@ -2,5 +2,6 @@
   "package": "jotai",
   "exports": [
     "atom"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

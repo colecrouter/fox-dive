@@ -111,10 +111,6 @@
 			"url": "./catalog/schemas/selection.schema.json"
 		},
 		{
-			"fileMatch": ["/catalog/technologies/*/*/javascript/signals.json"],
-			"url": "./catalog/schemas/signals.schema.json"
-		},
-		{
 			"fileMatch": ["/catalog/technologies/*/*/technology.json"],
 			"url": "./catalog/schemas/technology.schema.json"
 		}

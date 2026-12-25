@@ -2,5 +2,6 @@
   "package": "prismjs",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

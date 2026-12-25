@@ -2,5 +2,6 @@
   "package": "decimal.js",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

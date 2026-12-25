@@ -6,5 +6,6 @@
   "siblings": [
     "core-js-pure"
   ],
-  "family": "core-js"
+  "family": "core-js",
+  "sourceVariants": "exact"
 }

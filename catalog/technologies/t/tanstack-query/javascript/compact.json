@@ -1,16 +1,3 @@
 {
-  "name": "Query",
-  "both": [],
-  "base": [
-    "0890e998bd51baef673f263b",
-    "14f156d90562b0d62b54eaf3",
-    "3ff10c864478680efabb19f6",
-    "6c5461f39ada454a8fbefa25",
-    "927145680a5208a6268af940",
-    "ac2f988893fa734a352a81ec",
-    "b766fd389be78914abc419e3",
-    "bcd7c76da6930c85c16951ee",
-    "f4054ac2fd5edcdc749bf818"
-  ],
-  "expanded": []
+  "name": "Query"
 }

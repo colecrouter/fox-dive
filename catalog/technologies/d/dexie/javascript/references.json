@@ -2,5 +2,6 @@
   "package": "dexie",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

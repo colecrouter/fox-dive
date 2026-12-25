@@ -2,5 +2,6 @@
   "package": "htm",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

@@ -2,5 +2,6 @@
   "package": "zod",
   "exports": [
     "object"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

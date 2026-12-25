@@ -2,5 +2,6 @@
   "package": "luxon",
   "exports": [
     "DateTime"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

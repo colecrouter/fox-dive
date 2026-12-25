@@ -34,7 +34,6 @@ export const catalogReader = Effect.gen(function* () {
 		"references",
 		"compact",
 		"selection",
-		"signals",
 		"browser",
 		"evaluation",
 		"research",

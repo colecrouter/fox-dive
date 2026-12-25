@@ -2,5 +2,6 @@
   "package": "highlight.js",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

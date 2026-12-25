@@ -2,5 +2,6 @@
   "package": "animejs",
   "exports": [
     "animate"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

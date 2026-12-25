@@ -2,5 +2,6 @@
   "package": "valibot",
   "exports": [
     "object"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

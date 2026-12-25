@@ -53,6 +53,19 @@ const digest = (b: Buffer | string) => createHash("sha256").update(b).digest("he
 let signals: string[] | undefined;
 const sources = snapshot.comparisonPackages.map(comparisonSource);
 
+// Historical compact tiers and Solid signals preserve their own ordering
+// and thresholds. They never add candidates to the full ownership census.
+async function seed(path: string) {
+	if (!existsSync("dist/assets/engine.wasm")) await import("../wasm.mts");
+	const { hashes } = await import("./hashes.mts");
+	const { references, exactKey } = await import("./author.mts");
+	const keys = references(readFileSync(path, "utf8"), true).map((ref) =>
+		exactKey(ref.code, hashes),
+	);
+	assert.equal(new Set(keys).size, keys.length, "Duplicate reference in " + path);
+	return keys;
+}
+
 // A package may own multiple records. Consume section names in recipe order
 // so a missing or renamed section cannot silently reassign the following keys.
 for (const d of definitions) {
@@ -64,6 +77,10 @@ for (const d of definitions) {
 	const expected = names(d);
 	let current;
 	const legacy = d.dir + "/fingerprints.txt";
+	assert(
+		!d.sourceVariants || (!existsSync(legacy) && existsSync(d.dir + "/references.js")),
+		d.id + " exact variants require source alone",
+	);
 	assert(
 		existsSync(legacy) || existsSync(d.dir + "/references.js"),
 		d.id + " missing reference inputs",
@@ -85,10 +102,21 @@ for (const d of definitions) {
 		}
 	}
 	assert(!expected.length, d.id + " incomplete fingerprint groups");
-	if (d.compact) compact.set(d.package, d.compact);
-	if (existsSync(d.dir + "/signals.json")) {
+	if (d.compact) {
+		assert.deepEqual(Object.keys(d.compact), ["name"], "Compact tiers require source");
+		for (const tier of ["both", "base", "expanded"] as const) {
+			const path = d.dir + "/compact-" + tier + ".js";
+			d.compact[tier] = existsSync(path) ? await seed(path) : [];
+		}
+		assert(
+			d.compact.both.length + d.compact.base.length + d.compact.expanded.length,
+			"Empty compact entry " + d.id,
+		);
+		compact.set(d.package, d.compact);
+	}
+	if (existsSync(d.dir + "/signals.js")) {
 		assert(!signals);
-		signals = json(d.dir + "/signals.json");
+		signals = await seed(d.dir + "/signals.js");
 		assert(signals?.every((h) => hash.test(h)));
 	}
 }
@@ -102,6 +130,12 @@ for (const file of globSync("catalog/technologies/*/*/javascript/references.js")
 const authored = definitions.filter(
 	(d) => Object.hasOwn(groups, d.package) && existsSync(pathFor(d)),
 );
+// Reuse only the reviewed base tables, never an unchecked generated file.
+// Verification and review always parse every function from source. Selection
+// and ownership are reapplied by plan() even for a warm production build.
+const stampFile = "dist/reference/exact.json";
+const packedFile = "dist/reference/catalog.bin";
+const stamps: Record<string, string> = {};
 const preview = action === "inspect" && options.length > 0;
 if (preview || authored.length) {
 	const { inspector, inspectFile } = await import("./inspect.mts");
@@ -109,6 +143,11 @@ if (preview || authored.length) {
 	if (!existsSync("dist/assets/engine.wasm")) await import("../wasm.mts");
 	const { hashes } = await import("./hashes.mts");
 	const inventory = research();
+	const { exactInspector } = await import("./exact.mts");
+	const reader = (d: (typeof definitions)[number]) =>
+		d.sourceVariants
+			? exactInspector(d, inventory, hashes)
+			: inspector(d, groups, inventory, hashes);
 	if (preview) {
 		const d = definitions.find((d) => d.id === arg || d.package === arg);
 		assert(d, "Unknown technology");
@@ -118,16 +157,50 @@ if (preview || authored.length) {
 			rest.length === 0 || (rest.length === 2 && rest[0] === "--file"),
 			"Use inspect ID [--file PATH] [--watch]",
 		);
-		await inspectFile(rest[1] ?? pathFor(d), inspector(d, groups, inventory, hashes), watch);
+		await inspectFile(rest[1] ?? pathFor(d), reader(d), watch);
 		if (!watch) process.exit(0);
 		// The file watcher keeps Node alive. Do not fall through to metadata inspection.
 		await new Promise<never>(() => {});
 	}
+	const reuse =
+		!["verify", "review"].includes(action) && existsSync(stampFile) && existsSync(packedFile);
+	const prior = reuse ? json(stampFile) : {};
+	const packed = reuse ? readFileSync(packedFile) : undefined;
+	const cached = packed && digest(packed) === json(receipt)["catalog.bin"] ? unpack(packed) : {};
+	const compiler = createHash("sha256");
+	for (const path of [
+		"dist/assets/engine.wasm",
+		"package-lock.json",
+		...globSync("tools/fingerprints/*.mts").sort(),
+		"tools/fingerprints/training/extract.mts",
+		"tools/fingerprints/observations/inputs.sha256",
+	])
+		compiler.update(readFileSync(path));
+	const version = compiler.digest("hex");
 	for (const d of authored) {
 		const path = pathFor(d);
-		const report = await inspector(d, groups, inventory, hashes)(readFileSync(path, "utf8"));
+		const text = readFileSync(path, "utf8");
+		if (d.sourceVariants) {
+			const stamp = digest(
+				JSON.stringify([
+					version,
+					d,
+					text,
+					digest(readFileSync("tools/fingerprints/observations/" + d.id + ".gz")),
+					checkLock(d),
+				]),
+			);
+			stamps[d.id] = stamp;
+			if (prior[d.id] === stamp && names(d).every((name) => cached[name])) {
+				for (const name of names(d))
+					groups[name] = Array.from(cached[name], (row: string) => row.slice("base:".length));
+				continue;
+			}
+		}
+		const report = await reader(d)(text);
 		assert(!report.errors.length, path + "\n" + report.errors.join("\n"));
-		groups[d.package].push(...report.additions);
+		if ("groups" in report) Object.assign(groups, report.groups);
+		else groups[d.package].push(...report.additions);
 	}
 }
 
@@ -284,6 +357,7 @@ switch (action) {
 		mkdirSync("dist/reference", { recursive: true });
 		for (const [name, bytes] of Object.entries(packed))
 			writeFileSync(resolve("dist/reference", name), bytes);
+		writeFileSync(stampFile, JSON.stringify(stamps));
 		console.log(
 			definitions.length,
 			"reference packages,",
@@ -398,7 +472,7 @@ switch (action) {
 				for (const tier of ["both", "base", "expanded"] as const)
 					if (d.compact[tier].includes(arg))
 						matches.push({ technology: d.id, group: d.compact.name, index: "compact", tier });
-			if (existsSync(d.dir + "/signals.json") && signals?.includes(arg))
+			if (existsSync(d.dir + "/signals.js") && signals?.includes(arg))
 				matches.push({ technology: d.id, index: "signals" });
 		}
 		for (const d of recipes) {

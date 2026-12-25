@@ -1,22 +1,3 @@
 {
-  "name": "Effect",
-  "both": [],
-  "base": [
-    "1423d567894189ecc3085010",
-    "40e9f035bce4f29798b06bcd",
-    "66bbb5e4216245a4ae3d4cb2",
-    "6971235948d248f689abb8ca",
-    "7cc1974bd12e14ac16240bbb",
-    "8882bf974bcf4ca5f27c3030",
-    "93619a1c16bfc64e0b5c81ed",
-    "aad2619829075ce4710a58ea",
-    "b722285309cb0549aec2d2dc",
-    "d7c329ab78ec7382aaa0a3d8",
-    "ed93a1f3ac8f77c8d120d7f8",
-    "f47555bef38fffd4f0f20a6e",
-    "f61c3cd691df96421d492094",
-    "f65a09418db2264c416530d5",
-    "f8bf4b00a18a7866192988a9"
-  ],
-  "expanded": []
+  "name": "Effect"
 }

@@ -13,5 +13,6 @@
     "stackframe",
     "raven-js",
     "@bugsnag/cuid"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

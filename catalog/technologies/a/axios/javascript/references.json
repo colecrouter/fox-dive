@@ -2,5 +2,6 @@
   "package": "axios",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

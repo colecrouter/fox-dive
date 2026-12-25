@@ -2,5 +2,6 @@
   "package": "chroma-js",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

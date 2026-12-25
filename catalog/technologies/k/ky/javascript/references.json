@@ -2,5 +2,6 @@
   "package": "ky",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

@@ -2,5 +2,6 @@
   "package": "fast-xml-parser",
   "exports": [
     "XMLParser"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

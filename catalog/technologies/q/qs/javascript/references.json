@@ -2,5 +2,6 @@
   "package": "qs",
   "exports": [
     "parse"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

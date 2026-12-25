@@ -2,5 +2,6 @@
   "package": "pinia",
   "exports": [
     "createPinia"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

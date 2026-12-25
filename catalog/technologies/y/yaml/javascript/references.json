@@ -2,5 +2,6 @@
   "package": "yaml",
   "exports": [
     "parse"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

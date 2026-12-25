@@ -2,5 +2,6 @@
   "package": "dayjs",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

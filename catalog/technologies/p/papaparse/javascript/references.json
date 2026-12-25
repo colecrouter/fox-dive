@@ -2,5 +2,6 @@
   "package": "papaparse",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

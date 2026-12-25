@@ -2,5 +2,6 @@
   "package": "jszip",
   "exports": [
     "default"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

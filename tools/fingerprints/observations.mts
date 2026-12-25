@@ -62,6 +62,7 @@ export function stamp(d: Recipe) {
 	// Preserve the original two-space serialization for existing receipts.
 	const recipe = JSON.parse(read(d.dir + "/references.json", "utf8"));
 	delete recipe.comparisons;
+	delete recipe.sourceVariants;
 	return digest(JSON.stringify(digest(JSON.stringify(recipe, null, 2) + "\n")));
 }
 

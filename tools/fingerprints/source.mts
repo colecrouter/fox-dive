@@ -11,6 +11,7 @@ export type Definition = {
 	ownerScopes?: string[];
 	ownerPackages?: string[];
 	comparisons?: string[];
+	sourceVariants?: "exact";
 	family?: string;
 	familyOnly?: boolean;
 	compact?: { name: string; both: string[]; base: string[]; expanded: string[] };

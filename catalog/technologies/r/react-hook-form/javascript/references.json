@@ -2,5 +2,6 @@
   "package": "react-hook-form",
   "exports": [
     "useForm"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

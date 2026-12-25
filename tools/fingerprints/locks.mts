@@ -62,3 +62,8 @@ export function checkLock(d: Recipe) {
 export function comparisonSource(alias: string) {
 	return source(2, alias);
 }
+
+/** Explicit runtime and owner packages can be transitive in the primary build. */
+export function currentVersion(name: string): string | undefined {
+	return trees[0]["node_modules/" + name]?.version;
+}

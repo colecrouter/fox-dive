@@ -2,5 +2,6 @@
   "package": "@reduxjs/toolkit",
   "exports": [
     "createSlice"
-  ]
+  ],
+  "sourceVariants": "exact"
 }

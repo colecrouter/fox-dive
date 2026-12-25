@@ -2,5 +2,6 @@
   "package": "uuid",
   "exports": [
     "v4"
-  ]
+  ],
+  "sourceVariants": "exact"
 }
