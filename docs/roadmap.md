@@ -50,6 +50,10 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 5. **8.5 — Store materials.** [Listing copy and artwork generator](store.md) prepared for the compact build. The [first-scan guide](../README.md#try-the-chromium-extension) covers installation, results and optional reloads.
 6. **8.6 — Release candidate.** [0.1.0 rehearsal](releases.md#010-rehearsal) covered clean Chromium installation, unpacked upgrades and ordinary, reload and follow-up scans for both archives. Signed store distribution remains untested.
 
+## 9 — Product maturity
+
+**9.1 — Distribution strategy (evaluated).** The [release comparison](research/distribution.md) recommends a single full index for the next version. Preserve the verified Solid 1.x matches before retiring compact and review three partial localForage matches. The submitted 0.1.0 compact build remains unchanged. Implementation and upgrade testing are pending.
+
 ## Research and deferred decisions
 
 - Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.
