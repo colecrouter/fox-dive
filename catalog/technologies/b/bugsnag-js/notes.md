@@ -10,7 +10,7 @@ Review the [browser notifier](https://github.com/bugsnag/bugsnag-js) distributed
 
 All 18 votes on Airbrake 2.1.9 reproduced with error-stack-parser 2.1.4 alone, including six from stackframe 1.3.4. The stacktrace-js 2.0.2 bundle added two groups, both present in stack-generator 2.0.10. Combining these controls accounted for all 20 groups. Neither disclosed application's retained input list contained a Bugsnag module.
 
-One [selection change](javascript/selection.json) removed those groups after ownership resolution. The full source history remains available. The runtime now ships 419 of the previous 512 keys in 147 of 167 groups. Three anonymous groups account for 43 removed keys. One groups 35 variants under the same name and could include unrelated code. Recheck anonymous mappings when updating the SDK. Raising the threshold would leave the underlying attribution error intact.
+An earlier selection change removed those groups after ownership resolution. The full source history remains available. The runtime now ships 419 of the previous 512 keys in 147 of 167 groups. Three anonymous groups account for 43 removed keys. One groups 35 variants under the same name and could include unrelated code. Recheck anonymous mappings when updating the SDK. Raising the threshold would leave the underlying attribution error intact.
 
 ### Fixed comparison
 
@@ -169,3 +169,16 @@ One promotion iteration removed nine runtime keys. At the same thresholds the fr
 Started at 17:39 UTC on 9b0114d. Development positives and false positives were 14/14 and 0/19. Compare readable, esbuild-minified and SWC builds of @bugsnag/safe-json-stringify, error-stack-parser, stack-generator, stackframe, raven-js, @bugsnag/cuid. Treat shared utility matches as review evidence only. See the [comparison trial](../../../../docs/research/comparison-trial.md) for distributions and controls.
 
 One iteration mapped @bugsnag/browser to @bugsnag/js. Both now yield Bugsnag at Probable confidence. The production comparison retained 397 keys in 138 groups and reproduced all 72 archived script predictions. Development retained 14/14 positives and 0/19 false positives. Five cases also reported jsDelivr. The legacy 3.2.1 miss remains a coverage gap.
+
+## Browser reference reduction
+
+Started 2026-12-25 at 20:44 UTC on 458fabe. Page baseline 14/14 positives and 0/19 false positives. Replay the disclosed [script trial](../../../../docs/research/shortlist-trial.md), the previous notifier cases and the comparison archive. Check the browser distribution, universal wrapper and React integration against shared core, Node, other monitoring tools and helper packages. Generic filter, reduce and validation functions also occur outside the browser notifier. Keep hosted resource rules unchanged.
+
+The old selection.json enumerated all 138 groups represented by the 397 attributed keys. With exact source variants, the [reference file](javascript/references.js) can select the functions directly. Keep scoped comparisons and the broader observation history for collision checks.
+
+1. Five groups held the development and disclosed trial results, but lost the minified browser 7.20.0 distribution on an additional release check. No selected keys survived that build.
+2. Keep the history state conversion, inline script ready-state handler and API URL builder as well. These give 7.20.0 three votes and bring the selection to 19 keys across eight groups. The readable and minified distributions for 5.2.0, 6.4.0, 7.20.0 and 8.1.2 now all match. This is a regression check after tuning.
+
+Two older builds depend on the console callback with its literal Bugsnag prefix. One uses the enclosing function as the second vote, so those two groups are correlated. The legacy 3.2.1 and 3.3.3 builds still have no matching keys. A Node SDK or shared core can indicate Bugsnag at product scope even when the narrower browser label is inappropriate.
+
+Both iterations retained all 33 page outcomes, including five secondary jsDelivr results. The final production pack retained 26/27 development script hits with 0/37 controls. It retained 7/8 disclosed positives and reduced control activations from 2/9 to 0/9 by dropping the shared core and Node matches. All 22 earlier notifier cases and 70 comparison scripts kept their previous browser presence decisions. These are fixed replays, not an independent estimate of accuracy.

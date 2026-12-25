@@ -123,6 +123,21 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
+test("GSAP core votes stay distinct and standalone ScrollTrigger contributes neither shared key", () => {
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		const gsap = (key: string) => find(key)?.find((hit) => hit.name === "gsap");
+		// Both standalone ScrollTrigger builds (3.14.2 and 3.15.1) contained this pair.
+		assert.equal(gsap("62585e4a5f7e02a5b864e454"), undefined);
+		assert.equal(gsap("9b743064cfecd0ce6d269363"), undefined);
+
+		const pause = gsap("a083d4f1140e309b8270fe4a");
+		const cancel = gsap("ca321e369589a30687d19ca1");
+		assert(pause && cancel);
+		assert.notEqual(pause.vote, cancel.vote);
+	}
+});
+
 test("Bugsnag retains notifier votes without claiming shared helpers", () => {
 	// Representative keys from stack utilities, serialization and Raven.js
 	// bundles. A shared helper must contribute nothing, even across chunks.
@@ -130,6 +145,8 @@ test("Bugsnag retains notifier votes without claiming shared helpers", () => {
 		const find = lookup(read(path));
 		const runtime = (key: string) => find(key)?.find((hit) => hit.name === "@bugsnag/js");
 		for (const key of [
+			"2b72a63fd7eeec833060cac1", // reduce in shared core and Node
+			"0c9c2e86a7d2d1a103e4bae0", // filter in Node
 			"8ffbefb1cda27afff504afa3", // StackFrame
 			"fe22fa174b83367ba62242c8", // ErrorStackParser
 			"77849672eda57fc33e6ffd96", // parseV8OrIE
@@ -144,11 +161,11 @@ test("Bugsnag retains notifier votes without claiming shared helpers", () => {
 		])
 			assert.equal(runtime(key), undefined, key);
 
-		// createBugsnagError and notify in the matching browser SDK bundle.
-		const create = runtime("0471cdcaece96d62710c7555");
-		const notify = runtime("d2ee45ef0fdabab1590ec30d");
-		assert(create && notify);
-		assert.notEqual(create.vote, notify.vote);
+		// Minified browser 7.20.0 lost all votes in the first reduction.
+		const history = runtime("183a2ee717c2d2ed5e743f39");
+		const api = runtime("32334f4ec359c96d5dcc073f");
+		assert(history && api);
+		assert.notEqual(history.vote, api.vote);
 	}
 });
 

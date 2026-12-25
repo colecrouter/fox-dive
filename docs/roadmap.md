@@ -39,7 +39,7 @@ The workspace tools, shared packages, extension, scan CLI and tests use strict T
 
 The [JSZip follow-up](../catalog/technologies/j/jszip/notes.md) restricts votes to reviewed functions and retains collision history. [Popup recovery](network-evidence.md) explains interrupted reloads on reopening and keeps retries explicit. The final catalogue pass covered [GitHub Pages](../catalog/technologies/g/github-pages/notes.md), [jsDelivr](../catalog/technologies/j/jsdelivr/notes.md), [core-js](../catalog/technologies/c/core-js/notes.md) and [Popper](../catalog/technologies/p/popper/notes.md). These are development checks. The original blind results remain unchanged.
 
-Further detector work belongs in the catalogue backlog. This includes reducing redundant GSAP and Bugsnag fingerprints, private Popper bundles, older core-js registries and compact fingerprint coverage. None blocks Phase 8.
+Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/technologies/g/gsap/notes.md) and [Bugsnag](../catalog/technologies/b/bugsnag-js/notes.md#browser-reference-reduction) reductions kept 30 of 966 production keys. Private Popper bundles, older core-js registries and compact fingerprint coverage remain open. None blocks Phase 8.
 
 ## 8 — Release preparation (local candidate verified)
 
