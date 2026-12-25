@@ -9,4 +9,8 @@ export type ScanResult = {
 	acquisition: number;
 	analysis: number;
 };
-export type WorkerReply = { stage: string } | { error: string } | ScanResult;
+export type WorkerReply =
+	| { preview: Finding[] }
+	| { stage: string }
+	| { error: string }
+	| ScanResult;

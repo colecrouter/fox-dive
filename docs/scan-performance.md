@@ -54,3 +54,20 @@ node tests/comparison/report.mts "$work/pages.json" "$work/headers.json"
 ```
 
 The runner rejects changed cache metadata or bytes. Investigate drift before collecting a new baseline. Never replace these results to accommodate a site update. The normal test suite validates the saved evidence without contacting deployments or enforcing machine-specific timing thresholds.
+
+## Phase 9.2 — First visible match
+
+The popup can show page findings while script acquisition or engine startup is still pending. A 300 ms delay in the worker keeps fast scans on the existing single-pass path. This is a presentation choice based on the earlier first-scan median, not a deadline for the whole scan. Discovery and worker launch happen before the timer starts. No preview appears if there are no visible page matches. Synchronous parsing alone cannot trigger the timer.
+
+The final pass evaluates all available scripts and page signals together. It replaces provisional findings, including confidence and attribution. During an ordinary rescan the popup labels the previous list and keeps matching disclosures open. It discards the list when discovery identifies another document, on explicit reload or on error. No results are written to storage. The [toolbar regression test](../tests/smoke.mts) holds a local TLS connection open, checks for SvelteKit from page markup, then drops the connection. It checks the skipped file, the later Redux Toolkit match from inline code, interruption recovery and removal of stale findings on rescan.
+
+### Controlled first-scan comparison
+
+On Linux with Chromium 161, compare the unified build at 3e7e621 with the new popup. Use a fresh profile each time, alternating which build goes first in each pair. On a loopback page with a SvelteKit generator meta tag, insert an inert script element via innerHTML pointing to a loopback HTTPS port. Accept each TCP connection and close it after 1,200 ms without completing TLS. Browser retries can extend this delay. Poll the popup every 10 ms for SvelteKit in the results region and for Rescan becoming enabled. Times are milliseconds from popup navigation, rounded per run. This measures DOM availability, not first paint or the time from clicking the browser toolbar.
+
+| Build | First visible match | Final report |
+| --- | --- | --- |
+| 3e7e621 | 2583, 2546, 2551, 2564 | 2583, 2546, 2551, 2564 |
+| Progressive | 439, 450, 439, 456 | 2535, 2545, 2540, 2552 |
+
+The median first match arrived about 2.1 seconds earlier on this deliberately stalled fixture. Both builds took about 2.55 seconds to finish. This small exercise cannot estimate the prevalence of slow requests or predict real-site speedups.

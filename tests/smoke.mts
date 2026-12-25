@@ -2,6 +2,7 @@ import type { Finding } from "../packages/engine/types.mts";
 import { discover } from "@fox-dive/browser/discover";
 import { plan, rules, technologies, layers, functions } from "@fox-dive/technologies/generated";
 import { toolbar } from "./toolbar.mts";
+import { createServer as createSocketServer, type Socket } from "node:net";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -236,13 +237,15 @@ const initialHeaders = {
 };
 let delivery: Record<string, string> = initialHeaders;
 let interrupt = false;
+const toolkit =
+	"function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}";
 const server = createServer((req, res) => {
 	res.setHeader("Content-Type", "text/html");
 	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
 	if (interrupt) res.write('<script>alert("Location unavailable")</script>');
 	res.end(
-		'<section data-bs-toggle="modal" class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}</script>',
+		`<section data-bs-toggle="modal" class="shopify-section"></section><meta name="generator" content="SvelteKit"><script>${toolkit}</script>`,
 	);
 });
 await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
@@ -431,6 +434,76 @@ try {
 		await popup.evaluate('document.getElementById("again").click()');
 		assert.match(await popup.report(), /No scripts found/);
 		assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
+		// Hold a local TLS handshake open. Inert markup lets only the extension
+		// request this script, and closing the socket simulates an unavailable CDN.
+		const sockets = new Set<Socket>();
+		const stalled = createSocketServer((socket) => {
+			sockets.add(socket);
+			socket.on("error", () => socket.destroy());
+			socket.on("close", () => sockets.delete(socket));
+		});
+		await new Promise<void>((ok) => stalled.listen(0, "127.0.0.1", ok));
+		try {
+			const endpoint = stalled.address();
+			assert(endpoint && typeof endpoint === "object");
+			await page.evaluate(
+				({ port, toolkit }) => {
+					document.body.innerHTML = `<meta name="generator" content="SvelteKit"><script>${toolkit}</script><script src="https://127.0.0.1:${port}/slow.js"></script>`;
+				},
+				{ port: endpoint.port, toolkit },
+			);
+			// Simulate a pending retry. A provisional report must not consume it.
+			await popup.evaluate(`(async () => {
+				const [tab] = await chrome.tabs.query({active:true, currentWindow:true});
+				localStorage.pendingReload = tab.id + "/" + (Date.now() + 120000);
+			})()`);
+			const start = performance.now();
+			await popup.evaluate('document.querySelector("#again").click()');
+			await popup.evaluate(`(async () => {
+				for (let i = 0; i < 100 && !document.querySelector("#results summary"); i++)
+					await new Promise(resolve => setTimeout(resolve, 30));
+			})()`);
+			assert.ok(sockets.size);
+			assert.ok(
+				await popup.evaluate(`(() => {
+				const row = document.querySelector("#results details");
+				if (!row) return false;
+				row.open = true;
+				return row.innerText.includes("SvelteKit") && document.querySelector("#again").disabled &&
+					document.querySelector("#status").innerText.includes("Early results") &&
+					!!localStorage.pendingReload && !document.body.innerText.includes("Redux Toolkit") &&
+					!document.querySelector("#coverage");
+			})()`),
+			);
+			console.log("Early page match after", Math.round(performance.now() - start), "ms");
+		} finally {
+			stalled.close();
+			for (const socket of sockets) socket.destroy();
+		}
+		const completed = await popup.report();
+		assert.match(completed, /1 skipped/);
+		assert.match(completed, /Redux Toolkit/);
+		assert.match(completed, /Reload scan interrupted/);
+		await page.evaluate(() =>
+			document.body.querySelectorAll("script").forEach((node) => node.remove()),
+		);
+		assert.ok(
+			await popup.evaluate(`(async () => {
+			document.querySelector("#again").click();
+			await Promise.resolve();
+			return document.querySelector("#status").innerText.includes("previous results") &&
+				document.querySelector("#results details").open && !document.querySelector("#coverage");
+		})()`),
+		);
+		const updated = await popup.report();
+		assert.match(updated, /SvelteKit/);
+		assert.doesNotMatch(updated, /skipped|Early results|Redux Toolkit|Reload scan interrupted/);
+		assert.ok(
+			await popup.evaluate(`(() => {
+			const row = document.querySelector("#results details");
+			return row.open && row.querySelectorAll("summary img,summary svg").length === 1;
+		})()`),
+		);
 		// A fresh extension document must restore only the display preferences.
 		const url = await popup.evaluate<string>("location.href");
 		const fresh = await context.newPage();

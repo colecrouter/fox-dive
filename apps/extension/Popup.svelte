@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from "svelte";
+	import { onMount, untrack } from "svelte";
 	import { technologyIcon } from "./icons.mts";
 	import { popupSections } from "./results.mts";
 	import { scan } from "./scan.mts";
@@ -11,6 +11,8 @@
 	let status = $state("Reading this tab…");
 	let busy = $state(true);
 	let report = $state.raw<Report>();
+	let preview = $state.raw<Row[]>([]);
+	const rows = $derived(report?.rows ?? preview);
 
 	let settings = $state(false);
 	let saveError = $state(false);
@@ -35,6 +37,7 @@
 	}
 
 	function icon(summary: HTMLElement, row: Row) {
+		// Keyed rows retain their icon and disclosure state as evidence changes.
 		summary.prepend(technologyIcon(row, icons[row.finding.id]));
 	}
 	const ms = (n: number) => Math.round(n) + " ms";
@@ -43,19 +46,26 @@
 
 	async function run(deep = false) {
 		busy = true;
-		report = undefined;
-		host = "Current tab";
+		if (deep || !report?.rows.length) report = undefined;
+		preview = [];
 		status = "Reading this tab…";
 		try {
-			report = await scan(
-				deep,
-				(value: string) => (host = value),
-				(value: string) => (status = value),
-			);
+			report = await scan(deep, {
+				host: (value) => (host = value),
+				status: (value) => (status = value),
+				document: (id) => {
+					if (!id || report?.documentId !== id) report = undefined;
+				},
+				preview: (value) => {
+					if (!report) preview = value;
+				},
+			});
 			status = report.title;
 		} catch (error) {
+			report = undefined;
 			status = error instanceof Error ? error.message : String(error);
 		} finally {
+			preview = [];
 			busy = false;
 		}
 	}
@@ -66,7 +76,7 @@
 
 {#snippet technology(row: Row, scripts: Report["scripts"])}
 	<details class="technology">
-		<summary {@attach (node) => icon(node, row)}>
+		<summary {@attach (node) => untrack(() => icon(node, row))}>
 			{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
 		</summary>
 		{#each row.finding.why as reason, i (i)}
@@ -124,7 +134,11 @@
 			data-busy={busy}
 			class={{ error: !busy && !report }}
 		>
-			{status}
+			{busy && report
+				? "Refreshing previous results…"
+				: preview.length
+					? "Early results · " + status
+					: status}
 		</h1>
 		<button
 			id="settings"
@@ -162,15 +176,15 @@
 			first. Ordinary scans skip header access.
 		</p>
 	</section>
-	{#if report}
+	{#if report || preview.length}
 		<section id="content" aria-label="Scan report">
-			{#if report.interrupted}
+			{#if !busy && report?.interrupted}
 				<p class="hint" role="status">
 					Reload scan interrupted. These results exclude response headers. Dismiss any page dialogs
 					before trying Reload &amp; scan again.
 				</p>
 			{/if}
-			{#if !report.rows.length}
+			{#if !busy && report && !rows.length}
 				<p class="hint">
 					{report.missed
 						? "Some scripts were unavailable. Open Scan details to see what was skipped."
@@ -178,7 +192,7 @@
 				</p>
 			{/if}
 			<div id="results" role="region" aria-label="Detected technologies">
-				{#each popupSections(report.rows) as section, index (section.id)}
+				{#each popupSections(rows) as section, index (section.id)}
 					<section
 						class="category"
 						aria-labelledby={"heading-" + section.id}
@@ -186,51 +200,53 @@
 					>
 						<h2 id={"heading-" + section.id}>{section.label}<span>{section.rows.length}</span></h2>
 						{#each section.rows as row (row.finding.id)}
-							{@render technology(row, report.scripts)}
+							{@render technology(row, report?.scripts ?? [])}
 						{/each}
 					</section>
 				{/each}
 			</div>
-			{#if report.observations.length}
-				<details id="implementation">
-					<summary id="implementationCount">
-						Implementation details ({report.observations.length})
-					</summary>
-					<div id="observations">
-						{#each report.observations as row (row.finding.id)}
-							{@render technology(row, report.scripts)}
+			{#if report && !busy}
+				{#if report.observations.length}
+					<details id="implementation">
+						<summary id="implementationCount">
+							Implementation details ({report.observations.length})
+						</summary>
+						<div id="observations">
+							{#each report.observations as row (row.finding.id)}
+								{@render technology(row, report?.scripts ?? [])}
+							{/each}
+						</div>
+					</details>
+				{/if}
+				<details id="coverage">
+					<summary>Scan details</summary>
+					<div id="metrics">
+						<div>Total<b>{ms(report.total)}</b></div>
+						<div>Acquisition<b>{ms(report.acquisition)}</b></div>
+						<div>Analysis<b>{ms(report.analysis)}</b></div>
+					</div>
+					<div id="note">
+						{report.missed ? report.missed + " skipped. " : ""}{report.rows.length ||
+						report.observations.length
+							? "Page and code matches don’t establish active use or an exact version."
+							: "No recognizable page or script evidence. Unreadable scripts may hide matches."}
+					</div>
+					<strong id="count">
+						{report.scanned} of {report.scripts.length + report.overflow} scripts analyzed · {bytes(
+							report.size,
+						)}
+					</strong>
+					<div id="files">
+						{#each report.scripts as script, i (i)}
+							<div class="file">
+								<span>#{i + 1} {script.label}</span>
+								<span class={{ error: !!script.error }}>{script.error || bytes(script.bytes)}</span>
+							</div>
 						{/each}
+						{#if report.overflow}<p>{report.overflow} beyond the 300-script limit.</p>{/if}
 					</div>
 				</details>
 			{/if}
-			<details id="coverage">
-				<summary>Scan details</summary>
-				<div id="metrics">
-					<div>Total<b>{ms(report.total)}</b></div>
-					<div>Acquisition<b>{ms(report.acquisition)}</b></div>
-					<div>Analysis<b>{ms(report.analysis)}</b></div>
-				</div>
-				<div id="note">
-					{report.missed ? report.missed + " skipped. " : ""}{report.rows.length ||
-					report.observations.length
-						? "Page and code matches don’t establish active use or an exact version."
-						: "No recognizable page or script evidence. Unreadable scripts may hide matches."}
-				</div>
-				<strong id="count">
-					{report.scanned} of {report.scripts.length + report.overflow} scripts analyzed · {bytes(
-						report.size,
-					)}
-				</strong>
-				<div id="files">
-					{#each report.scripts as script, i (i)}
-						<div class="file">
-							<span>#{i + 1} {script.label}</span>
-							<span class={{ error: !!script.error }}>{script.error || bytes(script.bytes)}</span>
-						</div>
-					{/each}
-					{#if report.overflow}<p>{report.overflow} beyond the 300-script limit.</p>{/if}
-				</div>
-			</details>
 		</section>
 	{:else if !busy}
 		<p class="hint">Use Rescan on a regular web page to try again without reloading.</p>

@@ -54,6 +54,8 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 
 **9.1 — Distribution strategy (complete).** The [release comparison](research/distribution.md) led to one full index for 0.2.0. [Solid 1.x compatibility](../catalog/technologies/s/solid/notes.md#solid-1x-compatibility) is restored in the full index. The [localForage review](../catalog/technologies/l/localforage/notes.md#core-attribution-phase-91) cleared all three partial imports. The [release rehearsal](releases.md#check-installation-and-updates) passed a clean install and an unpacked upgrade from the released 0.1.0 compact ZIP. A signed store upgrade remains untested.
 
+**9.2 — Scan experience (complete).** [Early page matches](scan-performance.md#phase-92--first-visible-match) appear during slow acquisition. Rescans label previous results and keep matching rows open. Interrupted reload hints survive incomplete recovery scans. The final report still evaluates the full evidence set.
+
 ## Research and deferred decisions
 
 - Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.

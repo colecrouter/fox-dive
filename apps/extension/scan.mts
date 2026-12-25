@@ -7,11 +7,13 @@ import { plan } from "@fox-dive/technologies";
 
 declare const chrome: typeof import("wxt/browser").browser;
 type Notify = (message: string) => void;
+type Preview = (rows: ReturnType<typeof popupRows>) => void;
+type Events = { host: Notify; status: Notify; document: Notify; preview: Preview };
 let worker: Worker | undefined;
 
 // The popup runs one scan at a time. Each request replaces the worker's
 // handlers. Keep the warm worker on success and discard it on timeout or error.
-function analyze(request: ScanRequest, status: Notify) {
+function analyze(request: ScanRequest, { status, preview }: Events) {
 	return new Promise<ScanResult>((resolve, reject) => {
 		worker ??= new Worker("worker.js", { type: "module" });
 		const timer = setTimeout(() => fail("Scan timed out."), 30000);
@@ -25,6 +27,10 @@ function analyze(request: ScanRequest, status: Notify) {
 
 		worker.onerror = () => fail("Local worker failed to start.");
 		worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+			if ("preview" in data) {
+				preview(popupRows(data.preview).filter(({ finding }) => finding.kind !== "implementation"));
+				return;
+			}
 			if ("stage" in data) {
 				status(data.stage + "…");
 				return;
@@ -79,7 +85,7 @@ function summarize(
 }
 
 /** Discovery time includes navigation only when the user requests a reload. */
-export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
+export async function scan(deep: boolean, events: Events) {
 	const start = performance.now();
 	const [tab] = await chrome.tabs.query({
 		active: true,
@@ -87,12 +93,13 @@ export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 	});
 	if (!tab?.id || !tab.url || !/^https?:/.test(tab.url))
 		throw Error("Open an HTTP or HTTPS page to scan.");
-	hostChanged(new URL(tab.url).host);
+	events.host(new URL(tab.url).host);
 
-	const interrupted = !deep && !tab.incognito && takeInterruption(tab.id);
 	const finish = deep && !tab.incognito ? beginReload(tab.id) : undefined;
 	try {
-		const report = await inspectTab({ id: tab.id, url: tab.url }, deep, hostChanged, status, start);
+		const report = await inspectTab({ id: tab.id, url: tab.url }, deep, events, start);
+		// Closing a slow recovery scan must not consume the one-time retry hint.
+		const interrupted = !deep && !tab.incognito && takeInterruption(tab.id);
 		return { ...report, interrupted };
 	} finally {
 		finish?.();
@@ -102,13 +109,12 @@ export async function scan(deep: boolean, hostChanged: Notify, status: Notify) {
 async function inspectTab(
 	tab: { id: number; url: string },
 	deep: boolean,
-	hostChanged: Notify,
-	status: Notify,
+	events: Events,
 	start: number,
 ) {
 	let headers;
 	if (deep) {
-		status("Reloading to check response headers…");
+		events.status("Reloading to check response headers…");
 		headers = await reloadSignals(tab, plan);
 	}
 
@@ -122,6 +128,8 @@ async function inspectTab(
 			throw Error("This page does not allow script inspection.");
 		});
 	const { host, scripts, overflow, page, coverage } = frame.result;
+	events.document(frame.documentId);
+	events.host(host);
 
 	// Avoid merging headers into a different URL if navigation raced discovery.
 	if (deep) {
@@ -143,15 +151,14 @@ async function inspectTab(
 	// The page world is untrusted. Accept only requested boolean signals.
 	for (const { key } of plan.runtime ?? []) if (probe?.result?.[key] === true) page[key] = true;
 
-	hostChanged(host);
-	status("Collecting " + scripts.length + " scripts…");
+	events.status("Collecting " + scripts.length + " scripts…");
 	const discovery = performance.now() - start;
-	const report = await analyze({ scripts, page }, status);
+	const report = await analyze({ scripts, page }, events);
 	const result = summarize(report, overflow, discovery, performance.now() - start);
 	if (result.missed) result.title += " · " + result.missed + " skipped";
 	if (deep) result.title += " · Document response headers checked";
 	if (coverage?.css?.unreadable || coverage?.css?.truncated)
 		result.title += " · Partial stylesheet coverage";
 	if (!probe?.result) result.title += " · Runtime checks unavailable";
-	return result;
+	return { ...result, documentId: frame.documentId };
 }

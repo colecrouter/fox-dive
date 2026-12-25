@@ -110,10 +110,16 @@ export async function analyze({ data }: MessageEvent<ScanRequest>) {
 		ready ??= Promise.all([load("engine.wasm"), load("db.bin"), load("signals.json")]).then(
 			([wasm, db, signals]) => engine(wasm, db, JSON.parse(new TextDecoder().decode(signals))),
 		);
+		// Skip the extra rule pass for fast scans. Never parse a partial script or
+		// merge provisional findings into the final evidence.
+		const preview = setTimeout(() => {
+			const findings = inspect(null, [], data.page);
+			if (findings.length) reply({ preview: findings });
+		}, 300);
 		const [scan, acquisition] = await Promise.all([
 			ready,
 			acquire(scripts).then(() => clock() - start),
-		]);
+		]).finally(() => clearTimeout(preview));
 
 		const acquired = clock();
 		reply({ stage: "Analyzing JavaScript" });

@@ -9,6 +9,10 @@ A Chromium Manifest V3 prototype for on-demand, local JavaScript and page techno
 3. On a regular HTTP or HTTPS tab, click **Fox Dive** in the Extensions menu. Keep the popup open during the scan.
 4. Expand a finding to see the evidence and contributing scripts. Expand **Scan details** to check timings, coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
 
+**Early results** show page matches while the worker waits for scripts or engine startup. These can change as code evidence arrives. The final report replaces the preview and includes skipped files and timings. Scans that finish acquisition and startup within 300 ms skip the preview.
+
+**Rescan** keeps the previous list labeled while checking the same document. Matching rows stay expanded. A reload clears the list immediately. Each scan collects evidence again, and only the final report includes scan details.
+
 Ordinary scans use activeTab and scripting. The extension declares webRequest at install time. Only **Reload & scan** listens for selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends the scan and discards the report.
 
 If a page dialog closes the popup during a reload, dismiss it and reopen Fox Dive. The new scan runs without response headers. A [short-lived retry hint](../../docs/network-evidence.md) uses the tab ID and expiry in local storage. Only another explicit click can reload the page again.
