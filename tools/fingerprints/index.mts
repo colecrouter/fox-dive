@@ -252,7 +252,7 @@ switch (action) {
 		const checksums = Object.fromEntries(
 			Object.entries(packed).map(([name, bytes]) => [name, digest(bytes)]),
 		);
-		if (action === "review") writeFileSync(receipt, JSON.stringify(checksums, null, 2) + "\n");
+		if (action === "review") writeFileSync(receipt, JSON.stringify(checksums, null, "\t") + "\n");
 		else
 			assert.deepEqual(
 				checksums,

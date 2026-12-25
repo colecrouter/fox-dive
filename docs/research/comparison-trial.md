@@ -100,3 +100,50 @@ The candidate removed eleven false positives across 46 controls. Four persisted.
 - First predictions SHA-256 `1f8235b086a3113ea3210444e662798ec8244c99878642b04dd1104b38d3e829`
 - Alternate build predictions SHA-256 `55049aca0396a276d26cf3e4f4998aa75b4f13d787fb70ac3a47f9af4a6da0ad`
 - Loader predictions SHA-256 `d399e07e9ea093a480577dab198a0d32c23c0c87142371b67d19675ef7e8b1e1`
+
+## Production promotion
+
+On 2026-12-25 the full catalogue incorporated the eleven validated removals. The original experiment kept gaps in numeric group IDs. Production packing renumbered groups. Comparing every record and tier against the pre-change bytes confirmed exactly eleven keys disappeared, no keys were added and every pair of surviving keys retained the same grouping. The rebuilt catalogue SHA-256 is `853063444c79f2bf94cc568a366db13d029d567e8356ea8a3c07e2a06b6ec7c2`.
+
+All 17,266 scoring rows reproduced the [prior simulation](scoring-audit.md), including 107/113 labeled positives and four activations in 138 controls. Compact, signals and provenance digests stayed unchanged. Existing observations still record the collisions.
+
+## PouchDB Browser
+
+The earlier 9.0.0 false positive reproduced byte for byte in the minified esbuild case. In a separate locked install, bundle a CommonJS import of pouchdb-browser with window.features retaining the export, browser platform, IIFE output and legal comments disabled. Compare readable output, esbuild minification and SWC minification of the readable bundle with compression, mangling and ECMAScript 2022. Include events 3.3.0 for the older browser builds. Verify esbuild input metadata contains no localForage modules. No package scripts or generated bundles were executed.
+
+Versions 6.4.3, 7.3.1, 8.0.1 and 9.0.0 all produced the same pattern.
+
+| localForage source group | Readable key prefix | esbuild | SWC |
+| --- | --- | --- | --- |
+| createBlob | 4fee87 | 3f6bcd | 3a27a8 |
+| _binStringToArrayBuffer | ec0499 | — | — |
+| _checkBlobSupportWithoutCaching completion callback | 03546b | a8cc2f | 31aea9 |
+
+These seven keys exhaust the three groups. Four individual removals or two whole groups suffice to get below threshold on these inputs. That leaves shared code eligible to combine with another unrelated vote. Prefer testing all seven removals. In a simulation all 12 PouchDB builds went from two or three votes to zero. The earlier 9.0.0 control also appears in the historical scoring replay, so do not count it twice. Across the 251 prior labeled judgments, detections remained at 107/113 positives and control activations dropped from four to three. The three remaining cases import localForage utilities directly. Primary and export detection counts stayed unchanged.
+
+The 12 builds are related development controls selected after disclosure. The independent trial below used separately selected scripts.
+
+## Independent PouchDB validation
+
+On 2026-12-25 an independent author selected 40 scripts without seeing the detector, candidate keys or predictions. Labels required the localForage core implementation. I froze the seven-key removal against the promoted production bytes, preserved other group IDs, and saved paired predictions before opening labels. All 40 file digests were distinct within the batch. An exact repeat of a previously disclosed Cordova driver control was negative in both runs and excluded from the totals. A rebuild reproduced the checksums and predictions byte for byte.
+
+| Fresh cases | Current | Seven removed |
+| --- | ---: | ---: |
+| Core implementations detected | 15/20 | 15/20 |
+| PouchDB controls triggered | 3/6 | 0/6 |
+| Other controls triggered | 0/13 | 0/13 |
+
+All seven keys occurred in both classes. PouchDB 5.4.5 readable, 7.3.1 esbuild and 9.0.0 SWC dropped from three, two and two votes to zero. Each distributed minified build went from one vote to zero. Thirteen positive scripts lost votes, but the weakest retained detection stayed at four. Secondary findings for uuid, Dexie and idb were unchanged.
+
+The five pre-existing coverage misses were localForage 0.4.3 original and SWC, 0.9.2 original minified and esbuild no-Promise, and 1.0.3 distributed minified no-Promise. Only the last produced a vote. Keep legacy-release coverage separate from the removal. These challenge cases are now disclosed, and related variants are correlated.
+
+The independent trial used a simulated index. The 12 earlier PouchDB development cases replayed separately at 12 activations before and zero after.
+
+- Frozen candidate SHA-256 `6a7fef3fdc373ca4aa6a363fd8ddfb19c887546be5eb7275195c9dae6e060e75`
+- Paired predictions SHA-256 `3e359b46b6bd6a650acf12adfd80259e99154b5cabe6e1a0358b51e6040575df`
+
+## PouchDB production replay
+
+On 2026-12-25 the rebuilt catalogue removed exactly the seven localForage keys above. All surviving keys retained their vote groupings after renumbering. Collision observations and the two-vote threshold stayed intact. The production catalogue SHA-256 is `a92dfcea1bb2c707ea821b320ede8df95dbd550dfea64bd33b2384adc6cd5ca4`.
+
+All 17,278 scoring rows matched the simulated vote counts, including zero votes on each of the 12 PouchDB development builds. The 251 prior judgments retained 107/113 positives and three activations in 138 controls, all direct imports of localForage helpers. Replaying all 40 independently prepared scripts reproduced the saved votes, confidence and secondary findings exactly. The previously disclosed duplicate remains excluded from the 39-case totals above.

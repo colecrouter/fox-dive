@@ -157,3 +157,9 @@ compact found 10/16, with 0/16 false positives in both. Compact still
 missed the six JS-only cases. This replay measures regression coverage
 after disclosure. Custom mirrors and rewritten paths still require a
 different signal or access to the script body.
+
+## Shared utilities, 2026-12-25
+
+Started at 16:54 UTC on 904baba. The frozen development set had 14/14 positives and 0/19 false positives. These cases exercise hosted scripts and network evidence. Use the separate [bundle validation](../../../../docs/research/comparison-trial.md#independent-validation-of-the-11-removals) for the browser SDK, wrapper and standalone controls. Keep the existing product mapping and threshold. Reject notifier attribution from serialization, stack parsing and CUID helpers because performance monitoring and standalone utilities also ship them.
+
+One promotion iteration removed nine runtime keys. At the same thresholds the frozen development results stayed at 14/14 and 0/19. The only secondary finding was jsDelivr on five cases. Replaying the independent challenge scripts retained 11/12 notifier positives and cleared all five previous false positives in 19 controls. The 3.2.1 miss remains a coverage gap. See the [promotion check](../../../../docs/research/comparison-trial.md#production-promotion).

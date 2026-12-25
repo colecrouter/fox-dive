@@ -1,6 +1,6 @@
 {
-	"catalog.bin": "41e89d3df2a3221d77532db4020db671024d498ffe0d26040e4e40e46b99d426",
+	"catalog.bin": "dbb25a336bc5ac78d14cbb276c2fe2f9a2e41bb7898266d00ef00bd0c30c22ad",
 	"compact.bin": "90761152b09121a69d6911f54751db5a79c01334be22f7e44109a060920f436c",
-	"provenance.json": "cdadabbe63eb389f2f47e9ccde566e08b2d1c747300d244a697719b79b2d1a26",
-	"signals.json": "f98a9cddd9f78c2de5f024dae488f93d0f634b85198608ba67d6f62aa85fdaff"
+	"signals.json": "f98a9cddd9f78c2de5f024dae488f93d0f634b85198608ba67d6f62aa85fdaff",
+	"provenance.json": "cdadabbe63eb389f2f47e9ccde566e08b2d1c747300d244a697719b79b2d1a26"
 }

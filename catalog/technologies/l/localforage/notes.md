@@ -42,3 +42,15 @@ Browser applications used esbuild 0.25.10 with either its own minifier or Terser
 | SHA256SUMS | `0c7b4f70273d7cec6a3a27b878a810f56e20779ada7dd192c5687146439abb92` |
 | Labels | `9f895289ddf83b83c97e7092e7590dc68e04171f6ead11beed3ddef9b2580668` |
 | Predictions | `1cd2bb82cf0da40b7a1854ae9929d7a7809b92b66ac21395ddcb221d3606585b` |
+
+## Shared loaders and PouchDB, 2026-12-25
+
+Started at 16:54 UTC on 904baba. The frozen development set had 4/4 positives and 0/5 false positives. Compare default, minified and no-Promise distributions with JSZip, lie and immediate. The [independent validation](../../../../docs/research/comparison-trial.md#independent-validation-of-the-11-removals) also exercised readable Bluebird builds. Reject the Browserify loader and resolver as packaging evidence shared by unrelated libraries. Investigate PouchDB separately because its two matches are blob handling functions.
+
+One promotion iteration removed two loader keys. Development stayed at 4/4 and 0/5. Secondary findings were JSZip, pako and idb on controls. The prior challenge held 15/15 positives and went from 10 to four activations in 27 controls. Three are partial localForage imports. The other is PouchDB Browser 9.0.0.
+
+The [PouchDB replay](../../../../docs/research/comparison-trial.md#pouchdb-browser) reproduced that false positive on all 12 builds. This is ambiguous attribution of shared blob handling code. Simulating removal of seven more keys cleared those controls with no observed positive losses. No page or runtime evidence was collected from the inert bundles.
+
+[Independent PouchDB validation](../../../../docs/research/comparison-trial.md#independent-pouchdb-validation) exercised all seven keys. The candidate retained 15/20 positives and reduced control hits from 3/19 to 0/19. Five older builds remained coverage misses.
+
+Promotion started at 17:32 UTC on 904baba with the first 11 removals applied. The frozen development set had 4/4 positives and 0/5 false positives. One iteration removed all seven keys across the three shared groups to prevent partial matches combining with unrelated votes. Development retained 4/4 positives and 0/5 false positives. Secondary findings remained JSZip, pako and idb on controls. The [production replay](../../../../docs/research/comparison-trial.md#pouchdb-production-replay) confirmed the simulated results.
