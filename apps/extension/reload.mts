@@ -6,7 +6,15 @@ declare const chrome: typeof import("wxt/browser").browser;
 
 // Popup lifetime only. Capture a single same-URL main-frame GET and wait for
 // the tab to finish loading before probing its new document.
-export function reloadSignals(tab: { id: number; url: string }, plan: Plan, api = chrome) {
+export async function reloadSignals(tab: { id: number; url: string }, plan: Plan, api = chrome) {
+	// Firefox needs a host grant for webRequest even when activeTab permits discovery.
+	// Fail before navigating. Chrome can observe the main frame with activeTab alone.
+	if (api.runtime && "getBrowserInfo" in api.runtime) {
+		const url = new URL(tab.url);
+		const origin = url.protocol + "//" + url.hostname + "/*";
+		if (!(await api.permissions.contains({ origins: [origin] })))
+			throw Error("Firefox needs site access to check headers. The tab was not reloaded.");
+	}
 	return new Promise<Record<string, boolean>>((resolve, reject) => {
 		const { webRequest, tabs } = api;
 		const filter: Browser.webRequest.RequestFilter = {
@@ -17,7 +25,8 @@ export function reloadSignals(tab: { id: number; url: string }, plan: Plan, api 
 		const expected = tab.url.split("#")[0];
 		let request: string | undefined,
 			signals: Record<string, boolean> | undefined,
-			loaded = false;
+			loaded = false,
+			earlyCompletion = false;
 
 		// Tab completion and response headers can arrive in either order.
 		const timeout = setTimeout(
@@ -55,11 +64,25 @@ export function reloadSignals(tab: { id: number; url: string }, plan: Plan, api 
 			)
 				return finish(Error("Document headers unavailable. Use Rescan for a normal scan."));
 			signals = responseSignals(plan, event.responseHeaders);
-			if (loaded) finish();
+			if (loaded) return finish();
+
+			// On Firefox a fast tab can finish loading before even onBeforeRequest
+			// arrives. Recheck only after validating the response for this request.
+			if (!earlyCompletion) return;
+			tabs.get(tab.id).then(
+				(current: Browser.tabs.Tab) => {
+					if (current.status === "complete") update(tab.id, { status: "complete" }, current);
+				},
+				() => finish(Error("Unable to read the reloaded tab.")),
+			);
 		}
 
 		function update(id: number, change: { status?: string }, current: Browser.tabs.Tab) {
-			if (id !== tab.id || request === undefined || change.status !== "complete") return;
+			if (id !== tab.id || change.status !== "complete") return;
+			if (request === undefined) {
+				earlyCompletion = true;
+				return;
+			}
 			if (current.url?.split("#")[0] !== expected)
 				return finish(Error("Navigation changed. Use Rescan on the new page."));
 			loaded = true;

@@ -127,6 +127,9 @@ async function inspectTab(
 		.catch(() => {
 			throw Error("This page does not allow script inspection.");
 		});
+	// Firefox may resolve an injection with a per-frame error instead of rejecting.
+	if (!frame?.result)
+		throw Error("Could not inspect this page. Try Rescan after it finishes loading.");
 	const { host, scripts, overflow, page, coverage } = frame.result;
 	events.document(frame.documentId);
 	events.host(host);
@@ -140,14 +143,16 @@ async function inspectTab(
 	}
 
 	// Bind the page-world probe to the document we inspected, even if the tab navigates.
-	const [probe] = await chrome.scripting
-		.executeScript({
-			target: { tabId: tab.id, documentIds: [frame.documentId] },
-			world: "MAIN",
-			func: runtime,
-			args: [plan.runtime ?? []],
-		})
-		.catch(() => []);
+	const [probe] = frame.documentId
+		? await chrome.scripting
+				.executeScript({
+					target: { tabId: tab.id, documentIds: [frame.documentId] },
+					world: "MAIN",
+					func: runtime,
+					args: [plan.runtime ?? []],
+				})
+				.catch(() => [])
+		: [];
 	// The page world is untrusted. Accept only requested boolean signals.
 	for (const { key } of plan.runtime ?? []) if (probe?.result?.[key] === true) page[key] = true;
 

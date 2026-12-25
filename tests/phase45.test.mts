@@ -120,6 +120,53 @@ test("reload matches one request, returns only booleans and detaches on success 
 		for (const e of [onBeforeRequest, onCompleted, onErrorOccurred, onUpdated])
 			assert.equal(e.listeners.size, 0);
 	}
+
+	// Firefox may deliver both tab updates before the first webRequest callback.
+	const granted = {
+		...api,
+		runtime: { getBrowserInfo() {} },
+		permissions: { contains: async () => true },
+		tabs: { ...api.tabs, get: async () => ({ ...tab, status: "complete" }) },
+	};
+	const early = reloadSignals(tab, plan, granted as unknown as Parameters<typeof reloadSignals>[2]);
+	await Promise.resolve();
+	onUpdated.emit(3, { status: "complete" }, tab);
+	onBeforeRequest.emit(nav);
+	onCompleted.emit({
+		...nav,
+		statusCode: 200,
+		responseHeaders: [{ name: "Server", value: "demo" }],
+	});
+	assert.deepEqual(await early, { item0: true });
+	for (const e of [onBeforeRequest, onCompleted, onErrorOccurred, onUpdated])
+		assert.equal(e.listeners.size, 0);
+});
+
+test("Firefox without host access declines before navigating", async () => {
+	let reloaded = false;
+	const api = {
+		runtime: { getBrowserInfo() {} },
+		permissions: {
+			contains: async (permissions: unknown) => {
+				assert.deepEqual(permissions, { origins: ["https://example.org/*"] });
+				return false;
+			},
+		},
+		tabs: {
+			reload: async () => {
+				reloaded = true;
+			},
+		},
+	};
+	await assert.rejects(
+		reloadSignals(
+			{ id: 3, url: "https://example.org:8888/page?private" },
+			make([{ responseHeader: { name: "server", equals: "demo" } }]),
+			api as unknown as Parameters<typeof reloadSignals>[2],
+		),
+		/not reloaded/,
+	);
+	assert.equal(reloaded, false);
 });
 
 test("form action checks enforce domain labels, method, path and email field", () => {

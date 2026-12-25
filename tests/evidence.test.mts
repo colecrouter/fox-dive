@@ -39,6 +39,15 @@ test("CSS signatures count distinct declarations across nested rules, not values
 	);
 });
 
+test("Extension stylesheet lists can expose indexed entries without an iterator", () => {
+	const result = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
+		const sheet = doc.styleSheets[0];
+		Object.defineProperty(doc, "styleSheets", { value: { 0: sheet, length: 1 } });
+		Object.defineProperty(doc, "adoptedStyleSheets", { value: { length: 0 } });
+	});
+	assert.equal(result.page.theme, true);
+});
+
 test("Unreadable sheets and truncated walks report incomplete coverage without suppressing other rules", () => {
 	const blocked = {
 		get cssRules() {

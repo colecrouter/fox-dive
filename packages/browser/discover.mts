@@ -291,12 +291,14 @@ export function discover(
 			}
 		}
 		for (const sheets of [document.styleSheets, document.adoptedStyleSheets ?? []]) {
-			for (const sheet of sheets) {
+			// Firefox can expose an array-like stylesheet list without an iterator
+			// in the extension world. Avoid copying the list before applying the budget.
+			for (let index = 0; index < sheets.length; index++) {
 				if (--budget < 0) {
 					css.truncated = true;
 					break;
 				}
-				walk(sheet, 0);
+				walk(sheets[index], 0);
 			}
 		}
 	}
