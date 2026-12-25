@@ -1,2 +1,0 @@
-[redux-thunk]
-e232bc23ac16e07ddd2c0da5

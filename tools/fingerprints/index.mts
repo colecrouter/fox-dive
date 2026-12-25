@@ -37,7 +37,8 @@ const sources = snapshot.comparisonPackages.map(comparisonSource);
 // so a missing or renamed section cannot silently reassign the following keys.
 for (const d of definitions) {
 	const meta = json(d.dir + "/../technology.json");
-	if ((action === "production" || action === "utility") && meta.status !== "supported") continue;
+	if (["production", "utility", "scoring"].includes(action) && meta.status !== "supported")
+		continue;
 	assert.equal(meta.package, d.package, d.id);
 	sources.push(...checkLock(d));
 	const expected = names(d);
@@ -221,6 +222,12 @@ function diff(a: Buffer, b: Buffer) {
 	}
 }
 switch (action) {
+	case "scoring": {
+		const inventory = research();
+		const { scoreCatalogue } = await import("./scoring.mts");
+		await scoreCatalogue(plan(groups, inventory), inventory, arg);
+		break;
+	}
 	case "utility": {
 		// Resolve every owner and rejection before simulating smaller runtime packs.
 		// The audit has no path to promote its subsets or update the receipt.
@@ -366,6 +373,6 @@ switch (action) {
 	}
 	default:
 		throw Error(
-			"Use utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+			"Use scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
 		);
 }

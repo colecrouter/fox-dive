@@ -172,6 +172,9 @@ test("reference blocks share attribution and never run pasted code", () => {
  */`;
 	const source = header + "\nfunction first() {}\n/** @line 23 */\nconst second = x => x;";
 	const refs = references(source);
+	const [member] = references(header + "\n({ update(data) { super.update(data) } });");
+	assert.equal(member.name, "update");
+	assert.throws(() => references(header + "\n({ one() {}, two() {} });"), /Only function/);
 	assert.deepEqual(
 		refs.map((r) => r.name),
 		["first", "second"],
@@ -225,13 +228,15 @@ test("authored variants require a matching release and unique upstream ownership
 		],
 	};
 	const inspect = inspector(d, { rxjs: [] }, inventory, hashes);
+	// Source order can change without reordering the reviewed pack.
+	rows.reverse();
 	const report = await inspect(header + body + "\n" + body.replace("example", "other"));
 	assert.deepEqual(report.errors, []);
 	const approved = await inspector(d, { rxjs: keys }, inventory, hashes)(header + body);
 	assert.deepEqual(approved.errors, []);
 	assert.deepEqual(approved.additions, []);
 	assert.match(approved.lines.join("\n"), /already approved/);
-	assert.deepEqual(report.additions, keys);
+	assert.deepEqual(report.additions, keys.toReversed());
 	assert.match(report.lines.join("\n"), /duplicate/);
 	assert.match(report.lines.at(-1)!, /across 1 source groups/);
 	assert((await inspect(header.replace(version, "0.0.0") + body)).errors.length);
@@ -245,4 +250,29 @@ test("authored variants require a matching release and unique upstream ownership
 	assert.match(conflict.lines.join("\n"), /shared with other/);
 	for (const k of keys) inventory.negative.add(k);
 	assert.match((await inspect(header + body)).lines.join("\n"), /background collision/);
+});
+
+import { policies as scoringPolicies } from "./scoring.mts";
+
+test("scoring separates repeated votes, module diversity, attribution and overlap", () => {
+	const groups = new Map([
+		["one#fn", 1],
+		["one#fn", 1],
+	]);
+	assert.equal(scoringPolicies(groups).current, false);
+	groups.set("one#<anonymous>", 2);
+	assert.deepEqual(scoringPolicies(groups), {
+		count: 2,
+		modules: 1,
+		current: true,
+		three: false,
+		four: false,
+		five: false,
+		diverse: false,
+		named: false,
+		discount: false,
+	});
+	groups.set("two#<anonymous>", 2);
+	const result = scoringPolicies(groups);
+	assert(result.three && result.diverse && result.named && result.discount);
 });

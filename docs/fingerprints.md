@@ -32,11 +32,13 @@ function activeRecords(records) {
 ```
 
 - One header applies to following functions until the next header. Start another block when the original file, release or license changes. Use the real package name even for an npm alias. The version identifies the reference release. It makes no claim about the version running on a site. The optional line is a human locator.
-- Paste a function declaration, a parenthesized function expression or a single variable initialized with a function or arrow. Use unique top-level names. The tool parses the file without executing it. Nested functions contribute no separate keys unless submitted separately.
+- Paste a function declaration, a parenthesized function expression or a single variable initialized with a function or arrow. For a method that uses `super`, keep it inside a single-method object expression as in [LitElement](../catalog/technologies/l/lit-element/javascript/references.js). Use unique top-level names. The tool parses the file without executing it. Nested functions contribute no separate keys unless submitted separately.
 - Save to compare original, esbuild and SWC forms. Each row shows the key when available, other catalogue matches, observed owners and the selection result. Watch mode also prints removed and added keys after edits. An identical normalized body can survive a rename. A changed key needs its own upstream observation.
 - If adapting a function, retain attribution and describe the change. Check the reported source group against the intended original. A match checks structural equivalence against recorded evidence. Reviewers still check the link, applicable terms, attribution and coverage. Never rewrite a shared helper solely to manufacture a unique key.
 - Each pasted function must have at least one eligible or already approved form at the stated release. All accepted forms must resolve to one source group. Unseen, weak, conflicting or excluded forms stay out. Multiple keys for the same group count once. Use `vp run fingerprints sources ID` to check the result.
 - Review the diff against the previous pack, refresh the receipt with `vp run fingerprints review` for changed assets and run `vp run verify`. The build repeats the checks from source. No manual variant labels, hash edits or generated packs are needed.
+
+Keep upstream notices in `REFERENCES-LICENSE.txt` next to the source. See [clsx](../catalog/technologies/c/clsx/javascript/references.js) for two attributed releases. The compiler follows training order when packing keys, so rearranging references does not change the reviewed bytes.
 
 This format adds primary package evidence to the full index. Existing `fingerprints.txt` groups can coexist during migration. Delete an empty scaffold once source is present. Preserve legacy keys until coverage and collision checks justify their removal. Family, runtime and compact records keep their existing workflows. New releases or new packages still need [locked inputs and observations](#starting-a-reference-entry).
 
@@ -160,3 +162,5 @@ Source maps can attribute inlined dependencies incorrectly. Similar implementati
 ## Framework ownership
 
 [Vue](../catalog/technologies/v/vue/javascript/references.json) uses ownerPackages for exact packages whose mapped code can count as Vue. This includes the renderer, runtime core and compilers. The shared and reactivity modules can ship independently. A broad ownerScopes rule would also claim those utilities. The [product audit](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/products/README.md) exercises both sides of that boundary. Product grouping runs after matching and does not affect training.
+
+For threshold, module diversity and overlap experiments, see the [scoring and attribution audit](research/scoring-audit.md).

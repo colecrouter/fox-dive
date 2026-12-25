@@ -7,6 +7,20 @@ import { extractTree } from "./training/extract.mts";
 type Origin = { package: string; version: string; source: string; license: string };
 export type Reference = { origin: Origin; name: string; line: number; code: string };
 
+// Keep a single method in its object literal so super retains a valid home object.
+function method(value: Expression) {
+	if (value.type !== "ObjectExpression" || value.properties.length !== 1) return;
+	const prop = value.properties[0];
+	if (
+		prop.type === "Property" &&
+		prop.method &&
+		!prop.computed &&
+		prop.key.type === "Identifier" &&
+		prop.value.type === "FunctionExpression"
+	)
+		return { name: prop.key.name, fn: prop.value };
+}
+
 // Parse the file as data. Never import, evaluate or resolve imports from contributed JS.
 export function references(text: string): Reference[] {
 	const comments: Comment[] = [];
@@ -69,15 +83,17 @@ export function references(text: string): Reference[] {
 			name = decl.id.name;
 			fn = decl.init;
 		} else if (statement.type === "ExpressionStatement") fn = statement.expression;
+		const member = fn.type === "ObjectExpression" ? method(fn) : undefined;
 		assert(
-			fn.type === "FunctionDeclaration" ||
+			member ||
+				fn.type === "FunctionDeclaration" ||
 				fn.type === "FunctionExpression" ||
 				fn.type === "ArrowFunctionExpression",
 			"Only function references are allowed at line " + line,
 		);
 		result.push({
 			origin,
-			name: name ?? fn.id?.name ?? "<anonymous>",
+			name: member?.name ?? name ?? ("id" in fn ? fn.id?.name : undefined) ?? "<anonymous>",
 			line,
 			code: text.slice(fn.start, fn.end),
 		});
@@ -113,7 +129,8 @@ export async function variants(code: string, hashes: (js: string) => string[]) {
 			"Unexpected transformation",
 		);
 		const value = expression.expression;
-		const fn = value.type === "AssignmentExpression" ? value.right : value;
+		const outer = value.type === "AssignmentExpression" ? value.right : value;
+		const fn = method(outer)?.fn ?? outer;
 		let key: string | undefined;
 		let nested = 0;
 		extractTree(tree, (node, hash) => {

@@ -19,9 +19,17 @@ export function inspector(d: Definition, groups: Groups, inventory: Inventory, h
 		}
 	// Resolve release provenance from the build input. A lock can also contain
 	// evaluation-only releases, which cannot corroborate a new fingerprint.
+	// Preserve the trainer's first-seen key order independently of source edits.
+	// It visits the main entry, aliases, then current subpaths, with minified
+	// output first for each. Observations store readable output first.
+	const roles = ["primary", "alternate", "current"];
+	const variantsByOrder = ["min", "readable", "swc"];
 	const observed = new Map<string, Set<string>>();
-	for (const b of data.builds) {
-		if (b.role !== "primary" && b.role !== "alternate") continue;
+	const builds = roles.flatMap((role) => data.builds.filter((b) => b.role === role));
+	const entries = [...new Set(builds.map((b) => b.dir + "/" + b.entry))];
+	const rank = (b: (typeof builds)[number]) =>
+		entries.indexOf(b.dir + "/" + b.entry) * 3 + variantsByOrder.indexOf(b.variant);
+	for (const b of builds.sort((a, b) => rank(a) - rank(b))) {
 		const alias = b.entry.match(/^(@[^/]+\/)?[^/]+/)![0];
 		const source = locked.find(
 			(s) => s.alias === alias && s.input !== "hundred/older" && s.input.endsWith("/" + b.dir),
@@ -104,7 +112,12 @@ export function inspector(d: Definition, groups: Groups, inventory: Inventory, h
 				new Set([...additions].map((k) => votes.get(k))).size +
 				" source groups",
 		);
-		return { lines, errors, keys, additions: [...additions] };
+		return {
+			lines,
+			errors,
+			keys,
+			additions: [...observed.keys()].filter((key) => additions.has(key)),
+		};
 	};
 }
 
