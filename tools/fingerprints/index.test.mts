@@ -353,3 +353,60 @@ test("exact sources retain observed vote order and reject duplicate keys or stal
 		/Unobserved release/,
 	);
 });
+
+import { shortlist } from "./shortlist.mts";
+test("shortlisting covers distinct functions, respects controls and preserves the full vote set", () => {
+	const votes = new Map([
+		["a", "same"],
+		["b", "same"],
+		["c", "other"],
+		["d", "control"],
+		["e", "comparison"],
+		["f", "spare"],
+	]);
+	const cases = [
+		{ pattern: "first", expected: true, keys: new Set(["a", "c", "d", "e", "f"]) },
+		{ pattern: "second", expected: true, keys: new Set(["b", "c", "d", "e"]) },
+		{ pattern: "control", expected: false, keys: new Set(["d"]) },
+	];
+	const report = shortlist(votes, cases, ["e"]);
+	assert.deepEqual(report.blocked, ["d", "e"]);
+	assert.deepEqual(report.steps[0].keys, ["c", "a", "b"]);
+	assert.equal(report.steps[0].groups, 2);
+	assert.deepEqual(
+		report.results.map((r) => r.retained[0]),
+		[2, 2, 0],
+	);
+	assert.equal(votes.size, 6);
+	assert.deepEqual(shortlist(new Map([...votes].reverse()), cases, ["e"]).steps, report.steps);
+});
+
+import { proposal } from "./shortlist.mts";
+import { digest } from "./hashes.mts";
+test("replay measures the saved selection without fitting held-out labels", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-replay-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const sample = (pattern: string, expected: boolean) => {
+		const file = join(dir, pattern + ".js");
+		const code = "function example(x){return x.a+x.b+x.c+x.d+x.e+x.f+x.g+x.h+" + pattern + "}";
+		writeFileSync(file, code);
+		return { file, record: "mitt", pattern, expected, sha256: digest(code) };
+	};
+	const a = sample("1", true),
+		b = sample("2", false),
+		c = sample("3", true);
+	const votes = new Map([a, c].map((s) => [hashes(readFileSync(s.file, "utf8"))[0], s.pattern]));
+	const manifest = join(dir, "input.json"),
+		saved = join(dir, "saved.json");
+	writeFileSync(manifest, JSON.stringify({ samples: [a, b] }));
+	const initial = proposal("mitt", votes, manifest);
+	writeFileSync(saved, JSON.stringify(initial));
+	assert.throws(() => proposal("mitt", votes, manifest, saved), /development sample/);
+	writeFileSync(manifest, JSON.stringify({ samples: [c] }));
+	const result = proposal("mitt", votes, manifest, saved);
+	assert.deepEqual(result.steps, initial.steps);
+	assert.equal(result.results[0].full, 1);
+	assert.deepEqual(result.results[0].retained, [0, 0, 0, 0]);
+	votes.clear();
+	assert.throws(() => proposal("mitt", votes, manifest, saved), /vote inventory/);
+});

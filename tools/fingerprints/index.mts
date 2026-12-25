@@ -315,6 +315,18 @@ function diff(a: Buffer, b: Buffer) {
 	}
 }
 switch (action) {
+	case "shortlist": {
+		const d = definitions.find((d) => d.id === arg);
+		assert(
+			d && (options.length === 1 || (options.length === 3 && options[1] === "--replay")),
+			"Use shortlist ID manifest.json [--replay saved.json]",
+		);
+		const { proposal } = await import("./shortlist.mts");
+		const votes = plan(groups).get(d.package)!.votes;
+		assert(votes.size, "No primary votes");
+		console.log(JSON.stringify(proposal(d.id, votes, options[0], options[2]), null, 2));
+		break;
+	}
 	case "scoring": {
 		const inventory = research();
 		const { scoreCatalogue } = await import("./scoring.mts");
@@ -493,6 +505,6 @@ switch (action) {
 	}
 	default:
 		throw Error(
-			"Use comparisons ID, scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+			"Use shortlist ID manifest, comparisons ID, scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
 		);
 }

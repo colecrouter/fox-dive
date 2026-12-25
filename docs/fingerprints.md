@@ -2,7 +2,49 @@
 
 A reference fingerprint records a normalized function body seen in a package build. At scan time the WASM parser produces the same kind of key for the supplied script. The lookup index associates keys with package, family and runtime names. A structural detector instead follows syntax or relationships in the scanned source. Both can contribute findings for one technology.
 
+Apply the [selection checklist](../CONTRIBUTING.md#4-review-reference-fingerprints-when-applicable) before adding fingerprints. Stop once the selected functions cover the intended cases and controls stay clear.
+
 Before pruning, [replay candidate removals](validation-priorities.md#repeat-the-audit) against fixed builds and controls. The optional audit measures how package detections change when a group or variant disappears.
+
+## Shortlist and replay
+
+Use this optional experiment when a primary package has more eligible fingerprints than needed. The command reads the current local selection, including draft source added to the entry. It writes JSON to stdout and leaves the catalogue, thresholds, review receipt and ownership observations alone. Family and runtime records need separate evaluation.
+
+1. Prepare two disjoint sets of inert JS files. Include several uses and plausible controls in development. Reserve different versions, build tools or entry points for independent review. A standalone helper and a sibling package make useful controls. Decide whether the claim is product or package presence before labelling.
+2. For each set, create a JSON manifest with a `samples` array in the scoring format below. Use the primary npm package as `record`, paths relative to the workspace root or absolute paths, and SHA-256 of the unmodified bytes. Keep third-party samples and reports outside Git.
+3. Freeze the initial report. Have an independent reviewer run the second command without changing that report. The replay rejects repeated development inputs and changes to the vote inventory. Check separately for earlier disclosures, equivalent builds and training duplicates.
+
+```json
+{
+	"samples": [
+		{
+			"record": "gsap",
+			"pattern": "timeline",
+			"expected": true,
+			"file": "/tmp/timeline.js",
+			"sha256": "<digest>"
+		},
+		{
+			"record": "gsap",
+			"pattern": "other engine",
+			"expected": false,
+			"file": "/tmp/control.js",
+			"sha256": "<digest>"
+		}
+	]
+}
+```
+
+```sh
+vp exec node tools/fingerprints/index.mts shortlist gsap /tmp/dev.json > /tmp/selection.json
+vp exec node tools/fingerprints/index.mts shortlist gsap /tmp/fresh.json --replay /tmp/selection.json > /tmp/replay.json
+```
+
+The trial sets aside exact keys seen in development controls or scoped comparisons. This conservative filter applies only to the proposal. It adds the key that gives the most examples another distinct source vote, prioritizing the least covered cases. Ties favor another variant of an existing function, then a named function, then key order. The saved steps aim for 2, 4, 8 and 16 votes per positive where available. These are coverage goals. Each step can use a different total number of groups across cases.
+
+Read each row's `full` and `retained` counts against the unchanged two-vote threshold. A drop from two to one loses the finding. Check every loss, existing miss and control hit. Look for extra margin on fragile builds and for functions that identify the product itself. The first passing set can depend on an arbitrary tie. See the [blind trial](research/shortlist-trial.md).
+
+Use `functions` and `fingerprints explain KEY` to find the upstream bodies. Select the corresponding attributed source or functions, rebuild and replay the actual pack before promotion. One source can generate additional keys. Never paste the proposed hashes into the catalogue. Once opened, the replay cases become regression cases for future changes.
 
 ## Author a reference
 

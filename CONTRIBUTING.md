@@ -67,6 +67,13 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 
 ### 4. Review reference fingerprints when applicable
 
+**Start small and stop when covered.** Choose a few distinctive functions that survive the builds people actually use. Keep the wider extraction inventory available for collision checks. Leave bulk imports out of the shipped selection.
+
+**Pause for review around eight distinct source groups per technology.** This soft limit carries no minimum or CI gate. Stop earlier when a smaller set holds up across different builds. For a larger selection, show which additional cases depend on it or where the smaller set proved fragile. Use the [shortlist and replay workflow](docs/fingerprints.md#shortlist-and-replay) when the choice is unclear. Existing large inventories need no mechanical trimming.
+
+- [ ] Before adding more, name a case the smaller selection misses or a shared helper the new selection lets you replace. Record the before and after result in the existing notes. One example can justify a group of changes. Extra votes on an already detected bundle are insufficient.
+- [ ] Review source groups and generated keys separately. Several minified forms of one function still cast one vote. Keep variants that cover different builds. When the same cases pass with fewer groups or variants and controls stay clear, prefer the smaller selection.
+
 - [ ] Record the exact version that supplied each reference. A version describes provenance. Matching a function from jQuery 3.7.1 does not establish that a site runs 3.7.1. Record other releases tested and their outcomes separately.
 - [ ] When adding a release, identify the coverage gap it fills. Keep earlier references that provide distinct coverage. Use the [reference workflow](docs/fingerprints.md#versions-and-ownership) for alternate inputs. Preserve each source attribution even when the same key appears in several releases.
 - [ ] Review `references.json`, refresh changed dependencies or aliases with `vp run fingerprints lock`, and inspect the lock diff. [Retrain](docs/fingerprints.md#retrain-the-full-index) after input or export changes. Review the full candidate diff for displaced matches, shared runtimes and family attribution.
