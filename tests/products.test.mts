@@ -23,11 +23,7 @@ test("adapters and cores share a product without inventing package evidence", ()
 
 test("only explicitly attributed runtime evidence can support product findings", () => {
 	const runtime = (name: string) => hit("npm:" + name, name, "Runtime only");
-	const [bug] = products([runtime("@bugsnag/browser")]);
-	assert(bug.layers.includes("integration"));
-	assert.equal(bug.name, "Bugsnag");
-	assert.equal(bug.level, "Probable");
-	assert.equal(bug.evidence[0].level, "Runtime only");
+	assert.equal(products([runtime("@bugsnag/browser")])[0].level, "Runtime only");
 	assert.equal(products([runtime("motion-utils")])[0].level, "Runtime only");
 	assert.equal(products([runtime("motion-utils"), runtime("motion-dom")])[0].level, "Probable");
 	assert.equal(products([runtime("@bugsnag/core")])[0].name, "@bugsnag/core");

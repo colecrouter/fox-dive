@@ -2,5 +2,10 @@
   "package": "localforage",
   "exports": [
     "default"
+  ],
+  "comparisons": [
+    "immediate",
+    "lie",
+    "jszip/dist/jszip.js"
   ]
 }

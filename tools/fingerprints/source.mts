@@ -10,6 +10,7 @@ export type Definition = {
 	runtimes?: string[];
 	ownerScopes?: string[];
 	ownerPackages?: string[];
+	comparisons?: string[];
 	family?: string;
 	familyOnly?: boolean;
 	compact?: { name: string; both: string[]; base: string[]; expanded: string[] };

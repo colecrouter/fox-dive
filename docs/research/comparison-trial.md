@@ -147,3 +147,13 @@ The independent trial used a simulated index. The 12 earlier PouchDB development
 On 2026-12-25 the rebuilt catalogue removed exactly the seven localForage keys above. All surviving keys retained their vote groupings after renumbering. Collision observations and the two-vote threshold stayed intact. The production catalogue SHA-256 is `a92dfcea1bb2c707ea821b320ede8df95dbd550dfea64bd33b2384adc6cd5ca4`.
 
 All 17,278 scoring rows matched the simulated vote counts, including zero votes on each of the 12 PouchDB development builds. The 251 prior judgments retained 107/113 positives and three activations in 138 controls, all direct imports of localForage helpers. Replaying all 40 independently prepared scripts reproduced the saved votes, confidence and secondary findings exactly. The previously disclosed duplicate remains excluded from the 39-case totals above.
+
+## Production comparisons and Bugsnag consolidation
+
+Starting from 9b0114d, [scoped comparisons](../fingerprints.md#compare-shared-code) found 93 distinct observed keys for Bugsnag, 69 for localForage and four for Sentry. No overlap cast a production vote. These counts include historical observations beyond the trial's 157 deliberately excluded keys. The Bugsnag controls now include @bugsnag/cuid and the Sentry comparison resolved idb-keyval 6.3.0. Keep the original trial measurements separate.
+
+The catalogue moved all 508 reviewed browser keys to the previously empty @bugsnag/js record. The production pack kept the same 397 eligible keys in 138 groups. Comparing every record and tier after accounting for the removed empty record and the rename found identical key membership and vote IDs. The compact, signals and provenance digests stayed unchanged.
+
+The three archived validation batches reproduced the prior Bugsnag vote counts and product levels on all 72 scripts, including the previously disclosed repeats. This is regression evidence. The browser SDK and wrapper now share one Bugsnag finding at Probable confidence. Module paths still identify the browser distribution. No inference about the imported entry point or event delivery follows.
+
+The scoring replay retained all 17,278 previous rows after the record rename. Primary records also receive whole-build and export checks that the runtime record skipped. The five added Bugsnag positives matched and all 200 unrelated export controls had zero votes. These are existing training inputs. Applying the popup row formatter to the archived scripts returned one Bugsnag row labeled Likely on each of the 11 hits and no Bugsnag row on the other 61 scripts.

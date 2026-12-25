@@ -2,5 +2,8 @@
   "package": "@sentry/browser",
   "exports": [
     "init"
+  ],
+  "comparisons": [
+    "idb-keyval"
   ]
 }

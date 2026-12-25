@@ -1,0 +1,94 @@
+{
+  "stamp": "f996365690528128e3f7f11504208c4dee0e1c7c578cff60b9d57e7a1e3a6d2b",
+  "packages": {
+    "name": "comparisons",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "name": "comparisons",
+        "dependencies": {
+          "idb-keyval": "*"
+        }
+      },
+      "node_modules/idb-keyval": {
+        "version": "6.3.0",
+        "resolved": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz",
+        "integrity": "sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow==",
+        "license": "Apache-2.0"
+      }
+    }
+  },
+  "builds": [
+    {
+      "entry": "idb-keyval",
+      "variant": "readable",
+      "keys": [
+        "00791ab2f0d524c1f30e0d68",
+        "11c2422f3b1d6b92aef68b4b",
+        "600e2ae5facd11faa09ab30b",
+        "655fcfbf327027324f0f44d8",
+        "68724ab00b4e9ed8c6295fe6",
+        "70ec826f1e08c527386e2ef0",
+        "7ddb7e83d23182f9f453b3c3",
+        "93cc2e5ddb7f621fe7edec3b",
+        "a353f4f0579ebae2a7835c1f",
+        "aeb885d9bc6bf853fb878d0b",
+        "b62dd36f5ce8803db62d5453",
+        "cd4c19ceb99c571def1a02bb",
+        "d0401a3c46dfac64c029b1ef",
+        "dae0c5a8ad9b6d4fdc1951b4",
+        "e9e27f6ec403e24a52eae498",
+        "eb1ded64c72cac38cd8c2a4e",
+        "f588d814faa88f9e478dbfbb"
+      ]
+    },
+    {
+      "entry": "idb-keyval",
+      "variant": "min",
+      "keys": [
+        "0fdcc9be65d890735e8f8d9b",
+        "116235f6abf0e2a4a89090e2",
+        "293b8b043b8378c7523d373c",
+        "3754fef7bea1f63d02da4601",
+        "556ba3de9cf89ea796c5ed4a",
+        "76e13453a999ea50e119b667",
+        "967fab5b6bb23647f5efeabb",
+        "9d484ad533422d302ea489f8",
+        "a90d0be5a9dc0df6c7542f3f",
+        "b27ebe94e163f93a304030fc",
+        "c8b057c340803474b9e88965",
+        "c8f2be239c93de531210bd3d",
+        "e2cff807c6cd24788ac6d905",
+        "e60cb934919c0510974512df",
+        "eab526705c7eb87ac03dd428",
+        "f26e8023c18f9dceb099803d",
+        "fab671146bda4e4e3cfc57ac"
+      ]
+    },
+    {
+      "entry": "idb-keyval",
+      "variant": "swc",
+      "keys": [
+        "0fdcc9be65d890735e8f8d9b",
+        "116235f6abf0e2a4a89090e2",
+        "52c031d0070d77631078d843",
+        "556ba3de9cf89ea796c5ed4a",
+        "574ef64779822c80f6d77b43",
+        "76e13453a999ea50e119b667",
+        "967fab5b6bb23647f5efeabb",
+        "9d484ad533422d302ea489f8",
+        "a90d0be5a9dc0df6c7542f3f",
+        "b27ebe94e163f93a304030fc",
+        "c8b057c340803474b9e88965",
+        "d4398498e6d9106600968600",
+        "e2cff807c6cd24788ac6d905",
+        "e60cb934919c0510974512df",
+        "eab526705c7eb87ac03dd428",
+        "ef06c2d1a918c1a71791e750",
+        "f26e8023c18f9dceb099803d",
+        "fab671146bda4e4e3cfc57ac"
+      ]
+    }
+  ]
+}

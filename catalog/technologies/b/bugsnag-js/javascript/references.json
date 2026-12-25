@@ -3,7 +3,15 @@
   "exports": [
     "default"
   ],
-  "runtimes": [
+  "ownerPackages": [
     "@bugsnag/browser"
+  ],
+  "comparisons": [
+    "@bugsnag/safe-json-stringify",
+    "error-stack-parser",
+    "stack-generator",
+    "stackframe",
+    "raven-js",
+    "@bugsnag/cuid"
   ]
 }

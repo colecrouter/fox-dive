@@ -110,7 +110,7 @@ export function inspect(
 					: []),
 				...(r.shape ? [{ key: "structural", channels: ["javascript"] }] : []),
 			],
-			level: exact ? "Confirmed match" : "Probable",
+			level: exact ? (technologies[r.name]?.fingerprintLevel ?? "Confirmed match") : "Probable",
 			why,
 			files: [...r.files],
 		});

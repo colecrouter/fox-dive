@@ -1,3 +1,4 @@
+import { comparisons } from "./comparisons.mts";
 import type { Groups } from "./source.mts";
 // Training dependencies live in an isolated install with their own typecheck.
 const trainingModule = "./training/train.mts";
@@ -18,6 +19,25 @@ const groups: Groups = Object.create(null);
 const compact = new Map();
 
 // These commands prepare inputs that may not yet pass the checks below.
+if (action === "comparisons" || (action === "collect" && arg === "--check")) {
+	const check = arg === "--check";
+	const selected = definitions.filter((d) => d.comparisons && (check || d.id === arg));
+	assert(
+		(check || selected.length) && !options.length,
+		"Use comparisons ID with declared comparison entries",
+	);
+	const collector = "./training/comparisons.mts";
+	const { buildComparisons } = await import(collector);
+	for (const d of selected) {
+		const path = d.dir + "/comparisons.lock";
+		if (check) comparisons(d);
+		const fresh = await buildComparisons(d);
+		if (check) assert(readFileSync(path, "utf8") === fresh, "Comparison drift: " + d.id);
+		else writeFileSync(path, fresh);
+		console.log(d.id, comparisons(d).size, "distinct comparison keys");
+	}
+	if (action === "comparisons") process.exit(0);
+}
 if (action === "collect") {
 	(await import("./collect.mts")).collect(arg);
 	process.exit(0);
@@ -247,6 +267,7 @@ switch (action) {
 	case "review":
 	case "verify": {
 		assert(!arg, action + " takes no arguments");
+		for (const d of definitions) comparisons(d);
 		plan(groups);
 		const packed = assets(groups);
 		const checksums = Object.fromEntries(
@@ -316,10 +337,32 @@ switch (action) {
 		const d = definitions.find((d) => d.id === arg || d.package === arg);
 		assert(d, "Unknown technology");
 		const { compact, ...definition } = d;
+		const controls = comparisons(d);
+		const records = controls.size ? plan(groups) : undefined;
+		const overlaps = [];
+		if (records)
+			for (const build of load(d).builds)
+				for (const row of build.rows) {
+					const matches = controls.get(row.key);
+					if (!matches || row.reason === "extractor only") continue;
+					const selected = names(d).flatMap((name) => {
+						const group = records.get(name)!.votes.get(row.key);
+						return group ? [{ name, group }] : [];
+					});
+					overlaps.push({
+						key: row.key,
+						entry: build.entry,
+						variant: build.variant,
+						source: row.name,
+						selected,
+						matches,
+					});
+				}
 		console.log(
 			JSON.stringify(
 				{
 					...definition,
+					...(controls.size ? { overlaps } : {}),
 					sources: checkLock(d),
 					compact: compact?.name,
 					groups: names(d).map((name) => ({
@@ -339,6 +382,9 @@ switch (action) {
 		const matches = [];
 		const records = plan(groups);
 		for (const d of definitions) {
+			const matchesForKey = comparisons(d).get(arg);
+			if (matchesForKey)
+				matches.push({ technology: d.id, index: "comparisons", matches: matchesForKey });
 			for (const name of names(d))
 				if (groups[name].includes(arg))
 					matches.push({
@@ -373,6 +419,6 @@ switch (action) {
 	}
 	default:
 		throw Error(
-			"Use scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+			"Use comparisons ID, scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
 		);
 }

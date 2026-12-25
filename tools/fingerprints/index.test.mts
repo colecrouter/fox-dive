@@ -72,6 +72,9 @@ test("reference configuration rejects generated fields and invalid exports", (t)
 		{ exports: ["of", "of"] },
 		{ exports: ["a.b"] },
 		{ sources: [] },
+		{ comparisons: ["lie@3"] },
+		{ comparisons: ["../package"] },
+		{ comparisons: ["lie", "lie"] },
 		{ train: "of" },
 	]) {
 		writeFileSync(file, JSON.stringify({ package: "rxjs", exports: ["of"], ...invalid }));
@@ -159,6 +162,7 @@ test("prebundled distributions can select exact functions without admitting depe
 });
 
 import { references, variants } from "./author.mts";
+import { comparisonStamp, comparisons } from "./comparisons.mts";
 import { inspector } from "./inspect.mts";
 import { hashes } from "./hashes.mts";
 import type { research } from "./grouped.mts";
@@ -243,6 +247,28 @@ test("authored variants require a matching release and unique upstream ownership
 	assert((await inspect(header + "function tiny() {}")).errors.length);
 	assert((await inspect(header + body.replace("active", "changed"))).errors.length);
 	await assert.rejects(inspect(header.replace("rxjs", "another") + body), /@package/);
+	// A scoped comparison warns on the exact variant without changing approval.
+	const control = { ...d, comparisons: ["other/dist/index.js"] };
+	const path = join(dir, "comparisons.lock");
+	assert.throws(() => comparisons(control), /comparisons rxjs/);
+	const packages = { packages: { "node_modules/other": { version: "2.0.0" } } };
+	const builds = [{ entry: control.comparisons[0], variant: "min", keys: [keys[0]] }];
+	writeFileSync(
+		path,
+		JSON.stringify({
+			packages,
+			builds,
+			stamp: comparisonStamp(control.comparisons, packages, builds),
+		}),
+	);
+	const warned = await inspector(control, { rxjs: [] }, inventory, hashes)(header + body);
+	assert.deepEqual(warned.additions, report.additions);
+	assert.deepEqual(warned.errors, []);
+	assert.match(warned.lines.join("\n"), /comparison overlap: other\/dist\/index.js \(2.0.0, min\)/);
+	assert.throws(() => comparisons({ ...control, comparisons: ["lie"] }), /comparisons rxjs/);
+	assert.throws(() => comparisons(d), /unused/);
+	writeFileSync(path, readFileSync(path, "utf8").replace("2.0.0", "3.0.0"));
+	assert.throws(() => comparisons(control), /comparisons rxjs/);
 	for (const k of keys) inventory.owners.get(k)!.add("other");
 	const conflict = await inspect(header + body);
 	assert(conflict.errors.length);

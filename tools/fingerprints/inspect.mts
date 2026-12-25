@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, watchFile } from "node:fs";
 import { references, variants } from "./author.mts";
 import { plan, research } from "./grouped.mts";
+import { comparisons } from "./comparisons.mts";
 import { checkLock } from "./locks.mts";
 import { names, type Groups, type Definition } from "./source.mts";
 
@@ -10,6 +11,7 @@ type Hashes = (source: string) => string[];
 export function inspector(d: Definition, groups: Groups, inventory: Inventory, hashes: Hashes) {
 	const { data } = inventory.entries.find((e) => e.d.id === d.id)!;
 	const locked = checkLock(d);
+	const controls = comparisons(d);
 	const approved = new Set(groups[d.package]);
 	const existing = new Map<string, string[]>();
 	for (const [name, keys] of Object.entries(groups))
@@ -67,6 +69,7 @@ export function inspector(d: Definition, groups: Groups, inventory: Inventory, h
 				const fn = key && votes.get(key);
 				const matches = key ? (existing.get(key) ?? []) : [];
 				if (key) keys.add(key);
+				const overlap = key && controls.get(key);
 				const owners = key ? [...(inventory.owners.get(key) ?? [])] : [];
 				const status =
 					reason ??
@@ -95,6 +98,7 @@ export function inspector(d: Definition, groups: Groups, inventory: Inventory, h
 						(fn ? "  " + fn : "") +
 						(matches.length ? "  catalogue: " + matches.join(", ") : "") +
 						(owners.length ? "  owners: " + owners.join(", ") : "") +
+						(overlap ? "  comparison overlap: " + overlap.join(", ") : "") +
 						(nested ? "  nested (ignored): " + nested : ""),
 				);
 			}

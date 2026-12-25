@@ -1,5 +1,4 @@
 [@bugsnag/js]
-[runtime:@bugsnag/browser]
 60f49a1c79c2d3e0734f8ebb
 0304b2b1ed3037efa43775e5
 dcee868ea0cb56a311f89581

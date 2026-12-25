@@ -18,6 +18,7 @@ const fields = new Set([
 	"label",
 	"componentOf",
 	"productRuntimes",
+	"fingerprintLevel",
 	"structuralReason",
 	"description",
 	"website",
@@ -131,6 +132,7 @@ function indexTechnologies(entries: Entry[]) {
 			icon,
 			label: entry.label,
 			productRuntimes: entry.productRuntimes,
+			fingerprintLevel: entry.fingerprintLevel,
 			package: entry.package,
 			structuralReason: entry.structuralReason,
 		};

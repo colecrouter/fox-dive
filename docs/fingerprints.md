@@ -89,6 +89,26 @@ For an update, compare a usage pattern that previously failed with one that alre
 
 An empty `explain` result cannot establish uniqueness beyond the collected corpus. For example, the Angular and Svelte inventories contain `52946eccc7e01e0ef02d12fc`. Neither selected it. The command reports mapped occurrences, including rejected candidates.
 
+## Compare shared code
+
+Declare specific npm entry points in the technology's `javascript/references.json` when a dependency, competitor or distribution shares code with the target. For example, [localForage](../catalog/technologies/l/localforage/javascript/references.json) checks `"comparisons": ["immediate", "lie", "jszip/dist/jszip.js"]`. The readable JSZip file exposes shared loader code that its default entry missed. Choose the smallest set of controls that exercises the suspected collision.
+
+After building the engine and running `vp run optional install fingerprints`, use the following commands.
+
+```sh
+vp run fingerprints comparisons localforage
+vp run fingerprints inspect localforage
+vp run fingerprints explain 2c3c15e1986320327e726850
+```
+
+The first command resolves unversioned package names in a temporary npm installation with lifecycle scripts disabled. It bundles only the listed imports. Their dependencies can contribute code to those bundles but receive no independent catalogue entry. The collector hashes readable, esbuild-minified and SWC-minified variants, records the npm graph and keys in `javascript/comparisons.lock`, and removes the temporary directory. Commit the generated lock. Refreshes reuse locked versions. To deliberately resample current versions, remove that technology's comparison lock and review the regenerated diff. Remove the lock when deleting the last comparison.
+
+A comparison-only edit needs no training or observation refresh. Verification checks the lock against its recipe and collector offline. CI's `collect --check` also rebuilds the comparisons and checks for exact drift. Run `vp run fingerprints comparisons --check` for just that step.
+
+The inspector's `overlaps` includes historical observations, even rejected keys. Look at the target variant and source, the matching comparison builds and the selected vote groups. An empty `selected` list means the key contributes no vote. While authoring, `inspect ID --file PATH --watch` flags comparison matches directly beside each draft variant. A warning leaves eligibility unchanged. Review the actual shared function and replay the control before changing selection. An overlap in a bundled dependency says nothing by itself about which product imported it. Comparison data stays outside the extension and the global ownership index.
+
+For two distributions of the same product, consider explicit `ownerPackages` instead. [Bugsnag](../catalog/technologies/b/bugsnag-js/javascript/references.json) attributes browser SDK sources to the wrapper's record, preserving browser module paths. Both entry points yield the same finding. Its `fingerprintLevel` limits a bundle match to Probable before page evidence is applied.
+
 ## Select modules and functions
 
 Use `vp run fingerprints sources ID` to see the eligible source names and variant counts. Without a selection file all eligible reviewed functions participate. The optional file lives alongside `references.json`. For example, this would restrict a selection to the indicated module and omit one function.

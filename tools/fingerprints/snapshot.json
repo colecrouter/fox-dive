@@ -100,7 +100,6 @@
 		"classnames",
 		"tailwind-merge",
 		"@floating-ui/core",
-		"runtime:@bugsnag/browser",
 		"runtime:motion-dom",
 		"runtime:motion-utils",
 		"runtime:framer-motion",

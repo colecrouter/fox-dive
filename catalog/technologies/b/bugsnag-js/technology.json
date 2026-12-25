@@ -8,9 +8,7 @@
   ],
   "package": "@bugsnag/js",
   "website": "https://www.bugsnag.com/",
-  "productRuntimes": {
-    "@bugsnag/browser": "Probable"
-  },
   "description": "Error monitoring. Bundled notifier code does not establish event delivery.",
-  "status": "supported"
+  "status": "supported",
+  "fingerprintLevel": "Probable"
 }

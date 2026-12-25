@@ -163,3 +163,9 @@ different signal or access to the script body.
 Started at 16:54 UTC on 904baba. The frozen development set had 14/14 positives and 0/19 false positives. These cases exercise hosted scripts and network evidence. Use the separate [bundle validation](../../../../docs/research/comparison-trial.md#independent-validation-of-the-11-removals) for the browser SDK, wrapper and standalone controls. Keep the existing product mapping and threshold. Reject notifier attribution from serialization, stack parsing and CUID helpers because performance monitoring and standalone utilities also ship them.
 
 One promotion iteration removed nine runtime keys. At the same thresholds the frozen development results stayed at 14/14 and 0/19. The only secondary finding was jsDelivr on five cases. Replaying the independent challenge scripts retained 11/12 notifier positives and cleared all five previous false positives in 19 controls. The 3.2.1 miss remains a coverage gap. See the [promotion check](../../../../docs/research/comparison-trial.md#production-promotion).
+
+## Scoped comparison references, 2026-12-25
+
+Started at 17:39 UTC on 9b0114d. Development positives and false positives were 14/14 and 0/19. Compare readable, esbuild-minified and SWC builds of @bugsnag/safe-json-stringify, error-stack-parser, stack-generator, stackframe, raven-js, @bugsnag/cuid. Treat shared utility matches as review evidence only. See the [comparison trial](../../../../docs/research/comparison-trial.md) for distributions and controls.
+
+One iteration mapped @bugsnag/browser to @bugsnag/js. Both now yield Bugsnag at Probable confidence. The production comparison retained 397 keys in 138 groups and reproduced all 72 archived script predictions. Development retained 14/14 positives and 0/19 false positives. Five cases also reported jsDelivr. The legacy 3.2.1 miss remains a coverage gap.

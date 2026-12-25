@@ -160,6 +160,10 @@
 		"library": {
 			"description": "Set true to list this entry after the main results. Omit for ordinary ordering. This has no scoring effect.",
 			"const": true
+		},
+		"fingerprintLevel": {
+			"description": "Confidence for a qualifying JavaScript fingerprint match. Defaults to Confirmed match. Use Probable when shared distributions make attribution uncertain. Stronger page evidence can still confirm the technology.",
+			"enum": ["Probable"]
 		}
 	},
 	"required": ["name", "layers", "functions", "status"],

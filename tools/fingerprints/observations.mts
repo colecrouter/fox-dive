@@ -57,8 +57,12 @@ export function verifyInputs() {
 
 /** Track each recipe separately so an entry edit invalidates only its own cache. */
 export function stamp(d: Recipe) {
-	const config = "dir" in d ? digest(read(d.dir + "/references.json")) : snapshot.background;
-	return digest(JSON.stringify(config));
+	if (!("dir" in d)) return digest(JSON.stringify(snapshot.background));
+	// Comparisons have a separate lock and never participate in attribution.
+	// Preserve the original two-space serialization for existing receipts.
+	const recipe = JSON.parse(read(d.dir + "/references.json", "utf8"));
+	delete recipe.comparisons;
+	return digest(JSON.stringify(digest(JSON.stringify(recipe, null, 2) + "\n")));
 }
 
 /** Read the saved build observations and controls for one unchanged recipe. */

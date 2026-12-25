@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync as read } from "node:fs";
 import { lookup } from "@fox-dive/fingerprints";
 import { engine } from "@fox-dive/parser";
-import { inspect } from "@fox-dive/engine";
+import { inspect, products } from "@fox-dive/engine";
 import { encode } from "../tools/fingerprints/grouped.mts";
 import { hashes, wasm } from "../tools/fingerprints/hashes.mts";
 
@@ -123,13 +123,12 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
-test("Bugsnag runtime retains notifier votes without claiming shared helpers", () => {
+test("Bugsnag retains notifier votes without claiming shared helpers", () => {
 	// Representative keys from stack utilities, serialization and Raven.js
 	// bundles. A shared helper must contribute nothing, even across chunks.
 	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
 		const find = lookup(read(path));
-		const runtime = (key: string) =>
-			find(key)?.find((hit) => hit.name === "runtime:@bugsnag/browser");
+		const runtime = (key: string) => find(key)?.find((hit) => hit.name === "@bugsnag/js");
 		for (const key of [
 			"8ffbefb1cda27afff504afa3", // StackFrame
 			"fe22fa174b83367ba62242c8", // ErrorStackParser
@@ -150,5 +149,26 @@ test("Bugsnag runtime retains notifier votes without claiming shared helpers", (
 		const notify = runtime("d2ee45ef0fdabab1590ec30d");
 		assert(create && notify);
 		assert.notEqual(create.vote, notify.vote);
+	}
+});
+
+test("Bugsnag browser and wrapper evidence shares one probable product with page checks", async () => {
+	const scripts = [1, 2].map((i) => ({
+		code: `function example(x){ return x.a+x.b+x.c+x.d+x.e+x.f+x.g+x.h+${i} }`,
+	}));
+	const scan = await engine(
+		wasm,
+		record(new Map(scripts.map(({ code }) => [hashes(code)[0], code])), "@bugsnag/js"),
+		[],
+	);
+	for (const page of [{}, { bugsnagCdn: true }]) {
+		const raw = inspect(scan, scripts, page);
+		assert.equal(raw.length, 1);
+		assert.equal(raw[0].id, "bugsnag-js");
+		assert.equal(raw[0].name, "Bugsnag");
+		assert.equal(raw[0].level, "Probable");
+		assert.deepEqual(raw[0].files, [0, 1]);
+		assert.equal(products(raw)[0].level, "Probable");
+		assert.equal(raw[0].signals?.length, page.bugsnagCdn ? 2 : 1);
 	}
 });

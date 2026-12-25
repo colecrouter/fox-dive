@@ -54,3 +54,9 @@ The [PouchDB replay](../../../../docs/research/comparison-trial.md#pouchdb-brows
 [Independent PouchDB validation](../../../../docs/research/comparison-trial.md#independent-pouchdb-validation) exercised all seven keys. The candidate retained 15/20 positives and reduced control hits from 3/19 to 0/19. Five older builds remained coverage misses.
 
 Promotion started at 17:32 UTC on 904baba with the first 11 removals applied. The frozen development set had 4/4 positives and 0/5 false positives. One iteration removed all seven keys across the three shared groups to prevent partial matches combining with unrelated votes. Development retained 4/4 positives and 0/5 false positives. Secondary findings remained JSZip, pako and idb on controls. The [production replay](../../../../docs/research/comparison-trial.md#pouchdb-production-replay) confirmed the simulated results.
+
+## Scoped comparison references, 2026-12-25
+
+Started at 17:39 UTC on 9b0114d. Development positives and false positives were 4/4 and 0/5. Compare readable, esbuild-minified and SWC builds of immediate, lie, jszip/dist/jszip.js. Treat shared utility matches as review evidence only. See the [comparison trial](../../../../docs/research/comparison-trial.md) for distributions and controls.
+
+One comparison pass found 69 distinct overlapping observations and zero selected overlaps. Development retained 4/4 positives and 0/5 false positives. Secondary findings were JSZip, pako and idb. Keep prior helper-import attribution questions separate.

@@ -48,6 +48,7 @@ export type Entry = {
 	componentOf?: string;
 	package?: string;
 	productRuntimes?: Record<string, string>;
+	fingerprintLevel?: "Probable";
 	structuralReason?: string;
 	requires?: string[];
 	implies?: string[];
@@ -107,6 +108,7 @@ export type Technology = Pick<
 	| "package"
 	| "label"
 	| "productRuntimes"
+	| "fingerprintLevel"
 	| "structuralReason"
 	| "website"
 	| "description"
