@@ -123,6 +123,36 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
+test("localForage helpers stay below the core threshold even across chunks", () => {
+	// The serializer and IndexedDB support check can ship without the storage API.
+	// Check the union so two helpers cannot corroborate one another across files.
+	const helpers = [
+		"9196bc3742458df8c7e1192b",
+		"8e2014bfc3e74b1d7bd5e8c8",
+		"fb5f74035a6dd91c6b8b6f46",
+		"5a6a2d56f3747970b0a04802",
+		"e0db8d9b2d1ff8c3d2b728f9",
+		"6928b3a18f5e3f3f5622e1ad",
+		"1cd8ebcf72ec64e3e37f5d52",
+		"06127868741f6198701f50d8",
+		"0dd709000e95bf5b1f30c3ac",
+		"d3e37d548999e2673157345e",
+	];
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		const core = (key: string) => find(key)?.find((hit) => hit.name === "localforage");
+		for (const key of helpers) assert.equal(core(key), undefined, key);
+
+		// Both forms of the standalone WebSQL callback count once. Older
+		// complete builds also include the configuration merge function.
+		const keys = core("274e200929158588295c0af0")?.vote;
+		const merge = core("46ab8df724627d59feca8f99")?.vote;
+		assert(typeof keys === "number" && typeof merge === "number");
+		assert.equal(core("0fe1f80841b6649e5051eaec")?.vote, keys);
+		assert.notEqual(keys, merge);
+	}
+});
+
 test("Solid 1.x transition functions keep distinct votes across readable and minified builds", () => {
 	// TanStack Query Devtools 5.108.9 retains the three minified forms.
 	// The callback nested inside updateComputation must not add another vote.

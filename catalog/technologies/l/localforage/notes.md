@@ -6,7 +6,7 @@ Investigated 2026-12-24 00:48 UTC from fae2741. No existing development cases. T
 
 The 1.10.0 browser file embeds lie and its scheduler before the storage implementation. JSZip 3.10.2 also ships lie. In the esbuild-minified JSZip distribution, ten localForage groups voted. Standalone lie 3.3.0 reproduced eight, including then, all, race and nextTick. The two remaining groups were anonymous. Standalone immediate contributed one scheduler vote. Neither the JSZip default entry nor idb contributed any votes. The same storage package built without the Promise polyfill provides a useful check on the proposed separation.
 
-The [selection](javascript/selection.json) removes groups after ownership resolution. This keeps the reference observations available for future collision checks. The named exclusions cover the embedded Promise implementation, including methods missed by the first control. Anonymous groups can collect unrelated variants, so recheck the selection when changing the reference.
+The earlier selection removed groups after ownership resolution. This keeps the reference observations available for future collision checks. The named exclusions cover the embedded Promise implementation, including methods missed by the first control. Anonymous groups can collect unrelated variants, so recheck the selection when changing the reference.
 
 ## Development replay
 
@@ -60,3 +60,14 @@ Promotion started at 17:32 UTC on 904baba with the first 11 removals applied. Th
 Started at 17:39 UTC on 9b0114d. Development positives and false positives were 4/4 and 0/5. Compare readable, esbuild-minified and SWC builds of immediate, lie, jszip/dist/jszip.js. Treat shared utility matches as review evidence only. See the [comparison trial](../../../../docs/research/comparison-trial.md) for distributions and controls.
 
 One comparison pass found 69 distinct overlapping observations and zero selected overlaps. Development retained 4/4 positives and 0/5 false positives. Secondary findings were JSZip, pako and idb. Keep prior helper-import attribution questions separate.
+
+## Core attribution, Phase 9.1
+
+Started 2026-12-25 21:35 UTC on 04731e9. The frozen development baseline matched 4/4 positives and 0/5 controls. The [distribution replay](../../../../docs/research/distribution.md) found two serializer-only bundles and one IndexedDB support check falsely reporting the full library. Compare [upstream utilities and drivers](https://github.com/localForage/localForage/tree/1.10.0/src) in isolation with ordinary and nopromises builds, source imports and mixed applications. The serializer, feature checks and any standalone driver can ship without the core. Treat these as negative for the public localForage finding.
+
+One iteration narrowed [the exact source references](javascript/references.js) from 429 keys in 159 groups to 13 in six. Four groups cover driver selection, setup and lookup. Early 1.x builds rely on the configuration merge function and WebSQL result callback together. These are less distinctive, but removing either loses known positives. Keep one driver callback so combining the tested drivers still contributes only one vote. The former selection.json included every group already present in the source and was removed. The complete ownership observations and comparison inputs are unchanged.
+
+- The 62 archived localForage judgments retained 24/25 positives and went from 3/37 to 0/37 control hits. The legacy 0.9.3 miss remains. On the earlier comparison archive the same three controls changed. Do not count them twice.
+- To reproduce the partial-import check, bundle each of the 13 utility and three driver modules under localforage@1.10.0/src separately. Export the namespace to a browser global and scan the readable esbuild, minified esbuild and SWC-minified readable output as inert code. Control hits fell from 14/48 to 0/48. All 48 combined also stayed below threshold. The 12 PouchDB Browser replays stayed clear.
+- Checked five additional releases (1.1.1, 1.3.2, 1.4.2, 1.5.6 and 1.7.3), each in ordinary and nopromises form, readable and minified. Both indexes matched 18/20. The two minified 1.1.1 distributions remain below threshold. Readable and minified application bundles using getItem, setItem and createInstance each gave six votes. These checks are development evidence and disclosed regressions.
+- The rebuilt development index retained 4/4 positives at six votes apiece and 0/5 false positives. Secondary findings on controls were JSZip, pako and idb. The Chromium popup matched a getItem bundle and readable 1.1.1 on first scan and rescan, and stayed clear with all 16 minified utility and driver bundles together. The loopback page blocked execution with CSP. All scripts parsed.

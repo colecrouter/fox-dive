@@ -52,7 +52,7 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 
 ## 9 — Product maturity
 
-**9.1 — Distribution strategy (evaluated).** The [release comparison](research/distribution.md) recommends a single full index for the next version. [Solid 1.x compatibility](../catalog/technologies/s/solid/notes.md#solid-1x-compatibility) is restored in the full index. Review the three partial localForage matches, consolidate packaging and test upgrades from the submitted 0.1.0 compact build.
+**9.1 — Distribution strategy (evaluated).** The [release comparison](research/distribution.md) recommends a single full index for the next version. [Solid 1.x compatibility](../catalog/technologies/s/solid/notes.md#solid-1x-compatibility) is restored in the full index. The [localForage review](../catalog/technologies/l/localforage/notes.md#core-attribution-phase-91) cleared all three partial imports. Consolidate packaging and test upgrades from the submitted 0.1.0 compact build next.
 
 ## Research and deferred decisions
 

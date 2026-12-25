@@ -1,7 +1,7 @@
 {
   "javascript": {
     "status": "investigated",
-    "reason": "Compared ordinary and nopromises builds across two releases with JSZip, lie, immediate and idb. See notes.md."
+    "reason": "Compared ordinary and nopromises builds with isolated helpers, drivers, PouchDB, JSZip, lie, immediate and idb. See notes.md."
   },
   "dom": {
     "status": "not applicable",

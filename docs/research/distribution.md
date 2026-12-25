@@ -57,6 +57,6 @@ The five-bundle page includes React, Vue, GSAP, axios and Bugsnag. Compact repor
 
 ## Migration checklist
 
-1. [Solid compatibility verified](../../catalog/technologies/s/solid/notes.md#solid-1x-compatibility). The production implementation uses six traced variants of three functions and adds 78 bytes. Examine controls for partial localForage matches.
+1. [Solid compatibility verified](../../catalog/technologies/s/solid/notes.md#solid-1x-compatibility). The production implementation uses six traced variants of three functions and adds 78 bytes. The [localForage follow-up](../../catalog/technologies/l/localforage/notes.md#core-attribution-phase-91) also cleared the three partial imports without losing any previously detected positive.
 2. Use one default database for development, releases, browser tests and the store. Exercise an upgrade from the actual 0.1.0 compact package with saved preferences. Keep the existing store item and the user-facing Compact rows option.
 3. Retire the duplicate build, archive selection, compact seeds and review receipt fields after parity checks. Update publishing, artwork generation, docs and asset assertions together. Keep historical releases reproducible at their tags.
