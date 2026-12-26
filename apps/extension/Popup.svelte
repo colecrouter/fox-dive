@@ -1,4 +1,6 @@
 <script module lang="ts">
+	import type { WxtBrowser } from "wxt/browser";
+	declare const chrome: WxtBrowser;
 	declare const __FOX_FIREFOX__: boolean;
 	declare const __FOX_SIDEBAR__: boolean;
 </script>
@@ -61,6 +63,25 @@
 		} catch {
 			saveError = true;
 		}
+	}
+
+	const extensionVersion = chrome.runtime.getManifest().version;
+
+	// Query names match the text field IDs in .github/ISSUE_TEMPLATE.
+	// Only send display metadata, never the tab URL or underlying evidence.
+	function issueLink(
+		template: "missing-technology" | "extension-bug" | "incorrect-detection",
+		row?: Row,
+	) {
+		const fields = new URLSearchParams({
+			template: template + ".yml",
+			"extension-version": extensionVersion,
+		});
+		if (row) {
+			fields.set("technology", row.name);
+			fields.set("confidence", row.confidence);
+		}
+		return "https://github.com/colecrouter/fox-dive/issues/new?" + fields;
 	}
 
 	function showSkipped() {
@@ -275,6 +296,17 @@
 						<span class="index">#{index + 1}</span><bdi>{scripts[index].label}</bdi>
 					</div>
 				{/each}
+				{#if report && !busy}
+					<a
+						class="correction"
+						href={issueLink("incorrect-detection", row)}
+						target="_blank"
+						rel="external noopener noreferrer"
+					>
+						Report incorrect match on GitHub {@render glyph("M6 14 15 5M6 5h9v9")}
+					</a>
+					<small class="sharing">Shares name, confidence and Fox Dive version.</small>
+				{/if}
 			</article>
 		</div>
 	</details>
@@ -413,6 +445,16 @@
 				/>Reduce motion
 			</label>
 		</div>
+		<a
+			id="extension-bug"
+			class="correction"
+			href={issueLink("extension-bug")}
+			target="_blank"
+			rel="external noopener noreferrer"
+		>
+			Report an extension bug on GitHub {@render glyph("M6 14 15 5M6 5h9v9")}
+		</a>
+		<small class="sharing">Shares Fox Dive version.</small>
 		{#if saveError}<p role="alert">Changes only apply until you close this popup.</p>{/if}
 		{#if !sidebar}<p id="reload-help">
 				Reload &amp; scan reloads this tab and checks its document response headers. Save your work
@@ -550,6 +592,18 @@
 						</div>
 					</div>
 				</details>
+				<div class="missing-report">
+					<a
+						id="missing"
+						class="correction"
+						href={issueLink("missing-technology")}
+						target="_blank"
+						rel="external noopener noreferrer"
+					>
+						Report a missing technology on GitHub {@render glyph("M6 14 15 5M6 5h9v9")}
+					</a>
+					<small class="sharing">Shares Fox Dive version.</small>
+				</div>
 			{/if}
 		</section>
 	{:else if sidebar && !busy}

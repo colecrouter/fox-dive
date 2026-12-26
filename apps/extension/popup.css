@@ -705,3 +705,33 @@ body.sidebar {
 	color: #506579;
 	font-size: 11px;
 }
+
+.missing-report {
+	padding: 8px 14px 12px;
+}
+#preferences {
+	padding-inline: 14px;
+}
+#preferences :is(.options, p) {
+	padding-inline: 0;
+}
+a.correction {
+	display: flex;
+	align-items: center;
+	width: fit-content;
+	margin: 4px 0 0;
+	gap: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: none;
+	min-height: 24px;
+}
+.correction:hover {
+	text-decoration: underline;
+}
+.sharing {
+	display: block;
+	color: #506579;
+	font-size: 11px;
+	margin-bottom: 4px;
+}

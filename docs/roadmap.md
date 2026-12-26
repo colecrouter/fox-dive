@@ -67,8 +67,8 @@ Keep the popup useful for a quick lookup. Treat the sidebar as a place to keep r
 1. **10.1 — Product and UX audit (complete).** The [popup audit](popup-audit.md) covers lookup, inspection, rescan, recovery and long lists. Prioritize long hostnames, expanded results, scan guidance and icon coverage.
 2. **10.2 — Visual polish and technology icons (complete).** The [follow-up audit](popup-audit.md#phase-102-results) covers hostname expansion, tags, links, evidence, scan guidance, keyboard navigation and icon costs. Continue adding reviewed links and artwork with catalogue maintenance.
 3. **10.3 — Sidebar experience (complete).** The [Chromium side panel](sidebar.md) is part of the regular extension. It keeps a snapshot visible during page interaction and can follow same-origin navigation when you opt in. Firefox retains its popup.
-4. **10.4 — Feedback and corrections (next).** Give users a way to report missing or incorrect matches. Let them inspect and edit the information before sharing it. Exercise the path from report to a reproducible catalogue case without automatic telemetry.
-5. **10.5 — Public project presentation.** Refresh the README, screenshots, installation and first-scan guidance. Check the public links, privacy information and feedback path from a signed-out visitor’s perspective.
+4. **10.4 — Feedback and corrections (complete).** The popup and side panel offer [GitHub issue forms](../README.md#report-a-detection-issue) for missing technologies, incorrect detections (including version discrepancies) and extension bugs. The [contributor rehearsal](../CONTRIBUTING.md#reproduce-a-correction-report) turns a missing match into a failing development case. No automatic telemetry.
+5. **10.5 — Public project presentation (next).** Refresh the README, screenshots, installation and first-scan guidance. Check the public links, privacy information and feedback path from a signed-out visitor’s perspective.
 
 ### Release work in parallel
 

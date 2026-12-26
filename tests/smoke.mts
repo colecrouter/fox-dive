@@ -317,6 +317,40 @@ try {
         })()`),
 			"Opening Redux Toolkit reveals its function, website and matching script inside the list",
 		);
+		// Inspect links without sending a scan or opening GitHub from CI.
+		const extensionVersion = await popup.evaluate<string>("chrome.runtime.getManifest().version");
+		async function checkForm(
+			selector: string,
+			template: string,
+			fields: Record<string, string> = {},
+		) {
+			const [href, target, rel] = await popup.evaluate<string[]>(`(() => {
+				const link = document.querySelector(${JSON.stringify(selector)});
+				return [link.href, link.target, link.rel];
+			})()`);
+			const issue = new URL(href);
+			assert.equal(
+				issue.origin + issue.pathname,
+				"https://github.com/colecrouter/fox-dive/issues/new",
+			);
+			assert.equal(issue.hash, "");
+			assert.equal(target, "_blank");
+			assert.equal(rel, "external noopener noreferrer");
+			const params = { template, "extension-version": extensionVersion, ...fields };
+			assert.deepEqual([...issue.searchParams], Object.entries(params));
+			const form = readFileSync(resolve(".github/ISSUE_TEMPLATE", template), "utf8");
+			for (const key of issue.searchParams.keys()) {
+				if (key !== "template") assert.match(form, new RegExp("^\\s*id: " + key + "$", "m"));
+			}
+		}
+		const toolkitRow = 'article[aria-label="Redux Toolkit"]';
+		await checkForm(toolkitRow + " .correction", "incorrect-detection.yml", {
+			technology: "Redux Toolkit",
+			confidence: await popup.evaluate<string>(
+				`document.querySelector('${toolkitRow}').closest("details").querySelector(".tag").textContent`,
+			),
+		});
+		await checkForm("#extension-bug", "extension-bug.yml");
 		await popup.send("Emulation.setEmulatedMedia", {
 			features: [{ name: "prefers-reduced-motion", value: "reduce" }],
 		});
@@ -461,6 +495,7 @@ try {
 		assert.match(empty, /0 technologies/);
 		assert.match(empty, /page markup/);
 		assert.match(empty, /Save your work first/);
+		await checkForm("#missing", "missing-technology.yml");
 		await page.evaluate(() => {
 			document.body.innerHTML = '<meta property="og:title"><script>void 0</script>';
 		});

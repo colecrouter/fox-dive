@@ -200,9 +200,18 @@ try {
 		'document.querySelector("#status").innerText.includes("toolbar") && !document.querySelector("#content") && document.querySelector("#host").innerText === "Current tab"';
 	const previous = await evaluate("window.discoveries");
 	const subdomain = "https://docs.demo.example/";
+	const correction = new URL(
+		await evaluate<string>(
+			'document.querySelector("article[aria-label=SvelteKit] .correction").href',
+		),
+	);
+	assert.equal(correction.searchParams.get("template"), "incorrect-detection.yml");
+	assert.equal(correction.searchParams.get("technology"), "SvelteKit");
+	assert.equal(correction.searchParams.get("extension-version"), manifest.version);
 	await page.goto(subdomain);
 	await until(paused);
 	assert.equal(await enabled(), true);
+	assert.equal(await evaluate('!!document.querySelector(".profile .correction")'), false);
 	await page.waitForTimeout(650);
 	assert.equal(await evaluate("window.discoveries"), previous);
 	const reopen = await toolbar(context, page, subdomain);

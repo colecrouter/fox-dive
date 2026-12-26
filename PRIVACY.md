@@ -20,6 +20,12 @@ In the Firefox preview, ordinary scans require no site grant. Reload & scan chec
 
 Opening an Official site link visits the publisher in a new tab. The publisher's own privacy practices apply. Fox Dive does not attach the scan report.
 
+## Optional GitHub reports
+
+Opening a report link visits GitHub in a new tab. The link includes the form name and Fox Dive version. Reporting an incorrect match also includes the selected technology name and its confidence label. GitHub receives these fields in the URL as soon as you open the link, even if you never post. The URL may remain in browser history. Fox Dive does not attach the scanned site address, script names, raw evidence or other matches.
+
+You can edit the fields on GitHub before posting a public issue. Keep private information out of reports. [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies.
+
 ## Retention and control
 
 The popup and side panel hold separate reports in memory. Closing the popup ends its scan and discards its report. After a panel scan, Fox Dive keeps the current address in memory to detect navigation and discard outdated results. With Auto-rescan enabled, navigating within the same origin or refreshing the page starts an ordinary scan after loading settles. These scans may request scripts again. They never reload the page or start a response header check. Leaving the origin (scheme, hostname or port) clears the report and pauses Auto-rescan. Opening Fox Dive from the toolbar on that tab restores access. The popup sends the tab ID to the panel so it can check access and resume. Switching tabs, closing the tab or hiding the panel cancels pending work and clears the report. Choose Scan tab to start again. Auto-rescan stays checked until you turn it off or close the panel. The setting is never saved. Fox Dive keeps no scan history. Your browser may cache script responses independently. You can clear cached files through your browser's browsing data settings.

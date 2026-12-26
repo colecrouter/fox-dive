@@ -16,7 +16,7 @@ The name and summary come from the [manifest](../apps/extension/wxt.config.ts). 
 
 ## Detailed description
 
-Identify the technologies behind the page you choose. Opening Fox Dive inspects the active tab's main document, scripts, styles and resource activity on your device. It may request HTTPS scripts again from their original hosts, including URL query strings. Fox Dive keeps no scan history and sends no reports to the developer. Optional Reload & scan reloads the page to check selected document response headers. Save your work first.
+Identify the technologies behind the page you choose. Opening Fox Dive inspects the active tab's main document, scripts, styles and resource activity on your device. It may request HTTPS scripts again from their original hosts, including URL query strings. Fox Dive keeps no scan history. Optional report links open GitHub with the extension version and, for incorrect matches, the selected technology name and confidence. Optional Reload & scan reloads the page to check selected document response headers. Save your work first.
 
 Curious whether a site uses SvelteKit or a particular JavaScript library? Open Fox Dive from the Extensions menu. Browse results by category, with libraries at the end. Fox Dive can recognize some libraries inside bundled JavaScript even when the script filename gives nothing away.
 

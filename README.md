@@ -16,6 +16,14 @@ To keep results visible while using the page, choose **Side panel** next to **Se
 
 Closing the popup discards its own report. Fox Dive keeps no scan history. See the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions, display options and limitations.
 
+## Report a detection issue
+
+- [Missing technology](https://github.com/colecrouter/fox-dive/issues/new?template=missing-technology.yml) — Choose the report link below **Scan details**, even if the scan found nothing.
+- [Incorrect detection](https://github.com/colecrouter/fox-dive/issues/new?template=incorrect-detection.yml) — Expand the match and choose **Report incorrect match on GitHub**. For a version discrepancy, explain which versions you compared.
+- [Extension bug](https://github.com/colecrouter/fox-dive/issues/new?template=extension-bug.yml) — Open **Settings** to report a problem with the extension.
+
+Opening a report from Fox Dive shares its version with GitHub immediately. The incorrect match link also shares the technology name and confidence. You can edit the form before posting. Include public reproduction steps and leave out private information. Posting requires a GitHub account.
+
 ## Build
 
 Use Node 26.8 or newer with npm and Rust stable with Cargo and rustfmt. With nvm, run `nvm install` in the repository root. Archive tests use the experimental ZIP reader in `node:zlib`, so an experimental warning is expected. Install the [Vite+ CLI](https://viteplus.dev/guide/) for workspace commands. Vite+ selects npm from the root lockfile. Run from the repository root.

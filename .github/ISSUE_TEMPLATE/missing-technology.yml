@@ -1,0 +1,34 @@
+name: Missing technology
+description: Report a technology that Fox Dive missed or request a new detector.
+title: "Missing technology: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: This report will be public. Keep private URLs, account details and tokens out of it.
+  - type: input
+    id: technology
+    attributes:
+      label: Technology
+      placeholder: Example Widget
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How did you verify that the page uses it?
+      description: A public demo, a minimal example or a description of the integration helps us confirm the match.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the miss?
+      description: Include a public example if available, any interaction needed to load the feature and which scan you tried.
+      placeholder: Open the demo, expand the chat widget and choose Rescan.
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Fox Dive version

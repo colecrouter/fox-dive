@@ -49,6 +49,14 @@ Keep required notices with material retained in the repository. Review each rele
 - [ ] For a new entry, choose an existing evidence source. Start a [page detector](#try-a-page-detector) or [prepare a reference package](docs/fingerprints.md#starting-a-reference-entry). Record the first evaluation before tuning the rule.
 - [ ] For parallel work, use a draft directory named after the ID and run `vp run evaluate ID --draft path/to/ID`. Drafts replace page rules in memory. Rust modules and reference fingerprints require a build.
 
+#### Reproduce a correction report
+
+Start with the [reporter's steps](README.md#report-a-detection-issue). Confirm the expected technology independently and note whether a particular interaction, distribution or reload matters. If the report concerns a version, distinguish the installed package from what the page actually serves. Ask for a public example or minimal reproduction if the evidence is unclear. Keep private site data and third-party scripts out of fixtures.
+
+Freeze the existing cases, then add a minimal positive and a nearby control. For a false positive, make the reported lookalike the control. Use a rendered case for interactions and a request case for transient resources. Treat a reported failure as a development case. Document the original miss or false activation before changing a rule.
+
+To rehearse a missing match, run the example below through the freeze step. Suppose a user verified Example Widget on a page that loads `https://cdn.example.org/embed/widget.js`. In the temporary draft's `fixtures.json`, append `<script src="https://cdn.example.org/embed/widget.js"></script>` to the positive array and a copy with `other.js` to the negative array. Run the comparison below without changing the resource rule. The original seven cases should hold, with three of four positives detected and zero false positives across five controls. The new path falls outside `/widget/`. Record that gap and investigate the shared host before broadening the rule. Use a fresh draft for the separate regression exercise below.
+
 #### Try a page detector
 
 Run this example from the repository root in a POSIX shell. It creates a fictional integration in a temporary directory. No browser, Rust build or training install is needed. The first evaluation builds the catalog modules automatically.

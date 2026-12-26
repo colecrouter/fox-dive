@@ -1,0 +1,37 @@
+name: Incorrect detection
+description: Report a false positive, misidentified technology or version discrepancy.
+title: "Incorrect detection: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This report will be public. Keep private URLs, account details and tokens out of it.
+  - type: input
+    id: technology
+    attributes:
+      label: Technology shown by Fox Dive
+    validations:
+      required: true
+  - type: input
+    id: confidence
+    attributes:
+      label: Confidence shown
+      placeholder: Confirmed, Likely or Possible
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect and how did you verify it?
+      description: For a version discrepancy, include both versions and where you saw them.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce the match?
+      description: Share a public example or minimal reproduction, the actions you took and which scan you tried.
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Fox Dive version
