@@ -7,5 +7,6 @@
     "hosting"
   ],
   "website": "https://vercel.com/docs/headers/response-headers",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

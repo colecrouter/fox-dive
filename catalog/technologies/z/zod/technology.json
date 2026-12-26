@@ -8,5 +8,7 @@
   ],
   "package": "zod",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://zod.dev",
+  "icon": "icon.svg"
 }

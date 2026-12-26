@@ -9,5 +9,6 @@
   ],
   "description": "React framework for static and server-rendered websites.",
   "website": "https://www.gatsbyjs.com/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

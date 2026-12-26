@@ -8,5 +8,6 @@
   ],
   "description": "Event-based product analytics.",
   "website": "https://mixpanel.com",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

@@ -8,5 +8,7 @@
   ],
   "package": "immer",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/immerjs/immer#readme",
+  "icon": "icon.svg"
 }

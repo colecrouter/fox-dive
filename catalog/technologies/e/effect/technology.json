@@ -9,5 +9,7 @@
   "package": "effect",
   "structuralReason": "The Effect brand, variance record and iterator occur together.",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://effect.website",
+  "icon": "icon.svg"
 }

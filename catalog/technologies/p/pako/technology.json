@@ -8,5 +8,6 @@
   ],
   "package": "pako",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/nodeca/pako#readme"
 }

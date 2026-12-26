@@ -7,5 +7,6 @@
     "hosting"
   ],
   "website": "https://pages.github.com/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

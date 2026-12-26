@@ -8,5 +8,6 @@
   ],
   "package": "uuid",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/uuidjs/uuid#readme"
 }

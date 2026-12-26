@@ -12,5 +12,6 @@
   "website": "https://lit.dev/",
   "description": "Lit rendering or component code. A template alone does not establish custom element registration.",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

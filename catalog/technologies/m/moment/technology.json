@@ -9,5 +9,6 @@
   "package": "moment",
   "label": "Moment.js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://momentjs.com"
 }

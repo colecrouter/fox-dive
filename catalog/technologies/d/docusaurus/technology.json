@@ -8,5 +8,6 @@
     "documentation"
   ],
   "website": "https://docusaurus.io/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

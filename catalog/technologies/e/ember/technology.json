@@ -9,5 +9,6 @@
   ],
   "description": "Framework for component-based web applications.",
   "website": "https://emberjs.com/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

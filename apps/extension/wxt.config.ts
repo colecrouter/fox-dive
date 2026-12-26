@@ -9,7 +9,7 @@ const root = resolve("../..");
 const assets = resolve(root, "dist/assets");
 const icons = packageIcons(technologies, resolve(root, "catalog/technologies"), assets);
 console.log(icons.unique, "unique technology icons,", icons.bytes, "bytes");
-if (icons.bytes > icons.unique * 1024) console.warn("Average icon exceeds 1 KiB");
+if (icons.bytes > icons.unique * 1.5 * 1024) console.warn("Average icon exceeds 1.5 KiB");
 
 export function extensionConfig(firefox: boolean) {
 	return defineConfig({

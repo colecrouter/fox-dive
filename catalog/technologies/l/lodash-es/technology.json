@@ -8,5 +8,6 @@
   ],
   "package": "lodash-es",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://lodash.com/custom-builds"
 }

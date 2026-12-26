@@ -12,3 +12,7 @@ false positives. Chromium also matched all 24 candidate locations,
 including the 14 pinned routes, using locally fulfilled blank pages.
 This verifies URL handling only. All candidates came from GitHub Pages
 by design. The result cannot estimate hosting accuracy on a mixed sample.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/github.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

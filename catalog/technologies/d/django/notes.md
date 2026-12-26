@@ -13,3 +13,7 @@ One iteration on fixed development inputs recovered 3/3 missing-rule cases from 
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/5 controls. Compare [admin base templates](https://github.com/django/django/blob/stable/5.2.x/django/contrib/admin/templates/admin/base.html) with themed dashboards. Require conventional static assets together with a login form or navigation markers. Reject a title or a stylesheet alone.
 
 One development pass retained 3/3 positives with 0/5 control activations. Added cases matched 3/3 positives and 0/3 controls. No secondary findings. The disclosed title and stylesheet fragment still lacks corroborating structure (ambiguous attribution).
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/django.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

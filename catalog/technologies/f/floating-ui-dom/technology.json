@@ -10,5 +10,6 @@
   "package": "@floating-ui/dom",
   "componentOf": "floating-ui-core",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://floating-ui.com"
 }

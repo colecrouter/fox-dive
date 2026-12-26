@@ -13,3 +13,7 @@ One iteration on fixed development inputs recovered 3/3 missing-rule cases from 
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/5 controls. [ApplicationContextHeaderFilter](https://docs.spring.io/spring-boot/api/java/org/springframework/boot/servlet/filter/ApplicationContextHeaderFilter.html) is optional. Its generic field name cannot reliably establish Spring by presence alone. The default error heading and fallback text can be copied. Test the copied template without reading arbitrary response text.
 
 One development pass retained 3/3 positives with 0/5 control activations. The added control stayed clear. No secondary findings.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/spring.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

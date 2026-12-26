@@ -10,5 +10,6 @@
   "description": "Material Design components for Vue.",
   "website": "https://vuetifyjs.com/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

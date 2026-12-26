@@ -9,5 +9,7 @@
   ],
   "package": "preact",
   "label": "Preact",
-  "status": "supported"
+  "status": "supported",
+  "website": "https://preactjs.com",
+  "icon": "icon.svg"
 }

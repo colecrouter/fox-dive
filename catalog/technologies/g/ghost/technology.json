@@ -8,5 +8,6 @@
   ],
   "description": "Publishing platform for newsletters and membership sites.",
   "website": "https://ghost.org",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

@@ -9,5 +9,6 @@
   ],
   "package": "marked",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://marked.js.org"
 }

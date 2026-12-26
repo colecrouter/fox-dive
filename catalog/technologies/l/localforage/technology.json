@@ -8,5 +8,6 @@
   ],
   "package": "localforage",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/localForage/localForage"
 }

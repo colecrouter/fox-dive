@@ -11,3 +11,7 @@ Evidence checked 2026-12-20 against [source 1](https://registry.npmjs.org/react-
 Started at 17:13 UTC. Fixed 1/3 positives, 0/6 control matches. Compare observed image and beacon initiators with SDK scripts and inactive noscript text. Require the exact tracking host and path. Never read pixel query values. A loader string can be inert. https://developers.facebook.com/docs/meta-pixel/
 
 One iteration. Fixed 1/3 positives, 0/6 false positives. Added 3/3 positives, 0/4 false positives. No regressions. Two static cases remain unmatched. The dynamic loader needs unavailable acquisition in inert HTML. Noscript fallback text is ambiguous evidence of delivery. The Chromium test intercepts real image and beacon requests locally. No event or tracking success is inferred. Development cases only.
+
+## Popup icon
+
+[Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/meta.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.

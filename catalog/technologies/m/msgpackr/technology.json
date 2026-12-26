@@ -8,5 +8,6 @@
   ],
   "package": "msgpackr",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/kriszyp/msgpackr#readme"
 }

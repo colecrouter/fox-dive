@@ -9,5 +9,7 @@
   "package": "react-router",
   "label": "React Router",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/remix-run/react-router",
+  "icon": "icon.svg"
 }

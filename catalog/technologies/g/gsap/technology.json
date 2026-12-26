@@ -9,5 +9,7 @@
   "package": "gsap",
   "label": "GSAP",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://gsap.com",
+  "icon": "icon.svg"
 }

@@ -8,5 +8,6 @@
   ],
   "package": "jotai",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/pmndrs/jotai"
 }

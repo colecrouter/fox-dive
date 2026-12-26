@@ -8,5 +8,7 @@
   ],
   "package": "mobx",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://mobx.js.org/",
+  "icon": "icon.svg"
 }

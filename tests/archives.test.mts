@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
 import test from "node:test";
+import { brandSvg } from "../tools/catalog/brand-svg.mts";
 import { checkBundledModules } from "../tools/notices.mts";
 import { productVersion } from "../tools/version.mts";
 import { ZipEntry } from "node:zlib";
@@ -64,6 +65,22 @@ test("dist/fox-dive.zip contains the unpacked extension at its root", () => {
 	}
 });
 
+test("brand imports compact geometry while preserving attribution and titles", () => {
+	const path = '<path d="M 0,0 L 12,0 L 12,12 Z"/>';
+	const notice = "<!--! Font Awesome Free 7.3.1 by @fontawesome - Icons: CC BY 4.0 -->";
+	const font = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${notice}${path.replace("<path", '<path fill="currentColor"')}</svg>`;
+	const colored = brandSvg(font, "234abc");
+	assert.ok(colored.includes(notice));
+	assert.ok(colored.includes('fill="#234abc"'));
+	assert.throws(() => brandSvg(font.replace(notice, ""), "234abc"));
+
+	const simple = `<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Example</title>${path}</svg>`;
+	const icon = brandSvg(simple);
+	assert.ok(icon.length < simple.length);
+	assert.ok(icon.includes("<title>Example</title>"));
+	assert.throws(() => brandSvg(simple.replace(path, "<script/>" + path)));
+});
+
 test("bundled brand artwork has local credits and no active or remote content", () => {
 	const root = "dist/extension";
 	const credits = readFileSync(join(root, "ICON-CREDITS.txt"), "utf8");
@@ -73,9 +90,16 @@ test("bundled brand artwork has local credits and no active or remote content", 
 	const notice =
 		"<!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->";
 	const artwork = new Set<string>();
-	for (const [, id] of credits.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm)) {
+	const [fontAwesome, simpleIcons] = credits.split("\nSimple Icons 16.41.0 ");
+	assert.ok(simpleIcons?.includes("CC0 1.0"));
+	for (const [, id] of fontAwesome.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm)) {
 		const svg = readFileSync(join("catalog/technologies", id[0], id, "icon.svg"), "utf8");
 		assert.ok(svg.includes(notice), id);
+		artwork.add(svg);
+	}
+	for (const [, id] of simpleIcons.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm)) {
+		const svg = readFileSync(join("catalog/technologies", id[0], id, "icon.svg"), "utf8");
+		assert.match(svg, /^<svg /, id);
 		artwork.add(svg);
 	}
 	assert.ok(artwork.size);

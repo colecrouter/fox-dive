@@ -8,5 +8,7 @@
   ],
   "package": "pinia",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://pinia.vuejs.org",
+  "icon": "icon.svg"
 }

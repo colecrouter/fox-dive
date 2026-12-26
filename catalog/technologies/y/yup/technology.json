@@ -8,5 +8,6 @@
   ],
   "package": "yup",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/jquense/yup"
 }

@@ -13,3 +13,7 @@ One iteration on fixed development inputs recovered all three missing-rule cases
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/5 controls. [Reference](https://answers.netlify.com/t/support-guide-netlify-support-asked-for-the-x-nf-request-id-header-what-is-it-and-how-do-i-find-it/4385). A static page, function or proxy can carry this field. A generic form-name input alone is portable. Compare normal, forwarded and absent declarations. Shared proxies can strip or forge headers. No independent deployment validation.
 
 One development pass retained 3/3 positives with 0/5 control activations. Added cases matched 3/3 positives and 0/3 controls. Secondary findings across the set included Amazon CloudFront, Caddy, Express, nginx.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/netlify.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

@@ -8,5 +8,6 @@
   ],
   "package": "htm",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/developit/htm"
 }

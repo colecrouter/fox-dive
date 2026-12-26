@@ -10,5 +10,6 @@
   "package": "lit-element",
   "componentOf": "lit",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://lit.dev/"
 }

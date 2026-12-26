@@ -19,3 +19,7 @@ One iteration on the expanded development set moved from 3/11 to 11/11 positives
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 11/11 positives and 0/10 controls. [Reference](https://vercel.com/docs/headers/response-headers). Compare cacheless responses, reverse proxies and shared framework deployments. A Next.js declaration alone remains insufficient. Compare normal, forwarded and absent declarations. Shared proxies can strip or forge headers. No independent deployment validation.
 
 One development pass retained 11/11 positives with 0/10 control activations. Added cases matched 3/3 positives and 0/3 controls. Secondary findings across the set included Caddy, Cloudflare, Cloudflare Web Analytics, Express, Next.js, React, nginx.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/vercel.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

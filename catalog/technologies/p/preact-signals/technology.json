@@ -9,5 +9,6 @@
   "package": "@preact/signals",
   "componentOf": "preact-signals-core",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://preactjs.com"
 }

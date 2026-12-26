@@ -8,5 +8,7 @@
   ],
   "package": "date-fns",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/date-fns/date-fns",
+  "icon": "icon.svg"
 }

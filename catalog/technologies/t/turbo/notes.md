@@ -13,3 +13,7 @@ The [attribute reference](https://turbo.hotwired.dev/reference/attributes) and l
 Script checks use published dist paths on jsDelivr and unpkg. Timing cases simulate removed loaders. A URL cannot establish successful execution. Package lookalikes, query strings, wrong hosts, unrelated files and fetch initiators stayed negative.
 
 Frozen cases began at 5/6 positives and 0/4 false positives, now 6/6 and 0/4. One rule iteration added 3/3 positives and 0/8 false positives, including local Chromium and synthetic timing cases. No regressions or secondary findings. Focused fixtures passed. All development cases covered. Independent coverage remains unknown.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/turbo.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

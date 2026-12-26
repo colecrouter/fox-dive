@@ -123,9 +123,13 @@ node tools/catalog/brand.mts /path/to/package
 node tools/catalog/brand.mts /path/to/package sveltekit svelte ff3e00
 ```
 
-The importer accepts a single SVG path, preserves the original Font Awesome attribution comment, changes only the fill color and records the local SVG, catalogue metadata, source note and packaged credit. Review those files together. Run `vp run verify`, inspect the icon sizes and regenerate the [store screenshots](../docs/store.md) if a featured technology changed. The extension never downloads icons at scan time.
+For Simple Icons, unpack `simple-icons@16.41.0` and use the same importer without a color argument, for example `node tools/catalog/brand.mts /path/to/package preact preact`. Check the brand guidelines before importing.
 
-The extension packages identical icon files once. The build reports ZIP and icon sizes and warns above 1 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
+The importer accepts reviewed single-path SVGs. It uses SVGO to optimize the path once during import, retaining the original markup, including the exact Font Awesome attribution comment. Font Awesome also receives the requested fill. Path precision defaults to three decimals and drops to two for sources over 5 KiB. Check the result at 20 and 40 px against the original, especially for thin strokes and small gaps.
+
+The importer records the local SVG, catalogue metadata, source note and packaged credit. Review those files together. Run `vp run verify`, inspect the icon sizes and regenerate the [store screenshots](../docs/store.md) if a featured technology changed. The extension never downloads icons at scan time.
+
+The extension packages identical icon files once. The build reports ZIP and icon sizes and warns above 1.5 KiB on average or 5 KiB individually. Entries without artwork use shared outlines based on the first layer, with a package outline for libraries. The popup also falls back to these outlines when an image fails to load.
 
 ## Editor validation
 

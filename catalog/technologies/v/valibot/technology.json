@@ -8,5 +8,6 @@
   ],
   "package": "valibot",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://valibot.dev"
 }

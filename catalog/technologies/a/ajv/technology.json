@@ -8,5 +8,7 @@
   ],
   "package": "ajv",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://ajv.js.org",
+  "icon": "icon.svg"
 }

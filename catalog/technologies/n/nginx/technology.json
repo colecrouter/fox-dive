@@ -7,5 +7,6 @@
     "web-server"
   ],
   "website": "https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

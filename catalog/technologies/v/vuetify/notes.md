@@ -13,3 +13,7 @@ Additional [source](https://github.com/vuetifyjs/vuetify/blob/master/packages/vu
 Started 20:09 UTC. Fixed 3/4 positives and 0/4 control matches. Vuetify 4.4.1 and the v3 card layout. A bare v-card can belong to another Vue toolkit. Compare plain Vue. https://vuetifyjs.com/en/components/cards/ Compare component markup against shared framework behavior. No stylesheet alone establishes a mount.
 
 One iteration. On fixed inputs, 4/4 positives and 0/4 controls matched. On added inputs, 2/2 positives and 0/3 controls matched. Related or control detections included Vue. After initialization in browser.json, runtime changes by case were standalone title card (10), plain Vue card (10). Vue accounts for the shared changes. Use card markup.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/vuetify.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

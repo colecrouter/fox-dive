@@ -8,5 +8,6 @@
   ],
   "package": "culori",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/Evercoder/culori#readme"
 }

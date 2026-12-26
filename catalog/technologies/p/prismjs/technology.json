@@ -10,5 +10,6 @@
   "package": "prismjs",
   "label": "Prism",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/PrismJS/prism#readme"
 }

@@ -13,3 +13,7 @@ One iteration on fixed development inputs recovered all three missing-rule cases
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 3/3 positives and 0/6 controls. [Fastly response fields](https://www.fastly.com/documentation/reference/http/http-headers/X-Served-By/) support the existing cache checks. No publisher guarantee found for X-Fastly-Request-ID as a standard delivery field. Keep this outside the allowlist. A shared request ID or Varnish banner is insufficient.
 
 One development pass retained 3/3 positives with 0/6 control activations. The added control stayed clear. Secondary findings across the set included Amazon CloudFront, Express.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/fastly.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

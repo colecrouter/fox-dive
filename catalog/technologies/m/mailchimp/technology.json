@@ -8,5 +8,6 @@
   ],
   "description": "Email marketing and connected-site integrations.",
   "website": "https://mailchimp.com",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

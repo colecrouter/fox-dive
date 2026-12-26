@@ -8,5 +8,6 @@
   ],
   "package": "core-js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://core-js.io"
 }

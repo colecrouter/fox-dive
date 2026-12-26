@@ -8,5 +8,6 @@
   ],
   "description": "Privacy-focused page and event analytics.",
   "website": "https://usefathom.com",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

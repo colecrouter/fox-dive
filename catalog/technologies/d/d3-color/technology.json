@@ -9,5 +9,6 @@
   "package": "d3-color",
   "componentOf": "d3-array",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://d3js.org/d3-color/"
 }

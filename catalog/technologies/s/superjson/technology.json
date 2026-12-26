@@ -8,5 +8,6 @@
   ],
   "package": "superjson",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/blitz-js/superjson#readme"
 }

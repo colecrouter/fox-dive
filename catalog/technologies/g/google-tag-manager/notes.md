@@ -13,3 +13,7 @@ Started 16:37:53 CST with 1/3 positives and 0/6 false positives. Both legacy mis
 Iteration 1 covered 6/6 positives with 0/9 false positives, including simulated script timing after removal and a link initiator control. Stopped at development coverage. Inline source and frame declarations are probable because comments and fallback markup may be inactive. A noscript body can become text with scripting enabled. A declared or requested loader independently identifies the endpoint, even if both observations refer to one load. Timing may expire and cannot prove delivery. Consent gating, first-party proxies and dynamically constructed URLs can hide the integration. No live execution tested.
 
 Focused fixtures passed by 16:39:10 CST during the shared three-entry run (77 seconds elapsed). Counts include development regressions and author cases only.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/googletagmanager.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

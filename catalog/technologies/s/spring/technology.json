@@ -7,5 +7,6 @@
     "framework"
   ],
   "website": "https://spring.io/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

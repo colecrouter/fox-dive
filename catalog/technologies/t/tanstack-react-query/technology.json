@@ -9,5 +9,6 @@
   "package": "@tanstack/react-query",
   "componentOf": "tanstack-query",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://tanstack.com/query"
 }

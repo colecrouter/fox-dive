@@ -13,3 +13,7 @@ Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. One ite
 Both fixed misses were missing rules. Added the classic hierarchy and exact root-relative classic script paths. Local filenames give Probable because they can be reused, and query strings or arbitrary local prefixes are uncovered. CDN rules also recognize the codemirror package and scoped view entry point. No fixed misses remain.
 
 Package CDN checks restrict jsDelivr and unpkg to listed files. Synthetic timing covers a removed loader and rejects a fetch, a lookalike hostname and an example file. Neither declared URLs nor timing prove successful execution. Evicted requests, renamed bundles without a visible editor and shadow roots can escape detection. See research.json for runtime, stylesheet and bundle limitations.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/codemirror.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

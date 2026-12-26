@@ -9,5 +9,6 @@
   "package": "rxjs",
   "structuralReason": "The same observable constructor links lift, subscribe and subscription delegation.",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://rxjs.dev"
 }

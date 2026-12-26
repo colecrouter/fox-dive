@@ -9,5 +9,6 @@
   "description": "Extensible browser code editor.",
   "website": "https://codemirror.net/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

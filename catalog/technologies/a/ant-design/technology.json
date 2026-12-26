@@ -10,5 +10,6 @@
   "description": "Design system with a component library for application interfaces.",
   "website": "https://ant.design/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

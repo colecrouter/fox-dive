@@ -9,5 +9,7 @@
   "package": "xstate",
   "label": "XState",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/statelyai/xstate/tree/main/packages/core#readme",
+  "icon": "icon.svg"
 }

@@ -12,3 +12,7 @@ One iteration raised development hits from 0/5 to 5/5 with 0/6
 false positives. The three markup and two timing positives produced
 only jsDelivr. An import in source text alone is insufficient without
 a declared resource or observed load.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/jsdelivr.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

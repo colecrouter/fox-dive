@@ -8,5 +8,7 @@
   ],
   "package": "yaml",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://eemeli.org/yaml/",
+  "icon": "icon.svg"
 }

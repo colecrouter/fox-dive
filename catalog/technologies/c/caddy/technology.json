@@ -7,5 +7,6 @@
     "web-server"
   ],
   "website": "https://caddyserver.com/docs/troubleshooting",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

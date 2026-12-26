@@ -4,14 +4,14 @@ Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and pl
 
 ## Completed milestones
 
-| Phase | Delivered |
-| --- | --- |
-| 1–3 | Local detection engine, bundled JavaScript fingerprints and evaluation workflow |
-| 4 | Catalogue expansion, lifecycle rules and independent validation |
-| 5 | Network, hosting, server, optional response header and stylesheet evidence |
-| 6.1–6.3 | Lookup taxonomy, confidence wording and popup |
-| 6.4–6.5 | Vite+, strict TypeScript tooling and Effect-based evaluation |
-| 6.6–6.8 | Svelte popup, category sections, original artwork and WXT packaging |
+| Phase                      | Delivered                                                                                                                                                                                                                                    |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1–3                        | Local detection engine, bundled JavaScript fingerprints and evaluation workflow                                                                                                                                                              |
+| 4                          | Catalogue expansion, lifecycle rules and independent validation                                                                                                                                                                              |
+| 5                          | Network, hosting, server, optional response header and stylesheet evidence                                                                                                                                                                   |
+| 6.1–6.3                    | Lookup taxonomy, confidence wording and popup                                                                                                                                                                                                |
+| 6.4–6.5                    | Vite+, strict TypeScript tooling and Effect-based evaluation                                                                                                                                                                                 |
+| 6.6–6.8                    | Svelte popup, category sections, original artwork and WXT packaging                                                                                                                                                                          |
 | Fingerprint infrastructure | [Source attribution and grouped voting](fingerprints.md) across the full catalogue, with [independent validation](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/audit.md) |
 
 ## 6.9 — Popup completion (complete)
@@ -60,8 +60,23 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 
 **9.4 — Firefox compatibility (local preview).** The [desktop build](firefox.md) supports ordinary scans and temporary access for reloads. Chromium remains the release target pending Firefox consent review, minimum-version testing and signed distribution.
 
+## 10 — Extension experience
+
+Keep the popup useful for a quick lookup. Treat the sidebar as a place to keep results visible while exploring a site. Continue detector work in the [catalogue backlog](backlog.md).
+
+1. **10.1 — Product and UX audit (complete).** The [popup audit](popup-audit.md) covers lookup, inspection, rescan, recovery and long lists. Prioritize long hostnames, expanded results, scan guidance and icon coverage.
+2. **10.2 — Visual polish and technology icons (in progress).** Expanded results now show function tags, links where available, match reasons and numbered script references. Scan and implementation details share the disclosure transitions, and opening a row reveals its contents within the list. Compare default and compact layouts on the same cases, check keyboard and reduced-motion behavior, and record icon coverage, credits and ZIP growth. Regenerate store artwork after the visual changes.
+3. **10.3 — Sidebar experience.** Prototype a persistent view using the same category order, findings and confidence labels. Test tab switches, navigation, stale results, explicit scans and permission boundaries before deciding whether to ship it.
+4. **10.4 — Feedback and corrections.** Give users a way to report missing or incorrect matches. Let them inspect and edit the information before sharing it. Exercise the path from report to a reproducible catalogue case without automatic telemetry.
+5. **10.5 — Public project presentation.** Refresh the README, screenshots, installation and first-scan guidance. Check the public links, privacy information and feedback path from a signed-out visitor’s perspective.
+
+### Release work in parallel
+
+- **Chromium.** Confirm the outcome of the 0.1.0 store submission, prepare the single-index 0.2.0 release and verify a signed install and upgrade. Follow the [release checklist](releases.md).
+- **Firefox.** Keep the [local preview](firefox.md) available during Phase 10. Review Mozilla consent, minimum version and ESR coverage, signing and updates before distribution. Track [abandoned permission prompts](https://github.com/colecrouter/fox-dive/issues/1) separately.
+
 ## Research and deferred decisions
 
 - Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning and managed hosting attribution. Keep them separate from the release checklist.
 - Revisit automated catalogue license review after the contribution policy has seen practical use.
-- Defer dark mode, additional product surfaces, commercial hosting and telemetry until there is evidence of demand. No remote reporting is planned for ordinary scans.
+- Defer dark mode, surfaces beyond the extension, commercial hosting and telemetry until there is evidence of demand. No remote reporting is planned for ordinary scans.

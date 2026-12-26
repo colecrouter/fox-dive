@@ -8,5 +8,6 @@
   ],
   "package": "decimal.js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/MikeMcl/decimal.js#readme"
 }

@@ -45,7 +45,7 @@ An isolated weak hint such as a Svelte-style class stays out of the popup. The e
 
 Open Graph, Priority Hints and Shopify cart markup appear under **Implementation details** as **Observed**. They do not count toward the stack total. Observations describe markup and do not verify checkout behavior or metadata completeness.
 
-The [catalog](../../catalog/README.md) stores optional labels, official websites, descriptions and local icon paths separately from detection. The popup shows supplied links and descriptions. The popup uses bundled technology icons and category outlines for missing or unreadable artwork. [Font Awesome credits](public/ICON-CREDITS.txt) ship in the extension ZIP. No third-party icons are fetched.
+The [catalog](../../catalog/README.md) stores optional labels, official websites, descriptions and local icon paths separately from detection. Expand a result to see its function tags, official link and description where available. Tags describe what the technology is for. The evidence below explains the match, with script numbers that correspond to the file list in **Scan details**. The popup uses bundled technology icons and category outlines for missing or unreadable artwork. [Font Awesome and Simple Icons credits](public/ICON-CREDITS.txt) ship in the extension ZIP. No third-party icons are fetched.
 
 The extension uses the same production JavaScript index as the CLI alongside [page rules](../../catalog/README.md). A separate on-demand check in the page’s own JavaScript environment looks for framework bindings and returns boolean flags. The analyzer does not evaluate downloaded scripts, inspect source maps or infer versions.
 

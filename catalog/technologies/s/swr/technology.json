@@ -9,5 +9,7 @@
   "package": "swr",
   "label": "SWR",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://swr.vercel.app",
+  "icon": "icon.svg"
 }

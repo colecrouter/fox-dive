@@ -9,5 +9,7 @@
   "package": "react-hook-form",
   "label": "React Hook Form",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://react-hook-form.com",
+  "icon": "icon.svg"
 }

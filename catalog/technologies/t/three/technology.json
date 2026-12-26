@@ -9,5 +9,6 @@
   "package": "three",
   "label": "Three.js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://threejs.org/"
 }

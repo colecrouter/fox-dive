@@ -2,8 +2,13 @@ Technology icons from Font Awesome Free 7.3.1 by Fonticons, Inc.
 Copyright 2026 Fonticons, Inc. Licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 https://github.com/FortAwesome/Font-Awesome/tree/7.3.1/svgs/brands
-Original SVG paths and attribution comments preserved. Recolored for the light popup.
+Attribution comments preserved. Paths optimized with SVGO and recolored for the light popup.
 
+meta-pixel = meta.svg
+github-pages = github.svg
+cloudflare-web-analytics = cloudflare.svg
+mailchimp = mailchimp.svg
+ember = ember.svg
 react-dom = react.svg
 tailwindcss = tailwind-css.svg
 wix = wix.svg
@@ -63,3 +68,62 @@ SOFTWARE.
 
 Third-party names and marks belong to their respective owners.
 Their use identifies technologies and does not imply endorsement.
+
+Simple Icons 16.41.0 (https://simpleicons.org/), CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Brand names and trademarks belong to their respective owners.
+Simple Icons paths optimized with SVGO.
+ajv = ajv.svg
+akamai = akamai.svg
+ant-design = antdesign.svg
+apache = apache.svg
+astro = astro.svg
+axios = axios.svg
+caddy = caddy.svg
+chakra-ui = chakraui.svg
+codemirror = codemirror.svg
+date-fns = datefns.svg
+django = django.svg
+docusaurus = docusaurus.svg
+effect = effect.svg
+express = express.svg
+fastly = fastly.svg
+fathom = fathom.svg
+gatsby = gatsby.svg
+ghost = ghost.svg
+google-analytics = googleanalytics.svg
+google-tag-manager = googletagmanager.svg
+gsap = gsap.svg
+hexo = hexo.svg
+htmx = htmx.svg
+hugo = hugo.svg
+immer = immer.svg
+jekyll = jekyll.svg
+jquery = jquery.svg
+jsdelivr = jsdelivr.svg
+leaflet = leaflet.svg
+lit = lit.svg
+mixpanel = mixpanel.svg
+mobx = mobx.svg
+mui = mui.svg
+netlify = netlify.svg
+nginx = nginx.svg
+nuxt = nuxt.svg
+pinia = pinia.svg
+preact = preact.svg
+quasar = quasar.svg
+qwik = qwik.svg
+railway = railway.svg
+react-hook-form = reacthookform.svg
+react-router = reactrouter.svg
+spring = spring.svg
+swiper = swiper.svg
+swr = swr.svg
+turbo = turbo.svg
+umami = umami.svg
+vercel = vercel.svg
+vitepress = vitepress.svg
+vuetify = vuetify.svg
+xstate = xstate.svg
+yaml = yaml.svg
+zod = zod.svg

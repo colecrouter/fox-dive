@@ -16,5 +16,6 @@
     "preact",
     "solid"
   ],
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

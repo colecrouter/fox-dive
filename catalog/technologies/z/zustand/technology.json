@@ -9,5 +9,6 @@
   "package": "zustand",
   "structuralReason": "State reads, writes and listener notifications share lexical bindings.",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/pmndrs/zustand"
 }

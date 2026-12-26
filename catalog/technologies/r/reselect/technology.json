@@ -8,5 +8,6 @@
   ],
   "package": "reselect",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/reduxjs/reselect#readme"
 }

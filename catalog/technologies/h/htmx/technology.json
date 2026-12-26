@@ -9,5 +9,6 @@
   ],
   "description": "Adds server-driven interactions through HTML attributes.",
   "website": "https://htmx.org/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

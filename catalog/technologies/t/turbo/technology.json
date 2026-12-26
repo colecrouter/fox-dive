@@ -9,5 +9,6 @@
   ],
   "description": "Enhances navigation and updates HTML fragments.",
   "website": "https://turbo.hotwired.dev/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

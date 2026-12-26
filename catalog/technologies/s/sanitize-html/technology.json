@@ -8,5 +8,6 @@
   ],
   "package": "sanitize-html",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/apostrophecms/apostrophe/tree/main/packages/sanitize-html#readme"
 }

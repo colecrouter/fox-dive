@@ -9,5 +9,6 @@
   "package": "dexie",
   "label": "Dexie.js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://dexie.org"
 }

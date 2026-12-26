@@ -9,5 +9,6 @@
   "package": "animejs",
   "label": "Anime.js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://animejs.com"
 }

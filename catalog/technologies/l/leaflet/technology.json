@@ -9,5 +9,6 @@
   "description": "Interactive maps with tile layers, markers and overlays.",
   "website": "https://leafletjs.com/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

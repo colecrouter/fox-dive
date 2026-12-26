@@ -295,6 +295,28 @@ try {
             });
         })()`),
 		);
+		assert.ok(
+			await popup.evaluate(`(async () => {
+          const panel = document.querySelector("#content");
+          const row = document.querySelector("#heading-library").parentElement.querySelector(".technology:last-child");
+          const summary = row.querySelector("summary");
+          summary.click();
+          const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+          await frame();
+          await frame();
+          await Promise.allSettled(row.getAnimations({ subtree: true }).map(animation => animation.finished));
+          await frame();
+          const article = row.querySelector("article");
+          const visible = article.querySelector(".source").getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom;
+          const correct = article.querySelector(".tags li")?.textContent === "State management" &&
+            article.querySelector("a")?.hostname === "redux-toolkit.js.org" &&
+            article.querySelector(".source .index")?.textContent === "#1";
+          summary.click();
+          panel.scrollTop = 0;
+          return visible && correct;
+        })()`),
+			"Opening Redux Toolkit reveals its function, website and matching script inside the list",
+		);
 		await popup.send("Emulation.setEmulatedMedia", {
 			features: [{ name: "prefers-reduced-motion", value: "reduce" }],
 		});
@@ -334,9 +356,9 @@ try {
       })()`),
 		);
 		await popup.evaluate('document.querySelector("#settings").click()');
-		assert.doesNotMatch(report, /scripts analyzed/);
+		assert.doesNotMatch(report, /scripts? analyzed/);
 		await popup.evaluate('document.querySelector("#coverage summary").click()');
-		assert.match(await popup.report(), /1 of 1 scripts analyzed/);
+		assert.match(await popup.report(), /1 of 1 script analyzed/);
 		await popup.evaluate('document.querySelector("#coverage summary").click()');
 		assert.match(report, /Shopify\nLikely/);
 		assert.match(report, /Redux Toolkit\nLikely/);

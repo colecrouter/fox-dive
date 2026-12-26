@@ -8,5 +8,6 @@
   ],
   "description": "Web traffic and audience analytics.",
   "website": "https://marketingplatform.google.com/about/analytics/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

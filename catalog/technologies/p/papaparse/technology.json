@@ -9,5 +9,6 @@
   "package": "papaparse",
   "label": "Papa Parse",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://www.papaparse.com/"
 }

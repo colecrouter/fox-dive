@@ -8,5 +8,6 @@
   ],
   "description": "Meta advertising conversion measurement.",
   "website": "https://www.facebook.com/business/tools/meta-pixel",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

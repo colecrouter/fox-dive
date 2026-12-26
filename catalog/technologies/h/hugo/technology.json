@@ -8,5 +8,6 @@
   ],
   "description": "Static site generator written in Go.",
   "website": "https://gohugo.io/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

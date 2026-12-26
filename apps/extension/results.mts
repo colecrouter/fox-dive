@@ -55,3 +55,11 @@ export function popupSections(rows: ReturnType<typeof popupRows>) {
 		groups[id] ? [{ id, label, rows: groups[id] }] : [],
 	);
 }
+
+// Preserve familiar acronyms and punctuation when displaying the catalogue vocabulary.
+export function tagLabel(tag: string) {
+	if (["cdn", "cms", "dom", "http", "ssg", "ui"].includes(tag)) return tag.toUpperCase();
+	if (tag === "e-commerce") return "E-commerce";
+	if (tag === "date-time") return "Date & time";
+	return tag.charAt(0).toUpperCase() + tag.slice(1).replaceAll("-", " ");
+}

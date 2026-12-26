@@ -8,5 +8,6 @@
   ],
   "package": "big.js",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/MikeMcl/big.js#readme"
 }

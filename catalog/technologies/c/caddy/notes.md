@@ -11,3 +11,7 @@ One iteration on frozen development examples moved from 0/4 to 3/4 positives at 
 Express and Vercel appeared on their respective layered examples. No Caddy evidence remained on the plain response with Server removed.
 
 The frozen counts include the suppressed response in [the infrastructure replay](../../../../tests/infrastructure/suppressed.json). The catalogue keeps the detectable inputs.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/caddy.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

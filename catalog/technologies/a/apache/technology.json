@@ -7,5 +7,6 @@
     "web-server"
   ],
   "website": "https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

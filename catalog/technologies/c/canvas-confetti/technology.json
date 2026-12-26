@@ -8,5 +8,6 @@
   ],
   "package": "canvas-confetti",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/catdad/canvas-confetti#readme"
 }

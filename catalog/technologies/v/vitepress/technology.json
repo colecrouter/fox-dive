@@ -8,5 +8,6 @@
     "documentation"
   ],
   "website": "https://vitepress.dev/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

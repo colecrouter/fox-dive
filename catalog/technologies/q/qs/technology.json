@@ -8,5 +8,6 @@
   ],
   "package": "qs",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/ljharb/qs"
 }

@@ -19,3 +19,7 @@ The first pass reached 3/4 fixed positives and 5/5 added positives. The second p
 Started at 17:13 UTC. Fixed 8/9 positives, 0/13 control matches. Compare an import map declaration on jsDelivr and unpkg with ordinary script delivery, remapped bare specifiers and forks. A valid declaration alone says nothing about execution. https://leafletjs.com/
 
 One iteration. Fixed 9/9 positives, 0/13 false positives. Added 1/1 positives, 0/3 false positives. No regressions. The map references a package. A remapped specifier alone is insufficient. No module load is inferred. Development cases only.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/leaflet.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

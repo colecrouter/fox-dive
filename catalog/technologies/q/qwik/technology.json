@@ -8,5 +8,6 @@
     "rendering"
   ],
   "website": "https://qwik.dev/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

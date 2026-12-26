@@ -9,5 +9,6 @@
   "package": "jszip",
   "label": "JSZip",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/Stuk/jszip#readme"
 }

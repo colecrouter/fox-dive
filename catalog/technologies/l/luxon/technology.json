@@ -8,5 +8,6 @@
   ],
   "package": "luxon",
   "status": "supported",
-  "library": true
+  "library": true,
+  "website": "https://github.com/moment/luxon#readme"
 }

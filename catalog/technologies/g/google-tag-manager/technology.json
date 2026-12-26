@@ -8,5 +8,6 @@
   ],
   "description": "Client-side marketing tag management.",
   "website": "https://marketingplatform.google.com/about/tag-manager/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

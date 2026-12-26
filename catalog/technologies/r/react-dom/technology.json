@@ -9,5 +9,6 @@
   "package": "react-dom",
   "status": "supported",
   "library": true,
-  "icon": "icon.svg"
+  "icon": "icon.svg",
+  "website": "https://react.dev/"
 }
