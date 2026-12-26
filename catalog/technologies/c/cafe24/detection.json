@@ -1,0 +1,26 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "cafe24Logo",
+        "cafe24CommerceModule"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "cafe24DefaultDomain",
+        "cafe24CommerceModule"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "cafe24DefaultDomain",
+        "cafe24StandardProductList",
+        "cafe24Layout"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

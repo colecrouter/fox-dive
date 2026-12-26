@@ -1,0 +1,163 @@
+{
+	"catalogVersion": "22b442f42166c154",
+	"pages": [
+		{
+			"url": "https://www.brondell.com/",
+			"id": "bigcommerce",
+			"control": "squarespace",
+			"source": "https://www.bigcommerce.com/articles/ecommerce/ecommerce-marketing/",
+			"repeat": false,
+			"sha256": "de1f8ee9a26d895ad699d11b6681d6e3d2fe27d2be70c54617fea3e4e724c472",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.whitestuff.com/",
+			"id": "bigcommerce",
+			"control": "squarespace",
+			"source": "https://www.bigcommerce.com/articles/ecommerce/ecommerce-marketing/",
+			"repeat": true,
+			"sha256": "7cd6ca32dc304bc8919f83216e685835d3f606328e9377de7d9cd16cb527196b",
+			"targetLevel": null,
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.sportsshoes.com/",
+			"id": "bigcommerce",
+			"control": "squarespace",
+			"source": "https://www.bigcommerce.com/articles/ecommerce/ecommerce-marketing/",
+			"repeat": false,
+			"sha256": "c3172cc863308a21543de08b64d543b400c7dc592370e99411d8d77cb59b055b",
+			"targetLevel": null,
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.justsunnies.com.au/",
+			"id": "bigcommerce",
+			"control": "squarespace",
+			"source": "https://www.bigcommerce.com/articles/ecommerce/ecommerce-marketing/",
+			"repeat": false,
+			"sha256": "9f9df5fee5acd851ed2d3198e74c58e4c6e85ac6d8fbc7ee366dcf39f5010727",
+			"targetLevel": null,
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.cheflouisaellis.com/",
+			"id": "squarespace",
+			"control": "bigcommerce",
+			"source": "https://www.squarespace.com/blog/businesses-launched-on-squarespace",
+			"repeat": false,
+			"sha256": "c35e46e5a67395578d2d2c53bc737418fdb02bd9c7add0811e299a717cdd04cf",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.doughandoil.com/",
+			"id": "squarespace",
+			"control": "bigcommerce",
+			"source": "https://www.squarespace.com/blog/businesses-launched-on-squarespace",
+			"repeat": false,
+			"sha256": "6239a94eca582ce37c3ead274ae78cc841c70c4ce9d6e753f59871061ce27855",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://duohue.com/",
+			"id": "squarespace",
+			"control": "bigcommerce",
+			"source": "https://www.squarespace.com/blog/businesses-launched-on-squarespace",
+			"repeat": false,
+			"unavailable": "HTTP Error 404: Not Found"
+		},
+		{
+			"url": "https://www.grangewinery.com/",
+			"id": "squarespace",
+			"control": "bigcommerce",
+			"source": "https://www.squarespace.com/blog/businesses-launched-on-squarespace",
+			"repeat": false,
+			"sha256": "ce08f6da7061eafc28573b641c54a3e29ecebf910d1675b6eb9f3c64a84724c7",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://whereby.com/",
+			"id": "framer",
+			"control": "webflow",
+			"source": "https://www.framer.com/stories/whereby/",
+			"repeat": false,
+			"sha256": "0a990205e4a1ad1e66a029691fe56fcbe95272c215c432ff92c813c41b707fd0",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://miro.com/",
+			"id": "framer",
+			"control": "webflow",
+			"source": "https://www.framer.com/stories/miro/",
+			"repeat": false,
+			"sha256": "43366b53f6e0a3a02d40a446f30a7dfa5851cbfbcb4af40fe5afcf807a40018f",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.possiblefinance.com/",
+			"id": "framer",
+			"control": "webflow",
+			"source": "https://www.framer.com/stories/possible/",
+			"repeat": false,
+			"sha256": "4393a95f4e3559134b096233dfdfaa3f3a9523ffc32fda34d9331985c25aa500",
+			"targetLevel": "Probable",
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.bilt.com/",
+			"id": "framer",
+			"control": "webflow",
+			"source": "https://www.framer.com/stories/bilt/",
+			"repeat": false,
+			"sha256": "26b971371908501c267207c07f9ae2fa64b4e2966c0e14d10d6ec31bd79dffc2",
+			"targetLevel": null,
+			"controlLevel": null
+		},
+		{
+			"url": "https://commercetools.com/",
+			"id": "webflow",
+			"control": "framer",
+			"source": "https://webflow.com/customers",
+			"repeat": false,
+			"sha256": "0221e39b47f314d18ce2a50bdb06923c90afd2de6a9338f678a1f8e14db4fe41",
+			"targetLevel": "Confirmed match",
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.anrok.com/",
+			"id": "webflow",
+			"control": "framer",
+			"source": "https://webflow.com/customers",
+			"repeat": false,
+			"sha256": "60d01b44c3bfc696156dc33dc1373d9ace341751ff8d3c4b85c6f7630c7080cf",
+			"targetLevel": "Confirmed match",
+			"controlLevel": null
+		},
+		{
+			"url": "https://www.lodgify.com/",
+			"id": "webflow",
+			"control": "framer",
+			"source": "https://webflow.com/customers",
+			"repeat": false,
+			"sha256": "13efeea6fa926840c351980f889c4c6f433f3b8ae8a319a0fc5794472c3daec9",
+			"targetLevel": "Confirmed match",
+			"controlLevel": null
+		},
+		{
+			"url": "https://ebury.com/",
+			"id": "webflow",
+			"control": "framer",
+			"source": "https://webflow.com/customers",
+			"repeat": false,
+			"sha256": "c5e2d66bcabd77f2524649cbf3c88f0da1dfe9d7ce7f92f04212258d002012e1",
+			"targetLevel": "Confirmed match",
+			"controlLevel": null
+		}
+	]
+}

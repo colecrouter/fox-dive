@@ -1,0 +1,146 @@
+[
+  {
+    "pattern": "npm browser script on jsDelivr",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/tinymce.min.js\"></script>"
+  },
+  {
+    "pattern": "WordPress Classic Editor distribution",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<script src=\"/journal/wp-includes/js/tinymce/tinymce.min.js?ver=4911\"></script>"
+  },
+  {
+    "pattern": "modern iframe editor under renamed bundle",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<div class=\"tox tox-tinymce\"><div class=\"tox-edit-area\"><iframe class=\"tox-edit-area__iframe\" title=\"Editor\"></iframe></div></div>"
+  },
+  {
+    "pattern": "legacy iframe editor under renamed bundle",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<div class=\"mce-tinymce\"><div class=\"mce-edit-area\"><iframe id=\"draft_ifr\" title=\"Editor\"></iframe></div></div>"
+  },
+  {
+    "pattern": "plain textarea",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<textarea name=\"draft\">Article</textarea>"
+  },
+  {
+    "pattern": "CKEditor editing surface",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<div class=\"cke cke_reset\"><span class=\"cke_contents\"><iframe class=\"cke_wysiwyg_frame\"></iframe></span></div>"
+  },
+  {
+    "pattern": "Quill editing surface",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<div class=\"ql-container\"><div class=\"ql-editor\" contenteditable=\"true\">Article</div></div>"
+  },
+  {
+    "pattern": "TinyMCE content and theme without editor",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/skins/ui/oxide/skin.min.css\"><article class=\"mce-content-body\"><p>Draft</p></article>"
+  },
+  {
+    "pattern": "TinyMCE adapter without the editor script",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/@tinymce/tinymce-react@6.3.0/lib/cjs/main/ts/index.js\"></script>"
+  },
+  {
+    "pattern": "lookalike hostname",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net.example/npm/tinymce@8.9.0/tinymce.min.js\"></script>"
+  },
+  {
+    "pattern": "WordPress-like suffix inside query",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"/loader.js?next=/wp-includes/js/tinymce/tinymce.min.js\"></script>"
+  },
+  {
+    "pattern": "removed npm editor loader",
+    "source": "Synthetic Resource Timing at a tested pathname",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/tinymce@8.9.0/tinymce.min.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "the editor script requested as data",
+    "source": "Synthetic Resource Timing at a tested pathname",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/tinymce@8.9.0/tinymce.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "legacy unminified npm CDN loader",
+    "expected": true,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<script src=\"https://unpkg.com/tinymce@4.9.11/tinymce.js\"></script>"
+  },
+  {
+    "pattern": "removed WordPress editor loader",
+    "expected": true,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example/journal/wp-includes/js/tinymce/tinymce.min.js?ver=4911",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "WordPress script fetched as data",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example/wp-includes/js/tinymce/tinymce.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "TinyMCE npm auxiliary plugin script alone",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/plugins/link/plugin.min.js\"></script>"
+  },
+  {
+    "pattern": "editor theme without edit surface",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<div class=\"tox tox-tinymce\"><div class=\"tox-edit-area\"></div></div>"
+  },
+  {
+    "pattern": "legacy shell framing an unrelated preview",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<div class=\"mce-tinymce\"><div class=\"mce-edit-area\"><iframe id=\"preview\"></iframe></div></div>"
+  },
+  {
+    "pattern": "WordPress URL in a data script",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<script src=\"/wp-includes/js/tinymce/tinymce.min.js\" type=\"application/json\"></script>"
+  }
+]

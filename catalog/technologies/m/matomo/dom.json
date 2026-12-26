@@ -1,0 +1,8 @@
+[
+  {
+    "key": "matomoCloudScript",
+    "selector": "script[src$=\".matomo.cloud/matomo.js\"]:not([src*=\"?\"]):not([src*=\"#\"]):is([src^=\"https://cdn.matomo.cloud/\"],[src^=\"//cdn.matomo.cloud/\"])",
+    "specificity": "distinctive",
+    "reason": "Matomo tracker URL on the Matomo Cloud CDN."
+  }
+]

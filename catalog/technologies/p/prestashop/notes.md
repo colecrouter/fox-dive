@@ -1,0 +1,53 @@
+# PrestaShop
+
+Started 2026-12-26 06:32 UTC at catalog revision fc173a1. New ID, so there were no earlier cases. Sources are tagged checkouts of [PrestaShop](https://github.com/PrestaShop/PrestaShop) 1.6.1.24, 1.7.0.0, 1.7.8.11, 8.2.9 and 9.2.2, [Classic](https://github.com/PrestaShop/classic-theme) 3.1.2, [Hummingbird](https://github.com/PrestaShop/hummingbird) 2.1.3 and the [thirty bees](https://github.com/thirtybees/thirtybees) 1.7.1 fork. All fixtures are original.
+
+## Observations
+
+- The 1.6 default theme writes `<meta name="generator" content="PrestaShop">`. The read 1.7+ themes write no generator.
+- Core 1.7 through 9 declares `var prestashop = {...}` including `static_token`.
+- Classic and Hummingbird cart previews are `.blockcart.cart-preview` with a `ps_shoppingcart` refresh URL.
+- Core 1.7+ body classes include `lang-`, `country-`, `currency-` and `tax-display-*`.
+
+## Rejected evidence
+
+thirty bees forks 1.6 and keeps `static_token`, `baseDir`, `ajax_cart_*`, `blockcart`, jQuery plugins and much of the theme markup, so none of those count. It sends its own `Powered-By` and rewrites theme generators to "thirty bees". `/themes/`, `/modules/`, `/img/` and `controller=` URLs are too generic. Footer credit text is editable.
+
+## Results
+
+Baseline (generator only): 1/8 positives, 0/7 controls. Iteration 1: 8/8 with one control activation, where `var prestashopLink` met an unrelated `"static_token":` in one script. Iteration 2 anchored the inline probe to the object opening and added cases: 9/10 with `--render`, 0/11 controls. New: 1/2 positives, 0/4 controls. Catalog fixtures: 8 positive and 8 negative pass. No secondary hits. At this stage the module script left only in Resource Timing was missed.
+
+Local Chromium recipes initialize synthetic globals. Theme output was inspected in PHP templates.
+
+## Gaps
+
+- thirty bees skips its generator rewrite when a theme header is not writable. Such a shop would keep the PrestaShop generator and be misreported.
+- A 1.6 shop with the generator removed is missed. Its remaining markup is shared with the fork.
+- On 1.7+, custom themes with inline JavaScript moved to a file, replaced body classes and combined assets can be missed offline.
+- Headless and admin pages are out of scope.
+
+## Precision review
+
+Frozen at 2026-12-26 06:48 UTC at revision `fc173a1`, with Chromium enabled. The [shopping cart module](https://github.com/PrestaShop/ps_shoppingcart/blob/dev/ps_shoppingcart.php) and [search bar module](https://github.com/PrestaShop/ps_searchbar/blob/dev/ps_searchbar.php) register their exact JavaScript paths. These paths now match script declarations and script timing. The cart selector checks the refresh route or a bounded module parameter alongside the original classes. Locale classes and commented JavaScript examples are controls. The rendered probe reads the descriptive `prestashop.urls` property used in core 1.7 through 9.
+
+The fixed development cases fell from 9/10 to 6/10 positives with 0/11 false positives. The original script timing miss recovered. Four old positives regressed. Two are inline-only objects, a mechanism the narrowed rules do not parse. Locale-only classes and the synthetic token-only global are ambiguous attribution. The new runtime fixture and search script timing case both passed, and 0/5 new controls activated.
+
+All 5 positive and 12 negative catalog fixtures passed. The evaluation had no secondary hits.
+
+## Copied-fragment review
+
+The final iteration began at 07:07 UTC on 2026-12-26 at revision `fc173a1`. Both evaluation runs included the Chromium cases.
+
+Independent storefront evaluation found that a copied cart preview still matched after scripts, theme links and configuration were removed. The Classic and Hummingbird cart routes now require a single executable inline script containing the core declaration, a cart object and base URL configuration. The generator, live URL configuration and exact cart and search module scripts retain their existing checks. The inline rule uses descriptive field names. [Core controller](https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php) · [Core script template](https://github.com/PrestaShop/PrestaShop/blob/8.2.9/themes/javascript.tpl)
+
+The frozen positives went from 8/12 to 6/12, with 0/16 fixed false positives on both runs. The two earlier cart-only positives now abstain because attribution is ambiguous. The [development observations](../../../../tools/evaluation/fixtures/development/observations.json) retain the original HTML and labels. The two inline-only examples still lack corroborating markup. The locale-only and synthetic global examples remain ambiguous. The script timing cases and the Chromium URL configuration case still match.
+
+Both new source-derived positives matched with storefront configuration and cart markup. None of the five new controls matched. They cover copied markup alone, configuration alone, and copied markup with inert, incomplete or split script text. The full evaluation found 8/14 positives and 0/21 false positives. Focused catalog fixtures passed 5 positives and 17 negatives. Snapshot comparison exited with two regressions, and the JSON report had no secondary findings.
+
+The static probe depends on stock assignment spacing and the compact JSON cart opening. Reordered properties, minification or a moved declaration can lose this fallback. The collector scans script text including comments and cannot establish that the fragments belong to the same object. Markup copied with matching script text can still match. The added fixtures are original, source-derived examples. The earlier independent evaluation used actual storefront output.
+
+## Combined catalog check
+
+A generator copied into an article no longer qualifies. The rule inspects metadata directly under the document head.
+
+The December 26, 2026 comparison against the 07:28 UTC freeze retained 8/14 positives with no matches on 21 fixed controls. The added control stayed clear.

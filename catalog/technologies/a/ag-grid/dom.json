@@ -1,0 +1,8 @@
+[
+  {
+    "key": "agGridGeneratedLayout",
+    "selector": ".ag-root-wrapper > .ag-root-wrapper-body .ag-root :is(.ag-grid-viewport, .ag-header .ag-header-cell[role=\"columnheader\"][col-id])",
+    "specificity": "distinctive",
+    "reason": "An AG Grid wrapper contains its generated viewport or column-header structure."
+  }
+]

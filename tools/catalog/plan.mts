@@ -17,6 +17,7 @@ const checkFields = new Set([
 	"serverTiming",
 	"sameOriginImages",
 	"contains",
+	"scriptSuffixes",
 	"tag",
 	"path",
 	"prefix",
@@ -94,6 +95,17 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 			: specificities.includes(specificity!),
 		id + " invalid specificity",
 	);
+	if (Object.hasOwn(check, "scriptSuffixes")) {
+		assert(
+			Object.keys(check).every((k) =>
+				["key", "specificity", "reason", "scriptSuffixes"].includes(k),
+			),
+			id + " script suffixes require a standalone check",
+		);
+		assert(specificity !== "identifying", id + " invalid script suffix specificity");
+		assert(Array.isArray(check.scriptSuffixes), id + " invalid script suffix list");
+		return;
+	}
 
 	assert(
 		[
@@ -165,6 +177,7 @@ function indexCheck(
 	}
 	if (responseHeader) return indexHeader(plan, signatures, id, key, responseHeader);
 	if (serverTiming) return indexTiming(plan, signatures, id, key, serverTiming);
+	if (check.scriptSuffixes) return indexScriptSuffixes(plan, id, key, check.scriptSuffixes);
 	if (pkg) return indexPackage(plan, id, check, pkg);
 	if (cssPatterns) return indexPatterns(plan, signatures, id, check, cssPatterns);
 
@@ -259,6 +272,31 @@ function indexCheck(
 		initiator,
 		minimum,
 	]);
+}
+
+function indexScriptSuffixes(plan: Plan, id: string, key: string, suffixes: string[]) {
+	assert(
+		suffixes.length > 0 && suffixes.length <= 16 && new Set(suffixes).size === suffixes.length,
+		id + " invalid script suffix list",
+	);
+	const index: NonNullable<Plan["scriptSuffixes"]> = (plan.scriptSuffixes ??= Object.create(null));
+	for (const suffix of suffixes) {
+		assert(
+			typeof suffix === "string" &&
+				suffix.length <= 512 &&
+				/^(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]*){2,}\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.m?js$/.test(suffix),
+			id + " invalid script suffix",
+		);
+		const candidates = (index[suffix.slice(suffix.lastIndexOf("/") + 1)] ??= []);
+		// Each suffix begins with a slash, so an overlap must align on a segment boundary.
+		const owner = candidates.find(
+			(candidate) =>
+				candidate.key !== key &&
+				(suffix.endsWith(candidate.suffix) || candidate.suffix.endsWith(suffix)),
+		);
+		assert(!owner, id + " overlapping script suffix with " + owner?.key);
+		candidates.push({ key, suffix });
+	}
 }
 
 /** A list of allowed header values is one signal. Reserve each value individually

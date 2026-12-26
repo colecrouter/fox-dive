@@ -1,0 +1,14 @@
+[
+  {
+    "key": "typo3ExtensionAsset",
+    "contains": "/typo3conf/ext/",
+    "specificity": "supporting",
+    "reason": "The page references a public TYPO3 extension asset."
+  },
+  {
+    "key": "typo3TempAsset",
+    "contains": "/typo3temp/",
+    "specificity": "supporting",
+    "reason": "The page references a TYPO3 generated temporary asset."
+  }
+]

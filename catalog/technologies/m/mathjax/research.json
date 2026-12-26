@@ -1,6 +1,34 @@
 {
+  "dom": {
+    "status": "investigated",
+    "reason": "Locally rendered 2.7.9 TeX with CommonHTML, HTML-CSS and SVG. Explicit v2 config and math/tex input can remain as inert markup with no loader or frame. The detector requires renderer-specific descendants for markup attribution."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "The v2 renderers use different injected styles. The application observations identify live output. Copied styles or inaccessible sheets give no reliable standalone attribution in this draft."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked the exact MathJax.js boot file for 2.7.9 on cdnjs, jsDelivr and unpkg. The npm package and CDN paths preserve ownership, which an arbitrary local filename lacks. Verified the exact cdnjs minified loader and TeX/AMS HTML, CommonHTML and SVG configuration paths. The rule reports the MathJax asset reference at Probable even if the loader is local."
+  },
   "timing": {
     "status": "investigated",
-    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+    "reason": "Chromium replayed the actual cdnjs loader and retained its script timing after removal. Fetching the same URL alone stayed clear. Timing eviction can hide this evidence. Offline replay retained script timing after the pinned TeX/AMS configuration tags were removed. The exact URL and initiator cannot separate failed requests from successful delivery or establish that typesetting occurred."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "All three v2 renderers populate MathJax.Hub and Hub.Queue after initialization. The configuration-only control already owns MathJax. No new runtime selector is needed to recover the verified markup and loader gaps."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No trained reference or structural module was used for this page draft. Renamed or embedded code can require a different source of attribution before it renders."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The v2 browser renderer consumes document input. Navigation metrics are supplied by the page server."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Typeset output does not identify the responding server or imply any selected document response header."
   }
 }

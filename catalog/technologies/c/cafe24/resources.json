@@ -1,0 +1,8 @@
+[
+  {
+    "key": "cafe24DefaultDomain",
+    "specificity": "supporting",
+    "reason": "Document uses the Cafe24 default domain shape.",
+    "documentSubdomain": "cafe24.com"
+  }
+]

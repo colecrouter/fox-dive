@@ -1,0 +1,12 @@
+{
+  "name": "Contact Form 7",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "description": "WordPress plugin for publishing forms.",
+  "website": "https://contactform7.com",
+  "status": "supported"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "key": "rankMathSchema",
+    "selector": "script.rank-math-schema[type=\"application/ld+json\"]:not(:empty), script.rank-math-schema-pro[type=\"application/ld+json\"]:not(:empty)",
+    "specificity": "distinctive",
+    "reason": "The document contains a JSON-LD script with a Rank Math schema class."
+  },
+  {
+    "key": "rankMathHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "Search Engine Optimization by Rank Math - https://rankmath.com/",
+        "end": "/Rank Math WordPress SEO plugin",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered English opening and closing comments used by Rank Math."
+  },
+  {
+    "key": "rankMathProHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "Search Engine Optimization by Rank Math PRO - https://rankmath.com/",
+        "end": "/Rank Math WordPress SEO plugin",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered English opening and closing comments used by Rank Math PRO."
+  },
+  {
+    "key": "rankMathShortUrlHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "Search Engine Optimization by Rank Math - https://s.rankmath.com/home",
+        "end": "/Rank Math WordPress SEO plugin",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered English opening and closing comments used by Rank Math with its earlier short URL."
+  },
+  {
+    "key": "rankMathProShortUrlHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "Search Engine Optimization by Rank Math PRO - https://s.rankmath.com/home",
+        "end": "/Rank Math WordPress SEO plugin",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered English opening and closing comments used by Rank Math PRO with its earlier short URL."
+  },
+  {
+    "key": "rankMathLegacyHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "Search Engine Optimization by Rank Math - https://mythemeshop.com/plugins/wordpress-seo/",
+        "end": "/Rank Math WordPress SEO plugin",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered English opening and closing comments used by Rank Math with its original publisher URL."
+  }
+]

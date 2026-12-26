@@ -21,6 +21,11 @@ export default defineConfig({
 			},
 			build: { dependsOn: ["validate"], command: "node tools/build.mts" },
 			dev: { dependsOn: ["prepare", "catalog:build"], command: "node tools/build.mts --dev" },
+			"benchmark:collector": {
+				dependsOn: ["catalog:build"],
+				command: "node tests/comparison/collector.mts",
+			},
+			"validation:local": { dependsOn: ["build"], command: "node tests/validation/local.mts" },
 			"test:sidebar": { dependsOn: ["build"], command: "node tests/sidebar.mts" },
 			scan: "node dist/cli/index.mjs",
 
@@ -44,7 +49,7 @@ export default defineConfig({
 			},
 			"test:fixtures": {
 				dependsOn: ["catalog:build"],
-				command: "node --test tests/browser/fixtures.test.mts",
+				command: "node --test tests/browser/*.test.mts",
 			},
 			verify: [
 				"vp run lint",
@@ -53,7 +58,7 @@ export default defineConfig({
 				"node tools/check-structural.mts",
 				"cargo test --locked --features native",
 				"vp run test",
-				"node --test tests/browser/fixtures.test.mts",
+				"node --test tests/browser/*.test.mts",
 				"node tests/smoke.mts",
 				"node tests/sidebar.mts",
 			],

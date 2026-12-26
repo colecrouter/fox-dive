@@ -1,0 +1,92 @@
+[
+  {
+    "pattern": "Sphinx 5.3 nested Alabaster HTML",
+    "source": "Local Sphinx 5.3.0 html build, minimal original fixture",
+    "expected": true,
+    "html": "<script data-url_root=\"../../\" id=\"documentation_options\" src=\"../../_static/documentation_options.js\"></script>"
+  },
+  {
+    "pattern": "Sphinx 9.1 root Alabaster HTML",
+    "source": "Local Sphinx 9.1.1 html build, minimal original fixture",
+    "expected": true,
+    "html": "<script src=\"_static/documentation_options.js?v=590429e0\"></script><script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Sphinx 9.1 nested Alabaster HTML",
+    "source": "Local Sphinx 9.1.1 html build, minimal original fixture",
+    "expected": true,
+    "html": "<script src=\"../../_static/documentation_options.js?v=590429e0\"></script><script src=\"../../_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Sphinx 9.1 Furo single-page manual",
+    "source": "Local Sphinx 9.1.1 singlehtml build with Furo 2025.12.19, minimal original fixture",
+    "expected": true,
+    "html": "<body><main><h1>Field guide</h1></main><script src=\"_static/documentation_options.js?v=91231cdd\"></script><script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script></body>"
+  },
+  {
+    "pattern": "Sphinx 9.1 standalone Read the Docs theme",
+    "source": "Local Sphinx 9.1.1 dirhtml build with sphinx-rtd-theme 3.1.0, minimal original fixture",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"../../../_static/css/theme.css\"><script src=\"../../../_static/documentation_options.js?v=83434eea\"></script><script src=\"../../../_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Material for MkDocs",
+    "source": "https://test-builds.readthedocs.io/en/mkdocs-material/",
+    "expected": false,
+    "html": "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.7.7\"><script src=\"assets/javascripts/bundle.min.js\"></script><head><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"latest\"></head>"
+  },
+  {
+    "pattern": "Standalone Docutils HTML5 output",
+    "source": "Local Docutils 0.22.4 rst2html5 build, minimal original fixture",
+    "expected": false,
+    "html": "<meta name=\"generator\" content=\"Docutils 0.22.4: https://docutils.sourceforge.io/\"><main><h1>Equipment checklist</h1></main>"
+  },
+  {
+    "pattern": "Copied Read the Docs theme assets",
+    "source": "Synthetic theme-only lookalike",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"_static/css/theme.css\"><nav class=\"wy-nav-side\" data-toggle=\"wy-nav-shift\"></nav>"
+  },
+  {
+    "pattern": "Legacy attributes attached to unrelated script",
+    "source": "Synthetic script filename control",
+    "expected": false,
+    "html": "<script id=\"documentation_options\" data-url_root=\"./\" src=\"_static/app.js\"></script>"
+  },
+  {
+    "pattern": "Both script names in request queries",
+    "source": "Synthetic URL boundary control",
+    "expected": false,
+    "html": "<script src=\"router.js?next=_static/documentation_options.js?v=590429e0\"></script><script src=\"router.js?next=_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Sphinx-like script filename suffix",
+    "source": "Synthetic URL filename boundary control",
+    "expected": false,
+    "html": "<script src=\"_static/documentation_options.js.backup?v=590429e0\"></script><script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Copies of both scripts on a foreign CDN",
+    "source": "Synthetic off-origin example assets",
+    "expected": false,
+    "html": "<script src=\"https://cdn.example.org/samples/_static/documentation_options.js?v=590429e0\"></script><script src=\"https://cdn.example.org/samples/_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Sphinx highlighting used alone",
+    "source": "Synthetic copied helper control",
+    "expected": false,
+    "html": "<script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script>"
+  },
+  {
+    "pattern": "Python standard-library docs without generator branding",
+    "expected": true,
+    "source": "https://docs.python.org/3/library/",
+    "html": "<head><meta name=\"readthedocs-addons-api-version\" content=\"1\"><script src=\"../_static/documentation_options.js?v=a2b7587d\"></script><script src=\"../_static/sphinx_highlight.js?v=6ffebe34\"></script></head>"
+  },
+  {
+    "pattern": "Sphinx Search generator namesake",
+    "expected": false,
+    "source": "Synthetic namesake control for Sphinx Search",
+    "html": "<meta name=\"generator\" content=\"Sphinx Search 3.7\"><p>Full-text search manual</p>"
+  }
+]

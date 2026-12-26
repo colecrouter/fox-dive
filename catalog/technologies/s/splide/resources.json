@@ -1,0 +1,23 @@
+[
+  {
+    "key": "splideCdnPackage",
+    "package": "@splidejs/splide",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/js/splide.min.js",
+      "dist/js/splide.js",
+      "dist/js/splide.esm.js",
+      "dist/css/splide.min.css",
+      "dist/css/splide-core.min.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "An exact Splide npm distribution script or stylesheet is referenced or observed on jsDelivr or unpkg."
+  }
+]

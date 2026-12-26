@@ -1,0 +1,12 @@
+[
+  {
+    "key": "prosemirrorViewDesc",
+    "runtime": {
+      "element": [
+        "pmViewDesc"
+      ]
+    },
+    "specificity": "supporting",
+    "reason": "A sampled element owns the pmViewDesc runtime property."
+  }
+]

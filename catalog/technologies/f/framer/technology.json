@@ -1,0 +1,14 @@
+{
+  "name": "Framer",
+  "layers": [
+    "build",
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "cms"
+  ],
+  "description": "Visual website builder and publishing platform.",
+  "website": "https://www.framer.com/",
+  "status": "supported"
+}

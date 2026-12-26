@@ -1,0 +1,14 @@
+[
+  {
+    "key": "squarespaceComment",
+    "specificity": "distinctive",
+    "reason": "The document includes the Squarespace header comment pair.",
+    "probe": {
+      "comment": {
+        "start": "This is Squarespace.",
+        "end": "End of Squarespace Headers",
+        "paired": true
+      }
+    }
+  }
+]

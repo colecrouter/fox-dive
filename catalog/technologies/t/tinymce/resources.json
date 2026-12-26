@@ -1,0 +1,27 @@
+[
+  {
+    "key": "tinyMcePackageScript",
+    "package": "tinymce",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "tinymce.min.js",
+      "tinymce.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "TinyMCE browser script path on an npm package CDN."
+  },
+  {
+    "key": "tinyMceWordPress",
+    "specificity": "distinctive",
+    "reason": "WordPress TinyMCE browser script path.",
+    "scriptSuffixes": [
+      "/wp-includes/js/tinymce/tinymce.min.js"
+    ]
+  }
+]

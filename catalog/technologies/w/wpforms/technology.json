@@ -1,0 +1,12 @@
+{
+  "name": "WPForms",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "description": "WordPress plugin for publishing forms.",
+  "website": "https://wpforms.com",
+  "status": "supported"
+}

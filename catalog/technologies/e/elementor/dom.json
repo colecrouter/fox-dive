@@ -1,0 +1,26 @@
+[
+  {
+    "key": "elementorGenerator",
+    "selector": "head meta[name=\"generator\"][content^=\"Elementor \"][content*=\"; features:\"]",
+    "specificity": "distinctive",
+    "reason": "The document declares Elementor with its generator feature list."
+  },
+  {
+    "key": "elementorDocument",
+    "selector": ".elementor[data-elementor-type]:not([data-elementor-type=\"\"])[data-elementor-id]:not([data-elementor-id=\"\"])",
+    "specificity": "distinctive",
+    "reason": "An Elementor document wrapper declares a type and document ID."
+  },
+  {
+    "key": "elementorWidget",
+    "selector": ".elementor-widget[data-element_type=\"widget\"][data-id]:not([data-id=\"\"])[data-widget_type]:not([data-widget_type=\"\"])",
+    "specificity": "distinctive",
+    "reason": "An Elementor widget wrapper declares its element ID and widget type."
+  },
+  {
+    "key": "elementorKitImage",
+    "selector": "body:is([class^=\"elementor-kit-\"],[class*=\" elementor-kit-\"]) .elementor-widget.elementor-widget-image img[src]:not([src=\"\"])",
+    "specificity": "distinctive",
+    "reason": "An Elementor kit body contains an Elementor image widget."
+  }
+]

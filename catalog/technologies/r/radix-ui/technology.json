@@ -1,0 +1,16 @@
+{
+  "name": "Radix Primitives",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Unstyled React UI primitives for building accessible components and design systems.",
+  "website": "https://www.radix-ui.com/primitives/docs/overview/introduction",
+  "package": "radix-ui",
+  "library": true,
+  "icon": "icon.svg",
+  "status": "supported"
+}

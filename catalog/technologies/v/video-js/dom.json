@@ -1,0 +1,8 @@
+[
+  {
+    "key": "videojsPlayer",
+    "selector": ":is(.vjs-paused,.vjs-playing) .vjs-tech",
+    "reason": "Video.js player state surrounds its media technology element.",
+    "specificity": "distinctive"
+  }
+]

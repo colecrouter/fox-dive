@@ -1,0 +1,12 @@
+{
+  "name": "TYPO3",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Open source content management system, distinct from Neos and Flow.",
+  "website": "https://typo3.org",
+  "status": "supported"
+}

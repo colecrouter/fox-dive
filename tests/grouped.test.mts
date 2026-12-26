@@ -123,6 +123,59 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
+test("shared graphics helpers contribute no gl-matrix or d3-shape votes, even across chunks", () => {
+	// Cover the older clone implementation and readable variants that the
+	// current zrender and PixiJS comparison builds no longer reproduce.
+	const keys = new Set([
+		"3f828f6d424a790cdf104d68", // zrender 4 vector.clone
+		"849a7c356d5b01872508ba93",
+		"bc481d8bb757e58e2444cc89", // vec2.transformMat2d
+		"57684ed3826527b0cea02158", // mat3.adjoint
+		"cffed1e8a0c452053095b1cb", // mat3.multiply
+		"7554ae304a4ca7ba3fc93c88", // intersect
+		"02541f261800a748348d14c5", // cornerTangents
+	]);
+	const controls = {
+		"gl-matrix": ["zrender/lib/core/vector.js", "zrender/lib/core/matrix.js", "pixi.js", "d3-geo"],
+		"d3-shape": ["zrender/lib/graphic/helper/roundSector.js"],
+	};
+	for (const [id, paths] of Object.entries(controls)) {
+		const file = `catalog/technologies/${id[0]}/${id}/javascript/comparisons.lock`;
+		const { builds }: { builds: { entry: string; variant: string; keys: string[] }[] } = JSON.parse(
+			read(file, "utf8"),
+		);
+		for (const path of paths) {
+			for (const variant of ["readable", "min", "swc"]) {
+				const build = builds.find((b) => b.entry === path && b.variant === variant);
+				assert(build?.keys.length, `Missing ${variant} comparison for ${path}`);
+				for (const key of build.keys) keys.add(key);
+			}
+		}
+	}
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		for (const key of keys)
+			assert.ok(!find(key)?.some((hit) => Object.hasOwn(controls, hit.name)), key);
+	}
+});
+
+test("d3-shape 3.1 arcs retain a centroid and one setter vote across three builds", () => {
+	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
+		const find = lookup(read(path));
+		const vote = (key: string) => {
+			const hit = find(key)?.find((entry) => entry.name === "d3-shape");
+			assert(typeof hit?.vote === "number", key);
+			return hit.vote;
+		};
+		// arc.padRadius, area.x1 and area.y1 share one implementation.
+		const setter = vote("3a3994bead95e9f36c4b004d");
+		assert.equal(vote("e39e4a8dd49012094ba348a9"), setter);
+		assert.equal(vote("b0f61a22c25dfb6e537fbfa3"), setter);
+		assert.notEqual(vote("1331c73330bbe253553a9a6a"), setter); // arc.centroid
+		assert.notEqual(vote("657f6bb3fa72ad8803be3a05"), setter); // line.context
+	}
+});
+
 test("localForage helpers stay below the core threshold even across chunks", () => {
 	// The serializer and IndexedDB support check can ship without the storage API.
 	// Check the union so two helpers cannot corroborate one another across files.

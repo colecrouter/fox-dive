@@ -1,0 +1,174 @@
+[
+  {
+    "pattern": "Custom-domain Sphinx docs with Addons",
+    "source": "https://docs.readthedocs.com/platform/stable/addons.html",
+    "expected": true,
+    "html": "<head><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "documentUrl": "https://docs.readthedocs.com/platform/stable/addons.html"
+  },
+  {
+    "pattern": "Community-hosted Material for MkDocs with Addons",
+    "source": "https://test-builds.readthedocs.io/en/mkdocs-material/",
+    "expected": true,
+    "html": "<head><meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.7.7\"><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"example-manual\"><meta name=\"readthedocs-version-slug\" content=\"preview\"></head>",
+    "documentUrl": "https://test-builds.readthedocs.io/en/mkdocs-material/"
+  },
+  {
+    "pattern": "Quiet Community project hostname",
+    "source": "https://readthedocs-addons.readthedocs.io/index.html, synthetic replay with Addons markup omitted",
+    "expected": true,
+    "html": "<main>Field guide</main>",
+    "documentUrl": "https://readthedocs-addons.readthedocs.io/index.html"
+  },
+  {
+    "pattern": "Quiet Business project hostname",
+    "source": "https://lasp-libera-sdc-libera-utils.readthedocs-hosted.com/en/2.4.3/developer-docs/documentation_generation.html, synthetic replay with Addons markup omitted",
+    "expected": true,
+    "html": "<main>Equipment checklist</main>",
+    "documentUrl": "https://lasp-libera-sdc-libera-utils.readthedocs-hosted.com/en/2.4.3/developer-docs/documentation_generation.html"
+  },
+  {
+    "pattern": "Local Sphinx build with the RTD theme",
+    "source": "Local Sphinx 9.1.1 dirhtml build with sphinx-rtd-theme 3.1.0, minimal original fixture",
+    "expected": false,
+    "html": "<head><script src=\"_static/documentation_options.js?v=83434eea\"></script><script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script></head><link rel=\"stylesheet\" href=\"_static/css/theme.css\"><div class=\"rst-versions\"></div>",
+    "documentUrl": "https://docs.example.invalid/"
+  },
+  {
+    "pattern": "Python docs declare Addons API version only",
+    "source": "https://docs.python.org/3/library/",
+    "expected": false,
+    "html": "<head><meta name=\"readthedocs-addons-api-version\" content=\"1\"></head>",
+    "documentUrl": "https://docs.python.org/3/library/"
+  },
+  {
+    "pattern": "Standalone MkDocs generator",
+    "source": "https://www.mkdocs.org/",
+    "expected": false,
+    "html": "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.7.7\">",
+    "documentUrl": "https://www.mkdocs.org/"
+  },
+  {
+    "pattern": "GitHub Pages project linking to hosted docs",
+    "source": "Synthetic GitHub Pages control",
+    "expected": false,
+    "html": "<a href=\"https://example.readthedocs.io/en/stable/\">Guide</a><iframe src=\"https://example.readthedocs-hosted.com/en/stable/\"></iframe>",
+    "documentUrl": "https://example.github.io/"
+  },
+  {
+    "pattern": "Read the Docs Community hosting apex",
+    "source": "Synthetic hostname boundary control",
+    "expected": false,
+    "html": "<p>Hosted platform</p>",
+    "documentUrl": "https://readthedocs.io/"
+  },
+  {
+    "pattern": "Read the Docs Business hosting apex",
+    "source": "Synthetic hostname boundary control",
+    "expected": false,
+    "html": "<p>Hosted platform</p>",
+    "documentUrl": "https://readthedocs-hosted.com/"
+  },
+  {
+    "pattern": "Hostname with misleading hosted domain suffix",
+    "source": "Synthetic hostname boundary control",
+    "expected": false,
+    "html": "<a href=\"https://example.readthedocs.io/en/stable/\">Guide</a><iframe src=\"https://example.readthedocs-hosted.com/en/stable/\"></iframe>",
+    "documentUrl": "https://demo.readthedocs.io.example.invalid/"
+  },
+  {
+    "pattern": "Deeper hostname on the hosting base domain",
+    "source": "Synthetic hostname depth control",
+    "expected": false,
+    "html": "<p>Nested hostname</p>",
+    "documentUrl": "https://guide.demo.readthedocs.io/"
+  },
+  {
+    "pattern": "Non-default port on the hosting base domain",
+    "source": "Synthetic hosted port control",
+    "expected": false,
+    "html": "",
+    "documentUrl": "https://demo.readthedocs.io:8443/"
+  },
+  {
+    "pattern": "Same asset basename on a foreign origin",
+    "source": "Synthetic off-origin script control",
+    "expected": false,
+    "html": "<head><script async src=\"https://example.invalid/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "documentUrl": "https://docs.example.invalid/"
+  },
+  {
+    "pattern": "Addons script path in query only",
+    "source": "Synthetic query boundary control",
+    "expected": false,
+    "html": "<head><script async src=\"/bootstrap.js?asset=/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "documentUrl": "https://docs.example.invalid/"
+  },
+  {
+    "pattern": "Addons script path with misleading suffix",
+    "source": "Synthetic pathname boundary control",
+    "expected": false,
+    "html": "<head><script async src=\"/_/static/javascript/readthedocs-addons.js.backup\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "documentUrl": "https://docs.example.invalid/"
+  },
+  {
+    "pattern": "Relative Addons asset resolved to foreign base",
+    "source": "Synthetic base-URL control",
+    "expected": false,
+    "html": "<head><base href=\"https://example.invalid/\"><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "documentUrl": "https://docs.example.invalid/"
+  },
+  {
+    "pattern": "Legacy embed without current hosting evidence",
+    "source": "Synthetic archived-build markup control",
+    "expected": false,
+    "html": "<script src=\"https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js\"></script>",
+    "documentUrl": "https://docs.example.invalid/"
+  },
+  {
+    "pattern": "Custom-host Addons URL alone with script initiator",
+    "source": "Simulated timing for the path observed in public Addons injection, with markup absent",
+    "expected": false,
+    "html": "",
+    "documentUrl": "https://docs.example.invalid/",
+    "requests": [
+      {
+        "name": "https://docs.example.invalid/_/static/javascript/readthedocs-addons.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Custom-host Addons URL alone with img initiator",
+    "source": "Simulated timing for the path observed in public Addons injection, with markup absent",
+    "expected": false,
+    "html": "",
+    "documentUrl": "https://docs.example.invalid/",
+    "requests": [
+      {
+        "name": "https://docs.example.invalid/_/static/javascript/readthedocs-addons.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Community hostname with removed Addons loader and script timing",
+    "expected": true,
+    "source": "https://readthedocs-addons.readthedocs.io/index.html, simulated removed loader and script timing",
+    "html": "<p>Field guide</p>",
+    "documentUrl": "https://readthedocs-addons.readthedocs.io/index.html",
+    "requests": [
+      {
+        "name": "https://readthedocs-addons.readthedocs.io/_/static/javascript/readthedocs-addons.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Read the Docs project and version metadata without injected loader",
+    "expected": false,
+    "source": "Synthetic project metadata copied into a nonhosted template",
+    "html": "<head><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "documentUrl": "https://docs.example.invalid/"
+  }
+]

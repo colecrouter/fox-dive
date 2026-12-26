@@ -1,0 +1,24 @@
+[
+  {
+    "hosts": [
+      "embed.typeform.com"
+    ],
+    "tag": "script",
+    "path": "/next/embed.js",
+    "initiator": "script",
+    "reason": "The Typeform embed SDK is referenced by a script or remains in script resource timing.",
+    "key": "typeformObserved",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "embed.typeform.com"
+    ],
+    "tag": "script",
+    "path": "/embed.js",
+    "initiator": "script",
+    "reason": "The legacy Typeform embed SDK is referenced by a script or remains in script resource timing.",
+    "key": "typeformLegacy",
+    "specificity": "identifying"
+  }
+]

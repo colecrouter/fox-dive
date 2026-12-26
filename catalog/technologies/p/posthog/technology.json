@@ -1,0 +1,14 @@
+{
+  "name": "PostHog",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics",
+    "feature-flags"
+  ],
+  "description": "Web product analytics and feature instrumentation.",
+  "website": "https://posthog.com",
+  "package": "posthog-js",
+  "status": "supported"
+}

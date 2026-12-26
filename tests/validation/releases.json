@@ -1,0 +1,194 @@
+{
+	"catalogVersion": "22b442f42166c154",
+	"targets": [
+		"react",
+		"react-dom",
+		"jquery",
+		"vue",
+		"preact",
+		"lit-html",
+		"lodash",
+		"axios",
+		"moment",
+		"dayjs",
+		"redux",
+		"d3-shape",
+		"gl-matrix"
+	],
+	"draws": [
+		{
+			"name": "swagger-ui-dist",
+			"version": "5.17.14",
+			"url": "https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-5.17.14.tgz",
+			"sha256": "c57badf459aa6e65cc036b3862d0502a63f9a22546407ffcb0e64f85f816bb28",
+			"maps": 5,
+			"cases": [
+				{
+					"path": "package/swagger-ui-bundle.js",
+					"js": "c2e4a9ef08144839ff47c14202063ecfe4e59e70a4e7154a26bd50d880c88ba1",
+					"map": "5c0d0705c0079e3c1b24ae88062dfc25968f4f9754de8fa14cbb548af8996954",
+					"segments": {
+						"lodash": 13020,
+						"react-dom": 27627,
+						"react": 1236,
+						"redux": 497
+					},
+					"supported": ["react-dom", "react", "redux"]
+				},
+				{
+					"path": "package/swagger-ui-es-bundle.js",
+					"js": "eb5860a4aff8e9cdb7753056739ee1724cc89baaaab326e75d3936062e06b551",
+					"map": "171f05a871126ae4df66ed40a03df7ad0b9731ab4c32fdf69a3abb8cfed35bb2",
+					"segments": {
+						"lodash": 13020,
+						"react-dom": 27627,
+						"react": 1236,
+						"redux": 497
+					},
+					"supported": ["react-dom", "react", "redux"]
+				},
+				{
+					"path": "package/swagger-ui-standalone-preset.js",
+					"js": "33b7a6f5afcac4902fdf93281be2d2e12db15f241d384606e6e6d17745b7f86f",
+					"map": "636241e41c2be5a7f2c2f5e6c3f97221119b79f47acefc61b209568a8585bfd4",
+					"segments": {
+						"lodash": 5817,
+						"react": 1236
+					},
+					"supported": ["react"]
+				}
+			]
+		},
+		{
+			"name": "swagger-editor-dist",
+			"version": "4.14.0",
+			"url": "https://registry.npmjs.org/swagger-editor-dist/-/swagger-editor-dist-4.14.0.tgz",
+			"sha256": "33db2f91fdf68d864c5fc4c8c1dd2c5515a57853bb55a586439cbb1bdd03a4e1",
+			"maps": 5,
+			"cases": [
+				{
+					"path": "package/swagger-editor-bundle.js",
+					"js": "3838707c9a0c4dd2ce74c3f3d9fa8a0d547f3e9e46b6101fb40f53cfccc4a2b4",
+					"map": "b1f01ceb7647957e7cd8ef94655aaf44b7d56f27d18191d615833051bd9168bc",
+					"segments": {
+						"lodash": 31860,
+						"react-dom": 27587,
+						"react": 1238,
+						"redux": 494
+					},
+					"supported": ["react-dom", "react", "redux"]
+				},
+				{
+					"path": "package/swagger-editor-es-bundle-core.js",
+					"js": "0330e932cb40de715dc0f2c1a60363106ea6863d9e59b062be3dcfafeab7a1b5",
+					"map": "51865f28310f219bffcc793891a48903b343f738c2b737887c4e0fe7fa4043e7",
+					"segments": {
+						"lodash": 7110
+					},
+					"supported": []
+				},
+				{
+					"path": "package/swagger-editor-es-bundle.js",
+					"js": "cb37c9ea71ae20b3395c1c1fdce8a7b6723e29fc2cd241a01945ad835111c0c3",
+					"map": "964173b14da92aefa5c66ef13232c05b3a7e092fc9b57f2e082b96675bbc22b8",
+					"segments": {
+						"react": 1154,
+						"lodash": 26481,
+						"react-dom": 23906,
+						"redux": 511
+					},
+					"supported": ["react", "react-dom", "redux"]
+				},
+				{
+					"path": "package/swagger-editor-standalone-preset.js",
+					"js": "6fdb1d58a4835b07f841c6fd3c00bf870738f8ebe41654f3cf1ff3982f107f40",
+					"map": "b5ac79e46c1c48e45cd7f237488d7237bb29b9d7155c53bc5c3ea07993f89631",
+					"segments": {
+						"lodash": 3151,
+						"react-dom": 27587,
+						"react": 1238
+					},
+					"supported": ["react-dom", "react"]
+				},
+				{
+					"path": "package/swagger-editor.js",
+					"js": "813e6867ce8466ce1af03d8fb13c3a9fd3bacf1fa81b4573447502659e0759c5",
+					"map": "87939e3e8cf661badb0ec8474abeacd4e016ad7baf1a70680ff7c2272385be7e",
+					"segments": {
+						"lodash": 7110
+					},
+					"supported": []
+				}
+			]
+		},
+		{
+			"name": "redoc",
+			"version": "2.1.3",
+			"url": "https://registry.npmjs.org/redoc/-/redoc-2.1.3.tgz",
+			"sha256": "97a62f64c20dceb4d1eefa4dd5ee14f4c27e8692cad87f94b7fc2fe6f1b00a34",
+			"maps": 4,
+			"cases": [
+				{
+					"path": "package/bundles/redoc.standalone.js",
+					"js": "bb80e0ab3617a00aef345fd89b0de9b8a7b17ce0ba9587f0d2c7e67a58812752",
+					"map": "5260881d160ce51e5c278ef21d2b42df9b08dedb32d2c8c356d340d19edceea8",
+					"segments": {
+						"react-dom": 24564,
+						"react": 1214
+					},
+					"supported": ["react-dom", "react"]
+				}
+			]
+		},
+		{
+			"name": "@stoplight/elements",
+			"version": "8.0.0",
+			"url": "https://registry.npmjs.org/@stoplight/elements/-/elements-8.0.0.tgz",
+			"sha256": "8f98c8ff250f73cdcee0b6260b115f52d8d663092a57d1ee00afe56164a650d8",
+			"maps": 0,
+			"cases": []
+		},
+		{
+			"name": "mermaid",
+			"version": "10.9.1",
+			"url": "https://registry.npmjs.org/mermaid/-/mermaid-10.9.1.tgz",
+			"sha256": "370ad9d7815e5fb54a059efce9be436740b74849b6fcdff21d1565379c6cd073",
+			"maps": 0,
+			"cases": []
+		},
+		{
+			"name": "monaco-editor",
+			"version": "0.52.0",
+			"url": "https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.52.0.tgz",
+			"sha256": "5dbda58750b13452de39affcea703af096022d8e3546c67ed5d3bd072763f939",
+			"maps": 14,
+			"cases": []
+		},
+		{
+			"name": "graphiql",
+			"version": "3.8.3",
+			"url": "https://registry.npmjs.org/graphiql/-/graphiql-3.8.3.tgz",
+			"sha256": "1cadb1c2ca0dc51ea71fb4bb2680e6185e83fe400c9a62ca5fb9dfb922472bbd",
+			"maps": 9,
+			"cases": [
+				{
+					"path": "package/graphiql.min.js",
+					"js": "22faab94067b695e5f7959619fbe686ebcc8955002a0c97d986bcbba4ad4bc2c",
+					"map": "36f59365c5f9ac632de88ad05632b8b6ec17759458f858fa7d4c06ee5921c245",
+					"segments": {
+						"react": 4830
+					},
+					"supported": ["react"]
+				}
+			]
+		},
+		{
+			"name": "jsoneditor",
+			"version": "10.1.3",
+			"url": "https://registry.npmjs.org/jsoneditor/-/jsoneditor-10.1.3.tgz",
+			"sha256": "81175e4370db61a7c4a99f68a148134388f22c0385b31dfe7e514b7acf82f0c1",
+			"maps": 0,
+			"cases": []
+		}
+	]
+}

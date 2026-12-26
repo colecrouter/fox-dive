@@ -1,0 +1,14 @@
+[
+  {
+    "key": "elementorInitializedFrontend",
+    "runtime": {
+      "global": "elementorFrontend",
+      "path": [
+        "initElements"
+      ],
+      "type": "function"
+    },
+    "specificity": "distinctive",
+    "reason": "The Elementor frontend exposes its element initialization method."
+  }
+]

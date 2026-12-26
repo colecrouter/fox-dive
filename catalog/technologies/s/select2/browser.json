@@ -1,0 +1,40 @@
+[
+  {
+    "pattern": "Select2 4.1.0-rc.0 searchable single select",
+    "expected": true,
+    "html": "<label for=\"country\">Country</label><select id=\"country\"><option></option><option value=\"nz\">New Zealand</option><option value=\"jp\">Japan</option></select>",
+    "ready": ".select2-container .select2-selection__rendered",
+    "package": "select2",
+    "entry": "import $ from 'jquery'; import install from 'select2/dist/js/select2.full.js'; install(window,$); $(root.querySelector('select')).select2({placeholder:'Choose a country'});",
+    "stylesheet": {
+      "file": "dist/css/select2.min.css"
+    }
+  },
+  {
+    "pattern": "Select2 4.1.0-rc.0 multiple selection",
+    "expected": true,
+    "html": "<select multiple><option selected>Search</option><option>Forms</option><option>Tables</option></select>",
+    "ready": ".select2-container .select2-selection__choice",
+    "package": "select2",
+    "entry": "import $ from 'jquery'; import install from 'select2/dist/js/select2.full.js'; install(window,$); $(root.querySelector('select')).select2({width:'resolve'});",
+    "stylesheet": {
+      "file": "dist/css/select2.min.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "Native select control",
+    "expected": false,
+    "html": "<label for=\"region\">Region</label><select id=\"region\"><option>East</option></select>",
+    "ready": "#region"
+  },
+  {
+    "pattern": "jQuery only shared dependency control",
+    "expected": false,
+    "html": "<div class=\"form-field\"><label for=\"plain\">Plain</label><select id=\"plain\"><option>One</option></select></div>",
+    "ready": "#plain",
+    "package": "jquery",
+    "entry": "import $ from 'jquery'; $(root.querySelector('select')).val('One').trigger('change');"
+  }
+]

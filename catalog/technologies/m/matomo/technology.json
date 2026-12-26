@@ -1,0 +1,12 @@
+{
+  "name": "Matomo",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Web analytics via the Matomo JavaScript tracker and Matomo Cloud.",
+  "website": "https://matomo.org",
+  "status": "supported"
+}

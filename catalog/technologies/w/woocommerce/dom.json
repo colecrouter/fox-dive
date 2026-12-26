@@ -1,0 +1,32 @@
+[
+  {
+    "key": "wooGenerator",
+    "selector": "head meta[name=\"generator\"][content^=\"WooCommerce \"][content*=\".\"]",
+    "specificity": "distinctive",
+    "reason": "The document declares WooCommerce in its generator metadata."
+  },
+  {
+    "key": "wooClassicCart",
+    "selector": "form.woocommerce-cart-form[method=\"post\"] table.woocommerce-cart-form__contents",
+    "specificity": "distinctive",
+    "reason": "A WooCommerce classic cart form contains its cart table."
+  },
+  {
+    "key": "wooInteractiveBlock",
+    "selector": "[data-block-name=\"woocommerce/product-collection\"][data-wp-interactive=\"woocommerce/product-collection\"],.wc-block-add-to-cart-with-options[data-wp-interactive=\"woocommerce/add-to-cart-with-options\"]",
+    "specificity": "distinctive",
+    "reason": "A WooCommerce product collection or add-to-cart block declares its interactivity namespace."
+  },
+  {
+    "key": "wooClassicProduct",
+    "selector": "form.cart[method=\"post\" i]:has(input.qty[name=\"quantity\"]) button.single_add_to_cart_button[type=\"submit\"][name=\"add-to-cart\"][value]:not([value=\"\"])",
+    "specificity": "distinctive",
+    "reason": "A classic WooCommerce product form contains its quantity input and add-to-cart submit button."
+  },
+  {
+    "key": "wooSavedProductCollection",
+    "selector": ".wp-block-woocommerce-product-collection ul.wc-block-product-template",
+    "specificity": "distinctive",
+    "reason": "A WooCommerce product collection contains its product-template list."
+  }
+]

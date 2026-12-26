@@ -1,0 +1,54 @@
+[
+  {
+    "key": "videojsNpm",
+    "package": "video.js",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/video.js",
+      "dist/video.min.js",
+      "dist/video-js.css",
+      "dist/video-js.min.css"
+    ],
+    "reason": "Published Video.js npm distribution asset.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "videojsCdnScript",
+    "hosts": [
+      "vjs.zencdn.net"
+    ],
+    "tag": "script",
+    "path": "/{version}/video.min.js",
+    "initiator": "script",
+    "reason": "Versioned Video.js CDN player script.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "videojsCdnCss",
+    "hosts": [
+      "vjs.zencdn.net"
+    ],
+    "tag": "stylesheet",
+    "path": "/{version}/video-js.css",
+    "reason": "Versioned Video.js CDN player stylesheet.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "videojsCdnCssRequest",
+    "hosts": [
+      "vjs.zencdn.net"
+    ],
+    "tag": "request",
+    "path": "/{version}/video-js.css",
+    "initiator": "link",
+    "reason": "Observed versioned Video.js CDN stylesheet request.",
+    "specificity": "distinctive"
+  }
+]

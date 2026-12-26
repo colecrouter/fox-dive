@@ -14,7 +14,9 @@
       "dist/cdn.min.js",
       "dist/cdn.js",
       "dist/module.esm.js",
-      "dist/module.esm.min.js"
+      "dist/module.esm.min.js",
+      "dist/alpine.js",
+      "dist/alpine-ie11.js"
     ],
     "specificity": "identifying"
   },

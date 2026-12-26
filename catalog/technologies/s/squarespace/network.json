@@ -1,0 +1,10 @@
+[
+  {
+    "key": "squarespaceServer",
+    "responseHeader": {
+      "name": "server",
+      "equals": "squarespace"
+    },
+    "reason": "The document response server is Squarespace."
+  }
+]

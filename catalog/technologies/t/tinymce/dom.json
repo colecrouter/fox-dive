@@ -1,0 +1,14 @@
+[
+  {
+    "key": "tinyMceModernFrame",
+    "selector": ".tox.tox-tinymce .tox-edit-area > iframe.tox-edit-area__iframe",
+    "specificity": "distinctive",
+    "reason": "TinyMCE tox editor shell with an iframe edit surface."
+  },
+  {
+    "key": "tinyMceLegacyFrame",
+    "selector": ".mce-tinymce .mce-edit-area > iframe[id$=\"_ifr\"]",
+    "specificity": "distinctive",
+    "reason": "TinyMCE legacy editor shell with an iframe edit surface."
+  }
+]

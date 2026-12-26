@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Invisible submit button in a local document",
+    "expected": true,
+    "html": "<form><button type=\"submit\" class=\"h-captcha\" data-sitekey=\"fixture-site\" data-callback=\"fixtureSubmit\">Send</button></form>",
+    "ready": "button.h-captcha"
+  },
+  {
+    "pattern": "Generic sitekey on a local submit button",
+    "expected": false,
+    "html": "<form><button type=\"submit\" data-sitekey=\"fixture-site\">Send</button></form>",
+    "ready": "button[data-sitekey]"
+  }
+]

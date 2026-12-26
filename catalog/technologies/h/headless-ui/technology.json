@@ -1,0 +1,15 @@
+{
+  "name": "Headless UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Unstyled, accessible UI components for React and Vue from Tailwind Labs.",
+  "website": "https://headlessui.com/",
+  "library": true,
+  "icon": "icon.svg",
+  "status": "supported"
+}

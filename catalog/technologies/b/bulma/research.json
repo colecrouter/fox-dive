@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Reviewed forms, messages, notifications and legacy tiles. Generic class names and plausible markup without the framework remained controls."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Verified v1 component variable signatures in the default, no-dark-mode and class-prefixed packages. Tested legacy 0.9.4 LTR and RTL CSSOM declarations. Custom class or variable prefixes, selective modules, inaccessible sheets, imports and shadow roots can hide the cohort."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact stylesheet paths distinguish default, legacy RTL and v1 alternatives on jsDelivr and unpkg. No generic filenames or unverified host aliases are accepted."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained a link timing entry after removal of the fulfilled jsDelivr stylesheet. A synthetic fetch initiator on the same URL stayed clear."
+  },
+  "runtime": {
+    "status": "not applicable",
+    "reason": "These stylesheets require no Bulma JavaScript initialization or page-world binding."
+  },
+  "javascript": {
+    "status": "not applicable",
+    "reason": "The framework distributes CSS and Sass. Embedding CSS in a bundle can hide it until a readable stylesheet is created."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The stylesheets do not require a navigation timing metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The stylesheets style the document independently of document response headers."
+  }
+}

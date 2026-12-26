@@ -1,0 +1,26 @@
+[
+  {
+    "key": "bigcommerceStencilPlatform",
+    "specificity": "supporting",
+    "reason": "Document head declares the BigCommerce Stencil platform.",
+    "selector": "head meta[name=\"platform\"][content=\"bigcommerce.stencil\"]"
+  },
+  {
+    "key": "bigcommerceMain",
+    "specificity": "supporting",
+    "reason": "Stencil theme asset on the observed BigCommerce storefront CDN.",
+    "selector": "script#theme-bundle-main[src^=\"https://cdn11.bigcommerce.com/s-\"][src*=\"/stencil/\"][src$=\"/dist/theme-bundle.main.js\"]"
+  },
+  {
+    "key": "bigcommerceVersionedMain",
+    "specificity": "supporting",
+    "reason": "Stencil theme asset on the observed BigCommerce storefront CDN.",
+    "selector": "script#theme-bundle-main[src^=\"https://cdn11.bigcommerce.com/s-\"][src*=\"/stencil/\"][src*=\"/dist/theme-bundle.main.js?v=\"]"
+  },
+  {
+    "key": "bigcommerceStylesheet",
+    "specificity": "supporting",
+    "reason": "Stencil theme asset on the observed BigCommerce storefront CDN.",
+    "selector": "link[data-stencil-stylesheet][href^=\"https://cdn11.bigcommerce.com/s-\"][href*=\"/stencil/\"][href*=\"/css/theme-\"]"
+  }
+]

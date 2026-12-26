@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Discourse 3.3 client shell without generator",
+    "expected": true,
+    "source": "https://github.com/discourse/discourse/blob/v3.3.0/app/views/layouts/application.html.erb",
+    "html": "<!doctype html><html><head></head><body><discourse-assets><discourse-assets-json><div class=\"hidden\" id=\"data-preloaded\" data-preloaded='{\"categories\":\"[]\"}'></div></discourse-assets-json></discourse-assets></body></html>"
+  },
+  {
+    "pattern": "Discourse 3.5 crawler topic without generator",
+    "expected": true,
+    "source": "https://github.com/discourse/discourse/blob/v3.5.0/app/views/topics/show.html.erb",
+    "html": "<!doctype html><html><head></head><body class=\"crawler\"><div id=\"main-outlet\" class=\"wrap\" role=\"main\"><div id=\"post_1\" class=\"topic-body crawler-post\"><p>Release discussion</p></div></div></body></html>"
+  },
+  {
+    "pattern": "Discourse 3.5 forum-served embedded document",
+    "expected": true,
+    "source": "https://github.com/discourse/discourse/blob/v3.5.0/app/views/layouts/embed.html.erb",
+    "html": "<!doctype html><html><head><meta id=\"data-embedded\" data-referer=\"https://news.example/\"><script defer data-discourse-entrypoint=\"embed-application\" src=\"/assets/embed-application-a9.js\"></script></head><body><header class=\"discourse\" data-embed-state=\"loaded\"><span class=\"replies\">Comments</span></header></body></html>"
+  },
+  {
+    "pattern": "Host page embeds Discourse comments",
+    "expected": false,
+    "source": "https://meta.discourse.org/t/embed-discourse-comments-on-another-website-via-javascript/31963",
+    "html": "<!doctype html><html><head></head><body><div id=\"discourse-comments\"></div><iframe src=\"https://discussions.example/embed/comments\"></iframe></body></html>"
+  },
+  {
+    "pattern": "Asset-looking path requested as data",
+    "expected": false,
+    "source": "Original wrong-initiator control",
+    "html": "<!doctype html><html><head></head><body></body></html>",
+    "requests": [
+      {
+        "name": "https://forum.example/assets/start-discourse-a9.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "framerSiteGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"Framer\" i], head > meta[name=\"generator\" i][content^=\"Framer \" i]:not([content^=\"Framer Motion\" i])",
+    "specificity": "distinctive",
+    "reason": "The document declares Framer as its generator."
+  },
+  {
+    "key": "framerSiteGeneratedRoot",
+    "selector": "body div#main[data-framer-generated-page][data-framer-hydrate-v2]:not([data-framer-hydrate-v2=\"\"])",
+    "specificity": "distinctive",
+    "reason": "The main page element carries Framer's generated-page and hydration attributes."
+  },
+  {
+    "key": "framerSiteGeneratedModule",
+    "selector": "script[type=\"module\"][data-framer-bundle=\"main\"][src^=\"https://framerusercontent.com/sites/\"][src*=\"/script_main.\"][src$=\".mjs\"]:not([src*=\"?\"]):not([src*=\"#\"])",
+    "specificity": "distinctive",
+    "reason": "A Framer-marked main module is declared on the Framer published-site asset host."
+  }
+]

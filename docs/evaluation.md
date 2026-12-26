@@ -21,6 +21,8 @@ The offline `ms` field times detection on supplied inputs. HTML timing excludes 
 
 ## Checks and benchmarks
 
+The [December catalog validation](research/catalog-validation.md) compares static captures, activated local applications, service declarations, published bundles and publisher-attributed homepages. It includes the [collector budget](scan-performance.md#collector-budget) and setup for replay.
+
 The [public deployment pilot](deployments.md) documents Phase 7 sampling, label boundaries and the opt-in live checks. Run those checks before comparing predictions on the pinned routes.
 
 Production CI runs `vp run verify`. See the [research archive](research/archive.md) for historical replays. The [current evaluation inputs](../tools/evaluation/fixtures/) keep development cases separate from baseline and holdout cases. The [pilot](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/README.md) has a separate dependency lock and compares warmed analysis time with the pre-expansion catalog. A stable regression result does not establish accuracy on fresh websites.
@@ -40,6 +42,8 @@ For trusted development cases with the [browser prerequisites](#comparing-develo
 The [catalogue fixture loader](../tools/catalog/fixtures.mts) splits examples by input type. `vp run test` scores boolean signals directly. `vp run test:fixtures` sends the HTML examples to one Chromium page, parses a fresh inert document for each and runs the extension collector with empty timing data. It blocks external requests and leaves fixture scripts inert. Both suites check the target technology independently of secondary matches.
 
 Focused development evaluation uses JSDOM for static HTML and includes previously disclosed pilot cases. Use `--render` for trusted application recipes that require script execution.
+
+Keep passing regressions in each entry’s `evaluation.json`. The [development observations](../tools/evaluation/fixtures/development/observations.json) preserve disclosed coverage gaps, including ambiguous fragments and missing timing evidence. Use the same page input format with an explicit technology `id`. Keep the original label and input, and document the reason for abstaining in the entry’s notes. These rows count in the development totals, signal matrix and snapshot comparisons. Once a reliable rule covers a case, move it into the entry to guard the result in CI.
 
 Optional evaluation.json in a technology directory is an array of objects with pattern, source, expected (boolean), html and optional requests (an array with name and initiatorType). Requests simulate timing observations. The optional responseHeaders object supplies [selected document fields](evidence.md#selected-response-fields). Example:
 

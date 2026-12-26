@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Verified 9.9.5 and 11.4.1 classic product forms, classic cart, product collections and the current product options block. Replayed real classic forms and collection lists with metadata, script references and interactivity attributes removed."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Rewritten assets and saved WooCommerce styles can leave readable CSS without the storefront markup. CSS ownership across themes and extensions was outside this comparison."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Both releases declared a namespaced plugin frontend script. An adjacent plugin directory and a query-string copy failed the pathname check."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium observed WooCommerce frontend and cart-fragments script timings after declarations were removed. Exact paths qualify on custom origins. Store API fetch traffic requires a different evidence mechanism."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "WordPress script localization provided the own WooCommerce AJAX URL string on tested storefronts. The core-only and Elementor-only pages lacked the setting."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Path-stripped and merged storefront bundles may retain plugin code. No independent bundle or shared dependency controls were evaluated by a JavaScript detector."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No documented WooCommerce-specific navigation metric was established. Stock and optimized hosting distributions may expose different metrics."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "WooCommerce-specific response fields were not established for the selected document allowlist. Store API cart headers belong to API responses outside that channel."
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "pattern": "removed Acacia Stripe.js loader remains in passive timing",
+    "source": "Synthetic passive resource timing for the exact publisher release path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/acacia/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed Basil Stripe.js loader remains in passive timing",
+    "source": "Synthetic passive resource timing for the exact publisher release path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/basil/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed Clover Stripe.js loader remains in passive timing",
+    "source": "Synthetic passive resource timing for the exact publisher release path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/clover/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "same Clover release URL loaded as image",
+    "source": "Synthetic initiator control",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/clover/stripe.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "neighbor release path control",
+    "source": "Synthetic exact-path control",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/basil/other.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/v3",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/v3/",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/v3/stripe.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/v3/pricing-table.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/pricing-table.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/v3/buy-button.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/buy-button.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/dahlia/stripe.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/dahlia/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/endive/stripe.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/endive/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained img timing for js.stripe.com/v3/stripe.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/stripe.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.stripe.com/v3/unrelated.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/unrelated.js?next=/basil/stripe.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "v3 Stripe.js with a query parameter",
+    "source": "Synthetic Resource Timing using a documented v3 pathname",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.stripe.com/v3/?locale=en",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

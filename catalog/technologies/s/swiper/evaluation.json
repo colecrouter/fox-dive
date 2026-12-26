@@ -58,5 +58,101 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Swiper 4 removed script",
+    "source": "Resource Timing observed in local Chromium using pinned distribution bytes after removing the loader element",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/swiper@4.5.1/dist/js/swiper.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Swiper 5 removed stylesheet",
+    "source": "Resource Timing observed in local Chromium using pinned distribution bytes after removing the loader element",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/swiper@5.4.5/css/swiper.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Swiper 4 script loaded via fetch",
+    "source": "Synthetic Resource Timing regression for published CDN URLs",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/swiper@4.5.1/dist/js/swiper.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Swiper 5 script timing with link initiator",
+    "source": "Synthetic Resource Timing regression for published CDN URLs",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/swiper@5.4.5/js/swiper.js",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Similar legacy Swiper package",
+    "source": "Synthetic Resource Timing regression for published CDN URLs",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/swiper-fork@4.5.1/dist/js/swiper.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed cdnjs Swiper 5 script",
+    "source": "Disclosed development replay from local Chromium with pinned cdnjs bytes",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/Swiper/5.4.5/js/swiper.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed cdnjs Swiper 4 stylesheet",
+    "source": "Disclosed development replay from local Chromium with pinned cdnjs bytes",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/css/swiper.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "cdnjs Swiper 4 stylesheet fetched without link insertion",
+    "source": "Disclosed development replay from local Chromium with pinned cdnjs bytes",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/css/swiper.min.css",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]

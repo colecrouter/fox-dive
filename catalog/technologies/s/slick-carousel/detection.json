@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "slickCarouselMarkup",
+        "slickCarouselJQueryPlugin",
+        "slickCarouselElementBinding"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

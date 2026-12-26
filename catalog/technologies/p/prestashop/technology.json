@@ -1,0 +1,12 @@
+{
+  "name": "PrestaShop",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Open source online shop platform.",
+  "website": "https://prestashop.com",
+  "status": "supported"
+}

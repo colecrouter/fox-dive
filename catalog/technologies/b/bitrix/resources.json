@@ -1,0 +1,23 @@
+[
+  {
+    "key": "bitrixCore",
+    "scriptSuffixes": [
+      "/bitrix/js/main/core/core.min.js",
+      "/bitrix/js/main/core/core.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script declaration or request uses the Bitrix core path."
+  },
+  {
+    "key": "bitrixScriptCache",
+    "contains": "/bitrix/cache/js/",
+    "specificity": "distinctive",
+    "reason": "A resource references the Bitrix script cache directory."
+  },
+  {
+    "key": "bitrixStyleCache",
+    "contains": "/bitrix/cache/css/",
+    "specificity": "distinctive",
+    "reason": "A resource references the Bitrix stylesheet cache directory."
+  }
+]

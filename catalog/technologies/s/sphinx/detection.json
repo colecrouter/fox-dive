@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "sphinxHashedOptions",
+        "sphinxHashedHighlight"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

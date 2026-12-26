@@ -58,5 +58,89 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "removed cdnjs 0.7.7 script",
+    "source": "Resource Timing replay from isolated Chromium with pinned cdnjs bytes",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/leaflet.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "cdnjs 0.7.7 script fetched without execution",
+    "source": "Resource Timing replay from isolated Chromium with pinned cdnjs bytes",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/leaflet.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "removed Leaflet 1.9.4 cdnjs stylesheet",
+    "source": "Offline Chromium Resource Timing replay",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "removed Leaflet 0.7.7 cdnjs stylesheet",
+    "source": "Offline Chromium Resource Timing replay",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/leaflet.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Leaflet cdnjs CSS fetched as data",
+    "source": "Synthetic Resource Timing variation",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Leaflet cdnjs marker image requested via link",
+    "source": "Synthetic Resource Timing variation",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Leaflet cdnjs stylesheet filename with backup suffix",
+    "source": "Synthetic Resource Timing variation",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css.bak",
+        "initiatorType": "link"
+      }
+    ]
   }
 ]

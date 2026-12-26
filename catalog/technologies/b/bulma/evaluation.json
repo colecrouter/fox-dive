@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed Bulma stylesheet",
+    "expected": true,
+    "source": "Local Chromium replay of pinned npm distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Same URL requested by fetch",
+    "expected": false,
+    "source": "Synthetic wrong-initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

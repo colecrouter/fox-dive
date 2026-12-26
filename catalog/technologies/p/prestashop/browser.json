@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "synthetic front-end object after its script was removed",
+    "expected": true,
+    "html": "<div id=\"app\"></div><script>window.prestashop={static_token:\"t\"};document.currentScript.remove()</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "unrelated global of the same name",
+    "expected": false,
+    "html": "<div id=\"app\"></div><script>window.prestashop={static_token:false,version:\"9\"}</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "thirty bees token globals",
+    "expected": false,
+    "html": "<div id=\"app\"></div><script>window.static_token=\"t\";window.baseDir=\"/\"</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "descriptive front-end URL configuration after script removal",
+    "expected": true,
+    "html": "<div id=\"app\"></div><script>window.prestashop={urls:{base_url:\"/\"}};document.currentScript.remove()</script>",
+    "ready": "#app"
+  }
+]

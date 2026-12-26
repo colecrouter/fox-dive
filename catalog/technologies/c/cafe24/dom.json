@@ -1,0 +1,32 @@
+[
+  {
+    "key": "cafe24Logo",
+    "specificity": "supporting",
+    "reason": "Cafe24 Smart Design logo module classes.",
+    "selector": ".xans-element-.xans-layout.xans-layout-logotop:not(.xans-product)"
+  },
+  {
+    "key": "cafe24CommerceModule",
+    "specificity": "supporting",
+    "reason": "Cafe24 Smart Design product module classes.",
+    "selector": ".xans-element-.xans-product:is(.xans-product-listmain,.xans-product-detail,.xans-product-normalmenu,.xans-product-relationlist):not(.xans-layout)"
+  },
+  {
+    "key": "cafe24DetailAction",
+    "specificity": "distinctive",
+    "reason": "Smart Design renders its generated product action module inside its generated detail module.",
+    "selector": ".xans-element-.xans-product.xans-product-detail .xans-element-.xans-product.xans-product-action"
+  },
+  {
+    "key": "cafe24StandardProductList",
+    "specificity": "supporting",
+    "reason": "Smart Design standard product list includes repeated sibling records.",
+    "selector": ".xans-element-.xans-product.xans-product-listnormal:not(.xans-layout) ul > li.xans-record- ~ li.xans-record-"
+  },
+  {
+    "key": "cafe24Layout",
+    "specificity": "supporting",
+    "reason": "Smart Design generated layout module.",
+    "selector": ".xans-element-.xans-layout:not(.xans-product)"
+  }
+]

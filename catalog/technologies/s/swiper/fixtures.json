@@ -1,11 +1,27 @@
 {
   "positive": [
     "<div class=\"swiper-initialized\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.css\">"
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.css\">",
+    "<script src=\"https://unpkg.com/swiper@3.4.2/dist/js/swiper.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swiper@4.5.1/dist/css/swiper.min.css\">",
+    "<script src=\"https://cdn.jsdelivr.net/npm/swiper@5.4.5/js/swiper.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Swiper/5.4.5/js/swiper.min.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/css/swiper.min.css\">",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Swiper/3.4.2/js/swiper.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/Swiper/5.4.5/css/swiper.css\">",
+    "<div class=\"swiper-container swiper-container-initialized\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide swiper-slide-active\"></div></div></div>"
   ],
   "negative": [
     "<div class=\"swiper\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
     "<p>Swiper</p>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/swiper@14.5.0/examples/demo.js\"></script>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/swiper@14.5.0/examples/demo.js\"></script>",
+    "<script src=\"https://unpkg.com/slick-carousel@1.8.1/slick/slick.min.js\"></script>",
+    "<script src=\"https://unpkg.com/swiper@4.5.1/demo/dist/js/swiper.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/swiper@5.4.5/js/swiper.min.js.backup\"></script>",
+    "<div class=\"swiper-container\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
+    "<div class=\"swiper-container swiper-container-initialized\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Swiper/5.4.5/js/swiper.min.js.map\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.5.1/css/demo.css?file=swiper.min.css\">",
+    "<script src=\"https://cdnjs.cloudflare.com.example/ajax/libs/Swiper/5.4.5/js/swiper.min.js\"></script>"
   ]
 }

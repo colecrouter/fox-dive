@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Opened the 1.12.1 popup datepicker and 1.14.2 dialog with publisher filenames hidden and global jQuery restored via noConflict. Standalone theme conventions and closed empty pickers were rejected."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "The 1.12.1 theme alone carries styles for multiple widgets without a widget implementation. The detector omits stylesheet evidence."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Verified versioned browser files on the publisher and Google CDNs, the WordPress 7.0 split core endings, and both top-level jquery-ui-dist browser files for 1.12.1 and 1.13.3 on jsDelivr and unpkg. The vendored core jQuery script inside the npm package is excluded. Renamed and unverified partial builds can hide asset evidence."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "After removing locally fulfilled Google 1.12.1, WordPress 7.0, and jsDelivr jquery-ui-dist 1.13.3 scripts, Chromium retained their script records. Fetching the same Google or jsDelivr file as data remained clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Real distribution code adds own jQuery.ui.version and jQuery.widget. Core and Migrate, Touch Punch and a version-only stub do not supply both. Neither member requires an active widget."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No standalone structural or fingerprint attribution was evaluated. A renamed bundle with no qualifying runtime or markup may need this channel."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The library runs in the client and does not define the embedding document's navigation metrics."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The embedding document can be served from an unrelated origin using ordinary response headers."
+  }
+}

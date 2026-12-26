@@ -30,5 +30,38 @@
     ],
     "reason": "Bootstrap distribution asset referenced or observed on a package CDN.",
     "specificity": "identifying"
+  },
+  {
+    "key": "bootstrapMaxCdnScript",
+    "hosts": [
+      "maxcdn.bootstrapcdn.com"
+    ],
+    "tag": "script",
+    "path": "/bootstrap/{version}/js/bootstrap.min.js",
+    "initiator": "script",
+    "reason": "Bootstrap browser script referenced or observed on MaxCDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "bootstrapCdnjsScript",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/bootstrap/{version}/js/bootstrap.min.js",
+    "initiator": "script",
+    "reason": "Bootstrap browser script referenced or observed on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "bootstrapCdnjsBundle",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/bootstrap/{version}/js/bootstrap.bundle.min.js",
+    "initiator": "script",
+    "reason": "Bootstrap browser bundle referenced or observed on cdnjs.",
+    "specificity": "distinctive"
   }
 ]

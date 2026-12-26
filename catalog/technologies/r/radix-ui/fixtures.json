@@ -1,0 +1,34 @@
+{
+  "positive": [
+    "<div role=\"listbox\"><div data-radix-select-viewport><div role=\"option\" data-radix-collection-item>Graphite</div></div></div>",
+    "<div role=\"tablist\"><a href=\"#work\" role=\"tab\" id=\"radix-_r_4_-trigger-work\" aria-controls=\"radix-_r_4_-content-work\" aria-selected=\"true\" data-state=\"active\" data-orientation=\"horizontal\" data-radix-collection-item>Work</a></div>",
+    "<div role=\"dialog\" id=\"radix-_r_1_\" aria-labelledby=\"radix-_r_2_\" data-state=\"open\"><h2 id=\"radix-_r_2_\">Account settings</h2></div>",
+    "<div role=\"dialog\" id=\"radix-:r3:\" aria-labelledby=\"radix-:r4:\" data-state=\"open\"><h2 id=\"radix-:r4:\">Notifications</h2></div>",
+    "<div role=\"region\" id=\"radix-_r_3_\" aria-labelledby=\"radix-_r_2_\" hidden data-state=\"closed\" data-orientation=\"horizontal\" style=\"--radix-accordion-content-height: var(--radix-collapsible-content-height);\"></div>",
+    "<div role=\"region\" id=\"radix-:r3:\" aria-labelledby=\"radix-:r2:\" data-state=\"open\" data-orientation=\"vertical\" style=\"--radix-accordion-content-height:var(--radix-collapsible-content-height)\">Delivery times</div>",
+    "<div role=\"menu\" data-radix-menu-content><div role=\"group\"><a href=\"#archive\" role=\"menuitem\" data-radix-collection-item>Archive</a></div></div>",
+    "<div role=\"menu\" data-radix-menu-content><div role=\"menuitemcheckbox\" aria-checked=\"true\" data-radix-collection-item>Show archived</div></div>"
+  ],
+  "negative": [
+    "<div data-radix-popper-content-wrapper><div role=\"listbox\" id=\"radix-vue-select-content-v-1\"><div data-radix-select-viewport><div role=\"option\" data-radix-vue-collection-item>Graphite</div></div></div></div>",
+    "<div role=\"dialog\" id=\"radix-vue-dialog-content-v-0\" aria-labelledby=\"radix-vue-dialog-title-v-1\" data-state=\"open\"><h2 id=\"radix-vue-dialog-title-v-1\">About</h2></div>",
+    "<div data-radix-scroll-area-viewport tabindex=\"0\"><div><p>Reading list</p></div></div>",
+    "<div role=\"dialog\" id=\"reka-dialog-content-v-0\" aria-labelledby=\"reka-dialog-title-v-1\" data-state=\"open\"></div>",
+    "<div class=\"radix-themes\" data-is-root-theme=\"true\"><button aria-expanded=\"false\" data-state=\"closed\">Exit</button></div>",
+    "<div role=\"tablist\"><button role=\"tab\" id=\"jobs\" aria-controls=\"jobs-panel\" aria-selected=\"true\" data-state=\"active\" data-orientation=\"horizontal\">Jobs</button></div>",
+    "<div role=\"listbox\"><div data-radix-select-viewport></div><div role=\"option\" data-radix-collection-item>Separate option</div></div>",
+    "<div data-radix-scroll-area-viewport><div style=\"min-width:fit-content;display:table\"><p>Article list</p></div></div>",
+    "<div data-radix-scroll-area-viewport><div style=\"min-width:100%;display:table-row\"><p>Article list</p></div></div>",
+    "<div role=\"dialog\" id=\"radix-settings\" aria-labelledby=\"radix-title\" data-state=\"open\"></div>",
+    "<div role=\"region\" aria-labelledby=\"radix-vue-accordion-trigger-v-5\" data-orientation=\"vertical\" style=\"--radix-accordion-content-height:var(--radix-collapsible-content-height)\">Delivery times</div>",
+    "<div role=\"region\" aria-labelledby=\"reka-accordion-trigger-v-6\" data-orientation=\"vertical\" style=\"--reka-accordion-content-height:var(--reka-collapsible-content-height)\">Delivery times</div>",
+    "<div role=\"region\" aria-labelledby=\"radix-_r_2_\" data-orientation=\"vertical\" style=\"--radix-accordion-content-height:200px;height:var(--radix-collapsible-content-height)\">Delivery times</div>",
+    "<div role=\"menu\" data-radix-menu-content><div role=\"menuitem\" data-radix-vue-collection-item>Archive</div></div>",
+    "<div role=\"menu\" data-reka-menu-content><div role=\"menuitem\" data-reka-collection-item>Archive</div></div>",
+    "<div role=\"menu\"><div role=\"menuitem\" data-radix-collection-item>Archive</div></div><div role=\"menu\" data-radix-menu-content><div role=\"menuitem\">Separate item</div></div>",
+    "<div data-radix-scroll-area-viewport tabindex=\"0\" style=\"overflow: hidden;\"><div style=\"min-width: 100%; display: table;\"><p>Reading list</p></div></div>",
+    "<div role=\"tablist\"><button id=\"radix-1-trigger-work\" role=\"tab\" aria-controls=\"radix-1-content-work\" data-state=\"active\" data-radix-vue-collection-item>Work</button></div>",
+    "<div role=\"dialog\" id=\"radix-1\" aria-labelledby=\"radix-2\" data-state=\"open\"><h2 id=\"radix-2\">Default settings</h2></div>",
+    "<div role=\"region\" id=\"radix-2\" aria-labelledby=\"radix-1\" data-state=\"open\" style=\"--radix-accordion-content-height: var(--radix-collapsible-content-height);\">Order details</div>"
+  ]
+}

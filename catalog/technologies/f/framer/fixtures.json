@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<!doctype html><html><head><meta name=\"generator\" content=\"Framer 3ee48c3\"></head><body></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"main\" data-framer-generated-page data-framer-hydrate-v2='{\"routeId\":\"home\",\"localeId\":\"default\"}'><h1>Workshop</h1></div></body></html>",
+    "<!doctype html><html><head></head><body><script type=\"module\" data-framer-bundle=\"main\" src=\"https://framerusercontent.com/sites/ExampleProject123/script_main.Abc123.mjs\"></script></body></html>"
+  ],
+  "negative": [
+    "<!doctype html><html><head><meta name=\"generator\" content=\"Framer Motion\"></head><body></body></html>",
+    "<!doctype html><html><head></head><body><main id=\"main\"><button style=\"transform:scale(1)\">Animate</button></main><script src=\"https://cdn.jsdelivr.net/npm/motion@12.0.0/dist/motion.js\"></script></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"main\" data-framer-name=\"Imported icon\" data-framer-hydrate-v2=\"\"></div><img src=\"https://framerusercontent.com/images/Example.png\"></body></html>",
+    "<!doctype html><html><head></head><body><script type=\"module\" data-framer-bundle=\"main\" src=\"https://framerusercontent.com.example/sites/ExampleProject123/script_main.Abc123.mjs\"></script></body></html>",
+    "<!doctype html><html><head></head><body><script type=\"module\" data-framer-bundle=\"main\" src=\"https://framerusercontent.com/sites/ExampleProject123/motion.Abc123.mjs\"></script></body></html>",
+    "<!doctype html><html><head></head><body><script type=\"module\" data-framer-bundle=\"main\" src=\"https://framerusercontent.com/sites/ExampleProject123/runtime?fake=/script_main.Abc123.mjs\"></script></body></html>",
+    "<!doctype html><html><head></head><body><script type=\"module\" src=\"https://framerusercontent.com/sites/ExampleProject123/script_main.Abc123.mjs\"></script></body></html>",
+    "<html><body><pre>&lt;meta name=\"generator\" content=\"Framer 3ee48c3\"&gt;</pre><script type=\"application/json\">{\"generator\":\"Framer 3ee48c3\"}</script></body></html>",
+    "<html><head><meta name=\"generator\" content=\"Framer Motion 12\"></head></html>"
+  ]
+}

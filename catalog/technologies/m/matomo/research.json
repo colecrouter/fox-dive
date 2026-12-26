@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The Cloud CDN selector anchors the known host and tenant-script suffix. Queue-only code, Tag Manager paths and generic filenames are insufficient. An inline text probe cannot distinguish the standard setup from identical commented JavaScript."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The Cloud deployment is constrained by literal declaration markup. Matomo for WordPress uses exact documented plugin and uploads tracker script path endings. Other custom on-premise and proxy origins need the live tracker API."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Isolated Chromium retained both the CDN script and the tracker beacon after removal of the script element. The available resource matcher cannot express arbitrary Matomo Cloud tenant labels on host or path. Generic proxy paths and wrong initiators were rejected. The namespaced WordPress tracker paths are sufficient for attribution when the browser records a script request. A fetch for the same resource or any generic matomo.js path remains insufficient."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Matomo 6.0.1, 5.6.2 and 4.16.2 expose the own retryMissedPluginCalls method after loading, including when no async tracker is configured. A command queue and a generic Matomo-shaped object lack that binding."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "The official tracker is a standalone browser script and can run inside an application bundle. No fingerprint was trained. An execution context without the Matomo window binding needs a separate package or API attribution signal."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The analytics client does not require a stylesheet for measurement. Generic widget styling does not identify the browser SDK."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "These browser integrations run independently of the document server. No product-specific navigation metric is needed to initialize them."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The integration runs in the browser and adds no documented selected response header to the tracked page. Cross-origin resource response fields are outside the collector."
+  }
+}

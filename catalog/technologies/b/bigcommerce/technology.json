@@ -1,0 +1,12 @@
+{
+  "name": "BigCommerce",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Hosted commerce platform with Stencil storefront themes.",
+  "website": "https://www.bigcommerce.com/",
+  "status": "supported"
+}

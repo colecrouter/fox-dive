@@ -1,0 +1,158 @@
+[
+  {
+    "pattern": "removed Google CDN AngularJS 1.5 core",
+    "source": "Synthetic timing derived from the CDN distribution URL",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed Google CDN AngularJS 1.8 core",
+    "source": "Synthetic timing derived from the CDN distribution URL",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Google CDN AngularJS core declaration and script timing",
+    "source": "https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.js",
+    "expected": true,
+    "html": "<script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.js\"></script>",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "AngularJS core fetched as text",
+    "source": "Synthetic timing derived from the CDN distribution URL",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "AngularJS core behind malformed release directory",
+    "source": "Synthetic timing derived from the CDN distribution URL",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2-copy/angular.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "AngularJS core path in Google CDN query",
+    "source": "Synthetic timing derived from the CDN distribution URL",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/demo.js?asset=https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed jsDelivr AngularJS 1.5 core script",
+    "expected": true,
+    "source": "Synthetic Resource Timing variation using npm CDN paths",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/angular@1.5.11/angular.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed unpkg AngularJS 1.8 core script",
+    "expected": true,
+    "source": "Synthetic Resource Timing variation using npm CDN paths",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/angular@1.8.3/angular.js?cache=2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "npm CDN AngularJS core declaration and script timing",
+    "expected": true,
+    "source": "https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js",
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js\"></script>",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "npm CDN AngularJS core read by fetch",
+    "expected": false,
+    "source": "Synthetic Resource Timing variation using npm CDN paths",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/angular@1.5.11/angular.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "npm CDN AngularJS routing add-on",
+    "expected": false,
+    "source": "Synthetic Resource Timing variation using npm CDN paths",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/angular-route@1.8.3/angular-route.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "npm CDN AngularJS asset only named in query",
+    "expected": false,
+    "source": "Synthetic Resource Timing variation using npm CDN paths",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/angular@1.8.3/index.js?asset=https://unpkg.com/angular@1.8.3/angular.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "npm CDN nonnumeric AngularJS version alias",
+    "expected": false,
+    "source": "Synthetic Resource Timing variation using npm CDN paths",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/angular@example/angular.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

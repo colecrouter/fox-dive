@@ -1,0 +1,14 @@
+{
+  "name": "Discourse",
+  "layers": [
+    "server",
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Discussion forum software for online communities.",
+  "website": "https://www.discourse.org/",
+  "icon": "icon.svg",
+  "status": "supported"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "tiendanubeNubeSdkRoot",
+    "specificity": "supporting",
+    "reason": "NubeSDK theme root mount.",
+    "selector": "#nubesdk-root"
+  },
+  {
+    "key": "tiendanubeNubeSdkRuntime",
+    "specificity": "supporting",
+    "reason": "NubeSDK runtime mount.",
+    "selector": "#nubesdk-runtime"
+  },
+  {
+    "key": "tiendanubeNubeSdkSlot",
+    "specificity": "supporting",
+    "reason": "NubeSDK theme slot with its declared slot name.",
+    "selector": ".js-nubesdk-slot[data-nubesdk-slot]:not([data-nubesdk-slot=\"\"])"
+  }
+]

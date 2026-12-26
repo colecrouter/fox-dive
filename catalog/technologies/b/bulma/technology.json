@@ -1,0 +1,16 @@
+{
+  "name": "Bulma",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "CSS framework with responsive layouts, UI components and form styles.",
+  "website": "https://bulma.io/",
+  "package": "bulma",
+  "icon": "icon.svg",
+  "status": "supported"
+}

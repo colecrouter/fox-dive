@@ -1,0 +1,29 @@
+[
+  {
+    "key": "drupalLegacyCoreInventory",
+    "reason": "Drupal settings list the legacy core script in the page asset inventory.",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "Drupal",
+      "path": [
+        "settings",
+        "ajaxPageState",
+        "js",
+        "misc/drupal.js"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "key": "drupalLegacyBehaviorAPI",
+    "reason": "The Drupal namespace exposes the behavior attachment API.",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "Drupal",
+      "path": [
+        "attachBehaviors"
+      ],
+      "type": "function"
+    }
+  }
+]

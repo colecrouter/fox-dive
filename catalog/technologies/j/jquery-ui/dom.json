@@ -1,0 +1,14 @@
+[
+  {
+    "key": "jqueryUiDatepicker",
+    "selector": "#ui-datepicker-div.ui-datepicker > .ui-datepicker-header + table.ui-datepicker-calendar",
+    "specificity": "distinctive",
+    "reason": "jQuery UI popup datepicker header and calendar table."
+  },
+  {
+    "key": "jqueryUiDialog",
+    "selector": ".ui-dialog[role=\"dialog\"] > .ui-dialog-titlebar + .ui-dialog-content",
+    "specificity": "distinctive",
+    "reason": "jQuery UI dialog with its title bar and adjacent content."
+  }
+]

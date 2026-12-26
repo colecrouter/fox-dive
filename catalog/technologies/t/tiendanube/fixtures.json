@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script src=\"https://acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "<script src=\"//acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script><main>Catálogo</main>",
+    "<script src=\"https://dcdn-us.mitiendanube.com/assets/stores/js/linkedstore-v2-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.js?v=2\"></script>",
+    "<script src=\"https://lightspeed-cdn.mitiendanube.com/v1/_next/static/chunks/app/layout-cccccccccccccccc.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://example.cloudfront.net/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "<main class=\"shopify-section\"></main><img src=\"https://acdn-us.mitiendanube.com/stores/001/item.jpg\">",
+    "<script>window.LS = {store:{},cart:{}};</script><a href=\"/checkout\">Checkout</a>",
+    "<script src=\"https://example.org/proxy?src=https://acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "<a href=\"https://shop.mitiendanube.com/checkout\">Checkout</a><script src=\"https://example.org/v1/_next/static/chunks/app/layout-cccccccccccccccc.js\"></script>",
+    "<script src=\"https://acdn-us.mitiendanube.com/assets/stores/js/widget-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js\"></script>",
+    "<script src=\"https://unpkg.com/echarts@5.6.0/dist/echarts.simple.min.js\"></script>",
+    "<div _echarts_instance_=\"ec_17\"><div><svg><path d=\"M0 0h12v9Z\"/></svg></div></div>",
+    "<div _echarts_instance_=\"ec_18\"><div><canvas data-zr-dom-id=\"zr_0\"></canvas></div></div>",
+    "<canvas _echarts_instance_=\"ec_19\" width=\"240\" height=\"160\"></canvas>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/zrender@6.0.0/dist/zrender.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net.example.com/npm/echarts@6.0.0/dist/echarts.min.js\"></script>",
+    "<script src=\"https://unpkg.com/echarts@5.6.0/dist/extension/dataTool.min.js\"></script>",
+    "<script src=\"https://unpkg.com/echarts-helper@6.0.0/dist/echarts.min.js\"></script>",
+    "<script src=\"/scripts/echarts.min.js\"></script>",
+    "<div><div><canvas data-zr-dom-id=\"zr_0\"></canvas></div><div><svg><path d=\"M0 0h12v9Z\"/></svg></div></div>",
+    "<div _echarts_instance_=\"ec_20\"></div><div><div><svg><path d=\"M0 0h12v9Z\"/></svg></div></div>",
+    "<div _echarts_instance_=\"\"></div><canvas _echarts_instance_=\"custom\" width=\"240\" height=\"160\"></canvas>"
+  ]
+}

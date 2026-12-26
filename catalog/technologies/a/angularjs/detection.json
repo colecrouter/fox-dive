@@ -6,6 +6,14 @@
         "angularjsPage2"
       ],
       "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "angularjsCoreVersion",
+        "angularjsCoreBootstrap",
+        "angularjsCoreModule"
+      ],
+      "specificity": "distinctive"
     }
   ]
 }

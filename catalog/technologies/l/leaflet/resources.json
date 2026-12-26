@@ -16,7 +16,50 @@
       "dist/leaflet-src.esm.js",
       "dist/leaflet.css"
     ],
-    "reason": "Leaflet distribution asset referenced or observed on a package CDN.",
+    "reason": "Leaflet distribution asset referenced or requested on a package CDN.",
     "specificity": "identifying"
+  },
+  {
+    "key": "leafletCdnjsScript",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/leaflet/{version}/leaflet.js",
+    "reason": "Script reference or script-initiated request to a versioned Leaflet JavaScript path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "leafletCdnjsSource",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/leaflet/{version}/leaflet-src.js",
+    "reason": "Script reference or script-initiated request to a versioned Leaflet JavaScript path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "leafletCdnjsStylesheet",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/ajax/libs/leaflet/{version}/leaflet.css",
+    "reason": "Stylesheet link to a versioned Leaflet CSS path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "leafletCdnjsStylesheetTiming",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "request",
+    "path": "/ajax/libs/leaflet/{version}/leaflet.css",
+    "reason": "Link-initiated request to a versioned Leaflet CSS path on cdnjs.",
+    "specificity": "distinctive",
+    "initiator": "link"
   }
 ]

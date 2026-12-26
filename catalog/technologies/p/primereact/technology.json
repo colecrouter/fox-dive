@@ -1,0 +1,15 @@
+{
+  "name": "PrimeReact",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "React UI component library from PrimeTek.",
+  "website": "https://primereact.dev/",
+  "package": "primereact",
+  "library": true,
+  "status": "supported"
+}

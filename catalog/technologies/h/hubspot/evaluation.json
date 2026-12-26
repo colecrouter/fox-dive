@@ -1,0 +1,305 @@
+[
+  {
+    "pattern": "legacy forms loader",
+    "expected": true,
+    "source": "Synthetic, shape from https://developers.hubspot.com/docs/cms/start-building/features/forms/legacy-forms",
+    "html": "<script src=\"//js.hsforms.net/forms/embed/v2.js\"></script>"
+  },
+  {
+    "pattern": "removed wrapper loader, passive timing",
+    "expected": true,
+    "source": "Synthetic timing; URL read from react-hubspot-form 1.3.7 and @aaronhayes/react-use-hubspot-form 2.1.2",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hsforms.net/forms/v2.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "tracking loader",
+    "expected": true,
+    "source": "Synthetic, shape from https://detectzestack.com/blog/how-to-detect-hubspot (third party)",
+    "html": "<script src=\"//js.hs-scripts.com/1234567.js\" id=\"hs-script-loader\" async defer></script>"
+  },
+  {
+    "pattern": "EU tracking loader, timing only",
+    "expected": true,
+    "source": "Synthetic timing; regional host reported in https://github.com/c15t/c15t/issues/1557",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js-eu1.hs-scripts.com/7654321.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "developer raw embed, EU region",
+    "expected": true,
+    "source": "Synthetic, shape from https://www.pixtheme.com/blog/how-to-style-hubspot-forms-in-the-new-form-editor-v4 (third party)",
+    "html": "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1234567\"></div><script src=\"https://js-eu1.hsforms.net/forms/embed/developer/1234567.js\"></script>"
+  },
+  {
+    "pattern": "new editor loader by portal, timing only",
+    "expected": true,
+    "source": "Synthetic original timing; portal loader path unconfirmed by first-party docs",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js-eu1.hsforms.net/forms/embed/1234567.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "new editor frame, consent withheld loader",
+    "expected": true,
+    "source": "Synthetic, shape from https://www.pixtheme.com/blog/how-to-style-hubspot-forms-in-the-new-form-editor-v4 (third party)",
+    "html": "<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1234567\"></div>"
+  },
+  {
+    "pattern": "CMS generator metadata",
+    "expected": true,
+    "source": "Synthetic original; value reported only by third-party detectors",
+    "html": "<meta name=\"generator\" content=\"HubSpot\">"
+  },
+  {
+    "pattern": "HubSpot-hosted file on another site",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<img src=\"https://f.hubspotusercontent00.net/hubfs/1/logo.png\"><a href=\"https://share.hsforms.com/abc\">Form</a>"
+  },
+  {
+    "pattern": "HubSpot open source library on shared CDN",
+    "expected": false,
+    "source": "Synthetic original sibling project",
+    "html": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js\"></script><script src=\"https://cdn.jsdelivr.net/npm/offline-js@0.7.19/offline.min.js\"></script>"
+  },
+  {
+    "pattern": "lookalike loader hosts",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<script src=\"https://js.hsforms.net.example.org/forms/v2.js\"></script><script src=\"https://cdn.example.org/js.hsforms.net/forms/embed/v2.js\"></script><script src=\"https://example.org/forms/v2.js?host=js.hsforms.net\"></script>"
+  },
+  {
+    "pattern": "wrong paths on loader hosts",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<script src=\"https://js.hsforms.net/forms/other.js\"></script><script src=\"https://js.hs-scripts.com/custom.js\"></script><script src=\"https://js.hs-scripts.com/assets/1234567.js\"></script><script src=\"https://js.hsforms.net/forms/embed/v2.js.map\"></script>"
+  },
+  {
+    "pattern": "loader URL fetched by a scanner",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hsforms.net/forms/v2.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "tracking URL requested as image",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hs-scripts.com/1234567.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "partial frame markup",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<div class=\"hs-form-frame\"></div><div class=\"hs-form-frame\" data-form-id=\"x\"></div><form class=\"hs-form\"></form><form id=\"hsForm_x\"></form>"
+  },
+  {
+    "pattern": "frame attributes on another widget",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<div class=\"lead-frame\" data-region=\"na1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1\"></div>"
+  },
+  {
+    "pattern": "documentation text",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<meta name=\"generator\" content=\"HubSpot Importer\"><pre>hbspt.forms.create({portalId, formId})</pre><p>js.hsforms.net</p>"
+  },
+  {
+    "pattern": "unrelated form builder",
+    "expected": false,
+    "source": "Synthetic original",
+    "html": "<div data-tf-widget=\"abc\"></div><script src=\"https://embed.typeform.com/next/embed.js\"></script>",
+    "responseHeaders": {
+      "x-powered-by": "HubSpotlight"
+    }
+  },
+  {
+    "pattern": "observed react-use-hubspot-form 2.1.2 request, script already gone",
+    "expected": true,
+    "source": "Observed locally with external requests aborted, @aaronhayes/react-use-hubspot-form 2.1.2",
+    "html": "<div id=\"root\"><div id=\"t\"></div></div>",
+    "requests": [
+      {
+        "name": "https://js.hsforms.net/forms/v2.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "observed react-hubspot-form 1.3.7 injected loader",
+    "expected": true,
+    "source": "Observed locally with external requests aborted, react-hubspot-form 1.3.7",
+    "html": "<script src=\"//js.hsforms.net/forms/v2.js\"></script><div id=\"root\"><div><p>Loading</p><div id=\"reactHubspotForm0\" style=\"display: none;\"></div></div></div>"
+  },
+  {
+    "pattern": "legacy generated form with both loader-supplied identifiers",
+    "expected": true,
+    "source": "Original minimal fixture based on the form renderer in https://js.hsforms.net/forms/embed/v2.js",
+    "html": "<form class=\"hs-form hs-form-private\" id=\"hsForm_a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1234567\"></form>"
+  },
+  {
+    "pattern": "EU developer embed markup before loader",
+    "expected": true,
+    "source": "Original minimal fixture based on https://js-eu1.hsforms.net/forms/embed/developer/25858380.js and HubSpot Community thread 141086",
+    "html": "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1234567\"></div>"
+  },
+  {
+    "pattern": "AP1 developer script via Resource Timing only",
+    "expected": true,
+    "source": "Simulated Resource Timing for publisher-confirmed endpoint https://js-ap1.hsforms.net/forms/embed/developer/25858380.js",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js-ap1.hsforms.net/forms/embed/developer/25858380.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "NA3 tracking script from WordPress distribution",
+    "expected": true,
+    "source": "Original synthetic URL from HubSpot WordPress 11.3.85 and js-na3.hs-scripts.com observed redirect",
+    "html": "<script src=\"https://js-na3.hs-scripts.com/1234567.js?integration=WordPress\"></script>"
+  },
+  {
+    "pattern": "create snippet in executable script comment",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<script>/* hbspt.forms.create({portalId: \"123456\", formId: \"example\"}); */ window.previewReady = true;</script>"
+  },
+  {
+    "pattern": "create snippet in executable JavaScript string",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<script>window.example = \"hbspt.forms.create({portalId, formId})\";</script>"
+  },
+  {
+    "pattern": "blank embed identifiers",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"\" data-portal-id=\"\"></div>"
+  },
+  {
+    "pattern": "unresolved developer embed placeholders and blank portal",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"{{form}}\" data-portal-id=\" \"></div>"
+  },
+  {
+    "pattern": "legacy form classes on imported static markup",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<form class=\"hs-form\" id=\"hsForm_copied\"><input name=\"email\"></form>"
+  },
+  {
+    "pattern": "unknown region or unsupported host",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>"
+  },
+  {
+    "pattern": "developer endpoint with added path suffix",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<script src=\"https://js-eu1.hsforms.net/forms/embed/developer/1234567.js.map\"></script>"
+  },
+  {
+    "pattern": "generator text in document body",
+    "expected": false,
+    "source": "Original synthetic review control",
+    "html": "<!doctype html><head><title>Importer</title></head><body><div><meta name=\"generator\" content=\"HubSpot\"></div></body>"
+  },
+  {
+    "pattern": "published HubL CTA loader",
+    "source": "Original synthetic markup based on https://developers.hubspot.com/docs/cms/reference/hubl/tags/standard-tags",
+    "expected": true,
+    "html": "<script src=\"//js.hscta.net/cta/current.js\"></script>"
+  },
+  {
+    "pattern": "deferred CTA embed with a cache query",
+    "source": "Original synthetic markup based on https://community.hubspot.com/t/deferring-javascript-in-cta-embed-code/15306",
+    "expected": true,
+    "html": "<script defer src=\"https://js.hscta.net/cta/current.js?cache=1\"></script>"
+  },
+  {
+    "pattern": "CTA loader lookalike host",
+    "source": "Original synthetic near-match control",
+    "expected": false,
+    "html": "<script src=\"https://js.hscta.net.example.org/cta/current.js\"></script>"
+  },
+  {
+    "pattern": "CTA loader path with extra suffix",
+    "source": "Original synthetic near-match control",
+    "expected": false,
+    "html": "<script src=\"https://js.hscta.net/cta/current.js.map\"></script>"
+  },
+  {
+    "pattern": "template placeholder portal script",
+    "source": "Original synthetic near-match control",
+    "expected": false,
+    "html": "<script src=\"https://js.hsforms.net/forms/embed/{hubId}.js\"></script><script src=\"https://js.hsforms.net/forms/embed/developer/{hubId}.js\"></script><script src=\"https://js.hs-scripts.com/{hubId}.js\"></script>"
+  },
+  {
+    "pattern": "CTA widget and outbound link only",
+    "source": "Original synthetic near-match control",
+    "expected": false,
+    "html": "<div class=\"hs-cta-embed\" data-hubspot-wrapper-cta-id=\"123\"><a href=\"https://js.hscta.net/cta/current.js\">CTA</a></div>"
+  },
+  {
+    "pattern": "CTA path only in query",
+    "source": "Original synthetic near-match control",
+    "expected": false,
+    "html": "<script src=\"https://js.hscta.net/assets/other.js?next=/cta/current.js\"></script>"
+  },
+  {
+    "pattern": "isolated loader script timing",
+    "source": "Synthetic request URL based on https://developers.hubspot.com/docs/cms/reference/hubl/tags/standard-tags",
+    "expected": true,
+    "html": "<main></main>",
+    "requests": [
+      {
+        "name": "https://js.hscta.net/cta/current.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "loader fetched without a script initiator",
+    "source": "Synthetic request URL based on https://developers.hubspot.com/docs/cms/reference/hubl/tags/standard-tags",
+    "expected": false,
+    "html": "<main></main>",
+    "requests": [
+      {
+        "name": "https://js.hscta.net/cta/current.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

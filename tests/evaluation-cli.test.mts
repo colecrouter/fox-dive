@@ -1,7 +1,7 @@
 import type { Browser, Page, BrowserContextOptions } from "playwright";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -10,11 +10,14 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import { validator } from "../tools/catalog/entry.mts";
 import { catalogReader } from "../tools/catalog/reader.mts";
-import { loadCatalog } from "../tools/catalog/source.mts";
+import { entryDir, loadCatalog } from "../tools/catalog/source.mts";
 import { BrowserLauncher, EvaluationError, renderBatch } from "../tools/evaluation/browser.mts";
-import { prepareEvaluation, printSummary } from "../tools/evaluation/report.mts";
+import { prepareEvaluation, printSummary, type Input } from "../tools/evaluation/report.mts";
+import { signature } from "../tools/evaluation/score.mts";
 import { prepareRecipe } from "../tools/evaluation/render.mts";
+import evaluationSchema from "../catalog/schemas/evaluation.schema.json" with { type: "json" };
 
 const recipes = ["one", "two", "three"].map((pattern) => ({ id: "example", pattern }));
 
@@ -167,6 +170,59 @@ test("Effect and synchronous readers decode the same catalogue", async () => {
 		),
 	);
 	assert.deepEqual(catalog, loadCatalog());
+});
+
+test("disclosed observations retain labels, channels and technology scope in development", async () => {
+	const path = "tools/evaluation/fixtures/development/observations.json";
+	const observations: Input[] = JSON.parse(readFileSync(path, "utf8"));
+	const validate = validator(() => evaluationSchema);
+	const ids = new Set(loadCatalog().entries.map((entry) => entry.id));
+	const seen = new Set<string>();
+	for (const observation of observations) {
+		const { id, ...input } = observation;
+		assert.ok(ids.has(id), id);
+		validate("evaluation", path, [input]);
+		const key = signature(observation);
+		assert.ok(!seen.has(key), observation.pattern);
+		seen.add(key);
+	}
+
+	// The reader deduplicates identical inputs. A published example would silently
+	// take precedence over the observation, hiding its provenance and pattern.
+	for (const id of new Set(observations.map((row) => row.id))) {
+		const dir = entryDir(id);
+		const evaluation = join(dir, "evaluation.json");
+		if (existsSync(evaluation)) {
+			for (const row of JSON.parse(readFileSync(evaluation, "utf8")))
+				assert.ok(!seen.has(signature({ ...row, id })), id + " " + row.pattern);
+		}
+		const fixtures = join(dir, "fixtures.json");
+		if (existsSync(fixtures)) {
+			const { positive, negative } = JSON.parse(readFileSync(fixtures, "utf8"));
+			for (const html of [...positive, ...negative])
+				if (typeof html === "string")
+					assert.ok(
+						!seen.has(signature({ id, html, pattern: "", source: "", expected: true })),
+						id,
+					);
+		}
+	}
+
+	// Inspect a real multichannel case independently of the current detection result.
+	const timed = observations.find((row) => row.requests);
+	assert.ok(timed);
+	const report = await Effect.runPromise(
+		Effect.gen(function* () {
+			const { finish } = yield* prepareEvaluation({ id: timed.id, split: "development" });
+			return yield* finish([], { live: false });
+		}).pipe(Effect.provide(NodeServices.layer)),
+	);
+	assert.ok(report.rows.every((row) => row.id === timed.id));
+	const replay = report.rows.find((row) => row.signature === signature(timed));
+	assert.ok(replay);
+	assert.equal(replay.expected, timed.expected);
+	assert.equal(replay.pattern, timed.pattern);
+	assert.equal(replay.environment, "resource timing");
 });
 
 test("injected configuration, files and console drive a complete evaluation", async () => {

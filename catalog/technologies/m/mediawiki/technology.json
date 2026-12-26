@@ -1,0 +1,14 @@
+{
+  "name": "MediaWiki",
+  "layers": [
+    "server",
+    "content"
+  ],
+  "functions": [
+    "cms",
+    "documentation"
+  ],
+  "description": "Wiki engine for collaborative authoring and publishing.",
+  "website": "https://www.mediawiki.org/",
+  "status": "supported"
+}

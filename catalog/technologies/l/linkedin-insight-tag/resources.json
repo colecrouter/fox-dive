@@ -1,0 +1,13 @@
+[
+  {
+    "key": "insightLoader",
+    "hosts": [
+      "snap.licdn.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "LinkedIn Insight Tag loader script observed.",
+    "path": "/li.lms-analytics/insight.min.js"
+  }
+]

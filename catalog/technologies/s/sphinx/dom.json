@@ -1,0 +1,20 @@
+[
+  {
+    "key": "sphinxLegacyOptions",
+    "selector": "script#documentation_options[data-url_root]:not([data-url_root=\"\"]):is([src=\"_static/documentation_options.js\"],[src$=\"/_static/documentation_options.js\"]):not([src*=\"?\"],[src*=\"#\"])",
+    "reason": "The Sphinx options script has its generated ID and URL root attribute.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "sphinxHashedOptions",
+    "selector": "script:is([src^=\"_static/documentation_options.js?v=\"],[src^=\"../_static/documentation_options.js?v=\"],[src^=\"../../_static/documentation_options.js?v=\"],[src^=\"../../../_static/documentation_options.js?v=\"]):not([src$=\"?v=\"])",
+    "reason": "The page references Sphinx’s generated documentation options asset.",
+    "specificity": "supporting"
+  },
+  {
+    "key": "sphinxHashedHighlight",
+    "selector": "script:is([src^=\"_static/sphinx_highlight.js?v=\"],[src^=\"../_static/sphinx_highlight.js?v=\"],[src^=\"../../_static/sphinx_highlight.js?v=\"],[src^=\"../../../_static/sphinx_highlight.js?v=\"]):not([src$=\"?v=\"])",
+    "reason": "The page references Sphinx’s generated search highlighting asset.",
+    "specificity": "supporting"
+  }
+]

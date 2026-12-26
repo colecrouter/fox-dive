@@ -1,0 +1,16 @@
+{
+  "positive": [
+    {
+      "ckeditorEditableInstance": true,
+      "ckeditorEditableSurface": true
+    }
+  ],
+  "negative": [
+    {
+      "ckeditorEditableInstance": true
+    },
+    {
+      "ckeditorEditableSurface": true
+    }
+  ]
+}

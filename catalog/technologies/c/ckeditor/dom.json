@@ -1,0 +1,8 @@
+[
+  {
+    "key": "ckeditorEditableSurface",
+    "selector": ".ck.ck-editor__editable[contenteditable]",
+    "reason": "A CKEditor editable root carries the editor UI classes and editing attribute.",
+    "specificity": "supporting"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "key": "squarespaceRuntime",
+    "hosts": [
+      "assets.squarespace.com"
+    ],
+    "tag": "script",
+    "prefix": "/universal/scripts-compressed/common-",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Squarespace common platform script."
+  },
+  {
+    "key": "squarespacePerformance",
+    "hosts": [
+      "assets.squarespace.com"
+    ],
+    "tag": "script",
+    "prefix": "/universal/scripts-compressed/performance-",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Squarespace platform performance script."
+  },
+  {
+    "key": "squarespaceWebsiteComponents",
+    "hosts": [
+      "definitions.sqspcdn.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Squarespace website component script.",
+    "prefix": "/website-component-definition/static-assets/website.components."
+  }
+]

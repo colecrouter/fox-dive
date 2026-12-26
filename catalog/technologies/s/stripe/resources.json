@@ -4,8 +4,9 @@
       "js.stripe.com"
     ],
     "tag": "script",
-    "prefix": "/v3/",
-    "reason": "Stripe script on js.stripe.com at /v3/*.",
+    "path": "/v3/",
+    "initiator": "script",
+    "reason": "The legacy Stripe.js v3 loader URL is declared or observed as a script.",
     "key": "svcStripe0",
     "specificity": "identifying"
   },
@@ -14,9 +15,98 @@
       "js.stripe.com"
     ],
     "tag": "script",
+    "path": "/v3",
+    "initiator": "script",
+    "reason": "The Stripe.js v3 npm wrapper loader URL is declared or observed as a script.",
+    "key": "stripeV3",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/v3/stripe.js",
+    "initiator": "script",
+    "reason": "The explicit Stripe.js v3 SDK filename is declared or observed as a script.",
+    "key": "stripeV3Sdk",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/v3/pricing-table.js",
+    "initiator": "script",
+    "reason": "The Stripe pricing table component script is declared or observed.",
+    "key": "stripePricingTable",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/v3/buy-button.js",
+    "initiator": "script",
+    "reason": "The Stripe buy button component script is declared or observed.",
+    "key": "stripeBuyButton",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/acacia/stripe.js",
+    "initiator": "script",
+    "reason": "The Stripe.js Acacia loader is declared or observed as a script.",
+    "key": "stripeAcaciaTiming",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/basil/stripe.js",
+    "initiator": "script",
+    "reason": "The Stripe.js Basil loader is declared or observed as a script.",
+    "key": "stripeBasilTiming",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/clover/stripe.js",
+    "initiator": "script",
+    "reason": "The Stripe.js Clover loader is declared or observed as a script.",
+    "key": "stripeCloverTiming",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
     "path": "/dahlia/stripe.js",
-    "reason": "The Dahlia release of Stripe.js is referenced.",
+    "initiator": "script",
+    "reason": "The Stripe.js Dahlia loader is declared or observed as a script.",
     "key": "svcStripe1",
+    "specificity": "identifying"
+  },
+  {
+    "hosts": [
+      "js.stripe.com"
+    ],
+    "tag": "script",
+    "path": "/endive/stripe.js",
+    "initiator": "script",
+    "reason": "The Stripe.js Endive loader is declared or observed as a script.",
+    "key": "stripeEndive",
     "specificity": "identifying"
   }
 ]

@@ -2,11 +2,20 @@
   "positive": [
     "<script src=\"https://js.stripe.com/v3/\"></script>",
     "<script src=\"https://js.stripe.com/v3/pricing-table.js\"></script>",
-    "<script src=\"https://js.stripe.com/dahlia/stripe.js\"></script>"
+    "<script src=\"https://js.stripe.com/dahlia/stripe.js\"></script>",
+    "<script src=\"https://js.stripe.com/v3\"></script>",
+    "<script src=\"https://js.stripe.com/v3/stripe.js\"></script>",
+    "<script src=\"https://js.stripe.com/v3/buy-button.js\"></script>",
+    "<script src=\"https://js.stripe.com/acacia/stripe.js\"></script>",
+    "<script src=\"https://js.stripe.com/basil/stripe.js\"></script>",
+    "<script src=\"https://js.stripe.com/clover/stripe.js\"></script>",
+    "<script src=\"https://js.stripe.com/endive/stripe.js\"></script>"
   ],
   "negative": [
     "<script src=\"https://js.stripe.com.invalid/v3/\"></script>",
     "<script src=\"https://js.stripe.com/other.js?path=/v3/\"></script>",
-    "<link rel=\"preload\" href=\"https://js.stripe.com/v3/\">"
+    "<link rel=\"preload\" href=\"https://js.stripe.com/v3/\">",
+    "<script src=\"https://js.stripe.com/v3/unrelated.js?next=/basil/stripe.js\"></script>",
+    "<img src=\"https://js.stripe.com/v3/stripe.js\">"
   ]
 }

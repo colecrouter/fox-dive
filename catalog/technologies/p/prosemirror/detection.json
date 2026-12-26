@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "prosemirrorViewDesc",
+        "prosemirrorEditorSurface"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

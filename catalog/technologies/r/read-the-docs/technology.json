@@ -1,0 +1,14 @@
+{
+  "name": "Read the Docs",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting",
+    "documentation"
+  ],
+  "description": "Platform that builds and hosts versioned project documentation.",
+  "website": "https://about.readthedocs.com/",
+  "icon": "icon.svg",
+  "status": "supported"
+}

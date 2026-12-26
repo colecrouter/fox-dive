@@ -1,0 +1,51 @@
+[
+  {
+    "key": "posthogRuntimeLoaded",
+    "specificity": "supporting",
+    "reason": "PostHog client initialized",
+    "runtime": {
+      "global": "posthog",
+      "path": [
+        "__loaded"
+      ],
+      "type": "boolean",
+      "equals": true
+    }
+  },
+  {
+    "key": "posthogRuntimeFeatureFlags",
+    "specificity": "supporting",
+    "reason": "PostHog client owns a feature flags object",
+    "runtime": {
+      "global": "posthog",
+      "path": [
+        "featureFlags"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "key": "posthogRuntimeSessionPersistence",
+    "specificity": "supporting",
+    "reason": "PostHog client owns a session persistence object",
+    "runtime": {
+      "global": "posthog",
+      "path": [
+        "sessionPersistence"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "key": "posthogRuntimeRequestRouter",
+    "specificity": "supporting",
+    "reason": "PostHog client owns a request router object",
+    "runtime": {
+      "global": "posthog",
+      "path": [
+        "requestRouter"
+      ],
+      "type": "object"
+    }
+  }
+]

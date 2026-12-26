@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "ckeditorEditableInstance",
+        "ckeditorEditableSurface"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

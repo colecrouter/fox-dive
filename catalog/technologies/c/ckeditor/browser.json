@@ -1,0 +1,104 @@
+[
+  {
+    "pattern": "CKEditor 5 Classic with integrated toolbar",
+    "expected": true,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};ClassicEditor.create({...config,attachTo:root,root:{initialData:'<p>Trip log</p>'}}).then(()=>{root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "CKEditor 5 read-only Inline on a semantic element",
+    "expected": true,
+    "html": "<section><p>Headline notes</p></section>",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};const editable=root.querySelector('section');InlineEditor.create({...config,root:{element:editable}}).then(editor=>{editor.enableReadOnlyMode('review');root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "CKEditor 5 Decoupled with toolbar mounted elsewhere",
+    "expected": true,
+    "html": "<header></header><article><p>Notebook</p></article>",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};DecoupledEditor.create({...config,root:{element:root.querySelector('article')}}).then(editor=>{root.querySelector('header').append(editor.ui.view.toolbar.element);root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "CKEditor constructor imported without an editor",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};root.textContent=ClassicEditor.name;root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Destroyed CKEditor Inline on a retained element",
+    "expected": false,
+    "html": "<section><p>Notebook</p></section>",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};InlineEditor.create({...config,root:{element:root.querySelector('section')}}).then(editor=>editor.destroy()).then(()=>{root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "Saved CKEditor content with a publishing theme",
+    "expected": false,
+    "html": "<article class=\"ck-content\"><p>Published draft</p></article>",
+    "ready": "article"
+  },
+  {
+    "pattern": "Copied CKEditor editor chrome",
+    "expected": false,
+    "html": "<div class=\"ck ck-editor\"><div class=\"ck ck-editor__main\"><div class=\"ck ck-content ck-editor__editable ck-editor__editable_inline\" role=\"textbox\" contenteditable=\"true\"><p>Sample copy</p></div></div></div>",
+    "ready": ".ck-editor__editable"
+  },
+  {
+    "pattern": "Native rich-text surface",
+    "expected": false,
+    "html": "<article contenteditable=\"true\" role=\"textbox\"><p>Field notes.</p></article>",
+    "ready": "[contenteditable]"
+  },
+  {
+    "pattern": "Mounted Quill Bubble editor",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "quill",
+    "entry": "import Quill from 'quill';new Quill(root,{theme:'bubble'}).setText('Walking notes');root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Mounted Lexical editor",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "lexical",
+    "entry": "import {createEditor,$getRoot,$createParagraphNode,$createTextNode} from 'lexical';const editor=createEditor();root.contentEditable='true';editor.setRootElement(root);editor.update(()=>{$getRoot().append($createParagraphNode().append($createTextNode('Route notes')));},{discrete:true});root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Mounted Tiptap wrapper",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "@tiptap/core",
+    "entry": "import {Editor} from '@tiptap/core';import StarterKit from '@tiptap/starter-kit';new Editor({element:root,extensions:[StarterKit],content:'<h2>Workshop</h2><p>Door opens at ten.</p>',editorProps:{attributes:{class:'writing-area'}}});root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "CKEditor 5 stylesheet after its tag is removed",
+    "expected": false,
+    "html": "<article class=\"ck-content\">Draft log</article>",
+    "ready": "article",
+    "package": "ckeditor5",
+    "stylesheet": {
+      "file": "dist/ckeditor5.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "Destroyed Decoupled editor whose app retains its formerly editable node",
+    "expected": false,
+    "html": "<header></header>",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';DecoupledEditor.create({licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold'],root:{initialData:'<p>Transcribed notes</p>'}}).then(editor=>{root.querySelector('header').append(editor.ui.view.toolbar.element);root.append(editor.ui.getEditableElement());return editor.destroy();}).then(()=>{root.dataset.ready='yes';});"
+  }
+]

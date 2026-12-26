@@ -1,0 +1,12 @@
+{
+  "name": "Cloudflare Turnstile",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "bot-protection"
+  ],
+  "description": "Bot protection widget integration.",
+  "website": "https://www.cloudflare.com/products/turnstile/",
+  "status": "supported"
+}

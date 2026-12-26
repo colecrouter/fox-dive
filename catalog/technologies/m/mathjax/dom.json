@@ -4,5 +4,23 @@
     "selector": "mjx-container[jax=\"CHTML\"] > mjx-math, mjx-container[jax=\"SVG\"] > svg",
     "reason": "MathJax output container paired with its HTML or SVG renderer.",
     "specificity": "identifying"
+  },
+  {
+    "key": "mathjaxV2CommonHtml",
+    "selector": "span.mjx-chtml.MathJax_CHTML[id^=\"MathJax-Element-\"][id$=\"-Frame\"] > span.mjx-math",
+    "reason": "MathJax v2 CommonHTML frame with its rendered math span.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2HtmlCss",
+    "selector": "span.MathJax[id^=\"MathJax-Element-\"][id$=\"-Frame\"] > nobr > span.math[id^=\"MathJax-Span-\"]",
+    "reason": "MathJax v2 HTML-CSS frame with its generated math span.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2Svg",
+    "selector": "span.MathJax_SVG[id^=\"MathJax-Element-\"][id$=\"-Frame\"] > svg[role=\"img\"] > g",
+    "reason": "MathJax v2 SVG frame with its rendered SVG group.",
+    "specificity": "distinctive"
   }
 ]

@@ -1,0 +1,19 @@
+# Video.js
+
+The draft began on 2026-12-26 at 06:35:25 UTC. Catalog evaluation returned `Unknown id`. The placeholder comparison had 0/3 positives and 0/3 false positives on six fixed cases. Iteration 1 recovered all three positives. Iteration 2 added the playing state and reached 8/8 positives and 0/6 false positives. The recheck froze those results at 06:45:43 UTC on revision `fc173a1`. The recheck retained all 14 cases and added 2/2 positives with 0/2 false positives, for 10/10 and 0/8 overall. The original snapshot still has all three positives recovered and zero control activations. These are development results.
+
+## Player markup and runtime
+
+In local Chromium 161, programmatic initialization of a native video with Video.js 7.21.7 and 8.24.2 produced a `vjs-paused` parent and `vjs-tech` child without the `video-js` class. The 8.24.1 UMD build also produced `vjs-playing` when a local silent WebM played. The 8.24.2 npm bundle and the no-VTT core build produced the selector match on a private URL. An inactive import inserted `vjs-styles-defaults`. Native video, an inert `video-js` class and a Plyr-like element stayed clear. Copied player markup, wrappers and forks can share the output. Custom tech and stripped state can remove it. [Legacy Video.js distribution guide](https://legacy.videojs.org/getting-started/).
+
+The UMD builds exposed `videojs` on load before mounting a player. The bundled 8.24.2 app omitted that global. The full builds and standalone videojs-vtt.js 0.15.5 shared `WebVTT` and `vttjs`. The no-VTT core rendered a player without these helper exports, although mounting it set a boolean `WebVTT`. The VTT helper control had no player DOM or Video.js match. The runtime diff did not yield a reliable initialization check across builds. [Standalone VTT package](https://unpkg.com/videojs-vtt.js@0.15.5/dist/vtt.global.min.js).
+
+## Asset delivery
+
+Replaying published files on their CDN URLs in Chromium produced `script` entries after script tag removal and `link` entries after stylesheet removal. Fetching the v7 script as bytes only produced `fetch` and did not match. On both CDNs, an unused CSS preload also produced `link` with the same stylesheet URL. This is ambiguous for active use. The existing path rules report the Video.js stylesheet file as package-delivery evidence. A timing-only finding leaves stylesheet application and player initialization unknown. [v7 npm CDN script](https://cdn.jsdelivr.net/npm/video.js@7.21.7/dist/video.min.js), [v7 npm CDN stylesheet](https://unpkg.com/video.js@7.21.7/dist/video-js.min.css), [v8 publisher script](https://vjs.zencdn.net/8.24.1/video.min.js), [v8 publisher stylesheet](https://vjs.zencdn.net/8.24.1/video-js.css).
+
+Timing cases reuse observed URLs and initiators. The local Chromium experiment used a synthetic page, fulfilled reviewed CDN URLs with the published bytes and blocked unrelated requests. The standard rendered evaluator had no browser recipes for these dependency versions. Private hosting without visible player markup, alternate distribution filenames, v10's newer APIs, production applications and independent evaluation remain uncovered. These rules and fixtures were written for this catalog. [Current Video.js APIs](https://videojs.com/html5-video-support/).
+
+## Popup icon
+
+Unmodified [Video.js press-kit avatar](https://github.com/videojs/video.js/blob/9b46d53f478b3b8d7cb366736c89f2015096698f/site/public/press/videojs-avatar.svg), Apache-2.0, copyright 2025–present Video.js contributors. The [press kit](https://videojs.org/press) offers the square mark for app icons and small spaces, with clear space and sufficient contrast. VIDEO.JS is a registered trademark of Brightcove Inc. The packaged credits contain the [upstream license notice](https://github.com/videojs/video.js/blob/9b46d53f478b3b8d7cb366736c89f2015096698f/LICENSE) and the Apache License, Version 2.0.

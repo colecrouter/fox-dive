@@ -39,11 +39,11 @@ WXT uses the workspace Vite+ installation. The root linkedom override selects ht
 
 ## What the labels mean
 
-- **Confirmed** means an identifying page signature matched or the fingerprint threshold was met (normally two distinct base hashes or eight expanded hashes). A single function can contribute to both tiers. Duplicates across files count once in each tier. This evidence cannot prove authorship or execution.
+- **Confirmed** means an identifying page signature matched or the fingerprint threshold was met (normally two distinct base votes or eight expanded hashes). Variants of the same reviewed function count as one base vote across files. This evidence cannot prove authorship or execution. For example, [shared chart helpers](../../docs/research/catalog-validation.md#additional-names-on-the-chart-pages) once caused two libraries to be reported on pages that used neither.
 - **Likely** means an indirect clue, structural heuristic or framework implication matched without direct evidence. RxJS, Effect, Zustand and Redux Toolkit use lexical binding checks. Solid has a weaker memo wrapper hint requiring at least eight signals hashes in the same file.
 - **Possible** means an explicitly accepted combination of supporting clues. Repeating a class or seeing a script twice never increases confidence.
 
-Confidence applies to the displayed identity. For example, eight distinct base fingerprints can confirm @solidjs/signals without identifying Solid. A confirmed Lodash match can come from several related distributions. The engine preserves match strength separately from its runtime and family labels.
+Confidence applies to the displayed identity. A resource path can identify a package even if the browser received an error. The skipped scripts list describes a separate attempt by the extension to read the file. For example, eight distinct base fingerprints can confirm @solidjs/signals without identifying Solid. A confirmed Lodash match can come from several related distributions. The engine preserves match strength separately from its runtime and family labels.
 
 An isolated weak hint such as a Svelte-style class stays out of the popup. The engine retains Review for diagnostic use. Confidence describes identification, without implying active use or a calibrated probability.
 

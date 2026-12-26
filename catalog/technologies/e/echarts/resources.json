@@ -1,0 +1,27 @@
+[
+  {
+    "key": "echartsDistribution",
+    "package": "echarts",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/echarts.js",
+      "dist/echarts.min.js",
+      "dist/echarts.common.js",
+      "dist/echarts.common.min.js",
+      "dist/echarts.simple.js",
+      "dist/echarts.simple.min.js",
+      "dist/echarts.esm.js",
+      "dist/echarts.esm.min.js",
+      "dist/echarts.esm.mjs",
+      "dist/echarts.esm.min.mjs"
+    ],
+    "specificity": "distinctive",
+    "reason": "Apache ECharts distribution asset on an npm CDN."
+  }
+]

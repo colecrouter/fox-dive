@@ -8,6 +8,8 @@ Each source file contains an array of checks. The same array can live in a sourc
 
 [DOM checks](../catalog/schemas/dom.schema.json) use a CSS selector or one of these probes.
 
+For an external script, select the `script[src]` element itself. The collector skips ineligible external scripts and continues to the next matching node. A selector matching a parent through `:has(script)` cannot check the script’s eligibility. Inline JSON and other data blocks remain available as markup.
+
 | Probe | Meaning |
 | --- | --- |
 | `attributePrefixes` | At least one attribute name starts with a listed prefix among the first 400 elements |
@@ -47,6 +49,8 @@ A depth limit of 32 and a combined budget of 100,000 sheets, rules, declarations
 
 [Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A `contains` check looks for a path fragment followed by at least one further character.
 
+Script declarations use the same eligibility checks for host, package and local path rules. Classic scripts can declare a JavaScript MIME type or a legacy language. The collector skips inert data blocks, classic scripts with `nomodule` and legacy event handlers targeting another element. Module scripts ignore `nomodule`. A separate script-initiated request can still qualify. Markup and timing resource rules skip credentials and non-HTTP(S) URLs. Named hosts require the default port. Markup references and script acquisition are limited to 8,192 characters. A longer query in a timing entry can still provide a host and pathname for a request rule.
+
 A supporting path check can opt into `sameOriginImages: true`. For images the path must start with the declared fragment and contain a suffix. The collector inspects src on the first 400 images, resolves relative paths against the document base and compares origins against the page. It skips credentials, non-HTTP URLs and inputs over 8,192 characters. It reports truncation under coverage.images. Scripts and images share the same vote. Images never enter script acquisition. Offline HTML resolves against a synthetic origin, so absolute first-party URLs can be missed.
 
 ```json
@@ -78,6 +82,30 @@ Request hosts can end their first label with `{digits}`, optionally preceded by 
 Use a full path such as `/api/{digits}/envelope/` to require the trailing slash and reject suffixes. A prefix such as `/{version}/bundle.` accepts any continuation. These tokens cannot span a slash. No arbitrary regular expression is evaluated.
 
 Timing entries can be evicted or cleared. A match establishes neither successful delivery nor active use. No extra network requests or extension permissions are needed for this check. Offline scans and markup previews supply no timing entries. HTTP headers and bodies are outside its scope.
+
+### Namespaced script path endings
+
+Use `scriptSuffixes` when a known script ships under a product-specific directory on first-party or custom domains.
+
+```json
+[
+  {
+    "key": "exampleFrontend",
+    "scriptSuffixes": [
+      "/wp-content/plugins/example/assets/js/frontend.min.js",
+      "/wp-content/plugins/example/assets/js/frontend.js"
+    ],
+    "specificity": "supporting",
+    "reason": "Example frontend script path."
+  }
+]
+```
+
+List up to 16 distinct endings of at most 512 characters each. Each starts with a slash and includes at least two literal directory segments before a `.js` or `.mjs` filename. Include a product-specific namespace and test nearby products that use the same filename. Generic paths such as `/assets/js/frontend.js` carry little attribution value. Path matching is case-sensitive and starts on a slash boundary. Rule literals exclude tokens, URL escapes, queries and fragments. Endings assigned to different keys cannot overlap. The check stands alone and supports `supporting` and `distinctive` specificity.
+
+The collector matches the parsed pathname of an eligible script declaration or a Resource Timing entry with the `script` initiator. Both channels share one boolean key. Relative declarations resolve against the document base. Any HTTP(S) origin can qualify, including a nondefault port. Credentials and URLs over 8,192 characters are excluded. Only the pathname contributes to a match, so a cache-busting query is harmless. Preload-only links, images and fetch observations cannot supply this evidence. Offline markup can supply declarations, while removed scripts require a timing entry that remains in the buffer.
+
+This observation identifies a path convention. Mirrors, copied installations and unrelated URLs can reuse that convention. It cannot establish publisher, installed version, successful delivery or execution.
 
 ## Runtime
 

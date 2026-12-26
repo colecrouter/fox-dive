@@ -16,5 +16,115 @@
     ],
     "reason": "Recognized jquery browser distribution script.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryCodeFull",
+    "hosts": [
+      "code.jquery.com"
+    ],
+    "tag": "script",
+    "path": "/jquery-{version}.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "jQuery CDN core build referenced or observed."
+  },
+  {
+    "key": "jqueryCodeMin",
+    "hosts": [
+      "code.jquery.com"
+    ],
+    "tag": "script",
+    "path": "/jquery-{version}.min.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "jQuery CDN core build referenced or observed."
+  },
+  {
+    "key": "jqueryCodeSlim",
+    "hosts": [
+      "code.jquery.com"
+    ],
+    "tag": "script",
+    "path": "/jquery-{version}.slim.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "jQuery CDN core build referenced or observed."
+  },
+  {
+    "key": "jqueryCodeSlimMin",
+    "hosts": [
+      "code.jquery.com"
+    ],
+    "tag": "script",
+    "path": "/jquery-{version}.slim.min.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "jQuery CDN core build referenced or observed."
+  },
+  {
+    "key": "jqueryGoogleFull",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/jquery/{version}/jquery.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Google Hosted Libraries jQuery core build referenced or observed."
+  },
+  {
+    "key": "jqueryGoogleMin",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/jquery/{version}/jquery.min.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Google Hosted Libraries jQuery core build referenced or observed."
+  },
+  {
+    "key": "jqueryCdnjsFull",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/jquery/{version}/jquery.js",
+    "reason": "Versioned jQuery core script referenced or requested on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryCdnjsMin",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/jquery/{version}/jquery.min.js",
+    "reason": "Versioned jQuery core script referenced or requested on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryCdnjsSlim",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/jquery/{version}/jquery.slim.js",
+    "reason": "Versioned jQuery core script referenced or requested on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryCdnjsSlimMin",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/jquery/{version}/jquery.slim.min.js",
+    "reason": "Versioned jQuery core script referenced or requested on cdnjs.",
+    "specificity": "distinctive"
   }
 ]

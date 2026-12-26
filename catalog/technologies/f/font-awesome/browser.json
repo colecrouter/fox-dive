@@ -1,0 +1,42 @@
+[
+  {
+    "pattern": "removed jsDelivr all stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "@fortawesome/fontawesome-free",
+    "stylesheet": { "file": "css/all.min.css", "cdn": true, "remove": true }
+  },
+  {
+    "pattern": "retained jsDelivr regular stylesheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "@fortawesome/fontawesome-free",
+    "stylesheet": { "file": "css/regular.css", "cdn": true }
+  },
+  {
+    "pattern": "locally bundled stacked SVG replacement",
+    "expected": true,
+    "html": "<span class=\"fa-stack\"><i class=\"fa-solid fa-circle fa-stack-2x\"></i><i class=\"fa-solid fa-flag fa-stack-1x\"></i></span>",
+    "ready": ".fa-stack svg[data-icon=flag]",
+    "package": "@fortawesome/fontawesome-free",
+    "entry": "import '@fortawesome/fontawesome-free/js/all.js'"
+  },
+  {
+    "pattern": "local SVG loader without a registered icon pack",
+    "expected": true,
+    "html": "<i class=\"fa-solid fa-user\"></i>",
+    "ready": "#root[data-loader-ready] i.fa-user",
+    "package": "@fortawesome/fontawesome-free",
+    "entry": "import '@fortawesome/fontawesome-free/js/fontawesome.js'; root.dataset.loaderReady = 'true'"
+  },
+  {
+    "pattern": "removed Bootstrap stylesheet with a native SVG",
+    "expected": false,
+    "html": "<svg class=\"bi bi-camera\" data-icon=\"camera\" aria-label=\"Camera\"></svg>",
+    "ready": "svg.bi-camera",
+    "package": "bootstrap",
+    "stylesheet": { "file": "dist/css/bootstrap.min.css", "cdn": true, "remove": true }
+  }
+]

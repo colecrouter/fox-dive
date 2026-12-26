@@ -2,13 +2,19 @@
   {
     "key": "swiperMarkup",
     "selector": ".swiper-initialized .swiper-wrapper > .swiper-slide",
-    "reason": "Initialized Swiper with a slide inside its wrapper.",
+    "reason": "Swiper initialization class with a slide inside its wrapper.",
     "specificity": "identifying"
   },
   {
     "key": "swiperElement",
     "selector": "swiper-container > swiper-slide",
     "reason": "Swiper Element container with a direct slide child.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "swiperLegacyMarkup",
+    "selector": ".swiper-container.swiper-container-initialized > .swiper-wrapper > .swiper-slide.swiper-slide-active",
+    "reason": "Legacy Swiper initialization class with an active slide directly inside its wrapper.",
     "specificity": "distinctive"
   }
 ]

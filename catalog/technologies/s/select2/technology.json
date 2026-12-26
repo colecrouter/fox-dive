@@ -1,0 +1,15 @@
+{
+  "name": "Select2",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "forms"
+  ],
+  "description": "Searchable select boxes from the Select2 family, including compatible SelectWoo widgets.",
+  "website": "https://select2.org/",
+  "package": "select2",
+  "library": true,
+  "status": "supported"
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "pattern": "fixed case 1",
+    "source": "https://videojs.com/",
+    "expected": true,
+    "html": "<div class=\"video-js vjs-paused\"><video class=\"vjs-tech\"></video><div class=\"vjs-control-bar\"></div></div>"
+  },
+  {
+    "pattern": "fixed case 2",
+    "source": "https://videojs.com/",
+    "expected": true,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/video.js@8.23.4/dist/video.min.js\"></script>"
+  },
+  {
+    "pattern": "fixed case 3",
+    "source": "https://videojs.com/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/video.js@7.21.7/dist/video.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fixed case 4",
+    "source": "https://videojs.com/",
+    "expected": false,
+    "html": "<video class=\"video-js\" controls></video>"
+  },
+  {
+    "pattern": "fixed case 5",
+    "source": "https://videojs.com/",
+    "expected": false,
+    "html": "<div class=\"plyr\"><video controls></video></div>"
+  },
+  {
+    "pattern": "fixed case 6",
+    "source": "https://videojs.com/",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/video.js-plugin@1/dist/video.min.js\"></script>"
+  },
+  {
+    "pattern": "programmatic v8 without video-js class",
+    "source": "local observation",
+    "expected": true,
+    "html": "<div class=\"vjs-paused vjs-controls-enabled vjs-v8\"><video class=\"vjs-tech\"></video><div class=\"vjs-control-bar\"></div></div>"
+  },
+  {
+    "pattern": "programmatic v7 without video-js class",
+    "source": "local observation",
+    "expected": true,
+    "html": "<div class=\"vjs-paused vjs-v7\"><video class=\"vjs-tech\"></video></div>"
+  },
+  {
+    "pattern": "publisher CDN css",
+    "source": "local observation",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"https://vjs.zencdn.net/8.24.1/video-js.css\">"
+  },
+  {
+    "pattern": "inactive library style only",
+    "source": "local observation",
+    "expected": false,
+    "html": "<style class=\"vjs-styles-defaults\"></style><video controls></video>"
+  },
+  {
+    "pattern": "vjs skin alone",
+    "source": "local observation",
+    "expected": false,
+    "html": "<div class=\"vjs-paused\"></div>"
+  },
+  {
+    "pattern": "lookalike CDN host",
+    "source": "local observation",
+    "expected": false,
+    "html": "<script src=\"https://vjs.zencdn.net.example.org/8.24.1/video.min.js\"></script>"
+  },
+  {
+    "pattern": "removed official CSS",
+    "source": "publisher CDN",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://vjs.zencdn.net/8.24.1/video-js.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "playing state bypasses paused selector",
+    "source": "Video.js state variation",
+    "expected": true,
+    "html": "<div class=\"vjs-playing\"><video class=\"vjs-tech\"></video></div>"
+  },
+  {
+    "pattern": "publisher v8 script after loader removal",
+    "source": "https://vjs.zencdn.net/8.24.1/video.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://vjs.zencdn.net/8.24.1/video.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "v7 unpkg stylesheet after link removal",
+    "source": "https://unpkg.com/video.js@7.21.7/dist/video-js.min.css",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/video.js@7.21.7/dist/video-js.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "standalone VTT dependency on unpkg",
+    "source": "https://unpkg.com/videojs-vtt.js@0.15.5/dist/vtt.global.min.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/videojs-vtt.js@0.15.5/dist/vtt.global.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch v7 script without using it as a script",
+    "source": "https://cdn.jsdelivr.net/npm/video.js@7.21.7/dist/video.min.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/video.js@7.21.7/dist/video.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

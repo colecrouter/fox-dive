@@ -239,7 +239,12 @@ let delivery: Record<string, string> = initialHeaders;
 let interrupt = false;
 const toolkit =
 	"function slice(name,actions,caseReducers){let r;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}";
+const missingScript = "/wp-content/plugins/wpforms-lite/assets/js/wpforms.js";
 const server = createServer((req, res) => {
+	if (req.url === missingScript) {
+		res.writeHead(404, { "Content-Type": "application/javascript" }).end();
+		return;
+	}
 	res.setHeader("Content-Type", "text/html");
 	for (const [key, value] of Object.entries(delivery)) res.setHeader(key, value);
 	res.setHeader("Server-Timing", 'pageType;desc="private-value", servedBy, _y, _s, _cmp');
@@ -608,6 +613,33 @@ try {
 		await recovered.evaluate('document.getElementById("deep").click()', true);
 		assert.match(await recovered.report(), /Document response headers checked/);
 		assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
+		// The page gets a 404. The worker independently skips this HTTP URL.
+		// The reference still identifies a product, with a delivery caveat in the row.
+		const missing = base + missingScript;
+		const response = page.waitForResponse(missing);
+		await page.evaluate(
+			(src) =>
+				new Promise<void>((resolve, reject) => {
+					const script = document.createElement("script");
+					script.onerror = () => resolve();
+					script.onload = () => reject(new Error("Expected a missing script"));
+					script.src = src;
+					document.head.append(script);
+				}),
+			missing,
+		);
+		assert.equal((await response).status(), 404);
+		await recovered.evaluate('document.getElementById("again").click()');
+		assert.match(await recovered.report(), /WPForms\nLikely/);
+		assert.ok(
+			await recovered.evaluate(`(() => {
+			const caveat = "even if the file failed to load";
+			const reason = name => document.querySelector('#results article[aria-label="' + name + '"] .evidence')?.textContent;
+			const skipped = document.querySelector("#files .error")?.closest(".file")?.textContent;
+			return reason("WPForms")?.includes(caveat) && reason("SvelteKit") && !reason("SvelteKit").includes(caveat) &&
+				skipped?.includes("wpforms.js") && skipped.includes("HTTPS required");
+		})()`),
+		);
 		// Use real activeTab grants for lookalike hosts. Include a port and
 		// keep the path outside the UI, including the accessible button label.
 		await page.route("https://*.example:8443/**", (route) =>

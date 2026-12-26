@@ -1,0 +1,11 @@
+[
+  {
+    "key": "matomoWordPressTracker",
+    "specificity": "distinctive",
+    "reason": "Matomo for WordPress tracker script path.",
+    "scriptSuffixes": [
+      "/wp-content/uploads/matomo/matomo.js",
+      "/wp-content/plugins/matomo/app/matomo.js"
+    ]
+  }
+]

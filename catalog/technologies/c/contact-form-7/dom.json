@@ -1,0 +1,14 @@
+[
+  {
+    "key": "contactForm7Form",
+    "reason": "Contact Form 7 form markup with its generated hidden form identifier.",
+    "selector": ".wpcf7 > form.wpcf7-form input[type=\"hidden\"][name=\"_wpcf7\"]",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "contactForm7ResponseForm",
+    "reason": "Contact Form 7 unit wrapper, form action and response output markup.",
+    "selector": ".wpcf7[id^=\"wpcf7-f\"] > form.wpcf7-form[method=\"post\" i][action*=\"#wpcf7-f\"][data-status] > div.wpcf7-response-output[aria-hidden]",
+    "specificity": "distinctive"
+  }
+]

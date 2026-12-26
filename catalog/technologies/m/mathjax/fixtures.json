@@ -3,12 +3,34 @@
     "<mjx-container jax=\"CHTML\"><mjx-math></mjx-math></mjx-container>",
     "<mjx-container jax=\"SVG\"><svg></svg></mjx-container>",
     "<script src=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\"></script>",
-    "<script src=\"https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js\"></script>"
+    "<script src=\"https://unpkg.com/mathjax@3.2.2/es5/tex-svg.js\"></script>",
+    "<span id=\"MathJax-Element-3-Frame\" class=\"mjx-chtml MathJax_CHTML\"><span class=\"mjx-math\">n</span></span>",
+    "<div class=\"MathJax_Display\"><span class=\"MathJax\" id=\"MathJax-Element-6-Frame\"><nobr><span class=\"math\" id=\"MathJax-Span-5\">m</span></nobr></span></div>",
+    "<div class=\"MathJax_SVG_Display\"><span class=\"MathJax_SVG\" id=\"MathJax-Element-9-Frame\"><svg role=\"img\"><g><path d=\"M0 2h6\"></path></g></svg></span></div>",
+    "<script async src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML\"></script>",
+    "<script src=\"https://unpkg.com/mathjax@2.7.9/MathJax.js?config=TeX-AMS_HTML\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-AMS_CHTML.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-AMS_SVG.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-AMS_HTML.js\"></script>"
   ],
   "negative": [
     "<mjx-container jax=\"CHTML\"><svg></svg></mjx-container>",
     "<p>MathJax</p>",
     "<script src=\"https://cdn.jsdelivr.net/npm/mathjax-other@4/tex-mml-chtml.js\"></script>",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\">"
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js\">",
+    "<span class=\"MathJax_Preview\">Pending formula</span><script type=\"math/tex\">n</script>",
+    "<span class=\"MathJax_SVG\"><svg role=\"img\"><g><circle r=\"2\"></circle></g></svg></span>",
+    "<span id=\"MathJax-Element-12-Frame\" class=\"MathJax\"><nobr><span class=\"math\">y</span></nobr></span>",
+    "<span id=\"MathJax-Element-15-Frame\" class=\"MathJax_CHTML mjx-chtml\"><div><span class=\"mjx-math\">x</span></div></span>",
+    "<script src=\"https://cdnjs.cloudflare.com.example/ajax/libs/mathjax/2.7.9/MathJax.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js.map\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/demo.js?load=MathJax.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/mathjax-node@2.1.1/MathJax.js\"></script>",
+    "<script src=\"/assets/MathJax.js\"></script>",
+    "<script type=\"text/x-mathjax-config\">MathJax.Hub.Config({showMathMenu: false});</script><script type=\"math/tex\">x^2</script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-AMS_HTML.js.bak\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/other/TeX-AMS_HTML.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/local/local.js?file=config/TeX-AMS_HTML.js\"></script>"
   ]
 }

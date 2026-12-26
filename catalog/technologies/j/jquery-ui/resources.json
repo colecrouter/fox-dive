@@ -1,0 +1,50 @@
+[
+  {
+    "key": "jqueryUiWordPressCore",
+    "scriptSuffixes": [
+      "/wp-includes/js/jquery/ui/core.min.js",
+      "/wp-includes/js/jquery/ui/core.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "WordPress jQuery UI core script path."
+  },
+  {
+    "key": "jqueryUiGoogleScript",
+    "specificity": "distinctive",
+    "reason": "jQuery UI browser script path on Google Hosted Libraries.",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "path": "/ajax/libs/jqueryui/{version}/jquery-ui.min.js",
+    "tag": "script",
+    "initiator": "script"
+  },
+  {
+    "key": "jqueryUiPublisherScript",
+    "specificity": "distinctive",
+    "reason": "jQuery UI browser script path on the jQuery CDN.",
+    "hosts": [
+      "code.jquery.com"
+    ],
+    "path": "/ui/{version}/jquery-ui.min.js",
+    "tag": "script",
+    "initiator": "script"
+  },
+  {
+    "key": "jqueryUiNpmDistribution",
+    "specificity": "distinctive",
+    "reason": "jQuery UI browser script path on an npm package CDN.",
+    "package": "jquery-ui-dist",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "jquery-ui.js",
+      "jquery-ui.min.js"
+    ]
+  }
+]

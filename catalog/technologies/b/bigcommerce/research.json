@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The head Stencil platform declaration requires an observed Stencil asset, default hosted document domain or the exact Checkout SDK loader. Embedded checkout alone is a control."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Readable stylesheet contents were not needed. The Stencil stylesheet declaration is only corroborating evidence."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact Checkout SDK v1 loader and a single-label default document host also corroborate each other when the Stencil head is missing. Live Warm and Bold demos provided the declarations for synthetic reduced replays. 8/8 positives and 0/11 false positives held. The new replays matched 2/2 positives with 0/5 false positives, giving 10/10 and 0/16 overall. Focused fixtures passed (4 positives, 5 controls)."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Earlier Chromium recorded loader timing alongside Stencil metadata. This iteration replays script timing with only the default document host. Fetch timing abstains. 8/8 positives and 0/11 false positives held. The new replays matched 2/2 positives with 0/5 false positives, giving 10/10 and 0/16 overall. Focused fixtures passed (4 positives, 5 controls)."
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reason": "Cornerstone source initializes stencilBootstrap from the main bundle and then calls load. No executable storefront or own-descriptor check was available."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No executable build fingerprints were evaluated."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No comparable navigation metrics across storefronts and controls."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No stable product-specific response header was established by this markup study."
+  }
+}

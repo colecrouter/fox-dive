@@ -1,5 +1,26 @@
 # Contribution trial
 
+## Running a delegated catalog batch
+
+The [December 26 expansion](catalog-batch.md) used three groups of twenty assignments after the pilot. Each group included both missing products and uncovered releases. Split large groups by technology family so that one reviewer can examine the lookalikes, shared dependencies and alternative versions together. Keep a single owner for shared collector changes and for the final catalog.
+
+1. **Selection lead.** Give separate scouts responsibility for adoption and for gaps in existing coverage. Ask them to record adoption evidence before looking for detection signals. Prefer direct use across unrelated applications. Identify the sampling limits of package counts, surveys and technology crawls. A ranking based on recognizable sites favors conspicuous integrations. Require a common usage that hides an obvious signal, a convincing lookalike and an accessible way to reproduce both. The lead checks sources, reconciles aliases and chooses the candidates.
+2. **Independent evaluator.** Give a fresh reviewer just the product, scope and target versions. Have them freeze labeled examples and their provenance outside the catalog before seeing draft rules, author fixtures or predictions. Include a different integration and a close substitute. Record the revision and input digests. Exclude duplicates when reconciling the two sets.
+3. **Authors.** Assign one isolated draft per entry. Use faster workers for source inventories, metadata, artwork provenance and fixture preparation. Give uncertain attribution and version differences to an experienced author. Follow the [catalog checklist](../../CONTRIBUTING.md#catalog-changes). Return the draft, frozen comparison, reasons for misses and the focused fixture result. Flag any shared dependency or engine change for the coordinator.
+4. **Coordinator.** Review specificity, cost, product scope, artwork terms and official links. Score the frozen drafts on the independent examples. Once a failure informs a revision, keep it as regression evidence and use fresh cases for another independent assessment. Decide whether to ship, retain for research or decline each entry. Integrate accepted files, regenerate the backlog and run `vp run verify`.
+
+Track fixed recoveries, regressions, new misses, control activations, independent outcomes and review rounds per entry. Compare the same input signatures on both sides and retain the initial results even after a disputed label is reviewed. Run a live local comparison when a reduced capture strips a channel such as stylesheet contents, mounted editor classes or script timing.
+
+Scale by adding independent groups as review capacity grows. Carry forward a single list of assigned IDs, frozen inputs and unresolved decisions. If multiple entries stall on the same evidence source, isolate that limitation for engineering review before assigning more of that kind.
+
+### December 26, 2026 pilot
+
+The selection lead reviewed two scouting assignments and chose [Emotion](../../catalog/technologies/e/emotion/notes.md) and [Font Awesome](../../catalog/technologies/f/font-awesome/notes.md). The adoption leads were [Material UI’s default styling engine](https://mui.com/material-ui/integrations/styled-components/) and weekly npm downloads for [Emotion React](https://api.npmjs.org/downloads/point/2026-12-18:2026-12-24/%40emotion%2Freact), [Font Awesome Free](https://api.npmjs.org/downloads/point/2026-12-18:2026-12-24/%40fortawesome%2Ffontawesome-free) and [the older package](https://api.npmjs.org/downloads/point/2026-12-18:2026-12-24/font-awesome). CI and transitive installs contribute to those counts. Both candidates had pinned local dependencies, which favored ease of reproduction. Their prevalence across distinct sites remains unknown.
+
+Each author made one rule revision. The coordinator accepted both at Probable for the new evidence. The independent evaluator reproduced a legacy custom-key miss and a document capture limit for shadow roots. All four independent Font Awesome examples already matched through icon markup. Removing the icons exposed four recoveries from package URLs alone. For future batches, ask the evaluator to include examples where the existing evidence is absent and compare the previous detector on those same inputs.
+
+## Initial contributor trial
+
 Two independent contributors with clean contexts received fictional behavior descriptions. They used repository documentation and existing examples without reading the engine implementation. Neither entry ships in the catalog. This tests discoverability and integration. The data is synthetic and provides no real-world accuracy estimate.
 
 - [Fox Trial Widget](https://github.com/colecrouter/fox-dive/tree/9f458bc23179ce0c6b6cfd4eeecdec02ceb57b91/labs/contribution/fox-trial-widget/) combines a script directory, a DOM attribute and distinct CSS properties. Three positives and four controls passed. The author identified an ambiguity in the draft command. The documentation now separates fixture and HTML modes and fixture mode shows confidence and secondary findings.

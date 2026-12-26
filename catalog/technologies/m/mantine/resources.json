@@ -1,0 +1,18 @@
+[
+  {
+    "key": "mantineStyles",
+    "package": "@mantine/core",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "styles.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "Mantine stylesheet referenced or observed on a package CDN."
+  }
+]

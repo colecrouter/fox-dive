@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "DataTables 1.x, 2.x and 3.x generate different wrapper and header structures. The observations include controls disabled, Bootstrap integration and scrolling. Custom-rendered headers that remove generated markers may fall outside the rule."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Default and Bootstrap styles have different integration classes. Loading a theme or Bootstrap CSS without table initialization does not qualify. Cross-origin styles may also be unreadable."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact core filenames on the official CDN and npm CDNs qualify. Official minified default and Bootstrap 5 core-only builder paths were verified. Arbitrary combined builds and extension-only packages have no rule."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium recorded a script initiator after the locally fulfilled 2.3.7 core script tag was removed and an img initiator when the same URL was requested as an image. Timing entries can be unavailable after eviction or clearing."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Bundled DataTables 3 had no global changes, a DataTables 2 API structure appeared also without table initialization, and bundled 1.x can use a local jQuery instance. Bare jQuery and similarly named table libraries are insufficient."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Minified browser bundles executed for rendering only. Static identification could cover renamed or bundled code when the generated table is missing or inaccessible."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The client-side table enhancer does not define a navigation Server-Timing contract."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The client-side table enhancer does not define a document response header contract."
+  }
+}

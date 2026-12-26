@@ -1,0 +1,11 @@
+[
+  {
+    "key": "magentoCustomerAsset",
+    "scriptSuffixes": [
+      "/Magento_Customer/js/section-config.js",
+      "/Magento_Customer/js/section-config.min.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script declaration or request uses the Magento Customer section configuration path."
+  }
+]

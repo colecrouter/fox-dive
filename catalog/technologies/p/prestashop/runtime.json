@@ -1,0 +1,14 @@
+[
+  {
+    "key": "prestashopObject",
+    "runtime": {
+      "global": "prestashop",
+      "path": [
+        "urls"
+      ],
+      "type": "object"
+    },
+    "specificity": "distinctive",
+    "reason": "The PrestaShop front-end object contains its URL configuration."
+  }
+]

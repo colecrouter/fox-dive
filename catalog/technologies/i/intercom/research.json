@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Generic globals and links are insufficient; a loader can be injected dynamically."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Synthetic loader configuration is insufficient to attribute initialization or active use; actual vendor runtime and sibling controls remain untested."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Bundled or self-hosted implementations can hide the loader URL."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The integration need not expose visible UI or unique styles."
+  }
+}

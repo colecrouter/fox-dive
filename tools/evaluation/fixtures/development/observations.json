@@ -1,0 +1,265 @@
+[
+	{
+		"id": "discourse",
+		"pattern": "Only the start-discourse script timing remains",
+		"expected": true,
+		"source": "https://github.com/discourse/discourse/blob/v3.5.0/app/views/layouts/application.html.erb (simulated timing)",
+		"html": "<!doctype html><html><head></head><body></body></html>",
+		"requests": [
+			{
+				"name": "https://forum.example/assets/start-discourse-a9.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "framer",
+		"pattern": "Only the published-site module timing entry remains",
+		"expected": true,
+		"source": "https://kitramos.framer.website/ (simulated timing)",
+		"html": "<!doctype html><html><head></head><body></body></html>",
+		"requests": [
+			{
+				"name": "https://framerusercontent.com/sites/ExampleProject123/script_main.Abc123.mjs",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "hubspot",
+		"pattern": "lazy inline create call, no loader yet",
+		"expected": true,
+		"source": "Synthetic, shape from https://developers.hubspot.com/docs/cms/start-building/features/forms/legacy-forms",
+		"html": "<button>Open</button><script>function open_(){window.hbspt.forms.create({region:\"na1\",portalId:\"123456\",formId:\"df93f0c1-2919-44ef-9446-6a29f9a7f001\",target:\"#f\"})}</script>"
+	},
+	{
+		"id": "hubspot",
+		"pattern": "rendered legacy form snapshot",
+		"expected": true,
+		"source": "Synthetic original from recollected v2 output, not documented",
+		"html": "<form id=\"hsForm_df93f0c1-2919-44ef-9446-6a29f9a7f001\" class=\"hs-form hs-custom-form\"><input name=\"email\"></form>"
+	},
+	{
+		"id": "hubspot",
+		"pattern": "CMS powered-by header",
+		"expected": true,
+		"source": "Synthetic header; value from https://detectzestack.com/blog/how-to-detect-hubspot",
+		"html": "<main></main>",
+		"responseHeaders": {
+			"x-powered-by": "HubSpot"
+		}
+	},
+	{
+		"id": "livewire",
+		"pattern": "v2 inline boot script without its asset tag",
+		"source": "https://github.com/livewire/livewire/blob/v2.12.8/src/LivewireManager.php",
+		"expected": true,
+		"html": "<script>window.livewire = new Livewire();window.Livewire = window.livewire;window.livewire_app_url = '';window.livewire_token = 't';</script>"
+	},
+	{
+		"id": "livewire",
+		"pattern": "bundled ESM with script config only",
+		"source": "https://github.com/livewire/livewire/blob/v3.8.9/src/Mechanisms/FrontendAssets/FrontendAssets.php",
+		"expected": true,
+		"html": "<script data-navigate-once=\"true\">window.livewireScriptConfig = {\"csrf\":\"t\",\"uri\":\"\\/livewire\\/update\",\"progressBar\":\"\",\"nonce\":\"\"};</script>"
+	},
+	{
+		"id": "livewire",
+		"pattern": "removed loader left only in timing",
+		"source": "https://github.com/livewire/livewire/blob/v3.8.9/src/Mechanisms/FrontendAssets/FrontendAssets.php",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://app.example/livewire/livewire.min.js?id=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "mediawiki",
+		"pattern": "MediaWiki 1.39 special-page ResourceLoader configuration",
+		"expected": true,
+		"source": "https://github.com/wikimedia/mediawiki/blob/1.39.0/includes/ResourceLoader/ClientHtml.php",
+		"html": "<!doctype html><html><head><script>document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:AllPages\",\"wgArticleId\":0};var RLSTATE={\"site.styles\":\"ready\"};</script></head><body></body></html>"
+	},
+	{
+		"id": "mediawiki",
+		"pattern": "Only the ResourceLoader startup timing remains",
+		"expected": true,
+		"source": "https://www.mediawiki.org/wiki/ResourceLoader/Architecture (simulated timing)",
+		"html": "<!doctype html><html><head></head><body></body></html>",
+		"requests": [
+			{
+				"name": "https://wiki.example/w/load.php?lang=en&modules=startup&only=scripts&raw=1&skin=vector",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "mediawiki",
+		"pattern": "ResourceLoader data for recent changes without a skin wrapper",
+		"expected": true,
+		"source": "Initial development fixture derived from MediaWiki 1.39 ClientHtml",
+		"html": "<!doctype html><html><head><script>document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};var RLSTATE={\"site.styles\":\"ready\"};</script></head><body></body></html>"
+	},
+	{
+		"id": "prestashop",
+		"pattern": "1.7+ front-end object",
+		"source": "https://github.com/PrestaShop/PrestaShop/blob/8.2.9/themes/javascript.tpl",
+		"expected": true,
+		"html": "<script type=\"text/javascript\">var prestashop = {\"cart\":{},\"static_token\":\"abc\",\"urls\":{}};</script>"
+	},
+	{
+		"id": "prestashop",
+		"pattern": "minified front-end object",
+		"source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php",
+		"expected": true,
+		"html": "<script>var baseUrl=\"x\";var prestashop={\"currency\":{},\"static_token\":\"abc\"};</script>"
+	},
+	{
+		"id": "prestashop",
+		"pattern": "Classic theme cart preview",
+		"source": "https://github.com/PrestaShop/classic-theme/blob/3.1.2/modules/ps_shoppingcart/ps_shoppingcart.tpl",
+		"expected": true,
+		"html": "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div>"
+	},
+	{
+		"id": "prestashop",
+		"pattern": "Hummingbird cart preview without friendly URLs",
+		"source": "https://github.com/PrestaShop/hummingbird/blob/v2.1.3/modules/ps_shoppingcart/ps_shoppingcart.tpl",
+		"expected": true,
+		"html": "<div class=\"header-block d-flex blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/index.php?fc=module&amp;module=ps_shoppingcart&amp;controller=ajax\"></div>"
+	},
+	{
+		"id": "prestashop",
+		"pattern": "1.7+ body classes with custom theme",
+		"source": "https://github.com/PrestaShop/PrestaShop/blob/1.7.0.0/classes/controller/FrontController.php",
+		"expected": true,
+		"html": "<body id=\"index\" class=\"lang-fr country-fr currency-eur layout-full-width page-index tax-display-enabled\"></body>"
+	},
+	{
+		"id": "primereact",
+		"pattern": "minimal reconstruction of local PrimeReact render",
+		"source": "Local pinned package Chromium render; see notes",
+		"expected": true,
+		"html": "<section><button class=\"p-button p-component\" data-pc-name=\"button\" data-pc-section=\"root\"><span class=\"p-button-label p-c\" data-pc-section=\"label\">Save</span></button><input class=\"p-inputtext p-component\" data-pc-name=\"inputtext\" data-pc-section=\"root\"></section>"
+	},
+	{
+		"id": "primereact",
+		"pattern": "alternate release rendered button, minimal reconstruction",
+		"source": "Locally rendered pinned package; see notes",
+		"expected": true,
+		"html": "<button class=\"p-button p-component\" data-pc-name=\"button\" data-pc-section=\"root\"><span class=\"p-button-label p-c\">Save</span></button>"
+	},
+	{
+		"id": "radix-ui",
+		"pattern": "React Scroll Area with presentation wrapper",
+		"expected": true,
+		"source": "Original fixture based on @radix-ui/react-scroll-area@1.4.6 under React 19",
+		"html": "<div data-radix-scroll-area-viewport style=\"overflow: hidden;\"><div role=\"presentation\" style=\"min-width: 100%; display: table;\"><p>Reading list</p></div></div>"
+	},
+	{
+		"id": "radix-ui",
+		"pattern": "Older React Scroll Area with compact wrapper style",
+		"expected": true,
+		"source": "Original fixture based on @radix-ui/react-scroll-area@1.2.3 under React 18",
+		"html": "<div data-radix-scroll-area-viewport><div style=\"min-width:100%;display:table\"><p>Article list</p></div></div>"
+	},
+	{
+		"id": "squarespace",
+		"pattern": "platform context bootstrap",
+		"expected": true,
+		"source": "Synthetic; marker reported in https://github.com/Automattic/data-liberation-agent/pull/371 (third party)",
+		"html": "<script>Static = window.Static || {}; Static.SQUARESPACE_CONTEXT = {\"websiteId\":\"0123456789abcdef01234567\"};</script>"
+	},
+	{
+		"id": "squarespace",
+		"pattern": "rollups bootstrap only",
+		"expected": true,
+		"source": "Synthetic; name seen in third-party header-checker captures",
+		"html": "<script>SQUARESPACE_ROLLUPS = window.SQUARESPACE_ROLLUPS || {};</script>"
+	},
+	{
+		"id": "squarespace",
+		"pattern": "head comment with stripped scripts",
+		"expected": true,
+		"source": "Synthetic; comment recollected and referenced by third-party guides",
+		"html": "<!doctype html><html><head><!-- This is Squarespace. --><!-- demo-site --></head><body><main></main></body></html>"
+	},
+	{
+		"id": "typeform",
+		"pattern": "Live ID on a container without an SDK or options",
+		"source": "Standalone declaration from the first development pass",
+		"expected": true,
+		"html": "<div data-tf-live=\"01ABCDEF\"></div>"
+	},
+	{
+		"id": "typo3",
+		"pattern": "extension stylesheet",
+		"source": "https://github.com/TYPO3/typo3/blob/v11.5.41/typo3/sysext/core",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"/typo3conf/ext/site_package/Resources/Public/Css/main.css?1700000000\">"
+	},
+	{
+		"id": "typo3",
+		"pattern": "compressed temporary asset",
+		"source": "https://github.com/TYPO3/typo3/blob/v10.4.37/typo3/sysext/core",
+		"expected": true,
+		"html": "<script src=\"/typo3temp/assets/compressed/merged-0123456789-0123.js?1700000000\"></script>"
+	},
+	{
+		"id": "typo3",
+		"pattern": "Fluid Styled Content element",
+		"source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+		"expected": true,
+		"html": "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div>"
+	},
+	{
+		"id": "typo3",
+		"pattern": "legacy css_styled_content header",
+		"source": "https://github.com/TYPO3/typo3/blob/TYPO3_6-2-9/typo3/sysext/css_styled_content/static/setup.txt",
+		"expected": true,
+		"html": "<div id=\"c7\" class=\"csc-default\"><div class=\"csc-header csc-header-n1\"><h1>Title</h1></div></div>"
+	},
+	{
+		"id": "typo3",
+		"pattern": "Extbase form referrer",
+		"source": "https://github.com/TYPO3/typo3/blob/v14.3.14/typo3/sysext/fluid/Classes/ViewHelpers/FormViewHelper.php",
+		"expected": true,
+		"html": "<form method=\"post\"><input type=\"hidden\" name=\"tx_news_pi1[__referrer][@extension]\" value=\"News\"></form>"
+	},
+	{
+		"id": "typo3",
+		"pattern": "processed image on a composer site",
+		"source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core/Classes/Resource/ResourceStorageInterface.php",
+		"expected": true,
+		"html": "<img src=\"/fileadmin/_processed_/a/b/csm_photo_0123456789.jpg\" alt=\"\">"
+	},
+	{
+		"id": "typo3",
+		"pattern": "removed loader left only in timing",
+		"source": "https://github.com/TYPO3/typo3/tree/v13.4.42",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://site.example/typo3temp/assets/compressed/merged-0123.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "woocommerce",
+		"pattern": "Store API cart interaction on custom storefront host",
+		"source": "https://developer.woocommerce.com/docs/apis/store-api/",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://store.example/wp-json/wc/store/v1/cart/add-item",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

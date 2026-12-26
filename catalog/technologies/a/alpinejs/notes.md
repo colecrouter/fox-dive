@@ -15,3 +15,17 @@ The package matcher excludes floating x versions. Exact script and request check
 Script checks use published dist paths on jsDelivr and unpkg. Timing cases simulate removed loaders. A URL cannot establish successful execution. Package lookalikes, query strings, wrong hosts, unrelated files and fetch initiators stayed negative.
 
 Frozen cases began at 5/5 positives and 0/5 false positives, unchanged. One rule iteration added 4/4 positives and 0/6 false positives, including local Chromium and synthetic timing cases. No regressions or secondary findings. Focused fixtures passed. All development cases covered. Independent coverage remains unknown.
+
+## Alpine 2 browser builds, 2026-12-26
+
+Started at 06:24:15 UTC from revision `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f`. `npm pack alpinejs@2.8.2` lists `dist/alpine.js` and `dist/alpine-ie11.js`. Added those two exact paths to the existing package rule. Scoped plugins, similarly named packages and a generic `dist` prefix supply weak evidence for the core product. [Alpine 2.8.2 distribution](https://unpkg.com/alpinejs@2.8.2/dist/) · [Current installation guide](https://alpinejs.dev/essentials/installation)
+
+A local harness with Node 26.15.0. Both v2 scripts ran from intercepted package URLs in Chromium with other requests blocked. Each initialized an `x-data` scope and changed the displayed count from 0 to 1 on click. Removing the loader left a script timing entry. The element gained own `__x` and the page gained `Alpine`. The compatibility build also added shared polyfill globals. The test exercised that distribution in Chromium only. Petite Vue 0.2.2 updated the same counter using `v-scope` and exposed `PetiteVue`. The existing v3 alternate-prefix recipe still exercises `_x_dataStack`. The short private `__x` key and shared polyfills did not justify a new runtime check. A private v2 bundle with stripped directives and no recognized asset can escape detection.
+
+The frozen evaluation began at 9/9 positives and 0/11 false positives, including rendered fixtures. The original rules missed all 3 new positives with 0/6 new false positives. The misses were missing v2 filenames. One iteration matched 3/3 new positives with 0/6 new false positives and retained all 20 frozen cases. The first reason is the existing published browser-script reason at Confirmed match. Some CDN cases also returned jsDelivr. The scoped plugin and exact file, host, query and initiator controls stayed negative without any new target signal activations. A recognized URL establishes asset evidence and a timing entry can be evicted.
+
+Focused `vp run catalog` passed 5 positive and 6 negative fixtures. The `--compare --json` report confirmed the original levels for all 20 frozen cases.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/alpinedotjs.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

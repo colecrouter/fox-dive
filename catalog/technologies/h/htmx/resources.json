@@ -16,5 +16,49 @@
       "dist/htmx.esm.js"
     ],
     "specificity": "identifying"
+  },
+  {
+    "key": "htmxCdnjsMin",
+    "reason": "Published versioned htmx browser script on cdnjs.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/htmx/{version}/htmx.min.js",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "htmxCdnjsGlobal",
+    "reason": "Published versioned htmx browser script on cdnjs.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/htmx/{version}/htmx.js",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "htmxCdnjsModule",
+    "reason": "Published versioned htmx browser script on cdnjs.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/htmx/{version}/htmx.esm.js",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "htmxCdnjsModuleMin",
+    "reason": "Published versioned htmx browser script on cdnjs.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/htmx/{version}/htmx.esm.min.js",
+    "specificity": "distinctive"
   }
 ]

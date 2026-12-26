@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Synthesized Discourse asset container before Ember boots",
+    "expected": true,
+    "html": "<discourse-assets><discourse-assets-json><div class=\"hidden\" id=\"data-preloaded\" data-preloaded='{\"site\":\"{}\"}'></div></discourse-assets-json></discourse-assets>",
+    "ready": "discourse-assets-json > #data-preloaded"
+  },
+  {
+    "pattern": "Synthesized Ember application with main outlet",
+    "expected": false,
+    "html": "<div id=\"ember1\" class=\"ember-view\"><div id=\"main-outlet\" class=\"wrap\" role=\"main\"><p>Event registration</p></div></div>",
+    "ready": "#main-outlet"
+  }
+]

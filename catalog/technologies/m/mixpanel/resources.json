@@ -19,5 +19,74 @@
     "key": "svcMixpanel0Timing",
     "initiator": "script",
     "specificity": "distinctive"
+  },
+  {
+    "key": "mixpanelPackageBrowser",
+    "specificity": "distinctive",
+    "reason": "Mixpanel browser SDK asset on an npm CDN.",
+    "package": "mixpanel-browser",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/mixpanel.min.js",
+      "dist/mixpanel.module.js",
+      "dist/mixpanel.umd.js"
+    ]
+  },
+  {
+    "key": "mixpanelBrowserTrack",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional Mixpanel event collection endpoint.",
+    "hosts": [
+      "api-js.mixpanel.com",
+      "api-eu.mixpanel.com",
+      "api-in.mixpanel.com"
+    ],
+    "tag": "request",
+    "path": "/track/",
+    "initiator": [
+      "xmlhttprequest",
+      "beacon",
+      "fetch"
+    ]
+  },
+  {
+    "key": "mixpanelBrowserEngage",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional Mixpanel profile update endpoint.",
+    "hosts": [
+      "api-js.mixpanel.com",
+      "api-eu.mixpanel.com",
+      "api-in.mixpanel.com"
+    ],
+    "tag": "request",
+    "path": "/engage/",
+    "initiator": [
+      "xmlhttprequest",
+      "beacon"
+    ]
+  },
+  {
+    "key": "mixpanelDirectTrack",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted the Mixpanel Track Events API.",
+    "hosts": [
+      "api.mixpanel.com",
+      "api-js.mixpanel.com",
+      "api-eu.mixpanel.com",
+      "api-in.mixpanel.com"
+    ],
+    "tag": "request",
+    "path": "/track",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ]
   }
 ]

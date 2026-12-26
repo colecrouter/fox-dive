@@ -82,5 +82,53 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Alpine 2 removed classic loader",
+    "source": "Resource Timing observed in local Chromium using pinned distribution bytes after removing the loader element",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Alpine 2 fetched as data",
+    "source": "Synthetic Resource Timing regression for published CDN URLs",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Alpine 2 wrong hostname",
+    "source": "Synthetic Resource Timing regression for published CDN URLs",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.example/alpinejs@2.8.2/dist/alpine.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy Alpine resource query reference",
+    "source": "Synthetic Resource Timing regression for published CDN URLs",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/alpinejs@2.8.2/dist/other.js?src=alpine.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

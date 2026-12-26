@@ -1,0 +1,42 @@
+[
+  {
+    "package": "@emotion/styled",
+    "pattern": "Styled button with CSSOM rule",
+    "entry": "import {createElement} from 'react';import {createRoot} from 'react-dom/client';import styled from '@emotion/styled';const Save = styled.button({paddingLeft:23});createRoot(root).render(createElement(Save,null,'Save'))",
+    "html": "",
+    "ready": "button[class]",
+    "expected": true
+  },
+  {
+    "package": "@emotion/react",
+    "pattern": "Global styles without a styled element",
+    "entry": "import {createElement} from 'react';import {createRoot} from 'react-dom/client';import {Global} from '@emotion/react';createRoot(root).render(createElement(Global,{styles:{body:{lineHeight:1.75}}}))",
+    "html": "",
+    "ready": "head style[data-emotion='css-global']",
+    "expected": true
+  },
+  {
+    "package": "@mui/material",
+    "pattern": "Material UI Alert with default styling engine",
+    "entry": "import {createElement} from 'react';import {createRoot} from 'react-dom/client';import Alert from '@mui/material/Alert';createRoot(root).render(createElement(Alert,{severity:'info'},'Saved'))",
+    "html": "",
+    "ready": ".MuiAlert-message",
+    "expected": true
+  },
+  {
+    "package": "react-dom",
+    "pattern": "React button with a hash-like class",
+    "entry": "import {createElement} from 'react';import {createRoot} from 'react-dom/client';createRoot(root).render(createElement('button',{className:'css-az56'},'Save'))",
+    "html": "",
+    "ready": "button",
+    "expected": false
+  },
+  {
+    "package": "@emotion/cache",
+    "pattern": "Cache constructed without style insertion",
+    "entry": "import createCache from '@emotion/cache';root.textContent=createCache({key:'unused'}).key",
+    "html": "",
+    "ready": "text=unused",
+    "expected": false
+  }
+]

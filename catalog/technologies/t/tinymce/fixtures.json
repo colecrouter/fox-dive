@@ -1,0 +1,32 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/tinymce.min.js\"></script>",
+    "<script src=\"/journal/wp-includes/js/tinymce/tinymce.min.js?ver=4911\"></script>",
+    "<div class=\"tox tox-tinymce\"><div class=\"tox-edit-area\"><iframe class=\"tox-edit-area__iframe\" title=\"Editor\"></iframe></div></div>",
+    "<div class=\"mce-tinymce\"><div class=\"mce-edit-area\"><iframe id=\"draft_ifr\" title=\"Editor\"></iframe></div></div>",
+    {
+      "tinyMceInit": true,
+      "tinyMceEditorConstructor": true
+    },
+    "<script src=\"https://unpkg.com/tinymce@4.9.11/tinymce.js\"></script>"
+  ],
+  "negative": [
+    "<textarea name=\"draft\">Article</textarea>",
+    "<div class=\"cke cke_reset\"><span class=\"cke_contents\"><iframe class=\"cke_wysiwyg_frame\"></iframe></span></div>",
+    "<div class=\"ql-container\"><div class=\"ql-editor\" contenteditable=\"true\">Article</div></div>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/skins/ui/oxide/skin.min.css\"><article class=\"mce-content-body\"><p>Draft</p></article>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@tinymce/tinymce-react@6.3.0/lib/cjs/main/ts/index.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net.example/npm/tinymce@8.9.0/tinymce.min.js\"></script>",
+    "<script src=\"/loader.js?next=/wp-includes/js/tinymce/tinymce.min.js\"></script>",
+    {
+      "tinyMceInit": true
+    },
+    {
+      "tinyMceEditorConstructor": true
+    },
+    "<script src=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/plugins/link/plugin.min.js\"></script>",
+    "<div class=\"tox tox-tinymce\"><div class=\"tox-edit-area\"></div></div>",
+    "<div class=\"mce-tinymce\"><div class=\"mce-edit-area\"><iframe id=\"preview\"></iframe></div></div>",
+    "<script src=\"/wp-includes/js/tinymce/tinymce.min.js\" type=\"application/json\"></script>"
+  ]
+}

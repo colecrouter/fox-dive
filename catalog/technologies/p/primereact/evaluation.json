@@ -1,0 +1,80 @@
+[
+  {
+    "pattern": "removed stylesheet",
+    "source": "https://primereact.org/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/primereact@10.9.7/resources/primereact.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "source": "https://primereact.org/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/primereact@10.9.7/resources/primereact.min.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong host",
+    "source": "https://primereact.org/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/primereact@10.9.7/resources/primereact.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "minimal reconstruction of local PrimeVue render",
+    "source": "Local pinned package Chromium render; see notes",
+    "expected": false,
+    "html": "<section><button class=\"p-button p-component\" data-pc-name=\"button\" data-pc-section=\"root\"><span class=\"p-button-label\" data-pc-section=\"label\">Save</span></button><input class=\"p-inputtext p-component\" data-pc-name=\"inputtext\" data-pc-section=\"root\"></section>"
+  },
+  {
+    "pattern": "removed PrimeReact 9 Saga theme link",
+    "source": "Local pinned npm packages; see notes",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/primereact@9.6.5/resources/themes/saga-orange/theme.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "PrimeReact theme fetched as data",
+    "source": "Local pinned npm packages; see notes",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/primereact@9.6.5/resources/themes/saga-orange/theme.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "same theme in the PrimeVue package",
+    "source": "Local pinned npm packages; see notes",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/primevue@3.53.1/resources/themes/saga-orange/theme.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

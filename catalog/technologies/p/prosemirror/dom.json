@@ -1,0 +1,8 @@
+[
+  {
+    "key": "prosemirrorEditorSurface",
+    "selector": ".ProseMirror[contenteditable]",
+    "reason": "A ProseMirror editor root carries a generated editing attribute.",
+    "specificity": "supporting"
+  }
+]

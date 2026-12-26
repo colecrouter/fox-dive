@@ -1,0 +1,26 @@
+[
+  {
+    "key": "headlessUiListboxState",
+    "selector": "[role=\"listbox\"][id^=\"headlessui-listbox-options-\"][data-headlessui-state~=\"open\"]",
+    "specificity": "distinctive",
+    "reason": "An open listbox has the Headless UI options ID prefix and state marker."
+  },
+  {
+    "key": "headlessUiDisclosureState",
+    "selector": "[id^=\"headlessui-disclosure-button-\"][aria-expanded][data-headlessui-state]",
+    "specificity": "distinctive",
+    "reason": "A disclosure control has the Headless UI button ID prefix and state marker."
+  },
+  {
+    "key": "headlessUiSwitchState",
+    "selector": "[role=\"switch\"][aria-checked=\"true\"][data-headlessui-state~=\"checked\"]",
+    "specificity": "distinctive",
+    "reason": "A checked switch has the Headless UI checked state token."
+  },
+  {
+    "key": "headlessUiDialogPortal",
+    "selector": "#headlessui-portal-root > [data-headlessui-portal] [role=\"dialog\"][data-headlessui-state~=\"open\"]",
+    "specificity": "distinctive",
+    "reason": "An open dialog appears inside the Headless UI portal structure."
+  }
+]

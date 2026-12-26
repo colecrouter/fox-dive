@@ -18,7 +18,7 @@
       "script",
       "link"
     ],
-    "reason": "A script or link load was observed on the jsDelivr CDN.",
+    "reason": "The browser requested a script or link resource from jsDelivr.",
     "specificity": "distinctive"
   }
 ]

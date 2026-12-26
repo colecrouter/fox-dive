@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Observed initialized and playing states in local Chromium for v7 and v8, including an npm bundle without a Video.js global. Copied markup, different player states or custom tech remain ambiguous."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Style-only class appears on inactive library import and is not sufficient evidence."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Verified v7.21.7 npm CDN and v8.24.1 publisher URLs, plus the standalone VTT control. Private URLs can obscure package identity. v10 distribution files are untested."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium observed entries after removing script and stylesheet tags. Removed stylesheet links and unused preloads both had initiator link. These signals attest to an asset request."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Full UMD builds, core without VTT and bundled v8 were checked before and after initialization. Standalone videojs-vtt.js exposed the VTT helpers without a player and the UMD videojs global existed before mount."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No reviewed fingerprints. Self-hosted bundles without DOM evidence may be missed."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No product-specific timing metric established."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No identifying response fields established."
+  }
+}

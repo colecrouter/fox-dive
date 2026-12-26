@@ -1,0 +1,23 @@
+{
+  "positive": [
+    "<script src=\"/bitrix/js/main/core/core.min.js?1794404603226345\"></script>",
+    "<script src=\"https://shop.example/store/bitrix/js/main/core/core.js\"></script>",
+    "<script src=\"/bitrix/cache/js/s1/main_template/kernel_main/kernel_main_v1.js?1700000000\"></script>",
+    "<link rel=\"stylesheet\" href=\"/bitrix/cache/css/s1/main_template/kernel_main/kernel_main_v1.css?1700000000\">",
+    {
+      "bitrixSessid": true
+    }
+  ],
+  "negative": [
+    "<script src=\"/assets/js/core.min.js\"></script><script src=\"/js/main/core/core.min.js\"></script>",
+    "<script src=\"/mybitrix/js/main/core/core.min.js\"></script><script src=\"/bitrix/js/main/core_extra/core.min.js\"></script><link rel=\"stylesheet\" href=\"/bitrix-theme/cache/css/a.css\">",
+    "<script src=\"/app.js?src=/bitrix/js/main/core/core.min.js\"></script><a href=\"/bitrix/js/main/core/core.min.js\">source</a><img src=\"/bitrix/cache/js/s1/a/b.png\">",
+    "<meta name=\"generator\" content=\"Joomla! - Open Source Content Management\"><script src=\"/media/system/js/core.min.js\"></script><script src=\"/media/com_virtuemart/js/cart.js\"></script>",
+    "<meta name=\"generator\" content=\"WordPress 6.9\"><script data-skip-moving=\"true\">(function(w,d,u){var s=d.createElement(\"script\");s.async=true;s.src=u;d.body.appendChild(s);})(window,document,\"https://cdn.bitrix24.com/b1/crm/site_button/loader_1_abc.js\");</script><script src=\"https://cdn.bitrix24.com/b1/crm/site_button/loader_1_abc.js\"></script>",
+    "<!-- <script src=\"/bitrix/js/main/core/core.min.js\"></script> --><pre>BX.ready(function(){ BX.message({bitrix_sessid:\"\"}) }); /bitrix/js/main/core/core.js</pre><script>var doc=\"/bitrix/cache/js/ BX.bitrix_sessid\";</script>",
+    "<script>window.BX={message:function(){},ready:function(f){f()}};</script>",
+    {
+      "bitrixSessid": false
+    }
+  ]
+}

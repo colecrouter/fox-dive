@@ -6,5 +6,29 @@
   "javascript": {
     "status": "untested",
     "reason": "Rendered tests score page evidence only. Static analysis could identify a private bundle without surviving page markers."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Both Alpine 2 builds used x-data and x-text in the click recipe. The existing directive pair is independent of URL matching and isolated or removed directives can evade it."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The 2.8.2 archive has exact normal and IE11 distribution scripts. Scoped plugins and nested paths stay outside the allowlist."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A classic Alpine 2 script left a script timing entry after removal in Chromium. Fetch, host lookalike and query controls stay negative."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The v2 scope exposed own __x after startup and v3 exposes _x_dataStack. The short v2 key and the shared polyfills in the IE11 build were not chosen as evidence."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "These distributions provide client assets. No product-owned navigation metric is required for use."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The selected document headers do not attribute a client library script or stylesheet."
   }
 }

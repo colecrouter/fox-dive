@@ -1,0 +1,14 @@
+[
+  {
+    "hosts": [
+      "js.hcaptcha.com",
+      "hcaptcha.com"
+    ],
+    "tag": "script",
+    "path": "/1/api.js",
+    "initiator": "script",
+    "reason": "The hCaptcha browser SDK endpoint is referenced by a script or remains in script resource timing.",
+    "key": "hcaptchaObserved",
+    "specificity": "identifying"
+  }
+]

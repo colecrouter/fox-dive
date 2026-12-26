@@ -1,0 +1,13 @@
+[
+  {
+    "key": "cookiebotLoader",
+    "specificity": "distinctive",
+    "reason": "Cookiebot integration script declaration or script timing entry.",
+    "hosts": [
+      "consent.cookiebot.com"
+    ],
+    "tag": "script",
+    "path": "/uc.js",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Rendered Select, Tabs and Menu distinguish tested React builds by collection markers. Dialog and Accordion use React-shaped generated IDs. Radix Vue 1.2.0, 1.4.0 and 1.7.0 share the Scroll Area viewport and its direct measurement wrapper. A Scroll Area alone leaves attribution ambiguous. Switch exposed generic state and form markup."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Radix Primitives ship functional component styles. Legacy Radix Vue shares the viewport scrollbar CSS, Scroll Area measurement styles and Accordion sizing aliases. CSS alone does not distinguish the tested ports."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Local applications served an ordinary first-party bundle. The aggregate npm module re-exports component packages and does not provide a standalone browser script. A verified package delivery path could corroborate uncommon CDN deployments."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Positive and control applications showed the same first-party app.js script request. No Radix-specific request occurred on open. A deployment with a traceable module URL could provide package delivery evidence."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Compared own window descriptors and DOM element property names before and after production bundles mounted and after opening portals. Observed bindings were shared React or Vue framework internals."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Local bundles were checked for package retention. No JavaScript attribution rule was tested. Component-owned code might cover closed or stripped components after a separate ownership comparison with Vue ports."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client-side primitives do not control document navigation metrics in the tested distribution."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The application serving the client bundle controls response headers."
+  }
+}

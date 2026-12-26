@@ -1,0 +1,40 @@
+[
+  {
+    "key": "angularjsCoreVersion",
+    "reason": "The AngularJS global exposes a 1.x version string.",
+    "runtime": {
+      "global": "angular",
+      "path": [
+        "version",
+        "full"
+      ],
+      "type": "string",
+      "startsWith": "1."
+    },
+    "specificity": "supporting"
+  },
+  {
+    "key": "angularjsCoreBootstrap",
+    "reason": "The angular global exposes a bootstrap function.",
+    "runtime": {
+      "global": "angular",
+      "path": [
+        "bootstrap"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  },
+  {
+    "key": "angularjsCoreModule",
+    "reason": "The angular global exposes a module function.",
+    "runtime": {
+      "global": "angular",
+      "path": [
+        "module"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  }
+]

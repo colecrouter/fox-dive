@@ -1,0 +1,46 @@
+[
+  {
+    "key": "tiendanubeLinkedStore",
+    "specificity": "distinctive",
+    "reason": "LinkedStore storefront loader on the Tiendanube asset CDN.",
+    "hosts": [
+      "acdn-us.mitiendanube.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/assets/stores/js/linkedstore-{hex32}.js"
+  },
+  {
+    "key": "tiendanubeLinkedStoreV2",
+    "specificity": "distinctive",
+    "reason": "LinkedStore v2 storefront loader on the Tiendanube asset CDN.",
+    "hosts": [
+      "dcdn-us.mitiendanube.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/assets/stores/js/linkedstore-v2-{hex32}.js"
+  },
+  {
+    "key": "tiendanubeLightspeed",
+    "specificity": "distinctive",
+    "reason": "Lightspeed storefront app layout chunk on the Tiendanube asset CDN.",
+    "hosts": [
+      "lightspeed-cdn.mitiendanube.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "prefix": "/v1/_next/static/chunks/app/layout-"
+  },
+  {
+    "key": "tiendanubeLightspeedStoreRoute",
+    "specificity": "distinctive",
+    "reason": "Lightspeed tenant route layout chunk on the Tiendanube storefront CDN.",
+    "hosts": [
+      "lightspeed-cdn.mitiendanube.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "prefix": "/v1/_next/static/chunks/app/%5Bdevice%5D/%5Bhost%5D/%5BthemeState%5D/%5Bsecret%5D/layout-"
+  }
+]

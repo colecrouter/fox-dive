@@ -1,0 +1,32 @@
+[
+  {
+    "pattern": "Framer Help with generator removed",
+    "expected": true,
+    "source": "https://www.framer.com/help/articles/publishing-your-framer-website/",
+    "html": "<!doctype html><html><head></head><body><div id=\"main\" data-framer-generated-page data-framer-hydrate-v2='{\"routeId\":\"home\",\"localeId\":\"default\"}'><h1>Publishing checklist</h1></div></body></html>"
+  },
+  {
+    "pattern": "Hosted template with only its main module retained",
+    "expected": true,
+    "source": "https://kitramos.framer.website/",
+    "html": "<!doctype html><html><head></head><body><script type=\"module\" data-framer-bundle=\"main\" src=\"https://framerusercontent.com/sites/TemplateDemo456/script_main.Abc123.mjs\"></script></body></html>"
+  },
+  {
+    "pattern": "Motion used directly from jsDelivr",
+    "expected": false,
+    "source": "https://motion.dev/docs/quick-start",
+    "html": "<!doctype html><html><head></head><body><main id=\"main\"><button style=\"transform:scale(1)\">Play</button></main><script src=\"https://cdn.jsdelivr.net/npm/motion@12.0.0/dist/motion.js\"></script></body></html>"
+  },
+  {
+    "pattern": "Published-site path requested as an image",
+    "expected": false,
+    "source": "Original wrong-initiator control",
+    "html": "<!doctype html><html><head></head><body></body></html>",
+    "requests": [
+      {
+        "name": "https://framerusercontent.com/sites/ExampleProject123/script_main.Abc123.mjs",
+        "initiatorType": "img"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "Emotion",
+  "website": "https://emotion.sh/",
+  "description": "A CSS-in-JS library for writing styles with JavaScript objects or template literals.",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "library": true,
+  "status": "supported",
+  "icon": "emotion.png"
+}

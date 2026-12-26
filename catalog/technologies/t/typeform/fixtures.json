@@ -1,0 +1,25 @@
+{
+  "positive": [
+    "<div data-tf-widget=\"form123\" data-tf-hidden=\"email=a@example.org\"></div>",
+    "<div data-tf-live=\"fixtureLive\"></div><script src=\"//embed.typeform.com/next/embed.js\"></script>",
+    "<button data-tf-popup=\"fixtureForm\">Open form</button><script src=\"https://embed.typeform.com/next/embed.js\"></script>",
+    "<script src=\"https://embed.typeform.com/embed.js\"></script>",
+    "<iframe src=\"https://form.typeform.com/to/J9x42?typeform-embed=embed-widget\"></iframe>",
+    "<iframe src=\"//form.typeform.com/to/Lk8t\"></iframe>",
+    "<div data-tf-live=\"01ABCDE\" data-tf-hidden=\"source=signup\"></div>"
+  ],
+  "negative": [
+    "<div data-other-live=\"01ABCDEF\"></div>",
+    "<script data-tf-live=\"fixtureLive\" src=\"https://example.invalid/other.js\"></script>",
+    "<div data-tf-widget=\"\"></div>",
+    "<div data-tf-live=\"\"></div>",
+    "<script src=\"https://embed.typeform.com/other/embed.js?next=/next/embed.js\"></script>",
+    "<iframe src=\"https://form.typeform.com.invalid/to/form123\"></iframe>",
+    "<iframe src=\"https://elsewhere.invalid/view?src=https://form.typeform.com/to/form123\"></iframe>",
+    "<a href=\"https://form.typeform.com/to/form123\">Sign up</a>",
+    "<iframe src=\"https://form.typeform.com/to/\"></iframe>",
+    "<iframe src=\"//form.typeform.com/to/?mode=preview\"></iframe>",
+    "<iframe src=\"https://form.typeform.com/to/#about\"></iframe>",
+    "<div data-tf-live=\"sample\"></div><script src=\"https://forms.example.org/next/embed.js\"></script>"
+  ]
+}

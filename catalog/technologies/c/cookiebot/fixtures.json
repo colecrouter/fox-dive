@@ -1,0 +1,22 @@
+{
+  "positive": [
+    "<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+    "<script async src=\"https://consent.cookiebot.com/uc.js?render=explicit\"></script>",
+    "<script defer src=\"https://consent.cookiebot.com/uc.js?mode=auto\"></script>",
+    "<script id=\"Cookiebot\" src=\"https://consent.cookiebot.com/uc.js\" data-cbid=\"00000000-0000-0000-0000-000000000000\" data-blockingmode=\"auto\"></script>",
+    "<script src=\"https://consent.cookiebot.com/uc.js?cbid=00000000-0000-0000-0000-000000000000\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://consent.cookiebot.com/uc.js/extra\"></script>",
+    "<script src=\"https://consent.cookiebot.com/other.js?next=https://consent.cookiebot.com/uc.js\"></script>",
+    "<script src=\"https://consent.cookiebot.com.invalid/uc.js\"></script>",
+    "<link rel=\"preload\" href=\"https://consent.cookiebot.com/uc.js\">",
+    "<div data-sitekey=\"synthetic\"></div>",
+    "<script src=\"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js\"></script>",
+    "<script src=\"https://app.usercentrics.eu/browser-ui/latest/loader.js\"></script>",
+    "<script src=\"https://example.org/wp-content/plugins/complianz-gdpr/assets/js/consent.js\"></script>",
+    "<script id=\"Cookiebot\" data-cbid=\"fake\" src=\"https://example.org/other.js\"></script>",
+    "<a href=\"https://www.cookiebot.com/\">Cookiebot</a>",
+    "<div id=\"CybotCookiebotDialog\"></div>"
+  ]
+}

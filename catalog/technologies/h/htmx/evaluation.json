@@ -70,5 +70,89 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "1.9.12 cdnjs htmx.js (Chromium timing replay)",
+    "expected": true,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "1.9.12 cdnjs htmx.min.js (Chromium timing replay)",
+    "expected": true,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "2.0.4 cdnjs htmx.js (Chromium timing replay)",
+    "expected": true,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "2.0.4 cdnjs htmx.min.js (Chromium timing replay)",
+    "expected": true,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "2.0.4 cdnjs htmx.esm.js (Chromium timing replay)",
+    "expected": true,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.esm.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "2.0.4 cdnjs htmx.esm.min.js (Chromium timing replay)",
+    "expected": true,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.esm.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch cdnjs htmx for inspection (Chromium timing replay)",
+    "expected": false,
+    "html": "",
+    "source": "Resource Timing captured in Chromium using a locally routed release asset",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]

@@ -1,0 +1,27 @@
+[
+  {
+    "key": "jqueryUiVersion",
+    "runtime": {
+      "path": [
+        "ui",
+        "version"
+      ],
+      "type": "string",
+      "global": "jQuery"
+    },
+    "specificity": "supporting",
+    "reason": "Own jQuery UI version string."
+  },
+  {
+    "key": "jqueryUiWidgetFactory",
+    "runtime": {
+      "path": [
+        "widget"
+      ],
+      "type": "function",
+      "global": "jQuery"
+    },
+    "specificity": "supporting",
+    "reason": "Own jQuery widget factory function."
+  }
+]

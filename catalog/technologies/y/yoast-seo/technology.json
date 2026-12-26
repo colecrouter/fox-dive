@@ -1,0 +1,13 @@
+{
+  "name": "Yoast SEO",
+  "layers": [
+    "document",
+    "content"
+  ],
+  "functions": [
+    "metadata"
+  ],
+  "description": "WordPress search engine optimization plugin.",
+  "website": "https://wordpress.org/plugins/wordpress-seo/",
+  "status": "supported"
+}

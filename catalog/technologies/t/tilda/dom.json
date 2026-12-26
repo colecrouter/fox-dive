@@ -1,0 +1,14 @@
+[
+  {
+    "key": "tildaRoot",
+    "selector": "#allrecords[data-tilda-project-id][data-tilda-page-id]",
+    "specificity": "distinctive",
+    "reason": "The page root carries Tilda project and page identifiers."
+  },
+  {
+    "key": "tildaRecords",
+    "selector": "#allrecords.t-records > div.r[id^=\"rec\"][data-record-type]",
+    "specificity": "distinctive",
+    "reason": "The page root contains Tilda-generated block records."
+  }
+]

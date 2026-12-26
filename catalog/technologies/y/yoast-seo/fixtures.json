@@ -1,0 +1,26 @@
+{
+  "positive": [
+    "<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https://schema.org\",\"@graph\":[]}</script>",
+    "<script class=\"yoast-schema-graph\" type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\"}]}</script>",
+    "<head><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/wordpress/plugins/seo/ --><script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@graph\":[]}</script></head>",
+    "<head><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><meta name=\"description\" content=\"A local example\"><!-- / Yoast SEO plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast SEO plugin\n  v14.0 - https://yoast.com/wordpress/plugins/seo/ --><link rel=\"canonical\" href=\"https://example.test/post\"><!-- / Yoast SEO plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast WordPress SEO plugin v2.0 - https://yoast.com/wordpress/plugins/seo/ --><!-- / Yoast WordPress SEO plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast SEO Premium plugin  - https://yoast.com/wordpress/plugins/seo/ --><!-- / Yoast SEO Premium plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast WordPress SEO Premium plugin v2.0 - https://yoast.com/wordpress/plugins/seo/ --><!-- / Yoast WordPress SEO Premium plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast WordPress SEO plugin v1.4.15 - http://yoast.com/wordpress/seo/ --><!-- / Yoast WordPress SEO plugin. --></head>"
+  ],
+  "negative": [
+    "<script type=\"application/ld+json\" class=\"rank-math-schema\">{\"@graph\":[]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\"}]}</script>",
+    "<p>yoast-schema-graph</p><script type=\"application/ld+json\" class=\"aioseo-schema\">{}</script>",
+    "<head><!-- / Yoast SEO plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --></head>",
+    "<head><!-- / Yoast SEO plugin. --><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --></head>",
+    "<head><!-- This site is optimized with the Yoast SEO pluginish v1 - https://example.test/ --><!-- / Yoast SEO plugin. --></head>",
+    "<head><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><!-- / Yoast SEO Premium plugin. --></head>",
+    "<body><pre><code><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><!-- / Yoast SEO plugin. --></code></pre></body>",
+    "<head><script type=\"application/json\">\"<!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><!-- / Yoast SEO plugin. -->\"</script></head>",
+    "<script type=\"application/ld+json\" class=\"yoast-schema-graph\"></script>"
+  ]
+}

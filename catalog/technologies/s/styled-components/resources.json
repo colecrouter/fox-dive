@@ -1,0 +1,19 @@
+[
+  {
+    "key": "styledNpmUmd",
+    "package": "styled-components",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/styled-components.js",
+      "dist/styled-components.min.js"
+    ],
+    "reason": "Published styled-components UMD script on an npm CDN.",
+    "specificity": "distinctive"
+  }
+]

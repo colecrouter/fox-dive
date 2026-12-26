@@ -1,0 +1,12 @@
+{
+  "name": "Typeform",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "description": "Embeddable interactive forms and surveys.",
+  "website": "https://www.typeform.com",
+  "status": "supported"
+}

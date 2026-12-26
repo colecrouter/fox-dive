@@ -1,0 +1,14 @@
+[
+  {
+    "key": "turnstileLoader",
+    "specificity": "distinctive",
+    "reason": "Cloudflare Turnstile integration script declaration or script timing entry.",
+    "hosts": [
+      "challenges.cloudflare.com",
+      "challenges.cloudflare-cn.com"
+    ],
+    "tag": "script",
+    "path": "/turnstile/v0/api.js",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,52 @@
+# Radix Primitives
+
+The finding identifies rendered React primitives, including primitives composed into another component. The live Themes Dialog rendered the same primitive evidence as a direct Dialog. A layout-only Themes shell stayed clear. The detector makes a component-library claim and has no product or framework implications. The Vue port and its Reka UI successor are separate projects. [Radix introduction](https://www.radix-ui.com/primitives/docs/overview/introduction), [Radix composition](https://www.radix-ui.com/primitives/docs/guides/composition), [Themes Dialog](https://www.radix-ui.com/themes/docs/components/dialog), [Reka UI migration](https://reka-ui.com/docs/guides/migration)
+
+## Observations
+
+| Use | Observed React evidence | Close control |
+| --- | --- | --- |
+| Select opened from its trigger | A listbox contains a Radix Select viewport and a Radix React collection option. | Radix Vue Select shares the popper and viewport attributes and the `--radix-select-*` variables. Its options use `data-radix-vue-collection-item`. |
+| Tabs with an `asChild` anchor | A tab retains the React collection marker, state and Radix-generated panel reference before the user interacts. | Native ARIA-like tab markup and similarly named state attributes have no React collection marker. |
+| Direct Dialog and Themes-wrapped Dialog | The open dialog exposes a React-shaped Radix ID and a Radix-prefixed title reference. The React 18 build used `radix-:r…:` and the React 19 build used `radix-_r_…_`. | Radix Vue and Reka Dialog use `radix-vue-dialog-…` and `reka-dialog-…` IDs. Base UI and Headless UI have different IDs. |
+| Scroll Area without interaction | The namespaced viewport contains a direct measurement div with full minimum width and table display. Scroll Area 1.2.3 lacks the presentation role present in 1.4.6. | Radix Vue 1.2.0, 1.4.0 and 1.7.0 share the viewport and the same measurement styles. The 1.9.17 control uses different horizontal sizing and missed this overlap. |
+
+The generic `data-state`, ARIA roles, focus guard, popper wrapper and CSS variable namespace each have close lookalikes. In particular, legacy Radix Vue shares the popper, focus and viewport markers with the React implementation. Both compact and browser-serialized inline styles can express the shared measurement wrapper. [Select API](https://www.radix-ui.com/primitives/docs/components/select), [Tabs API](https://www.radix-ui.com/primitives/docs/components/tabs), [Scroll Area API](https://www.radix-ui.com/primitives/docs/components/scroll-area), [Styling guide](https://www.radix-ui.com/primitives/docs/guides/styling)
+
+The current ESM distribution was `radix-ui@1.10.0` with Select 2.5.2, Tabs 1.2.7 and Scroll Area 1.4.6 under React and React DOM 19.3.1. The direct packages Dialog 1.1.6 and Scroll Area 1.2.3 used React and React DOM 18.3.1. Other local cases used Themes 3.3.0, Radix Vue 1.9.17, Reka UI 2.13.0, Base UI React 1.10.0, Headless UI React 2.2.10 and Vue 3.5.48. The fixtures and demo applications are original. The inspected package sources and production bundles were not included. [Aggregate npm package](https://www.npmjs.com/package/radix-ui/v/1.10.0), [Older Dialog](https://www.npmjs.com/package/@radix-ui/react-dialog/v/1.1.6), [Older Scroll Area](https://www.npmjs.com/package/@radix-ui/react-scroll-area/v/1.2.3)
+
+## Development comparison
+
+The trial started on 2026-12-26 at 06:23:08 UTC from `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f`. The initial catalog lookup returned unknown ID. The first Select-only draft froze 1/4 positives with 0/7 false positives. In one iteration, the Tabs, Dialog and Scroll Area checks recovered three missing-rule cases. The two added positives and three added controls all passed. Catalog fixtures and the JSON comparison finished with 6/6 positives and 0/10 false positives, with zero control activations and no secondary findings on static markup.
+
+The isolated Chromium 161.0.8219.4 replay went from 1/6 to 6/6 positives and held 0/8 false positives across the same eight controls. Each expected detection was Probable from its corresponding DOM rule. React and Vue were the only secondary findings. After removing the app script element, the browser still reported its first-party timing entry with initiator `script` and the rendered Select still matched. Fetching the same bundle as data on an empty page recorded initiator `fetch` with zero target evidence. The URLs were controlled by the local fixture harness. No distinguishing resource path was observed.
+
+The own-window descriptor comparison ran from the page shell to mounted state, with a click for Select and Dialog. There were no new React page globals. The React element expandos and Vue mount globals also appeared in React-only or Vue neighbor controls. CSSOM exposed functional scrollbar styles and the Vue port shared its namespace. No target stylesheet, timing, or runtime rule was justified.
+
+
+A closed Select or Dialog can lack mounted content, and custom IDs can remove a signature. A standalone Scroll Area has ambiguous attribution. Components that only expose generic state are outside these rules’ demonstrated coverage. Copied markup can reproduce the checks. Package-owned JavaScript signatures might cover those gaps after an independent ownership comparison. Unseen examples require independent evaluation and integration verification.
+
+## Review recheck
+
+Started 2026-12-26 at 06:36:53 UTC from `fc173a1dfd0428b7`. The four disclosed misses became development cases. The review reproduced their component paths with original local applications. The first pass added two DOM checks. A second pass required the exact Accordion property alias in both compact and browser-serialized markup.
+
+- **Accordion** pairs the panel’s inline Collapsible height alias with a React-shaped Radix label reference. Legacy Radix Vue shares the alias and emits a Vue-specific trigger ID. Chromium matched a closed horizontal panel from the aggregate package on React 19 and a panel opened by a click from the earlier direct package on React 18. [Accordion 1.3.7](https://www.npmjs.com/package/@radix-ui/react-accordion/v/1.3.7), [Accordion 1.2.3](https://www.npmjs.com/package/@radix-ui/react-accordion/v/1.2.3)
+- **Menu** pairs the menu container marker with a descendant ARIA menu item carrying the React collection marker. Legacy Radix Vue shares the container and Popper markers and uses its own collection marker. Chromium matched a portaled link item from the aggregate package and an earlier direct menu with a checkbox item. [Dropdown Menu 2.3.2](https://www.npmjs.com/package/@radix-ui/react-dropdown-menu/v/2.3.2), [Dropdown Menu 2.1.6](https://www.npmjs.com/package/@radix-ui/react-dropdown-menu/v/2.1.6)
+
+The frozen draft held 6/6 static positives and 0/10 false positives. The four added positives and six added controls passed in JSDOM and Chromium. The separate comparison to the author's first snapshot still showed all four original positives detected and all seven original controls clear. Chromium retained all six original rendered positives and all eight original controls, with the original input signatures and findings verified. The new rendered group improved from 0/5 to 4/5 positives and held 0/7 false positives across Radix Vue, Reka, Base UI and custom React ARIA. Only React and Vue appeared as secondary findings. The exact-alias check was replayed on the saved rendered DOM in Chromium.
+
+The form Switch stays unmatched. Its button state, thumb and hidden checkbox are reproducible with generic form and ARIA markup. Accordion can lose its evidence when its panel or generated label is absent or overridden. Menus need mounted content and a collection item. Copied signatures can produce matches. Independent scoring and integration verification are still required.
+
+## Scroll Area false-positive recheck
+
+Started 2026-12-26 at 07:26:42 UTC from `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f`. The pinned Vue 1.2.0, 1.4.0 and 1.7.0 ESM distributions each set `data-radix-scroll-area-viewport` on the viewport and put `minWidth: "100%", display: "table"` on its direct child. Chromium 161.0.8219.4 mounted the 1.2.0 package through Vue 3.5.48 and the old rule reported Probable. The generated viewport had `tabindex="0"` and a direct child with `style="min-width: 100%; display: table;"`. The tab index can vary with rendering or composition, and the presentation role is absent from the earlier React release. Neither justifies a replacement rule. [Radix Vue 1.2.0](https://www.npmjs.com/package/radix-vue/v/1.2.0), [Radix Vue 1.4.0](https://www.npmjs.com/package/radix-vue/v/1.4.0), [Radix Vue 1.7.0](https://www.npmjs.com/package/radix-vue/v/1.7.0)
+
+Mounted Vue 1.2.0 Select, Tabs and Dropdown Menu used `data-radix-vue-collection-item`. Its Dialog and Accordion referenced numeric `radix-1` and `radix-2` IDs, and Accordion emitted the same Collapsible alias. All five retained React selectors stayed clear. Four new minimal controls preserve the old Vue Scroll Area, Tabs, Dialog and Accordion shapes. The existing Select and Menu controls already exercise the Vue collection distinction.
+
+One iteration removed `radixUiScrollAreaSizer`. The frozen static comparison went from 10/10 to 8/10 positives. All 16 fixed controls and all four added controls stayed clear. The [development observations](../../../../tools/evaluation/fixtures/development/observations.json) retain the two original Scroll Area inputs and their positive labels. Both misses are intentional abstentions for ambiguous attribution. The comparison exits 1 for those two regressions. Focused fixtures passed 8/8 positives and 20/20 controls.
+
+The Chromium replay held all 20 input signatures fixed. React coverage fell from 6/6 to 4/6 as the standalone 1.4.6 and older 1.2.3 Scroll Areas lost their findings. False positives dropped from 1/14 to 0/14 when the Vue 1.2.0 Scroll Area cleared. The 1.9.17 Scroll Area remained clear. The recorded local first-party app.js requests and framework bindings provide no Radix package attribution. Versions 1.4.0 and 1.7.0 were checked in the package sources. Package-owned JavaScript attribution and independent evaluation remain open.
+
+## Popup icon
+
+[Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/radixui.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.

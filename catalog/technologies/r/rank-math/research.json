@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Tagged source and Chromium replay establish the schema classes and exact English comment pair across the original, short and current URL variants. PRO branches are source-backed. Translating or hiding the comments and suppressing the classed graph can remove both signals."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Generated schema markup does not require a stylesheet."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Offline WordPress replay found no required product-specific resource on the tested posts. Arbitrary plugin paths can persist independently of emitted metadata."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium Resource Timing recorded ordinary core and theme assets and no product-specific requests in the tested default and filtered posts."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Chromium observed an inline rankMath window property on the 1.0.0 post, absent on 1.0.56, 1.0.250, 1.0.285 and WordPress core. The legacy DOM pair already covers this use."
+  },
+  "javascript": {
+    "status": "not applicable",
+    "reason": "The detected metadata is emitted by server-side PHP. The tested deployment patterns require no frontend bundle evidence."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "No product-specific navigation metrics were identified."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No product-specific response header was identified."
+  }
+}

@@ -13,7 +13,17 @@
       "dist/vue.min.js",
       "dist/vue.js",
       "dist/vue.global.prod.js",
-      "dist/vue.runtime.global.prod.js"
+      "dist/vue.runtime.global.prod.js",
+      "dist/vue.runtime.js",
+      "dist/vue.runtime.min.js",
+      "dist/vue.esm.browser.js",
+      "dist/vue.esm.browser.min.js",
+      "dist/vue.global.js",
+      "dist/vue.runtime.global.js",
+      "dist/vue.esm-browser.js",
+      "dist/vue.esm-browser.prod.js",
+      "dist/vue.runtime.esm-browser.js",
+      "dist/vue.runtime.esm-browser.prod.js"
     ],
     "reason": "Recognized vue browser distribution script.",
     "specificity": "distinctive"

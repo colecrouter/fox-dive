@@ -1,0 +1,30 @@
+[
+  {
+    "key": "slickCarouselPackageScript",
+    "package": "slick-carousel",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "slick/slick.min.js",
+      "slick/slick.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "Slick Carousel browser script path on an npm package CDN."
+  },
+  {
+    "key": "slickCarouselCdnjs",
+    "specificity": "distinctive",
+    "reason": "Slick Carousel browser script path on cdnjs.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "path": "/ajax/libs/slick-carousel/{version}/slick.min.js",
+    "tag": "script",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "hCaptcha",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "bot-protection"
+  ],
+  "description": "Bot protection and human verification widgets.",
+  "website": "https://www.hcaptcha.com",
+  "status": "supported"
+}

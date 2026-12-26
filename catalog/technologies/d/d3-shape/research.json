@@ -1,0 +1,34 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Compared arcs and other exports across two releases against standalone path utilities and neighboring renderers. The centroid and one setter group retain older arcs. See notes.md for gaps."
+  },
+  "dom": {
+    "status": "not applicable",
+    "reason": "The generators return data or draw paths. SVG and canvas are also used by other libraries."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Shape generation requires no stylesheet or distinctive class."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "d3-path alone exposes d3. The script distribution adds d3.arc before drawing, while using arc from a module left no global change. A shared namespace cannot identify the component."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "An exact distribution URL could help with inaccessible scripts. Anonymous application paths do not identify which D3 modules were retained."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed standalone loader could leave a resource entry. A combined bundle exposes only its own URL."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client-side shape generation requires no navigation timing metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The generators have no document header requirements."
+  }
+}

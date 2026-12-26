@@ -1,0 +1,32 @@
+[
+  {
+    "key": "mantineButton",
+    "selector": "button.mantine-Button-root > .mantine-Button-inner > .mantine-Button-label",
+    "reason": "Mantine button root, inner and label component classes.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mantineTextInput",
+    "selector": ".mantine-TextInput-root .mantine-TextInput-wrapper > input.mantine-TextInput-input",
+    "reason": "Mantine text input root, wrapper and input component classes.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mantineSwitch",
+    "selector": ".mantine-Switch-root .mantine-Switch-body > input.mantine-Switch-input + .mantine-Switch-track > .mantine-Switch-thumb",
+    "reason": "Mantine switch body, input, track and thumb component classes.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mantineProviderStyle",
+    "selector": "style:is([data-mantine-styles=\"classes\"],[data-mantine-styles=\"true\"],[data-mantine-styles=\"inline\"]):not(:empty)",
+    "reason": "Mantine marks its generated classes, variables or inline stylesheet.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mantineAccordion",
+    "selector": "[data-accordion] > .mantine-Accordion-item > button.mantine-Accordion-control > .mantine-Accordion-label",
+    "reason": "Mantine Accordion item, control and nested label classes.",
+    "specificity": "distinctive"
+  }
+]

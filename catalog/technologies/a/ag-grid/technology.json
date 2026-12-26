@@ -1,0 +1,15 @@
+{
+  "name": "AG Grid",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "components",
+    "ui"
+  ],
+  "description": "JavaScript data grid with sorting, filtering and virtualized rows.",
+  "website": "https://www.ag-grid.com/",
+  "package": "ag-grid-community",
+  "library": true,
+  "status": "supported"
+}

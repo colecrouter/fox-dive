@@ -1,0 +1,11 @@
+[
+  {
+    "key": "livewireAsset",
+    "specificity": "distinctive",
+    "reason": "A script uses the published Livewire asset path.",
+    "scriptSuffixes": [
+      "/vendor/livewire/livewire.js",
+      "/vendor/livewire/livewire.min.js"
+    ]
+  }
+]

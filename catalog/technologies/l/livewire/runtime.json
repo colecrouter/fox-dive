@@ -1,0 +1,24 @@
+[
+  {
+    "key": "livewireElement",
+    "runtime": {
+      "element": [
+        "__livewire"
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "An element holds a Livewire component binding."
+  },
+  {
+    "key": "livewireConfig",
+    "runtime": {
+      "global": "livewireScriptConfig",
+      "type": "string",
+      "path": [
+        "uri"
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "Livewire script configuration declares an update URI."
+  }
+]

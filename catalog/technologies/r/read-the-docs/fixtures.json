@@ -1,0 +1,22 @@
+{
+  "positive": [
+    "<head><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<head><meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.7.7\"><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"example-manual\"><meta name=\"readthedocs-version-slug\" content=\"preview\"></head>",
+    "<head><meta name=\"readthedocs-project-slug\" content=\"internal-manual\"><meta name=\"readthedocs-version-slug\" content=\"v1\"><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script></head>"
+  ],
+  "negative": [
+    "<head><script src=\"_static/documentation_options.js?v=83434eea\"></script><script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script></head><link rel=\"stylesheet\" href=\"_static/css/theme.css\"><div class=\"rst-versions\"></div>",
+    "<meta name=\"readthedocs-addons-api-version\" content=\"1\">",
+    "<head><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<head><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script></head>",
+    "<head><script async src=\"https://example.invalid/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<head><script async src=\"/bootstrap.js?asset=/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<head><script async src=\"/_/static/javascript/readthedocs-addons.js.backup\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<head><base href=\"https://example.invalid/\"><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<head><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
+    "<a href=\"https://example.readthedocs.io/en/stable/\">Guide</a><iframe src=\"https://example.readthedocs-hosted.com/en/stable/\"></iframe>",
+    "<script src=\"https://assets.readthedocs.org/static/javascript/readthedocs-doc-embed.js\"></script>",
+    "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.7.7\">",
+    "<head><script async type=\"text/plain\" src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"demo\"><meta name=\"readthedocs-version-slug\" content=\"latest\"></head>"
+  ]
+}

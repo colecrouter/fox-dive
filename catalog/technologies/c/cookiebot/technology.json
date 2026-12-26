@@ -1,0 +1,12 @@
+{
+  "name": "Cookiebot",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "tag-management"
+  ],
+  "description": "Cookie consent management platform.",
+  "website": "https://www.cookiebot.com/",
+  "status": "supported"
+}

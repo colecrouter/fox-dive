@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Directive and compiled binding rules cover visible templates. Programmatic bootstrap with debug information disabled can expose no distinctive markers."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Original Google CDN 1.5.6 and 1.8.2 core builds matched exact declarations. Sibling add-ons and arbitrary local basenames fail the resource check. The exact angular npm package core files also matched on jsDelivr and unpkg for published 1.5.11 and 1.8.3 builds. The CommonJS entry, sibling packages and unexpected folders are excluded."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Locally supplied versions left script entries after the declarations were removed. Cleared or evicted entries leave delivery unobserved. The npm CDN rule uses one shared key for script declarations and retained script timing."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Versions 1.5.6, 1.8.2 and 1.8.3 expose the same own core API combination before mounting or after manual bootstrap. Vue and incomplete or inherited stubs did not meet the combination. A closure-scoped or mimicked API can defeat the check."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "No characteristic component stylesheet is required by the core builds exercised here."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A bundled build that hides both its global and its directive markup could require a separately investigated bundle signature."
+  }
+}

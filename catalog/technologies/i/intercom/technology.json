@@ -1,0 +1,12 @@
+{
+  "name": "Intercom",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "ui"
+  ],
+  "description": "Embeddable customer support and messaging widget.",
+  "website": "https://www.intercom.com",
+  "status": "supported"
+}

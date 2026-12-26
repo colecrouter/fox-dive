@@ -1,0 +1,68 @@
+[
+  {
+    "pattern": "removed stylesheet",
+    "source": "https://mantine.dev/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@mantine/core@7.17.8/styles.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong initiator",
+    "source": "https://mantine.dev/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@mantine/core@7.17.8/styles.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "wrong host",
+    "source": "https://mantine.dev/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com.invalid/@mantine/core@7.17.8/styles.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "minimal reconstruction of local Mantine render",
+    "source": "Local pinned package Chromium render; see notes",
+    "expected": true,
+    "html": "<section><button class=\"mantine-Button-root\"><span class=\"mantine-Button-inner\"><span class=\"mantine-Button-label\">Save</span></span></button><div class=\"mantine-TextInput-root\"><div class=\"mantine-TextInput-wrapper\"><input class=\"mantine-TextInput-input\"></div></div></section>"
+  },
+  {
+    "pattern": "alternate release rendered button, minimal reconstruction",
+    "source": "Locally rendered pinned package; see notes",
+    "expected": true,
+    "html": "<button class=\"mantine-UnstyledButton-root mantine-Button-root\"><div class=\"mantine-Button-inner\"><span class=\"mantine-Button-label\">Save</span></div></button>"
+  },
+  {
+    "pattern": "custom prefix with provider theme override",
+    "source": "Local pinned npm packages; see notes",
+    "expected": true,
+    "html": "<style data-mantine-styles=\"true\">:root{--mantine-primary-color-filled:green}</style><div class=\"cedar-TextInput-root\"><input class=\"cedar-TextInput-input\"></div>"
+  },
+  {
+    "pattern": "style prop stylesheet for a responsive component",
+    "source": "Local pinned npm packages; see notes",
+    "expected": true,
+    "html": "<style data-mantine-styles=\"inline\">.responsive{display:none}@media(min-width:40em){.responsive{display:block}}</style><div class=\"responsive\">Status</div>"
+  },
+  {
+    "pattern": "a detached Mantine color scheme setting",
+    "source": "Local pinned npm packages; see notes",
+    "expected": false,
+    "html": "<section data-mantine-color-scheme=\"dark\">Settings</section>"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "bitrixSessid",
+    "runtime": {
+      "global": "BX",
+      "path": [
+        "bitrix_sessid"
+      ],
+      "type": "function"
+    },
+    "specificity": "distinctive",
+    "reason": "The BX object has the Bitrix session identifier helper."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Synthesized Framer server-rendered page without metadata",
+    "expected": true,
+    "html": "<div id=\"main\" data-framer-generated-page data-framer-hydrate-v2='{\"routeId\":\"home\",\"localeId\":\"default\"}'><h1>Workshop</h1></div>",
+    "ready": "#main > h1"
+  },
+  {
+    "pattern": "Synthesized React-style mount with a shared Framer image",
+    "expected": false,
+    "html": "<main id=\"main\"><button style=\"transform:scale(1)\">Animate</button></main><img src=\"https://framerusercontent.com/images/Example.png\">",
+    "ready": "#main > button"
+  }
+]

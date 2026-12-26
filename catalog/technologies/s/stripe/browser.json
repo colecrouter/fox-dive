@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Buy button component with a declared loader and blocked network",
+    "expected": true,
+    "html": "<script async src=\"https://js.stripe.com/v3/buy-button.js\"></script><stripe-buy-button buy-button-id=\"fixture-button\"></stripe-buy-button>",
+    "ready": "stripe-buy-button"
+  },
+  {
+    "pattern": "Buy button script URL only preloaded in Chromium",
+    "expected": false,
+    "html": "<link rel=\"preload\" as=\"script\" href=\"https://js.stripe.com/v3/buy-button.js\"><p>Preview</p>",
+    "ready": "p"
+  }
+]

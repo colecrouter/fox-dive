@@ -13,7 +13,7 @@ An ID is a lowercase directory name under technologies/&lt;first letter&gt;/, fo
 | detection.json | Explicit combinations, diagnostic review flag, kind and relationships by ID |
 | javascript/ | [Structural modules](../docs/structural.md), [reference configuration, generated locks and reviewed fingerprints](../docs/fingerprints.md) |
 | fixtures.json | Positive and negative arrays of HTML strings or boolean signal maps for page checks |
-| evaluation.json | Labeled development cases, including simulated requests and response headers |
+| evaluation.json | Regression cases that must match their labels, including simulated requests and response headers |
 | browser.json | Trusted local browser recipes for rendered evaluation |
 | research.json | Coverage decisions and remaining gaps by evidence channel |
 | notes.md | Research sources, caveats and examples |

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Publisher WordPress and CDN releases support identified form containers and legacy form markup. The exact generator tag was observed on HubSpot properties. Rejected inline source text, empty and partial attributes, and body metadata."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Publisher code and asset responses support exact paths on the default, EU1, NA2, NA3 and AP1 hosts. Regional tracking redirects were observed with an EU1 portal. Proxied or self-hosted copies are outside the rule. Official HubL CTA output and a successful JavaScript response support the exact js.hscta.net/cta/current.js loader. Current-editor CTA delivery and proxied loaders remain unverified."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Script initiator only. Publisher loader produced timing after removal in isolated Chromium. Two third-party wrappers independently attempted the legacy alias locally. The CTA loader signal survived node removal with an isolated Chromium stub response. The ordinary rendered fixture measures the late declaration because the harness blocks the external request. Fetch initiators stayed clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The published v2 script added hbspt.forms.create in isolated Chromium with unrelated routes blocked. No form submission or current-editor runtime was tested. Live CTA initialization was not exercised."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Publisher pages lacked the proposed x-powered-by value. Observed HubSpot-specific CMS headers are outside the selected header set."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stylesheet or custom property inventory was collected for hosted forms."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No attributable navigation timing name established."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Publisher CDN loaders were inspected for delivery and runtime. Third-party wrapper fingerprints alone cannot attribute the product."
+  }
+}

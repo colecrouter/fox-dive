@@ -1,0 +1,23 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"WooCommerce 11.4.1\">",
+    "<form class=\"woocommerce-cart-form\" method=\"post\"><table class=\"woocommerce-cart-form__contents\"><tbody><tr><td>Notebook</td></tr></tbody></table></form>",
+    "<div class=\"wp-block-woocommerce-product-collection\" data-block-name=\"woocommerce/product-collection\" data-wp-interactive=\"woocommerce/product-collection\"></div>",
+    "<div class=\"wc-block-add-to-cart-with-options\" data-wp-interactive=\"woocommerce/add-to-cart-with-options\"><form><button>Add notebook</button></form></div>",
+    "<h1 class=\"product_title\">Pencil case</h1><form class=\"cart\" method=\"post\"><div class=\"quantity\"><input type=\"number\" class=\"qty\" name=\"quantity\" value=\"1\"></div><button type=\"submit\" class=\"single_add_to_cart_button\" name=\"add-to-cart\" value=\"24\">Order</button></form>",
+    "<div class=\"wp-block-woocommerce-product-collection\"><ul class=\"wc-block-product-template\"><li>Pencil case</li></ul></div>"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"WordPress 7.1\">",
+    "<meta name=\"generator\" content=\"WooCommerceAddons 4.0\"><div class=\"wp-block-woocommerce-product-collections\"></div>",
+    "<form class=\"cart\" method=\"post\"><button name=\"add-to-cart\">Add</button></form>",
+    "<meta name=\"generator\" content=\"WooCommerce Store Exporter\"><p>Exported report</p>",
+    "<div class=\"wp-block-woocommerce-product-collection\" data-wp-interactive=\"wordpress/core\"></div>",
+    "<form class=\"woocommerce-cart-form\" method=\"post\"><table><tbody><tr><td>Notebook</td></tr></tbody></table></form>",
+    "<div class=\"wc-block-add-to-cart-with-options\" data-wp-interactive=\"shop/add-to-cart\"><form><button>Add notebook</button></form></div>",
+    "<h1>Theme product</h1><form method=\"post\" class=\"cart\"><input class=\"qty\" name=\"quantity\"><button type=\"submit\" name=\"add-to-cart\" value=\"2\">Order</button></form>",
+    "<form class=\"cart\" method=\"post\"><button type=\"submit\" class=\"single_add_to_cart_button\" name=\"add-to-cart\" value=\"24\">Order</button></form><input class=\"qty\" name=\"quantity\" value=\"1\">",
+    "<div class=\"wp-block-woocommerce-product-collection\"></div><ul class=\"wc-block-product-template\"><li>Unrelated sample</li></ul>",
+    "<section class=\"wp-block-woocommerce-product-collections\"><ul class=\"wc-block-product-template\"><li>No collection block</li></ul></section>"
+  ]
+}

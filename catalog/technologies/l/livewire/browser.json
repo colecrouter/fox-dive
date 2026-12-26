@@ -1,0 +1,32 @@
+[
+  {
+    "pattern": "synthetic component binding after the initial data attribute is removed",
+    "expected": true,
+    "html": "<div id=\"app\" wire:id=\"a\"></div><script>document.getElementById(\"app\").__livewire={id:\"a\"}</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "synthetic script configuration object",
+    "expected": true,
+    "html": "<div id=\"app\"></div><script>window.livewireScriptConfig={uri:\"/livewire/update\"}</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "synthetic legacy token global",
+    "expected": true,
+    "html": "<div id=\"app\"></div><script>window.livewire_token=\"t\"</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "generic Livewire global and inherited lookalikes",
+    "expected": false,
+    "html": "<div id=\"app\" wire:id=\"a\"></div><script>window.Livewire={};window.livewire={};window.livewireScriptConfig=\"x\";window.livewire_token=1;document.getElementById(\"app\").livewire={}</script>",
+    "ready": "#app"
+  },
+  {
+    "pattern": "Livewire-looking global without a URI",
+    "expected": false,
+    "html": "<div id=\"app\"></div><script>window.livewireScriptConfig={};window.livewire_token=\"demo\"</script>",
+    "ready": "#app"
+  }
+]

@@ -3,5 +3,8 @@
   "exports": [
     "line"
   ],
-  "sourceVariants": "exact"
+  "sourceVariants": "exact",
+  "comparisons": [
+    "zrender/lib/graphic/helper/roundSector.js"
+  ]
 }

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Slick 1.6.0 and 1.8.1 and React Slick 0.31.0 emitted the same scoped structure. That observation alone cannot identify the jQuery implementation."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "The published theme and stylesheet can be included without the executable implementation. Shared slick classes and stylesheet-only input were rejected."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Verified exact jsDelivr, unpkg, and cdnjs browser script paths against pinned package contents. A generic self-hosted filename is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained script timing after removing local fulfillment of jsDelivr 1.8.1 and cdnjs 1.6.0. A fetch for the same URL stayed clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The real plugin registered jQuery.fn.slick on load and added an own slick property on initialization. React Slick and copied markup with arbitrary bindings lacked the combined evidence. noConflict hides the registered global and can leave a genuine mount unmatched."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No standalone structural or fingerprint attribution was evaluated. A renamed bundle with no qualifying runtime or markup may need this channel."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The library runs in the client and does not define the embedding document's navigation metrics."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The embedding document can be served from an unrelated origin using ordinary response headers."
+  }
+}

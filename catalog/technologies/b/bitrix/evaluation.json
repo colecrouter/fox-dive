@@ -1,0 +1,104 @@
+[
+  {
+    "pattern": "minified main.core with cache-busting query",
+    "source": "https://training.bitrix24.com/api_help/js_lib/kernel/bx_message.php",
+    "expected": true,
+    "html": "<script src=\"/bitrix/js/main/core/core.min.js?1794404603226345\"></script>"
+  },
+  {
+    "pattern": "unminified core under a subdirectory on a custom domain",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": true,
+    "html": "<script src=\"https://shop.example/store/bitrix/js/main/core/core.js\"></script>"
+  },
+  {
+    "pattern": "aggregated kernel script cache",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": true,
+    "html": "<script src=\"/bitrix/cache/js/s1/main_template/kernel_main/kernel_main_v1.js?1700000000\"></script>"
+  },
+  {
+    "pattern": "aggregated kernel stylesheet cache with no core declaration",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"/bitrix/cache/css/s1/main_template/kernel_main/kernel_main_v1.css?1700000000\">"
+  },
+  {
+    "pattern": "unrelated core.min.js",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "<script src=\"/assets/js/core.min.js\"></script><script src=\"/js/main/core/core.min.js\"></script>"
+  },
+  {
+    "pattern": "adjacent directory lookalike",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "<script src=\"/mybitrix/js/main/core/core.min.js\"></script><script src=\"/bitrix/js/main/core_extra/core.min.js\"></script><link rel=\"stylesheet\" href=\"/bitrix-theme/cache/css/a.css\">"
+  },
+  {
+    "pattern": "core path only in a query, link or image",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "<script src=\"/app.js?src=/bitrix/js/main/core/core.min.js\"></script><a href=\"/bitrix/js/main/core/core.min.js\">source</a><img src=\"/bitrix/cache/js/s1/a/b.png\">"
+  },
+  {
+    "pattern": "Joomla shop",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "<meta name=\"generator\" content=\"Joomla! - Open Source Content Management\"><script src=\"/media/system/js/core.min.js\"></script><script src=\"/media/com_virtuemart/js/cart.js\"></script>"
+  },
+  {
+    "pattern": "Bitrix24 website widget embedded on another CMS",
+    "source": "https://training.bitrix24.com/api_help/js_lib/kernel/bx_message.php",
+    "expected": false,
+    "html": "<meta name=\"generator\" content=\"WordPress 6.9\"><script data-skip-moving=\"true\">(function(w,d,u){var s=d.createElement(\"script\");s.async=true;s.src=u;d.body.appendChild(s);})(window,document,\"https://cdn.bitrix24.com/b1/crm/site_button/loader_1_abc.js\");</script><script src=\"https://cdn.bitrix24.com/b1/crm/site_button/loader_1_abc.js\"></script>"
+  },
+  {
+    "pattern": "inert documentation text and commented tags",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "<!-- <script src=\"/bitrix/js/main/core/core.min.js\"></script> --><pre>BX.ready(function(){ BX.message({bitrix_sessid:\"\"}) }); /bitrix/js/main/core/core.js</pre><script>var doc=\"/bitrix/cache/js/ BX.bitrix_sessid\";</script>"
+  },
+  {
+    "pattern": "generic BX message stub",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "<script>window.BX={message:function(){},ready:function(f){f()}};</script>"
+  },
+  {
+    "pattern": "removed core script leaves a timing entry",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/bitrix/js/main/core/core.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "core URL requested as an image",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/bitrix/js/main/core/core.min.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "core URL fetched as data",
+    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/bitrix/js/main/core/core.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

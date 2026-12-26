@@ -1,0 +1,16 @@
+{
+  "name": "styled-components",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "description": "CSS-in-JS library for styling React components.",
+  "website": "https://styled-components.com/",
+  "package": "styled-components",
+  "library": true,
+  "icon": "icon.svg",
+  "status": "supported"
+}

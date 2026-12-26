@@ -1,10 +1,12 @@
-import type { Plan, Check } from "../packages/technologies/types.mts";
+import type { Plan, Check, Entry } from "../packages/technologies/types.mts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
 import { compile } from "../tools/catalog/compile.mts";
+import { validator } from "../tools/catalog/entry.mts";
+import resourceSchema from "../catalog/schemas/resources.schema.json" with { type: "json" };
 
 const empty = { selectors: {}, hosts: {}, paths: [] };
 const css = [{ key: "theme", customPropertyPrefix: "--fox-", minimum: 2 }];
@@ -362,6 +364,302 @@ test("a versioned or keyed script can be declared and observed under one signal"
 				assert.deepEqual(collect(plan, html.replace(path, invalid)).page, {});
 		}
 	}
+});
+
+test("script references and exact hosts respect the same declaration and URL boundaries", () => {
+	const origin = "https://cdn.example.org";
+	const path = "/vendor/plugin/main.js";
+	const host = {
+		key: "hostScript",
+		hosts: ["cdn.example.org"],
+		specificity: "distinctive",
+		reason: "Library script",
+		tag: "script",
+		initiator: "script",
+		path,
+	};
+	const { plan } = compile([
+		scriptSuffixEntry(host, {
+			key: "localScript",
+			scriptSuffixes: [path],
+			specificity: "distinctive",
+			reason: "Local copy",
+		}),
+	]);
+	const name = origin + path;
+	const markup = (url: string, attrs = "") => "<script " + attrs + ' src="' + url + '"></script>';
+	const both = { hostScript: true, localScript: true };
+	assert.deepEqual(collect(plan, markup(name)).page, both);
+	assert.deepEqual(collect(plan, '<base href="' + origin + '/">' + markup(path)).page, both);
+	for (const attrs of [
+		'language="JavaScript1.2"',
+		'language="JScript"',
+		'type="text/livescript"',
+		'type="text/javascript1.5"',
+		'type="application/x-ecmascript"',
+		'type="MODULE" nomodule',
+		'type="" language="VBScript"',
+		'for="window" event="onload()"',
+	]) {
+		const result = collect(plan, markup(name, attrs) + "<script " + attrs + ">run()</script>");
+		assert.deepEqual(result.page, both, attrs);
+		assert.deepEqual(
+			result.scripts.map((script) => script.url ?? script.code),
+			[name, "run()"],
+			attrs,
+		);
+	}
+	for (const attrs of [
+		'type="text/plain"',
+		'type="   "',
+		'type="module "',
+		'type="application/javascript1.5"',
+		'language="javascript1.6"',
+		'type="text/javascript; charset=utf-8"',
+		'type="application/ld+json"',
+		"nomodule",
+		'language="vbscript"',
+		'for="widget" event="onclick"',
+	]) {
+		assert.deepEqual(collect(plan, markup(name, attrs)).page, {}, attrs);
+		assert.deepEqual(
+			collect(plan, markup(name, attrs), [{ name, initiatorType: "script" }]).page,
+			both,
+		);
+	}
+	for (const [url, expected] of [
+		[origin + ":443" + path, both],
+		[origin + ":8080" + path, { localScript: true }],
+		[name.replace("https://", "https://account@"), {}],
+	] as const) {
+		assert.deepEqual(collect(plan, markup(url)).page, expected);
+		assert.deepEqual(collect(plan, "", [{ name: url, initiatorType: "script" }]).page, expected);
+	}
+});
+
+test("long timing queries do not suppress passive host observations", () => {
+	const name = "https://metrics.example.org/ping/submit?data=" + "x".repeat(9000);
+	const result = collect({ requests }, "", [{ name, initiatorType: "fetch" }]);
+	assert.deepEqual(result.page, { metric: true });
+	assert.deepEqual(result.scripts, []);
+});
+
+test("DOM selectors skip inactive external scripts and keep non-executable data blocks", () => {
+	const selectors = {
+		loader: 'script[src$="/loader.js"]',
+		embedded: 'script[type="application/json"][data-config]',
+	};
+	const data = '<script type="application/json" data-config>{}</script>';
+	const active = '<script src="/loader.js"></script>';
+	for (const inert of [
+		'<script type="text/plain" src="/loader.js"></script>',
+		'<script nomodule src="/loader.js"></script>',
+		'<script src="data:text/plain,/loader.js"></script>',
+		'<script src="https://user@cdn.test/loader.js"></script>',
+	]) {
+		assert.deepEqual(collect({ selectors }, inert + data).page, { embedded: true });
+		assert.deepEqual(collect({ selectors }, inert + active).page, { loader: true });
+	}
+});
+
+const scriptSuffixCheck = {
+	key: "pluginScript",
+	specificity: "distinctive",
+	reason: "Example plugin script path",
+	scriptSuffixes: [
+		"/wp-content/plugins/example/assets/js/frontend.min.js",
+		"/Example/ui/client.mjs",
+	],
+};
+
+function scriptSuffixEntry(...checks: Check[]): Entry {
+	return { id: "example", name: "Example", layers: ["client"], functions: ["ui"], checks };
+}
+
+test("script suffix rules accept bounded literal lists and require exclusive ownership", () => {
+	const validate = validator(() => resourceSchema);
+	const { scriptSuffixes } = scriptSuffixCheck;
+	for (const specificity of ["distinctive", "supporting"]) {
+		const check = { ...scriptSuffixCheck, specificity };
+		validate("resources", "example resources", [check]);
+		const { plan, technologies } = compile([scriptSuffixEntry(check)]);
+		assert.deepEqual(Object.keys(plan.scriptSuffixes!), ["frontend.min.js", "client.mjs"]);
+		assert.deepEqual(technologies.Example.observability.page.pluginScript, ["resources", "timing"]);
+		assert.equal(plan.requests, undefined);
+		assert.equal(plan.cdns, undefined);
+	}
+	for (const patch of [
+		{ specificity: "identifying" },
+		{ hosts: ["example.org"] },
+		{ tag: "script" },
+		{ initiator: "script" },
+		{ prefix: "/Example/" },
+		{ path: scriptSuffixes[0] },
+		{ package: "example" },
+		{ selector: "script" },
+		{ sameOriginImages: true },
+		{ contains: "/Example/" },
+		{ scriptSuffixes: [] },
+		{ scriptSuffixes: [scriptSuffixes[0], scriptSuffixes[0]] },
+		{ scriptSuffixes: Array.from({ length: 17 }, (_, i) => `/example/dist/${i}.js`) },
+		...[
+			"frontend.min.js",
+			"/assets/frontend.min.js",
+			"/namespace//frontend.min.js",
+			"/namespace/../frontend.min.js",
+			"/namespace/./frontend.min.js",
+			"/namespace/%2e/frontend.min.js",
+			"/namespace/{version}/frontend.min.js",
+			"/namespace/[^/]+/frontend.min.js",
+			scriptSuffixes[0] + "?v=1",
+			scriptSuffixes[0] + "#version",
+			scriptSuffixes[0] + "/",
+			scriptSuffixes[0] + "\n",
+			scriptSuffixes[0].replace("js", "\\js"),
+			scriptSuffixes[0].replace(".js", ".css"),
+			"/example/" + "a".repeat(512) + "/client.js",
+		].map((suffix) => ({ scriptSuffixes: [suffix] })),
+	]) {
+		const check = { ...scriptSuffixCheck, ...patch };
+		const description = JSON.stringify(patch);
+		assert.throws(() => validate("resources", "example resources", [check]), description);
+		assert.throws(() => compile([scriptSuffixEntry(check)]), description);
+	}
+	const first = scriptSuffixEntry(scriptSuffixCheck);
+	for (const suffix of [scriptSuffixes[0], "/prefix" + scriptSuffixes[0]]) {
+		const second = {
+			...scriptSuffixEntry({ ...scriptSuffixCheck, key: "otherScript", scriptSuffixes: [suffix] }),
+			id: "other",
+			name: "Other",
+		};
+		assert.throws(() => compile([first, second]), /overlapping script suffix/);
+		assert.throws(() => compile([second, first]), /overlapping script suffix/);
+	}
+	assert.doesNotThrow(() =>
+		compile([
+			scriptSuffixEntry(scriptSuffixCheck, {
+				...scriptSuffixCheck,
+				key: "otherScript",
+				scriptSuffixes: ["/OtherExample/ui/client.mjs"],
+			}),
+		]),
+	);
+});
+
+test("script suffixes use executable declarations and script timing on arbitrary HTTP origins", () => {
+	const { plan } = compile([scriptSuffixEntry(scriptSuffixCheck)]);
+	const [classic, module] = scriptSuffixCheck.scriptSuffixes;
+	const declared = '<script src="/nested' + classic + '"></script>';
+	const loaded = "http://vanity.test:8000/static" + module;
+	const timing = { name: loaded, initiatorType: "script" };
+	for (const result of [
+		collect(plan, declared),
+		collect(plan, declared.replace(classic, classic + "?ver=1#release")),
+		collect(plan, '<script src="\n  ' + classic + '\n"></script>'),
+		collect(plan, declared.replace(classic, classic + "?dir=a\\b")),
+		collect(plan, '<script type="module" src="' + loaded + '"></script>'),
+		collect(plan, "", [timing]),
+		collect(plan, "", [{ ...timing, name: loaded + "?ver=1#release" }]),
+		collect(plan, declared, [timing]),
+	])
+		assert.deepEqual(result.page, { pluginScript: true });
+
+	const name = "https://vanity.test/deploy" + classic;
+	for (const url of [
+		"https://vanity.test/assets/js/frontend.min.js",
+		name.replace("/wp-content", "/xwp-content"),
+		name.replace("/example/", "/Example/"),
+		name.replace("/assets/", "%2Fassets/"),
+		name.replace(".js", ".js.map"),
+		name + "/",
+		"https://vanity.test/script.js?redirect=" + classic,
+		"https://vanity.test/script.js#" + classic,
+		name.replace("https:", "ftp:"),
+		name.replace("https://", "https://user:password@"),
+		name.replace("vanity.test", "[bad-host]"),
+		name.replace("/wp-content", "/" + "a".repeat(8192) + "/wp-content"),
+		name.replace("/assets/", "\\assets/"),
+		name.replace("/assets/", "/as\nsets/"),
+	]) {
+		assert.deepEqual(collect(plan, '<script src="' + url + '"></script>').page, {}, url);
+		assert.deepEqual(collect(plan, "", [{ ...timing, name: url }]).page, {}, url);
+	}
+	assert.deepEqual(collect(plan, "", [{ ...timing, name: classic }]).page, {});
+	assert.deepEqual(
+		collect(plan, "", [{ ...timing, name: "https:////vanity.test" + classic }]).page,
+		{},
+	);
+	for (const tag of [
+		'<script type="application/ld+json" src="URL"></script>',
+		'<script type="module;x" src="URL"></script>',
+		'<script language="vbscript" src="URL"></script>',
+		'<script for="button" event="onclick" src="URL"></script>',
+		'<script nomodule src="URL"></script>',
+		'<link rel="modulepreload" href="URL">',
+		'<link rel="preload" as="script" href="URL">',
+		'<link rel="stylesheet" href="URL">',
+		'<img src="URL">',
+	])
+		assert.deepEqual(collect(plan, tag.replace("URL", name)).page, {}, tag);
+	for (const initiatorType of ["img", "fetch", "xmlhttprequest", "link"])
+		assert.deepEqual(collect(plan, "", [{ name, initiatorType }]).page, {}, initiatorType);
+});
+
+test("serialized script suffix evidence survives preload and script timing in either order", () => {
+	const { plan } = compile([scriptSuffixEntry(scriptSuffixCheck)]);
+	const data = JSON.parse(JSON.stringify(plan)) as Plan;
+	const url = "https://vanity.test" + scriptSuffixCheck.scriptSuffixes[0];
+	const preload = { name: url, initiatorType: "link" };
+	const script = { name: url, initiatorType: "script" };
+	const { window } = new JSDOM('<link rel="modulepreload" href="' + url + '">', {
+		runScripts: "outside-only",
+		url: "https://example.org",
+	});
+	try {
+		const inject = window.eval("(" + discover.toString() + ")") as typeof discover;
+		const run = (entries: (typeof script)[]) =>
+			inject(data, window.document, window.location, { getEntriesByType: () => entries });
+		assert.deepEqual({ ...run([preload]).page }, {});
+		for (const entries of [
+			[preload, script, script],
+			[script, preload],
+		]) {
+			const result = run(entries);
+			assert.deepEqual({ ...result.page }, { pluginScript: true });
+			assert.deepEqual(
+				Array.from(result.scripts, (item) => item.url),
+				[url],
+			);
+		}
+		const declaration = window.document.createElement("script");
+		declaration.src = url;
+		window.document.body.append(declaration);
+		assert.deepEqual({ ...run([]).page }, { pluginScript: true });
+		assert.deepEqual(
+			Array.from(run([preload, script]).scripts, (item) => item.url),
+			[url],
+		);
+	} finally {
+		window.close();
+	}
+});
+
+test("script suffix votes remain independent of script acquisition caps", () => {
+	const { plan } = compile([scriptSuffixEntry(scriptSuffixCheck)]);
+	const names = Array.from({ length: 299 }, (_, i) => `https://vanity.test/${i}.js`);
+	const capped = "https://vanity.test" + scriptSuffixCheck.scriptSuffixes[0];
+	const declared = "https://vanity.test/declared.js";
+	const entries = [declared + "#second", ...names, capped, capped].map((name) => ({
+		name,
+		initiatorType: "script",
+	}));
+	const result = collect(plan, '<script src="' + declared + '#first"></script>', entries);
+	assert.deepEqual(
+		result.scripts.map((item) => item.url),
+		[declared, ...names],
+	);
+	assert.deepEqual(result.page, { pluginScript: true });
+	assert.equal(result.overflow, 1);
 });
 
 test("document hosting requires one label on the page itself", () => {

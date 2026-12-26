@@ -1,0 +1,26 @@
+{
+  "positive": [
+    "<div wire:snapshot=\"{}\" wire:effects=\"[]\" wire:id=\"a1\"><button wire:click=\"add\">+</button></div>",
+    "<section wire:snapshot=\"{}\" wire:effects=\"{}\" wire:id=\"b2\"></section>",
+    "<div wire:id=\"c3\" wire:initial-data=\"{}\"><input wire:model=\"name\"></div>",
+    "<script src=\"/livewire/livewire.min.js?id=1a2b\" data-csrf=\"t\" data-update-uri=\"/livewire/update\"></script>",
+    "<script src=\"/livewire/livewire.js?id=1a2b\" data-csrf=\"t\" data-uri=\"/livewire/update\"></script>",
+    "<script src=\"/livewire-0a1b2c3d/livewire.min.js?id=9f\" data-csrf=\"t\" data-module-url=\"https://app.example/livewire-0a1b2c3d\" data-update-uri=\"https://app.example/livewire-0a1b2c3d/update\"></script>",
+    "<script src=\"/vendor/livewire/livewire.js?id=83b5\" data-turbo-eval=\"false\" data-turbolinks-eval=\"false\"></script>",
+    "<script src=\"/livewire/livewire.js?id=demo\"></script>"
+  ],
+  "negative": [
+    "<form wire:submit=\"save\"><input wire:model=\"title\" wire:loading.attr=\"disabled\"></form>",
+    "<div wire:id=\"x\"></div><div wire:snapshot=\"{}\"></div>",
+    "<div data-controller=\"live\" data-live-props-value=\"{}\" data-live-url-value=\"/_components/x\"></div>",
+    "<div data-phx-main data-phx-session=\"s\" id=\"phx-F1\" phx-click=\"go\"></div>",
+    "<script src=\"/js/app.js\" data-csrf=\"t\" data-update-uri=\"/u\"></script>",
+    "<pre>&lt;div wire:id=\"a\" wire:snapshot=\"{}\"&gt; window.livewireScriptConfig = {\"uri\"</pre><a href=\"/livewire/livewire.js\">source</a>",
+    "<script src=\"/js/livewire.js\"></script><script src=\"/loader.js?src=/livewire/livewire.min.js\"></script><script src=\"/livewire-theme/app.js\"></script>",
+    "<script src=\"/livewire/livewire\"></script><script src=\"/livewire-docs/livewire.min.js\"></script><script src=\"/livewire/app.js\"></script>",
+    "<script>/* window.livewireScriptConfig = {\"uri\":\"/livewire/update\"}; window.livewire = new Livewire(); window.livewire_token = \"demo\"; */</script>",
+    "<script src=\"/vendor/livewire/livewire.js.backup\"></script><script src=\"/livewire/livewire.css\"></script><script src=\"/livewire-theme/app.js\" data-csrf data-update-uri=\"/refresh\"></script>",
+    "<script type=\"text/plain\" src=\"/livewire/livewire.js\"></script>",
+    "<script type=\"application/json\" data-csrf=\"local\" data-uri=\"/update\" src=\"/assets/livewire.js\"></script>"
+  ]
+}

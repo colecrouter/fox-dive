@@ -1,0 +1,29 @@
+[
+  {
+    "key": "bulmaDistribution",
+    "package": "bulma",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "css/bulma.css",
+      "css/bulma.min.css",
+      "css/bulma-rtl.css",
+      "css/bulma-rtl.min.css",
+      "css/versions/bulma-no-dark-mode.css",
+      "css/versions/bulma-no-dark-mode.min.css",
+      "css/versions/bulma-no-helpers.css",
+      "css/versions/bulma-no-helpers.min.css",
+      "css/versions/bulma-no-helpers-prefixed.css",
+      "css/versions/bulma-no-helpers-prefixed.min.css",
+      "css/versions/bulma-prefixed.css",
+      "css/versions/bulma-prefixed.min.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "Bulma distribution asset on an npm CDN."
+  }
+]

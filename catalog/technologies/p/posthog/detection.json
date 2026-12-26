@@ -1,0 +1,13 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "posthogRuntimeLoaded",
+        "posthogRuntimeFeatureFlags",
+        "posthogRuntimeSessionPersistence",
+        "posthogRuntimeRequestRouter"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

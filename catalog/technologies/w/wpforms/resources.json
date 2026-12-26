@@ -1,0 +1,12 @@
+[
+  {
+    "key": "wpformsLiteFrontend",
+    "scriptSuffixes": [
+      "/wp-content/plugins/wpforms-lite/assets/js/frontend/wpforms.min.js",
+      "/wp-content/plugins/wpforms-lite/assets/js/wpforms.js",
+      "/wp-content/plugins/wpforms-lite/assets/js/wpforms.min.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "WPForms Lite frontend script path."
+  }
+]

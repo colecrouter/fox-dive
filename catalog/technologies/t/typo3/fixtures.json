@@ -1,0 +1,28 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"TYPO3 CMS\">",
+    "<meta name=\"generator\" content=\"TYPO3 6.2 CMS\" />",
+    "<head><!-- This website is powered by TYPO3 - example fixture --></head>",
+    "<link rel=\"stylesheet\" href=\"/typo3conf/ext/site_package/Resources/Public/Css/main.css?1700000000\"><div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div>",
+    "<link rel=\"stylesheet\" href=\"/typo3temp/stylesheet_1234.css\"><div id=\"c7\" class=\"csc-default\"><div class=\"csc-header csc-header-n1\"><h1>Title</h1></div></div>",
+    "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><form method=\"post\"><input type=\"hidden\" name=\"tx_news_pi1[__referrer][@extension]\" value=\"News\"><button>Search</button></form>",
+    "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><img src=\"/fileadmin/_processed_/a/b/csm_photo_0123456789.jpg\" alt=\"\">"
+  ],
+  "negative": [
+    "<head><!-- \n\tThis website is powered by TYPO3 Neos, the next generation content management application\n--><meta name=\"generator\" content=\"TYPO3 Neos\"></head>",
+    "<form method=\"post\"><input type=\"hidden\" name=\"--contact[__referrer][@package]\" value=\"Acme.Site\"></form>",
+    "<div class=\"frame frame-default\"></div><div class=\"frame-type-text frame-layout-0\"></div><div class=\"csc-header\"></div>",
+    "<img src=\"https://other.example/fileadmin/_processed_/a/b/csm_x.jpg\">",
+    "<img src=\"/fileadmin/photo.jpg\"><script src=\"/_assets/0123456789abcdef0123456789abcdef/app.js\"></script>",
+    "<script src=\"/typo3temp-old/a.js\"></script><script src=\"/loader.js?p=/typo3conf/ext/x/a.js\"></script><a href=\"/typo3temp/a.js\">t</a>",
+    "<meta name=\"description\" content=\"TYPO3 CMS\"><meta name=\"generator\" content=\"TYPO3 migration toolkit\"><body><div><!-- This website is powered by TYPO3 - quoted --></div></body>",
+    "<body><article><!-- \n\tThis website is powered by TYPO3 - inspiring people to share!\n--></article><input type=\"hidden\" name=\"tx_token\" value=\"x\"></body>",
+    "<div class=\"frame my-frame-type-text my-frame-layout-0\"></div>",
+    "<div class=\"frame frame-type-textmedia-preview frame-layout-0-sample\"></div>",
+    "<div class=\"csc-default\"><div class=\"csc-header csc-header-navigation\"></div></div>",
+    "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><footer>Independent site</footer>",
+    "<link rel=\"stylesheet\" href=\"/typo3temp/assets/css/copied.css\"><main>Independent site</main>",
+    "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><form method=\"post\"><input type=\"hidden\" name=\"tx_news_pi1[__referrer][@extension]\" value=\"\"></form>",
+    "<body><article><meta name=\"generator\" content=\"TYPO3 CMS\"></article></body>"
+  ]
+}

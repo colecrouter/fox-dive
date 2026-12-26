@@ -1,0 +1,26 @@
+{
+  "positive": [
+    "<script type=\"application/ld+json\" class=\"rank-math-schema\">{\"@context\":\"https://schema.org\",\"@graph\":[]}</script>",
+    "<script class=\"rank-math-schema-pro\" type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\"}]}</script>",
+    "<head><!-- Search Engine Optimization by Rank Math - https://rankmath.com/ --><script type=\"application/ld+json\" class=\"rank-math-schema\">{}</script><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math - https://rankmath.com/ --><meta name=\"robots\" content=\"index, follow\"><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math PRO - https://rankmath.com/ --><meta property=\"og:type\" content=\"article\"><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math - https://s.rankmath.com/home --><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math PRO - https://s.rankmath.com/home --><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math - https://mythemeshop.com/plugins/wordpress-seo/ --><!-- /Rank Math WordPress SEO plugin --></head>"
+  ],
+  "negative": [
+    "<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@graph\":[]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\"}]}</script>",
+    "<p>Rank Math WordPress SEO plugin</p><script type=\"application/ld+json\" class=\"aioseo-schema\">{}</script>",
+    "<head><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math - https://rankmath.com/ --></head>",
+    "<head><!-- /Rank Math WordPress SEO plugin --><!-- Search Engine Optimization by Rank Math - https://rankmath.com/ --></head>",
+    "<head><!-- Search Engine Optimization by Rank Math - https://rankmath.com.example.test/ --><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<head><!-- Search Engine Optimization by Rank Mathematical - https://rankmath.com/ --><!-- /Rank Math WordPress SEO plugin --></head>",
+    "<body><pre><code><!-- Search Engine Optimization by Rank Math - https://rankmath.com/ --><!-- /Rank Math WordPress SEO plugin --></code></pre></body>",
+    "<head><script type=\"application/json\">\"<!-- Search Engine Optimization by Rank Math - https://rankmath.com/ --><!-- /Rank Math WordPress SEO plugin -->\"</script></head>",
+    "<script type=\"application/ld+json\" class=\"rank-math-schema\"></script>",
+    "<script type=\"application/ld+json\" class=\"rank-math-schema-pro\"></script>"
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "pattern": "Direct editable ProseMirror view",
+    "expected": true,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "prosemirror-view",
+    "entry": "import {EditorView} from 'prosemirror-view';import {EditorState} from 'prosemirror-state';import {schema} from 'prosemirror-schema-basic';const state=EditorState.create({schema,doc:schema.node('doc',null,[schema.node('paragraph',null,schema.text('Harbor log'))])});new EditorView(root,{state});root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "ProseMirror 1.25 read-only view on an existing node",
+    "expected": true,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "prosemirror-view-old",
+    "entry": "import {EditorView} from 'prosemirror-view-old';import {EditorState} from 'prosemirror-state';import {schema} from 'prosemirror-schema-basic';const state=EditorState.create({schema,doc:schema.node('doc',null,[schema.node('paragraph',null,schema.text('Harbor log'))])});new EditorView({mount:root},{state,editable:()=>false,attributes:{class:'reading-pane'}});root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Tiptap wrapper with application classes",
+    "expected": true,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "@tiptap/core",
+    "entry": "import {Editor} from '@tiptap/core';import StarterKit from '@tiptap/starter-kit';new Editor({element:root,extensions:[StarterKit],content:'<h2>Workshop</h2><p>Door opens at ten.</p>',editorProps:{attributes:{class:'writing-area'}}});root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Tiptap exports content without attaching a view",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "@tiptap/core",
+    "entry": "import {Editor} from '@tiptap/core';import StarterKit from '@tiptap/starter-kit';const editor=new Editor({element:null,extensions:[StarterKit],content:'<h2>Workshop</h2><p>Door opens at ten.</p>'});root.innerHTML=editor.getHTML();editor.destroy();root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "ProseMirror state without constructing an editor view",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "prosemirror-state",
+    "entry": "import {EditorState} from 'prosemirror-state';import {schema} from 'prosemirror-schema-basic';const state=EditorState.create({schema,doc:schema.node('doc',null,[schema.node('paragraph',null,schema.text('Harbor log'))])});root.textContent=state.doc.textContent;root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Destroyed ProseMirror view on a retained mount",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "prosemirror-view",
+    "entry": "import {EditorView} from 'prosemirror-view';import {EditorState} from 'prosemirror-state';import {schema} from 'prosemirror-schema-basic';const state=EditorState.create({schema,doc:schema.node('doc',null,[schema.node('paragraph',null,schema.text('Harbor log'))])});const view=new EditorView({mount:root},{state});view.destroy();root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Copied ProseMirror editor markup and HTML attribute",
+    "expected": false,
+    "html": "<div class=\"ProseMirror\" contenteditable=\"true\" pmViewDesc=\"\"><p>Saved draft</p></div>",
+    "ready": ".ProseMirror"
+  },
+  {
+    "pattern": "Native rich-text surface",
+    "expected": false,
+    "html": "<article contenteditable=\"true\" role=\"textbox\"><p>Field notes.</p></article>",
+    "ready": "[contenteditable]"
+  },
+  {
+    "pattern": "Mounted Quill Bubble editor",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "quill",
+    "entry": "import Quill from 'quill';new Quill(root,{theme:'bubble'}).setText('Walking notes');root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Mounted Lexical editor",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "lexical",
+    "entry": "import {createEditor,$getRoot,$createParagraphNode,$createTextNode} from 'lexical';const editor=createEditor();root.contentEditable='true';editor.setRootElement(root);editor.update(()=>{$getRoot().append($createParagraphNode().append($createTextNode('Route notes')));},{discrete:true});root.dataset.ready='yes';"
+  },
+  {
+    "pattern": "Mounted CKEditor Classic",
+    "expected": false,
+    "html": "",
+    "ready": "#root[data-ready]",
+    "package": "ckeditor5",
+    "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};ClassicEditor.create({...config,attachTo:root,root:{initialData:'<p>Trip log</p>'}}).then(()=>{root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "ProseMirror stylesheet after its tag is removed",
+    "expected": false,
+    "html": "<article>Harbor log</article>",
+    "ready": "article",
+    "package": "prosemirror-view",
+    "stylesheet": {
+      "file": "style/prosemirror.css",
+      "cdn": true,
+      "remove": true
+    }
+  }
+]

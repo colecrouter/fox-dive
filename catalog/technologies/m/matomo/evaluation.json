@@ -1,0 +1,128 @@
+[
+  {
+    "pattern": "Custom host with generic Matomo filename",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://stats.example.com/scripts/matomo.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Custom host with generic Matomo collection filename",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://stats.example.com/matomo.php",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Same-origin proxy route",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://example.org/collect",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "pattern": "Cloud tracker URL with image initiator",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://cdn.matomo.cloud/shop-example.matomo.cloud/matomo.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Tag manager endpoint is separate evidence",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://shop-example.matomo.cloud/js/container_test.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Queue for a conditional deployment",
+    "expected": false,
+    "html": "<script>window._paq = []; window._paq.push([\"trackPageView\"]);</script>",
+    "source": "Original synthetic inactive queue variation"
+  },
+  {
+    "pattern": "WordPress uploads tracker request without a declaration",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/wp-content/uploads/matomo/matomo.js?ver=fixture",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "WordPress plugin tracker request without a declaration",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/wp-content/plugins/matomo/app/matomo.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "WordPress uploads tracker URL fetched as data",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/wp-content/uploads/matomo/matomo.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated plugin with generic Matomo script basename",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/wp-content/plugins/site-analytics/app/matomo.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "The WordPress asset path occurs only in a query",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/download?url=/wp-content/uploads/matomo/matomo.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

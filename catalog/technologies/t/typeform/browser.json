@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Live embed configuration in a local document",
+    "expected": true,
+    "html": "<div data-tf-live=\"fixtureLive\"></div>",
+    "ready": "div[data-tf-live]"
+  },
+  {
+    "pattern": "Orphan embed attribute on an unrelated script in Chromium",
+    "expected": false,
+    "html": "<script data-tf-live=\"fixtureLive\" src=\"https://example.invalid/other.js\"></script>",
+    "ready": "script[data-tf-live]"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "jqueryUiVersion",
+        "jqueryUiWidgetFactory"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

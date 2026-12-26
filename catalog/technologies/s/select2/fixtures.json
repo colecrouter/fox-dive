@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<span class=\"select2-container\"><span class=\"selection\"><span class=\"select2-selection\"><span class=\"select2-selection__rendered\"></span></span></span></span>",
+    "<span class=\"select2-container select2-container--open\"><span class=\"selection\"><span class=\"select2-selection select2-selection--multiple\"><ul class=\"select2-selection__rendered\"><li class=\"select2-selection__choice\">A</li></ul></span></span></span>",
+    "<span class=\"select2-container select2-container--default\"><span class=\"selection\"><span class=\"select2-selection select2-selection--single\"><span class=\"select2-selection__rendered\">Option</span></span></span></span>"
+  ],
+  "negative": [
+    "<select class=\"chosen-select\"><option>A</option></select>",
+    "<div class=\"selectize-control single\"><div class=\"selectize-input\"></div></div>",
+    "<div class=\"select2-container\"><span class=\"selection\"><div class=\"chosen-single\">A</div></span></div>"
+  ]
+}

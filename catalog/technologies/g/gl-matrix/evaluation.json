@@ -1,0 +1,166 @@
+[
+  {
+    "expected": true,
+    "pattern": "4D transformation matrices",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "mat4"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "2D affine matrices",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "mat2d"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Complete 2D vector API",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "vec2"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "3D vectors",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "vec3"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Quaternion rotations",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "quat"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Only common 2D arithmetic",
+    "bundle": {
+      "entry": "gl-matrix/esm/vec2.js",
+      "exports": [
+        "dot",
+        "scale",
+        "scaleAndAdd"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Small 2D rotation and projection bundle",
+    "bundle": {
+      "entry": "gl-matrix/esm/vec2.js",
+      "exports": [
+        "transformMat4",
+        "rotate",
+        "angle"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Only 2D matrix copy and identity shared with zrender",
+    "bundle": {
+      "entry": "gl-matrix/esm/mat2d.js",
+      "exports": [
+        "copy",
+        "identity"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "3D matrix API",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "mat3"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Normal matrices with multiplication and inversion",
+    "bundle": {
+      "entry": "gl-matrix/esm/mat3.js",
+      "exports": [
+        "multiply",
+        "normalFromMat4",
+        "invert"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": true,
+    "pattern": "Only adjoint and multiplication shared with PixiJS",
+    "bundle": {
+      "entry": "gl-matrix/esm/mat3.js",
+      "exports": [
+        "adjoint",
+        "multiply"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": false,
+    "pattern": "Three.js 2D vectors and matrices",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "Vector2",
+        "Matrix3"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three"
+  },
+  {
+    "expected": false,
+    "pattern": "Arc and line drawing",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "arc",
+        "line"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": false,
+    "pattern": "CSS matrix interpolation",
+    "bundle": {
+      "entry": "d3-interpolate",
+      "exports": [
+        "interpolateTransformCss"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-interpolate"
+  }
+]

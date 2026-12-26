@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "rendered form without product script",
+    "expected": true,
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>document.querySelector(\"#root\").insertAdjacentHTML(\"beforeend\",\"<div class=\\\"wpcf7\\\"><form class=\\\"wpcf7-form\\\" method=\\\"post\\\"><div><input type=\\\"hidden\\\" name=\\\"_wpcf7\\\" value=\\\"1\\\"></div></form></div>\"))</script>",
+    "ready": "form"
+  },
+  {
+    "pattern": "rendered sibling form",
+    "expected": false,
+    "html": "<div class=\"wpforms-container-full\" id=\"wpforms-1\"><form class=\"wpforms-form wpforms-validate\" id=\"wpforms-form-1\" data-formid=\"1\" method=\"post\"><input type=\"hidden\" name=\"wpforms[id]\" value=\"1\"></form></div>",
+    "ready": "form"
+  },
+  {
+    "pattern": "rendered form with generated hidden inputs stripped",
+    "expected": true,
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>document.querySelector(\"#root\").insertAdjacentHTML(\"beforeend\",\"<div class=\\\"wpcf7\\\" id=\\\"wpcf7-f24-o1\\\"><form class=\\\"wpcf7-form init\\\" action=\\\"/contact/#wpcf7-f24-o1\\\" method=\\\"post\\\" data-status=\\\"init\\\"><span class=\\\"wpcf7-form-control-wrap email\\\"><input type=\\\"email\\\" class=\\\"wpcf7-form-control wpcf7-email\\\" name=\\\"email\\\"></span><div class=\\\"wpcf7-response-output\\\" aria-hidden=\\\"true\\\"></div></form></div>\"))</script>",
+    "ready": "form"
+  }
+]

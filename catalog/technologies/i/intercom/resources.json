@@ -1,0 +1,13 @@
+[
+  {
+    "key": "messengerLoader",
+    "hosts": [
+      "widget.intercom.io"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Intercom Messenger loader script observed.",
+    "prefix": "/widget/"
+  }
+]

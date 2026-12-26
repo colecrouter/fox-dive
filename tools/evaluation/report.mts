@@ -123,11 +123,17 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 				for (const row of yield* readJson<Input[]>(evaluation)) inputs.push({ ...row, id: key });
 		}
 
+		// Disclosed development observations keep their original labels and channels
+		// even when the detector deliberately abstains. They participate in snapshots.
+		const development = path.join("tools", "evaluation", "fixtures", "development");
+		const observations = yield* readJson<Input[]>(path.join(development, "observations.json"));
+		inputs.push(...observations.filter(keep));
+
 		// The disclosed pilot cases store several documents under one source label.
 		for (const file of ["libraries", "services", "ui"])
-			for (const row of (yield* readJson<Legacy[]>(
-				path.join("tools", "evaluation", "fixtures", "development", file + ".json"),
-			)).filter(keep)) {
+			for (const row of (yield* readJson<Legacy[]>(path.join(development, file + ".json"))).filter(
+				keep,
+			)) {
 				for (const type of ["positive", "negative"] as const)
 					row[type].forEach((html, i) =>
 						inputs.push({

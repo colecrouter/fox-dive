@@ -71,3 +71,23 @@ On Linux with Chromium 161, compare the unified build at 3e7e621 with the new po
 | Progressive | 439, 450, 439, 456 | 2535, 2545, 2540, 2552 |
 
 The median first match arrived about 2.1 seconds earlier on this deliberately stalled fixture. Both builds took about 2.55 seconds to finish. This small exercise cannot estimate the prevalence of slow requests or predict real-site speedups.
+
+## Collector budget
+
+Use `vp run benchmark:collector --check` during [catalog batch review](research/catalog-validation.md). This optional check returns a nonzero status for plan size or latency overruns. Omit `--check` to report only. After building the catalog, `node tests/comparison/collector.mts --check` writes plain JSON.
+
+The [runner](../tests/comparison/collector.mts) times the supported plan's page collector and runtime checks in warm Chromium. It uses an isolated document, five warm-up passes and 31 observations per workload. The median is the middle observation and p95 is the nearest rank. The review limits below are engineering choices. They leave room for timing noise while making a large cost increase visible. The serialized plan has a separate limit of 120 KiB.
+
+Three fresh runs on December 26, 2026 used Chromium 161.0.8219.4, 214 DOM selectors and a 99,344-byte UTF-8 plan. The observed columns show the range across runs in milliseconds.
+
+| Workload | Elements | Script timing entries | Median limit | Observed median | p95 limit | Observed p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Small | 105 | 100 | 5 | 1.5–2.0 | 10 | 2.5–3.0 |
+| Medium | 1,005 | 100 | 15 | 6.4–7.8 | 30 | 8.3–12.1 |
+| Large | 5,005 | 100 | 50 | 23.6–28.6 | 100 | 29.5–40.0 |
+| Assets | 1,205 | 500 | 25 | 12.5–13.2 | 50 | 18.6–25.2 |
+| Styled | 1,046 | 100 | 30 | 12.9–13.6 | 60 | 17.0–21.6 |
+
+The assets case adds 200 script declarations at distinct URLs. Discovery caps acquisition at 300 candidates and reports 400 more. The styled case adds 3,000 CSS rules, 40 comments and 40 inline scripts. All script tags are inert. The benchmark checks element counts, stylesheet coverage and candidate reconciliation. These documents produced no unrelated signals.
+
+Repeat a suspected overrun on an idle machine, comparing the same browser and hardware. Check the slower workload, its signals and the change in plan size before considering a new budget. Timing varies with hardware and background load, so ordinary CI tests the accounting only. These limits exclude browser startup, extension injection, script fetching, parsing, painting and navigation. Use the packaged replay above for end-to-end timing.

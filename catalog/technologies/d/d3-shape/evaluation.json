@@ -1,0 +1,116 @@
+[
+  {
+    "expected": true,
+    "pattern": "Rounded sectors",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "arc"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": true,
+    "pattern": "Line generator",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "line"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": true,
+    "pattern": "Area generator",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "area"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": true,
+    "pattern": "Pie layout without an arc",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "pie"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": true,
+    "pattern": "Radial links",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "linkRadial"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": true,
+    "pattern": "Basis spline alone",
+    "bundle": {
+      "entry": "d3-shape",
+      "exports": [
+        "curveBasis"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-shape"
+  },
+  {
+    "expected": false,
+    "pattern": "Standalone canvas-style path methods",
+    "bundle": {
+      "entry": "d3-path",
+      "exports": [
+        "path",
+        "pathRound"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-path"
+  },
+  {
+    "expected": false,
+    "pattern": "D3 data helpers",
+    "bundle": {
+      "entry": "d3-array",
+      "exports": [
+        "sum",
+        "bisector"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-array"
+  },
+  {
+    "expected": false,
+    "pattern": "2D matrix and vector operations",
+    "bundle": {
+      "entry": "gl-matrix",
+      "exports": [
+        "mat2d",
+        "vec2"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/gl-matrix"
+  },
+  {
+    "expected": false,
+    "pattern": "Three.js shape paths",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "Shape",
+        "ShapePath"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three"
+  }
+]

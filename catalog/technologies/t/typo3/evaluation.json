@@ -1,0 +1,140 @@
+[
+  {
+    "pattern": "core generator 7 through 14",
+    "source": "https://github.com/TYPO3/typo3/blob/v14.3.14/typo3/sysext/core/Classes/Page/PageRenderer.php",
+    "expected": true,
+    "html": "<meta name=\"generator\" content=\"TYPO3 CMS\">"
+  },
+  {
+    "pattern": "6.2 versioned generator",
+    "source": "https://github.com/TYPO3/typo3/blob/TYPO3_6-2-9/typo3/sysext/frontend/Classes/Page/PageGenerator.php",
+    "expected": true,
+    "html": "<meta name=\"generator\" content=\"TYPO3 6.2 CMS\" />"
+  },
+  {
+    "pattern": "head comment with generator removed",
+    "source": "https://github.com/TYPO3/typo3/blob/v12.4.39/typo3/sysext/core/Classes/Information/Typo3Information.php",
+    "expected": true,
+    "html": "<html><head><meta charset=\"utf-8\">\n<!-- \n\tThis website is powered by TYPO3 - inspiring people to share!\n\tTYPO3 is a free open source Content Management Framework initially created by Kasper Skaarhoj and licensed under GNU/GPL.\n\tInformation and contribution at https://typo3.org/\n-->\n<title>x</title></head><body></body></html>"
+  },
+  {
+    "pattern": "TYPO3 Neos generator and comment",
+    "source": "https://www.neos.io",
+    "expected": false,
+    "html": "<head><!-- \n\tThis website is powered by TYPO3 Neos, the next generation content management application\n--><meta name=\"generator\" content=\"TYPO3 Neos\"></head>"
+  },
+  {
+    "pattern": "Neos Flow form referrer",
+    "source": "https://flow.neos.io",
+    "expected": false,
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"--contact[__referrer][@package]\" value=\"Acme.Site\"></form>"
+  },
+  {
+    "pattern": "generic frame utilities",
+    "source": "https://github.com/TYPO3/typo3",
+    "expected": false,
+    "html": "<div class=\"frame frame-default\"></div><div class=\"frame-type-text frame-layout-0\"></div><div class=\"csc-header\"></div>"
+  },
+  {
+    "pattern": "external processed image hotlink",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core",
+    "expected": false,
+    "html": "<img src=\"https://other.example/fileadmin/_processed_/a/b/csm_x.jpg\">"
+  },
+  {
+    "pattern": "generic fileadmin and assets paths",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core",
+    "expected": false,
+    "html": "<img src=\"/fileadmin/photo.jpg\"><script src=\"/_assets/0123456789abcdef0123456789abcdef/app.js\"></script>"
+  },
+  {
+    "pattern": "directory lookalikes and query text",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core",
+    "expected": false,
+    "html": "<script src=\"/typo3temp-old/a.js\"></script><script src=\"/loader.js?p=/typo3conf/ext/x/a.js\"></script><a href=\"/typo3temp/a.js\">t</a>"
+  },
+  {
+    "pattern": "prose and body comment mention",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core",
+    "expected": false,
+    "html": "<meta name=\"description\" content=\"TYPO3 CMS\"><meta name=\"generator\" content=\"TYPO3 migration toolkit\"><body><div><!-- This website is powered by TYPO3 - quoted --></div></body>"
+  },
+  {
+    "pattern": "same asset path requested as data",
+    "source": "https://github.com/TYPO3/typo3/tree/v13.4.42",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://site.example/typo3temp/assets/compressed/merged-0123.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "comment inside an article example",
+    "source": "https://github.com/TYPO3/typo3/tree/v14.3.14",
+    "expected": false,
+    "html": "<body><article><!-- \n\tThis website is powered by TYPO3 - inspiring people to share!\n--></article><input type=\"hidden\" name=\"tx_token\" value=\"x\"></body>"
+  },
+  {
+    "pattern": "frame-related substrings in CSS utility classes",
+    "expected": false,
+    "html": "<div class=\"frame my-frame-type-text my-frame-layout-0\"></div>",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html"
+  },
+  {
+    "pattern": "frame token suffix impostors",
+    "expected": false,
+    "html": "<div class=\"frame frame-type-textmedia-preview frame-layout-0-sample\"></div>",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html"
+  },
+  {
+    "pattern": "legacy header token impostor in a generic wrapper",
+    "expected": false,
+    "html": "<div class=\"csc-default\"><div class=\"csc-header csc-header-navigation\"></div></div>",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html"
+  },
+  {
+    "pattern": "Fluid content with a public extension stylesheet",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"/typo3conf/ext/site_package/Resources/Public/Css/main.css?1700000000\"><div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div>"
+  },
+  {
+    "pattern": "Legacy content with a generated stylesheet",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"/typo3temp/stylesheet_1234.css\"><div id=\"c7\" class=\"csc-default\"><div class=\"csc-header csc-header-n1\"><h1>Title</h1></div></div>"
+  },
+  {
+    "pattern": "Fluid content with an Extbase POST form",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": true,
+    "html": "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><form method=\"post\"><input type=\"hidden\" name=\"tx_news_pi1[__referrer][@extension]\" value=\"News\"><button>Search</button></form>"
+  },
+  {
+    "pattern": "Fluid content with a processed image",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": true,
+    "html": "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><img src=\"/fileadmin/_processed_/a/b/csm_photo_0123456789.jpg\" alt=\"\">"
+  },
+  {
+    "pattern": "Copied Fluid content on an independent page",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": false,
+    "html": "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><footer>Independent site</footer>"
+  },
+  {
+    "pattern": "Copied temporary stylesheet on an independent page",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/css/copied.css\"><main>Independent site</main>"
+  },
+  {
+    "pattern": "Copied frame with an empty referrer field",
+    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
+    "expected": false,
+    "html": "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><form method=\"post\"><input type=\"hidden\" name=\"tx_news_pi1[__referrer][@extension]\" value=\"\"></form>"
+  }
+]

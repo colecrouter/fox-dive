@@ -10,5 +10,6 @@
   "status": "supported",
   "library": true,
   "website": "https://jquery.com",
-  "icon": "icon.svg"
+  "icon": "icon.svg",
+  "description": "JavaScript library for manipulating the DOM, handling events and making requests."
 }

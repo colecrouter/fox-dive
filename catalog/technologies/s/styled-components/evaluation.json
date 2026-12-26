@@ -1,0 +1,140 @@
+[
+  {
+    "pattern": "fixed case 1",
+    "source": "https://styled-components.com/",
+    "expected": true,
+    "html": "<style data-styled=\"active\" data-styled-version=\"6.1.0\"></style>"
+  },
+  {
+    "pattern": "fixed case 2",
+    "source": "https://styled-components.com/",
+    "expected": true,
+    "html": "<style data-styled=\"true\" data-styled-version=\"5.3.11\">.a{color:red}</style>"
+  },
+  {
+    "pattern": "fixed case 3",
+    "source": "https://styled-components.com/",
+    "expected": true,
+    "html": "<style data-custom=\"active\" data-styled-version=\"6.1.0\"></style>"
+  },
+  {
+    "pattern": "fixed case 4",
+    "source": "https://styled-components.com/",
+    "expected": false,
+    "html": "<div class=\"sc-aXZVg bcd\"></div>"
+  },
+  {
+    "pattern": "fixed case 5",
+    "source": "https://styled-components.com/",
+    "expected": false,
+    "html": "<style data-emotion=\"css x\">.css-x{color:red}</style>"
+  },
+  {
+    "pattern": "fixed case 6",
+    "source": "https://styled-components.com/",
+    "expected": false,
+    "html": "<style data-styled=\"active\"></style>"
+  },
+  {
+    "pattern": "client v6 button",
+    "source": "local observation",
+    "expected": true,
+    "html": "<style data-styled=\"active\" data-styled-version=\"6.7.0\"></style><button class=\"sc-bdnzsD jsedUq\">OK</button>"
+  },
+  {
+    "pattern": "v5 SSR custom attribute",
+    "source": "local observation",
+    "expected": true,
+    "html": "<style data-custom=\"true\" data-styled-version=\"5.3.11\"></style><button>OK</button>"
+  },
+  {
+    "pattern": "emotion output",
+    "source": "local observation",
+    "expected": false,
+    "html": "<style data-emotion=\"css\" data-s=\"\"></style><button class=\"css-hwfcu5\">OK</button>"
+  },
+  {
+    "pattern": "version on unrelated element",
+    "source": "local observation",
+    "expected": false,
+    "html": "<div data-styled-version=\"6.0\"></div>"
+  },
+  {
+    "pattern": "v5 unpkg UMD with no rendered style",
+    "source": "https://unpkg.com/styled-components@5.3.11/dist/styled-components.js",
+    "expected": true,
+    "html": "<script src=\"https://unpkg.com/styled-components@5.3.11/dist/styled-components.js\"></script>"
+  },
+  {
+    "pattern": "v5 jsDelivr UMD after loader removal",
+    "source": "https://cdn.jsdelivr.net/npm/styled-components@5.3.11/dist/styled-components.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/styled-components@5.3.11/dist/styled-components.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "v6 unpkg UMD with no rendered style",
+    "source": "https://unpkg.com/styled-components@6.7.0/dist/styled-components.js",
+    "expected": true,
+    "html": "<script src=\"https://unpkg.com/styled-components@6.7.0/dist/styled-components.js\"></script>"
+  },
+  {
+    "pattern": "v6 jsDelivr UMD after loader removal",
+    "source": "https://cdn.jsdelivr.net/npm/styled-components@6.7.0/dist/styled-components.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/styled-components@6.7.0/dist/styled-components.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "empty style version marker",
+    "source": "synthetic control",
+    "expected": false,
+    "html": "<style data-styled-version></style>"
+  },
+  {
+    "pattern": "generic style version marker value",
+    "source": "synthetic control",
+    "expected": false,
+    "html": "<style data-styled-version=\"latest\">.example{color:red}</style>"
+  },
+  {
+    "pattern": "sibling package name",
+    "source": "synthetic control",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/styled-components-lookalike@6.7.0/dist/styled-components.min.js\"></script>"
+  },
+  {
+    "pattern": "UMD URL in unrelated script query",
+    "source": "synthetic control",
+    "expected": false,
+    "html": "<script src=\"https://unpkg.com/example/dist/app.js?ref=https://unpkg.com/styled-components@6.7.0/dist/styled-components.js\"></script>"
+  },
+  {
+    "pattern": "versioned UMD source map path",
+    "source": "synthetic control",
+    "expected": false,
+    "html": "<script src=\"https://unpkg.com/styled-components@6.7.0/dist/styled-components.js.map\"></script>"
+  },
+  {
+    "pattern": "fetch UMD bytes without loading as script",
+    "source": "https://cdn.jsdelivr.net/npm/styled-components@6.7.0/dist/styled-components.min.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/styled-components@6.7.0/dist/styled-components.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

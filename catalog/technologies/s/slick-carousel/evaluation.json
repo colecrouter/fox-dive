@@ -1,0 +1,122 @@
+[
+  {
+    "pattern": "documented jsDelivr loader",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js\"></script>"
+  },
+  {
+    "pattern": "legacy 1.6.0 cdnjs loader",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.js\"></script>"
+  },
+  {
+    "pattern": "unpkg unminified distribution",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": true,
+    "html": "<script src=\"https://unpkg.com/slick-carousel@1.8.1/slick/slick.js\"></script>"
+  },
+  {
+    "pattern": "core jQuery without any slider plugin",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"></script>"
+  },
+  {
+    "pattern": "React Slick with its shared carousel structure",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"https://unpkg.com/react-slick@0.31.0/dist/react-slick.min.js\"></script><div class=\"slick-slider slick-initialized\"><div class=\"slick-list\"><div class=\"slick-track\"><div class=\"slick-slide\">Frame</div></div></div></div>"
+  },
+  {
+    "pattern": "theme CSS with a static class",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css\"><div class=\"slick-slide\">Frame</div>"
+  },
+  {
+    "pattern": "ordinary self-hosted slick filename",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"/assets/slick.min.js\"></script>"
+  },
+  {
+    "pattern": "lookalike package CDN host",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net.example/npm/slick-carousel@1.8.1/slick/slick.min.js\"></script>"
+  },
+  {
+    "pattern": "package path only in query",
+    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net/sample.js?next=/npm/slick-carousel@1.8.1/slick/slick.min.js\"></script>"
+  },
+  {
+    "pattern": "removed jsDelivr loader",
+    "source": "Synthetic Resource Timing at a tested pathname",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "same library URL fetched as data",
+    "source": "Synthetic Resource Timing at a tested pathname",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "legacy cdnjs loader after removal",
+    "expected": true,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "legacy cdnjs loader retrieved as data",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "cdnjs unrelated location with the same basename",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/another-slider/1.6.0/slick.min.js\"></script>"
+  },
+  {
+    "pattern": "npm Slick demo script",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/demo.js\"></script>"
+  },
+  {
+    "pattern": "npm loader in inert data script",
+    "expected": false,
+    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js\" type=\"application/json\"></script>"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "dataTablesModernHeader",
+    "selector": ".dt-container table.dataTable > thead > tr > :is(th,td)[data-dt-column] .dt-column-title",
+    "specificity": "distinctive",
+    "reason": "A DataTables container holds a table with generated column indexes and title elements."
+  },
+  {
+    "key": "dataTablesLegacyHeader",
+    "selector": ".dataTables_wrapper[id$=\"_wrapper\"] table.dataTable[id] > thead > tr > :is(th,td)[rowspan][colspan]",
+    "specificity": "distinctive",
+    "reason": "A legacy DataTables wrapper contains an identified table with normalized header cell spans."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "Cafe24",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Hosted commerce platform with Smart Design storefront themes.",
+  "website": "https://www.cafe24.com/",
+  "status": "supported"
+}

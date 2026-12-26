@@ -1,0 +1,94 @@
+{
+  "stamp": "7de77586c071d1530bdf77259619018568c661fea700a7d9f4e03818448b8583",
+  "packages": {
+    "name": "comparisons",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "name": "comparisons",
+        "dependencies": {
+          "zrender": "*"
+        }
+      },
+      "node_modules/tslib": {
+        "version": "2.3.0",
+        "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.3.0.tgz",
+        "integrity": "sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==",
+        "license": "0BSD"
+      },
+      "node_modules/zrender": {
+        "version": "6.1.0",
+        "resolved": "https://registry.npmjs.org/zrender/-/zrender-6.1.0.tgz",
+        "integrity": "sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==",
+        "license": "BSD-3-Clause",
+        "dependencies": {
+          "tslib": "2.3.0"
+        }
+      }
+    }
+  },
+  "builds": [
+    {
+      "entry": "zrender/lib/graphic/helper/roundSector.js",
+      "variant": "readable",
+      "keys": [
+        "1a977ad3053c262d4bb87ad9",
+        "2815232b54b5366060871db7",
+        "2e05a66f3eb22a2e48b58a13",
+        "66ddb000794e00e643d9ede6",
+        "6c5d60fd6b48ccfce390a4c5",
+        "7491b3a4ff000c74d4abcdcc",
+        "7a28c5571e7c413f257c7523",
+        "905a2c63e9d019e07daebaed",
+        "93e8619565ac122ca914f391",
+        "a21f6d390e02c8a53347998c",
+        "a5560cf7b0165079a68d1463",
+        "a5904332e00d430edc0b3726",
+        "a8774c176f38bafb935491c0",
+        "e62e0f8068f807e513347978",
+        "ed2c287772056f7a752694fb",
+        "efeb30c494296395d4b77d84"
+      ]
+    },
+    {
+      "entry": "zrender/lib/graphic/helper/roundSector.js",
+      "variant": "min",
+      "keys": [
+        "079ac2738bc4d55a254d043f",
+        "10050248d9414c3b5d726530",
+        "1742c6b36d74918ca9867196",
+        "1c745263eebf294bb3ef5dd4",
+        "1d5393f7473b2d485bc53cf9",
+        "707759763d5aa356627f9608",
+        "7a28c5571e7c413f257c7523",
+        "8ed5c014b6d35a3a1abdb8f5",
+        "9760b36dcc78f1b5c683ccec",
+        "a5b9bb26b8ca5e1faa7dc5b1",
+        "bd31931fb2e1256fa672b544",
+        "c1c12d0dd363764404441c48",
+        "e7f7db14b5f8b3a61ea2c7dc",
+        "fb6179b7820fe4d48d2931f6",
+        "ff384a9e521aae88d5df6104"
+      ]
+    },
+    {
+      "entry": "zrender/lib/graphic/helper/roundSector.js",
+      "variant": "swc",
+      "keys": [
+        "06c93a2f4a873bf90630e341",
+        "079ac2738bc4d55a254d043f",
+        "1e3164653d54cf8d0a0e4c75",
+        "37c472d9b295d03db34616f5",
+        "5fa8d7b444776a82b217f155",
+        "707759763d5aa356627f9608",
+        "8e7b1bf061f7f403b8fa4659",
+        "979ebe9fa517471576aa26de",
+        "b46a9223a13977840e2fe964",
+        "c766d30d3656f954600bd534",
+        "cb13033a770fa292fb410797",
+        "f99824bae28adc388411210b"
+      ]
+    }
+  ]
+}

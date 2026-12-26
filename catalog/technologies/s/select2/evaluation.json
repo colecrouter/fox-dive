@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "jsDelivr Select2 stable 4.2 stylesheet",
+    "source": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+    "expected": true,
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css\">"
+  },
+  {
+    "pattern": "unpkg Select2 4.1.0 release candidate script",
+    "source": "https://unpkg.com/select2@4.1.0-rc.0/dist/js/select2.full.min.js",
+    "expected": true,
+    "html": "<script src=\"https://unpkg.com/select2@4.1.0-rc.0/dist/js/select2.full.min.js\"></script>"
+  },
+  {
+    "pattern": "jsDelivr Select2 unrelated language file",
+    "source": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/i18n/fr.js",
+    "expected": false,
+    "html": "<script src=\"https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/i18n/fr.js\"></script>"
+  },
+  {
+    "pattern": "jsDelivr sibling package",
+    "source": "https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2.min.css",
+    "expected": false,
+    "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2.min.css\">"
+  },
+  {
+    "pattern": "passive stylesheet timing for Select2 CDN",
+    "source": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Select2 CDN stylesheet with image initiator control",
+    "source": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css",
+        "initiatorType": "img"
+      }
+    ]
+  }
+]

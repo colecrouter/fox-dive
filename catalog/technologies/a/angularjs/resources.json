@@ -1,0 +1,41 @@
+[
+  {
+    "key": "angularjsGoogleCore",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/angularjs/{version}/angular.min.js",
+    "initiator": "script",
+    "reason": "Minified AngularJS core script referenced or observed on Google Hosted Libraries.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "angularjsGoogleCoreUnminified",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/angularjs/{version}/angular.js",
+    "initiator": "script",
+    "reason": "AngularJS core script referenced or observed on Google Hosted Libraries.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "angularjsNpmCore",
+    "package": "angular",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "angular.js",
+      "angular.min.js"
+    ],
+    "reason": "AngularJS core script referenced or observed on a package CDN.",
+    "specificity": "distinctive"
+  }
+]

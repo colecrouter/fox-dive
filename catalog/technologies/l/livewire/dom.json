@@ -1,0 +1,26 @@
+[
+  {
+    "key": "livewireSnapshot",
+    "selector": "[wire\\:id][wire\\:snapshot]",
+    "specificity": "distinctive",
+    "reason": "A component root carries Livewire ID and snapshot attributes."
+  },
+  {
+    "key": "livewireInitialData",
+    "selector": "[wire\\:id][wire\\:initial-data]",
+    "specificity": "distinctive",
+    "reason": "A server-rendered component carries Livewire ID and initial data."
+  },
+  {
+    "key": "livewireScript",
+    "selector": "script:is([src$=\"/livewire.js\"], [src*=\"/livewire.js?\"], [src$=\"/livewire.min.js\"], [src*=\"/livewire.min.js?\"])[data-csrf]:is([data-update-uri], [data-uri])",
+    "specificity": "distinctive",
+    "reason": "A Livewire script tag declares its CSRF token and update endpoint."
+  },
+  {
+    "key": "livewireDefaultAsset",
+    "selector": "script:is([src=\"/livewire/livewire.js\"], [src^=\"/livewire/livewire.js?\"], [src=\"/livewire/livewire.min.js\"], [src^=\"/livewire/livewire.min.js?\"])",
+    "specificity": "distinctive",
+    "reason": "A script uses the default Livewire route and browser filename."
+  }
+]

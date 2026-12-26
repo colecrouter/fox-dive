@@ -18,7 +18,7 @@ Firefox users can try the [unsigned desktop preview](docs/firefox.md) from a loc
 
 ### Read your first scan
 
-- **Check a match.** Expand a technology to see the evidence. **Confirmed**, **Likely** and **Possible** describe the strength of the match. Even a confirmed library can be present in a bundle without running on the page.
+- **Check a match.** Expand a technology to see the evidence. **Confirmed**, **Likely** and **Possible** describe the strength of the match. A script URL can identify a library even if the request failed. A bundled library can be present without running.
 - **Find a missing library.** Open the feature that uses it, then choose **Rescan**. Check **Scan details** for skipped scripts.
 - **Look for server clues.** Save your work first. **Reload & scan** reloads the page to inspect selected document response headers. Ordinary scans skip this step.
 
@@ -117,7 +117,7 @@ Use `vp run format` to format workspace sources and tests. For focused detector 
 
 ## Research boundary
 
-The [research archive](docs/research/archive.md) preserves the experiments behind the catalogue. Ordinary builds and Node tests need no optional fixture installs. Use `vp run optional install rendered` for browser recipes or `vp run optional install fingerprints` for reference extraction and bundle evaluation. Replace `install` with `clean` to free the space afterwards. `vp run optional clean all` removes both sets of optional dependencies while preserving the root install, lockfiles and fixtures.
+The [research archive](docs/research/archive.md) preserves the experiments behind the catalogue. Ordinary builds and Node tests need no optional fixture installs. Use `vp run optional install rendered` for browser recipes, `vp run optional install fingerprints` for reference extraction and bundle evaluation, or `vp run optional install validation` for the [packaged extension replay](docs/research/catalog-validation.md). Replace `install` with `clean` to free the space afterwards. `vp run optional clean all` removes all optional dependencies while preserving the root install, lockfiles and fixtures.
 
 Validation repacks human-readable reference data and verifies it against the [reviewed SHA-256 checksums](tools/fingerprints/review.json). Promote fingerprint changes explicitly with their input inventory and regression evidence. The inventory records direct reference inputs and does not replace a third-party license audit before publishing.
 

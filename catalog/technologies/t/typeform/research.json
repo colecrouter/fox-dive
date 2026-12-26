@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Corroborated live or widget markup and direct iframe declarations on form.typeform.com qualify. A lone attribute may be a template. Organization subdomains and custom form routes remain untested."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact modern and legacy paths on embed.typeform.com qualify through a script declaration. Custom domains and package-only embeds may bypass this check."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium observed both SDK paths after removing scripts fulfilled with inert local responses. The legacy observation supplements existing simulated timing."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stylesheet capture or trusted local application was supplied; embed styles can be cross-origin and conditional."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "No trusted local app was available to compare Typeform embed initialization with an unrelated iframe control."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No @typeform/embed package bundle or independently labeled bundle fixtures were supplied; package distribution may cover dynamic imports."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No document navigation response capture was supplied; server timing may vary by deployment and does not replace the SDK signal."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No document response capture was supplied; header evidence may be absent or shared by a hosting layer."
+  }
+}

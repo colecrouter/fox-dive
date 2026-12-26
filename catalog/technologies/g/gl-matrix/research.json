@@ -1,0 +1,34 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Compared two releases and small exports with zrender, PixiJS, d3-geo and other renderers. Matrix arithmetic alone can be identical. See notes.md for intentional misses."
+  },
+  "dom": {
+    "status": "not applicable",
+    "reason": "Vector operations need no document or mount marker. A chart can render with unrelated math code."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The library has no required presentation or stylesheet."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The script distribution exposes glMatrix before the first operation. Bundled vec2.add and zrender's add both left no global change. A global check could miss module imports."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "A pinned distribution URL could identify a standalone script. The bundled applications use anonymous paths."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed standalone loader may leave its URL in Resource Timing. Embedded helpers share the application's request."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client-side vector math requires no navigation timing metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No document response header is required by the library."
+  }
+}

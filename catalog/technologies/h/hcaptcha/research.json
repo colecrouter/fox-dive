@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The checkbox and invisible submit button match the documented class and sitekey pair. A generic sitekey also occurs on alternatives."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The documented js.hcaptcha.com loader and the publisher's Vue 2 wrapper apex URL share an exact /1/api.js check."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium recorded both loader URLs after an inert locally fulfilled script was removed. This exercises collection without SDK initialization."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stylesheet capture or trusted local application was supplied; widget CSS can be cross-origin and conditional."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "No trusted local app was available to compare hcaptcha initialization with a no-widget control."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No package bundle or independently labeled bundle fixtures were supplied; static code ownership could cover programmatic use."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No document navigation response capture was supplied; server timing may vary by deployment and does not replace the SDK signal."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No document response capture was supplied; header evidence may be absent or shared by a hosting layer."
+  }
+}

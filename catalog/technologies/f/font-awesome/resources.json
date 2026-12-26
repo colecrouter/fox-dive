@@ -7,5 +7,70 @@
     "tag": "script",
     "reason": "Font Awesome Kit script.",
     "specificity": "identifying"
+  },
+  {
+    "key": "fontawesomeFreeDistribution",
+    "package": "@fortawesome/fontawesome-free",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet",
+      "script"
+    ],
+    "files": [
+      "css/all.css",
+      "css/all.min.css",
+      "css/brands.css",
+      "css/brands.min.css",
+      "css/fontawesome.css",
+      "css/fontawesome.min.css",
+      "css/regular.css",
+      "css/regular.min.css",
+      "css/solid.css",
+      "css/solid.min.css",
+      "css/svg.css",
+      "css/svg.min.css",
+      "css/svg-with-js.css",
+      "css/svg-with-js.min.css",
+      "css/v4-font-face.css",
+      "css/v4-font-face.min.css",
+      "css/v4-shims.css",
+      "css/v4-shims.min.css",
+      "css/v5-font-face.css",
+      "css/v5-font-face.min.css",
+      "js/all.js",
+      "js/all.min.js",
+      "js/brands.js",
+      "js/brands.min.js",
+      "js/fontawesome.js",
+      "js/fontawesome.min.js",
+      "js/regular.js",
+      "js/regular.min.js",
+      "js/solid.js",
+      "js/solid.min.js",
+      "js/v4-shims.js",
+      "js/v4-shims.min.js"
+    ],
+    "reason": "Font Awesome Free distribution asset referenced or observed on a package CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "fontawesomeLegacyDistribution",
+    "package": "font-awesome",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "css/font-awesome.css",
+      "css/font-awesome.min.css"
+    ],
+    "reason": "Legacy Font Awesome stylesheet referenced or observed on a package CDN.",
+    "specificity": "distinctive"
   }
 ]

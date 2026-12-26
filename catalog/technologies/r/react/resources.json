@@ -15,5 +15,38 @@
     ],
     "reason": "Recognized react browser distribution script.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "reactCdnjsProduction",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/react/{version}/umd/react.production.min.js",
+    "initiator": "script",
+    "reason": "React production browser script referenced or observed on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "reactCdnjsDevelopment",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/react/{version}/umd/react.development.js",
+    "initiator": "script",
+    "reason": "React development browser script referenced or observed on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "reactCdnjsDevelopmentMinified",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/react/{version}/umd/react.development.min.js",
+    "initiator": "script",
+    "reason": "Minified React development browser script referenced or observed on cdnjs.",
+    "specificity": "distinctive"
   }
 ]

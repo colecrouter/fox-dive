@@ -34,5 +34,77 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "removed MathJax 2.7.9 cdnjs loader",
+    "source": "Resource Timing replay from isolated Chromium with pinned cdnjs bytes",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "MathJax 2.7.9 cdnjs loader fetched without execution",
+    "source": "Resource Timing replay from isolated Chromium with pinned cdnjs bytes",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "removed MathJax 2.6.1 cdnjs TeX/AMS HTML configuration",
+    "source": "Offline Chromium Resource Timing replay",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.6.1/config/TeX-AMS_HTML.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed MathJax 2.7.9 cdnjs TeX/AMS SVG configuration",
+    "source": "Offline Chromium Resource Timing replay",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-AMS_SVG.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "MathJax TeX/AMS config fetched as data",
+    "source": "Synthetic Resource Timing variation",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/config/TeX-AMS_HTML.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "MathJax lookalike config at wrong path",
+    "source": "Synthetic Resource Timing variation",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/other/TeX-AMS_HTML.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

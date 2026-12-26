@@ -1,6 +1,6 @@
 [
   {
-    "selector": "meta[name=\"generator\" i][content=\"Drupal\" i],meta[name=\"generator\" i][content^=\"Drupal \" i]",
+    "selector": "head > meta[name=\"generator\" i][content=\"Drupal\" i],head > meta[name=\"generator\" i][content^=\"Drupal \" i]",
     "reason": "The generator meta tag names Drupal.",
     "key": "svcDrupal0",
     "specificity": "identifying"
@@ -8,7 +8,7 @@
   {
     "key": "drupalSettings",
     "reason": "Drupal settings JSON declaration.",
-    "selector": "script[type=\"application/json\"][data-drupal-selector=\"drupal-settings-json\"]",
+    "selector": "script[type=\"application/json\"][data-drupal-selector=\"drupal-settings-json\"]:not(:empty)",
     "specificity": "distinctive"
   }
 ]

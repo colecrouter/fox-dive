@@ -1,0 +1,91 @@
+[
+  {
+    "key": "dataTablesOfficialCore",
+    "hosts": [
+      "cdn.datatables.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/{version}/js/dataTables.js",
+    "specificity": "distinctive",
+    "reason": "DataTables core script referenced or observed on the official CDN."
+  },
+  {
+    "key": "dataTablesOfficialCoreMinified",
+    "hosts": [
+      "cdn.datatables.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/{version}/js/dataTables.min.js",
+    "specificity": "distinctive",
+    "reason": "DataTables core script referenced or observed on the official CDN."
+  },
+  {
+    "key": "dataTablesOfficialLegacy",
+    "hosts": [
+      "cdn.datatables.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/{version}/js/jquery.dataTables.js",
+    "specificity": "distinctive",
+    "reason": "DataTables core script referenced or observed on the official CDN."
+  },
+  {
+    "key": "dataTablesOfficialLegacyMinified",
+    "hosts": [
+      "cdn.datatables.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/{version}/js/jquery.dataTables.min.js",
+    "specificity": "distinctive",
+    "reason": "DataTables core script referenced or observed on the official CDN."
+  },
+  {
+    "key": "dataTablesOfficialDefaultBundle",
+    "hosts": [
+      "cdn.datatables.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v/dt/dt-{version}/datatables.min.js",
+    "specificity": "distinctive",
+    "reason": "Official DataTables CDN bundle path includes the core table library."
+  },
+  {
+    "key": "dataTablesOfficialBootstrapBundle",
+    "hosts": [
+      "cdn.datatables.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v/bs5/dt-{version}/datatables.min.js",
+    "specificity": "distinctive",
+    "reason": "Official DataTables CDN bundle path includes the core table library."
+  },
+  {
+    "key": "dataTablesNpmDistribution",
+    "package": "datatables.net",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "js/dataTables.js",
+      "js/dataTables.min.js",
+      "js/dataTables.mjs",
+      "js/dataTables.min.mjs",
+      "js/jquery.dataTables.js",
+      "js/jquery.dataTables.min.js",
+      "js/jquery.dataTables.mjs",
+      "js/jquery.dataTables.min.mjs"
+    ],
+    "specificity": "distinctive",
+    "reason": "DataTables core browser distribution referenced or observed on a package CDN."
+  }
+]

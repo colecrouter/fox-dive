@@ -1,0 +1,42 @@
+[
+  {
+    "key": "typo3Generator",
+    "selector": "head > meta[name=\"generator\" i][content=\"TYPO3 CMS\"], head > meta[name=\"generator\" i][content^=\"TYPO3 4.\"][content$=\" CMS\"], head > meta[name=\"generator\" i][content^=\"TYPO3 6.\"][content$=\" CMS\"]",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names TYPO3 CMS."
+  },
+  {
+    "key": "typo3Comment",
+    "probe": {
+      "comment": {
+        "start": "This website is powered by TYPO3 - "
+      }
+    },
+    "specificity": "identifying",
+    "reason": "The TYPO3 core head comment names the system."
+  },
+  {
+    "key": "typo3Frame",
+    "selector": ".frame:is(.frame-type-text, .frame-type-textmedia, .frame-type-textpic, .frame-type-header, .frame-type-image, .frame-type-bullets, .frame-type-table):is(.frame-layout-0, .frame-layout-1, .frame-layout-2, .frame-layout-3)",
+    "specificity": "supporting",
+    "reason": "A content element uses the Fluid Styled Content frame classes."
+  },
+  {
+    "key": "typo3LegacyHeader",
+    "selector": ".csc-default .csc-header:is(.csc-header-n1, .csc-header-n2, .csc-header-n3, .csc-header-n4, .csc-header-n5, .csc-header-n6, .csc-header-n7, .csc-header-n8, .csc-header-n9, .csc-header-n10)",
+    "specificity": "supporting",
+    "reason": "A content element uses numbered CSS Styled Content header classes."
+  },
+  {
+    "key": "typo3Referrer",
+    "selector": "form[method=\"post\" i] input[type=\"hidden\"][name^=\"tx_\"][name$=\"[__referrer][@extension]\"][value]:not([value=\"\"])",
+    "specificity": "supporting",
+    "reason": "A form carries an Extbase plugin referrer field."
+  },
+  {
+    "key": "typo3ProcessedImage",
+    "selector": "img[src^=\"/fileadmin/_processed_/\"], img[src^=\"fileadmin/_processed_/\"]",
+    "specificity": "supporting",
+    "reason": "A local image uses the TYPO3 processed file folder."
+  }
+]

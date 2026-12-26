@@ -1,0 +1,24 @@
+[
+  {
+    "key": "select2CdnPackage",
+    "package": "select2",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/js/select2.min.js",
+      "dist/js/select2.js",
+      "dist/js/select2.full.min.js",
+      "dist/js/select2.full.js",
+      "dist/css/select2.min.css",
+      "dist/css/select2.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "An exact Select2 npm distribution script or stylesheet is referenced or observed on jsDelivr or unpkg."
+  }
+]

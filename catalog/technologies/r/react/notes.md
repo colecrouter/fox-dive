@@ -9,3 +9,13 @@ One iteration. On fixed inputs, no prior positives and 0/1 controls matched. On 
 ## Popup icon
 
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/react.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.
+
+## Legacy cdnjs browser delivery, 2026-12-26 06:55:41 UTC
+
+Started from `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f`. The frozen set had 4/4 positives and 0/7 false positives, including the React and Vue mount recipes. Seven added markup and simulated timing positives initially missed because those cdnjs paths were absent. One rule iteration reached 7/7 added positives with 0/9 added false positives and retained all fixed outcomes.
+
+[React's legacy CDN guide](https://legacy.reactjs.org/docs/cdn-links.html) distinguishes browser UMD production and development files from the separate renderer. [cdnjs 16.14.0](https://cdnjs.com/libraries/react/16.14.0) and [cdnjs 18.3.1](https://cdnjs.com/libraries/react/18.3.1) publish those browser builds. Offline Chromium replay served the 16.14.0 and 18.3.1 production files and the 18.3.1 development file in original and CDN-minified form under their release URLs. Without ReactDOM or a mount, the library exposed its version and `createElement` and activated the relevant CDN key through the declaration and independently through `script` timing after removal. The previous rules missed all four. The real Preact 10.26.4 UMD control stayed clear.
+
+Require the exact UMD filename and host. The CJS namesake, ReactDOM, React Router, preloads, an unrelated host, and a fetch of the exact path are controls. The CDN paths say nothing about whether a component mounted. A bare global or React-like method alone is too weak where compatibility shims can exist. Different hosts, newer package delivery, renamed files and evicted timing entries remain outside these new checks. The existing mounted and bundled checks cover separate mechanisms.
+
+Focused fixtures passed (7 positive, 10 control). Secondary findings were expected CDN ownership and Vue on the Vue mount.

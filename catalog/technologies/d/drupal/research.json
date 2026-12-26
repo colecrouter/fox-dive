@@ -1,6 +1,34 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The new pattern is covered. Stripping or copying the marker can still cause misses or false attribution."
+    "reason": "Generator and modern settings JSON remain covered. A legacy script name and comment-only text are insufficient."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The exact modern core script suffix also matches standalone copies. The legacy basename is insufficient and stock Backdrop uses a different path."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Offline replay records the same script initiator for Drupal core on CMS-shaped and asset-only pages. The legacy rule uses its own live asset inventory because aggregation can hide the core request."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Drupal 7 behavior API plus the declared legacy core entry in its live inventory. Backdrop compatibility exposes the API but records a different core path."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No structural bundle fingerprints were investigated."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Stylesheet fingerprints were outside the tested renderer and loader evidence."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No CMS server response capture was used."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No characteristic navigation metrics were investigated."
   }
 }

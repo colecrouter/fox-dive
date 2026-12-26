@@ -1,0 +1,36 @@
+{
+  "positive": [
+    "<script src=\"//js.hsforms.net/forms/embed/v2.js\"></script>",
+    "<script src=\"//js.hs-scripts.com/1234567.js\" id=\"hs-script-loader\" async defer></script>",
+    "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1234567\"></div><script src=\"https://js-eu1.hsforms.net/forms/embed/developer/1234567.js\"></script>",
+    "<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1234567\"></div>",
+    "<meta name=\"generator\" content=\"HubSpot\">",
+    "<form class=\"hs-form hs-form-private\" id=\"hsForm_a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1234567\"></form>",
+    "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1234567\"></div>",
+    "<script src=\"https://js-na3.hs-scripts.com/1234567.js?integration=WordPress\"></script>",
+    "<script src=\"//js.hscta.net/cta/current.js\"></script>",
+    "<script defer src=\"https://js.hscta.net/cta/current.js?cache=1\"></script>"
+  ],
+  "negative": [
+    "<img src=\"https://f.hubspotusercontent00.net/hubfs/1/logo.png\"><a href=\"https://share.hsforms.com/abc\">Form</a>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js\"></script><script src=\"https://cdn.jsdelivr.net/npm/offline-js@0.7.19/offline.min.js\"></script>",
+    "<script src=\"https://js.hsforms.net.example.org/forms/v2.js\"></script><script src=\"https://cdn.example.org/js.hsforms.net/forms/embed/v2.js\"></script><script src=\"https://example.org/forms/v2.js?host=js.hsforms.net\"></script>",
+    "<script src=\"https://js.hsforms.net/forms/other.js\"></script><script src=\"https://js.hs-scripts.com/custom.js\"></script><script src=\"https://js.hs-scripts.com/assets/1234567.js\"></script><script src=\"https://js.hsforms.net/forms/embed/v2.js.map\"></script>",
+    "<div class=\"hs-form-frame\"></div><div class=\"hs-form-frame\" data-form-id=\"x\"></div><form class=\"hs-form\"></form><form id=\"hsForm_x\"></form>",
+    "<div class=\"lead-frame\" data-region=\"na1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1\"></div>",
+    "<meta name=\"generator\" content=\"HubSpot Importer\"><pre>hbspt.forms.create({portalId, formId})</pre><p>js.hsforms.net</p>",
+    "<script>/* hbspt.forms.create({portalId: \"123456\", formId: \"example\"}); */ window.previewReady = true;</script>",
+    "<script>window.example = \"hbspt.forms.create({portalId, formId})\";</script>",
+    "<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"\" data-portal-id=\"\"></div>",
+    "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"{{form}}\" data-portal-id=\" \"></div>",
+    "<form class=\"hs-form\" id=\"hsForm_copied\"><input name=\"email\"></form>",
+    "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>",
+    "<script src=\"https://js-eu1.hsforms.net/forms/embed/developer/1234567.js.map\"></script>",
+    "<!doctype html><head><title>Importer</title></head><body><div><meta name=\"generator\" content=\"HubSpot\"></div></body>",
+    "<script src=\"https://js.hscta.net.example.org/cta/current.js\"></script>",
+    "<script src=\"https://js.hscta.net/cta/current.js.map\"></script>",
+    "<script src=\"https://js.hsforms.net/forms/embed/{hubId}.js\"></script><script src=\"https://js.hsforms.net/forms/embed/developer/{hubId}.js\"></script><script src=\"https://js.hs-scripts.com/{hubId}.js\"></script>",
+    "<div class=\"hs-cta-embed\" data-hubspot-wrapper-cta-id=\"123\"><a href=\"https://js.hscta.net/cta/current.js\">CTA</a></div>",
+    "<script src=\"https://js.hscta.net/assets/other.js?next=/cta/current.js\"></script>"
+  ]
+}

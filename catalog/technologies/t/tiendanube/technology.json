@@ -1,0 +1,12 @@
+{
+  "name": "Tiendanube / Nuvemshop",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Hosted e-commerce storefront platform called Nuvemshop in Brazil.",
+  "website": "https://www.tiendanube.com/",
+  "status": "supported"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "hubspotFrame",
+    "specificity": "distinctive",
+    "reason": "HubSpot form embed markup with a known region and both identifiers.",
+    "selector": ":is(div.hs-form-frame,div.hs-form-html):is([data-region=na1],[data-region=eu1],[data-region=na2],[data-region=na3],[data-region=ap1])[data-form-id][data-portal-id]:not([data-form-id=\"\"],[data-form-id*=\"{\"],[data-portal-id=\"\"],[data-portal-id*=\" \"])"
+  },
+  {
+    "key": "hubspotForm",
+    "specificity": "distinctive",
+    "reason": "HubSpot legacy form markup with portal and form identifiers.",
+    "selector": "form.hs-form[id^=\"hsForm_\"]:not([id=\"hsForm_\"])[data-form-id][data-portal-id]:not([data-form-id=\"\"],[data-form-id*=\" \"],[data-form-id*=\"{\"],[data-portal-id=\"\"],[data-portal-id*=\" \"],[data-portal-id*=\"{\"])"
+  },
+  {
+    "key": "hubspotGenerator",
+    "specificity": "distinctive",
+    "reason": "The generator meta tag names HubSpot.",
+    "selector": "head > meta[name=\"generator\" i][content=\"HubSpot\"]"
+  }
+]

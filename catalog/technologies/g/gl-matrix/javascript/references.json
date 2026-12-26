@@ -3,5 +3,11 @@
   "exports": [
     "mat4"
   ],
-  "sourceVariants": "exact"
+  "sourceVariants": "exact",
+  "comparisons": [
+    "zrender/lib/core/vector.js",
+    "zrender/lib/core/matrix.js",
+    "pixi.js",
+    "d3-geo"
+  ]
 }

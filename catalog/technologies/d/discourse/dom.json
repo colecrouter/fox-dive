@@ -1,0 +1,38 @@
+[
+  {
+    "key": "discourseForumGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"Discourse \"][content*=\" - https://github.com/discourse/discourse version \"]",
+    "specificity": "distinctive",
+    "reason": "The generator metadata names the Discourse project and build."
+  },
+  {
+    "key": "discourseForumPreload",
+    "selector": "body discourse-assets > discourse-assets-json > div#data-preloaded[data-preloaded]:not([data-preloaded=\"\"])",
+    "specificity": "distinctive",
+    "reason": "The Discourse asset container holds preloaded forum data."
+  },
+  {
+    "key": "discourseForumCrawler",
+    "selector": "body.crawler div#main-outlet.wrap[role=\"main\"] div.topic-body.crawler-post[id^=\"post_\"]",
+    "specificity": "distinctive",
+    "reason": "The crawler layout contains a Discourse topic post."
+  },
+  {
+    "key": "discourseForumEmbeddedDocument",
+    "selector": "head > meta#data-embedded[data-referer]:not([data-referer=\"\"]) ~ script[data-discourse-entrypoint=\"embed-application\"][src]",
+    "specificity": "distinctive",
+    "reason": "The embedded document declares Discourse's dedicated embed application beside its referer metadata."
+  },
+  {
+    "key": "discourseLegacyPreload",
+    "selector": "div#data-preloaded[data-preloaded]:not([data-preloaded=\"\"])",
+    "specificity": "supporting",
+    "reason": "The page contains preloaded application data."
+  },
+  {
+    "key": "discourseLegacyStartup",
+    "selector": "link[rel~=\"preload\"][as=\"script\"][href^=\"/assets/start-discourse-\"][href$=\".js\"]",
+    "specificity": "supporting",
+    "reason": "The page preloads the Discourse startup asset."
+  }
+]

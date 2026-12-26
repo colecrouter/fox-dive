@@ -1,0 +1,151 @@
+[
+  {
+    "key": "posthogCloudLoader",
+    "hosts": [
+      "us-assets.i.posthog.com",
+      "eu-assets.i.posthog.com"
+    ],
+    "tag": "script",
+    "path": "/static/array.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "PostHog browser loader on the regional asset CDN."
+  },
+  {
+    "key": "posthogMajorLoader",
+    "specificity": "distinctive",
+    "reason": "Versioned PostHog browser loader on the regional asset CDN.",
+    "hosts": [
+      "us-assets.i.posthog.com",
+      "eu-assets.i.posthog.com"
+    ],
+    "tag": "script",
+    "path": "/static/{digits}/array.js",
+    "initiator": "script"
+  },
+  {
+    "key": "posthogPinnedLoader",
+    "specificity": "distinctive",
+    "reason": "Versioned PostHog browser loader on the regional asset CDN.",
+    "hosts": [
+      "us-assets.i.posthog.com",
+      "eu-assets.i.posthog.com"
+    ],
+    "tag": "script",
+    "path": "/static/{version}/array.js",
+    "initiator": "script"
+  },
+  {
+    "key": "posthogPackageBrowser",
+    "specificity": "distinctive",
+    "reason": "PostHog browser SDK asset on an npm CDN.",
+    "package": "posthog-js",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/array.js",
+      "dist/array.no-external.js",
+      "dist/array.full.js",
+      "dist/array.full.no-external.js",
+      "dist/array.full.es5.js"
+    ]
+  },
+  {
+    "key": "posthogCapture",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional PostHog event capture endpoint.",
+    "hosts": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com"
+    ],
+    "tag": "request",
+    "path": "/e/",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ]
+  },
+  {
+    "key": "posthogVersionedCapture",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional PostHog event capture endpoint.",
+    "hosts": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com"
+    ],
+    "tag": "request",
+    "path": "/i/v0/e/",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ]
+  },
+  {
+    "key": "posthogVersionedCaptureNoSlash",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional PostHog event capture endpoint.",
+    "hosts": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com"
+    ],
+    "tag": "request",
+    "path": "/i/v0/e",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ]
+  },
+  {
+    "key": "posthogBrowserFlags",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional PostHog feature flags endpoint.",
+    "hosts": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com"
+    ],
+    "tag": "request",
+    "path": "/flags/",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ]
+  },
+  {
+    "key": "posthogBrowserFlagsNoSlash",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a regional PostHog feature flags endpoint.",
+    "hosts": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com"
+    ],
+    "tag": "request",
+    "path": "/flags",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ]
+  },
+  {
+    "key": "posthogLegacyDecide",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted a legacy regional PostHog configuration endpoint.",
+    "hosts": [
+      "us.i.posthog.com",
+      "eu.i.posthog.com"
+    ],
+    "tag": "request",
+    "path": "/decide/",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ]
+  }
+]

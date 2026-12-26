@@ -133,6 +133,30 @@ test("shared functions require the reviewed set and collapse individual variants
 	policy.finish();
 	assert.throws(() => selection({ shared: [a.name, "foo/other.js#b"] }, "foo"));
 });
+test("each shared implementation requires its own complete, disjoint source set", () => {
+	const [a, b, c, d, e] = ["a", "b", "c", "d", "e"].map((name) => ({
+		name: "foo/file.js#" + name,
+	}));
+	const first = [a.name, b.name];
+	const second = [c.name, d.name, e.name];
+	const policy = selection({ shared: [first, second] }, "foo");
+	for (const rows of [
+		[c, d],
+		[a, d],
+		[a, b, c],
+		[a, b, c, d, e],
+	])
+		assert.equal(policy.resolve(rows).reason, "ambiguous source");
+	assert.deepEqual(policy.resolve([b, a]), { fn: a.name });
+	assert.deepEqual(policy.resolve([e]), { fn: c.name });
+	assert.throws(() => policy.finish(), /unused attribution/);
+	assert.deepEqual(policy.resolve([d, c, e]), { fn: c.name });
+	assert.deepEqual(policy.resolve([b]), { fn: a.name });
+	policy.finish();
+	assert.throws(() => selection({ shared: [first, [b.name, c.name]] }, "foo"), /Overlapping/);
+	assert.throws(() => selection({ shared: [first, [c.name]] }, "foo"));
+	assert.throws(() => selection({ shared: [first, [c.name, "foo/other.js#d"]] }, "foo"));
+});
 test("CommonJS boundary requires a verified export for this exact source", () => {
 	const fn = "foo/index.js#equal";
 	const policy = selection({ commonjs: fn }, "foo");

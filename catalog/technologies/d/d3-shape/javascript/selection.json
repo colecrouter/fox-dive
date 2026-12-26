@@ -1,7 +1,14 @@
 {
   "shared": [
-    "d3-shape/dist/d3-shape.mjs#line.context",
-    "d3-shape/dist/d3-shape.mjs#area.context",
-    "d3-shape/dist/d3-shape.mjs#link.context"
+    [
+      "d3-shape/dist/d3-shape.mjs#line.context",
+      "d3-shape/dist/d3-shape.mjs#area.context",
+      "d3-shape/dist/d3-shape.mjs#link.context"
+    ],
+    [
+      "d3-shape/dist/d3-shape.mjs#arc.padRadius",
+      "d3-shape/dist/d3-shape.mjs#area.x1",
+      "d3-shape/dist/d3-shape.mjs#area.y1"
+    ]
   ]
 }

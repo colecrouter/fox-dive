@@ -267,6 +267,11 @@
 								<li>{reason}</li>
 							{/each}
 						</ul>
+						{#if row.finding.signals.some(({ channels }) => channels.includes("resources") || channels.includes("timing"))}
+							<p class="description">
+								A reference or request can match even if the file failed to load.
+							</p>
+						{/if}
 					</div>
 				{/if}
 				{#each row.finding.files as index (index)}

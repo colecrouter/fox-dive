@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The client sheet has a key and data-s. Server style tags carry IDs. Legacy custom keys and styles with stripped attributes can escape detection."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Global rules can contain only ordinary body declarations. Hash-like css- classes also occur on plain React elements."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "A versioned UMD script URL identifies a distribution. Loading it alone cannot establish style output. Bundled applications can use arbitrary paths."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A simulated jsDelivr script request leaves no evidence of style insertion. A removed script could have loaded without producing styles."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "No global changes appeared after mounting styled, Global, Material UI or plain React, or after creating an unused cache. Unbundled builds may expose globals."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Package fingerprints could find bundled code when sheet markers disappear, but a cache can be included without emitting any styles."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The host application controls navigation metrics independently of style rendering."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The style library emits markup and CSS. Document headers depend on the server."
+  }
+}

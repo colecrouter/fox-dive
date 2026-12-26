@@ -1,0 +1,11 @@
+[
+  {
+    "key": "elementorFrontendAsset",
+    "scriptSuffixes": [
+      "/wp-content/plugins/elementor/assets/js/frontend.js",
+      "/wp-content/plugins/elementor/assets/js/frontend.min.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script declaration or request uses the Elementor frontend asset path."
+  }
+]

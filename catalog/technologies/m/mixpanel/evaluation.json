@@ -46,5 +46,269 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "US browser SDK event from local bundle",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://api-js.mixpanel.com/track/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "EU browser SDK event from local bundle",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://api-eu.mixpanel.com/track/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "India browser SDK event from local bundle",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://api-in.mixpanel.com/track/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "India browser SDK event via sendBeacon",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://api-in.mixpanel.com/track/",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "pattern": "Browser profile call separated from identify event",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://api-js.mixpanel.com/engage/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Wrong image initiator on browser event URL",
+    "expected": false,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://api-js.mixpanel.com/track/",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Browser track route on a first-party proxy",
+    "expected": false,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
+    "requests": [
+      {
+        "name": "https://metrics.fixture.invalid/relay/track/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Browser track route on a lookalike host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://api-js.mixpanel.com.example/track/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Track route text in a query",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://api-in.mixpanel.com/other?url=/track/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Regional reporting endpoint",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://api-eu.mixpanel.com/api/query/events",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Browser script element points at the collection URL",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://api-js.mixpanel.com/track/",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Server SDK default host and import route",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://api.mixpanel.com/import",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "A suffix after the exact collection path",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://api-in.mixpanel.com/track/export",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "PostHog SDK on its own browser collection URL",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic boundary case",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/e/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Direct EU Track Events API via fetch",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api-eu.mixpanel.com/track?verbose=1",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Direct India Track Events API via fetch",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api-in.mixpanel.com/track",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Direct US Track Events API via fetch",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api.mixpanel.com/track",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Browser SDK event route with slash via fetch",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api-js.mixpanel.com/track/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Regional import API via fetch",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api-eu.mixpanel.com/import",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Nested event path via fetch",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api-in.mixpanel.com/track/download",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Image on the exact direct API path",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api-eu.mixpanel.com/track",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Documentation on the direct API host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api.mixpanel.com/reference/track",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]

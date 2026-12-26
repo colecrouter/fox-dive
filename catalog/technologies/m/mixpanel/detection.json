@@ -1,0 +1,13 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "mixpanelRuntimeLoaded",
+        "mixpanelRuntimeJsonpCallback",
+        "mixpanelRuntimePersistence",
+        "mixpanelRuntimePeople"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

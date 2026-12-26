@@ -1,0 +1,16 @@
+{
+  "name": "Video.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "JavaScript media player with accessible controls for HTML video.",
+  "website": "https://videojs.org/",
+  "package": "video.js",
+  "library": true,
+  "icon": "icon.svg",
+  "status": "supported"
+}

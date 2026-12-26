@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Community 37, Community 32 and the AG Grid React wrapper expose generated layout in the main document. Theme classes, partial markup and generic ARIA grids were rejected. Mounted grids inside shadow roots or frames may be outside acquisition."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Community 32 ships standalone styles and 37 can inject theme styles. The theme may be loaded without a grid, and some cross-origin stylesheets are unreadable. No CSS match."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The vendor documents the Community and Enterprise browser bundles on jsDelivr. Exact package and bundle filenames also work on unpkg. Standalone themes, split modules and local application bundles are outside the resource rule."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium recorded a script initiator after the locally fulfilled Community noStyle bundle tag was removed and an img initiator when the same URL was requested as an image. Replay also covers wrong hosts and package names."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The 37 Community ESM and React mounts add agStyleInjectionVersions, also present when evaluating the package without a grid. The 32 ESM mount had no matching global change. The browser build exposes agGrid on script execution before mounting."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "The native and React imports were bundled for trusted browser execution only. Static recognition could cover self-hosted code when markup has disappeared or cannot be acquired."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The client grid does not define a navigation Server-Timing contract."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The client grid does not define a document response header contract."
+  }
+}

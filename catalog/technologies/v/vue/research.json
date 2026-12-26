@@ -5,6 +5,10 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+    "reason": "Chromium replays executed local package bytes under exact CDN URLs. Classic loaders were removed and module imports had no external script element. Script timing survived, whereas fetch and text-only controls provided no Vue signal. Timing can be cleared or evicted."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact Vue 2 UMD and browser ESM files and Vue 3 browser ESM and global files identify the dist asset. Related packages and bundler files are excluded. Transformed imports, bare package paths and private filenames can escape resource detection."
   }
 }

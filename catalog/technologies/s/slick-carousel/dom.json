@@ -1,0 +1,8 @@
+[
+  {
+    "key": "slickCarouselMarkup",
+    "selector": ".slick-initialized.slick-slider > .slick-list > .slick-track > .slick-slide",
+    "specificity": "supporting",
+    "reason": "Slick-style initialized slider with a list, track, and slide."
+  }
+]

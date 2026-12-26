@@ -1,0 +1,21 @@
+{
+  "positive": [
+    "<script src=\"/wp-content/plugins/wpforms-lite/assets/js/frontend/wpforms.min.js?ver=2.0.6\"></script>",
+    "<script src=\"https://cdn.example.invalid/mirror/wp-content/plugins/wpforms-lite/assets/js/wpforms.js\"></script>",
+    "<div class=\"wpforms-container-full\" id=\"wpforms-1\"><form class=\"wpforms-form wpforms-validate\" id=\"wpforms-form-1\" data-formid=\"1\" method=\"post\"><input type=\"hidden\" name=\"wpforms[id]\" value=\"1\"></form></div>",
+    "<div class=\"wpforms-container wpforms-container-full\" id=\"wpforms-12\"><form class=\"wpforms-validate wpforms-form\" id=\"wpforms-form-12\" method=\"post\" data-formid=\"12\"><div class=\"wpforms-field-container\"><div class=\"wpforms-field wpforms-field-email\" id=\"wpforms-12-field_1-container\" data-field-id=\"1\"><input type=\"email\" id=\"wpforms-12-field_1\" name=\"wpforms[fields][1]\"></div></div></form></div>",
+    "<div class=\"wpforms-container wpforms-container-full\" id=\"wpforms-12\"><form class=\"wpforms-validate wpforms-form wpforms-ajax-form\" id=\"wpforms-form-12\" method=\"post\" data-formid=\"12\"><div class=\"wpforms-field-container\"><div class=\"wpforms-field wpforms-field-email\" id=\"wpforms-12-field_1-container\" data-field-id=\"1\"><input type=\"email\" id=\"wpforms-12-field_1\" name=\"wpforms[fields][1]\"></div></div></form></div>"
+  ],
+  "negative": [
+    "<div class=\"wpcf7\"><form class=\"wpcf7-form\" method=\"post\"><div><input type=\"hidden\" name=\"_wpcf7\" value=\"1\"></div></form></div>",
+    "<script src=\"/wp-content/plugins/forms-helper/assets/js/frontend/wpforms.min.js\"></script>",
+    "<form class=\"wpforms-form\"><input name=\"email\"></form>",
+    "<script src=\"https://example.invalid/wp-content/plugins/contact-form-7/includes/js/index.js\"></script>",
+    "<form method=\"post\"><input type=\"email\" name=\"email\"></form>",
+    "<div class=\"wpforms-container-full wpforms-block\"></div>",
+    "<div class=\"wpcf7\" id=\"wpcf7-f12-p8-o1\"><form class=\"wpcf7-form init\" action=\"/contact/#wpcf7-f12-p8-o1\" method=\"post\" data-status=\"init\"><span class=\"wpcf7-form-control-wrap\" data-name=\"email\"><input type=\"email\" class=\"wpcf7-form-control wpcf7-email\" name=\"email\"></span><div class=\"wpcf7-response-output\" aria-hidden=\"true\"></div></form></div>",
+    "<div class=\"wpforms-container wpforms-container-full\" id=\"wpforms-12\"><form class=\"wpforms-validate wpforms-form\" id=\"wpforms-form-12\" method=\"post\" data-formid=\"12\"><div class=\"wpforms-field-container\"><div class=\"wpforms-field wpforms-field-email\" id=\"wpforms-12-field_1-container\" data-field-id=\"1\"><input type=\"email\" id=\"wpforms-12-field_1\" name=\"email\"></div></div></form></div>",
+    "<div class=\"wpforms-container wpforms-container-full\" id=\"wpforms-12\"><form class=\"wpforms-validate wpforms-form\" id=\"wpforms-form-12\" method=\"post\" data-formid=\"12\"><div class=\"fields\"><div class=\"wpforms-field wpforms-field-email\" id=\"wpforms-12-field_1-container\" data-field-id=\"1\"><input type=\"email\" id=\"wpforms-12-field_1\" name=\"wpforms[fields][1]\"></div></div></form></div>",
+    "<p>Powered by WPForms</p><form method=\"post\"><input name=\"email\"></form><div id=\"wpforms-confirmation-12\" class=\"wpforms-confirmation-container\"></div>"
+  ]
+}

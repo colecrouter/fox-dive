@@ -1,0 +1,114 @@
+[
+	{
+		"id": "intercom",
+		"pattern": "static-basic-loader",
+		"expected": true,
+		"source": "https://developers.intercom.com/installing-intercom/web/installation",
+		"html": "<!doctype html><title>Service desk</title><script>window.intercomSettings={app_id:'abc123xyz'};</script><script>(function(){var w=window;var d=document;var f=function(){var s=d.createElement('script');s.src='https://widget.intercom.io/widget/'+w.intercomSettings.app_id;s.async=true;d.head.appendChild(s);};w.addEventListener('load',f);})();</script>"
+	},
+	{
+		"id": "intercom",
+		"pattern": "consent-gated-dynamic-loader",
+		"expected": true,
+		"source": "https://developers.intercom.com/installing-intercom/web/installation",
+		"html": "<!doctype html><title>Consent support widget</title><button id=agree>Accept support widget</button><script>document.querySelector('#agree').addEventListener('click',function(){var s=document.createElement('script');s.async=true;s.src='https://widget.intercom.io/widget/qwe456rty';document.head.appendChild(s);});</script>"
+	},
+	{
+		"id": "intercom",
+		"pattern": "brand-copy-only",
+		"expected": false,
+		"source": "https://developers.intercom.com/installing-intercom/web/installation",
+		"html": "<!doctype html><title>Support</title><p>Our support team previously used Intercom. Contact our new help desk at the address below.</p><a href='mailto:help@example.invalid'>Email support</a>"
+	},
+	{
+		"id": "intercom",
+		"pattern": "removed-loader-comment",
+		"expected": false,
+		"source": "https://developers.intercom.com/installing-intercom/web/installation",
+		"html": "<!doctype html><title>Support</title><!-- Removed during migration: widget.intercom.io/widget/oldapp123 --><p>Contact support.</p>"
+	},
+	{
+		"id": "matomo",
+		"pattern": "static-queue-loader",
+		"expected": true,
+		"source": "https://developer.matomo.org/guides/tracking-javascript-guide",
+		"html": "<!doctype html><title>Usage metrics</title><script>var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['setSiteId','17']);_paq.push(['setTrackerUrl','https://stats.example.invalid/matomo.php']);(function(){var s=document.createElement('script');s.async=true;s.src='https://stats.example.invalid/matomo.js';document.head.appendChild(s);})();</script>"
+	},
+	{
+		"id": "matomo",
+		"pattern": "dynamic-consent-loader",
+		"expected": true,
+		"source": "https://developer.matomo.org/guides/tracking-javascript-guide",
+		"html": "<!doctype html><title>Privacy choices</title><button id=consent>Allow analytics</button><script>document.querySelector('#consent').onclick=function(){window._paq=window._paq||[];_paq.push(['trackPageView']);var s=document.createElement('script');s.async=true;s.src='https://metrics.example.invalid/matomo.js';document.head.appendChild(s);};</script>"
+	},
+	{
+		"id": "matomo",
+		"pattern": "dashboard-iframe-reference",
+		"expected": false,
+		"source": "https://developer.matomo.org/guides/tracking-javascript-guide",
+		"html": "<!doctype html><title>Metrics report</title><p>Our team reviews a Matomo dashboard in a separate internal system.</p>"
+	},
+	{
+		"id": "matomo",
+		"pattern": "removed-tracker-comment",
+		"expected": false,
+		"source": "https://developer.matomo.org/guides/tracking-javascript-guide",
+		"html": "<!doctype html><title>Store</title><!-- Old tracker removed: _paq.push(['trackPageView']) and matomo.js --><p>Welcome to the store.</p>"
+	},
+	{
+		"id": "mixpanel",
+		"pattern": "snippet-and-init",
+		"expected": true,
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"html": "<!doctype html><title>Product analytics</title><script>window.mixpanel=window.mixpanel||[];window.mixpanel.init=function(token){window.mixpanel._token=token;};window.mixpanel.init('demo_project_42');</script><script async src='https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js'></script>"
+	},
+	{
+		"id": "mixpanel",
+		"pattern": "consent-gated-proxy-loader",
+		"expected": true,
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"html": "<!doctype html><title>Telemetry preferences</title><button id=ok>Allow product analytics</button><script>document.querySelector('#ok').onclick=function(){window.mixpanel=window.mixpanel||[];window.mixpanel.init=function(t){window.mixpanel._token=t;};window.mixpanel.init('demo_eu_token');var s=document.createElement('script');s.async=true;s.src='https://assets.example.invalid/_mp/libs/mixpanel-browser.js';document.head.appendChild(s);};</script>"
+	},
+	{
+		"id": "mixpanel",
+		"pattern": "server-side-package-mention",
+		"expected": false,
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"html": "<!doctype html><title>Operations</title><p>Our nightly server job uses a Mixpanel Node.js client. This browser page has no analytics integration.</p>"
+	},
+	{
+		"id": "mixpanel",
+		"pattern": "removed-init-comment",
+		"expected": false,
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"html": "<!doctype html><title>Account</title><!-- Removed: mixpanel.init('old_token_123') --><p>Account preferences</p>"
+	},
+	{
+		"id": "hcaptcha",
+		"pattern": "static-widget-and-sdk",
+		"expected": true,
+		"source": "https://docs.hcaptcha.com/",
+		"html": "<!doctype html><title>Join</title><form><div class='h-captcha' data-sitekey='10000000-ffff-ffff-ffff-000000000001'></div><button>Continue</button></form><script async defer src='https://js.hcaptcha.com/1/api.js'></script>"
+	},
+	{
+		"id": "hcaptcha",
+		"pattern": "explicit-dynamic-sdk",
+		"expected": true,
+		"source": "https://docs.hcaptcha.com/configuration",
+		"html": "<!doctype html><title>Form validation</title><div id='captcha-slot'></div><button id=load>Load verification</button><script>document.querySelector('#load').onclick=function(){var s=document.createElement('script');s.async=true;s.defer=true;s.src='https://js.hcaptcha.com/1/api.js?onload=readyCaptcha&render=explicit';document.head.appendChild(s);};</script>"
+	},
+	{
+		"id": "hcaptcha",
+		"pattern": "brand-name-only",
+		"expected": false,
+		"source": "https://docs.hcaptcha.com/",
+		"html": "<!doctype html><title>Security</title><p>We reviewed hCaptcha as one possible anti-spam provider, but this form currently uses a manual review queue.</p><form><input name=message><button>Send</button></form>"
+	},
+	{
+		"id": "hcaptcha",
+		"pattern": "removed-widget-comment",
+		"expected": false,
+		"source": "https://docs.hcaptcha.com/",
+		"html": "<!doctype html><title>Contact</title><!-- hCaptcha removed after migration; previous api.js reference deleted --><form><input name=message><button>Send</button></form>"
+	}
+]

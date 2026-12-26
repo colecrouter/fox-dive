@@ -1,0 +1,34 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact package stylesheet URL tested on two package CDNs; local bundling and URL rewriting hide it."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium recorded a removed stylesheet fulfilled from the pinned package at the CDN URL. A simulated wrong initiator stays clear. Real CDN traffic, timing eviction and cleared buffers remain gaps."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Compared local mounted application with bare React control; no target-specific window property found. Only framework-owned React element properties appeared; wrappers remain untested."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundled code ownership analysis or fingerprints; could identify locally bundled use."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client component library has no characteristic navigation timing metric expected."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Client component library does not control document response headers."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Readable Mantine 7.17.8 core CSS declares a large --mantine- namespace. Threshold clears sparse overrides and value references. Cross-origin, inline style-only or stripped styles remain gaps."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Nested component classes and generated provider stylesheet tags observed across local mounts. Provider tags survive a custom class prefix in 7.17.8. Disabled provider styles, custom or absent component classes and earlier releases can hide evidence."
+  }
+}

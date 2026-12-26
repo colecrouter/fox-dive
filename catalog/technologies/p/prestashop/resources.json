@@ -1,0 +1,18 @@
+[
+  {
+    "key": "prestashopCartAsset",
+    "specificity": "distinctive",
+    "reason": "The page references the PrestaShop shopping cart module.",
+    "scriptSuffixes": [
+      "/modules/ps_shoppingcart/ps_shoppingcart.js"
+    ]
+  },
+  {
+    "key": "prestashopSearchAsset",
+    "specificity": "distinctive",
+    "reason": "The page references the PrestaShop search bar module.",
+    "scriptSuffixes": [
+      "/modules/ps_searchbar/ps_searchbar.js"
+    ]
+  }
+]

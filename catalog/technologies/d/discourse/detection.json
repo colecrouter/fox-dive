@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "discourseLegacyPreload",
+        "discourseLegacyStartup"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

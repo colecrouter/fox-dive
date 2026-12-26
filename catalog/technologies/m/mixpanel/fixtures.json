@@ -2,7 +2,8 @@
   "positive": [
     "<script src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\"></script>",
     "<script defer src=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\"></script>",
-    "<script defer src=\"//cdn.mxpnl.com/libs/mixpanel-2-latest.js\"></script>"
+    "<script defer src=\"//cdn.mxpnl.com/libs/mixpanel-2-latest.js\"></script>",
+    "<script src=\"https://unpkg.com/mixpanel-browser@2.49.0/dist/mixpanel.min.js\"></script>"
   ],
   "negative": [
     "<script src=\"https://cdn.mxpnl.com.invalid/libs/mixpanel-2-latest.min.js\"></script>",
@@ -10,6 +11,8 @@
     "<link rel=\"preload\" href=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\">",
     "<script defer src=\"https://cdn.mxpnl.com.example/libs/mixpanel-2.49.0.min.js\"></script>",
     "<img src=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\">",
-    "<a href=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\">Link</a>"
+    "<a href=\"https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js\">Link</a>",
+    "<script src=\"https://unpkg.com/mixpanel@0.19.0/dist/mixpanel.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/mixpanel-browser@2.88.0/dist/mixpanel-jslib-snippet.min.test.js\"></script>"
   ]
 }

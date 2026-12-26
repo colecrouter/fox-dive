@@ -5,10 +5,30 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "An element property named swiper can belong to another slider. Custom classes may hide initialized instances."
+    "reason": "Swiper 3 through 5 leaves swiper and dom7ElementDataStorage on the mount. Slick uses slick and jQuery data. A generic slider property or shared Dom7 data cannot independently attribute the product."
   },
   "javascript": {
     "status": "unavailable",
     "reason": "No trained reference or structural module for Swiper in this page draft. An opaque bundle before rendering could be missed."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Chromium verified resource-free v4 and v5 mounts with an initialization class and an active slide directly inside the wrapper. Unmounted legacy markup is ambiguous. Version 3 lacks the initialization class."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact npm paths and verified cdnjs paths cover default legacy scripts and stylesheets. These paths identify intended assets. They do not verify that a particular version exists, loaded, or executed."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained legacy script and stylesheet link entries after removing their elements. Fetch stayed clear. The collector cannot verify response success and a link initiator can be a preload."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "These distributions provide client assets. No product-owned navigation metric is required for use."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The selected document headers do not attribute a client library script or stylesheet."
   }
 }

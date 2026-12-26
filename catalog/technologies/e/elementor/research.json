@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Verified generator metadata and rendered Elementor 3.27.0 and 4.4.4 documents, widget fragments and an atomic heading within a document wrapper. Both image widget releases retained a kit body and widget class structure after identity attributes were removed in Chromium."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Atomic heading class tokens did not establish the plugin alone. A distinct readable CSS fingerprint might cover flattened exports and needs theme controls."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Both releases used the same specific frontend asset under the Elementor plugin directory. Add-on and query-string controls stayed clear."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium observed both frontend script variants after declarations were removed. Exact paths qualify on custom origins. Preload and fetch initiators and a pathname present only in a query stayed clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Both loaded widget pages exposed the typed frontend initialization method. The core-only, enabled plain page and WooCommerce-only controls lacked it."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Current and legacy frontend scripts have different chunk loaders. No attribution test established what survives minification and unrelated application bundling."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No documented Elementor-specific navigation metric was established for the free WordPress plugin. Hosted installations were outside this comparison."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No selected response header identifying Elementor was established. A common hosting or CMS header would require separate attribution."
+  }
+}

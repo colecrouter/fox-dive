@@ -1,0 +1,16 @@
+{
+  "name": "Mantine",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "React components and hooks for building user interfaces.",
+  "website": "https://mantine.dev/",
+  "package": "@mantine/core",
+  "library": true,
+  "icon": "icon.svg",
+  "status": "supported"
+}

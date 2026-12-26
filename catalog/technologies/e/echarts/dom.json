@@ -1,0 +1,8 @@
+[
+  {
+    "key": "echartsMountedChart",
+    "selector": "[_echarts_instance_^=\"ec_\"] > div > svg, [_echarts_instance_^=\"ec_\"] > div > canvas[data-zr-dom-id], canvas[_echarts_instance_^=\"ec_\"]",
+    "specificity": "distinctive",
+    "reason": "An Apache ECharts instance marker is attached to a chart rendering surface or its host."
+  }
+]

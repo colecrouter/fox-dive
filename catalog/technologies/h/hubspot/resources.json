@@ -1,0 +1,88 @@
+[
+  {
+    "key": "hubspotFormsLoader",
+    "hosts": [
+      "js.hsforms.net",
+      "js-eu1.hsforms.net",
+      "js-na2.hsforms.net",
+      "js-na3.hsforms.net",
+      "js-ap1.hsforms.net"
+    ],
+    "tag": "script",
+    "path": "/forms/embed/v2.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot forms loader script."
+  },
+  {
+    "key": "hubspotFormsLegacy",
+    "hosts": [
+      "js.hsforms.net",
+      "js-eu1.hsforms.net",
+      "js-na2.hsforms.net",
+      "js-na3.hsforms.net",
+      "js-ap1.hsforms.net"
+    ],
+    "tag": "script",
+    "path": "/forms/v2.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot forms loader script."
+  },
+  {
+    "key": "hubspotFormsPortal",
+    "hosts": [
+      "js.hsforms.net",
+      "js-eu1.hsforms.net",
+      "js-na2.hsforms.net",
+      "js-na3.hsforms.net",
+      "js-ap1.hsforms.net"
+    ],
+    "tag": "script",
+    "path": "/forms/embed/{digits}.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot portal forms embed script."
+  },
+  {
+    "key": "hubspotFormsDeveloper",
+    "hosts": [
+      "js.hsforms.net",
+      "js-eu1.hsforms.net",
+      "js-na2.hsforms.net",
+      "js-na3.hsforms.net",
+      "js-ap1.hsforms.net"
+    ],
+    "tag": "script",
+    "path": "/forms/embed/developer/{digits}.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot developer forms embed script."
+  },
+  {
+    "key": "hubspotTracking",
+    "hosts": [
+      "js.hs-scripts.com",
+      "js-eu1.hs-scripts.com",
+      "js-na2.hs-scripts.com",
+      "js-na3.hs-scripts.com",
+      "js-ap1.hs-scripts.com"
+    ],
+    "tag": "script",
+    "path": "/{digits}.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot portal tracking loader."
+  },
+  {
+    "key": "hubspotCtaLoader",
+    "hosts": [
+      "js.hscta.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot CTA loader script.",
+    "path": "/cta/current.js"
+  }
+]

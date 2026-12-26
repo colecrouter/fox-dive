@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The local 7.3.1 stack emitted SVG with Font Awesome metadata. The core-only loader preserved the static icon classes, and the native SVG control stayed unmatched."
+  },
+  "css": {
+    "status": "unavailable",
+    "reason": "Chromium reported partial CSS collection for the retained cross-origin link and its removal discarded the live sheet. Readable self-hosted CSS remains a possible source when a page lacks recognized URLs and markup."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Observed exact package distribution files on jsDelivr and unpkg for scoped v7 CSS and JS and unscoped v4 CSS. Renamed self-hosted files, extensionless CDN endpoints and other hosts can bypass these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium kept the link timing record after removal of the local fulfillment of a jsDelivr 7.3.1 stylesheet. Simulated timings cover unpkg and v4. An evicted or cleared entry can hide a transient asset."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Importing either the full 7.3.1 bundle or the icon-free loader exposed FontAwesome and ___FONT_AWESOME___. These globals indicate loader initialization, and generated SVG gives more direct evidence of actual rendering. Other releases and wrappers remain untested."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Browser recipes run trusted code to exercise page evidence. Standalone bundling and fingerprint attribution for tree-shaken exports could cover usage without recognized paths or markup."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The tested distribution assets run in the browser and can be served by an unrelated document origin."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The publisher documents link and script integration on arbitrary pages. The selected navigation response fields describe the containing document."
+  }
+}

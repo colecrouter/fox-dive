@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "MediaWiki 1.43 skin without generator or startup",
+    "expected": true,
+    "source": "https://github.com/wikimedia/mediawiki/blob/1.43.0/includes/skins/Skin.php",
+    "html": "<!doctype html><html><head></head><body class=\"mediawiki skin-vector-2022 rtl\"><div id=\"mw-content-text\" class=\"mw-body-content\"><p>Project handbook</p></div></body></html>"
+  },
+  {
+    "pattern": "Wiki.js with imported MediaWiki parser output",
+    "expected": false,
+    "source": "https://github.com/Requarks/wiki/blob/v2.5.308/server/views/page.pug (synthetic import)",
+    "html": "<!doctype html><html><head></head><body><div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div class=\"mw-parser-output\"><p>Imported article</p></div></template></page></div></body></html>"
+  },
+  {
+    "pattern": "Startup-looking path fetched as data",
+    "expected": false,
+    "source": "Original wrong-initiator control",
+    "html": "<!doctype html><html><head></head><body></body></html>",
+    "requests": [
+      {
+        "name": "https://wiki.example/w/load.php?lang=en&modules=startup&only=scripts&raw=1&skin=vector",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

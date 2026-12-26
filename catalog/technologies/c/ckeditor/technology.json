@@ -1,0 +1,13 @@
+{
+  "name": "CKEditor",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "editor"
+  ],
+  "description": "Rich-text editor with an extensible document model and multiple editor layouts.",
+  "website": "https://ckeditor.com/",
+  "library": true,
+  "status": "supported"
+}

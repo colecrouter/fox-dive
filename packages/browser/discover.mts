@@ -53,38 +53,99 @@ export function discover(
 			page[plan.documentSubdomains[domain]] = true;
 	}
 
+	function parseURL(raw: string, base?: string) {
+		try {
+			return new URL(raw, base);
+		} catch {
+			return undefined;
+		}
+	}
+
+	function eligible(url: URL) {
+		return (
+			(url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password
+		);
+	}
+
 	// The same script can appear in markup and resource timing. Deduplicate
 	// by URL without the fragment and omit query parameters from display labels.
-	function external(raw: string, declared = false) {
-		let u;
-		try {
-			u = new URL(raw, document.baseURI);
-		} catch {
-			return;
-		}
-		u.hash = "";
-		if (seen.has(u.href)) return;
-		seen.add(u.href);
-		if (
-			!["https:", "http:"].includes(u.protocol) ||
-			u.username ||
-			u.password ||
-			u.href.length > 8192
-		) {
+	function external(u: URL) {
+		const full = u.href;
+		const fragment = full.indexOf("#");
+		const href = fragment === -1 ? full : full.slice(0, fragment);
+		if (seen.has(href)) return;
+		seen.add(href);
+		if (!eligible(u) || href.length > 8192) {
 			add({ label: u.protocol + " script", error: "Unsupported URL" });
 			return;
 		}
-		if (declared) packageAsset(u, "script");
-		add({ url: u.href, label: u.host + u.pathname.slice(-220) });
+		add({ url: href, label: u.host + u.pathname.slice(-220) });
 	}
 
+	function scriptSuffix(url: URL, raw: string) {
+		const index = plan.scriptSuffixes!;
+		const { pathname } = url;
+		const basename = pathname.slice(pathname.lastIndexOf("/") + 1);
+		if (!Object.hasOwn(index, basename)) return;
+		// URL parsing silently rewrites backslashes and drops embedded line breaks.
+		// Only the part preceding a query or fragment can change the path.
+		if (raw.length > 8192 || /[\\\t\r\n]/.test(raw.trim().split(/[?#]/, 1)[0])) return;
+		for (const { key, suffix } of index[basename]) if (pathname.endsWith(suffix)) page[key] = true;
+	}
+
+	// A script declaration goes through the same checks for every resource rule.
+	// This keeps inert data blocks out of host checks without scanning scripts twice.
+	function reference(url: URL, kind: "script" | "stylesheet" | "preload") {
+		if (kind !== "preload") packageAsset(url, kind);
+		for (const { key, contains } of plan.paths) {
+			const start = url.pathname.indexOf(contains);
+			if (start !== -1 && url.pathname.length > start + contains.length) page[key] = true;
+		}
+		if (!Object.hasOwn(plan.hosts, url.host)) return;
+		for (const check of plan.hosts[url.host]) {
+			if (check.tag !== "resource" && check.tag !== kind) continue;
+			if (matchesPath(url.pathname, check)) page[check.key] = true;
+		}
+	}
+
+	// Legacy language values are interpreted as text/* only when type is absent.
+	// Module scripts ignore both nomodule and the classic event-handler attributes.
+	const javascript =
+		/^(?:(?:application|text)\/(?:x-)?(?:java|ecma)script|text\/(?:javascript1\.[0-5]|jscript|livescript))$/i;
+	function executable(el: HTMLScriptElement) {
+		const type = el.getAttribute("type");
+		if (type?.toLowerCase() === "module") return true;
+		if (el.hasAttribute("nomodule")) return false;
+		if (type && !javascript.test(type.trim())) return false;
+		if (type === null) {
+			const language = el.getAttribute("language");
+			if (language && !javascript.test("text/" + language)) return false;
+		}
+		const target = el.getAttribute("for");
+		const event = el.getAttribute("event");
+		return (
+			target === null ||
+			event === null ||
+			(target.trim().toLowerCase() === "window" && /^onload(?:\(\))?$/i.test(event.trim()))
+		);
+	}
+
+	// Selectors can inspect attributes on declared scripts. Remember the eligible
+	// nodes so a parked loader cannot qualify through a second collection path.
+	const declarations = new WeakSet<Element>();
 	for (const el of document.scripts) {
-		const type = el.type.split(";")[0].trim().toLowerCase();
-		if (type && type !== "module" && !/^(application|text)\/(x-)?(java|ecma)script$/.test(type))
-			continue;
-		if (el.noModule) continue;
-		if (el.hasAttribute("src")) {
-			if (el.getAttribute("src")?.trim()) external(el.src, true);
+		if (!executable(el)) continue;
+		const src = el.getAttribute("src");
+		if (src !== null) {
+			const url = src.trim() ? parseURL(el.src, document.baseURI) : undefined;
+			if (url) {
+				if (eligible(url) && url.href.length <= 8192) {
+					declarations.add(el);
+					if (plan.scriptSuffixes) scriptSuffix(url, src);
+					reference(url, "script");
+				}
+				external(url);
+			}
 			continue;
 		}
 		const code = el.textContent;
@@ -179,28 +240,33 @@ export function discover(
 		}
 	}
 	for (const entry of performance.getEntriesByType("resource") as PerformanceResourceTiming[]) {
-		if (entry.initiatorType === "script" || moduleLinks.has(entry.name)) external(entry.name);
-		if (!requests.size && !plan.cdns) continue;
-		let url;
-		try {
-			url = new URL(entry.name);
-		} catch {
-			continue;
+		const { name, initiatorType } = entry;
+		const isScript = initiatorType === "script";
+		const acquire = isScript || moduleLinks.has(name);
+		const observe = requests.size || plan.cdns || (isScript && plan.scriptSuffixes);
+		if (!acquire && !observe) continue;
+		const url = parseURL(name);
+		if (acquire) {
+			const source = url ?? parseURL(name, document.baseURI);
+			if (source) external(source);
 		}
-		if (!["https:", "http:"].includes(url.protocol)) continue;
-		if (entry.initiatorType === "script") packageAsset(url, "script");
-		if (entry.initiatorType === "link") packageAsset(url, "stylesheet");
+		if (!observe || !url || !eligible(url)) continue;
+		if (isScript && plan.scriptSuffixes && /^https?:\/\/[^/\\?#\s]/i.test(name))
+			scriptSuffix(url, name);
+		if (plan.cdns && isScript) packageAsset(url, "script");
+		if (plan.cdns && initiatorType === "link") packageAsset(url, "stylesheet");
+		if (!requests.size || url.port) continue;
 		// Normalize only a numeric suffix on the first label. The remaining
 		// hostname must match exactly, including every regional label.
 		if (url.hostname.includes("{")) continue;
 		const hosts = [url.hostname];
-		if (numberedHosts && !url.username && !url.password && !url.port) {
+		if (numberedHosts) {
 			const numbered = url.hostname.replace(/^([a-z-]*)\d+\./, "$1{digits}.");
 			if (numbered !== url.hostname) hosts.push(numbered);
 		}
 		for (const host of hosts) {
 			for (const check of requests.get(host) ?? []) {
-				if (check.initiator && check.initiator !== entry.initiatorType) continue;
+				if (check.initiator && check.initiator !== initiatorType) continue;
 				if (matchesPath(url.pathname, check)) page[check.key] = true;
 			}
 		}
@@ -305,8 +371,24 @@ export function discover(
 
 	// DOM checks look for rendered elements. The pass above inspects rules
 	// supplied by readable stylesheets, even when no element uses them.
+	function accepts(element: Element) {
+		return (
+			element.localName !== "script" || !element.hasAttribute("src") || declarations.has(element)
+		);
+	}
 	for (const [key, selector] of Object.entries(plan.selectors)) {
-		if (document.querySelector(selector)) page[key] = true;
+		const first = document.querySelector(selector);
+		if (!first) continue;
+		if (accepts(first)) page[key] = true;
+		else {
+			// An inactive copy can precede the actual loader.
+			for (const match of document.querySelectorAll(selector)) {
+				if (accepts(match)) {
+					page[key] = true;
+					break;
+				}
+			}
+		}
 	}
 
 	// Only actual comments directly under document, html, head or body.
@@ -461,27 +543,13 @@ export function discover(
 					if (prefixes.some((prefix) => attr.startsWith(prefix))) page[key] = true;
 	}
 
-	for (const el of document.querySelectorAll<HTMLScriptElement & HTMLLinkElement>(
-		'script[src],link[rel="stylesheet"][href],link[rel="modulepreload"][href],link[rel="preload"][href]',
+	for (const el of document.querySelectorAll<HTMLLinkElement>(
+		'link[rel="stylesheet"][href],link[rel="modulepreload"][href],link[rel="preload"][href]',
 	)) {
-		let url;
-		try {
-			url = new URL(el.src || el.href);
-		} catch {
-			continue;
-		}
-		if (!["https:", "http:"].includes(url.protocol)) continue;
-		if (el.rel === "stylesheet") packageAsset(url, "stylesheet");
-		const { hostname: h, pathname: p } = url;
-		for (const { key, contains } of plan.paths) {
-			const start = p.indexOf(contains);
-			if (start !== -1 && p.length > start + contains.length) page[key] = true;
-		}
-		for (const check of Object.hasOwn(plan.hosts, h) ? plan.hosts[h] : []) {
-			if (check.tag === "script" && el.tagName !== "SCRIPT") continue;
-			if (check.tag === "stylesheet" && el.rel !== "stylesheet") continue;
-			if (matchesPath(p, check)) page[check.key] = true;
-		}
+		if (!el.getAttribute("href")?.trim()) continue;
+		const url = parseURL(el.href);
+		if (url && eligible(url) && url.href.length <= 8192)
+			reference(url, el.rel === "stylesheet" ? "stylesheet" : "preload");
 	}
 
 	// Reuse the asset key. Images never enter script acquisition or host checks.

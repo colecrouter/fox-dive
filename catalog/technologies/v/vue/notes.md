@@ -13,3 +13,13 @@ One iteration. On fixed inputs, 1/1 positives and 0/1 controls matched. On added
 ## Popup icon
 
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/vuejs.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.
+
+## Browser distribution coverage, 2026-12-26
+
+Started at 06:35:38 UTC at revision fc173a1dfd0428b7bd09b0d9ad0cc2575983982f and catalog 9bc4d1197d82b37b. The fixed development set scored 6/6 positives and 0/7 false positives with Chromium enabled. The original rule scored 3/20 on added positives with 0/10 false positives. The 17 misses were absent browser filenames.
+
+The existing jsDelivr and unpkg package rule now includes the Vue 3 full and runtime-only ES modules for browsers, the two non-minified Vue 3 global scripts, and the published Vue 2 runtime-only UMD and browser ESM files. The package path and exact file identify the asset. A generic Vue name, a package prefix alone, a browser-incompatible bundler file, or a related package such as Vue Router or @vue/runtime-dom gives weaker attribution. Module strings in prose and unexecuted inline imports supply no page match. [Vue 3 package distribution guide](https://github.com/vuejs/core/blob/main/packages/vue/README.md) · [Vue 3 production deployment](https://vuejs.org/guide/best-practices/production-deployment.html) · [Vue 2 installation](https://v2.vuejs.org/v2/guide/installation)
+
+Replayed Vue 3.5.48 and 2.7.16 using the installed renderer packages, and Vue 3.2.47 using its npm archive. Chromium executed the isolated scripts and exports with unrelated network requests blocked. Removing global loaders left script timing entries. A static inline module import and dynamic imports without external script tags also produced script timing entries. A real fetch for inspection had a fetch initiator. The captured requests were saved as evaluation inputs. Existing rendered Vue 3 and Vue 2 recipes exercise app bindings after mount, with React as a control. The asset replay requires no mount. Timing eviction, unrecognized hosts or transformed names, and incomplete resource acquisition can hide asset evidence.
+
+One rule iteration retained all 13 frozen classifications and confidence levels. The draft matched 20/20 added positives and 0/10 added controls, for 26/26 positives and 0/17 false positives overall. New asset-only findings are Probable. The focused catalog check and all 22 inert Chromium markup fixtures passed. Live resource-only replay also passed. JSON review showed jsDelivr as a separate finding on assets and controls using that CDN. The React fixture retained its React finding.

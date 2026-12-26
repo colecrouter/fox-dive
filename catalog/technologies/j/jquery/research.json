@@ -1,6 +1,34 @@
 {
   "timing": {
     "status": "investigated",
-    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+    "reason": "Chromium retained a script timing entry after removing each pinned hosted build. Timing can expire and can independently record an attempted load. Offline cdnjs replay retained the exact URL and script initiator after tag removal. Failed loads can leave the same pair. This signal establishes a request at Probable."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "jQuery and Cash both changed ordinary application text without product-specific markup."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "DOM manipulation and event APIs do not require distinctive stylesheet declarations."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Verified stable jQuery CDN full, min and slim files and versioned Google Hosted Libraries core files. The exact paths exclude jQuery UI and Migrate. cdnjs 1.12.4 distributes full and minified core scripts at the version root. cdnjs 3.7.1 also publishes both slim variants there. Exact paths exclude source maps."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The hosted 1.12.4 through 4.1.0 samples exposed jQuery and $. Cash exposed $ and cash. A noConflict call may hide the jQuery global."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Existing fingerprints were held fixed. The trial exercised distribution bytes and page signals and did not score independent opaque bundles."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "These distributions provide client assets. No product-owned navigation metric is required for use."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The selected document headers do not attribute a client library script or stylesheet."
   }
 }

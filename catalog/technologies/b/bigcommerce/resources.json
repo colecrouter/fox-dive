@@ -1,0 +1,19 @@
+[
+  {
+    "key": "bigcommerceDefaultDomain",
+    "specificity": "supporting",
+    "reason": "Document uses the BigCommerce default domain shape.",
+    "documentSubdomain": "mybigcommerce.com"
+  },
+  {
+    "key": "bigcommerceCheckoutSdk",
+    "specificity": "supporting",
+    "reason": "Document references the BigCommerce checkout SDK v1 loader.",
+    "hosts": [
+      "checkout-sdk.bigcommerce.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v1/loader.js"
+  }
+]

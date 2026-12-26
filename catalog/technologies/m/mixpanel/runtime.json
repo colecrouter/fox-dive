@@ -1,0 +1,51 @@
+[
+  {
+    "key": "mixpanelRuntimeLoaded",
+    "specificity": "supporting",
+    "reason": "Mixpanel client initialized",
+    "runtime": {
+      "global": "mixpanel",
+      "path": [
+        "__loaded"
+      ],
+      "type": "boolean",
+      "equals": true
+    }
+  },
+  {
+    "key": "mixpanelRuntimeJsonpCallback",
+    "specificity": "supporting",
+    "reason": "Mixpanel client owns a JSONP callback function",
+    "runtime": {
+      "global": "mixpanel",
+      "path": [
+        "_jsc"
+      ],
+      "type": "function"
+    }
+  },
+  {
+    "key": "mixpanelRuntimePersistence",
+    "specificity": "supporting",
+    "reason": "Mixpanel client owns a persistence object",
+    "runtime": {
+      "global": "mixpanel",
+      "path": [
+        "persistence"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "key": "mixpanelRuntimePeople",
+    "specificity": "supporting",
+    "reason": "Mixpanel client owns a People object",
+    "runtime": {
+      "global": "mixpanel",
+      "path": [
+        "people"
+      ],
+      "type": "object"
+    }
+  }
+]

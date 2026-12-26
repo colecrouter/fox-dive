@@ -1,0 +1,14 @@
+[
+  {
+    "key": "wpformsForm",
+    "reason": "WPForms form markup with its generated hidden form identifier.",
+    "selector": "form.wpforms-form[id^=\"wpforms-form-\"][data-formid] input[type=\"hidden\"][name=\"wpforms[id]\"]",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "wpformsNamedFields",
+    "reason": "WPForms wrapper and form IDs with a generated namespaced input.",
+    "selector": ".wpforms-container[id^=\"wpforms-\"] > form.wpforms-form[id^=\"wpforms-form-\"][data-formid][method=\"post\" i] .wpforms-field-container input[name^=\"wpforms[fields][\"]",
+    "specificity": "distinctive"
+  }
+]

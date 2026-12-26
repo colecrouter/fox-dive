@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The generator and publisher comment identify TYPO3. Common Fluid or legacy content structures need corroboration from a local processed image, a nonempty Extbase POST referrer, or a TYPO3 asset."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Core ships no required front-end stylesheet namespace."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Declared typo3conf/ext and typo3temp assets support common content structures. A standalone copied asset is ambiguous. Composer /_assets/<hash>/ paths are too generic."
+  },
+  "timing": {
+    "status": "unavailable",
+    "reason": "Generic generated names in the temporary directory do not have fixed script endings. A fixed request host is unavailable on self-hosted installs."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "The inline TYPO3.settings object depends on site configuration and was not compared against a live site."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No front-end library is required by core."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No TYPO3 metric found."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No default document response field was identified among the collected names."
+  }
+}

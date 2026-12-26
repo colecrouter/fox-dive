@@ -1,0 +1,11 @@
+[
+  {
+    "key": "contactForm7Frontend",
+    "scriptSuffixes": [
+      "/wp-content/plugins/contact-form-7/includes/js/index.js",
+      "/wp-content/plugins/contact-form-7/includes/js/scripts.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "Contact Form 7 frontend script path."
+  }
+]

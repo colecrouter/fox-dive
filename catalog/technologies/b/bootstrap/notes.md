@@ -31,3 +31,13 @@ Four distinct selectors must match across six candidates. In the [cross-release 
 ## Popup icon
 
 Use the unmodified [32 px favicon](https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png) for Bootstrap identification, following the project's [brand guidance](https://getbootstrap.com/docs/5.3/about/brand/). The 1,152-byte PNG slightly exceeds the target average. Keeping the published asset intact takes priority over that soft target.
+
+## Legacy CDN delivery, 2026-12-26 06:55:41 UTC
+
+Started from `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f`. The frozen development set had 20/21 positives and 0/22 false positives. Six added markup and simulated timing positives initially missed because the existing rules did not include these CDN paths. One rule iteration reached 6/6 on those additions and 0/12 on added controls, with all fixed outcomes retained. The historical programmatic Button miss remains ambiguous when only generic button state is visible.
+
+The [Bootstrap 3.3.7 release](https://blog.getbootstrap.com/2016/07/25/bootstrap-3-3-7-released/) documents the exact MaxCDN JS path. [cdnjs publishes Bootstrap 4.5.3](https://cdnjs.com/libraries/bootstrap/4.5.3) both as a minified core script and as a minified bundle with Popper. Offline Chromium replay served all three original files under their release URLs, with jQuery 3.7.1 loaded first and Popper 1.16.1 supplied separately for the 4.5.3 core script. In a plain document without Bootstrap CSS or component markup, the plugin reported the expected version. Each path matched independently through the declaration and through `script` timing after removing the tag. The old rules missed all three. The real jQuery plus Popper control had no Bootstrap match.
+
+Use an exact host and full path for each script. A generic local `bootstrap.min.js`, Popper, React Bootstrap, Bootstrap Icons, a source map, a preload, a query-only URL and incorrect timing initiators remain distinct controls. Bootstrap 3 registered the jQuery Button plugin without `window.bootstrap`, while the Bootstrap 4 files exposed both. A generic Button binding alone is insufficient to cover custom builds. URL observations indicate a declaration or request. They cannot establish response contents, component use or an installed version. A cleared timing buffer or renamed and bundled files can hide these paths.
+
+Focused fixtures passed (13 positive, 19 control). Secondary findings were expected CDN ownership and independently recognized Popper and Element Plus controls.

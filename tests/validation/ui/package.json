@@ -1,0 +1,14 @@
+{
+	"name": "fox-validation-ui",
+	"private": true,
+	"dependencies": {
+		"@headlessui/react": "2.2.0",
+		"@radix-ui/react-checkbox": "1.1.4",
+		"@radix-ui/react-dialog": "1.1.6",
+		"echarts": "5.6.0",
+		"echarts-old": "npm:echarts@4.9.0",
+		"react": "18.3.1",
+		"react-dom": "18.3.1",
+		"styled-components": "6.1.15"
+	}
+}

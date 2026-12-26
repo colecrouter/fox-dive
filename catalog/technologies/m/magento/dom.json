@@ -1,0 +1,20 @@
+[
+  {
+    "key": "magentoInit",
+    "selector": "script[type=\"text/x-magento-init\"]:not([src]):not(:empty)",
+    "specificity": "distinctive",
+    "reason": "The document contains an inline Magento declarative JavaScript initializer."
+  },
+  {
+    "key": "magentoProductForm",
+    "selector": "form#product_addtocart_form[method=\"post\"][data-product-sku] > input[type=\"hidden\"][name=\"product\"]",
+    "specificity": "distinctive",
+    "reason": "A Magento product form declares a SKU and hidden product ID."
+  },
+  {
+    "key": "magentoMiniCart",
+    "selector": "[data-block=\"minicart\"].minicart-wrapper #minicart-content-wrapper[data-bind*=\"minicart_content\"]",
+    "specificity": "distinctive",
+    "reason": "A Magento mini-cart wrapper contains the mini-cart content binding."
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "key": "wooFrontendAsset",
+    "scriptSuffixes": [
+      "/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.js",
+      "/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js",
+      "/wp-content/plugins/woocommerce/assets/js/frontend/cart-fragments.js",
+      "/wp-content/plugins/woocommerce/assets/js/frontend/cart-fragments.min.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script declaration or request uses the WooCommerce frontend or cart-fragments path."
+  }
+]

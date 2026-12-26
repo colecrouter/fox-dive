@@ -1,0 +1,39 @@
+{
+  "positive": [
+    "<script src=\"/journal/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3\"></script>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js\"></script>",
+    "<div id=\"ui-datepicker-div\" class=\"ui-datepicker\"><div class=\"ui-datepicker-header\">July</div><table class=\"ui-datepicker-calendar\"><tr><td>2</td></tr></table></div>",
+    "<div role=\"dialog\" class=\"ui-dialog\"><div class=\"ui-dialog-titlebar\">Plan</div><div class=\"ui-dialog-content\">Room available</div></div>",
+    {
+      "jqueryUiVersion": true,
+      "jqueryUiWidgetFactory": true
+    },
+    "<script src=\"https://code.jquery.com/ui/1.14.2/jquery-ui.min.js\"></script>",
+    "<script src=\"/journal/wp-includes/js/jquery/ui/core.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/jquery-ui.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.js\"></script>",
+    "<script src=\"https://unpkg.com/jquery-ui-dist@1.12.1/jquery-ui.min.js\"></script>",
+    "<script src=\"https://unpkg.com/jquery-ui-dist@1.13.3/jquery-ui.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"/wp-includes/js/jquery/jquery.min.js\"></script><script src=\"/wp-includes/js/jquery/jquery-migrate.min.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/base/jquery-ui.css\"><input type=\"date\">",
+    "<script src=\"/wp-includes/js/jquery/jquery.ui.touch-punch.js\"></script>",
+    "<script src=\"https://ajax.googleapis.com.example/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js\"></script>",
+    "<script src=\"/my-plugin/js/core.min.js\"></script>",
+    "<script src=\"/loader.js?next=/wp-includes/js/jquery/ui/core.min.js\"></script>",
+    "<div id=\"ui-datepicker-div\" class=\"ui-datepicker\"><div class=\"ui-datepicker-header\">July</div></div>",
+    {
+      "jqueryUiVersion": true
+    },
+    {
+      "jqueryUiWidgetFactory": true
+    },
+    "<script src=\"https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js\"></script>",
+    "<script src=\"https://code.jquery.com/ui/theme/jquery-ui.min.js\"></script>",
+    "<script src=\"/wp-includes/js/jquery/ui/core.js\" type=\"application/json\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/external/jquery/jquery.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-touch-punch@0.2.3/jquery.ui.touch-punch.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-dist-extra@1.13.3/jquery-ui.min.js\"></script>"
+  ]
+}

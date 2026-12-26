@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Two hosted Smart Design demos render the standard product list with repeated sibling records and a generated layout module. A synthetic replay isolates these elements from the other product modules. 6/6 positives and 0/11 false positives held. The new replay matched 1/1 positives with 0/6 false positives, giving 7/7 and 0/17 overall. Focused fixtures passed (4 positives, 6 controls)."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Smart Design selector names were checked in the reference, but stylesheet presence would not show that a commerce module rendered."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The Cafe24 document subdomain corroborates the standard listing only alongside a generated layout. Hosting alone is ambiguous. 6/6 positives and 0/11 false positives held. The new replay matched 1/1 positives with 0/6 false positives, giving 7/7 and 0/17 overall. Focused fixtures passed (4 positives, 6 controls)."
+  },
+  "timing": {
+    "status": "unavailable",
+    "reason": "No independently verified commerce-specific resource path was established for passive timing."
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reason": "The front SDK documents CAFE24API.init and getCartList. No authorized initialized app-key example established own descriptors or separated SDK use from storefront ownership."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No executable build fingerprints were evaluated."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No comparable navigation metrics across storefronts and controls."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No stable product-specific response header was established by this markup study."
+  }
+}

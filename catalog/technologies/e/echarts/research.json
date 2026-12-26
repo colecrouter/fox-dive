@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Verified active SVG and canvas mounts in two releases and checked the marker against getInstanceByDom. Standalone zrender lacks the ECharts attribute. Server-rendered SVG and mounts outside the document can be missed."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The exercised chart renders use SVG or canvas. Inline sizing, overflow and touch styles are shared renderer output."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Matched exact published npm build paths on jsDelivr and unpkg. An arbitrary filename, extension asset or unknown host cannot establish the build's identity."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained the script timing entry after the UMD loader was removed. A synthetic fetch initiator on the same URL stayed clear. Evicted or blocked requests can leave no record."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "UMD exposes getInstanceByDom on a global before mount. The actual module-based charts have no global change. The client instance registry is internal and the collector does not call the lookup."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "The local bundles ran in Chromium without static ownership scoring. A reviewed package-specific signal could identify an opaque bundle whose charts never become observable."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The client library does not require any navigation timing metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The client library can render independently of document response headers."
+  }
+}

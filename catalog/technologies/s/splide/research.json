@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The direct .splide > .splide__track > .splide__list > .splide__slide chain appears in three markup shapes and in locally rendered 4.1.4 and 4.1.3 carousels. A plain .splide class was rejected as weak evidence."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Inspected the package CSS; the same public class vocabulary supports component layout but can be copied or themed. The bounded DOM structure and exact package asset paths are more useful than a standalone CSS class rule."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Allowlisted package @splidejs/splide script and stylesheet files on jsDelivr and unpkg. Exercised 4.1.4 and 4.1.3 release paths, unrelated package files and a sibling extension package."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A passive script timing entry for the exact 4.1.4 bundle matched; the same URL with img initiator did not. Removed-CDN-CSS rendering retained its link timing. Entries can be cleared or evicted."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Rendered 4.1.4 and 4.1.3 initialization against a pre-bundle snapshot while watching Splide. No global runtime changes appeared; initialized namespaced DOM remained observable."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No trained reference or structural detector was added. A bundled local import with custom markup and no recognized CDN URL can be missed."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Splide is a browser library and no product-specific navigation metric was observed."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No product-specific document response header was observed; assets are delivered as page resources."
+  }
+}

@@ -1,0 +1,22 @@
+# CKEditor
+
+Research started 2026-12-26 06:35 UTC. The installed catalog did not have this ID. Its initial `vp run evaluate ckeditor` returned Unknown id, so there are no installed-catalog counts. This draft identifies mounted CKEditor 5 editable roots and covers an earlier CKEditor 5 package layout. [Editor types](https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/editor-types.html), [editable DOM binding](https://ckeditor.com/docs/ckeditor5/latest/framework/how-tos.html), [predefined build migration](https://ckeditor.com/docs/ckeditor5/latest/updating/nim-migration/predefined-builds.html)
+
+## Local observations
+
+- The 49.3.2 standalone npm browser module mounted Classic with an integrated toolbar, Inline on a semantic section and Decoupled on an editable article with a separate toolbar. All exposed `ckeditorInstance` on the editable root. Read-only Inline retained the object and changed `contenteditable` to `false`.
+- Prebuilt Classic 41.4.2 exposed the same root evidence without the current `ck-editor__editable_root` modifier. Current and prebuilt 41.4.2 Inline removed the property on teardown. A retained Decoupled 49.3.2 root kept its classes and a null own property but lost the editing attribute.
+- SDK-only imports, published `ck-content`, copied chrome and mounted Tiptap, Lexical and Quill stayed clear. Chromium observed a genuine stylesheet request with initiator `link` after tag removal on a publication-only page. SDK and stylesheet URLs establish delivery. [CDN layout](https://cdn.ckeditor.com/) · [Editor lifecycle](https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/editor-lifecycle.html)
+- CKEditor 4.22.1 Classic used chrome and an iframe. Inline used `cke_editable_inline` and retained a generic expando after destruction, even as the instance registry emptied and chrome disappeared. The version global persists without a mount and registry keys are application-defined. Legacy detection needs a different mechanism.
+
+The Probable rule pairs the sampled own property with `.ck.ck-editor__editable[contenteditable]`. Requiring Classic chrome would miss Inline and Decoupled. Independent sampling can miss an unsampled root or pair copied chrome with a stale binding elsewhere. A same-node nonempty value check needs new acquisition. Custom headless and unusual editing surfaces may be missed.
+
+## Development replay
+
+The binding-only freeze and refined rule both scored 4/4 fixed positives and 0/12 false positives. After Quill bundle bytes changed during dependency setup, the initial comparison rejected the input. The saved baseline rule was replayed against the locked Quill bytes on the original labeled cases. The refinement cleared both added teardown controls. The retained Decoupled control would have activated binding alone. Raw author totals reached 4/4 at Probable and 0/14 false positives, with zero regressions. Quill and jsDelivr were secondary findings. Focused boolean fixtures passed for both signals together and each alone.
+
+Repository CKEditor browser recipes retain the 49.3.2 cases. Prebuilt Classic and Inline 41.4.2 remain genuine separate local observations. The raw totals include the prebuilt Classic positive and prebuilt Inline teardown control.
+
+## Collection cost
+
+CKEditor and ProseMirror together add 273 bytes to the compiled collection plan, two DOM selectors and two exact own-name checks to the current runtime sample. A warmed Chromium 161.0.8219.4 microbenchmark on 104, 2,004 and 10,004 mostly empty elements observed median paired runtime deltas of +0.025, +0.100 and +0.025 ms per call, respectively. Full document-collector timings were noisy and moved in both directions. The measurement covered in-page collection.

@@ -1,10 +1,18 @@
 {
   "runtime": {
     "status": "investigated",
-    "reason": "After initialization in browser.json, runtime changes by case were mounted React (0), Vue mount (10). The control changes come from Vue. No new React probe emerged."
+    "reason": "Existing mounted React is detected through element markers. The cdnjs UMD builds expose React.version and createElement before a mount. A standalone global check was deferred because shims can imitate browser library APIs."
   },
   "timing": {
     "status": "investigated",
-    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+    "reason": "The real cdnjs UMD responses left script timing entries after element removal. The earlier synthetic and intercepted cases are retained. Request evidence can disappear and cannot establish component use."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "cdnjs 16.14.0 and 18.3.1 UMD files were verified independently of ReactDOM or a mount. Preloads, CJS files and sibling distributions are excluded."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Core React does not emit a characteristic shared component stylesheet in these cases."
   }
 }

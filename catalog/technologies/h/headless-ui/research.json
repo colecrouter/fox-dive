@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Compared Headless UI React 2, React 1 and Vue 1 with Radix React, Reka UI and Base UI. Generated IDs, namespaced state values, ARIA and the dialog portal structure distinguish sampled paths. Custom IDs and stripped attributes can remove evidence."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "These unstyled components supplied no target stylesheet in the standalone trials. React data-open and data-checked are shared conventions. Tailwind variant styles may exist independently of mounted components."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The examined npm ESM entry points re-export component modules. Local applications served one first-party bundle. Proven CDN delivery might identify the package but would not establish a rendered component."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "React and Vue positives and framework controls all used the same first-party app.js script URL. Opening a Listbox did not generate a characteristic request. A distinct module URL might supply package-delivery evidence."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Compared own window descriptors and element property names after production builds mounted and after Listbox interaction. React and Vue core-only controls exposed the same framework property families."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Local bundle checks confirmed package retention. No owned JavaScript signatures were collected. A comparison against shared Floating UI and framework helpers could help if markup is absent."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "This component library does not instrument navigation in the observed distributions."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "A page host owns the response headers for these client-side libraries."
+  }
+}

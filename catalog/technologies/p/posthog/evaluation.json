@@ -1,0 +1,290 @@
+[
+  {
+    "pattern": "Removed regional loader",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://eu-assets.i.posthog.com/static/array.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL with image initiator",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://eu-assets.i.posthog.com/static/array.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Bundled client capture to the US ingestion host",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/e/?compression=base64",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Current capture route in the EU",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/i/v0/e/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Capture route with an image initiator",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/i/v0/e/",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Project API on the product UI host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://eu.posthog.com/api/projects/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Capture-looking route on asset host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://us-assets.i.posthog.com/i/v0/e/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Capture-looking route on unowned proxy",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://analytics.example.com/i/v0/e/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Capture route imitator in query",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/other?redirect=/e/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Capture route with nested path",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/i/v0/e/settings",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Flags on unowned host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing variation",
+    "requests": [
+      {
+        "name": "https://flags.example.com/flags/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Regional capture from the current SDK with XHR configured",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with posthog-js 1.467.13 under blocked egress",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/e/",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Regional capture from the current SDK with sendBeacon configured",
+    "expected": true,
+    "html": "",
+    "source": "Reduced from Chromium Resource Timing with posthog-js 1.467.13 under blocked egress",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/e/",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "pattern": "Versioned route without a trailing slash",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic variation of the documented capture API route",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/i/v0/e",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Script initiator for a capture route",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic transport control",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/i/v0/e/",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "API domain mentioned through a lookalike hostname",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic host boundary case",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com.example/i/v0/e/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "US feature flags without event capture",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/flags/?v=2",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "EU decisions without event capture in the older SDK",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/decide/?v=3",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Product UI host with flags route",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://eu.posthog.com/flags/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Asset host with decisions route",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://eu-assets.i.posthog.com/decide/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Flags route with wrong initiator",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://us.i.posthog.com/flags/",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Nested decisions path on the ingestion host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/decide/test",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Direct EU flags and config call without a trailing slash",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic variation of the documented direct PostHog API",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/flags?v=2&config=true",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Direct EU flags route impersonated in another path query",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic route boundary control",
+    "requests": [
+      {
+        "name": "https://eu.i.posthog.com/lookup?route=/flags",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

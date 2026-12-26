@@ -1,0 +1,12 @@
+{
+  "name": "LinkedIn Insight Tag",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "LinkedIn advertising measurement tag.",
+  "website": "https://business.linkedin.com/advertise/ads/insight-tag",
+  "status": "supported"
+}

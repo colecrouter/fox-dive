@@ -1,0 +1,16 @@
+{
+  "positive": [
+    {
+      "prosemirrorViewDesc": true,
+      "prosemirrorEditorSurface": true
+    }
+  ],
+  "negative": [
+    {
+      "prosemirrorViewDesc": true
+    },
+    {
+      "prosemirrorEditorSurface": true
+    }
+  ]
+}

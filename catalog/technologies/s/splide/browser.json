@@ -1,0 +1,34 @@
+[
+  {
+    "pattern": "Splide 4.1.4 mounted standard carousel",
+    "expected": true,
+    "html": "<section class=\"splide\" aria-label=\"Featured\"><div class=\"splide__track\"><ul class=\"splide__list\"><li class=\"splide__slide\">A</li><li class=\"splide__slide\">B</li></ul></div></section>",
+    "ready": ".splide.is-initialized",
+    "package": "@splidejs/splide",
+    "entry": "import Splide from '@splidejs/splide'; new Splide(root.querySelector('.splide')).mount()",
+    "stylesheet": {
+      "file": "dist/css/splide.min.css"
+    }
+  },
+  {
+    "pattern": "Splide 4.1.4 loop carousel with CDN CSS removed",
+    "expected": true,
+    "html": "<div class=\"splide\" aria-label=\"Gallery\"><div class=\"splide__track\"><ul class=\"splide__list\"><li class=\"splide__slide\">One</li><li class=\"splide__slide\">Two</li><li class=\"splide__slide\">Three</li></ul></div></div>",
+    "ready": ".splide.is-initialized",
+    "package": "@splidejs/splide",
+    "entry": "import Splide from '@splidejs/splide'; new Splide(root.querySelector('.splide'),{type:'loop',perPage:2}).mount()",
+    "stylesheet": {
+      "file": "dist/css/splide.min.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "Swiper rendered control",
+    "expected": false,
+    "html": "<div class=\"swiper\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\">A</div></div></div>",
+    "ready": ".swiper-initialized",
+    "package": "swiper",
+    "entry": "import Swiper from 'swiper'; new Swiper(root.querySelector('.swiper'))"
+  }
+]

@@ -1,7 +1,7 @@
 {
   "runtime": {
-    "status": "untested",
-    "reason": "No target binding check. A stable own property could identify a component without distinctive markup."
+    "status": "investigated",
+    "reason": "The downloaded 3.3.7 and 4.5.3 files registered a jQuery Button plugin; only 4.5.3 exposed window.bootstrap. The jQuery and Popper control had neither. No runtime rule for customized or individually bundled components was verified."
   },
   "javascript": {
     "status": "untested",
@@ -10,5 +10,13 @@
   "css": {
     "status": "investigated",
     "reason": "The full theme and RTL build have both property and component signatures. Selective builds can omit the required rules."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "MaxCDN 3.3.7 and cdnjs 4.5.3 plain and bundle scripts matched exact versioned paths without Bootstrap markup or CSS. Generic basenames and Popper are insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained script timing after removal for both CDN hosts. Fetch and link initiators are excluded. Early requests can be evicted."
   }
 }

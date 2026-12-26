@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Both Select2 and the SelectWoo fork render this selection chain. Single and multiple selects use the same markup across all four tested SelectWoo builds. A shared DOM match identifies the family."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Inspected package stylesheets; selectors such as .select2-container and .select2-selection can be copied by themes. The namespaced parent-child DOM structure and exact package asset paths are stronger."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Allowlisted package select2 script and stylesheet files on jsDelivr and unpkg. Exercised the 4.1.0-rc.0 and 4.0.13 packages locally, with CDN paths for 4.2.0 and 4.1.0-rc.0; unrelated language files and a sibling theme stay negative."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A passive stylesheet timing entry for the exact Select2 4.2.0 path matched with link initiator; the same URL with img initiator did not. Removed-CDN-CSS rendering retained its link timing. Entries can be cleared or evicted."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "In fresh Chromium pages SelectWoo 1.0.10 installed both jQuery.fn.select2 and jQuery.fn.selectWoo. The helpers are aliases. Load order and other forks can change runtime ownership."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No trained reference or structural detector was added. A bundled Select2 import with custom markup and no recognized CDN URL can be missed."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Select2 is a browser library and no product-specific navigation metric was observed."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No product-specific document response header was observed; assets are delivered as page resources."
+  }
+}

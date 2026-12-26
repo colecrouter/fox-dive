@@ -15,9 +15,65 @@
       "tex-svg.js",
       "es5/tex-mml-chtml.js",
       "es5/tex-chtml.js",
-      "es5/tex-svg.js"
+      "es5/tex-svg.js",
+      "MathJax.js"
     ],
     "reason": "Named mathjax distribution script on a package CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2Cdnjs",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/mathjax/{version}/MathJax.js",
+    "reason": "Versioned MathJax loader referenced or observed on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2CdnjsLoaderMin",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/mathjax/{version}/MathJax.min.js",
+    "reason": "Versioned MathJax loader referenced or requested on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2CdnjsTexAmsHtml",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/mathjax/{version}/config/TeX-AMS_HTML.js",
+    "reason": "Versioned MathJax TeX/AMS configuration script referenced or requested on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2CdnjsTexAmsChtml",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/mathjax/{version}/config/TeX-AMS_CHTML.js",
+    "reason": "Versioned MathJax TeX/AMS configuration script referenced or requested on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mathjaxV2CdnjsTexAmsSvg",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/mathjax/{version}/config/TeX-AMS_SVG.js",
+    "reason": "Versioned MathJax TeX/AMS configuration script referenced or requested on cdnjs.",
     "specificity": "distinctive"
   }
 ]

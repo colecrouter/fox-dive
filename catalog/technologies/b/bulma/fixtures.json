@@ -1,0 +1,19 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/bulma@0.9.4/css/bulma-rtl.min.css\">",
+    "<style>.title{color:var(--bulma-title-color)}.label{color:var(--bulma-label-color)}.panel-heading{font-size:var(--bulma-panel-heading-size)}</style><h1 class=\"title\">Orders</h1>",
+    "<style>.bulma-panel-heading{font-size:var(--bulma-panel-heading-size)}.bulma-message-header{font-weight:var(--bulma-message-header-weight)}.bulma-navbar-burger{border-radius:var(--bulma-burger-border-radius)}</style><p class=\"bulma-panel-heading\">Orders</p>",
+    "<style>.tile.is-ancestor{margin-top:-0.75rem}.panel-heading{border-radius:6px 6px 0 0}.message-header{border-radius:4px 4px 0 0}.modal-card-title{font-size:1.5rem}</style><div class=\"tile is-ancestor\">Orders</div>"
+  ],
+  "negative": [
+    "<section class=\"section\"><button class=\"button is-primary\">Start</button><div class=\"field\"><div class=\"control\"><input class=\"input\"></div></div></section>",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/bulma-theme@1.0.4/css/bulma.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net.example.com/npm/bulma@1.0.4/css/bulma.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/example@1/example.css?next=/bulma@1.0.4/css/bulma.min.css\">",
+    "<link rel=\"stylesheet\" href=\"/assets/bulma.min.css\">",
+    "<style>.title{color:var(--bulma-title-color)}.label{color:var(--bulma-label-color)}</style><p class=\"title\">An isolated style example</p>",
+    "<style>.tile.is-ancestor{margin-top:-0.75rem}.panel-heading{border-radius:6px 6px 0 0}.message-header{border-radius:4px 4px 0 0}</style><p class=\"panel-heading\">A partial legacy lookalike</p>",
+    "<style>:root {--bulma-demo-0:0; --bulma-demo-1:0; --bulma-demo-2:0; --bulma-demo-3:0; --bulma-demo-4:0; --bulma-demo-5:0; --bulma-demo-6:0; --bulma-demo-7:0; --bulma-demo-8:0; --bulma-demo-9:0; --bulma-demo-10:0; --bulma-demo-11:0; --bulma-demo-12:0; --bulma-demo-13:0; --bulma-demo-14:0; --bulma-demo-15:0; --bulma-demo-16:0; --bulma-demo-17:0; --bulma-demo-18:0; --bulma-demo-19:0; --bulma-demo-20:0; --bulma-demo-21:0; --bulma-demo-22:0; --bulma-demo-23:0;}</style><h1 class=\"title\">Tokens only</h1>"
+  ]
+}

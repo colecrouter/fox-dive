@@ -1,0 +1,26 @@
+[
+  {
+    "key": "prestashopGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"PrestaShop\" i]",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names PrestaShop."
+  },
+  {
+    "key": "prestashopCart",
+    "selector": ".blockcart.cart-preview:is([data-refresh-url$=\"/module/ps_shoppingcart/ajax\"], [data-refresh-url*=\"/module/ps_shoppingcart/ajax?\"], [data-refresh-url*=\"?module=ps_shoppingcart&\"], [data-refresh-url*=\"&module=ps_shoppingcart&\"])",
+    "specificity": "supporting",
+    "reason": "A cart preview refreshes through the PrestaShop shopping cart module."
+  },
+  {
+    "key": "prestashopInlineConfig",
+    "probe": {
+      "inlineAll": [
+        "var prestashop = {\"cart\":{",
+        "\"urls\":{",
+        "\"base_url\":"
+      ]
+    },
+    "specificity": "supporting",
+    "reason": "An inline PrestaShop declaration contains the cart and storefront URL configuration."
+  }
+]

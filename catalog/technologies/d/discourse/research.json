@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Pinned 3.3 and 3.5 templates declare application startup markup. Generator, preloaded data shell, crawler topic and forum-served embed document have separate cases. Older standalone preload data paired with a relative startup preload was tested; CDN and subpath variants remain untested."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Themes can replace forum styles. Widely used classes such as wrap and topic-list need product-specific context."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The application and embed declare fingerprinted asset paths whose origin can vary. The embed rule requires its marked script and referer markup in the document head."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated removed startup script and wrong initiator check abstention. Passive path rules do not establish asset identity across arbitrary origins and build digests."
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reason": "The local shell replay stops before the real Ember initialization. A pinned Discourse runtime compared with plain Ember could recover pages stripped of setup markup."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundle comparison was run. Common Ember exports are shared with unrelated applications."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "Navigation timing was outside the template replay. Deployment characteristics require comparison across hosting providers."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "The source replay did not capture selected document response fields. Standard server headers would need evidence specific to the forum."
+  }
+}

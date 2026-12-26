@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The 1.6 generator identifies the product. Classic and Hummingbird cart routes require corroboration from a same-script inline declaration with cart and base URL configuration. Literal probes can miss rewritten declarations and cannot parse comments."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Theme styles are Bootstrap derived. No product-specific declaration group was selected."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact shopping cart and search bar module script paths are covered. Combined assets can hide the module paths."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script timing covers exact official module scripts, including removed declarations. Bundled or renamed assets lose this signal."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The own prestashop.urls object is exercised with a synthetic initialized page. The markup fallback uses descriptive property names without token properties."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Front-end bundles mix theme and third-party code. No references trained."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No PrestaShop metric found."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "1.6 sends Powered-By: PrestaShop, which is outside the collected header fields."
+  }
+}

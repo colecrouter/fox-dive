@@ -10,5 +10,6 @@
   "website": "https://vuejs.org/",
   "package": "vue",
   "icon": "icon.svg",
-  "status": "supported"
+  "status": "supported",
+  "description": "JavaScript framework for building reactive user interfaces."
 }

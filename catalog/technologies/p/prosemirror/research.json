@@ -1,0 +1,34 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "The public view stylesheet can be used independently of an editor. App and wrapper styles are optional."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Current, older, and Tiptap views emit the ProseMirror class with an editing attribute. Saved HTML, copied roots, and generic editability do not establish a mount."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundle fingerprint was selected. State-only imports and unmounted wrappers need to remain clear when evaluating bundle attribution."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Package CDN paths identify delivered assets, while ordinary app bundles hide the package path and delivered assets can remain unused."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Navigation response headers are not provided by the page editor."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The mounted view and rendered children own pmViewDesc. Destruction can leave an undefined own property on an existing mount. The sampled own-name check cannot inspect a value or require the selector to match the same node."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Navigation Server-Timing names are not provided by the page editor."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A real captured CDN stylesheet timing survived removal of its link in the local browser, with no mounted view. A first-party app.js URL did not identify the package."
+  }
+}

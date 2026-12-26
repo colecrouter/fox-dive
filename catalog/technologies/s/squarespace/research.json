@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Paired publisher comments observed on 7.0 and 7.1 demos. Rejected lone comments, copied block classes and inline script text."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact publisher asset host and two observed script filename stems. Media hosts and individual component asset hosts are insufficient. Bedford and Paloma Fluid source confirm the exact definitions.sqspcdn.com host and stable website component script namespace across form, newsletter and imageFluid. Stylesheet-only use and proxied copies are outside this signal."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Published performance script produced a script timing entry after DOM removal in isolated Chromium with a local response and other routes blocked. The newsletter script signal survived node removal with an isolated Chromium stub response. The ordinary rendered fixture measures the late declaration because the harness blocks the external request. Fetch initiators stayed clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Website ID path in the publisher's emitted context and a minimal rendered replay. The renderer did not execute full template initialization. Full component initialization and component-only runtime attribution remain unverified."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Exact Server: Squarespace observed on three first-party demos. Other hosts and fronting proxies may differ."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Style URLs were observed without checking unique stylesheet contents or overlap with copied themes."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No attributable document navigation timing name established."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Hosted platform bundles were sampled for delivery and runtime evidence. Structural attribution and shared components were not surveyed."
+  }
+}

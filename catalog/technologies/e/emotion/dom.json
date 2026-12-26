@@ -1,0 +1,20 @@
+[
+  {
+    "key": "emotionSheet",
+    "selector": "style[data-emotion][data-s='']:not([data-emotion='']):not([data-emotion*=' '])",
+    "specificity": "distinctive",
+    "reason": "Style element has a single data-emotion key and an empty data-s attribute."
+  },
+  {
+    "key": "emotionServer",
+    "selector": "style[data-emotion*=' ']:not([data-emotion^=' ']):not([data-emotion$=' ']):not(:empty)",
+    "specificity": "distinctive",
+    "reason": "Nonempty style element has a space-separated data-emotion value."
+  },
+  {
+    "key": "emotionLegacy",
+    "selector": "style[data-emotion-css]:not([data-emotion-css='']):not([data-emotion-css^=' ']):not([data-emotion-css$=' ']):not(:empty)",
+    "specificity": "distinctive",
+    "reason": "Nonempty style element has a populated data-emotion-css attribute."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<form><div class=\"h-captcha\" data-sitekey=\"site-key\"></div></form>",
+    "<div class=\"h-captcha\" data-sitekey=\"site-key\" data-size=\"invisible\"></div>",
+    "<script async defer src=\"https://js.hcaptcha.com/1/api.js?render=explicit&amp;onload=fixtureReady\"></script>",
+    "<script src=\"https://hcaptcha.com/1/api.js\"></script>",
+    "<button class=\"h-captcha\" data-sitekey=\"fixture-site\" data-callback=\"fixtureSubmit\">Send</button>"
+  ],
+  "negative": [
+    "<div class=\"g-recaptcha\" data-sitekey=\"site-key\"></div>",
+    "<div class=\"h-captcha\"></div>",
+    "<script src=\"https://js.hcaptcha.com/unrelated.js?next=/1/api.js\"></script>",
+    "<script src=\"https://hcaptcha.com/siteverify\"></script>",
+    "<img src=\"https://js.hcaptcha.com/1/api.js\">",
+    "<button class=\"h-captcha\" data-sitekey=\"\">Send</button>"
+  ]
+}

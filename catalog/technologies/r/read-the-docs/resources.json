@@ -1,0 +1,14 @@
+[
+  {
+    "key": "readTheDocsCommunityHost",
+    "documentSubdomain": "readthedocs.io",
+    "reason": "The document is on a default Read the Docs Community project hostname.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "readTheDocsBusinessHost",
+    "documentSubdomain": "readthedocs-hosted.com",
+    "reason": "The document is on a default Read the Docs Business project hostname.",
+    "specificity": "distinctive"
+  }
+]

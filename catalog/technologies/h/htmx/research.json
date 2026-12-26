@@ -6,5 +6,17 @@
   "javascript": {
     "status": "untested",
     "reason": "Rendered tests score page evidence only. Static analysis could identify a private bundle without surviving page markers."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "cdnjs 1.9.12 and 2.0.4 list exact browser filenames. Extension, package-neighbor and arbitrary local filename controls did not activate. Bare npm endpoints and private paths without DOM or runtime evidence remain a gap."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium executed routed local release assets. Removed classic loaders and imports with no external script element recorded script timing, and an inspection fetch stayed negative. Timing can be cleared or evicted."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The existing bundled recipe exercises the htmx-internal-data binding after process(root) and a click. The lookalike markup control never initializes htmx. The private binding and sampling limits may hide late or differently packaged widgets."
   }
 }

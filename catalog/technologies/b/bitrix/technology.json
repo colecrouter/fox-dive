@@ -1,0 +1,14 @@
+{
+  "name": "Bitrix",
+  "layers": [
+    "content",
+    "server"
+  ],
+  "functions": [
+    "cms",
+    "framework"
+  ],
+  "description": "PHP web framework and CMS used by 1C-Bitrix Site Management and self-hosted Bitrix24.",
+  "website": "https://www.1c-bitrix.ru/",
+  "status": "supported"
+}

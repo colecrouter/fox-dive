@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Publisher pages emit inline BX setup and data-skip-moving scripts. Both were rejected: inline strings match copied text, and embed snippets carry data-skip-moving onto other sites. Composite bxdynamic markers exist in the distribution and were not tested."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Core stylesheets are shared with embeds and admin extensions. Only the cache directory reference is used, under resources."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Core script endings were observed on two publisher pages and ship in both distributions. Cache directory fragments follow the distribution asset manager and have synthetic cases only."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium replay kept the core script signal after tag removal. Cache aggregate filenames vary by site and template, so removed cache scripts have no timing route."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "BX.bitrix_sessid is defined by both distribution releases in core.js and core.min.js and survived a renamed aggregate."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No fingerprints or structural module. The runtime helper covers the tested renamed aggregate."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No documented Bitrix navigation metric was established."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "Bitrix sends identifying response fields in some setups, but they are outside the selected document allowlist and were not evaluated."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Tagged 11.0, 14.0 and 29.1 releases emit the classed graph. Paired comments cover modern and legacy names, including Premium forms defined by release source. Chromium observed schema-only, comment-only and combined variants, plus unclassed older markup and a WordPress core control. Both signals may be suppressed or stripped."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Generated SEO metadata does not require a distinctive stylesheet."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Offline WordPress replay found no required product-specific resource on the tested posts. Arbitrary plugin paths can persist independently of emitted metadata."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium Resource Timing recorded ordinary core and theme assets and no product-specific requests in the tested default and filtered posts."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The WordPress 7.0 Chromium replay found no Yoast-named window property on 2.0, 10.0 or 29.1 posts or the core-only control. The frontend PHP output needs no runtime check."
+  },
+  "javascript": {
+    "status": "not applicable",
+    "reason": "The detected metadata is emitted by server-side PHP. The tested deployment patterns require no frontend bundle evidence."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "No product-specific navigation metrics were identified."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No product-specific response header was identified."
+  }
+}

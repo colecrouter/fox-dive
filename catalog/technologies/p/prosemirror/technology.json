@@ -1,0 +1,14 @@
+{
+  "name": "ProseMirror",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "editor"
+  ],
+  "description": "Toolkit for mounting structured rich-text editors.",
+  "website": "https://prosemirror.net/",
+  "library": true,
+  "icon": "icon.svg",
+  "status": "supported"
+}

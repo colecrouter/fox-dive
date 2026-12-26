@@ -1,0 +1,22 @@
+{
+  "positive": [
+    "<!doctype html><html><head><meta name=\"generator\" content=\"Discourse 3.5.0 - https://github.com/discourse/discourse version example\"></head><body></body></html>",
+    "<!doctype html><html><head></head><body><discourse-assets><discourse-assets-json><div class=\"hidden\" id=\"data-preloaded\" data-preloaded='{\"site\":\"{}\"}'></div></discourse-assets-json></discourse-assets></body></html>",
+    "<!doctype html><html><head></head><body class=\"crawler\"><div id=\"main-outlet\" class=\"wrap\" role=\"main\"><div id=\"post_1\" class=\"topic-body crawler-post\"><p>Community meetup</p></div></div></body></html>",
+    "<!doctype html><html><head><meta id=\"data-embedded\" data-referer=\"https://news.example/\"><script defer data-discourse-entrypoint=\"embed-application\" src=\"/assets/embed-application-a9.js\"></script></head><body><header class=\"discourse\" data-embed-state=\"loaded\"><span class=\"replies\">1 reply</span></header></body></html>",
+    "<html><body><div id=\"ember1\" class=\"ember-view\"></div><div id=\"data-preloaded\" data-preloaded=\"{}\"></div><link rel=\"preload\" as=\"script\" href=\"/assets/start-discourse-abc.js\"></body></html>"
+  ],
+  "negative": [
+    "<!doctype html><html><head><meta name=\"generator\" content=\"Discourse Tools\"></head><body></body></html>",
+    "<!doctype html><html><head><meta name=\"ember-demo/config/environment\" content=\"%7B%7D\"></head><body><div id=\"ember1\" class=\"ember-view\"><div id=\"main-outlet\" class=\"wrap\" role=\"main\"><p>Event registration</p></div></div></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"discourse-comments\"></div><iframe src=\"https://forum.example/embed/comments\"></iframe></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"data-preloaded\" data-preloaded=\"{}\"></div></body></html>",
+    "<!doctype html><html><head></head><body><discourse-assets><discourse-assets-json><div class=\"hidden\" id=\"data-preloaded\" data-preloaded=''></div></discourse-assets-json></discourse-assets></body></html>",
+    "<!doctype html><html><head><meta id=\"data-embedded\" data-referer=\"https://news.example/\"><script defer src=\"/assets/embed-application-a9.js\"></script></head><body></body></html>",
+    "<!doctype html><html><head><script defer data-discourse-entrypoint=\"embed-application\" src=\"/assets/embed-application-a9.js\"></script></head><body></body></html>",
+    "<html><body><div id=\"data-preloaded\" data-preloaded=\"{}\"></div><link rel=\"preload\" as=\"script\" href=\"/assets/start-other-abc.js\"></body></html>",
+    "<html><body><link rel=\"preload\" as=\"script\" href=\"/assets/start-discourse-abc.js\"></body></html>",
+    "<html><body><script src=\"/javascripts/embed.js\"></script></body></html>",
+    "<head><meta id=\"data-embedded\" data-referer=\"forum\"><script type=\"text/plain\" data-discourse-entrypoint=\"embed-application\" src=\"/embed.js\"></script></head>"
+  ]
+}

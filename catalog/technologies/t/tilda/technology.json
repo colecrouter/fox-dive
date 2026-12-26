@@ -1,0 +1,13 @@
+{
+  "name": "Tilda",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "cms"
+  ],
+  "description": "Block-based website builder with hosted publishing and static code export.",
+  "website": "https://tilda.cc/",
+  "status": "supported"
+}

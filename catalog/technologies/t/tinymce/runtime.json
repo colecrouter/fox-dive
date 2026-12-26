@@ -1,0 +1,26 @@
+[
+  {
+    "key": "tinyMceInit",
+    "runtime": {
+      "global": "tinymce",
+      "path": [
+        "init"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Own TinyMCE init function."
+  },
+  {
+    "key": "tinyMceEditorConstructor",
+    "runtime": {
+      "global": "tinymce",
+      "path": [
+        "Editor"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Own TinyMCE Editor constructor function."
+  }
+]

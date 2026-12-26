@@ -1,0 +1,25 @@
+[
+  {
+    "key": "slickCarouselJQueryPlugin",
+    "runtime": {
+      "global": "jQuery",
+      "path": [
+        "fn",
+        "slick"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Own slick plugin function on jQuery.fn."
+  },
+  {
+    "key": "slickCarouselElementBinding",
+    "runtime": {
+      "element": [
+        "slick"
+      ]
+    },
+    "specificity": "supporting",
+    "reason": "Own slick property on a sampled element."
+  }
+]

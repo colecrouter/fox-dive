@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Publisher HTML from two builds shows generator, generated-page hydration root and a marked main module. The root and script marker are tested in isolation."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Published CSS can be project-specific and may contain transplanted page styles. Independent ownership remains untested."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Both published builds reference a marked HTTPS script_main module. The DOM selector needs the bundle attribute. The Framer asset host also delivers media, React and Motion."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated removed main-script timing and a wrong initiator exercise abstention. The path tokens cannot constrain both the opaque project identifier and build hash, and timing omits the markup marker."
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reason": "Local Chromium replays original markup without running Framer's hosted application. A hosted runtime comparison could cover markup removed after hydration."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A generic React or Motion bundle cannot establish Framer builder ownership. No independent builder bundle comparison was run."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No reliable navigation metric was established across custom and platform domains. Hosting metrics alone would require a builder attribution check."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "The authorized inputs covered HTML declarations. Custom/reverse-proxy hosting may remove platform headers, so identity via allowed fields needs separate verification."
+  }
+}

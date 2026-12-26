@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A Chromium buy button fixture verifies the declaration in context and a preload-only control. SDK-generated payment UI was not acquired."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact v3 loader and named train paths come from pinned wrapper sources. Pricing table and buy button paths come from publisher guides."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium produced retained script timing for all supported paths with inert responses. Wrong initiator and unrelated sibling controls abstain. The frozen v3 root query negative is a suspected labeling error."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No rendered payment UI or trusted local Stripe application was supplied; stylesheet evidence may be shared across payment integrations."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "No trusted local payment app was available to compare Stripe initialization with a no-payment control."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No independently labeled bundle corpus was supplied. @stripe/stripe-js may inject versioned loaders dynamically."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No document navigation response capture was supplied; server timing may vary by host and does not identify an SDK release reliably."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No document response capture was supplied; host headers may be shared infrastructure evidence."
+  }
+}

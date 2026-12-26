@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "MediaWiki 1.39 and 1.43 output names the generator and combines the body class with a skin wrapper. The MonoBook ancestor variant qualifies. Imported parser output and ResourceLoader configuration inside comments provide insufficient evidence."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "There are multiple skins and imported articles can share parser styling. A stylesheet ownership comparison was not run."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The documented startup example uses load.php with the module in its query and a deployer-selected path. A bare loader filename on an arbitrary origin was rejected."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated removed startup script and wrong initiator check abstention. Passive path rules cannot constrain the startup module query or an arbitrary MediaWiki origin."
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reason": "The local recipe declares synthetic configuration and does not initialize ResourceLoader. A pinned server replay with Wiki.js and imported-content controls would test likely mw globals."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No ResourceLoader bundle comparison was run across skins, releases or partial imports. Shared dependencies do not identify the CMS."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "Deployment-specific navigation timing was outside the source replay and could reflect a cache rather than an application."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No navigation response capture was evaluated. PHP and proxy headers can describe unrelated applications."
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "splideStructure",
+    "selector": ".splide > .splide__track > .splide__list > .splide__slide",
+    "specificity": "distinctive",
+    "reason": "Splide root, track, list and slide form the library's carousel structure."
+  }
+]

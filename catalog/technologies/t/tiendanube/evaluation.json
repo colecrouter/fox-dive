@@ -1,0 +1,178 @@
+[
+  {
+    "pattern": "Brazilian custom-domain Nuvemshop theme",
+    "html": "<script src=\"https://acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "expected": true,
+    "source": "Minimized Brazilian merchant output at https://www.pequiperfumes.com.br/ with synthetic hash and query"
+  },
+  {
+    "pattern": "Brazilian theme with protocol-relative loader and no cart UI",
+    "html": "<script src=\"//acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script><main>Catálogo</main>",
+    "expected": true,
+    "source": "Minimized Brazilian merchant output at https://www.pequiperfumes.com.br/ with synthetic hash and query",
+    "documentUrl": "https://shop.example/"
+  },
+  {
+    "pattern": "Removed legacy storefront loader",
+    "html": "<main></main>",
+    "expected": true,
+    "source": "Minimized Brazilian merchant output at https://www.pequiperfumes.com.br/ with synthetic hash and query and offline timing replay",
+    "requests": [
+      {
+        "name": "https://acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated CloudFront tenant with copied loader name",
+    "html": "<script src=\"https://example.cloudfront.net/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Shopify page with a Nuvemshop product image",
+    "html": "<main class=\"shopify-section\"></main><img src=\"https://acdn-us.mitiendanube.com/stores/001/item.jpg\">",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Copied LS stub and generic checkout on independent shop",
+    "html": "<script>window.LS = {store:{},cart:{}};</script><a href=\"/checkout\">Checkout</a>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Argentine Cali with LinkedStore v2",
+    "html": "<script src=\"https://dcdn-us.mitiendanube.com/assets/stores/js/linkedstore-v2-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.js?v=2\"></script>",
+    "expected": true,
+    "source": "Minimized Cali demo output at https://cali-theme.mitiendanube.com/ with synthetic hash and query"
+  },
+  {
+    "pattern": "Patagonia Lightspeed layout with no legacy global",
+    "html": "<script src=\"https://lightspeed-cdn.mitiendanube.com/v1/_next/static/chunks/app/layout-cccccccccccccccc.js\"></script>",
+    "expected": true,
+    "source": "Minimized Patagonia demo at https://patagonia-theme.mitiendanube.com/ with synthetic hash"
+  },
+  {
+    "pattern": "Removed Cali v2 loader",
+    "html": "<main></main>",
+    "expected": true,
+    "source": "Minimized Cali demo output at https://cali-theme.mitiendanube.com/ with synthetic hash and query and offline timing replay",
+    "requests": [
+      {
+        "name": "https://dcdn-us.mitiendanube.com/assets/stores/js/linkedstore-v2-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.js?v=2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "LinkedStore URL used by fetch",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Original offline control",
+    "requests": [
+      {
+        "name": "https://acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL copied into a proxy query",
+    "html": "<script src=\"https://example.org/proxy?src=https://acdn-us.mitiendanube.com/assets/stores/js/linkedstore-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Vendor checkout link and generic Next.js chunk",
+    "html": "<a href=\"https://shop.mitiendanube.com/checkout\">Checkout</a><script src=\"https://example.org/v1/_next/static/chunks/app/layout-cccccccccccccccc.js\"></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Other script beside LinkedStore path",
+    "html": "<script src=\"https://acdn-us.mitiendanube.com/assets/stores/js/widget-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js?v=1\"></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Lightspeed storefront route layout without base layout",
+    "html": "<script src=\"https://lightspeed-cdn.mitiendanube.com/v1/_next/static/chunks/app/%5Bdevice%5D/%5Bhost%5D/%5BthemeState%5D/%5Bsecret%5D/layout-aaaaaaaaaaaaaaaa.js\"></script>",
+    "expected": true,
+    "source": "https://patagonia-theme.mitiendanube.com/ with anonymized build hash"
+  },
+  {
+    "pattern": "Lightspeed storefront route layout after declaration removal",
+    "html": "<main></main>",
+    "expected": true,
+    "source": "https://patagonia-theme.mitiendanube.com/ with anonymized build hash",
+    "requests": [
+      {
+        "name": "https://lightspeed-cdn.mitiendanube.com/v1/_next/static/chunks/app/%5Bdevice%5D/%5Bhost%5D/%5BthemeState%5D/%5Bsecret%5D/layout-aaaaaaaaaaaaaaaa.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same Lightspeed route layout on a lookalike CDN",
+    "html": "<script src=\"https://lightspeed-cdn.mitiendanube.com.example/v1/_next/static/chunks/app/%5Bdevice%5D/%5Bhost%5D/%5BthemeState%5D/%5Bsecret%5D/layout-aaaaaaaaaaaaaaaa.js\"></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Non-script request for the Lightspeed route",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Original offline control",
+    "requests": [
+      {
+        "name": "https://lightspeed-cdn.mitiendanube.com/v1/_next/static/chunks/app/%5Bdevice%5D/%5Bhost%5D/%5BthemeState%5D/%5Bsecret%5D/layout-aaaaaaaaaaaaaaaa.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Shared asset CDN is not a storefront document",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://dcdn-us.mitiendanube.com/"
+  },
+  {
+    "pattern": "NubeSDK theme mounts and product slot without scripts",
+    "html": "<div id=\"nubesdk-root\"></div><div id=\"nubesdk-runtime\"></div><div class=\"js-nubesdk-slot\" data-nubesdk-slot=\"product_detail\"></div>",
+    "expected": true,
+    "source": "Synthetic markup replay from https://cali-theme.mitiendanube.com/ and https://amazonas-theme.mitiendanube.com/"
+  },
+  {
+    "pattern": "Copied NubeSDK root",
+    "html": "<div id=\"nubesdk-root\"></div>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Copied NubeSDK runtime mount",
+    "html": "<div id=\"nubesdk-runtime\"></div>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Copied NubeSDK slot",
+    "html": "<div class=\"js-nubesdk-slot\" data-nubesdk-slot=\"product_detail\"></div>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "NubeSDK mounts without a slot",
+    "html": "<div id=\"nubesdk-root\"></div><div id=\"nubesdk-runtime\"></div>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "SDK-like slot without its data attribute",
+    "html": "<div id=\"nubesdk-root\"></div><div id=\"nubesdk-runtime\"></div><div class=\"js-nubesdk-slot\"></div>",
+    "expected": false,
+    "source": "Original offline control"
+  }
+]

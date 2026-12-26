@@ -1,0 +1,12 @@
+{
+  "name": "WooCommerce",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "WordPress commerce plugin for product catalogs, carts and checkout.",
+  "website": "https://woocommerce.com/",
+  "status": "supported"
+}

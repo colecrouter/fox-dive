@@ -1,0 +1,8 @@
+[
+  {
+    "key": "select2Structure",
+    "selector": ".select2-container > .selection > .select2-selection > .select2-selection__rendered",
+    "specificity": "distinctive",
+    "reason": "A Select2-family widget contains the selection container and rendered value used by Select2 and SelectWoo."
+  }
+]

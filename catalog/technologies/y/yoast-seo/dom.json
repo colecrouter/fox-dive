@@ -1,0 +1,56 @@
+[
+  {
+    "key": "yoastSchemaGraph",
+    "selector": "script.yoast-schema-graph[type=\"application/ld+json\"]:not(:empty)",
+    "specificity": "distinctive",
+    "reason": "The document contains a JSON-LD script with the yoast-schema-graph class."
+  },
+  {
+    "key": "yoastHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "This site is optimized with the Yoast SEO plugin ",
+        "end": "/ Yoast SEO plugin.",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered opening and closing comments used by Yoast SEO plugin."
+  },
+  {
+    "key": "yoastPremiumHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "This site is optimized with the Yoast SEO Premium plugin ",
+        "end": "/ Yoast SEO Premium plugin.",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered opening and closing comments used by Yoast SEO Premium plugin."
+  },
+  {
+    "key": "yoastLegacyHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "This site is optimized with the Yoast WordPress SEO plugin ",
+        "end": "/ Yoast WordPress SEO plugin.",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered opening and closing comments used by Yoast WordPress SEO plugin."
+  },
+  {
+    "key": "yoastLegacyPremiumHeadMarkers",
+    "probe": {
+      "comment": {
+        "start": "This site is optimized with the Yoast WordPress SEO Premium plugin ",
+        "end": "/ Yoast WordPress SEO Premium plugin.",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "The document contains the ordered opening and closing comments used by Yoast WordPress SEO Premium plugin."
+  }
+]

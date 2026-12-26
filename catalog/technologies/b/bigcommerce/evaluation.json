@@ -1,0 +1,193 @@
+[
+  {
+    "pattern": "Cornerstone Light hosted theme",
+    "html": "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/e/localized/dist/theme-bundle.main.js\"></script></head>",
+    "expected": true,
+    "source": "Minimized https://cornerstone-light-demo.mybigcommerce.com/ declaration with synthetic tenant and theme paths"
+  },
+  {
+    "pattern": "Cornerstone Bold theme on a custom-domain replay",
+    "html": "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js\"></script></head>",
+    "expected": true,
+    "source": "Minimized https://cornerstone-bold-demo.mybigcommerce.com/ with synthetic tenant and theme paths",
+    "documentUrl": "https://shop.example/"
+  },
+  {
+    "pattern": "Customized Stencil stylesheet with main bundle omitted",
+    "html": "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"><link rel=\"stylesheet\" data-stencil-stylesheet href=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/css/theme-example.css\"></head>",
+    "expected": true,
+    "source": "Synthetic customization using stylesheet shape observed at https://cornerstone-light-demo.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Unrelated Stencil web components and Webpack bundle",
+    "html": "<script id=\"theme-bundle-main\" src=\"https://example.org/assets/dist/theme-bundle.main.js\"></script><stencil-widget></stencil-widget>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Independent storefront with BigCommerce image and checkout link",
+    "html": "<a href=\"https://demo.mybigcommerce.com/checkout\"><img src=\"https://cdn11.bigcommerce.com/s-demo/product_images/item.jpg\"></a>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Unrelated widget copies the entire bundle declaration",
+    "html": "<script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js\"></script><main class=\"shopify-section\"></main>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Cornerstone Warm theme with a cache-busted main bundle",
+    "html": "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js?v=2\"></script></head>",
+    "expected": true,
+    "source": "Minimized https://cornerstone-warm-demo.mybigcommerce.com/ with synthetic cache query"
+  },
+  {
+    "pattern": "Meta string copied into body widget",
+    "html": "<body><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js\"></script></body>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Copied platform tag and altered CDN host",
+    "html": "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com.example.org/s-demo/stencil/example/dist/theme-bundle.main.js\"></script></head>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Copied bundle URL recorded as timing alone",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Offline stub replay without a platform declaration",
+    "requests": [
+      {
+        "name": "https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Hosted Stencil theme with platform declaration and assets omitted",
+    "html": "<meta name=\"platform\" content=\"bigcommerce.stencil\">",
+    "expected": true,
+    "source": "https://cornerstone-warm-demo.mybigcommerce.com/",
+    "documentUrl": "https://example-store.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Stencil platform declaration with checkout SDK as the only asset",
+    "html": "<meta name=\"platform\" content=\"bigcommerce.stencil\"><script src=\"https://checkout-sdk.bigcommerce.com/v1/loader.js\" defer></script>",
+    "expected": true,
+    "source": "https://cornerstone-warm-demo.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Stencil platform declaration after SDK loader removal",
+    "html": "<meta name=\"platform\" content=\"bigcommerce.stencil\">",
+    "expected": true,
+    "source": "https://cornerstone-warm-demo.mybigcommerce.com/",
+    "requests": [
+      {
+        "name": "https://checkout-sdk.bigcommerce.com/v1/loader.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Embedded checkout SDK without platform declaration",
+    "html": "<script src=\"https://checkout-sdk.bigcommerce.com/v1/loader.js\" defer></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Checkout SDK sibling path paired with platform declaration",
+    "html": "<meta name=\"platform\" content=\"bigcommerce.stencil\"><script src=\"https://checkout-sdk.bigcommerce.com/v1/loader-example.js\" defer></script>",
+    "expected": false,
+    "source": "Original offline control"
+  },
+  {
+    "pattern": "Checkout SDK fetch paired with platform declaration",
+    "html": "<meta name=\"platform\" content=\"bigcommerce.stencil\">",
+    "expected": false,
+    "source": "Original offline control",
+    "requests": [
+      {
+        "name": "https://checkout-sdk.bigcommerce.com/v1/loader.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "BigCommerce store service without storefront markup",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://login.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Nested hosted domain with platform marker",
+    "html": "<meta name=\"platform\" content=\"bigcommerce.stencil\">",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://api.example-store.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Hosted cart SDK with the Stencil head omitted",
+    "html": "<script src=\"https://checkout-sdk.bigcommerce.com/v1/loader.js\"></script>",
+    "expected": true,
+    "source": "Synthetic declaration replay from https://cornerstone-warm-demo.mybigcommerce.com/cart.php and https://cornerstone-bold-demo.mybigcommerce.com/",
+    "documentUrl": "https://sample.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Hosted cart SDK after declaration removal",
+    "html": "<main></main>",
+    "expected": true,
+    "source": "Synthetic declaration replay from https://cornerstone-warm-demo.mybigcommerce.com/cart.php and https://cornerstone-bold-demo.mybigcommerce.com/",
+    "requests": [
+      {
+        "name": "https://checkout-sdk.bigcommerce.com/v1/loader.js",
+        "initiatorType": "script"
+      }
+    ],
+    "documentUrl": "https://sample.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Hosted domain without the checkout loader",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://sample.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Embedded checkout loader on an external storefront",
+    "html": "<script src=\"https://checkout-sdk.bigcommerce.com/v1/loader.js\"></script>",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://sample.example/"
+  },
+  {
+    "pattern": "Checkout loader on a nested service hostname",
+    "html": "<script src=\"https://checkout-sdk.bigcommerce.com/v1/loader.js\"></script>",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://api.sample.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Lookalike checkout SDK path on a hosted document",
+    "html": "<script src=\"https://checkout-sdk.bigcommerce.com/v1/other.js\"></script>",
+    "expected": false,
+    "source": "Original offline control",
+    "documentUrl": "https://sample.mybigcommerce.com/"
+  },
+  {
+    "pattern": "Hosted document fetching SDK outside a script initiator",
+    "html": "<main></main>",
+    "expected": false,
+    "source": "Original offline control",
+    "requests": [
+      {
+        "name": "https://checkout-sdk.bigcommerce.com/v1/loader.js",
+        "initiatorType": "fetch"
+      }
+    ],
+    "documentUrl": "https://sample.mybigcommerce.com/"
+  }
+]

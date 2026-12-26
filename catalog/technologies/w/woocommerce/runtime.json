@@ -1,0 +1,14 @@
+[
+  {
+    "key": "wooFrontendAjax",
+    "runtime": {
+      "global": "woocommerce_params",
+      "path": [
+        "wc_ajax_url"
+      ],
+      "type": "string"
+    },
+    "specificity": "distinctive",
+    "reason": "WooCommerce frontend settings expose the commerce AJAX URL."
+  }
+]

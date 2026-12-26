@@ -33,7 +33,7 @@ export type Scan = {
 /** Serialized into the extension popup. Keep only file indexes and reasons,
  * never script URLs or source. Timings are the popup's rounded milliseconds,
  * excluding the CDP polling interval and the time to open the popup. */
-function readScan(deep: boolean): Scan {
+export function readScan(deep: boolean): Scan {
 	const status = document.querySelector("#status")!.textContent!;
 	if (
 		!document.querySelector("#coverage") ||

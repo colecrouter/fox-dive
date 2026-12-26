@@ -1,0 +1,15 @@
+{
+  "name": "Splide",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Lightweight, accessible slider and carousel library.",
+  "website": "https://splidejs.com/",
+  "package": "@splidejs/splide",
+  "library": true,
+  "status": "supported"
+}

@@ -1,18 +1,34 @@
 {
+  "dom": {
+    "status": "investigated",
+    "reason": "The existing map and tile-pane relationship matched a Leaflet 0.7.7 wrapper and a 1.9.4 module map without controls. A lone class is insufficient. The import map check establishes a declaration."
+  },
   "css": {
     "status": "investigated",
-    "reason": "Leaflet styles use class selectors without a reliable custom property group. A local stylesheet alone may go unseen."
+    "reason": "Versioned distribution styles identify a stylesheet via its URL. A copied theme can reuse Leaflet classes, and the 0.7.7 and 1.9.4 styles lack a usable custom property family. Local stylesheet-only and inaccessible CSSOM cases may go unseen."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Verified root cdnjs release files for 0.7.7 and 1.9.4 and retained the npm-CDN allowlist. The new rules require exact Leaflet file paths on the exact CDN host."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained link timing for both pinned cdnjs stylesheets after removal. The exact URL and link initiator also record failed loads and may include preload, so the rule reports a requested asset at Probable. Fetch and neighboring files stay clear. Timing eviction can hide removed assets."
   },
   "runtime": {
     "status": "investigated",
-    "reason": "The global L is ambiguous and module builds can omit it. An unmounted map may leave no DOM evidence."
+    "reason": "Loading the 0.7.7 UMD wrapper creates L.map and mounting adds the expected panes. An unrelated page also defines L. The 1.9.4 module path can omit the global, so attribution uses rendered markup or exact assets."
   },
   "javascript": {
     "status": "unavailable",
-    "reason": "No trained reference or structural module for Leaflet in this page draft. An opaque bundle before rendering could be missed."
+    "reason": "This page entry has no trained reference or structural check. Opaque bundles can be invisible before a map mounts."
   },
-  "dom": {
-    "status": "investigated",
-    "reason": "The map references a package. A remapped specifier alone is insufficient. No module load is inferred."
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Leaflet is client-side. Navigation metrics would describe the serving application or infrastructure."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Rendering the map does not identify the server producing the document headers."
   }
 }

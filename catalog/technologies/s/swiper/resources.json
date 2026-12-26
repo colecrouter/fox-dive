@@ -30,9 +30,81 @@
       "swiper-bundle.min.css",
       "swiper.css",
       "swiper.min.css",
-      "swiper-bundle.css"
+      "swiper-bundle.css",
+      "dist/js/swiper.js",
+      "dist/js/swiper.min.js",
+      "dist/css/swiper.css",
+      "dist/css/swiper.min.css",
+      "js/swiper.js",
+      "js/swiper.min.js",
+      "css/swiper.css",
+      "css/swiper.min.css"
     ],
-    "reason": "Swiper distribution asset referenced or observed on a package CDN.",
+    "reason": "Swiper distribution asset referenced or requested on a package CDN.",
     "specificity": "identifying"
+  },
+  {
+    "key": "swiperCdnjsScript",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/Swiper/{version}/js/swiper.js",
+    "reason": "Script reference or script-initiated request to a versioned Swiper JavaScript path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "swiperCdnjsMinScript",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ajax/libs/Swiper/{version}/js/swiper.min.js",
+    "reason": "Script reference or script-initiated request to a versioned Swiper JavaScript path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "swiperCdnjsStylesheet",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/ajax/libs/Swiper/{version}/css/swiper.css",
+    "reason": "Stylesheet link to a versioned Swiper CSS path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "swiperCdnjsStylesheetTiming",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "request",
+    "path": "/ajax/libs/Swiper/{version}/css/swiper.css",
+    "reason": "Link-initiated request to a versioned Swiper CSS path on cdnjs.",
+    "specificity": "distinctive",
+    "initiator": "link"
+  },
+  {
+    "key": "swiperCdnjsMinStylesheet",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/ajax/libs/Swiper/{version}/css/swiper.min.css",
+    "reason": "Stylesheet link to a versioned Swiper CSS path on cdnjs.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "swiperCdnjsMinStylesheetTiming",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "request",
+    "path": "/ajax/libs/Swiper/{version}/css/swiper.min.css",
+    "reason": "Link-initiated request to a versioned Swiper CSS path on cdnjs.",
+    "specificity": "distinctive",
+    "initiator": "link"
   }
 ]

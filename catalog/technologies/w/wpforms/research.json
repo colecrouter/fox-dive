@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Pinned Lite renderer structures are covered with and without generated hidden inputs. Branding, confirmation alone and generic field names stayed clear."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact default plugin namespaces and verified release basenames. Relocation that changes the suffix is invisible."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Offline Chromium replay observes script initiators after delayed insertion and removal. A timing entry cannot establish successful production delivery."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Plugin runtime was not initialized in WordPress. The offline script timing replay used stubs."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No structural bundle fingerprints were investigated."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Stylesheet fingerprints were outside the tested renderer and loader evidence."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No CMS server response capture was used."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No characteristic navigation metrics were investigated."
+  }
+}

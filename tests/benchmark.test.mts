@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { checkBudget } from "./comparison/collector.mts";
 import { headers, summarize, timing } from "./comparison/summary.mts";
 import infrastructure from "../tools/evaluation/deployments/benchmark/headers.json" with { type: "json" };
 
@@ -14,6 +15,16 @@ test("timing uses midpoint median and nearest-rank p95", () => {
 	});
 	assert.throws(() => timing([]));
 	assert.throws(() => timing([1, NaN]));
+});
+
+test("collector budgets report size and both latency overruns independently", () => {
+	const row = { name: "test", medianMs: 5, median: 5, p95: 10 };
+	assert.deepEqual(checkBudget(120 * 1024, [row]), []);
+	assert.deepEqual(checkBudget(120 * 1024 + 1, [{ ...row, median: 6 }]), [
+		"plan bytes",
+		"test median",
+	]);
+	assert.deepEqual(checkBudget(1, [{ ...row, p95: 11 }]), ["test p95"]);
 });
 
 test("controlled reload preserves ordinary hits without activating negative controls", () => {

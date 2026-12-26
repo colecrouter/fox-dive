@@ -1,0 +1,16 @@
+{
+  "name": "Livewire",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering",
+    "reactivity"
+  ],
+  "description": "Server-driven reactive component framework for Laravel.",
+  "website": "https://livewire.laravel.com",
+  "icon": "icon.svg",
+  "status": "supported"
+}

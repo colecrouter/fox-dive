@@ -1,0 +1,8 @@
+[
+  {
+    "key": "readTheDocsAddons",
+    "selector": "head:not(:has(base[href])):has(>meta[name=readthedocs-project-slug][content]:not([content=\"\"])):has(>meta[name=readthedocs-version-slug][content]:not([content=\"\"]))>script[async][src=\"/_/static/javascript/readthedocs-addons.js\"]",
+    "reason": "The document head contains the injected Read the Docs Addons script and project and version metadata.",
+    "specificity": "distinctive"
+  }
+]

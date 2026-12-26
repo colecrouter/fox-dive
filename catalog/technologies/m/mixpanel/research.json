@@ -1,6 +1,34 @@
 {
+  "dom": {
+    "status": "investigated",
+    "reason": "The maintained snippet declares a CDN script. The inline module case remains unresolved because inert HTML cannot establish that an import loaded. Generic global names and button IDs do not identify the SDK."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Existing publisher CDN evidence is preserved. The npm rule is limited to exact browser distribution filenames and excludes the separate mixpanel server package."
+  },
   "timing": {
     "status": "investigated",
-    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+    "reason": "Replayed a removed resource in Chromium with an inert intercepted response in the earlier phase. The current pilot exercised the regional browser SDK via XHR and sendBeacon with egress blocked. Timing shows an attempt, with possible eviction or inhibition by consent. The documented direct Track Events route also identifies an attempted Mixpanel call on its exact regional API host, including fetch and the path without a trailing slash."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Offline Chromium reproduced the same own _jsc function and persistence and people objects with __loaded true in initialized globals and minified classic scripts from mixpanel-browser 2.49.0 and 2.88.0, including opted-out clients. The minified releases rename request_batchers. The rule requires the named window client, so private modules and renamed instances remain invisible to this check."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Pinned mixpanel-browser releases were included in minified application bundles. No reference fingerprints were trained. A custom proxy or silent bundle can hide the browser SDK from URL-based detection."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The analytics client does not require a stylesheet for measurement. Generic widget styling does not identify the browser SDK."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "These browser integrations run independently of the document server. No product-specific navigation metric is needed to initialize them."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The integration runs in the browser and adds no documented selected response header to the tracked page. Cross-origin resource response fields are outside the collector."
   }
 }

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Renamed 8.9.0 and 4.9.11 iframe mounts produced distinctive shell and iframe structures. CKEditor and Quill stayed clear. Inline editing and exported content do not expose either iframe pattern."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "TinyMCE skins do not establish an editor instance. No stylesheet fingerprint or standalone theme detection was tested."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Verified exact npm browser files on jsDelivr and unpkg and the WordPress 7.0 core TinyMCE path. Cloud-only and renamed loaders may escape these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Both real npm and WordPress loaders left script records after removal in Chromium. Fetching the npm file as data did not supply the signal."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Own tinymce.init and tinymce.Editor appeared on loading 8.9.0 and 4.9.11 and persisted through inline mounting. A one-method shim, CKEditor and Quill did not provide the pair. API availability does not establish active editing."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No standalone structural or fingerprint attribution was evaluated. A renamed bundle with no qualifying runtime or markup may need this channel."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The library runs in the client and does not define the embedding document's navigation metrics."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The embedding document can be served from an unrelated origin using ordinary response headers."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Elementor",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "editor"
+  ],
+  "description": "WordPress website builder with classic widgets and atomic elements.",
+  "website": "https://elementor.com/",
+  "status": "supported"
+}

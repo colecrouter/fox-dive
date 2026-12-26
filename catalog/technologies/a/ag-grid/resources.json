@@ -1,0 +1,40 @@
+[
+  {
+    "key": "agGridCommunityDistribution",
+    "package": "ag-grid-community",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/ag-grid-community.js",
+      "dist/ag-grid-community.min.js",
+      "dist/ag-grid-community.noStyle.js",
+      "dist/ag-grid-community.min.noStyle.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "AG Grid Community browser bundle referenced or observed on a package CDN."
+  },
+  {
+    "key": "agGridEnterpriseDistribution",
+    "package": "ag-grid-enterprise",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/ag-grid-enterprise.js",
+      "dist/ag-grid-enterprise.min.js",
+      "dist/ag-grid-enterprise.noStyle.js",
+      "dist/ag-grid-enterprise.min.noStyle.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "AG Grid Enterprise browser bundle referenced or observed on a package CDN."
+  }
+]

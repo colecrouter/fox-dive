@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mediawikiCoreGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"MediaWiki\" i], head > meta[name=\"generator\" i][content^=\"MediaWiki \" i]",
+    "specificity": "distinctive",
+    "reason": "The document declares MediaWiki as its generator."
+  },
+  {
+    "key": "mediawikiCoreSkin",
+    "selector": "body.mediawiki div.mw-body-content div#mw-content-text, body.mediawiki div#mw-content-text.mw-body-content",
+    "specificity": "distinctive",
+    "reason": "The MediaWiki body class surrounds the core skin content wrapper and content area."
+  }
+]

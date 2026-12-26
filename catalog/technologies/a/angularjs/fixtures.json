@@ -5,7 +5,14 @@
     "<main class=\"ng-scope\"><p ng-bind=\"x\" class=\"ng-binding\"></p></main>",
     "<button ng-repeat=\"item in items\" ng-click=\"choose(item)\"></button>",
     "<section data-ng-repeat=\"p in people\"><input data-ng-model=\"p.name\"></section>",
-    "<main x-ng-app=\"inventory\"></main>"
+    "<main x-ng-app=\"inventory\"></main>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.5.6/angular.min.js\"></script>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js?cache=1\"></script>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/angular@1.5.11/angular.js\"></script>",
+    "<script src=\"https://unpkg.com/angular@1.5.11/angular.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js?cache=1\"></script>",
+    "<script src=\"https://unpkg.com/angular@1.8.3/angular.js\"></script>"
   ],
   "negative": [
     "<main ng-version=\"20\"><input ng-model=\"demo\">",
@@ -14,6 +21,21 @@
     "<p class=\"ng-binding\" ng-bind=\"x\">",
     "<li ng-repeat=\"item in items\">{{item}}</li><input ng-model=\"filter\">",
     "<button ng-click=\"save()\" ng-model=\"saved\"></button>",
-    "<div *ngFor=\"let row of rows\"><input [(ngModel)]=\"row.name\"></div>"
+    "<div *ngFor=\"let row of rows\"><input [(ngModel)]=\"row.name\"></div>",
+    "<app-root ng-version=\"20.0.0\"></app-root>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js\"></script>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js\"></script>",
+    "<script src=\"https://ajax.googleapis.com.example.test/ajax/libs/angularjs/1.8.2/angular.min.js\"></script>",
+    "<script src=\"/assets/angular.min.js\"></script>",
+    "<link rel=\"preload\" as=\"script\" href=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js\">",
+    "<!-- <script src=\"https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js\"></script> -->",
+    "<script src=\"https://unpkg.com/angular-route@1.8.3/angular-route.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/angular-animate@1.5.11/angular-animate.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@angular/core@20.0.0/fesm2022/core.mjs\"></script>",
+    "<script src=\"https://unpkg.com/angular@1.8.3/index.js\"></script>",
+    "<script src=\"https://unpkg.com/angular@1.8.3/docs/angular.js\"></script>",
+    "<script src=\"https://unpkg.com.example.test/angular@1.8.3/angular.js\"></script>",
+    "<link rel=\"preload\" as=\"script\" href=\"https://unpkg.com/angular@1.5.11/angular.min.js\">",
+    "<script type=\"text/plain\" src=\"https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js\"></script>"
   ]
 }

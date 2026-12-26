@@ -1,0 +1,34 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "Content-only styles are published separately and can be used on saved content. Style names do not prove editor setup."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Classic, Inline and Decoupled produce a CKEditor 5 editable root with a shared class combination. Classic-only chrome misses the other types. Saved ck-content and copied editor UI are insufficient."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundle fingerprint was selected because retaining an editor constructor in a bundle does not prove a view has mounted."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Official release paths identify requested SDK files. App-local standalone builds can have opaque paths, and a declared SDK does not identify an initialized editor."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Navigation response headers are not provided by the page editor."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Mounted CKEditor 5 editable elements own ckeditorInstance. A retained Decoupled editable can keep the own property with a null value. CKEditor 4 uses a different instance registry and a generic expando. The sampled check reads only own names, and runs independently of the DOM selector."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Navigation Server-Timing names are not provided by the page editor."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A local Chromium delivery replay captured a stylesheet link request after removal of the tag. Publication-only content remained clear."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The hosted integrations declare a regional script URL. Inline boilerplate, the queued posthog stub and ordinary markup do not establish that the SDK loaded."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Regional asset hosts and exact moving, major-version and full-version array.js paths are distinct from app and ingestion hosts. The package CDN allowlist contains browser script files present in posthog-js."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Isolated Chromium exercised regional script, event capture, feature flags and decision requests. Exact hosts, paths and initiators exclude unrelated APIs and proxy traffic. The configuration-only asset route contains a variable PostHog project token, which the available path tokens cannot constrain. Blocking and eviction can remove evidence."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Offline Chromium reproduced the same own featureFlags, sessionPersistence and requestRouter objects with __loaded true in initialized classic scripts from posthog-js 1.230.0 and 1.467.13, including opted-out clients. Queue and uninitialized controls lack the combination. The rule requires the named window client, so private modules and renamed instances remain invisible to this check."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Pinned browser entry points emitted bytes in minified application bundles. No reference fingerprints were trained. A fully first-party bundle that never contacts a public endpoint requires a separate acquisition or ownership signal."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "The analytics client does not require a stylesheet for measurement. Generic widget styling does not identify the browser SDK."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "These browser integrations run independently of the document server. No product-specific navigation metric is needed to initialize them."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The integration runs in the browser and adds no documented selected response header to the tracked page. Cross-origin resource response fields are outside the collector."
+  }
+}

@@ -48,6 +48,29 @@
 			"uniqueItems": true
 		},
 		"shared": {
+			"description": "One set of equivalent functions or a list of disjoint sets. Each set must be observed in full and contributes at most one vote.",
+			"oneOf": [
+				{
+					"$ref": "#/definitions/sharedSet"
+				},
+				{
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sharedSet"
+					},
+					"minItems": 1,
+					"uniqueItems": true
+				}
+			]
+		},
+		"commonjs": {
+			"description": "Qualified module#function name of the sole export of a strict CommonJS module. The tracer verifies both original and wrapper assignments.",
+			"type": "string",
+			"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
+		}
+	},
+	"definitions": {
+		"sharedSet": {
 			"description": "Two or more equivalent module#function names in one module. An ambiguous key must match the exact set. All variants share the first name and count together.",
 			"type": "array",
 			"items": {
@@ -56,11 +79,6 @@
 			},
 			"minItems": 2,
 			"uniqueItems": true
-		},
-		"commonjs": {
-			"description": "Qualified module#function name of the sole export of a strict CommonJS module. The tracer verifies both original and wrapper assignments.",
-			"type": "string",
-			"pattern": "^[^#\\s][^#]*#[^#\\s][^#]*$"
 		}
 	}
 }

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "styledVersion",
+    "selector": "style[data-styled-version*=\".\"]",
+    "reason": "Style element bears a dotted styled-components version marker.",
+    "specificity": "distinctive"
+  }
+]

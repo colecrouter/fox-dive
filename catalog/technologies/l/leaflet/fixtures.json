@@ -3,7 +3,10 @@
     "<div class=\"leaflet-container\"><div class=\"leaflet-map-pane\"><div class=\"leaflet-tile-pane\"></div></div></div>",
     "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css\">",
     "<script src=\"/static/leaflet/dist/leaflet.js\"></script>",
-    "<script type=\"importmap\">{\"imports\": {\"leaflet\": \"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\"}}</script>"
+    "<script type=\"importmap\">{\"imports\": {\"leaflet\": \"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\"}}</script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/leaflet.js\"></script>",
+    "<script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet-src.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css\">"
   ],
   "negative": [
     "<div class=\"leaflet-container\"><div class=\"leaflet-tile-pane\"></div></div>",
@@ -14,6 +17,12 @@
     "<script src=\"https://unpkg.com.example/leaflet/dist/leaflet.js\"></script>",
     "<script type=\"importmap\">{\"imports\": {\"leaflet\": \"https://unpkg.com/leaflet-other/dist/leaflet.js\"}}</script>",
     "<script type=\"importmap\">{\"imports\": {\"alias\": \"https://unpkg.com/leaflet/dist/leaflet.js\"}}</script>",
-    "<script type=\"importmap\">{\"imports\": {\"leaflet\": \"https://unpkg.com/leaflet/dist/unrelated.js\"}}</script>"
+    "<script type=\"importmap\">{\"imports\": {\"leaflet\": \"https://unpkg.com/leaflet/dist/unrelated.js\"}}</script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js.map\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com.example/ajax/libs/leaflet/1.9.4/leaflet-src.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/plugin.js?file=leaflet.js\"></script>",
+    "<link rel=\"preload\" href=\"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css\" as=\"fetch\">",
+    "<script type=\"text/plain\" src=\"/vendor/leaflet/leaflet.js\"></script>"
   ]
 }

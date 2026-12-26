@@ -1,0 +1,14 @@
+[
+  {
+    "key": "matomoTrackerApi",
+    "specificity": "distinctive",
+    "reason": "The loaded Matomo tracker exposes its plugin retry API.",
+    "runtime": {
+      "global": "Matomo",
+      "path": [
+        "retryMissedPluginCalls"
+      ],
+      "type": "function"
+    }
+  }
+]

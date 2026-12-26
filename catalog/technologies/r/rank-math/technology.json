@@ -1,0 +1,13 @@
+{
+  "name": "Rank Math",
+  "layers": [
+    "document",
+    "content"
+  ],
+  "functions": [
+    "metadata"
+  ],
+  "description": "WordPress search engine optimization plugin.",
+  "website": "https://rankmath.com/",
+  "status": "supported"
+}

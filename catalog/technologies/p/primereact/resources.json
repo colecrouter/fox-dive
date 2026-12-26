@@ -1,0 +1,92 @@
+[
+  {
+    "key": "primereactStyles",
+    "package": "primereact",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "resources/primereact.min.css",
+      "resources/primereact.css",
+      "resources/themes/arya-blue/theme.css",
+      "resources/themes/arya-green/theme.css",
+      "resources/themes/arya-orange/theme.css",
+      "resources/themes/arya-purple/theme.css",
+      "resources/themes/bootstrap4-dark-blue/theme.css",
+      "resources/themes/bootstrap4-dark-purple/theme.css",
+      "resources/themes/bootstrap4-light-blue/theme.css",
+      "resources/themes/bootstrap4-light-purple/theme.css",
+      "resources/themes/fluent-light/theme.css",
+      "resources/themes/lara-dark-amber/theme.css",
+      "resources/themes/lara-dark-blue/theme.css",
+      "resources/themes/lara-dark-cyan/theme.css",
+      "resources/themes/lara-dark-green/theme.css",
+      "resources/themes/lara-dark-indigo/theme.css",
+      "resources/themes/lara-dark-pink/theme.css",
+      "resources/themes/lara-dark-purple/theme.css",
+      "resources/themes/lara-dark-teal/theme.css",
+      "resources/themes/lara-light-amber/theme.css",
+      "resources/themes/lara-light-blue/theme.css",
+      "resources/themes/lara-light-cyan/theme.css",
+      "resources/themes/lara-light-green/theme.css",
+      "resources/themes/lara-light-indigo/theme.css",
+      "resources/themes/lara-light-pink/theme.css",
+      "resources/themes/lara-light-purple/theme.css",
+      "resources/themes/lara-light-teal/theme.css",
+      "resources/themes/luna-amber/theme.css",
+      "resources/themes/luna-blue/theme.css",
+      "resources/themes/luna-green/theme.css",
+      "resources/themes/luna-pink/theme.css",
+      "resources/themes/md-dark-deeppurple/theme.css",
+      "resources/themes/md-dark-indigo/theme.css",
+      "resources/themes/md-light-deeppurple/theme.css",
+      "resources/themes/md-light-indigo/theme.css",
+      "resources/themes/mdc-dark-deeppurple/theme.css",
+      "resources/themes/mdc-dark-indigo/theme.css",
+      "resources/themes/mdc-light-deeppurple/theme.css",
+      "resources/themes/mdc-light-indigo/theme.css",
+      "resources/themes/mira/theme.css",
+      "resources/themes/nano/theme.css",
+      "resources/themes/nova-accent/theme.css",
+      "resources/themes/nova-alt/theme.css",
+      "resources/themes/nova/theme.css",
+      "resources/themes/rhea/theme.css",
+      "resources/themes/saga-blue/theme.css",
+      "resources/themes/saga-green/theme.css",
+      "resources/themes/saga-orange/theme.css",
+      "resources/themes/saga-purple/theme.css",
+      "resources/themes/soho-dark/theme.css",
+      "resources/themes/soho-light/theme.css",
+      "resources/themes/tailwind-light/theme.css",
+      "resources/themes/vela-blue/theme.css",
+      "resources/themes/vela-green/theme.css",
+      "resources/themes/vela-orange/theme.css",
+      "resources/themes/vela-purple/theme.css",
+      "resources/themes/viva-dark/theme.css",
+      "resources/themes/viva-light/theme.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "PrimeReact stylesheet referenced or observed on a package CDN."
+  },
+  {
+    "key": "primereactBrowserBundle",
+    "package": "primereact",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "primereact.all.js",
+      "primereact.all.min.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "PrimeReact browser bundle referenced or observed on a package CDN."
+  }
+]

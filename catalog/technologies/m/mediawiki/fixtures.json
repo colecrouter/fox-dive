@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<!doctype html><html><head><meta name=\"generator\" content=\"MediaWiki 1.43.0\"></head><body></body></html>",
+    "<!doctype html><html><head></head><body class=\"mediawiki skin-vector\"><div id=\"mw-content-text\" class=\"mw-body-content\"><p>Project handbook</p></div></body></html>",
+    "<html><body class=\"mediawiki skin-monobook\"><div id=\"content\" class=\"mw-body-content\"><div id=\"mw-content-text\"><p>Guide</p></div></div></body></html>"
+  ],
+  "negative": [
+    "<!doctype html><html><head><meta name=\"generator\" content=\"MediaWikiTools 1.0\"></head><body></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div><p>Project guide</p></div></template></page></div></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div class=\"mw-parser-output\"><p>Imported glossary</p></div></template></page></div></body></html>",
+    "<!doctype html><html><head></head><body><div id=\"mw-content-text\" class=\"mw-body-content\"><p>Project handbook</p></div></body></html>",
+    "<!doctype html><html><head><script type=\"application/json\">document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};var RLSTATE={\"site.styles\":\"ready\"};</script></head><body></body></html>",
+    "<!doctype html><html><head><script>document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};</script><script>var RLSTATE={\"site.styles\":\"ready\"};</script></head><body></body></html>",
+    "<!doctype html><html><head><script src=\"https://wiki.example/w/load.php?lang=en&modules=startup&only=scripts&raw=1&skin=vector\"></script></head><body></body></html>",
+    "<html><body><div class=\"mw-body-content\"><div id=\"mw-content-text\"><div class=\"mw-parser-output\">Imported wiki</div></div></div></body></html>",
+    "<html><head><script>/* var RLCONF={\"wgCanonicalNamespace\":\"\",\"wgPageName\":\"X\",\"wgArticleId\":1};var RLSTATE={}; */</script></head></html>"
+  ]
+}

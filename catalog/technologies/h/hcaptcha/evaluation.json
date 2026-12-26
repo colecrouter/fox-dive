@@ -1,0 +1,98 @@
+[
+  {
+    "pattern": "removed script: standard form SDK request",
+    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hcaptcha.com/1/api.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed script: explicit render configuration",
+    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hcaptcha.com/1/api.js?render=explicit&onload=ready",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed script: localized invisible widget configuration",
+    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hcaptcha.com/1/api.js?hl=fr&render=explicit",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed script: Google reCAPTCHA SDK sibling control",
+    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.google.com/recaptcha/api.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed script: hCaptcha lookalike hostname control",
+    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hcaptcha.com.invalid/1/api.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "removed script: hCaptcha image initiator control",
+    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hcaptcha.com/1/api.js",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for js.hcaptcha.com/1/api.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hcaptcha.com/1/api.js?render=explicit&onload=fixtureReady",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chromium retained script timing for hcaptcha.com/1/api.js",
+    "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://hcaptcha.com/1/api.js?render=explicit",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

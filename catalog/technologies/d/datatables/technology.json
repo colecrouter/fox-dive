@@ -1,0 +1,15 @@
+{
+  "name": "DataTables",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "components",
+    "ui"
+  ],
+  "description": "JavaScript library that adds sorting, search and pagination to HTML tables.",
+  "website": "https://datatables.net/",
+  "package": "datatables.net",
+  "library": true,
+  "status": "supported"
+}

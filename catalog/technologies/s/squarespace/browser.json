@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "context object without literal assignment",
+    "expected": true,
+    "html": "<main></main><script>window.Static={};window.Static[\"SQUARESPACE_\"+\"CONTEXT\"]={}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "unrelated Static namespace",
+    "expected": false,
+    "html": "<main></main><script>window.Static={config:{}}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "string context value",
+    "expected": false,
+    "html": "<main></main><script>window.Static={};window.Static[\"SQUARESPACE_\"+\"CONTEXT\"]=\"copied\"</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "initialized website context without header comments or scripts from the CDN",
+    "expected": true,
+    "html": "<main></main><script>window.Static={SQUARESPACE_CONTEXT:{website:{id:\"0123456789abcdef01234567\"}}}</script>",
+    "ready": "main"
+  },
+  {
+    "pattern": "late mounted loader script",
+    "expected": true,
+    "html": "<main></main><script>const node=document.createElement(\"script\");node.src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js\";document.head.append(node);document.querySelector(\"main\").dataset.mounted=\"yes\";</script>",
+    "ready": "main[data-mounted=\"yes\"]"
+  },
+  {
+    "pattern": "late mounted near-match script",
+    "expected": false,
+    "html": "<main></main><script>const node=document.createElement(\"script\");node.src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/editor.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js\";document.head.append(node);document.querySelector(\"main\").dataset.mounted=\"yes\";</script>",
+    "ready": "main[data-mounted=\"yes\"]"
+  }
+]

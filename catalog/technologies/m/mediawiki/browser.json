@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Synthesized MediaWiki ResourceLoader bootstrap before startup",
+    "expected": true,
+    "html": "<script>document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};var RLSTATE={\"site.styles\":\"ready\"};</script><p id=\"wiki-content\">Wiki page</p>",
+    "ready": "#wiki-content"
+  },
+  {
+    "pattern": "Synthesized documentation shell with imported wiki text",
+    "expected": false,
+    "html": "<div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div class=\"mw-parser-output\"><p>Imported glossary</p></div></template></page></div>",
+    "ready": "page"
+  }
+]

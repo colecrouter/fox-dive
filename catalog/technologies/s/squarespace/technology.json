@@ -1,0 +1,15 @@
+{
+  "name": "Squarespace",
+  "layers": [
+    "content",
+    "infrastructure"
+  ],
+  "functions": [
+    "site-builder",
+    "cms",
+    "hosting"
+  ],
+  "description": "Hosted website builder and publishing platform.",
+  "website": "https://www.squarespace.com",
+  "status": "supported"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "HubSpot",
+  "layers": [
+    "integration",
+    "content"
+  ],
+  "functions": [
+    "forms",
+    "marketing",
+    "analytics",
+    "cms"
+  ],
+  "description": "Marketing platform with hosted forms, tracking and content management.",
+  "website": "https://www.hubspot.com",
+  "status": "supported"
+}

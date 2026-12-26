@@ -1,0 +1,12 @@
+{
+  "name": "Magento",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Commerce storefront platform shared by Magento Open Source and Adobe Commerce.",
+  "website": "https://business.adobe.com/products/commerce",
+  "status": "supported"
+}

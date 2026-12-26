@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The 2.4.9 and 2.4.5 templates preserved exact Magento product forms and scoped mini-cart markup. The initializer disappears after AMD activation."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Theme-specific CSS varies between stock and replacement storefronts. A readable CSS marker requires a comparison with legacy forks and replacement themes."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "RequireJS retained the exact Magento Customer module on both initialized releases. Generic RequireJS and a product path placed in the query stayed clear."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium recorded section-config.js as script timing on both tested releases after the RequireJS declaration was removed. The minified variant was checked in a synthetic declaration using the upstream asset naming convention."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The customer component initialized inside RequireJS and returned the configured section. Shared jQuery and RequireJS globals were also present in the dependency-only control."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Standalone Magento AMD modules were exercised in Chromium. Merged assets and tree-shaken headless bundles were not tested for code ownership."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "The isolated PHP template and AMD tests did not include a full Adobe Commerce or Magento server. Document timings could matter when markup and resources are customized."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "The routed Chromium fixtures lacked a full Magento server. Hosting or cache headers would need proof that they identify the storefront platform in a supported field."
+  }
+}

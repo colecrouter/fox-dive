@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Two hosted help-center pages and two static exports carried the root identifiers and block record structure. The 2019 export used record class r without t-rec. An answers subdomain page carried the root identifiers without block records."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Exported page stylesheets can be renamed or merged. Shared grid and block styles were not tested for page attribution."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Tilda asset hosts and filenames were observed. They are rejected because embedded forms and hotlinked assets use them, and exports can relocate them."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Asset requests have the same attribution problem as declarations. A request-only control stays negative."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Page helpers such as t_onReady have short generic names. Script behavior was not needed for the static page structure."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundle analysis. The claim concerns generated page markup."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No documented Tilda navigation metric was established."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "Exports on other hosting do not keep Tilda response fields. Hosted responses were not evaluated."
+  }
+}

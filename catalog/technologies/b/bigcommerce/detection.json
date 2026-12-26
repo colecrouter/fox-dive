@@ -1,0 +1,46 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "bigcommerceStencilPlatform",
+        "bigcommerceMain"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "bigcommerceStencilPlatform",
+        "bigcommerceVersionedMain"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "bigcommerceStencilPlatform",
+        "bigcommerceStylesheet"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "bigcommerceStencilPlatform",
+        "bigcommerceDefaultDomain"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "bigcommerceStencilPlatform",
+        "bigcommerceCheckoutSdk"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "bigcommerceDefaultDomain",
+        "bigcommerceCheckoutSdk"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

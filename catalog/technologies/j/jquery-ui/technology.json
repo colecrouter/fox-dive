@@ -1,0 +1,15 @@
+{
+  "name": "jQuery UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "components",
+    "ui"
+  ],
+  "description": "Widgets, interactions, and effects for jQuery.",
+  "website": "https://jqueryui.com/",
+  "package": "jquery-ui",
+  "library": true,
+  "status": "supported"
+}

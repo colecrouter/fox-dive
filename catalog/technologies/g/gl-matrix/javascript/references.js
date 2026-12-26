@@ -325,36 +325,6 @@
 		(n[0] = r[0]), (n[1] = r[1]), (n[2] = r[2]), (n[3] = r[3]), (n[4] = r[4]), (n[5] = r[5]), n
 	);
 });
-/** @line 64 */
-(function copy2(out, a) {
-	out[0] = a[0];
-	out[1] = a[1];
-	out[2] = a[2];
-	out[3] = a[3];
-	out[4] = a[4];
-	out[5] = a[5];
-	return out;
-});
-/** @line 64 */
-(function n0(r, n) {
-	return (
-		(r[0] = n[0]), (r[1] = n[1]), (r[2] = n[2]), (r[3] = n[3]), (r[4] = n[4]), (r[5] = n[5]), r
-	);
-});
-/** @line 80 */
-(function identity2(out) {
-	out[0] = 1;
-	out[1] = 0;
-	out[2] = 0;
-	out[3] = 1;
-	out[4] = 0;
-	out[5] = 0;
-	return out;
-});
-/** @line 80 */
-(function e0(r) {
-	return ((r[0] = 1), (r[1] = 0), (r[2] = 0), (r[3] = 1), (r[4] = 0), (r[5] = 0), r);
-});
 /** @line 101 */
 (function fromValues2(a, b, c, d, tx, ty) {
 	var out = new ARRAY_TYPE(6);
@@ -1111,52 +1081,6 @@
 			r)
 		: null;
 });
-/** @line 243 */
-(function adjoint2(out, a) {
-	var a00 = a[0],
-		a01 = a[1],
-		a02 = a[2];
-	var a10 = a[3],
-		a11 = a[4],
-		a12 = a[5];
-	var a20 = a[6],
-		a21 = a[7],
-		a22 = a[8];
-	out[0] = a11 * a22 - a12 * a21;
-	out[1] = a02 * a21 - a01 * a22;
-	out[2] = a01 * a12 - a02 * a11;
-	out[3] = a12 * a20 - a10 * a22;
-	out[4] = a00 * a22 - a02 * a20;
-	out[5] = a02 * a10 - a00 * a12;
-	out[6] = a10 * a21 - a11 * a20;
-	out[7] = a01 * a20 - a00 * a21;
-	out[8] = a00 * a11 - a01 * a10;
-	return out;
-});
-/** @line 243 */
-(function N0(r, n) {
-	var e = n[0],
-		a = n[1],
-		i = n[2],
-		x = n[3],
-		v = n[4],
-		M = n[5],
-		s = n[6],
-		c = n[7],
-		f = n[8];
-	return (
-		(r[0] = v * f - M * c),
-		(r[1] = i * c - a * f),
-		(r[2] = a * M - i * v),
-		(r[3] = M * s - x * f),
-		(r[4] = e * f - i * s),
-		(r[5] = i * x - e * M),
-		(r[6] = x * c - v * s),
-		(r[7] = a * s - e * c),
-		(r[8] = e * v - a * x),
-		r
-	);
-});
 /** @line 271 */
 (function determinant3(a) {
 	var a00 = a[0],
@@ -1184,70 +1108,6 @@
 		s = r[7],
 		c = r[8];
 	return n * (c * x - v * s) + e * (-c * i + v * M) + a * (s * i - x * M);
-});
-/** @line 292 */
-(function multiply3(out, a, b) {
-	var a00 = a[0],
-		a01 = a[1],
-		a02 = a[2];
-	var a10 = a[3],
-		a11 = a[4],
-		a12 = a[5];
-	var a20 = a[6],
-		a21 = a[7],
-		a22 = a[8];
-	var b00 = b[0],
-		b01 = b[1],
-		b02 = b[2];
-	var b10 = b[3],
-		b11 = b[4],
-		b12 = b[5];
-	var b20 = b[6],
-		b21 = b[7],
-		b22 = b[8];
-	out[0] = b00 * a00 + b01 * a10 + b02 * a20;
-	out[1] = b00 * a01 + b01 * a11 + b02 * a21;
-	out[2] = b00 * a02 + b01 * a12 + b02 * a22;
-	out[3] = b10 * a00 + b11 * a10 + b12 * a20;
-	out[4] = b10 * a01 + b11 * a11 + b12 * a21;
-	out[5] = b10 * a02 + b11 * a12 + b12 * a22;
-	out[6] = b20 * a00 + b21 * a10 + b22 * a20;
-	out[7] = b20 * a01 + b21 * a11 + b22 * a21;
-	out[8] = b20 * a02 + b21 * a12 + b22 * a22;
-	return out;
-});
-/** @line 292 */
-(function Vr(r, n, e) {
-	var a = n[0],
-		i = n[1],
-		x = n[2],
-		v = n[3],
-		M = n[4],
-		s = n[5],
-		c = n[6],
-		f = n[7],
-		t = n[8],
-		p = e[0],
-		h = e[1],
-		g = e[2],
-		y = e[3],
-		l = e[4],
-		m = e[5],
-		P = e[6],
-		E = e[7],
-		A = e[8];
-	return (
-		(r[0] = p * a + h * v + g * c),
-		(r[1] = p * i + h * M + g * f),
-		(r[2] = p * x + h * s + g * t),
-		(r[3] = y * a + l * v + m * c),
-		(r[4] = y * i + l * M + m * f),
-		(r[5] = y * x + l * s + m * t),
-		(r[6] = P * a + E * v + A * c),
-		(r[7] = P * i + E * M + A * f),
-		(r[8] = P * x + E * s + A * t),
-		r
-	);
 });
 /** @line 331 */
 (function translate2(out, a, v) {
@@ -7208,58 +7068,6 @@
 	var r = new q(2);
 	return (q != Float32Array && ((r[0] = 0), (r[1] = 0)), r);
 });
-/** @line 28 */
-(function clone9(a) {
-	var out = new ARRAY_TYPE(2);
-	out[0] = a[0];
-	out[1] = a[1];
-	return out;
-});
-/** @line 28 */
-(function Wa(r) {
-	var n = new q(2);
-	return ((n[0] = r[0]), (n[1] = r[1]), n);
-});
-/** @line 84 */
-(function add9(out, a, b) {
-	out[0] = a[0] + b[0];
-	out[1] = a[1] + b[1];
-	return out;
-});
-/** @line 84 */
-(function oa(r, n, e) {
-	return ((r[0] = n[0] + e[0]), (r[1] = n[1] + e[1]), r);
-});
-/** @line 98 */
-(function subtract7(out, a, b) {
-	out[0] = a[0] - b[0];
-	out[1] = a[1] - b[1];
-	return out;
-});
-/** @line 98 */
-(function g1(r, n, e) {
-	return ((r[0] = n[0] - e[0]), (r[1] = n[1] - e[1]), r);
-});
-/** @line 112 */
-(function multiply9(out, a, b) {
-	out[0] = a[0] * b[0];
-	out[1] = a[1] * b[1];
-	return out;
-});
-/** @line 112 */
-(function y1(r, n, e) {
-	return ((r[0] = n[0] * e[0]), (r[1] = n[1] * e[1]), r);
-});
-/** @line 126 */
-(function divide3(out, a, b) {
-	out[0] = a[0] / b[0];
-	out[1] = a[1] / b[1];
-	return out;
-});
-/** @line 126 */
-(function m1(r, n, e) {
-	return ((r[0] = n[0] / e[0]), (r[1] = n[1] / e[1]), r);
-});
 /** @line 139 */
 (function ceil3(out, a) {
 	out[0] = Math.ceil(a[0]);
@@ -7279,36 +7087,6 @@
 /** @line 152 */
 (function r2(r, n) {
 	return ((r[0] = Math.floor(n[0])), (r[1] = Math.floor(n[1])), r);
-});
-/** @line 166 */
-(function min3(out, a, b) {
-	out[0] = Math.min(a[0], b[0]);
-	out[1] = Math.min(a[1], b[1]);
-	return out;
-});
-/** @line 166 */
-(function n2(r, n, e) {
-	return ((r[0] = Math.min(n[0], e[0])), (r[1] = Math.min(n[1], e[1])), r);
-});
-/** @line 180 */
-(function max3(out, a, b) {
-	out[0] = Math.max(a[0], b[0]);
-	out[1] = Math.max(a[1], b[1]);
-	return out;
-});
-/** @line 180 */
-(function e2(r, n, e) {
-	return ((r[0] = Math.max(n[0], e[0])), (r[1] = Math.max(n[1], e[1])), r);
-});
-/** @line 222 */
-(function scaleAndAdd3(out, a, b, scale10) {
-	out[0] = a[0] + b[0] * scale10;
-	out[1] = a[1] + b[1] * scale10;
-	return out;
-});
-/** @line 222 */
-(function x2(r, n, e, a) {
-	return ((r[0] = n[0] + e[0] * a), (r[1] = n[1] + e[1] * a), r);
 });
 /** @line 235 */
 (function distance3(a, b) {
@@ -7400,20 +7178,6 @@
 	var a = n[0],
 		i = n[1];
 	return ((r[0] = e[0] * a + e[2] * i), (r[1] = e[1] * a + e[3] * i), r);
-});
-/** @line 407 */
-(function transformMat2d(out, a, m) {
-	var x = a[0],
-		y = a[1];
-	out[0] = m[0] * x + m[2] * y + m[4];
-	out[1] = m[1] * x + m[3] * y + m[5];
-	return out;
-});
-/** @line 407 */
-(function l2(r, n, e) {
-	var a = n[0],
-		i = n[1];
-	return ((r[0] = e[0] * a + e[2] * i + e[4]), (r[1] = e[1] * a + e[3] * i + e[5]), r);
 });
 /** @line 424 */
 (function transformMat32(out, a, m) {
@@ -7868,10 +7632,6 @@
 	return (
 		x > 0 && (x = 1 / Math.sqrt(x)), (r[0] = n[0] * x), (r[1] = n[1] * x), (r[2] = n[2] * x), r
 	);
-});
-/** @line 357 */
-(function dot(a, b) {
-	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 });
 /** @line 369 */
 (function cross(out, a, b) {

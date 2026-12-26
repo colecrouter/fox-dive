@@ -1,0 +1,16 @@
+[
+  {
+    "key": "squarespaceContext",
+    "specificity": "distinctive",
+    "reason": "Squarespace runtime context contains a website ID.",
+    "runtime": {
+      "global": "Static",
+      "path": [
+        "SQUARESPACE_CONTEXT",
+        "website",
+        "id"
+      ],
+      "type": "string"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Sphinx",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Documentation generator for reStructuredText and other supported markup formats.",
+  "website": "https://www.sphinx-doc.org/",
+  "status": "supported"
+}

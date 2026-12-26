@@ -1,0 +1,32 @@
+[
+  {
+    "key": "radixUiSelectCollection",
+    "selector": "[role=\"listbox\"] [data-radix-select-viewport] [role=\"option\"][data-radix-collection-item]",
+    "specificity": "distinctive",
+    "reason": "A listbox contains the Radix Select viewport and React collection item markers."
+  },
+  {
+    "key": "radixUiTabsCollection",
+    "selector": "[role=\"tablist\"] [role=\"tab\"][data-radix-collection-item][data-state][aria-controls^=\"radix-\"]",
+    "specificity": "distinctive",
+    "reason": "A tab uses the Radix React collection marker and controls a Radix panel ID."
+  },
+  {
+    "key": "radixUiDialogIds",
+    "selector": "[role=\"dialog\"][data-state=\"open\"]:is([id^=\"radix-_\"],[id^=\"radix-:\"])[aria-labelledby^=\"radix-\"]",
+    "specificity": "distinctive",
+    "reason": "An open dialog has a Radix React-generated ID and a Radix-labelled title."
+  },
+  {
+    "key": "radixUiAccordionPanel",
+    "selector": "[role=\"region\"]:is([style*=\"--radix-accordion-content-height: var(--radix-collapsible-content-height)\"],[style*=\"--radix-accordion-content-height:var(--radix-collapsible-content-height)\"]):is([aria-labelledby^=\"radix-:\"],[aria-labelledby^=\"radix-_\"])",
+    "specificity": "distinctive",
+    "reason": "An Accordion region aliases the Radix Collapsible sizing property and references a Radix React trigger ID."
+  },
+  {
+    "key": "radixUiMenuCollection",
+    "selector": "[role=\"menu\"][data-radix-menu-content] :is([role=\"menuitem\"],[role=\"menuitemcheckbox\"],[role=\"menuitemradio\"])[data-radix-collection-item]",
+    "specificity": "distinctive",
+    "reason": "A Radix Menu contains a menu item marked by the React collection."
+  }
+]

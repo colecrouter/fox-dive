@@ -1,0 +1,15 @@
+{
+  "name": "Apache ECharts",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "visualization",
+    "graphics"
+  ],
+  "description": "JavaScript library for interactive charts and data visualization.",
+  "website": "https://echarts.apache.org/",
+  "package": "echarts",
+  "library": true,
+  "status": "supported"
+}

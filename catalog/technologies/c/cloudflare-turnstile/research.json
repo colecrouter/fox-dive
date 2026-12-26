@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Synthetic fake product attributes and markup are controls; only the verified loader URL is accepted."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact documented loader path and host; declaration alone does not prove execution."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Local Chromium replay intercepted all requests with inert stubs; script timing remained after removing the declaration. This observes an attempt, not service delivery."
+  },
+  "runtime": {
+    "status": "unavailable",
+    "reason": "No real service code or initialization was run; a stub global cannot establish product ownership or distinguish a shared dependency."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No live widget or banner styles were loaded; styling can vary and is not required for the asset claim."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No third-party implementation was downloaded or executed; bundled and rewritten integrations remain uncovered."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No live service navigation or response was acquired."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No live service response was acquired."
+  }
+}

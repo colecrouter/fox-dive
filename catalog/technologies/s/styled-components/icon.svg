@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <polygon fill="oklch(0.8379 0.2386 85.2743 / 0.6)" stroke-width="0" style="mix-blend-mode:soft-light" points="12.7962,10.3482 42.8954,25.0286 32.4747,58.5778 2.3755,43.8975"/>
+  <polygon fill="oklch(0.7945 0.258 149.7267 / 0.6)" stroke-width="0" style="mix-blend-mode:soft-light" points="61.6245,20.1025 51.2038,53.6518 32.4747,58.5778 42.8954,25.0286"/>
+  <polygon fill="oklch(0.7140 0.1845 266.6025 / 0.6)" stroke-width="0" style="mix-blend-mode:soft-light" points="31.5253,5.4222 61.6245,20.1025 42.8954,25.0286 12.7962,10.3482"/>
+  <polygon fill="oklch(0.7361 0.2463 337.0433 / 0.6)" stroke-width="0" style="mix-blend-mode:soft-light" points="21.1046,38.9714 2.3755,43.8975 32.4747,58.5778 51.2038,53.6518"/>
+  <polygon fill="oklch(0.6979 0.2752 25.7477 / 0.6)" stroke-width="0" style="mix-blend-mode:soft-light" points="31.5253,5.4222 12.7962,10.3482 2.3755,43.8975 21.1046,38.9714"/>
+  <polygon fill="oklch(0.6888 0.2213 203.8675 / 0.6)" stroke-width="0" style="mix-blend-mode:soft-light" points="31.5253,5.4222 21.1046,38.9714 51.2038,53.6518 61.6245,20.1025"/>
+</svg>

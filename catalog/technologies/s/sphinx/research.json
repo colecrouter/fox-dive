@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Local Sphinx 5.3.0 and 9.1.1 builds and pinned templates supply generated script conventions across html, dirhtml and singlehtml. Custom templates can omit them."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Alabaster, Furo and the Read the Docs theme produce different CSS. Generic Pygments and Docutils styling also appears outside Sphinx."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Sphinx builds serve installation-relative script paths instead of a vendor host. The selectors constrain the generated options and highlighting declarations."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Local Chromium observed the generated scripts with the script initiator. The existing request rules cannot bind an arbitrary Sphinx deployment origin to an exact path. A loose path match would also count copied assets."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Legacy documentation_options.js creates a window data property. Modern releases use a global lexical const that the own-property runtime collector cannot observe."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "The published options template changes from var with URL_ROOT to a lexical const. The shipped doctools and highlighting scripts are helpers that can be copied independently. No structural fingerprints were trained."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "The generator writes static files. The deployment may add timing metrics independently of Sphinx."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The generator writes static files. Public responses reflect independently configured hosting infrastructure."
+  }
+}

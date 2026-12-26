@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://snap.licdn.com/li.lms-analytics/insight.min.js\"></script>",
+    "<script async src=\"https://snap.licdn.com/li.lms-analytics/insight.min.js?v=1\"></script>",
+    "<script defer src=\"https://snap.licdn.com/li.lms-analytics/insight.min.js?mode=delayed\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://snap.licdn.com.invalid/li.lms-analytics/insight.min.jsx\"></script>",
+    "<script src=\"https://snap.licdn.com/other.js?url=/li.lms-analytics/insight.min.js\"></script>",
+    "<a href=\"https://snap.licdn.com/li.lms-analytics/insight.min.js\">Support</a>",
+    "<link rel=\"preload\" href=\"https://snap.licdn.com/li.lms-analytics/insight.min.js\" as=\"script\">"
+  ]
+}

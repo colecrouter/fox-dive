@@ -1,0 +1,60 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "typo3Frame",
+        "typo3ExtensionAsset"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3Frame",
+        "typo3TempAsset"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3Frame",
+        "typo3Referrer"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3Frame",
+        "typo3ProcessedImage"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3LegacyHeader",
+        "typo3ExtensionAsset"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3LegacyHeader",
+        "typo3TempAsset"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3LegacyHeader",
+        "typo3Referrer"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "typo3LegacyHeader",
+        "typo3ProcessedImage"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

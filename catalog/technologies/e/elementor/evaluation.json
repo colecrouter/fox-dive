@@ -1,0 +1,86 @@
+[
+  {
+    "pattern": "plugin loader after generator and builder DOM were removed",
+    "source": "https://github.com/elementor/elementor/tree/3.27.0",
+    "expected": true,
+    "html": "<script src=\"/sites/editor/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=3.27.0\"></script>"
+  },
+  {
+    "pattern": "frontend loader survives only as first-party resource timing",
+    "source": "https://github.com/elementor/elementor/tree/4.4.4",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://studio.example/wp-content/plugins/elementor/assets/js/frontend.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "same URL requested as stylesheet",
+    "source": "https://github.com/elementor/elementor/tree/4.4.4",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://studio.example/wp-content/plugins/elementor/assets/js/frontend.min.js",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Elementor add-on plugin and query lookalike",
+    "source": "https://github.com/elementor/elementor/tree/4.4.4",
+    "expected": false,
+    "html": "<script src=\"/wp-content/plugins/essential-addons-for-elementor-lite/assets/js/frontend.min.js\"></script><script src=\"/lookup.js?asset=/wp-content/plugins/elementor/assets/js/frontend.min.js\"></script>"
+  },
+  {
+    "pattern": "frontend.js remains in script timing on a custom origin",
+    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.example:7443/shop/wp-content/plugins/elementor/assets/js/frontend.js?ver=development",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script declaration has a trailing text extension",
+    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
+    "expected": false,
+    "html": "<script src=\"/wp-content/plugins/elementor/assets/js/frontend.min.js.txt\"></script>"
+  },
+  {
+    "pattern": "preload link and link timing without a script declaration",
+    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
+    "expected": false,
+    "html": "<link rel=\"preload\" as=\"script\" href=\"/wp-content/plugins/elementor/assets/js/frontend.min.js\">",
+    "requests": [
+      {
+        "name": "https://cdn.example/wp-content/plugins/elementor/assets/js/frontend.min.js",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "script declaration appears in an HTML comment",
+    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
+    "expected": false,
+    "html": "<!-- <script src=\"/wp-content/plugins/elementor/assets/js/frontend.min.js\"></script> -->"
+  },
+  {
+    "pattern": "script timing contains the asset path only in its query",
+    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.example/lookup.js?path=/wp-content/plugins/elementor/assets/js/frontend.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "TinyMCE",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "editor"
+  ],
+  "description": "Rich text editor with iframe and inline editing modes.",
+  "website": "https://www.tiny.cloud/",
+  "package": "tinymce",
+  "library": true,
+  "status": "supported"
+}

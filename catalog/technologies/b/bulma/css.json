@@ -1,0 +1,96 @@
+[
+  {
+    "key": "bulmaComponentVariables",
+    "cssPatterns": [
+      {
+        "selector": ".title",
+        "property": "color",
+        "value": "var(--bulma-title-color)"
+      },
+      {
+        "selector": ".label",
+        "property": "color",
+        "value": "var(--bulma-label-color)"
+      },
+      {
+        "selector": ".panel-heading",
+        "property": "font-size",
+        "value": "var(--bulma-panel-heading-size)"
+      },
+      {
+        "selector": ".message-header",
+        "property": "font-weight",
+        "value": "var(--bulma-message-header-weight)"
+      },
+      {
+        "selector": ".navbar-burger",
+        "property": "border-radius",
+        "value": "var(--bulma-burger-border-radius)"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "Several Bulma component rules use their corresponding Bulma CSS variables."
+  },
+  {
+    "key": "bulmaPrefixedComponentVariables",
+    "cssPatterns": [
+      {
+        "selector": ".bulma-title",
+        "property": "color",
+        "value": "var(--bulma-title-color)"
+      },
+      {
+        "selector": ".bulma-label",
+        "property": "color",
+        "value": "var(--bulma-label-color)"
+      },
+      {
+        "selector": ".bulma-panel-heading",
+        "property": "font-size",
+        "value": "var(--bulma-panel-heading-size)"
+      },
+      {
+        "selector": ".bulma-message-header",
+        "property": "font-weight",
+        "value": "var(--bulma-message-header-weight)"
+      },
+      {
+        "selector": ".bulma-navbar-burger",
+        "property": "border-radius",
+        "value": "var(--bulma-burger-border-radius)"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "Several class-prefixed Bulma component rules use their corresponding Bulma CSS variables."
+  },
+  {
+    "key": "bulmaLegacyComponents",
+    "cssPatterns": [
+      {
+        "selector": ".tile.is-ancestor",
+        "property": "margin-top",
+        "value": "-0.75rem"
+      },
+      {
+        "selector": ".panel-heading",
+        "property": "border-radius",
+        "value": "6px 6px 0px 0px"
+      },
+      {
+        "selector": ".message-header",
+        "property": "border-radius",
+        "value": "4px 4px 0px 0px"
+      },
+      {
+        "selector": ".modal-card-title",
+        "property": "font-size",
+        "value": "1.5rem"
+      }
+    ],
+    "minimum": 4,
+    "specificity": "distinctive",
+    "reason": "Several legacy Bulma component selectors and declarations match the distributed stylesheet."
+  }
+]

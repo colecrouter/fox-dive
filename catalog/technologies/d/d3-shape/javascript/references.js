@@ -90,95 +90,6 @@
 	}
 	return t;
 });
-/** @line 69 */
-(function intersect(x0, y0, x1, y1, x2, y2, x3, y3) {
-	var x10 = x1 - x0,
-		y10 = y1 - y0,
-		x32 = x3 - x2,
-		y32 = y3 - y2,
-		t = y32 * x10 - x32 * y10;
-	if (t * t < epsilon2) return;
-	t = (x32 * (y0 - y2) - y32 * (x0 - x2)) / t;
-	return [x0 + t * x10, y0 + t * y10];
-});
-/** @line 69 */
-(function In(t, n, i, e, s, o, h, r) {
-	var _ = i - t,
-		a = e - n,
-		l = h - s,
-		u = r - o,
-		c = u * _ - l * a;
-	if (!(c * c < $)) return ((c = (l * (n - o) - u * (t - s)) / c), [t + c * _, n + c * a]);
-});
-/** @line 80 */
-(function cornerTangents(x0, y0, x1, y1, r1, rc, cw) {
-	var x01 = x0 - x1,
-		y01 = y0 - y1,
-		lo = (cw ? rc : -rc) / sqrt(x01 * x01 + y01 * y01),
-		ox = lo * y01,
-		oy = -lo * x01,
-		x11 = x0 + ox,
-		y11 = y0 + oy,
-		x10 = x1 + ox,
-		y10 = y1 + oy,
-		x00 = (x11 + x10) / 2,
-		y00 = (y11 + y10) / 2,
-		dx = x10 - x11,
-		dy = y10 - y11,
-		d2 = dx * dx + dy * dy,
-		r = r1 - rc,
-		D = x11 * y10 - x10 * y11,
-		d = (dy < 0 ? -1 : 1) * sqrt(max(0, r * r * d2 - D * D)),
-		cx0 = (D * dy - dx * d) / d2,
-		cy0 = (-D * dx - dy * d) / d2,
-		cx1 = (D * dy + dx * d) / d2,
-		cy1 = (-D * dx + dy * d) / d2,
-		dx0 = cx0 - x00,
-		dy0 = cy0 - y00,
-		dx1 = cx1 - x00,
-		dy1 = cy1 - y00;
-	if (dx0 * dx0 + dy0 * dy0 > dx1 * dx1 + dy1 * dy1) ((cx0 = cx1), (cy0 = cy1));
-	return {
-		cx: cx0,
-		cy: cy0,
-		x01: -ox,
-		y01: -oy,
-		x11: cx0 * (r1 / r - 1),
-		y11: cy0 * (r1 / r - 1),
-	};
-});
-/** @line 80 */
-(function rt(t, n, i, e, s, o, h) {
-	var r = t - i,
-		_ = n - e,
-		a = (h ? o : -o) / T(r * r + _ * _),
-		l = a * _,
-		u = -a * r,
-		c = t + l,
-		f = n + u,
-		d = i + l,
-		v = e + u,
-		w = (c + d) / 2,
-		m = (f + v) / 2,
-		k = d - c,
-		b = v - f,
-		g = k * k + b * b,
-		M = s - o,
-		N = c * v - d * f,
-		Y = (b < 0 ? -1 : 1) * T(On(0, M * M * g - N * N)),
-		B = (N * b - k * Y) / g,
-		L = (-N * k - b * Y) / g,
-		O = (N * b + k * Y) / g,
-		A = (-N * k + b * Y) / g,
-		R = B - w,
-		y = L - m,
-		x = O - w,
-		V = A - m;
-	return (
-		R * R + y * y > x * x + V * V && ((B = O), (L = A)),
-		{ cx: B, cy: L, x01: -l, y01: -u, x11: B * (s / M - 1), y11: L * (s / M - 1) }
-	);
-});
 /** @line 121 */
 (function arc() {
 	var innerRadius = arcInnerRadius,
@@ -952,6 +863,20 @@
 	var r = (+innerRadius.apply(this, arguments) + +outerRadius.apply(this, arguments)) / 2,
 		a2 = (+startAngle.apply(this, arguments) + +endAngle.apply(this, arguments)) / 2 - pi2 / 2;
 	return [cos(a2) * r, sin(a2) * r];
+});
+/** @line 291 */
+(function (_) {
+	return arguments.length
+		? ((padRadius = _ == null ? null : typeof _ === "function" ? _ : constant(+_)), arc2)
+		: padRadius;
+});
+/** @line 291 */
+(function (l) {
+	return arguments.length ? ((e = l == null ? null : typeof l == "function" ? l : p(+l)), a) : e;
+});
+/** @line 291 */
+(function (t) {
+	return arguments.length ? ((e = null == t ? null : "function" == typeof t ? t : a(+t)), l) : e;
 });
 /** @line 336 */
 (function () {

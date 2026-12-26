@@ -1,0 +1,12 @@
+[
+  {
+    "key": "ckeditorEditableInstance",
+    "runtime": {
+      "element": [
+        "ckeditorInstance"
+      ]
+    },
+    "specificity": "supporting",
+    "reason": "A sampled element owns the ckeditorInstance runtime property."
+  }
+]

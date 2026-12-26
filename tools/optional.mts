@@ -13,7 +13,13 @@ import { presenter } from "./cli-output.mts";
 const training = "tools/fingerprints/training";
 const fingerprints = [training, training + "/current", training + "/inputs"];
 const rendered = ["tools/evaluation/rendered"];
-const targets = { fingerprints, rendered, all: [...fingerprints, ...rendered] };
+const validation = ["tests/validation/libraries", "tests/validation/ui"];
+const targets = {
+	fingerprints,
+	rendered,
+	validation,
+	all: [...fingerprints, ...rendered, ...validation],
+};
 
 class InstallError extends Data.TaggedError("InstallError")<{ message: string }> {}
 
@@ -21,7 +27,7 @@ const command = Command.make(
 	"optional",
 	{
 		action: Argument.Literals("action", ["install", "clean"]),
-		group: Argument.Literals("group", ["fingerprints", "rendered", "all"]),
+		group: Argument.Literals("group", ["fingerprints", "rendered", "validation", "all"]),
 	},
 	({ action, group }) =>
 		Effect.gen(function* () {

@@ -1,0 +1,8 @@
+[
+  {
+    "selector": ".h-captcha[data-sitekey]:not([data-sitekey=\"\"])",
+    "reason": "The documented hCaptcha widget container uses the h-captcha class and a sitekey attribute.",
+    "key": "hcaptchaWidget",
+    "specificity": "distinctive"
+  }
+]

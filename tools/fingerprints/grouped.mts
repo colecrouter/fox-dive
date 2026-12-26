@@ -4,7 +4,7 @@ type Selection = {
 	exclude?: Record<string, string>;
 	aliases?: Record<string, string>;
 	recover?: string[];
-	shared?: string[];
+	shared?: string[] | string[][];
 	commonjs?: string;
 };
 import assert from "node:assert/strict";
@@ -82,7 +82,7 @@ export function selection(config: Selection, id: string) {
 		),
 		"Unknown selection field",
 	);
-	const { include, exclude = {}, aliases = {}, recover = [], shared = [], commonjs } = config;
+	const { include, exclude = {}, aliases = {}, recover = [], shared, commonjs } = config;
 	assert(
 		include === undefined ||
 			(Array.isArray(include) &&
@@ -113,7 +113,21 @@ export function selection(config: Selection, id: string) {
 		paths.add(from);
 		paths.add(to);
 	}
-	for (const list of [recover, shared, commonjs === undefined ? [] : [commonjs]]) {
+	// A flat list is the original single-set form. Each source function must
+	// identify exactly one set, including when only one variant names it.
+	const sets: string[][] = [];
+	if (shared !== undefined) {
+		assert(Array.isArray(shared) && shared.length, "Expected shared function sets");
+		if (shared.every(Array.isArray)) sets.push(...shared);
+		else {
+			assert(
+				shared.every((fn) => typeof fn === "string"),
+				"Mixed shared function sets",
+			);
+			sets.push(shared);
+		}
+	}
+	for (const list of [recover, ...sets, commonjs === undefined ? [] : [commonjs]]) {
 		assert(
 			Array.isArray(list) &&
 				list.every((fn) => typeof fn === "string" && /^[^#]+#[^#]+$/.test(fn)) &&
@@ -121,10 +135,17 @@ export function selection(config: Selection, id: string) {
 			"Expected distinct qualified functions",
 		);
 	}
-	assert(
-		shared.length !== 1 && new Set(shared.map((fn) => fn.split("#")[0])).size <= 1,
-		"Expected shared functions in one module",
-	);
+	const byMember = new Map<string, string[]>();
+	for (const group of sets) {
+		assert(
+			group.length >= 2 && new Set(group.map((fn) => fn.split("#")[0])).size === 1,
+			"Expected shared functions in one module",
+		);
+		for (const fn of group) {
+			assert(!byMember.has(fn), "Overlapping shared functions: " + fn);
+			byMember.set(fn, group);
+		}
+	}
 	// A whole-module entry would silently override a narrower selection.
 	for (const fn of include ?? []) {
 		if (!fn.includes("#")) continue;
@@ -134,7 +155,7 @@ export function selection(config: Selection, id: string) {
 	const pending = new Set([...(include ?? []), ...Object.keys(exclude)]);
 	const unused = new Set([
 		...recover.map((fn) => "recover " + fn),
-		...shared.map((fn) => "shared " + fn),
+		...sets.map(([first]) => "shared " + first),
 	]);
 	if (commonjs) unused.add("commonjs " + commonjs);
 	return {
@@ -164,13 +185,14 @@ export function selection(config: Selection, id: string) {
 					return { reason: "no enclosing function" };
 				unused.delete("recover " + fn);
 			}
+			const group = byMember.get(fn);
 			if (names.size > 1) {
-				if (names.size !== shared.length || !shared.every((n) => names.has(n)))
+				if (!group || names.size !== group.length || !group.every((n) => names.has(n)))
 					return { reason: "ambiguous source" };
-				for (const n of shared) unused.delete("shared " + n);
+				unused.delete("shared " + group[0]);
 			}
 			// Collapse even unambiguous variants of a shared implementation.
-			return { fn: shared.includes(fn) ? shared[0] : fn };
+			return { fn: group?.[0] ?? fn };
 		},
 		canonical(fn: string) {
 			const [path] = fn.split("#");

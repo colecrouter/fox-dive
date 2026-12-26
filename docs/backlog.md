@@ -2,7 +2,7 @@
 
 Generated with `vp exec node tools/catalog/backlog.mts`. See [review criteria](lifecycle.md).
 
-## supported (177)
+## supported (225)
 
 ## experimental (5)
 

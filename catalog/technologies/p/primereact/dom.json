@@ -1,0 +1,20 @@
+[
+  {
+    "key": "primereactInjectedStyle",
+    "selector": "style[data-primereact-style-id]:not([data-primereact-style-id=\"\"]):not(:empty)",
+    "reason": "PrimeReact injects a stylesheet with its own style identifier.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "primereactAccordionId",
+    "selector": ".p-accordion[id^=\"pr_id_\"] .p-accordion-header-link[role=\"tab\"][id^=\"pr_id_\"][aria-controls^=\"pr_id_\"]",
+    "reason": "PrimeReact Accordion and tab use its generated ID prefix.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "primereactDialogId",
+    "selector": ".p-dialog[role=\"dialog\"][id^=\"pr_id_\"][aria-labelledby^=\"pr_id_\"]",
+    "reason": "PrimeReact Dialog and its title use its generated ID prefix.",
+    "specificity": "distinctive"
+  }
+]
