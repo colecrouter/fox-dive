@@ -4,7 +4,19 @@
 
 This is an inspection of Fox Dive 0.2.0 at `ce86031` on Linux, December 26, 2026. It measures the interface and records design judgments. We did not run a user study or measure detector accuracy. No scan behavior changed.
 
-## What to change in 10.2
+## Phase 10.2 results
+
+The findings below describe the original popup. The Phase 10.2 follow-up used the same local fixture and packaged Chromium popup on Linux. These are layout checks and catalogue counts. No user study or accuracy trial was conducted.
+
+- **Site identity.** Short hosts stay on one line. A host wider than the available space uses two lines within the toolbar. Click it or press Space to reveal a selectable full host and port. The [toolbar test](../tests/smoke.mts) uses two local fixtures ending in `demo.example:8443` and `test.example:8443` behind the same long prefix. Both kept the popup 396 px wide.
+- **Results.** Expanded articles show function tags, available links and descriptions, match reasons and numbered references to Scan details. Technology, implementation and scan disclosures share a transition. The scroll area follows a newly opened disclosure while leaving the toolbar in place.
+- **Guidance.** A zero count includes pages with implementation observations only. Empty results explain missing scripts, suggest rescanning after opening a feature, or point to skipped files. The reload hint explains response headers and saving work. The skipped-script count opens Scan details and moves focus to its summary, including when other detections succeeded.
+- **Interaction checks.** In Chromium 161, open the first and last result by mouse and Space, at both densities, with Settings open and closed. Repeat with reduced motion. In all 32 combinations the summary kept focus, its center remained unobscured and the expanded content fit in the report. With 24 cloned library rows added, six rows fit at default density and nine in compact at the top of the list. Tabbing through the compact list reached all 29 results and Scan details. Forcing a broken Bootstrap image produced the frontend outline without moving the row.
+- **Artwork.** Of 177 production entries, branded icons rose from 25 to 84 and websites from 94 to 163. Among 98 libraries the counts rose from 6 to 30 and 28 to 96 respectively. jQuery and Google Analytics now have logos. Google Font API, cdnjs and JSZip still use outlines. Remaining artwork and links are ongoing catalogue work.
+
+The icon pass increased distinct files from 22 to 81 and raw artwork from 26,076 to 88,936 bytes. At the same popup revision, the Chromium ZIP grew by 45,854 bytes before optimization. SVGO saved 5,529 bytes after credit updates, leaving a net increase of 40,325 bytes. The [importer](../catalog/README.md) preserves attribution comments and records changes in the [packaged credits](../apps/extension/public/ICON-CREDITS.txt). The average stays below 1.5 KiB and every icon is below 5 KiB.
+
+## Original 10.1 findings
 
 ### 1. Keep the site identifiable
 

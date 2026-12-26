@@ -13,6 +13,13 @@
 	type Row = Report["rows"][number];
 	let { icons }: { icons: Record<string, string> } = $props();
 	let host = $state("Current tab");
+	let hostWidth = $state(0);
+	let availableWidth = $state(0);
+	let expandedHost = $state(false);
+	const longHost = $derived(availableWidth > 0 && hostWidth > availableWidth);
+	// Use two lines for long hosts so a port never crowds out the entire domain.
+	const split = $derived(Math.ceil(host.length / 2));
+	let coverage = $state.raw<HTMLDetailsElement>();
 	let status = $state("Reading this tab…");
 	let answer = $state.raw<(allow: boolean) => void>();
 	let cleanupWarning = $state(false);
@@ -43,6 +50,14 @@
 		} catch {
 			saveError = true;
 		}
+	}
+
+	function showSkipped() {
+		if (!coverage) return;
+		coverage.open = true;
+		coverage.querySelector("summary")?.focus({ preventScroll: true });
+		// An already open disclosure won't fire another toggle event.
+		coverage.scrollIntoView({ block: "start" });
 	}
 
 	function icon(summary: HTMLElement, row: Row) {
@@ -91,7 +106,10 @@
 				reopen: () => (reopen = true),
 				warn: (failed) => (cleanupWarning = failed),
 				confirm: (callback) => (answer = callback),
-				host: (value) => (host = value),
+				host: (value) => {
+					if (host !== value) expandedHost = false;
+					host = value;
+				},
 				status: (value) => (status = value),
 				document: (id) => {
 					if (!id || report?.documentId !== id) report = undefined;
@@ -186,11 +204,34 @@
 <header>Fox Dive</header>
 <main class={{ compact, still: reduceMotion }}>
 	<div class="toolbar">
-		<strong id="host" title={host} dir="auto">{host}</strong>
+		<div id="host" bind:clientWidth={availableWidth}>
+			<strong class={{ measuring: longHost }} aria-hidden={longHost} bind:offsetWidth={hostWidth}>
+				{host}
+			</strong>
+			{#if longHost}
+				<button
+					title={host}
+					aria-label={"Full hostname " + host}
+					aria-expanded={expandedHost}
+					aria-controls="full-host"
+					onclick={() => (expandedHost = !expandedHost)}
+				>
+					<span>{host.slice(0, split)}</span><span class="suffix">
+						<bdi dir="ltr">{host.slice(split)}</bdi>
+					</span>
+				</button>
+			{/if}
+		</div>
 		{#if __FOX_FIREFOX__ && reopen}
 			<small role="status">Reopen Fox Dive to scan again</small>
 		{:else}
-			<button id="again" disabled={busy} onclick={() => run()} title="Rescan" aria-label="Rescan">
+			<button
+				id="again"
+				disabled={busy}
+				onclick={() => run()}
+				title="Rescan without reloading"
+				aria-label="Rescan"
+			>
 				<svg
 					viewBox="0 0 20 20"
 					width="16"
@@ -217,6 +258,13 @@
 		{/if}
 	</div>
 
+	{#if longHost}
+		<p id="full-host" hidden={!expandedHost}>
+			<bdi>
+				{#each host.split(".") as label, i (i)}{#if i}.<wbr />{/if}{label}{/each}
+			</bdi>
+		</p>
+	{/if}
 	<div class="summary-line">
 		<h1
 			id="status"
@@ -230,6 +278,17 @@
 				: preview.length
 					? "Early results · " + status
 					: status}
+			{#if !busy && report?.missed}
+				· <button
+					class="skipped-link"
+					onclick={showSkipped}
+					aria-controls="coverage"
+					title="Show skipped scripts in Scan details"
+				>
+					{report.missed}
+					{report.missed === 1 ? "script" : "scripts"} skipped
+				</button>
+			{/if}
 		</h1>
 		{#if __FOX_FIREFOX__ && answer}
 			<button onclick={() => answer?.(false)}>Cancel</button>
@@ -282,12 +341,24 @@
 					before trying Reload &amp; scan again.
 				</p>
 			{/if}
-			{#if !busy && report && !rows.length}
-				<p class="hint">
-					{report.missed
-						? "Some scripts were unavailable. Open Scan details to see what was skipped."
-						: "Try opening another part of the site, then rescan once it loads."}
-				</p>
+			{#if !busy && report && !rows.length && !report.interrupted && !reopen}
+				<div class="guidance">
+					<p class="hint">
+						{#if report.missed}
+							See <strong>Scan details</strong> for skipped files and reasons.
+						{:else if !candidates}
+							We checked the page markup and found no scripts to analyze.
+						{:else}
+							Some features load on demand. Open a feature, then use <strong>Rescan</strong> to
+							check again without reloading.
+						{/if}
+					</p>
+					{#if !report.headersChecked}
+						<p>
+							<strong>Reload &amp; scan</strong> also checks response headers. Save your work first.
+						</p>
+					{/if}
+				</div>
 			{/if}
 			<div id="results" role="region" aria-label="Detected technologies">
 				{#each popupSections(rows) as section, index (section.id)}
@@ -318,7 +389,7 @@
 					</details>
 				{/if}
 
-				<details id="coverage" class="diagnostic" ontoggle={reveal}>
+				<details id="coverage" bind:this={coverage} class="diagnostic" ontoggle={reveal}>
 					<summary>
 						{@render glyph("M2 10h4l3-7 3 14 3-7h3")}
 						Scan details

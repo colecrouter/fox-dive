@@ -9,7 +9,9 @@ For the [desktop Firefox preview](../../docs/firefox.md), load `dist/extension-f
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Select **Load unpacked** and choose the root **dist/extension** folder. If using an extension ZIP, extract it first and choose the folder containing manifest.json.
 3. On a regular HTTP or HTTPS tab, click **Fox Dive** in the Extensions menu. Keep the popup open during the scan.
-4. Expand a finding to see the evidence and contributing scripts. Expand **Scan details** to check timings, coverage and skipped files. After opening a lazy route, click the extension again or use **Rescan**.
+4. Expand a finding to see the evidence and contributing scripts. Expand **Scan details** to check timings, coverage and skipped files. Select the skipped-script count to jump directly to **Scan details**. If a feature loads after an interaction, open it and use **Rescan** to check the current page without reloading.
+
+Long hostnames show both ends of the address. Click the shortened hostname or focus it and press Space to reveal the full host and port. The page path is omitted.
 
 **Early results** show page matches while the worker waits for scripts or engine startup. These can change as code evidence arrives. The final report replaces the preview and includes skipped files and timings. Scans that finish acquisition and startup within 300 ms skip the preview.
 

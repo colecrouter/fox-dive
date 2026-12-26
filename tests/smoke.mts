@@ -327,13 +327,16 @@ try {
 		await popup.send("Emulation.setEmulatedMedia", { features: [] });
 		await popup.send("Emulation.setFocusEmulationEnabled", { enabled: true });
 		await popup.evaluate('document.querySelector("#settings").focus()');
-		for (const type of ["rawKeyDown", "keyUp"])
-			await popup.send("Input.dispatchKeyEvent", {
-				type,
-				key: " ",
-				code: "Space",
-				windowsVirtualKeyCode: 32,
-			});
+		async function pressSpace(target: typeof popup) {
+			for (const type of ["rawKeyDown", "keyUp"])
+				await target.send("Input.dispatchKeyEvent", {
+					type,
+					key: " ",
+					code: "Space",
+					windowsVirtualKeyCode: 32,
+				});
+		}
+		await pressSpace(popup);
 		assert.equal(await popup.evaluate('document.querySelector("#settings").ariaExpanded'), "true");
 		assert.ok(
 			await popup.evaluate(`(async () => {
@@ -441,7 +444,7 @@ try {
         const first = list.querySelector("details");
         for (let i = 0; i < 24; i++) list.append(first.cloneNode(true));
         first.open = true;
-        document.querySelector("#host").textContent = "a".repeat(62) + ".example.com";
+        if (document.querySelector("#host button")) return false;
         content.scrollTop = content.scrollHeight;
         return content.scrollTop > 0 && content.scrollWidth === content.clientWidth &&
           document.body.scrollWidth === document.body.clientWidth &&
@@ -454,8 +457,18 @@ try {
 			document.body.replaceChildren();
 		});
 		await popup.evaluate('document.getElementById("again").click()');
-		assert.match(await popup.report(), /No scripts found/);
-		assert.ok(await popup.evaluate('!!document.querySelector(".hint")'));
+		const empty = await popup.report();
+		assert.match(empty, /0 technologies/);
+		assert.match(empty, /page markup/);
+		assert.match(empty, /Save your work first/);
+		await page.evaluate(() => {
+			document.body.innerHTML = '<meta property="og:title"><script>void 0</script>';
+		});
+		await popup.evaluate('document.querySelector("#again").click()');
+		const observation = await popup.report();
+		assert.match(observation, /0 technologies/);
+		assert.match(observation, /Implementation details/);
+		assert.match(observation, /Rescan .*without reloading/);
 		// Hold a local TLS handshake open. Inert markup lets only the extension
 		// request this script, and closing the socket simulates an unavailable CDN.
 		const sockets = new Set<Socket>();
@@ -503,7 +516,15 @@ try {
 			for (const socket of sockets) socket.destroy();
 		}
 		const completed = await popup.report();
-		assert.match(completed, /1 skipped/);
+		assert.match(completed, /1 script skipped/);
+		assert.ok(
+			await popup.evaluate(`(() => {
+			document.querySelector(".skipped-link").click();
+			return document.querySelector("#coverage").open &&
+				document.activeElement.matches("#coverage summary") &&
+				!!document.querySelector("#files .error");
+		})()`),
+		);
 		assert.match(completed, /Redux Toolkit/);
 		assert.match(completed, /Reload scan interrupted/);
 		await page.evaluate(() =>
@@ -559,6 +580,40 @@ try {
 		await recovered.evaluate('document.getElementById("deep").click()', true);
 		assert.match(await recovered.report(), /Document response headers checked/);
 		assert.equal(await recovered.evaluate('localStorage.getItem("pendingReload")'), null);
+		// Use real activeTab grants for lookalike hosts. Include a port and
+		// keep the path outside the UI, including the accessible button label.
+		await page.route("https://*.example:8443/**", (route) =>
+			route.fulfill({ contentType: "text/html", body: "<p>Empty page</p>" }),
+		);
+		for (const domain of ["demo", "test"]) {
+			const host = "preview-1234567890.checkout.staging." + domain + ".example:8443";
+			const target = "https://" + host + "/private-path";
+			await page.goto(target);
+			const openHost = await toolbar(context, page, target);
+			const hostPopup = await openHost();
+			await hostPopup.report();
+			await hostPopup.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+			// ResizeObserver decides whether the hostname needs a disclosure.
+			await hostPopup.evaluate(`(async () => {
+				for (let i = 0; i < 20 && !document.querySelector("#host button"); i++)
+					await new Promise(resolve => requestAnimationFrame(resolve));
+				document.querySelector("#host button").focus();
+			})()`);
+			await pressSpace(hostPopup);
+			assert.equal(
+				await hostPopup.evaluate('document.querySelector("#full-host:not([hidden])")?.innerText'),
+				host,
+			);
+			assert.ok(
+				await hostPopup.evaluate(`(() => {
+				const button = document.querySelector("#host button");
+				return button.ariaExpanded === "true" && button.title === document.querySelector("#full-host").textContent &&
+					button.querySelector(".suffix").textContent.trim().endsWith("${domain}.example:8443") &&
+					document.body.scrollWidth === document.body.clientWidth;
+			})()`),
+			);
+			await hostPopup.send("Emulation.setFocusEmulationEnabled", { enabled: false });
+		}
 		console.log(name + " toolbar passed");
 	} finally {
 		await context.close();

@@ -71,15 +71,7 @@ function summarize(
 	const missed = scripts.length - scanned.length + overflow;
 	const observations = rows.filter(({ finding: f }) => f.kind === "implementation");
 	const count = rows.length - observations.length;
-	const title = count
-		? count + (count === 1 ? " technology" : " technologies")
-		: observations.length
-			? "No stack matches"
-			: scanned.length
-				? "No matches"
-				: missed
-					? "No readable scripts"
-					: "No scripts found";
+	const title = count + (count === 1 ? " technology" : " technologies");
 	return {
 		title,
 		rows: rows.filter(({ finding }) => finding.kind !== "implementation"),
@@ -144,7 +136,6 @@ export async function scan(deep: boolean, events: Events) {
 		const discovery = performance.now() - start;
 		const analysis = await analyze({ scripts, page }, events);
 		const result = summarize(analysis, overflow, discovery, performance.now() - start);
-		if (result.missed) result.title += " · " + result.missed + " skipped";
 		if (deep) result.title += " · Document response headers checked";
 		if (coverage?.css?.unreadable || coverage?.css?.truncated)
 			result.title += " · Partial stylesheet coverage";
@@ -152,7 +143,7 @@ export async function scan(deep: boolean, events: Events) {
 		const report = { ...result, documentId };
 		// Closing a slow recovery scan must not consume the one-time retry hint.
 		const interrupted = !deep && !tab.incognito && takeInterruption(tab.id);
-		return { ...report, interrupted };
+		return { ...report, interrupted, headersChecked: deep };
 	} finally {
 		finish?.();
 	}
