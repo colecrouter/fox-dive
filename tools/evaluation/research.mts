@@ -62,17 +62,17 @@ export function matrix(
 // A changed example cannot replace a failing example in the fixed denominator.
 export function freeze(ids: string[], report: { version: string; assets?: string; rows: Row[] }) {
 	const data = {
-		format: 1,
+		format: 2,
 		ids,
 		version: report.version,
 		assets: report.assets,
-		rows: report.rows.map(({ id, signature, pattern, expected, matched, level }) => ({
+		rows: report.rows.map(({ id, signature, pattern, expected, matched, decision }) => ({
 			id,
 			signature,
 			pattern,
 			expected,
 			matched,
-			level,
+			decision,
 		})),
 	};
 	return { ...data, digest: digest(data) };
@@ -80,7 +80,8 @@ export function freeze(ids: string[], report: { version: string; assets?: string
 /** Require all original cases and labels before comparing outcomes. Newly added cases have a separate denominator. */
 export function compare(ids: string[], baseline: ReturnType<typeof freeze>, rows: Row[]) {
 	const { digest: hash, ...data } = baseline;
-	assert(data.format === 1 && digest(data) === hash, "Invalid or edited baseline");
+	assert(data.format === 2, "Unsupported snapshot format. Freeze a new baseline before editing");
+	assert(digest(data) === hash, "Invalid or edited baseline");
 	assert.deepEqual(data.ids, ids, "Different technology selection");
 	const current = new Map(rows.map((r) => [r.signature, r]));
 	const fixed = [],
@@ -105,8 +106,8 @@ export function compare(ids: string[], baseline: ReturnType<typeof freeze>, rows
 			pattern: old.pattern,
 			expected: old.expected,
 			outcome,
-			from: old.level,
-			to: next.level,
+			from: old.decision,
+			to: next.decision,
 		});
 	}
 	const added = [...current.values()];

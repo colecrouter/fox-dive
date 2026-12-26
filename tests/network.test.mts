@@ -72,7 +72,7 @@ test("one weak vote for a metric group, with distinct evaluation inputs", () => 
 		compiled,
 	);
 	assert.deepEqual(hit.timingSignals, []);
-	assert.equal(hit.level, "Probable");
+	assert.equal(hit.decision?.confidence, "probable");
 	assert.deepEqual(hit.documentSignals, ["markup"]);
 	assert.deepEqual(hit.serverTimingSignals, ["network"]);
 	assert.deepEqual(compiled.technologies.Example.observability.page.network, ["serverTiming"]);

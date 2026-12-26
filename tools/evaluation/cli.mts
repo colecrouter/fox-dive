@@ -1,10 +1,8 @@
-import { presenter } from "../cli-output.mts";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { Argument, Command, Flag, CliError } from "effect/cli";
-import { EvaluationError, chromiumLayer, failure } from "./browser.mts";
-import pkg from "../../package.json" with { type: "json" };
+import { EvaluationError, failure } from "./browser.mts";
 
 const optional = (name: string, description: string) =>
 	Flag.String(name).pipe(
@@ -15,7 +13,7 @@ const optional = (name: string, description: string) =>
 const toggle = (name: string, description: string) =>
 	Flag.Boolean(name).pipe(Flag.withDefault(false), Flag.withDescription(description));
 
-export const evaluate = (prepare?: () => Promise<unknown>) =>
+export const evaluate = (prepare: () => Promise<unknown>) =>
 	Command.make(
 		"evaluate",
 		{
@@ -54,7 +52,7 @@ export const evaluate = (prepare?: () => Promise<unknown>) =>
 				const diff = runtime ? { watch: watch?.split(",") ?? [], values } : undefined;
 				const { prepareEvaluation, printSummary } = yield* Effect.tryPromise({
 					try: async () => {
-						await prepare?.();
+						await prepare();
 						return import("./report.mts");
 					},
 					catch: failure("Loading evaluator"),
@@ -78,7 +76,3 @@ export const evaluate = (prepare?: () => Promise<unknown>) =>
 				Effect.mapError((cause) => new CliError.UserError({ cause, userMessage: cause.message })),
 			),
 	).pipe(Command.withDescription("Evaluate a technology or the trial cohort against local cases."));
-
-export const program = Command.run(evaluate(), { version: pkg.version }).pipe(
-	Effect.provide([chromiumLayer, presenter]),
-);

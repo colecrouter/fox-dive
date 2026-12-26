@@ -1,5 +1,3 @@
-import { historicalClaim, level as reportLevel } from "@fox-dive/engine/legacy";
-import { explain } from "@fox-dive/engine/observations";
 import { strong } from "@fox-dive/engine/decision";
 import type { Input, Row } from "./report.mts";
 export type Hit = import("../../packages/engine/types.mts").Evidence;
@@ -186,13 +184,11 @@ export function finding<T extends { expected: boolean }>(
 	return {
 		...input,
 		coverage,
-		level: reportLevel(target?.decision),
 		decision: target?.decision ?? null,
 		observations: target?.observations ?? [],
 		matched,
 		issue,
 		signals: Object.keys(signals).filter((k) => signals[k]),
-		why: target ? explain(target.observations) : [],
 		decisions: hits.map((h) => ({ name: h.name, ...h.decision })),
 		other: hits.filter((h) => h !== target).map((h) => h.name),
 		ms,
@@ -204,11 +200,11 @@ export function finding<T extends { expected: boolean }>(
  * lower95 is the Wilson lower bound for precision among Confirmed matches
  * alone. With no confirmed cases there is no estimate.
  */
-export function summary(rows: Pick<Row, "matched" | "expected" | "level" | "decision">[]) {
+export function summary(rows: Pick<Row, "matched" | "expected" | "decision">[]) {
 	const positives = rows.filter((x) => x.expected);
 	const hits = positives.filter((x) => x.matched).length;
 	const confirmed = rows.filter((row) => {
-		const d = row.decision === undefined ? historicalClaim(row.level) : row.decision;
+		const d = row.decision;
 		return d?.scope === "technology" && d.confidence === "confirmed";
 	});
 	const n = confirmed.length;

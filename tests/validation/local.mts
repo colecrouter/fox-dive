@@ -1,5 +1,4 @@
-import { strong } from "@fox-dive/engine/decision";
-import { historicalClaim, level as reportLevel } from "@fox-dive/engine/legacy";
+import { strong, technology, observed } from "@fox-dive/engine/decision";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -59,7 +58,7 @@ async function pageEvidence(page: Page, target: string) {
 	const hits: Evidence[] = [];
 	mergePage(hits, { ...signals, ...flags }, catalog.rules);
 	return {
-		level: reportLevel(hits.find((h) => h.name === target)?.decision),
+		decision: hits.find((h) => h.name === target)?.decision ?? null,
 		page: Object.keys(signals),
 		runtime: Object.keys(flags),
 	};
@@ -132,23 +131,27 @@ async function observe(trial: Case, args: string[]) {
 			"(" + readFindings.toString() + ")()",
 		);
 		const hit = findings.find((f) => f.name === (info.label ?? target));
-		const level =
+		const decision =
 			hit?.confidence === "Confirmed"
-				? "Confirmed match"
+				? technology("confirmed")
 				: hit?.confidence === "Likely"
-					? "Probable"
-					: (hit?.confidence ?? null);
-		assert.equal(scan.names.includes(info.label ?? target), strong(historicalClaim(level)));
+					? technology("probable")
+					: hit?.confidence === "Possible"
+						? technology("possible")
+						: hit?.confidence === "Observed"
+							? observed
+							: null;
+		assert.equal(scan.names.includes(info.label ?? target), strong(decision ?? undefined));
 		assert.deepEqual(errors, [], pattern);
 		return {
 			group,
 			id,
 			pattern,
 			expected,
-			level,
+			decision,
 			why: hit?.why ?? [],
 			other: findings.filter((f) => f !== hit),
-			inert: inert.level,
+			inert: inert.decision,
 			signature: inert.signature,
 			before,
 			mounted,
@@ -170,7 +173,7 @@ try {
 			try {
 				const row = await observe(trial, session.args);
 				rows.push(row);
-				console.error(row.id, row.pattern, row.level ?? "–");
+				console.error(row.id, row.pattern, row.decision?.confidence ?? "–");
 			} catch (cause) {
 				const { group, id, pattern, expected } = trial;
 				const error = String(cause);

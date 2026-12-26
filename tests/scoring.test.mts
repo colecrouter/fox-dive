@@ -1,5 +1,4 @@
 import { technology, review, observed } from "@fox-dive/engine/decision";
-import { level as reportLevel } from "@fox-dive/engine/legacy";
 import { emptyScan, type Scanner, hit } from "./fixtures.mts";
 import { popupRows } from "../apps/extension/results.mts";
 import test from "node:test";
@@ -13,7 +12,7 @@ import { compile } from "../tools/catalog/compile.mts";
 function matches(page: Record<string, boolean>, rules?: Parameters<typeof mergePage>[2]) {
 	const hits: Parameters<typeof mergePage>[0] = [];
 	mergePage(hits, page, rules);
-	return hits.map(({ name, decision }) => [name, reportLevel(decision)]);
+	return hits.map(({ name, decision }) => [name, decision.confidence]);
 }
 
 test("styles supplying classes and repeated generic elements do not identify Element Plus", () => {
@@ -34,7 +33,7 @@ test("styles supplying classes and repeated generic elements do not identify Ele
 		scan(
 			'<div class="el-input"><div class="el-input__wrapper"><input class="el-input__inner"></div></div>',
 		),
-		[["Element Plus", "Probable"]],
+		[["Element Plus", "probable"]],
 	);
 	assert.deepEqual(
 		matches({ elementplusInput: true }),
@@ -48,7 +47,7 @@ test("one Shopify URL never supplies two independent clues", () => {
 	assert.deepEqual(matches({ ...url, shopifyTiming: true }), []);
 	// Possible cannot satisfy the cart observation's prerequisite.
 	assert.deepEqual(matches({ ...url, shopifyCart: true, shopifyTiming: true }), [
-		["Shopify", "Possible"],
+		["Shopify", "possible"],
 	]);
 });
 
@@ -77,9 +76,9 @@ test("only named combinations qualify, strongest wins regardless of order", () =
 		const check = (keys: string) =>
 			matches(Object.fromEntries([...keys].map((k) => [k, true])), rules);
 		assert.deepEqual(check("ad"), []);
-		assert.deepEqual(check("bc"), [["Example", "Possible"]]);
-		assert.deepEqual(check("ab"), [["Example", "Probable"]]);
-		assert.deepEqual(check("abcd"), [["Example", "Confirmed match"]]);
+		assert.deepEqual(check("bc"), [["Example", "possible"]]);
+		assert.deepEqual(check("ab"), [["Example", "probable"]]);
+		assert.deepEqual(check("abcd"), [["Example", "confirmed"]]);
 	}
 	assert.deepEqual(matches({ a: true, b: true, c: true, d: true }, compile([example]).rules), []);
 });

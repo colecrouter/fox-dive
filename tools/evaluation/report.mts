@@ -25,13 +25,12 @@ export type Input = {
 };
 
 type Fixtures = { positive: unknown[]; negative: unknown[] };
-type Legacy = { id: string; source: string | string[]; positive: string[]; negative: string[] };
 type Options = { id: string; split: string; draft?: string };
 
 export type Row = {
 	qualifications?: import("@fox-dive/engine").Qualification[];
 	targetName?: string;
-	decision?: Decision | null;
+	decision: Decision | null;
 	decisions?: (Decision & { name: string })[];
 	other?: string[];
 	id: string;
@@ -41,7 +40,6 @@ export type Row = {
 	environment: string;
 	issue?: string | null;
 	matched: boolean;
-	level: string | null;
 	documentSignals?: string[];
 	timingSignals?: string[];
 	responseHeaderSignals?: string[];
@@ -132,25 +130,10 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		// Disclosed development observations keep their original labels and channels
 		// even when the detector deliberately abstains. They participate in snapshots.
 		const development = path.join("tools", "evaluation", "fixtures", "development");
-		const observations = yield* readJson<Input[]>(path.join(development, "observations.json"));
-		inputs.push(...observations.filter(keep));
-
-		// The disclosed pilot cases store several documents under one source label.
-		for (const file of ["libraries", "services", "ui"])
-			for (const row of (yield* readJson<Legacy[]>(path.join(development, file + ".json"))).filter(
-				keep,
-			)) {
-				for (const type of ["positive", "negative"] as const)
-					row[type].forEach((html, i) =>
-						inputs.push({
-							id: row.id,
-							html,
-							expected: type === "positive",
-							source: [row.source].flat().join(" "),
-							pattern: "legacy-" + type + "-" + i,
-						}),
-					);
-			}
+		for (const file of ["observations", "libraries", "services", "ui"]) {
+			const cases = yield* readJson<Input[]>(path.join(development, file + ".json"));
+			inputs.push(...cases.filter(keep));
+		}
 	} else
 		inputs.push(
 			...(yield* readJson<Input[]>(

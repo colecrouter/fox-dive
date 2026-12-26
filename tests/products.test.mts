@@ -4,7 +4,6 @@ const sharedRuntime = {
 	confidence: "confirmed",
 	disposition: "reported",
 } as const;
-import { level as reportLevel } from "@fox-dive/engine/legacy";
 import { explain } from "@fox-dive/engine/observations";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -146,16 +145,21 @@ test("popup keeps separate package identities and sorts libraries after the main
 		hit("npm:motion-utils", "motion-utils", sharedRuntime),
 	];
 	assert.deepEqual(
-		popupRows(findings).map(({ name, finding }) => [name, reportLevel(finding.decision)]),
+		popupRows(findings).map(({ name, finding }) => [
+			name,
+			finding.decision.scope === "technology"
+				? finding.decision.confidence
+				: finding.decision.scope,
+		]),
 		[
-			["React", "Confirmed match"],
-			["Vercel", "Probable"],
-			["@tanstack/query-core", "Confirmed match"],
-			["@tanstack/react-query", "Confirmed match"],
-			["d3-array", "Confirmed match"],
-			["motion-utils", "Runtime only"],
-			["React Redux", "Confirmed match"],
-			["Redux Toolkit", "Probable"],
+			["React", "confirmed"],
+			["Vercel", "probable"],
+			["@tanstack/query-core", "confirmed"],
+			["@tanstack/react-query", "confirmed"],
+			["d3-array", "confirmed"],
+			["motion-utils", "runtime"],
+			["React Redux", "confirmed"],
+			["Redux Toolkit", "probable"],
 		],
 	);
 });

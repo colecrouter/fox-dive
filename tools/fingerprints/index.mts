@@ -494,4 +494,12 @@ export async function runFingerprints(args: string[]) {
 	}
 }
 
-if (import.meta.main) await runFingerprints(process.argv.slice(2));
+// The build isolates each pack in its own process. Contributor commands use cli.mts.
+if (import.meta.main) {
+	const [target, directory, ...extra] = process.argv.slice(2);
+	assert(
+		(target === "production" || target === "development") && directory && !extra.length,
+		"Use vp run fingerprints --help for contributor commands",
+	);
+	await runFingerprints([target, directory]);
+}

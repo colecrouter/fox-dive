@@ -13,7 +13,7 @@ export function newFingerprint(args: string[]) {
 			list &&
 			list.split(",").every((x) => /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(x)) &&
 			name.trim(),
-		'Usage: vp run fingerprint:new id package export[,export...] "Display name"',
+		'Usage: vp run fingerprints new id package export[,export...] "Display name"',
 	);
 	const reference = { package: pkg, exports: [...new Set(list.split(","))] };
 	const [input] = resolveSources(reference);
@@ -61,5 +61,3 @@ export function newFingerprint(args: string[]) {
 	);
 	console.log("Then run vp run fingerprints inspect " + id + " --watch");
 }
-
-if (import.meta.main) newFingerprint(process.argv.slice(2));

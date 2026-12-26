@@ -1,4 +1,3 @@
-import { level as reportLevel, serialize } from "@fox-dive/engine/legacy";
 // Test an unpublished entry against the real catalog without writing build output.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -41,7 +40,10 @@ export async function inspectEntry(arg: string, file?: string) {
 			const secondary = hits.filter((h) => h !== match).map((h) => h.name);
 			console.log(
 				"  " +
-					(reportLevel(match?.decision) ?? "No match") +
+					(match
+						? (match.decision.confidence ??
+							(match.decision.disposition === "review" ? "review" : match.decision.scope))
+						: "No match") +
 					(secondary.length ? " | Also found " + secondary.join(", ") : ""),
 			);
 		} else
@@ -49,7 +51,7 @@ export async function inspectEntry(arg: string, file?: string) {
 				JSON.stringify(
 					{
 						signals: Object.keys(page).filter((k) => (page as Record<string, unknown>)[k]),
-						hits: hits.map(serialize),
+						hits,
 					},
 					null,
 					2,
@@ -72,9 +74,4 @@ export async function inspectEntry(arg: string, file?: string) {
 			"JavaScript sources present. Use vp run verify and vp run fingerprints inspect <id> for reference entries.",
 		);
 	console.log("Page evidence only. Independent coverage not evaluated.");
-}
-
-if (import.meta.main) {
-	const { runCatalog } = await import("./cli.mts");
-	runCatalog(["inspect", ...process.argv.slice(2)]);
 }

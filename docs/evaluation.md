@@ -57,7 +57,7 @@ A bundle row replaces html and requests with `"bundle": {"entry": "zustand/middl
 
 ### Explaining a bundle result
 
-Use `vp exec node tools/catalog/cli.mts evaluate ID --json` for clean stdout. The older `vp run evaluate ID` and direct evaluation entry point remain available. Task runner banners can interfere with shell pipelines.
+Use `vp exec node tools/catalog/cli.mts evaluate ID --json` for clean stdout. Task runner banners can interfere with shell pipelines.
 
 - Each bundle row includes `targetName` and `qualifications`. Find the record with that exact name. An absent record means no direct votes or structural signature for that name. Check runtime and family records separately. A zero cannot distinguish code removal from a missing reference.
 - `base` counts distinct source groups and `expanded` counts distinct hashes. The two thresholds are alternatives. Solid signals use only the base threshold. `votes` ties each contribution to a zero-based script index. Repeated groups across files count once. Compare group numbers only within a record and the same asset digest.
@@ -77,6 +77,8 @@ mkdir -p dist/research
 vp run catalog evaluate bootstrap --freeze dist/research/before.json
 vp run catalog evaluate bootstrap --render --compare dist/research/before.json
 ```
+
+Snapshot format 2 stores structured decisions. Older snapshots cannot be compared. Freeze a new baseline at the original revision with the current evaluator before editing.
 
 The first command that scores cases creates an exclusive snapshot of input digests, labels, outcomes and build identifiers. Keep this file across iterations. Comparison rejects edited snapshots, a different ID selection, missing or changed inputs and changed labels. It matches by content even after renaming a pattern. Browser identity includes built assets, package version, readiness and interaction settings. Keep the browser version stable as well. Checksums catch accidental drift. Independent review still owns labels, semantic duplication and the decision to replace a snapshot.
 
@@ -100,7 +102,7 @@ After the [local application setup](#comparing-development-cases), run from the 
 
 ```sh
 vp run catalog evaluate sentry-browser --runtime-diff
-vp exec node tools/evaluation/index.mts sentry-browser --runtime-diff --watch __SENTRY__ --json
+vp exec node tools/catalog/cli.mts evaluate sentry-browser --runtime-diff --watch __SENTRY__ --json
 ```
 
 This opt-in development mode implies `--render`. Each trusted recipe gets a fresh page. The first snapshot follows initial HTML and stylesheet setup, immediately before the application bundle. The second follows the optional click and ready selector. Inline setup in the initial HTML is already present at baseline. The CLI shows top-level changes. Each Chromium row in JSON has runtimeDiff.changes with path arrays, change kinds and types. Compare matching controls before promoting a path to a [runtime check](evidence.md#nested-runtime-checks).

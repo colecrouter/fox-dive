@@ -36,8 +36,8 @@ Use this optional experiment when a primary package has more eligible fingerprin
 ```
 
 ```sh
-vp exec node tools/fingerprints/index.mts shortlist gsap /tmp/dev.json > /tmp/selection.json
-vp exec node tools/fingerprints/index.mts shortlist gsap /tmp/fresh.json --replay /tmp/selection.json > /tmp/replay.json
+vp exec node tools/fingerprints/cli.mts shortlist gsap /tmp/dev.json > /tmp/selection.json
+vp exec node tools/fingerprints/cli.mts shortlist gsap /tmp/fresh.json --replay /tmp/selection.json > /tmp/replay.json
 ```
 
 The trial sets aside exact keys seen in development controls or scoped comparisons. This conservative filter applies only to the proposal. It adds the key that gives the most examples another distinct source vote, prioritizing the least covered cases. Ties favor another variant of an existing function, then a named function, then key order. The saved steps aim for 2, 4, 8 and 16 votes per positive where available. These are coverage goals. Each step can use a different total number of groups across cases.

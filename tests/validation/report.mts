@@ -1,26 +1,25 @@
-import { strong } from "@fox-dive/engine/decision";
-import { historicalClaim } from "@fox-dive/engine/legacy";
+import { strong, type Decision } from "@fox-dive/engine/decision";
 import assert from "node:assert/strict";
 import { summary } from "../../tools/evaluation/score.mts";
 import type { Scan } from "../comparison/measure.mts";
 import type { Label } from "./trial.mts";
 
 type Result = Label & {
-	level: string | null;
-	inert: string | null;
-	mounted: { level: string | null };
+	decision: Decision | null;
+	inert: Decision | null;
+	mounted: { decision: Decision | null };
 	signature: string;
 	scan: Scan;
 };
 
-function tally(rows: Result[], getLevel: (row: Result) => string | null) {
+function tally(rows: Result[], getDecision: (row: Result) => Decision | null) {
 	const { hits, positives, negatives, falsePositives, confirmed, wrongConfirmed } = summary(
 		rows.map((row) => {
-			const level = getLevel(row);
+			const decision = getDecision(row);
 			return {
 				expected: row.expected,
-				level,
-				matched: strong(historicalClaim(level)),
+				decision,
+				matched: strong(decision ?? undefined),
 			};
 		}),
 	);
@@ -66,7 +65,7 @@ export function report(rows: Result[], interrupted: Label[]) {
 		coverage,
 		sameMarkup,
 		inert: tally(rows, (r) => r.inert),
-		mounted: tally(rows, (r) => r.mounted.level),
-		popup: tally(rows, (r) => r.level),
+		mounted: tally(rows, (r) => r.mounted.decision),
+		popup: tally(rows, (r) => r.decision),
 	};
 }

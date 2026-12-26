@@ -1,4 +1,5 @@
 import { emptyScan } from "./fixtures.mts";
+import { technology } from "@fox-dive/engine/decision";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { score, summary, signature } from "../tools/evaluation/score.mts";
@@ -37,7 +38,7 @@ test("separate weak evidence, strong matches and collisions", () => {
 	const hit = score({ ...row, requests }, config);
 	const collision = score({ ...row, requests, expected: false }, config);
 	assert.equal(weak.issue, "weak evidence");
-	assert.equal(hit.level, "Confirmed match");
+	assert.equal(hit.decision?.confidence, "confirmed");
 	assert.equal(collision.issue, "collision");
 	const s = summary([weak, hit, collision]);
 	assert.equal(s.recall, 0.5);
@@ -103,10 +104,11 @@ test("fixed outcomes include control regressions and exclude added cases", () =>
 		b = score({ ...row, requests, expected: false }, config);
 	const baseline = freeze(ids, {
 		version: "test",
-		rows: [a, { ...b, matched: false, level: null }],
+		rows: [a, { ...b, matched: false, decision: null }],
 	});
 	const extra = score({ ...row, html: "<article/>" }, config);
-	const current = [b, extra, { ...a, matched: true, level: "Probable" }];
+	const current = [b, extra, { ...a, matched: true, decision: technology("probable") }];
+	assert.throws(() => compare(ids, { ...baseline, format: 1 }, current), /Unsupported snapshot/);
 	const result = compare(ids, baseline, current);
 	assert.deepEqual(
 		result.changes.map((x) => x.outcome),

@@ -99,6 +99,6 @@ test("CLI only reports supported packages, grouped without source content or fil
 		["redux-toolkit"],
 	);
 	assert.equal(result.products[0].id, "redux");
-	assert.equal(result.products[0].level, "Review");
+	assert.equal(result.products[0].decision.disposition, "review");
 	assert.equal(result.products[0].evidence[0].package, "@reduxjs/toolkit");
 });

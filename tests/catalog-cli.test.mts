@@ -25,7 +25,7 @@ test("catalog help lists contributor commands and exposes command-specific optio
 	assert.match(run(catalog, "evaluate", "--help").stdout, /--freeze/);
 });
 
-test("catalog scaffolds and inspects drafts through both entry points", (t) => {
+test("catalog scaffolds and inspects drafts through explicit subcommands", (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-catalog-cli-"));
 	t.after(() => rmSync(root, { recursive: true, force: true }));
 	const id = "test-catalog-cli";
@@ -45,26 +45,24 @@ test("catalog scaffolds and inspects drafts through both entry points", (t) => {
 	assert.equal(inspected.status, 0, inspected.stderr);
 	assert.match(inspected.stdout, /positive 2 passed/);
 	assert.match(inspected.stdout, /negative 3 passed/);
-	assert.deepEqual(run("tools/catalog/inspect.mts", draft), inspected);
 	const html = join(root, "sample.html");
 	writeFileSync(html, '<script src="https://scripts.example.org/sdk/client.js"></script>');
-	const legacy = run(catalog, draft, html);
-	assert.equal(legacy.status, 0, legacy.stderr);
-	assert.match(legacy.stdout, /"name": "Test Catalog CLI"/);
+	assert.notEqual(run(catalog, draft).status, 0);
+	const result = run(catalog, "inspect", draft, html);
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stdout, /"name": "Test Catalog CLI"/);
 	const example = JSON.parse(
-		legacy.stdout.slice(
-			legacy.stdout.indexOf('{\n  "signals"'),
-			legacy.stdout.lastIndexOf("}") + 1,
+		result.stdout.slice(
+			result.stdout.indexOf('{\n  "signals"'),
+			result.stdout.lastIndexOf("}") + 1,
 		),
 	).hits.find((h: { name: string }) => h.name === "Test Catalog CLI");
 	assert.equal(example.decision.confidence, "probable");
-	assert.equal(example.level, "Probable");
-	assert.equal(example.observations[0].reason, example.why[0]);
+	assert(!("level" in example));
+	assert.ok(example.observations[0].reason);
 	const before = readFileSync(join(draft, "technology.json"), "utf8");
 	assert.equal(run(catalog, "new", ...args).status, 1);
 	assert.equal(readFileSync(join(draft, "technology.json"), "utf8"), before);
-	const old = run("tools/catalog/new.mts", ...args.slice(0, -1), join(root, "legacy", id));
-	assert.equal(old.status, 0, old.stderr);
 });
 
 test("catalog evaluate reports JSON and returns a nonzero status for invalid flags", () => {

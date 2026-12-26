@@ -67,19 +67,8 @@ const catalog = Command.make("catalog").pipe(
 	Command.withSubcommands([create, inspect, evaluate(build)]),
 );
 
-export function runCatalog(args: readonly string[]) {
-	const [first] = args;
-	const legacy =
-		first &&
-		!first.startsWith("-") &&
-		first !== "inspect" &&
-		first !== "new" &&
-		first !== "evaluate";
-	NodeRuntime.runMain(
-		Command.runWith(catalog, { version: pkg.version })(legacy ? ["inspect", ...args] : args).pipe(
-			Effect.provide([NodeServices.layer, chromiumLayer, presenter]),
-		),
-	);
-}
-
-if (import.meta.main) runCatalog(process.argv.slice(2));
+NodeRuntime.runMain(
+	Command.run(catalog, { version: pkg.version }).pipe(
+		Effect.provide([NodeServices.layer, chromiumLayer, presenter]),
+	),
+);

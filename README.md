@@ -49,7 +49,7 @@ vp run build
 vp run scan tests/example.html
 ```
 
-Workspace commands live in the [Vite+ task configuration](vite.config.ts). Run `vp run` to list them or `vp run --dry-run build` to inspect the build order. Pass arguments directly after the task name, for example `vp run catalog vue`.
+Workspace commands live in the [Vite+ task configuration](vite.config.ts). Run `vp run` to list them or `vp run --dry-run build` to inspect the build order. Pass arguments directly after the task name, for example `vp run catalog inspect vue`.
 
 The [build](tools/build.mts) compiles and validates detector declarations, builds the [Rust parser](crates/fingerprint) with Cargo's locked dependencies, and uses Vite+ with WXT for the extension bundle and ZIP. It emits a SHA-256 inventory in `dist/provenance.json`. No research installation, training corpus or prebuilt WASM is required.
 
@@ -68,7 +68,7 @@ For [release candidates](docs/releases.md), run `vp run release` to verify and r
 
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 
-CLI reports have `schemaVersion: 2`. The separate `version` field identifies the catalogue. Read each [decision](docs/architecture.md#finding-decisions) to distinguish confidence in a product from confidence in shared code. For example, a confirmed runtime can support a probable product. `observations` records the contributing checks, combinations, declarations and implementation evidence. The CLI retains the previous `level`, `matchLevel` (where applicable), `kind` and `why` fields for existing readers. Consumers with strict schemas should allow the new fields.
+CLI reports have `schemaVersion: 2`. The separate `version` field identifies the catalogue. Read each [decision](docs/architecture.md#finding-decisions) to distinguish confidence in a product from confidence in shared code. For example, a confirmed runtime can support a probable product. `observations` records the contributing checks, combinations, declarations and implementation evidence. Read `decision.scope`, `decision.confidence` and `decision.disposition` directly. Only reported technology decisions with probable or confirmed confidence count as strong product evidence.
 
 ### Optional document response headers
 
@@ -93,7 +93,7 @@ See the [store listing and artwork](docs/store.md), [Chrome Web Store disclosure
 After installation, these examples inspect an existing page detector and a bundled library.
 
 ```sh
-vp run catalog sveltekit
+vp run catalog inspect sveltekit
 vp run fingerprints inspect rxjs
 ```
 
@@ -115,7 +115,7 @@ On Linux a fresh CI machine may need Playwright's `--with-deps` option. [CI](.gi
 | `vp run test:fixtures` | Compile the catalogues and check HTML detector fixtures in inert documents | Yes |
 | `vp run verify` | Lint, formatting checks, Rust checks, both test suites and browser smoke tests | Yes |
 
-Use `vp run format` to format workspace sources and tests. For focused detector work, `vp run catalog ID` checks one entry's examples locally with JSDOM.
+Use `vp run format` to format workspace sources and tests. For focused detector work, `vp run catalog inspect ID` checks one entry's examples locally with JSDOM.
 
 ## Research boundary
 

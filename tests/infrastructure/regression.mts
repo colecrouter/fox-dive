@@ -1,4 +1,3 @@
-import { level as reportLevel } from "@fox-dive/engine/legacy";
 // Run at the repository root after building the current production catalogue.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -57,13 +56,13 @@ try {
 			},
 			{ plan, html },
 		);
-		const browserLevel = () => {
+		const browserDecision = () => {
 			const hits: Parameters<typeof mergePage>[0] = [];
 			mergePage(hits, signals, rules);
-			return reportLevel(hits.find((h) => technologies[h.name].id === id)?.decision);
+			return hits.find((h) => technologies[h.name].id === id)?.decision ?? null;
 		};
 		if (headers) Object.assign(signals, responseSignals(plan, selectedHeaders(headers)));
-		assert.equal(browserLevel(), full.level, pattern);
+		assert.deepEqual(browserDecision(), full.decision, pattern);
 		rows.push(full);
 	}
 } finally {
@@ -74,5 +73,5 @@ console.log(summary(rows));
 for (const row of rows) {
 	const before = old.get(row.pattern);
 	assert(before);
-	if (row.level !== before.level) console.log(row.pattern, before.level, "->", row.level);
+	if (row.matched !== before.matched) console.log(row.pattern, before.matched, "->", row.matched);
 }

@@ -110,7 +110,7 @@ test("packed index agrees with every original record, including shared hashes", 
 test("scaffold installed and isolated page rules, including passive requests", (t) => {
 	const cwd = mkdtempSync(join(tmpdir(), "fox-dive-"));
 	t.after(() => rmSync(cwd, { recursive: true, force: true }));
-	const args = [resolve("tools/catalog/new.mts"), "sample", "Sample", "cdn.example.org"];
+	const args = [resolve("tools/catalog/cli.mts"), "new", "sample", "Sample", "cdn.example.org"];
 	const run = (...extra: string[]) =>
 		execFileSync(process.execPath, [...args, ...extra], { cwd, stdio: "pipe" });
 	const installed = entryDir("sample", join(cwd, "catalog"));
@@ -219,7 +219,8 @@ test("reference scaffold reads a pinned dependency and protects existing entries
 	const cwd = mkdtempSync(join(tmpdir(), "fox-ref-"));
 	t.after(() => rmSync(cwd, { recursive: true, force: true }));
 	const args = [
-		resolve("tools/fingerprints/new.mts"),
+		resolve("tools/fingerprints/cli.mts"),
+		"new",
 		"rxjs",
 		"rxjs",
 		"of,from,Observable",

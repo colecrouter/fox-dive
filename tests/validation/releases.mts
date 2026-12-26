@@ -1,5 +1,4 @@
 import { strong } from "@fox-dive/engine/decision";
-import { level as reportLevel } from "@fox-dive/engine/legacy";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -69,8 +68,7 @@ for (const { name, url, sha256, cases } of releases) {
 				assert(product, "Unknown target " + id);
 				const decision = findings.find((f) => f.name === product[0])?.decision;
 				if (strong(decision)) hits++;
-				const level = reportLevel(decision);
-				return { id, level };
+				return { id, decision: decision ?? null };
 			});
 			positives += labels.length;
 			rows.push({ name, path, labels, findings: findings.map((f) => f.name) });

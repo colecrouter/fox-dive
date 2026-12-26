@@ -1,4 +1,3 @@
-import { level as reportLevel } from "@fox-dive/engine/legacy";
 import { explain } from "@fox-dive/engine/observations";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -12,19 +11,15 @@ import { plan, rules } from "../../packages/technologies/dist/production.mjs";
 // examples of a working installation. The two failed CDN controls in the
 // independent review retain their original labels.
 const examples = [
-	["Leaflet", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.9/leaflet.js", "Probable"],
-	["Swiper", "https://cdnjs.cloudflare.com/ajax/libs/Swiper/5.4.9/js/swiper.min.js", "Probable"],
-	["Leaflet", "https://cdn.jsdelivr.net/npm/leaflet@99.0.0/dist/leaflet.js", "Confirmed match"],
-	["Swiper", "https://unpkg.com/swiper@99.0.0/swiper-bundle.min.js", "Confirmed match"],
-	[
-		"Google Tag Manager",
-		"https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE",
-		"Confirmed match",
-	],
+	["Leaflet", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.9/leaflet.js", "probable"],
+	["Swiper", "https://cdnjs.cloudflare.com/ajax/libs/Swiper/5.4.9/js/swiper.min.js", "probable"],
+	["Leaflet", "https://cdn.jsdelivr.net/npm/leaflet@99.0.0/dist/leaflet.js", "confirmed"],
+	["Swiper", "https://unpkg.com/swiper@99.0.0/swiper-bundle.min.js", "confirmed"],
+	["Google Tag Manager", "https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE", "confirmed"],
 	[
 		"WPForms",
 		"https://fixture.invalid/wp-content/plugins/wpforms-lite/assets/js/wpforms.js",
-		"Probable",
+		"probable",
 	],
 ] as const;
 
@@ -79,7 +74,7 @@ test("an attempted script path identifies a reference independently of successfu
 					mergePage(hits, (await page.evaluate(discover, plan)).page, rules);
 					const target = hits.find((hit) => hit.name === name);
 					assert(target);
-					assert.equal(reportLevel(target.decision), level);
+					assert.equal(target.decision.confidence, level);
 					assert.doesNotMatch(
 						explain(target.observations).join(" "),
 						/\b(?:loaded|delivered|executed|load was observed)\b/i,

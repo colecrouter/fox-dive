@@ -58,7 +58,7 @@ Only confirmed or probable technology decisions satisfy prerequisites and trigge
 
 A product retains each component decision in `evidence`. Explicit runtime mappings may infer a probable technology from a confirmed runtime. Grouping never adds votes. Report order is separate from decision priority. The popup displays the underlying confidence of a runtime or family and keeps review hints hidden.
 
-The [CLI compatibility adapter](../packages/engine/legacy.mts) derives the previous fields from native decisions. In grouped reports the historical `matchLevel` can describe the first component. Use the product's own `decision` for its confidence. The evaluator preserves the original snapshot format and interprets historical levels only at the comparison boundary. Per-group votes and file provenance are [optional diagnostics](evaluation.md#explaining-a-bundle-result) and stay out of ordinary worker results.
+The CLI serializes the same decisions and observations used by the engine. Read a product’s own decision for product confidence and its component decisions for attribution. Per-group votes and file provenance are [optional diagnostics](evaluation.md#explaining-a-bundle-result) and stay out of ordinary worker results.
 
 ## Ownership
 

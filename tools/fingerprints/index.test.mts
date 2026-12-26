@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 function run(...args: string[]) {
-	const result = spawnSync(process.execPath, ["tools/fingerprints/index.mts", ...args], {
+	const result = spawnSync(process.execPath, ["tools/fingerprints/cli.mts", ...args], {
 		encoding: "utf8",
 	});
 	assert.equal(result.status, 0, result.stderr);

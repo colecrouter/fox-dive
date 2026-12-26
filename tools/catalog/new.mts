@@ -100,8 +100,3 @@ Research draft. Replace the synthetic examples before review.
 	console.log("vp run catalog inspect " + target);
 	console.log("vp run catalog evaluate " + id + (draft === undefined ? "" : " --draft " + target));
 }
-
-if (import.meta.main) {
-	const { runCatalog } = await import("./cli.mts");
-	runCatalog(["new", ...process.argv.slice(2)]);
-}

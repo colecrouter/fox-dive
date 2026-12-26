@@ -39,7 +39,6 @@
 							"tools/fingerprints/cli.mts",
 							"tests/evaluation-cli.test.mts",
 							"tools/optional.mts",
-							"tools/evaluation/index.mts",
 							"tools/evaluation/render.node.mts"
 						],
 						"options": {

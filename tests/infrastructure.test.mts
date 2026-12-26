@@ -10,7 +10,7 @@ for (const input of JSON.parse(readFileSync(path, "utf8"))) {
 	test(`plain response with suppressed ${input.id} declaration stays unattributed`, () => {
 		const row = score(input, catalog);
 		assert.equal(row.expected, true);
-		assert.equal(row.level, null);
+		assert.equal(row.decision, null);
 		assert.deepEqual(row.other, []);
 	});
 }
@@ -20,7 +20,7 @@ for (const input of JSON.parse(readFileSync(frameworks, "utf8"))) {
 	test(`${input.id} stays unattributed on ambiguous markup — ${input.pattern}`, () => {
 		const row = score(input, catalog);
 		assert.equal(row.expected, true);
-		assert.equal(row.level, null);
+		assert.equal(row.decision, null);
 		assert.deepEqual(row.other, []);
 	});
 }

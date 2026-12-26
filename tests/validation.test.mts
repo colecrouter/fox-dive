@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { technology } from "@fox-dive/engine/decision";
 import test from "node:test";
 import type { Scan } from "./comparison/measure.mts";
 import { report } from "./validation/report.mts";
@@ -17,8 +18,8 @@ function sample() {
 		expected,
 		signature: String(i),
 		inert: null,
-		mounted: { level: "Possible" },
-		level: expected ? "Probable" : "Possible",
+		mounted: { decision: technology("possible") },
+		decision: technology(expected ? "probable" : "possible"),
 		scan: {
 			analyzed: 1,
 			candidates: 1,
@@ -36,7 +37,7 @@ test("validation separates matched targets, weak evidence and repeated markup", 
 	const rows = sample();
 	const [positive, , control] = rows;
 	control.signature = positive.signature;
-	control.level = "Confirmed match";
+	control.decision = technology("confirmed");
 	const result = report(rows, []);
 	assert.equal(result.inert.hits, 0);
 	assert.equal(result.mounted.hits, 0);

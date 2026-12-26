@@ -106,7 +106,7 @@ test("identical browser inputs still fail the run", async () => {
 function cli(root: string, ...flags: string[]) {
 	const result = spawnSync(
 		process.execPath,
-		["tools/evaluation/index.mts", "demo", "--json", ...flags],
+		["tools/catalog/cli.mts", "evaluate", "demo", "--json", ...flags],
 		{
 			encoding: "utf8",
 			env: { ...process.env, FOX_CATALOG: root },
@@ -149,6 +149,10 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 	assert.equal(before.status, 0, before.stderr);
 	assert.equal(JSON.parse(before.stdout).summary.hits, 1);
 	const saved = readFileSync(file, "utf8");
+	const snapshot = JSON.parse(saved);
+	assert.equal(snapshot.format, 2);
+	assert(snapshot.rows.some((r: { decision: unknown }) => r.decision));
+	assert(snapshot.rows.every((r: object) => !("level" in r)));
 	rule(".other");
 	const overwrite = cli(root, "--freeze", file);
 	assert.equal(overwrite.status, 1);

@@ -224,7 +224,7 @@ try {
 
 const cli: {
 	schemaVersion: number;
-	findings: (Finding & { level: string })[];
+	findings: Finding[];
 	scripts: unknown[];
 } = JSON.parse(
 	execFileSync(process.execPath, ["dist/cli/index.mjs", "tests/example.html"], {
@@ -234,10 +234,7 @@ const cli: {
 assert.equal(cli.schemaVersion, 2);
 assert(
 	cli.findings.some(
-		(f) =>
-			f.id === "sveltekit" &&
-			f.decision.confidence === "confirmed" &&
-			f.level === "Confirmed match",
+		(f) => f.id === "sveltekit" && f.decision.confidence === "confirmed" && !("level" in f),
 	),
 );
 assert.equal(cli.scripts.length, 1);
