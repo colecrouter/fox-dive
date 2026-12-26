@@ -1,3 +1,4 @@
+import { review, compare } from "./decision.mts";
 import { technologies, version } from "@fox-dive/technologies";
 
 // The build selects the catalog. No inferred aliases or parent packages.
@@ -29,10 +30,9 @@ export function addPackageObservations(
 				functions,
 				relationships,
 				catalogVersion: version,
-				kind: "technology",
-				level: "Review",
+				decision: review,
 				files: [],
-				why: [],
+				observations: [],
 				signals: [],
 			};
 			findings.push(hit);
@@ -45,9 +45,7 @@ export function addPackageObservations(
 		)
 			continue;
 		hit.signals.push({ key: "package", channels: [channel], package: pkg, input });
-		hit.why.push(
-			channel + " input " + input + " references " + pkg + ". This does not establish execution.",
-		);
+		hit.observations.push({ type: "declaration", package: pkg, channel, input });
 	}
-	return findings.sort((a, b) => a.level.localeCompare(b.level) || a.name.localeCompare(b.name));
+	return findings.sort(compare);
 }

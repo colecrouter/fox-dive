@@ -1,3 +1,5 @@
+import { strong } from "@fox-dive/engine/decision";
+import { level as reportLevel } from "@fox-dive/engine/legacy";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -65,13 +67,12 @@ for (const { name, url, sha256, cases } of releases) {
 			const labels = supported.map((id) => {
 				const product = Object.entries(technologies).find(([, meta]) => meta.id === id);
 				assert(product, "Unknown target " + id);
-				const level = findings.find((f) => f.name === product[0])?.level ?? null;
+				const decision = findings.find((f) => f.name === product[0])?.decision;
+				if (strong(decision)) hits++;
+				const level = reportLevel(decision);
 				return { id, level };
 			});
 			positives += labels.length;
-			hits += labels.filter(
-				({ level }) => level === "Probable" || level === "Confirmed match",
-			).length;
 			rows.push({ name, path, labels, findings: findings.map((f) => f.name) });
 		}
 	} catch (error) {

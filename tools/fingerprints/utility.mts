@@ -1,3 +1,4 @@
+import { strong } from "@fox-dive/engine/decision";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -126,7 +127,7 @@ export async function audit(
 			const script: { code: string; error?: string } = { code: js };
 			const hits = inspect(candidate, [script]);
 			assert(!script.error, script.error);
-			return hits.some((h) => h.id === id && ["Confirmed match", "Probable"].includes(h.level));
+			return hits.some((h) => h.id === id && strong(h.decision));
 		}
 
 		function score(cases: Bundle[]) {

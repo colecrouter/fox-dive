@@ -288,9 +288,9 @@ test("Bugsnag browser and wrapper evidence shares one probable product with page
 		assert.equal(raw.length, 1);
 		assert.equal(raw[0].id, "bugsnag-js");
 		assert.equal(raw[0].name, "Bugsnag");
-		assert.equal(raw[0].level, "Probable");
+		assert.equal(raw[0].decision.confidence, "probable");
 		assert.deepEqual(raw[0].files, [0, 1]);
-		assert.equal(products(raw)[0].level, "Probable");
+		assert.equal(products(raw)[0].decision.confidence, "probable");
 		assert.equal(raw[0].signals?.length, page.bugsnagCdn ? 2 : 1);
 	}
 });

@@ -1,4 +1,4 @@
-import { confidence } from "./decision.mts";
+import { compare, rank, technology } from "./decision.mts";
 import type { Finding } from "./types.mts";
 import type { Technology } from "../technologies/types.mts";
 import { technologies } from "@fox-dive/technologies";
@@ -15,38 +15,40 @@ const runtimes = new Map<string, Technology & { name: string }>();
 for (const meta of roots.values())
 	for (const runtime of Object.keys(meta.productRuntimes ?? {})) runtimes.set(runtime, meta);
 
-const levels = [...confidence, "Observed", "Review", "Family only", "Runtime only"];
+export type Product = Finding & {
+	evidence: (Omit<Finding, "catalogVersion"> & { package?: string })[];
+};
 export function products(findings: Finding[]) {
-	const groups = new Map<
-		string,
-		Finding & { evidence: (Omit<Finding, "catalogVersion"> & { package?: string })[] }
-	>();
+	const groups = new Map<string, Product>();
 	for (const finding of findings) {
-		const runtime = finding.level === "Runtime only";
+		const runtime = finding.decision.scope === "runtime";
 		const component = runtime ? runtimes.get(finding.name) : roots.get(finding.id);
 		const root = component?.relationships.componentOf
 			? roots.get(component.relationships.componentOf[0])
 			: component;
 		const id = root?.id ?? finding.id;
 		let item = groups.get(id);
-		const level = runtime && root ? root.productRuntimes![finding.name] : finding.level;
+		const decision =
+			runtime && root?.productRuntimes?.[finding.name] === "Probable"
+				? technology("probable")
+				: finding.decision;
 		if (!item) {
 			item = {
 				...finding,
 				id,
 				name: root?.name ?? finding.name,
-				level,
+				decision,
 				layers: root?.layers ?? finding.layers ?? [],
 				functions: root?.functions ?? finding.functions ?? [],
 				relationships: root?.relationships ?? finding.relationships ?? {},
 				signals: [],
-				why: [],
+				observations: [],
 				files: [],
 				evidence: [],
 			};
 			groups.set(id, item);
 		}
-		if (levels.indexOf(level) < levels.indexOf(item.level)) item.level = level;
+		if (rank(decision) < rank(item.decision)) item.decision = decision;
 		const pkg = runtime
 			? finding.name
 			: finding.files.length || finding.signals?.some((s) => s.key === "package")
@@ -61,18 +63,20 @@ export function products(findings: Finding[]) {
 			id: finding.id,
 			name: finding.name,
 			package: pkg,
-			level: finding.level,
+			decision: finding.decision,
 			files: finding.files,
-			why: finding.why,
+			observations: finding.observations,
 		});
 		if (component?.relationships.componentOf && component.label)
-			item.why.push("Component: " + component.label + ".");
-		else if (pkg && pkg !== item.name && !finding.why.includes("Reference package: " + pkg + "."))
-			item.why.push("Component: " + pkg + ".");
-		item.why.push(...finding.why);
+			item.observations.push({ type: "component", name: component.label });
+		else if (
+			pkg &&
+			pkg !== item.name &&
+			!finding.observations.some((o) => o.type === "fingerprint" && o.reference === pkg)
+		)
+			item.observations.push({ type: "component", name: pkg });
+		item.observations.push(...finding.observations);
 		for (const index of finding.files) if (!item.files.includes(index)) item.files.push(index);
 	}
-	return [...groups.values()].sort(
-		(a, b) => a.level.localeCompare(b.level) || a.name.localeCompare(b.name),
-	);
+	return [...groups.values()].sort(compare);
 }

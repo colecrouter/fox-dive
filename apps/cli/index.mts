@@ -12,6 +12,7 @@ import { JSDOM, VirtualConsole } from "jsdom";
 import { engine } from "@fox-dive/parser";
 import { sourceMapPackages } from "@fox-dive/engine/source-map";
 import { inspect, products, addPackageObservations } from "@fox-dive/engine";
+import { serialize } from "@fox-dive/engine/legacy";
 import { snapshot } from "@fox-dive/testing";
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
 import { version, plan } from "@fox-dive/technologies";
@@ -96,8 +97,9 @@ const scan = Effect.fn("cli.scan")(function* (files: readonly string[], headersF
 	return {
 		version,
 		...(maps ? { sourceMaps: maps } : {}),
-		findings,
-		products: products(findings),
+		schemaVersion: 2,
+		findings: findings.map(serialize),
+		products: products(findings).map(serialize),
 		scripts: scripts.map(({ label, error }) => ({ label, error })),
 	};
 });

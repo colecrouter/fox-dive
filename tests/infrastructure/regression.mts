@@ -1,3 +1,4 @@
+import { level as reportLevel } from "@fox-dive/engine/legacy";
 // Run at the repository root after building the current production catalogue.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -59,7 +60,7 @@ try {
 		const browserLevel = () => {
 			const hits: Parameters<typeof mergePage>[0] = [];
 			mergePage(hits, signals, rules);
-			return hits.find((h) => technologies[h.name].id === id)?.level ?? null;
+			return reportLevel(hits.find((h) => technologies[h.name].id === id)?.decision);
 		};
 		if (headers) Object.assign(signals, responseSignals(plan, selectedHeaders(headers)));
 		assert.equal(browserLevel(), full.level, pattern);

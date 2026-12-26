@@ -256,14 +256,14 @@
 					</div>
 				{/if}
 				{#if row.info?.description}<p class="description">{row.info.description}</p>{/if}
-				{#if row.finding.why.length}
+				{#if row.why.length}
 					<div class="evidence">
 						<h3>
 							{@render glyph("M9 2a7 7 0 1 0 0 14A7 7 0 1 0 9 2M14 14l4 4M6 9l2 2 4-4")}Why it
 							matched
 						</h3>
 						<ul>
-							{#each row.finding.why as reason, i (i)}
+							{#each row.why as reason, i (i)}
 								<li>{reason}</li>
 							{/each}
 						</ul>

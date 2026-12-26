@@ -139,7 +139,7 @@ test("bundle diagnostics distinguish an abstention from no votes without promoti
 		{
 			name: "dependency",
 			scope: "runtime",
-			confidence: "Confirmed match",
+			confidence: "confirmed",
 			disposition: "reported",
 		},
 	]);

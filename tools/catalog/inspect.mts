@@ -1,3 +1,4 @@
+import { level as reportLevel, serialize } from "@fox-dive/engine/legacy";
 // Test an unpublished entry against the real catalog without writing build output.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -40,13 +41,16 @@ export async function inspectEntry(arg: string, file?: string) {
 			const secondary = hits.filter((h) => h !== match).map((h) => h.name);
 			console.log(
 				"  " +
-					(match?.level ?? "No match") +
+					(reportLevel(match?.decision) ?? "No match") +
 					(secondary.length ? " | Also found " + secondary.join(", ") : ""),
 			);
 		} else
 			console.log(
 				JSON.stringify(
-					{ signals: Object.keys(page).filter((k) => (page as Record<string, unknown>)[k]), hits },
+					{
+						signals: Object.keys(page).filter((k) => (page as Record<string, unknown>)[k]),
+						hits: hits.map(serialize),
+					},
 					null,
 					2,
 				),

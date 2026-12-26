@@ -1,3 +1,6 @@
+import { historicalClaim, level as reportLevel } from "@fox-dive/engine/legacy";
+import { explain } from "@fox-dive/engine/observations";
+import { strong } from "@fox-dive/engine/decision";
 import type { Input, Row } from "./report.mts";
 export type Hit = import("../../packages/engine/types.mts").Evidence;
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
@@ -6,7 +9,7 @@ import { createHash } from "node:crypto";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
 import { mergePage } from "@fox-dive/engine/rules";
-import { inspect, decision, type Qualification } from "@fox-dive/engine";
+import { inspect, type Qualification } from "@fox-dive/engine";
 
 export const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
@@ -169,7 +172,7 @@ export function finding<T extends { expected: boolean }>(
 ) {
 	const { expected } = input;
 	const target = hits.find((h) => h.name === name);
-	const matched = ["Confirmed match", "Probable"].includes(target?.level ?? "");
+	const matched = strong(target?.decision);
 	const issue =
 		expected === matched
 			? null
@@ -183,12 +186,14 @@ export function finding<T extends { expected: boolean }>(
 	return {
 		...input,
 		coverage,
-		level: target?.level ?? null,
+		level: reportLevel(target?.decision),
+		decision: target?.decision ?? null,
+		observations: target?.observations ?? [],
 		matched,
 		issue,
 		signals: Object.keys(signals).filter((k) => signals[k]),
-		why: target?.why ?? [],
-		decisions: hits.map(decision),
+		why: target ? explain(target.observations) : [],
+		decisions: hits.map((h) => ({ name: h.name, ...h.decision })),
 		other: hits.filter((h) => h !== target).map((h) => h.name),
 		ms,
 	};
@@ -199,10 +204,13 @@ export function finding<T extends { expected: boolean }>(
  * lower95 is the Wilson lower bound for precision among Confirmed matches
  * alone. With no confirmed cases there is no estimate.
  */
-export function summary(rows: Pick<Row, "matched" | "expected" | "level">[]) {
+export function summary(rows: Pick<Row, "matched" | "expected" | "level" | "decision">[]) {
 	const positives = rows.filter((x) => x.expected);
 	const hits = positives.filter((x) => x.matched).length;
-	const confirmed = rows.filter((x) => x.level === "Confirmed match");
+	const confirmed = rows.filter((row) => {
+		const d = row.decision === undefined ? historicalClaim(row.level) : row.decision;
+		return d?.scope === "technology" && d.confidence === "confirmed";
+	});
 	const n = confirmed.length;
 	const wrong = confirmed.filter((x) => !x.expected).length;
 	const p = n ? 1 - wrong / n : 0,

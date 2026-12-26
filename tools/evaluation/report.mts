@@ -1,3 +1,4 @@
+import type { Decision } from "@fox-dive/engine/decision";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -30,7 +31,8 @@ type Options = { id: string; split: string; draft?: string };
 export type Row = {
 	qualifications?: import("@fox-dive/engine").Qualification[];
 	targetName?: string;
-	decisions?: ReturnType<typeof import("@fox-dive/engine").decision>[];
+	decision?: Decision | null;
+	decisions?: (Decision & { name: string })[];
 	other?: string[];
 	id: string;
 	pattern: string;

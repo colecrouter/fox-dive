@@ -1,3 +1,5 @@
+import { strong } from "@fox-dive/engine/decision";
+import { historicalClaim } from "@fox-dive/engine/legacy";
 import assert from "node:assert/strict";
 import { summary } from "../../tools/evaluation/score.mts";
 import type { Scan } from "../comparison/measure.mts";
@@ -18,7 +20,7 @@ function tally(rows: Result[], getLevel: (row: Result) => string | null) {
 			return {
 				expected: row.expected,
 				level,
-				matched: level === "Confirmed match" || level === "Probable",
+				matched: strong(historicalClaim(level)),
 			};
 		}),
 	);

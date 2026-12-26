@@ -1,3 +1,5 @@
+import { strong } from "@fox-dive/engine/decision";
+import { historicalClaim, level as reportLevel } from "@fox-dive/engine/legacy";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -57,7 +59,7 @@ async function pageEvidence(page: Page, target: string) {
 	const hits: Evidence[] = [];
 	mergePage(hits, { ...signals, ...flags }, catalog.rules);
 	return {
-		level: hits.find((h) => h.name === target)?.level ?? null,
+		level: reportLevel(hits.find((h) => h.name === target)?.decision),
 		page: Object.keys(signals),
 		runtime: Object.keys(flags),
 	};
@@ -136,10 +138,7 @@ async function observe(trial: Case, args: string[]) {
 				: hit?.confidence === "Likely"
 					? "Probable"
 					: (hit?.confidence ?? null);
-		assert.equal(
-			scan.names.includes(info.label ?? target),
-			level === "Confirmed match" || level === "Probable",
-		);
+		assert.equal(scan.names.includes(info.label ?? target), strong(historicalClaim(level)));
 		assert.deepEqual(errors, [], pattern);
 		return {
 			group,

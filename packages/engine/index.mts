@@ -1,5 +1,5 @@
 import type { Qualification } from "./decision.mts";
-export { decision } from "./decision.mts";
+import { compare, technology } from "./decision.mts";
 export type { Qualification } from "./decision.mts";
 import type { Evidence, Finding } from "./types.mts";
 import { technologies, version } from "@fox-dive/technologies";
@@ -89,56 +89,58 @@ export function inspect(
 	}
 
 	// Apply thresholds after the last chunk. Structural matches can also stand alone.
-	const findings: (Evidence & Partial<Finding>)[] = [];
+	const findings: Evidence[] = [];
 	for (const r of records.values()) {
 		const runtime = r.name === "@solidjs/signals";
-		const required = runtime ? 8 : 2;
-		const expandedRequired = 8;
-		const exact = r.base.size >= required || (!runtime && r.expanded.size >= expandedRequired);
+		const base = { required: runtime ? 8 : 2, matched: r.base.size };
+		const expanded = runtime ? null : { required: 8, matched: r.expanded.size };
+		const exact =
+			base.matched >= base.required || (expanded !== null && expanded.matched >= expanded.required);
 		if (r.votes)
 			qualifications?.push({
 				name: r.name,
-				base: { required, matched: r.base.size },
-				expanded: runtime ? null : { required: expandedRequired, matched: r.expanded.size },
+				base,
+				expanded,
 				votes: r.votes,
 				qualified: exact,
 				structural: r.shape,
 			});
 		if (!exact && !r.shape) continue;
 
-		const why = [];
-		const sourcePackage = technologies[r.name]?.package;
-		if (sourcePackage && sourcePackage !== r.name && (r.base.size || r.expanded.size))
-			why.push("Reference package: " + sourcePackage + ".");
-		if (r.base.size)
-			why.push(
-				r.base.size +
-					" distinct " +
-					(runtime ? "runtime" : "base") +
-					" fingerprints (threshold " +
-					required +
-					").",
-			);
-		if (r.expanded.size)
-			why.push(
-				r.expanded.size +
-					" expanded fingerprints (threshold " +
-					expandedRequired +
-					", may overlap base).",
-			);
+		const observations: Evidence["observations"] = [];
+		const source = technologies[r.name]?.package;
+		if (r.base.size || r.expanded.size)
+			observations.push({
+				type: "fingerprint",
+				reference: source !== r.name ? source : undefined,
+				runtime,
+				base,
+				expanded,
+				qualified: exact,
+			});
 		if (r.shape)
-			why.push(technologies[r.name]?.structuralReason ?? "Structural JavaScript signature.");
-
+			observations.push({
+				type: "structural",
+				reason: technologies[r.name]?.structuralReason ?? "Structural JavaScript signature.",
+			});
+		const confidence = exact && !technologies[r.name]?.fingerprintLevel ? "confirmed" : "probable";
+		const scope =
+			runtime || r.name.startsWith("runtime:")
+				? "runtime"
+				: r.name.startsWith("family:")
+					? "family"
+					: "technology";
+		if (scope !== "technology") observations.push({ type: "shared", scope });
 		findings.push({
-			name: r.name,
+			name: scope === "family" ? r.name.slice(7) + " family" : r.name.replace(/^runtime:/, ""),
 			signals: [
 				...(r.base.size || r.expanded.size
 					? [{ key: "fingerprint", channels: ["javascript"] }]
 					: []),
 				...(r.shape ? [{ key: "structural", channels: ["javascript"] }] : []),
 			],
-			level: exact ? (technologies[r.name]?.fingerprintLevel ?? "Confirmed match") : "Probable",
-			why,
+			decision: { scope, confidence, disposition: "reported" },
+			observations,
 			files: [...r.files],
 		});
 	}
@@ -147,52 +149,37 @@ export function inspect(
 		findings.push({
 			name: "Solid",
 			signals: [{ key: "structural", channels: ["javascript"] }],
-			level: "Probable",
-			why: [
-				"The signals runtime and a memo forwarding wrapper occur in the same script. Other libraries can produce this pattern.",
+			decision: technology("probable"),
+			observations: [
+				{
+					type: "structural",
+					reason:
+						"The signals runtime and a memo forwarding wrapper occur in the same script. Other libraries can produce this pattern.",
+				},
 			],
 			files: [...record("@solidjs/signals").files],
 		});
 
-	// Keep match strength separate from how precisely shared code identifies a product.
-	for (const hit of findings.filter(
-		(f) => f.name === "@solidjs/signals" || f.name.startsWith("runtime:"),
-	)) {
-		hit.name = hit.name.replace(/^runtime:/, "");
-		hit.matchLevel = hit.level;
-		hit.level = "Runtime only";
-		hit.why.push("This identifies an underlying dependency. Multiple packages can ship it.");
-	}
-
-	for (const hit of findings.filter((f) => f.name.startsWith("family:"))) {
-		hit.name = hit.name.slice(7) + " family";
-		hit.matchLevel = hit.level;
-		hit.level = "Family only";
-		hit.why.push("Related distributions share this code. The exact package is unresolved.");
-	}
-
-	// Page rules can add findings or strengthen bundle hits. Attach catalogue
-	// metadata afterwards so findings from both sources have the same shape.
-	for (const finding of findings) finding.kind = "technology";
 	mergePage(findings, page);
 
-	for (const f of findings) {
-		const meta = technologies[f.name];
-		f.id =
-			meta?.id ?? (f.level === "Family only" ? "family:" + f.name.slice(0, -7) : "npm:" + f.name);
-		f.layers = meta?.layers ?? [];
-		f.functions = meta?.functions ?? [];
-		f.relationships = meta?.relationships ?? {};
-		f.signals ??= [];
-		for (const key of f.pageKeys ?? [])
-			f.signals.push({ key, channels: meta?.observability.page[key] ?? [] });
-		delete f.pageKeys;
-		f.catalogVersion = version;
-	}
-
-	return (findings as Finding[]).sort(
-		(a, b) => a.level.localeCompare(b.level) || a.name.localeCompare(b.name),
-	);
+	return findings
+		.map(({ pageKeys, signals = [], ...f }): Finding => {
+			const meta = technologies[f.name];
+			for (const key of pageKeys ?? [])
+				signals.push({ key, channels: meta?.observability.page[key] ?? [] });
+			return {
+				...f,
+				signals,
+				id:
+					meta?.id ??
+					(f.decision.scope === "family" ? "family:" + f.name.slice(0, -7) : "npm:" + f.name),
+				layers: meta?.layers ?? [],
+				functions: meta?.functions ?? [],
+				relationships: meta?.relationships ?? {},
+				catalogVersion: version,
+			};
+		})
+		.sort(compare);
 }
 
 export { products } from "./products.mts";

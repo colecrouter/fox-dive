@@ -1,7 +1,7 @@
 import { emptyScan, type Scanner } from "./fixtures.mts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { inspect, decision, type Qualification } from "@fox-dive/engine";
+import { inspect, type Qualification } from "@fox-dive/engine";
 
 const fake: Scanner = ([code], vote) => {
 	for (const h of code) vote!("RxJS", h, 1);
@@ -14,7 +14,7 @@ test("duplicate functions never double count across files", () => {
 
 test("aggregate different functions and preserve contributing file indexes", () => {
 	const [hit] = inspect(fake, [{ code: "a" }, { error: "unavailable" }, { code: "b" }]);
-	assert.equal(hit.level, "Confirmed match");
+	assert.equal(hit.decision.confidence, "confirmed");
 	assert.deepEqual(hit.files, [0, 2]);
 });
 
@@ -37,8 +37,8 @@ test("unrelated wrapper in a different file does not imply Solid", () => {
 		};
 	};
 	assert.deepEqual(
-		inspect(scan, [{ code: "runtime" }, { code: "shim" }]).map((r) => r.level),
-		["Runtime only"],
+		inspect(scan, [{ code: "runtime" }, { code: "shim" }]).map((r) => r.decision.scope),
+		["runtime"],
 	);
 });
 
@@ -86,12 +86,11 @@ test("structural findings, runtime scope and expanded tiers stay independent", (
 		],
 	);
 	assert.deepEqual(
-		hits.map(decision).map((d) => [d.scope, d.confidence]),
+		hits.map((h) => h.decision).map((d) => [d.scope, d.confidence]),
 		[
-			["technology", "Probable"],
-			["runtime", "Confirmed match"],
-			["runtime", "Confirmed match"],
+			["technology", "probable"],
+			["runtime", "confirmed"],
+			["runtime", "confirmed"],
 		],
 	);
-	assert.equal(decision({ name: "x", level: "Review", files: [], why: [] }).disposition, "review");
 });

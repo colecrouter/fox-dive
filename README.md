@@ -68,6 +68,8 @@ For [release candidates](docs/releases.md), run `vp run release` to verify and r
 
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 
+CLI reports have `schemaVersion: 2`. The separate `version` field identifies the catalogue. Read each [decision](docs/architecture.md#finding-decisions) to distinguish confidence in a product from confidence in shared code. For example, a confirmed runtime can support a probable product. `observations` records the contributing checks, combinations, declarations and implementation evidence. The CLI retains the previous `level`, `matchLevel` (where applicable), `kind` and `why` fields for existing readers. Consumers with strict schemas should allow the new fields.
+
 ### Optional document response headers
 
 Use **Reload & scan** in the extension or supply selected fields with `vp run scan --headers response.json page.html`. See [network evidence](docs/network-evidence.md) for the JSON format, permissions and reload behavior.

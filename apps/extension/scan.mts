@@ -46,7 +46,11 @@ function analyze(request: ScanRequest, { status, preview }: Events, signal?: Abo
 		current.onerror = () => fail("Local worker failed to start.");
 		current.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
 			if ("preview" in data) {
-				preview(popupRows(data.preview).filter(({ finding }) => finding.kind !== "implementation"));
+				preview(
+					popupRows(data.preview).filter(
+						({ finding }) => finding.decision.scope !== "implementation",
+					),
+				);
 				return;
 			}
 			if ("stage" in data) {
@@ -77,12 +81,12 @@ function summarize(
 	const rows = popupRows(findings);
 	const scanned = scripts.filter((s) => !s.error);
 	const missed = scripts.length - scanned.length + overflow;
-	const observations = rows.filter(({ finding: f }) => f.kind === "implementation");
+	const observations = rows.filter(({ finding: f }) => f.decision.scope === "implementation");
 	const count = rows.length - observations.length;
 	const title = count + (count === 1 ? " technology" : " technologies");
 	return {
 		title,
-		rows: rows.filter(({ finding }) => finding.kind !== "implementation"),
+		rows: rows.filter(({ finding }) => finding.decision.scope !== "implementation"),
 		observations,
 		scripts,
 		missed,

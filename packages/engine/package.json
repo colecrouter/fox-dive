@@ -6,6 +6,9 @@
 	"exports": {
 		".": "./index.mts",
 		"./source-map": "./source-map.mts",
+		"./legacy": "./legacy.mts",
+		"./decision": "./decision.mts",
+		"./observations": "./observations.mts",
 		"./rules": "./rules.mts"
 	},
 	"dependencies": {

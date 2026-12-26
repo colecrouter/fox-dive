@@ -1,3 +1,4 @@
+import { explain } from "@fox-dive/engine/observations";
 import type { Finding } from "../../packages/engine/types.mts";
 import { technologies } from "@fox-dive/technologies";
 
@@ -7,28 +8,43 @@ const parents = new Set(entries.flatMap((meta) => meta.relationships.componentOf
 const alphabetic = new Intl.Collator("en", { sensitivity: "base" });
 
 /** Preserve individual packages for lookup. Unlike the CLI product summary,
- * the popup keeps components separate and uses matchLevel for the confidence
+ * the popup keeps components separate and uses the decision for the confidence
  * of a shared runtime or family whose exact package is unresolved. */
 export function popupRows(findings: Finding[]) {
 	const confirmed = new Set(
-		findings.filter((f) => f.level === "Confirmed match").map((f) => f.name),
+		findings
+			.filter((f) => f.decision.scope === "technology" && f.decision.confidence === "confirmed")
+			.map((f) => f.name),
 	);
 	return (
 		findings
-			.filter((f) => f.level !== "Review")
+			.filter((f) => f.decision.disposition === "reported")
 			// A confirmed package already accounts for its same-named shared code.
-			.filter((f) => f.level !== "Family only" || !confirmed.has(f.id.slice(7)))
+			.filter((f) => f.decision.scope !== "family" || !confirmed.has(f.id.slice(7)))
 			.map((finding) => {
 				const info = byId.get(finding.id);
 				let name =
-					finding.level === "Family only" ? finding.id.slice(7) : (info?.label ?? finding.name);
+					finding.decision.scope === "family" ? finding.id.slice(7) : (info?.label ?? finding.name);
 				// A product label like "D3 modules" would hide which core package matched.
 				if (parents.has(finding.id) && info?.package && name.toLowerCase() !== info.package)
 					name = info.package;
-				const level = finding.matchLevel ?? finding.level;
+				const level = finding.decision.confidence;
 				const confidence =
-					level === "Confirmed match" ? "Confirmed" : level === "Probable" ? "Likely" : level;
-				return { finding, info, name, confidence, library: info?.library ?? !info };
+					level === "confirmed"
+						? "Confirmed"
+						: level === "probable"
+							? "Likely"
+							: level === "possible"
+								? "Possible"
+								: "Observed";
+				return {
+					finding,
+					why: explain(finding.observations),
+					info,
+					name,
+					confidence,
+					library: info?.library ?? !info,
+				};
 			})
 			.sort((a, b) => Number(a.library) - Number(b.library) || alphabetic.compare(a.name, b.name))
 	);

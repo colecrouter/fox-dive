@@ -1,88 +1,95 @@
 import type { Evidence } from "./types.mts";
+import type { Decision } from "./decision.mts";
+import { observed, rank, review, strong, technology } from "./decision.mts";
 import type { Rule } from "../technologies/types.mts";
 import { rules } from "@fox-dive/technologies/generated";
 export { rules };
 
-import { priority, strong as strongLevel } from "./decision.mts";
-
-/** Merge page evidence in place. Prerequisites use the strongest known match and supporting evidence requires an explicit combination. */
 export function mergePage(
 	findings: Evidence[],
 	page: Record<string, unknown>,
 	definitions: Rule[] = rules,
 ) {
-	const byName = new Map(findings.map((x) => [x.name, x]));
-	const eligible = new Map<string, Rule & { level: string; matched: string[]; done?: boolean }>();
+	const byName = new Map(findings.map((f) => [f.name, f]));
+	const pending: {
+		rule: Rule;
+		decision: Decision;
+		observations: Evidence["observations"];
+		keys: string[];
+		done?: boolean;
+	}[] = [];
 	for (const r of definitions) {
-		const matched = Object.keys(r.signals).filter((k) => page[k] === true);
-		if (!matched.length) continue;
-		// Supporting checks can only qualify through a named pattern. Never sum votes.
-		const strengths = new Set(matched.map((k) => r.signals[k]));
+		const keys = Object.keys(r.signals).filter((k) => page[k] === true);
+		if (!keys.length) continue;
 		const patterns = (r.combinations ?? []).filter((c) => c.allOf.every((k) => page[k] === true));
-		for (const c of patterns) strengths.add(c.specificity);
-		const level = strengths.has("identifying")
-			? "Confirmed match"
+		const strengths = new Set([
+			...keys.map((k) => r.signals[k]),
+			...patterns.map((p) => p.specificity),
+		]);
+		const decision = strengths.has("identifying")
+			? technology("confirmed")
 			: strengths.has("distinctive")
-				? "Probable"
+				? technology("probable")
 				: patterns.length
-					? "Possible"
-					: "Review";
-		if (level !== "Review" || r.review || byName.has(r.name))
-			eligible.set(r.name, { ...r, level, matched });
+					? technology("possible")
+					: review;
+		if (decision.disposition === "review" && !r.review && !byName.has(r.name)) continue;
+		const observations: Evidence["observations"] = keys.map((key) => ({
+			type: "page",
+			key,
+			specificity: r.signals[key],
+			reason: r.reasons?.[key] ?? key,
+		}));
+		for (const p of patterns)
+			observations.push({ type: "combination", allOf: p.allOf, specificity: p.specificity });
+		pending.push({ rule: r, decision, observations, keys });
 	}
-
-	// A bundle hit and a page rule can name the same technology. Preserve
-	// both explanations and upgrade only comparable confidence levels.
 	function add(
 		name: string,
-		level: string,
-		why: string[],
-		kind = "technology",
+		decision: Decision,
+		observations: Evidence["observations"],
 		pageKeys: string[] = [],
 	) {
 		const f = byName.get(name);
 		if (f) {
 			if (
-				priority.includes(level) &&
-				priority.includes(f.level) &&
-				priority.indexOf(level) < priority.indexOf(f.level)
+				f.decision.scope === "technology" &&
+				decision.scope === "technology" &&
+				rank(decision) < rank(f.decision)
 			)
-				f.level = level;
-			f.why.push(...why);
+				f.decision = decision;
+			f.observations.push(...observations);
 			(f.pageKeys ??= []).push(...pageKeys);
 		} else {
-			const item = { name, level, why, kind, pageKeys, files: [] };
+			const item = { name, decision, observations, pageKeys, files: [] };
 			findings.push(item);
 			byName.set(name, item);
 		}
 	}
-
-	const strong = (n: string) => strongLevel(byName.get(n)?.level);
-
-	// Try stronger candidates first. A newly added match or implied parent
-	// can satisfy a prerequisite skipped earlier, so retry pending rules until
-	// no more qualify. Exclusions block pending rules and never erase a hit.
-	const pending = [...eligible.values()].sort(
-		(a, b) => priority.indexOf(a.level) - priority.indexOf(b.level) || a.name.localeCompare(b.name),
+	const established = (name: string) => strong(byName.get(name)?.decision);
+	// Process stronger candidates first. Retry prerequisites after implications.
+	// Exclusions block pending rules and never erase an established finding.
+	pending.sort(
+		(a, b) => rank(a.decision) - rank(b.decision) || a.rule.name.localeCompare(b.rule.name),
 	);
 	let changed = true;
 	while (changed) {
 		changed = false;
-		for (const r of pending) {
-			if (r.done || !(r.requires ?? []).every(strong)) continue;
-			if (r.excludes?.some(strong)) continue;
-			r.done = true;
+		for (const item of pending) {
+			const r = item.rule;
+			if (item.done || !(r.requires ?? []).every(established) || r.excludes?.some(established))
+				continue;
+			item.done = true;
 			changed = true;
 			add(
 				r.name,
-				r.kind === "implementation" ? "Observed" : r.level,
-				r.matched.map((k) => r.reasons?.[k] ?? k),
-				r.kind,
-				r.matched,
+				r.kind === "implementation" ? observed : item.decision,
+				item.observations,
+				item.keys,
 			);
-			if (strong(r.name))
-				for (const parent of r.implies ?? [])
-					add(parent, "Probable", [r.name + " implies " + parent + "."]);
+			if (established(r.name))
+				for (const target of r.implies ?? [])
+					add(target, technology("probable"), [{ type: "implied", by: r.name, target }]);
 		}
 	}
 }

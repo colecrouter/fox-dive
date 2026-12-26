@@ -51,6 +51,15 @@ test("catalog scaffolds and inspects drafts through both entry points", (t) => {
 	const legacy = run(catalog, draft, html);
 	assert.equal(legacy.status, 0, legacy.stderr);
 	assert.match(legacy.stdout, /"name": "Test Catalog CLI"/);
+	const example = JSON.parse(
+		legacy.stdout.slice(
+			legacy.stdout.indexOf('{\n  "signals"'),
+			legacy.stdout.lastIndexOf("}") + 1,
+		),
+	).hits.find((h: { name: string }) => h.name === "Test Catalog CLI");
+	assert.equal(example.decision.confidence, "probable");
+	assert.equal(example.level, "Probable");
+	assert.equal(example.observations[0].reason, example.why[0]);
 	const before = readFileSync(join(draft, "technology.json"), "utf8");
 	assert.equal(run(catalog, "new", ...args).status, 1);
 	assert.equal(readFileSync(join(draft, "technology.json"), "utf8"), before);

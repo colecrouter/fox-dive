@@ -1,3 +1,5 @@
+import { technology, review, observed } from "@fox-dive/engine/decision";
+import { level as reportLevel } from "@fox-dive/engine/legacy";
 import { emptyScan, type Scanner, hit } from "./fixtures.mts";
 import { popupRows } from "../apps/extension/results.mts";
 import test from "node:test";
@@ -11,7 +13,7 @@ import { compile } from "../tools/catalog/compile.mts";
 function matches(page: Record<string, boolean>, rules?: Parameters<typeof mergePage>[2]) {
 	const hits: Parameters<typeof mergePage>[0] = [];
 	mergePage(hits, page, rules);
-	return hits.map(({ name, level }) => [name, level]);
+	return hits.map(({ name, decision }) => [name, reportLevel(decision)]);
 }
 
 test("styles supplying classes and repeated generic elements do not identify Element Plus", () => {
@@ -98,7 +100,13 @@ test("reject ambiguous scoring declarations and legacy weights", () => {
 });
 
 test("popup hides review hints and keeps implementation observations separate", () => {
-	const levels = ["Confirmed match", "Probable", "Possible", "Review", "Observed"];
+	const levels = [
+		technology("confirmed"),
+		technology("probable"),
+		technology("possible"),
+		review,
+		observed,
+	];
 	const rows = popupRows(levels.map((level, i) => hit(String(i), String(i), level)));
 	assert.deepEqual(
 		rows.map((r) => r.confidence),
@@ -130,6 +138,67 @@ test("popup preserves match strength for shared code and independent runtimes", 
 	]);
 	const family = hits.find((f) => f.id === "family:core-js");
 	assert(family);
-	assert.equal(family.level, "Family only");
+	assert.equal(family.decision.scope, "family");
 	assert.deepEqual(display([family]), [["core-js", "Confirmed"]]);
+});
+
+test("qualifying combinations and ancillary page evidence survive the merge", () => {
+	const { rules } = compile([{ ...example, combinations: [pair] }]);
+	const hits: Parameters<typeof mergePage>[0] = [];
+	mergePage(hits, { a: true, b: true, d: true }, rules);
+	assert.deepEqual(hits[0].decision, {
+		scope: "technology",
+		confidence: "probable",
+		disposition: "reported",
+	});
+	assert.deepEqual(
+		hits[0].observations.filter((o) => o.type === "combination"),
+		[{ type: "combination", ...pair }],
+	);
+	assert.deepEqual(
+		hits[0].observations.filter((o) => o.type === "page").map((o) => o.key),
+		["a", "b", "d"],
+	);
+});
+
+test("strong shared code cannot activate a dependent page rule", () => {
+	const hits: Parameters<typeof mergePage>[0] = [
+		{
+			name: "shared",
+			decision: { scope: "runtime", confidence: "confirmed", disposition: "reported" },
+			observations: [],
+			files: [0],
+		},
+	];
+	mergePage(hits, { child: true }, [
+		{
+			name: "Child",
+			signals: { child: "identifying" },
+			requires: ["shared"],
+			reasons: { child: "child marker" },
+		},
+	]);
+	assert.deepEqual(
+		hits.map((h) => h.name),
+		["shared"],
+	);
+});
+
+test("direct confidence upgrades preserve implications and their provenance", () => {
+	const hits: Parameters<typeof mergePage>[0] = [];
+	mergePage(hits, { child: true, parent: true }, [
+		{
+			name: "Child",
+			signals: { child: "identifying" },
+			implies: ["Parent"],
+			reasons: { child: "child marker" },
+		},
+		{ name: "Parent", signals: { parent: "identifying" }, reasons: { parent: "parent marker" } },
+	]);
+	const parent = hits.find((h) => h.name === "Parent")!;
+	assert.equal(parent.decision.confidence, "confirmed");
+	assert.deepEqual(
+		parent.observations.map((o) => o.type),
+		["implied", "page"],
+	);
 });

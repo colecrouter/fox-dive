@@ -218,7 +218,7 @@ test("CLI matches selected response JSON without reporting raw fields", (t) => {
 	});
 	assert(!output.includes("private-value"));
 	const hit = JSON.parse(output).findings.find((f: Finding) => f.id === "next-js");
-	assert.equal(hit.level, "Probable");
+	assert.equal(hit.decision.confidence, "probable");
 	assert.deepEqual(hit.signals, [{ key: "nextPowered", channels: ["responseHeaders"] }]);
 });
 
@@ -265,7 +265,7 @@ test("CLI keeps delivery and framework declarations independent", (t) => {
 		assert.doesNotMatch(output, /1\.24\.0|Ubuntu/);
 		const { findings } = JSON.parse(output);
 		assert.deepEqual(findings.map((hit: Finding) => hit.id).sort(), expected);
-		assert.ok(findings.every((hit: Finding) => hit.level === "Probable"));
+		assert.ok(findings.every((hit: Finding) => hit.decision.confidence === "probable"));
 	}
 });
 
@@ -303,7 +303,7 @@ test("CLI reports forwarded cache declarations without inferring a hidden platfo
 		});
 		assert.doesNotMatch(output, /PRERENDER|DYNAMIC|Miss from cloudfront/);
 		const { findings } = JSON.parse(output);
-		assert.ok(findings.every((hit: Finding) => hit.level === "Probable"));
+		assert.ok(findings.every((hit: Finding) => hit.decision.confidence === "probable"));
 		return findings.map((hit: Finding) => hit.id).sort();
 	};
 	const edge = { Server: "Cloudflare", "CF-Cache-Status": "DYNAMIC" };

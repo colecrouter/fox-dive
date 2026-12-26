@@ -1,3 +1,11 @@
+import { technology } from "@fox-dive/engine/decision";
+const sharedRuntime = {
+	scope: "runtime",
+	confidence: "confirmed",
+	disposition: "reported",
+} as const;
+import { level as reportLevel } from "@fox-dive/engine/legacy";
+import { explain } from "@fox-dive/engine/observations";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { products } from "@fox-dive/engine";
@@ -5,7 +13,7 @@ import { compile } from "../tools/catalog/compile.mts";
 import { hit } from "./fixtures.mts";
 
 test("adapters and cores share a product without inventing package evidence", () => {
-	const adapter = hit("tanstack-react-query", "@tanstack/react-query", "Probable", 1);
+	const adapter = hit("tanstack-react-query", "@tanstack/react-query", technology("probable"), 1);
 	const core = hit("tanstack-query", "Query");
 	const [only] = products([adapter]);
 	assert.equal(only.name, "TanStack Query");
@@ -15,17 +23,23 @@ test("adapters and cores share a product without inventing package evidence", ()
 	);
 	const both = products([adapter, core]);
 	assert.equal(both.length, 1);
-	assert.equal(both[0].level, "Confirmed match");
+	assert.equal(both[0].decision.confidence, "confirmed");
 	assert.deepEqual(both[0].files, [1, 0]);
-	assert.equal(adapter.level, "Probable");
-	assert.equal(products([adapter, { ...core, level: "Probable" }])[0].level, "Probable");
+	assert.equal(adapter.decision.confidence, "probable");
+	assert.equal(
+		products([adapter, { ...core, decision: adapter.decision }])[0].decision.confidence,
+		"probable",
+	);
 });
 
 test("only explicitly attributed runtime evidence can support product findings", () => {
-	const runtime = (name: string) => hit("npm:" + name, name, "Runtime only");
-	assert.equal(products([runtime("@bugsnag/browser")])[0].level, "Runtime only");
-	assert.equal(products([runtime("motion-utils")])[0].level, "Runtime only");
-	assert.equal(products([runtime("motion-utils"), runtime("motion-dom")])[0].level, "Probable");
+	const runtime = (name: string) => hit("npm:" + name, name, sharedRuntime);
+	assert.equal(products([runtime("@bugsnag/browser")])[0].decision.scope, "runtime");
+	assert.equal(products([runtime("motion-utils")])[0].decision.scope, "runtime");
+	assert.equal(
+		products([runtime("motion-utils"), runtime("motion-dom")])[0].decision.confidence,
+		"probable",
+	);
 	assert.equal(products([runtime("@bugsnag/core")])[0].name, "@bugsnag/core");
 });
 
@@ -47,7 +61,7 @@ test("product roots are explicit, resolvable and one level deep", () => {
 test("a page-only product does not assert npm ownership", () => {
 	const [result] = products([{ ...hit("vue", "Vue"), files: [] }]);
 	assert.equal(result.evidence[0].package, undefined);
-	assert.deepEqual(result.why, ["example"]);
+	assert.deepEqual(explain(result.observations), ["example"]);
 });
 
 test("Redux integrations retain evidence under one product and keep React separate", () => {
@@ -62,7 +76,7 @@ test("Redux integrations retain evidence under one product and keep React separa
 		items.map((i) => i.name),
 		["React", "Redux"],
 	);
-	assert(items[1].why.some((reason) => reason.includes("Redux Toolkit")));
+	assert(explain(items[1].observations).some((reason) => reason.includes("Redux Toolkit")));
 	assert.deepEqual(
 		items[1].evidence.map((e) => e.package),
 		["redux", "@reduxjs/toolkit", "react-redux", "redux-thunk"],
@@ -122,17 +136,17 @@ import { popupRows, popupSections } from "../apps/extension/results.mts";
 
 test("popup keeps separate package identities and sorts libraries after the main results", () => {
 	const findings = [
-		hit("redux-toolkit", "Toolkit", "Probable"),
+		hit("redux-toolkit", "Toolkit", technology("probable")),
 		hit("react-redux", "react-redux"),
-		hit("vercel", "Vercel", "Probable"),
+		hit("vercel", "Vercel", technology("probable")),
 		hit("react", "React"),
 		hit("d3-array", "d3-array"),
 		hit("tanstack-react-query", "@tanstack/react-query"),
 		hit("tanstack-query", "Query"),
-		hit("npm:motion-utils", "motion-utils", "Runtime only"),
+		hit("npm:motion-utils", "motion-utils", sharedRuntime),
 	];
 	assert.deepEqual(
-		popupRows(findings).map(({ name, finding }) => [name, finding.level]),
+		popupRows(findings).map(({ name, finding }) => [name, reportLevel(finding.decision)]),
 		[
 			["React", "Confirmed match"],
 			["Vercel", "Probable"],
@@ -180,4 +194,26 @@ test("every catalogued identity has a popup section", () => {
 	const displayed = popupSections(rows).flatMap((section) => section.rows);
 	assert.deepEqual(new Set(displayed), new Set(rows));
 	assert.equal(displayed.length, rows.length);
+});
+
+test("a runtime mapping changes the product decision only, in either component order", () => {
+	const first = hit("npm:motion-utils", "motion-utils", sharedRuntime);
+	const second = hit("npm:motion-dom", "motion-dom", sharedRuntime);
+	for (const pair of [
+		[first, second],
+		[second, first],
+	]) {
+		const [product] = products(pair);
+		assert.deepEqual(product.decision, {
+			scope: "technology",
+			confidence: "probable",
+			disposition: "reported",
+		});
+		assert(
+			product.evidence.every(
+				(e) => e.decision.scope === "runtime" && e.decision.confidence === "confirmed",
+			),
+		);
+		assert(!("level" in product));
+	}
 });

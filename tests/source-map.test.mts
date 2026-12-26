@@ -60,12 +60,12 @@ test("declarations cannot promote or duplicate an existing finding", () => {
 	const hits = inspect(null, [], { scoped: true });
 	const hit = hits.find((f) => f.id === "svelte");
 	assert(hit);
-	assert.equal(hit.level, "Review");
+	assert.equal(hit.decision.disposition, "review");
 	const observation = { package: "svelte", channel: "sourceMap", input: 1 };
 	addPackageObservations(hits, [observation, observation, { ...observation, input: 2 }]);
 	assert.equal(hits.length, 1);
 	assert(hit);
-	assert.equal(hit.level, "Review");
+	assert.equal(hit.decision.disposition, "review");
 	assert.deepEqual(
 		hit.signals.filter((s) => s.key === "package").map((s) => s.input),
 		[1, 2],

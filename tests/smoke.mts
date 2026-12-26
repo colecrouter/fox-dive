@@ -222,12 +222,24 @@ try {
 	await browser.close();
 }
 
-const cli: { findings: Finding[]; scripts: unknown[] } = JSON.parse(
+const cli: {
+	schemaVersion: number;
+	findings: (Finding & { level: string })[];
+	scripts: unknown[];
+} = JSON.parse(
 	execFileSync(process.execPath, ["dist/cli/index.mjs", "tests/example.html"], {
 		encoding: "utf8",
 	}),
 );
-assert(cli.findings.some((f) => f.id === "sveltekit" && f.level === "Confirmed match"));
+assert.equal(cli.schemaVersion, 2);
+assert(
+	cli.findings.some(
+		(f) =>
+			f.id === "sveltekit" &&
+			f.decision.confidence === "confirmed" &&
+			f.level === "Confirmed match",
+	),
+);
 assert.equal(cli.scripts.length, 1);
 const initialHeaders = {
 	"X-Powered-By": "Next.js",

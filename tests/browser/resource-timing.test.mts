@@ -1,3 +1,5 @@
+import { level as reportLevel } from "@fox-dive/engine/legacy";
+import { explain } from "@fox-dive/engine/observations";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -77,9 +79,9 @@ test("an attempted script path identifies a reference independently of successfu
 					mergePage(hits, (await page.evaluate(discover, plan)).page, rules);
 					const target = hits.find((hit) => hit.name === name);
 					assert(target);
-					assert.equal(target.level, level);
+					assert.equal(reportLevel(target.decision), level);
 					assert.doesNotMatch(
-						target.why.join(" "),
+						explain(target.observations).join(" "),
 						/\b(?:loaded|delivered|executed|load was observed)\b/i,
 					);
 					await page.evaluate(() => performance.clearResourceTimings());

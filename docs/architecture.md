@@ -43,6 +43,23 @@ The [popup scan](../apps/extension/scan.mts) sends script candidates and boolean
 
 The [CLI](../apps/cli/index.mts) uses Effect CLI for arguments and Effect platform services for local files and paths. It accepts local HTML, JavaScript, source maps and selected response headers. The package executable loads the built command from `dist/cli`. Its scan report goes to stdout and invocation errors go to stderr. The [playground](../apps/playground/) previews markup. Neither acquires live global bindings. [Testing](../packages/testing/) adapts simulated documents to the same collector.
 
+### Finding decisions
+
+The engine returns [findings](../packages/engine/types.mts) with a [decision](../packages/engine/decision.mts) and [observations](../packages/engine/observations.mts). Catalogue authors continue to declare specificity and reference ownership as before.
+
+| Scope | Confidence | Disposition | Example |
+| --- | --- | --- | --- |
+| technology | confirmed, probable or possible | reported | An identified package or a qualifying set of page checks |
+| technology | null | review | A source map declaration without qualifying evidence |
+| runtime or family | confirmed or probable | reported | Shared implementation with unresolved package ownership |
+| implementation | null | reported | Cart behavior on a recognized storefront |
+
+Only confirmed or probable technology decisions satisfy prerequisites and trigger implications. Page evidence can strengthen a comparable decision. A named combination records its keys and specificity alongside the matched checks. Implications name their source. Explanations are generated from these observations, so the scorer never reads prose.
+
+A product retains each component decision in `evidence`. Explicit runtime mappings may infer a probable technology from a confirmed runtime. Grouping never adds votes. Report order is separate from decision priority. The popup displays the underlying confidence of a runtime or family and keeps review hints hidden.
+
+The [CLI compatibility adapter](../packages/engine/legacy.mts) derives the previous fields from native decisions. In grouped reports the historical `matchLevel` can describe the first component. Use the product's own `decision` for its confidence. The evaluator preserves the original snapshot format and interprets historical levels only at the comparison boundary. Per-group votes and file provenance are [optional diagnostics](evaluation.md#explaining-a-bundle-result) and stay out of ordinary worker results.
+
 ## Ownership
 
 | Location | Responsibility |

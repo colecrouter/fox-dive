@@ -1,3 +1,4 @@
+import { type Decision, technology } from "@fox-dive/engine/decision";
 import type { Finding } from "../packages/engine/types.mts";
 import type { inspect } from "@fox-dive/engine";
 
@@ -15,14 +16,18 @@ export const emptyScan: ReturnType<Scanner> = {
 };
 
 /** Build a complete finding so popup tests only specify the evidence they exercise. */
-export function hit(id: string, name: string, level = "Confirmed match", file = 0): Finding {
+export function hit(
+	id: string,
+	name: string,
+	decision: Decision = technology("confirmed"),
+	file = 0,
+): Finding {
 	return {
 		id,
 		name,
-		level,
-		kind: "technology",
+		decision,
 		files: [file],
-		why: ["example"],
+		observations: [{ type: "structural", reason: "example" }],
 		layers: [],
 		functions: [],
 		relationships: {},
