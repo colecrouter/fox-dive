@@ -191,6 +191,7 @@ test("only the Firefox preview ships temporary access and background cleanup", (
 		assert.ok(entry.contentSync().equals(readFileSync(join(dir, entry.name))), entry.name);
 	const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
 	assert.equal(manifest.manifest_version, 3);
+	assert.equal(manifest.side_panel, undefined);
 	assert.equal(manifest.version, version);
 	assert.deepEqual(manifest.permissions, [
 		"activeTab",

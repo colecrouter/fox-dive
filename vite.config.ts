@@ -21,6 +21,7 @@ export default defineConfig({
 			},
 			build: { dependsOn: ["validate"], command: "node tools/build.mts" },
 			dev: { dependsOn: ["prepare", "catalog:build"], command: "node tools/build.mts --dev" },
+			"test:sidebar": { dependsOn: ["build"], command: "node tests/sidebar.mts" },
 			scan: "node dist/cli/index.mjs",
 
 			lint: [
@@ -54,6 +55,7 @@ export default defineConfig({
 				"vp run test",
 				"node --test tests/browser/fixtures.test.mts",
 				"node tests/smoke.mts",
+				"node tests/sidebar.mts",
 			],
 
 			optional: "node tools/optional.mts",

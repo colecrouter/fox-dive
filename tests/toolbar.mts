@@ -21,12 +21,13 @@ export async function toolbar(
 	assert(extension, name + " was not loaded");
 	const { id } = extension;
 
-	async function open() {
-		await browser.send("Extensions.triggerAction", { id, targetId });
+	// The sidebar is already open when a popup action launches it.
+	async function open(existingPath?: string) {
+		if (!existingPath) await browser.send("Extensions.triggerAction", { id, targetId });
 		let popup;
 		for (let i = 0; i < 50 && !popup; i++) {
 			popup = (await browser.send("Target.getTargets")).targetInfos.find(
-				(t) => t.url === "chrome-extension://" + id + "/" + path,
+				(t) => t.url === "chrome-extension://" + id + "/" + (existingPath ?? path),
 			);
 			if (!popup) await page.waitForTimeout(40);
 		}

@@ -1,13 +1,18 @@
 <script module lang="ts">
 	declare const __FOX_FIREFOX__: boolean;
+	declare const __FOX_SIDEBAR__: boolean;
 </script>
 
 <script lang="ts">
+	import type { Browser } from "wxt/browser";
 	import { onMount, untrack } from "svelte";
 	import { technologyIcon } from "./icons.mts";
 	import { popupSections, tagLabel } from "./results.mts";
 	import { ReloadRefused } from "./firefox.mts";
 	import { scan } from "./scan.mts";
+	import { accessHint, openSidebar, panelTarget } from "./sidebar.mts";
+
+	const sidebar = __FOX_SIDEBAR__ && location.search === "?sidebar";
 
 	type Report = Awaited<ReturnType<typeof scan>>;
 	type Row = Report["rows"][number];
@@ -20,11 +25,17 @@
 	// Use two lines for long hosts so a port never crowds out the entire domain.
 	const split = $derived(Math.ceil(host.length / 2));
 	let coverage = $state.raw<HTMLDetailsElement>();
-	let status = $state("Reading this tab…");
+	let watch: AbortController | undefined;
+	let request: AbortController | undefined;
+	let auto = $state(false);
+	let automatic = $state(false);
+	let panelError = $state(false);
+	let captured = $state("");
+	let status = $state(sidebar ? "Scan when you’re ready." : "Reading this tab…");
 	let answer = $state.raw<(allow: boolean) => void>();
 	let cleanupWarning = $state(false);
 	let reopen = $state(false);
-	let busy = $state(true);
+	let busy = $state(!sidebar);
 	let report = $state.raw<Report>();
 	let preview = $state.raw<Row[]>([]);
 	const rows = $derived(report?.rows ?? preview);
@@ -95,39 +106,107 @@
 	const bytes = (n: number) =>
 		n < 1000 ? n + " B" : n < 1e6 ? (n / 1e3).toFixed(1) + " kB" : (n / 1e6).toFixed(1) + " MB";
 
-	async function run(deep = false) {
+	// The checkbox is a panel preference. Ending a page's scan must not
+	// undo it, even when Chrome withdraws access on an origin change.
+	function clearPanel(state: "idle" | "waiting" | "access" = "idle") {
+		const waiting = state === "waiting";
+		request?.abort();
+		if (state === "idle") watch?.abort();
+		if (!waiting) host = "Current tab";
+		report = undefined;
+		preview = [];
+		expandedHost = false;
+		automatic = waiting;
+		busy = waiting;
+		status =
+			state === "access"
+				? accessHint
+				: waiting
+					? "Waiting for the page to settle…"
+					: "Page changed. Scan this tab for fresh results.";
+	}
+
+	function setAuto(enabled: boolean) {
+		auto = enabled;
+		if (enabled && !report && !busy) void run(false, undefined, true);
+		if (!enabled && (automatic || (!report && !busy))) clearPanel();
+	}
+
+	async function run(deep = false, tab?: Browser.tabs.Tab, autoStart = false) {
+		if (sidebar) {
+			request?.abort();
+			request = new AbortController();
+			automatic = autoStart || !!tab;
+		}
+		const signal = request?.signal;
 		busy = true;
 		const previous = __FOX_FIREFOX__ && deep ? report : undefined;
 		if (deep || !report?.rows.length) report = undefined;
 		preview = [];
 		status = "Reading this tab…";
 		try {
-			report = await scan(deep, {
-				reopen: () => (reopen = true),
-				warn: (failed) => (cleanupWarning = failed),
-				confirm: (callback) => (answer = callback),
-				host: (value) => {
-					if (host !== value) expandedHost = false;
-					host = value;
+			if (__FOX_SIDEBAR__ && signal && !tab) {
+				watch?.abort();
+				watch = new AbortController();
+				tab = await panelTarget(watch.signal, {
+					enabled: () => auto,
+					clear: () => clearPanel(),
+					wait: () => clearPanel("waiting"),
+					pause: () => clearPanel("access"),
+					rescan: (next) => void run(false, next),
+				});
+			}
+			const target = signal && tab ? { signal, tab } : undefined;
+			const next = await scan(
+				deep,
+				{
+					reopen: () => (reopen = true),
+					warn: (failed) => (cleanupWarning = failed),
+					confirm: (callback) => (answer = callback),
+					host: (value) => {
+						if (host !== value) expandedHost = false;
+						host = value;
+					},
+					status: (value) => (status = value),
+					document: (id) => {
+						if (!id || report?.documentId !== id) report = undefined;
+					},
+					preview: (value) => {
+						if (!report) preview = value;
+					},
 				},
-				status: (value) => (status = value),
-				document: (id) => {
-					if (!id || report?.documentId !== id) report = undefined;
-				},
-				preview: (value) => {
-					if (!report) preview = value;
-				},
-			});
+				target,
+			);
+			if (signal?.aborted) return;
+			if (sidebar) captured = new Date().toLocaleTimeString();
+			report = next;
 			status = report.title;
 		} catch (error) {
+			if (signal?.aborted) return;
+			// Keep listening after denied access so the hint clears on tab change.
 			report = __FOX_FIREFOX__ && error instanceof ReloadRefused ? previous : undefined;
 			status = error instanceof Error ? error.message : String(error);
 		} finally {
-			preview = [];
-			busy = false;
+			if (!signal?.aborted) {
+				preview = [];
+				busy = false;
+				automatic = false;
+			}
 		}
 	}
 	onMount(() => {
+		if (sidebar) {
+			document.body.classList.add("sidebar");
+			const hide = () => {
+				if (document.hidden) clearPanel();
+			};
+			document.addEventListener("visibilitychange", hide);
+			return () => {
+				document.removeEventListener("visibilitychange", hide);
+				watch?.abort();
+				request?.abort();
+			};
+		}
 		void run();
 	});
 </script>
@@ -222,7 +301,11 @@
 				</button>
 			{/if}
 		</div>
-		{#if __FOX_FIREFOX__ && reopen}
+		{#if sidebar}
+			<button id="scan-tab" disabled={busy} onclick={() => run()}>
+				{report ? "Rescan" : "Scan tab"}
+			</button>
+		{:else if __FOX_FIREFOX__ && reopen}
 			<small role="status">Reopen Fox Dive to scan again</small>
 		{:else}
 			<button
@@ -271,7 +354,7 @@
 			role="status"
 			aria-atomic="true"
 			data-busy={busy}
-			class={{ error: !busy && !report }}
+			class={{ error: !sidebar && !busy && !report }}
 		>
 			{busy && report
 				? "Refreshing previous results…"
@@ -290,6 +373,11 @@
 				</button>
 			{/if}
 		</h1>
+		{#if __FOX_SIDEBAR__ && !sidebar}
+			<button id="open-panel" onclick={() => openSidebar().catch(() => (panelError = true))}>
+				Side panel
+			</button>
+		{/if}
 		{#if __FOX_FIREFOX__ && answer}
 			<button onclick={() => answer?.(false)}>Cancel</button>
 		{:else}
@@ -305,6 +393,7 @@
 			</button>
 		{/if}
 	</div>
+	{#if __FOX_SIDEBAR__ && panelError}<p role="alert">Couldn’t open the side panel.</p>{/if}
 	<section id="preferences" hidden={!settings} aria-label="Settings">
 		<div class="options">
 			<label>
@@ -325,14 +414,37 @@
 			</label>
 		</div>
 		{#if saveError}<p role="alert">Changes only apply until you close this popup.</p>{/if}
-		<p id="reload-help">
-			Reload &amp; scan reloads this tab and checks its document response headers. Save your work
-			first. Ordinary scans skip header access.
-		</p>
+		{#if !sidebar}<p id="reload-help">
+				Reload &amp; scan reloads this tab and checks its document response headers. Save your work
+				first. Ordinary scans skip header access.
+			</p>{/if}
 	</section>
 	{#if __FOX_FIREFOX__ && cleanupWarning}<p class="hint" role="alert">
 			Could not confirm cleanup. Check site access in Firefox Add-ons Manager.
 		</p>{/if}
+	{#if sidebar}
+		<label class="auto-rescan">
+			<input
+				id="auto-rescan"
+				type="checkbox"
+				checked={auto}
+				onchange={(event) => setAuto(event.currentTarget.checked)}
+			/>
+			<span>
+				<strong>Auto-rescan</strong>
+				<small>
+					{!report && !busy && !auto
+						? "Scan now and follow navigation. Scripts may be requested again."
+						: "Follows navigation while access is available. Scripts may be requested again."}
+				</small>
+			</span>
+		</label>
+	{/if}
+	{#if sidebar && report && !busy}
+		<p class="snapshot">
+			Snapshot at {captured} · {auto ? "Following navigation" : "Rescan after changes"}
+		</p>
+	{/if}
 	{#if report || preview.length}
 		<section id="content" aria-label="Scan report">
 			{#if !busy && report?.interrupted}
@@ -353,7 +465,7 @@
 							check again without reloading.
 						{/if}
 					</p>
-					{#if !report.headersChecked}
+					{#if !sidebar && !report.headersChecked}
 						<p>
 							<strong>Reload &amp; scan</strong> also checks response headers. Save your work first.
 						</p>
@@ -440,6 +552,8 @@
 				</details>
 			{/if}
 		</section>
+	{:else if sidebar && !busy}
+		<p class="hint">Results stay here while you explore this page.</p>
 	{:else if !busy && !reopen}
 		<p class="hint">Use Rescan on a regular web page to try again without reloading.</p>
 	{/if}

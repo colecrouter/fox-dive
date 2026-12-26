@@ -649,3 +649,59 @@ summary > svg:not(.glyph) {
 .technology a:focus-visible {
 	outline-offset: 2px;
 }
+
+/* The Chromium side panel shares result rows and preferences with the toolbar. */
+body.sidebar {
+	width: 100%;
+	height: 100dvh;
+	max-height: none;
+}
+.sidebar header {
+	aspect-ratio: auto;
+	padding: 14px 20px 30px;
+	font-size: 21px;
+	background-position: center bottom;
+}
+.sidebar main {
+	flex: 1;
+	margin-inline: 6px;
+}
+.sidebar #content {
+	flex: 1;
+}
+.snapshot {
+	color: #12677a;
+	font-size: 11px;
+}
+#open-panel {
+	margin-left: auto;
+	height: 28px;
+	padding: 0 7px;
+	color: #125568;
+	background: #eaf3f6;
+	border: none;
+}
+#open-panel:hover {
+	background: #d7ebf1;
+}
+.auto-rescan {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	background: #f0f6f9;
+	padding: 9px 12px;
+	margin: 0 12px 10px;
+	border-radius: 8px;
+	font-size: 12px;
+	cursor: pointer;
+}
+.auto-rescan input {
+	accent-color: #12677a;
+	margin: 0;
+}
+.auto-rescan small {
+	display: block;
+	margin-top: 2px;
+	color: #506579;
+	font-size: 11px;
+}

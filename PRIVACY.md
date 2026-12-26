@@ -1,14 +1,14 @@
 # Fox Dive extension privacy policy
 
-Effective December 25, 2026. This policy covers the Chromium extension and desktop Firefox preview by Cole Crouter.
+Effective December 26, 2026. This policy covers the Chromium extension and desktop Firefox preview by Cole Crouter.
 
-Opening Fox Dive starts a scan of the current tab. Fox Dive uses the information below only to identify website technologies and explain results to you. Analysis runs on your device. Fox Dive has no accounts, analytics or ads. It does not send scans to the developer or sell user data.
+Opening the Fox Dive toolbar popup starts a scan of the current tab. In Chromium, choose Scan tab to start a separate scan in the side panel. You can also start by enabling Auto-rescan, which is off by default. Fox Dive uses the information below only to identify website technologies and explain results to you. Analysis runs on your device. Fox Dive has no accounts, analytics or ads. It does not send scans to the developer or sell user data.
 
 ## What a scan reads
 
 On an HTTP or HTTPS page, Fox Dive reads the active tab's address and inspects its main document. It examines markup and attributes, readable stylesheet rules, inline scripts, script addresses and source, resource and navigation timing entries, and selected JavaScript properties. These can include personal information embedded in page content or URLs. Runtime checks return yes or no answers. Fox Dive does not read your browser history database, cookies, saved passwords or typed form values. It does not monitor other tabs in the background.
 
-The popup shows the site host, detections, supporting details, script labels and scan measurements. Script labels can include paths but omit queries and fragments.
+The popup and side panel show the site host, detections, supporting details, script labels and scan measurements. Script labels can include paths but omit queries and fragments.
 
 ## When network requests happen
 
@@ -22,7 +22,7 @@ Opening an Official site link visits the publisher in a new tab. The publisher's
 
 ## Retention and control
 
-Closing the popup ends the scan and discards the report. Fox Dive keeps no scan history. Your browser may cache script responses independently. You can clear cached files through your browser's browsing data settings.
+The popup and side panel hold separate reports in memory. Closing the popup ends its scan and discards its report. After a panel scan, Fox Dive keeps the current address in memory to detect navigation and discard outdated results. With Auto-rescan enabled, navigating within the same origin or refreshing the page starts an ordinary scan after loading settles. These scans may request scripts again. They never reload the page or start a response header check. Leaving the origin (scheme, hostname or port) clears the report and pauses Auto-rescan. Opening Fox Dive from the toolbar on that tab restores access. The popup sends the tab ID to the panel so it can check access and resume. Switching tabs, closing the tab or hiding the panel cancels pending work and clears the report. Choose Scan tab to start again. Auto-rescan stays checked until you turn it off or close the panel. The setting is never saved. Fox Dive keeps no scan history. Your browser may cache script responses independently. You can clear cached files through your browser's browsing data settings.
 
 The extension saves Compact rows and Reduce motion preferences locally until changed or cleared. Outside incognito mode, it can also store one tab ID and expiry time to explain an interrupted reload. It removes this hint when the scan finishes normally. After interruption the hint is usable for two minutes and is cleared when consumed, overwritten or checked after expiry. It contains no page address or result. Removing the extension clears its local settings and hint.
 

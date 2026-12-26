@@ -2,7 +2,8 @@
 	"manifest_version": 3,
 	"name": "Fox Dive",
 	"description": "Identify technologies on the active page locally. Scans inspect page content and may request HTTPS scripts again.",
-	"permissions": ["activeTab", "scripting", "webRequest"],
+	"permissions": ["activeTab", "scripting", "webRequest", "sidePanel"],
+	"side_panel": { "default_path": "popup.html?sidebar" },
 	"action": {
 		"default_title": "Identify page technologies with Fox Dive",
 		"default_icon": { "16": "icon16.png", "24": "icon24.png", "32": "icon32.png" },

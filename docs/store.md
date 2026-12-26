@@ -22,7 +22,7 @@ Curious whether a site uses SvelteKit or a particular JavaScript library? Open F
 
 Each result shows a confidence label. Expand a result to see what matched. A match can come from code shipped with the page even if the page never runs it. Open Scan details to see which scripts Fox Dive could read.
 
-If a feature loads only after you open it, try it and then rescan. Close the popup to discard the report. Fox Dive declares webRequest at installation and listens for document headers only when you choose Reload & scan.
+If a feature loads only after you open it, try it and then rescan. To keep results visible while exploring a page, choose Side panel and then Scan tab for a snapshot or Auto-rescan to scan now and follow navigation. These scans can request scripts again. Click Fox Dive in the toolbar to resume after a change of site or subdomain. After switching tabs, choose Scan tab. Fox Dive declares webRequest at installation and listens for document headers only when you choose Reload & scan.
 
 ## Generate the artwork
 

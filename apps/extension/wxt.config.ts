@@ -30,7 +30,7 @@ export function extensionConfig(firefox: boolean) {
 							},
 							optional_host_permissions: ["http://*/*", "https://*/*"],
 						}
-					: {}),
+					: { side_panel: { default_path: "popup.html?sidebar" } }),
 				name: "Fox Dive",
 				description:
 					"Identify technologies on the active page locally. Scans inspect page content and may request HTTPS scripts again.",
@@ -38,7 +38,7 @@ export function extensionConfig(firefox: boolean) {
 					"activeTab",
 					"scripting",
 					"webRequest",
-					...(firefox ? ["storage" as const, "alarms" as const] : []),
+					...(firefox ? ["storage" as const, "alarms" as const] : ["sidePanel" as const]),
 				],
 				action: { default_icon: { 16: "icon16.png", 24: "icon24.png", 32: "icon32.png" } },
 				content_security_policy: {
@@ -66,6 +66,7 @@ export function extensionConfig(firefox: boolean) {
 			build: { target: firefox ? "firefox153" : "chrome120" },
 			define: {
 				__FOX_FIREFOX__: JSON.stringify(firefox),
+				__FOX_SIDEBAR__: JSON.stringify(!firefox),
 				__TECHNOLOGY_ICONS__: JSON.stringify(icons.icons),
 			},
 			resolve: {

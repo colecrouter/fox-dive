@@ -4,7 +4,7 @@ The supplied full-size Fox Dive concept places the fox and waves behind the head
 
 ## Phase 10 — Extension experience
 
-The [popup audit](popup-audit.md) sets the next design priorities. Keep quick lookup in the popup. Evaluate the sidebar for a different task, keeping a result visible while exploring a page. The [roadmap](roadmap.md#10--extension-experience) tracks both surfaces and the feedback workflow.
+The [popup audit](popup-audit.md) sets the next design priorities. Keep quick lookup in the popup. Use the [Chromium side panel](sidebar.md) to keep results visible while exploring a page. The [roadmap](roadmap.md#10--extension-experience) tracks both surfaces and the feedback workflow.
 
 ## Phase 6.3 popup
 

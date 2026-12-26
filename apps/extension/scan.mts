@@ -1,14 +1,16 @@
-import type { WxtBrowser } from "wxt/browser";
+import type { Browser, WxtBrowser } from "wxt/browser";
 import { firefoxHeaders, ReloadRefused, type ConfirmAccess } from "./firefox.mts";
 import type { ScanRequest, ScanResult, WorkerReply } from "./messages.mts";
 import { reloadSignals, beginReload, takeInterruption } from "./reload.mts";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
+import { notifyPanel, routeKey } from "./sidebar.mts";
 import { popupRows } from "./results.mts";
 import { plan } from "@fox-dive/technologies";
 
 declare const chrome: WxtBrowser;
 declare const __FOX_FIREFOX__: boolean;
+declare const __FOX_SIDEBAR__: boolean;
 type Notify = (message: string) => void;
 type Preview = (rows: ReturnType<typeof popupRows>) => void;
 type Events = {
@@ -24,20 +26,25 @@ let worker: Worker | undefined;
 
 // The popup runs one scan at a time. Each request replaces the worker's
 // handlers. Keep the warm worker on success and discard it on timeout or error.
-function analyze(request: ScanRequest, { status, preview }: Events) {
+function analyze(request: ScanRequest, { status, preview }: Events, signal?: AbortSignal) {
 	return new Promise<ScanResult>((resolve, reject) => {
-		worker ??= new Worker("worker.js", { type: "module" });
+		const current = (worker ??= new Worker("worker.js", { type: "module" }));
+		const abort = () => fail("Page changed.");
+		signal?.addEventListener("abort", abort, { once: true });
 		const timer = setTimeout(() => fail("Scan timed out."), 30000);
 
 		function fail(message: string) {
 			clearTimeout(timer);
-			worker?.terminate();
+			signal?.removeEventListener("abort", abort);
+			current.onmessage = null;
+			current.onerror = null;
+			current.terminate();
 			worker = undefined;
 			reject(Error(message));
 		}
 
-		worker.onerror = () => fail("Local worker failed to start.");
-		worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+		current.onerror = () => fail("Local worker failed to start.");
+		current.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
 			if ("preview" in data) {
 				preview(popupRows(data.preview).filter(({ finding }) => finding.kind !== "implementation"));
 				return;
@@ -51,9 +58,10 @@ function analyze(request: ScanRequest, { status, preview }: Events) {
 				return;
 			}
 			clearTimeout(timer);
+			signal?.removeEventListener("abort", abort);
 			resolve(data);
 		};
-		worker.postMessage(request);
+		current.postMessage(request);
 	});
 }
 
@@ -88,14 +96,23 @@ function summarize(
 }
 
 /** Discovery time includes navigation only when the user requests a reload. */
-export async function scan(deep: boolean, events: Events) {
+export async function scan(
+	deep: boolean,
+	events: Events,
+	panelRequest?: { tab: Browser.tabs.Tab; signal: AbortSignal },
+) {
 	const start = performance.now();
-	const [tab] = await chrome.tabs.query({
-		active: true,
-		currentWindow: true,
-	});
+	// Compile panel-only document checks out of the Firefox build.
+	const panel =
+		typeof __FOX_SIDEBAR__ !== "undefined" && __FOX_SIDEBAR__ ? panelRequest : undefined;
+	const tab = panel
+		? panel.tab
+		: (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+	panel?.signal.throwIfAborted();
 	if (!tab?.id || !tab.url || !/^https?:/.test(tab.url))
 		throw Error("Open an HTTP or HTTPS page to scan.");
+	if (typeof __FOX_SIDEBAR__ !== "undefined" && __FOX_SIDEBAR__ && !panel && !deep)
+		notifyPanel(tab.id);
 	events.host(new URL(tab.url).host);
 
 	const target = { id: tab.id, url: tab.url };
@@ -131,10 +148,27 @@ export async function scan(deep: boolean, events: Events) {
 					events.reopen,
 					events.warn,
 				)
-			: await capture();
+			: await capture(panel?.signal);
+		panel?.signal.throwIfAborted();
 		events.status("Collecting " + scripts.length + " scripts…");
 		const discovery = performance.now() - start;
-		const analysis = await analyze({ scripts, page }, events);
+		const analysis = await analyze({ scripts, page }, events, panel?.signal);
+		if (panel) {
+			// Verify the top document again before publishing a slow result.
+			panel.signal.throwIfAborted();
+			const [frame] = await chrome.scripting.executeScript({
+				target: { tabId: target.id },
+				func: () => location.href,
+			});
+			panel.signal.throwIfAborted();
+			if (
+				!documentId ||
+				frame?.documentId !== documentId ||
+				!frame.result ||
+				routeKey(frame.result) !== routeKey(target.url)
+			)
+				throw Error("Page changed. Scan this tab again.");
+		}
 		const result = summarize(analysis, overflow, discovery, performance.now() - start);
 		if (deep) result.title += " · Document response headers checked";
 		if (coverage?.css?.unreadable || coverage?.css?.truncated)
@@ -142,7 +176,7 @@ export async function scan(deep: boolean, events: Events) {
 		if (!probed) result.title += " · Runtime checks unavailable";
 		const report = { ...result, documentId };
 		// Closing a slow recovery scan must not consume the one-time retry hint.
-		const interrupted = !deep && !tab.incognito && takeInterruption(tab.id);
+		const interrupted = !panel && !deep && !tab.incognito && takeInterruption(tab.id);
 		return { ...report, interrupted, headersChecked: deep };
 	} finally {
 		finish?.();

@@ -12,7 +12,9 @@ Fox Dive is in development. To try it locally, [build the project](#build) or ex
 
 **Reload & scan** can find server clues in document response headers. Save your work first. Fox Dive declares the webRequest permission at installation. Only this action starts the header check and reloads the tab.
 
-Closing the popup discards the report. Fox Dive keeps no scan history. See the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions, display options and limitations.
+To keep results visible while using the page, choose **Side panel** next to **Settings**, then choose **Scan tab** or enable [Auto-rescan](docs/sidebar.md) to scan immediately and follow navigation. If access expires on a new site or subdomain, click Fox Dive in the toolbar to resume.
+
+Closing the popup discards its own report. Fox Dive keeps no scan history. See the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions, display options and limitations.
 
 ## Build
 
