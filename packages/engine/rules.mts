@@ -3,7 +3,7 @@ import type { Rule } from "../technologies/types.mts";
 import { rules } from "@fox-dive/technologies/generated";
 export { rules };
 
-const priority = ["Confirmed match", "Probable", "Possible", "Review"];
+import { priority, strong as strongLevel } from "./decision.mts";
 
 /** Merge page evidence in place. Prerequisites use the strongest known match and supporting evidence requires an explicit combination. */
 export function mergePage(
@@ -57,8 +57,7 @@ export function mergePage(
 		}
 	}
 
-	const strong = (n: string) =>
-		["Confirmed match", "Probable"].includes(byName.get(n)?.level ?? "");
+	const strong = (n: string) => strongLevel(byName.get(n)?.level);
 
 	// Try stronger candidates first. A newly added match or implied parent
 	// can satisfy a prerequisite skipped earlier, so retry pending rules until

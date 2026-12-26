@@ -1,3 +1,4 @@
+import { emptyScan } from "./fixtures.mts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { score, summary, signature } from "../tools/evaluation/score.mts";
@@ -117,4 +118,29 @@ test("fixed outcomes include control regressions and exclude added cases", () =>
 	assert.throws(() => compare(ids, baseline, [b, extra]), /Missing/);
 	assert.throws(() => compare(ids, baseline, [a, { ...b, expected: true }]), /Relabeled/);
 	assert.throws(() => compare(ids, { ...baseline, rows: [] }, current), /edited/);
+});
+
+test("bundle diagnostics distinguish an abstention from no votes without promoting it", () => {
+	const input = { ...row, html: undefined, js: "example()" };
+	const absent = score(input, config, () => emptyScan);
+	const partial = score(input, config, (_, vote) => {
+		vote!("Example", "variant", 1, 0);
+		vote!("runtime:dependency", "first", 1);
+		vote!("runtime:dependency", "second", 1);
+		return emptyScan;
+	});
+	assert.deepEqual(absent.qualifications, []);
+	assert.equal(partial.matched, false);
+	assert.equal(partial.issue, absent.issue);
+	assert.equal(partial.signature, absent.signature);
+	assert.equal(partial.targetName, "Example");
+	assert.deepEqual(partial.qualifications?.[0].base, { matched: 1, required: 2 });
+	assert.deepEqual(partial.decisions, [
+		{
+			name: "dependency",
+			scope: "runtime",
+			confidence: "Confirmed match",
+			disposition: "reported",
+		},
+	]);
 });

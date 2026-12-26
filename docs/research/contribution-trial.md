@@ -13,6 +13,55 @@ Track fixed recoveries, regressions, new misses, control activations, independen
 
 Scale by adding independent groups as review capacity grows. Carry forward a single list of assigned IDs, frozen inputs and unresolved decisions. If multiple entries stall on the same evidence source, isolate that limitation for engineering review before assigning more of that kind.
 
+### Batch handoffs
+
+Keep a coordinator-only JSON record under `dist/research/` or in an external workspace. Use one entry per technology. The selection lead can import `readBacklog()` from `tools/catalog/backlog.mts` for status counts and coverage candidates, then add independently researched products and supported-release gaps as needed.
+
+```json
+{
+  "version": 1,
+  "entries": [{
+    "id": "example-widget",
+    "product": "Example Widget",
+    "scope": "Browser widget v3, hosted and self-hosted loaders",
+    "kind": "new",
+    "author": "author-a",
+    "artworkOwner": "artwork-b",
+    "reviewer": "reviewer-c",
+    "evaluator": "evaluator-d",
+    "coordinator": "coordinator-e"
+  }]
+}
+```
+
+Save that example as `dist/research/batch.json` and run this from the repository root. Send only the matching assignment to each worker.
+
+```sh
+vp exec node --input-type=module - dist/research/batch.json <<'EOF'
+import { readFileSync } from "node:fs";
+import { nextAssignments } from "./tools/catalog/batch.mts";
+const batch = JSON.parse(readFileSync(process.argv[2], "utf8"));
+console.log(JSON.stringify(nextAssignments(batch), null, 2));
+EOF
+```
+
+Record each result on its entry and rerun the same invocation. Use `coverage` for an existing product. Artifact references are nonempty strings such as paths in the coordinator's workspace.
+
+| Assignment | What to record |
+| --- | --- |
+| `freeze-holdout` | `holdout` with `manifest` and `baselineRevision`. The evaluator freezes independent inputs, labels, provenance and input digests before seeing draft material. Keep the manifest private to the evaluator and coordinator. |
+| `resolve-artwork` | `artwork` with `disposition` (`retain`, `include` or `omit`) and `evidence`. Record publisher source and reuse terms for included artwork, or the reason for retaining or omitting it. Give the author the approved disposition for the draft. |
+| `author` | `draft` with `directory`, `revision`, `developmentFreeze`, `comparison` and `fixtures`. Use an isolated directory ending in the technology ID. Use a commit or immutable artifact digest as the revision. |
+| `review` | `review` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Check rule specificity, cost, integration variants, links, artwork and focused fixtures. |
+| `evaluate` | `evaluation` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Score the unchanged inputs against the baseline and reviewed draft. Reconcile duplicates with development cases before scoring. |
+| `decide` | `decision` with `outcome` (`ship`, `research` or `decline`) and `reason`. For another round, archive the record and clear the draft, review and evaluation. Replace the holdout if its results informed revisions. Preserve the original development freeze and retain disclosed misses as regressions. |
+
+For existing entries, copy the entry to `DRAFT` and run `vp run catalog evaluate ID --split development --draft DRAFT --freeze PATH` before editing. For a new page entry, start with `vp run catalog new ID "Product name" scripts.example.org --draft DRAFT`. Replace the synthetic fixtures with the initial development cases before freezing the scaffold result with the same command. Record that starting point in the notes. After edits, rerun with `--compare PATH` in place of `--freeze PATH`. Include `--render` on both runs when comparing existing trusted browser cases. Use `vp run catalog inspect DRAFT` for focused fixtures and `vp run fingerprints inspect ID` for reference entries. See the [evaluation guide](../evaluation.md) for reports and browser setup.
+
+Independent scoring is a separate run. Use the evaluator's frozen input set in a private disposable workspace and score the same inputs on both revisions. When using the repository's holdout runner, install the reviewed draft only in the evaluation copy, rebuild its assets and invoke `vp run catalog evaluate ID --split holdout --json`. The evaluator controls the holdout inputs and verifies which cases the runner actually scored.
+
+The coordinator verifies the referenced artifacts, reviewer independence and the scoring decisions. The validator checks the record and its prerequisites. Once the coordinator integrates accepted entries, regenerate the backlog and run `vp run verify`.
+
 ### December 26, 2026 pilot
 
 The selection lead reviewed two scouting assignments and chose [Emotion](../../catalog/technologies/e/emotion/notes.md) and [Font Awesome](../../catalog/technologies/f/font-awesome/notes.md). The adoption leads were [Material UI’s default styling engine](https://mui.com/material-ui/integrations/styled-components/) and weekly npm downloads for [Emotion React](https://api.npmjs.org/downloads/point/2026-12-18:2026-12-24/%40emotion%2Freact), [Font Awesome Free](https://api.npmjs.org/downloads/point/2026-12-18:2026-12-24/%40fortawesome%2Ffontawesome-free) and [the older package](https://api.npmjs.org/downloads/point/2026-12-18:2026-12-24/font-awesome). CI and transitive installs contribute to those counts. Both candidates had pinned local dependencies, which favored ease of reproduction. Their prevalence across distinct sites remains unknown.

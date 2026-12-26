@@ -7,6 +7,7 @@ import test from "node:test";
 import { brandSvg } from "../tools/catalog/brand-svg.mts";
 import { checkBundledModules } from "../tools/notices.mts";
 import { productVersion } from "../tools/version.mts";
+import { technologies } from "../packages/technologies/dist/production.mjs";
 import { ZipEntry } from "node:zlib";
 
 const version = productVersion(".");
@@ -79,6 +80,30 @@ test("brand imports compact geometry while preserving attribution and titles", (
 	assert.ok(icon.length < simple.length);
 	assert.ok(icon.includes("<title>Example</title>"));
 	assert.throws(() => brandSvg(simple.replace(path, "<script/>" + path)));
+});
+
+test("every product icon has a packaged credit, including shared artwork", () => {
+	const credits = readFileSync("dist/extension/ICON-CREDITS.txt", "utf8");
+	const credited = new Set(
+		Array.from(credits.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm), (m) => m[1]),
+	);
+	for (const [, id] of credits.matchAll(/^.+ \(([a-z0-9-]+)\.(?:svg|png)\)$/gm)) credited.add(id);
+	// Redux Toolkit explicitly shares the credited Redux mark.
+	if (credits.includes("Redux and Redux Toolkit (redux.svg)")) {
+		assert.deepEqual(
+			readFileSync("catalog/technologies/r/redux/icon.svg"),
+			readFileSync("catalog/technologies/r/redux-toolkit/icon.svg"),
+		);
+		credited.add("redux-toolkit");
+	}
+	assert.deepEqual(
+		credited,
+		new Set(
+			Object.values(technologies)
+				.filter((t) => t.icon)
+				.map((t) => t.id),
+		),
+	);
 });
 
 test("bundled brand artwork has local credits and no active or remote content", () => {

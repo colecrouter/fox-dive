@@ -33,11 +33,11 @@ The [contribution trial](research/contribution-trial.md) records the independent
 
 ## Focused evaluation
 
-From the root use `vp install --frozen-lockfile` and `vp run build`. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/evaluation/index.mts ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
+From the root use `vp install --frozen-lockfile` and `vp run build`. For bundle cases install the [trainer prerequisites](fingerprints.md#retrain-the-full-index). Run `vp run catalog evaluate bootstrap` or replace bootstrap with a technology ID. Use `trial` for all twelve. Invoke `vp exec node tools/catalog/cli.mts evaluate ID --json` for machine-readable output without task banners. Page rules compile from current source. Rebuild after changing WASM or reference assets.
 
-Run `vp run evaluate --help` for the supported flags. Invalid invocations fail before collecting evidence. Unknown flags are rejected. Use `--watch` and `--values` only with `--runtime-diff`. A regression against `--compare` still writes the report and exits with status 1. With the direct Node command, diagnostics go to stderr and stdout remains available for the JSON report.
+Run `vp run catalog evaluate --help` for the supported flags. Invalid invocations fail before collecting evidence. Unknown flags are rejected. Use `--watch` and `--values` only with `--runtime-diff`. A regression against `--compare` still writes the report and exits with status 1. With the direct Node command, diagnostics go to stderr and stdout remains available for the JSON report.
 
-For trusted development cases with the [browser prerequisites](#comparing-development-cases) installed, try parallel rendering with `vp run evaluate bootstrap --render --jobs 2`. Rendering defaults to one page. The optional `--jobs` flag accepts 1–4 with `--render` or `--runtime-diff`. A single Chromium process uses an isolated page per recipe and reports rows in recipe order. Parallelism affects timing, so use the default for comparable timings. The first recipe failure stops the batch and releases its pages and browser.
+For trusted development cases with the [browser prerequisites](#comparing-development-cases) installed, try parallel rendering with `vp run catalog evaluate bootstrap --render --jobs 2`. Rendering defaults to one page. The optional `--jobs` flag accepts 1–4 with `--render` or `--runtime-diff`. A single Chromium process uses an isolated page per recipe and reports rows in recipe order. Parallelism affects timing, so use the default for comparable timings. The first recipe failure stops the batch and releases its pages and browser.
 
 The [catalogue fixture loader](../tools/catalog/fixtures.mts) splits examples by input type. `vp run test` scores boolean signals directly. `vp run test:fixtures` sends the HTML examples to one Chromium page, parses a fresh inert document for each and runs the extension collector with empty timing data. It blocks external requests and leaves fixture scripts inert. Both suites check the target technology independently of secondary matches.
 
@@ -55,6 +55,17 @@ The markup collector runs in jsdom without executing scripts. Bundle cases use i
 
 A bundle row replaces html and requests with `"bundle": {"entry": "zustand/middleware", "exports": ["persist", "createJSONStorage"]}`. Its technology metadata supplies the expected npm package. Negative rows select an actual alternative dependency. The runner rejects a recipe when emitted package membership disagrees with its label. See the [Zustand examples](../catalog/technologies/z/zustand/evaluation.json). The CLI evaluates available inputs and reports missing cases explicitly. The release gate remains a separate decision.
 
+### Explaining a bundle result
+
+Use `vp exec node tools/catalog/cli.mts evaluate ID --json` for clean stdout. The older `vp run evaluate ID` and direct evaluation entry point remain available. Task runner banners can interfere with shell pipelines.
+
+- Each bundle row includes `targetName` and `qualifications`. Find the record with that exact name. An absent record means no direct votes or structural signature for that name. Check runtime and family records separately. A zero cannot distinguish code removal from a missing reference.
+- `base` counts distinct source groups and `expanded` counts distinct hashes. The two thresholds are alternatives. Solid signals use only the base threshold. `votes` ties each contribution to a zero-based script index. Repeated groups across files count once. Compare group numbers only within a record and the same asset digest.
+- `qualified` covers exact votes only. A structural signature can independently produce a finding. `decisions` separates confidence, attribution scope and review status. Additional names in `other` need review and may be legitimate dependencies.
+
+Diagnostic detail stays out of snapshot scoring and ordinary extension scans. See the [single-export replay](research/scoring-audit.md#single-export-replay) for the threshold experiment.
+
+
 ## Comparing development cases
 
 Choose a new path once per trial. This example measures what the browser cases add to an existing set. To include existing browser cases in the fixed set, also use `--render` on the first command.
@@ -63,8 +74,8 @@ Choose a new path once per trial. This example measures what the browser cases a
 vp run optional install rendered
 vp exec playwright install chromium
 mkdir -p dist/research
-vp run evaluate bootstrap --freeze dist/research/before.json
-vp run evaluate bootstrap --render --compare dist/research/before.json
+vp run catalog evaluate bootstrap --freeze dist/research/before.json
+vp run catalog evaluate bootstrap --render --compare dist/research/before.json
 ```
 
 The first command that scores cases creates an exclusive snapshot of input digests, labels, outcomes and build identifiers. Keep this file across iterations. Comparison rejects edited snapshots, a different ID selection, missing or changed inputs and changed labels. It matches by content even after renaming a pattern. Browser identity includes built assets, package version, readiness and interaction settings. Keep the browser version stable as well. Checksums catch accidental drift. Independent review still owns labels, semantic duplication and the decision to replace a snapshot.
@@ -88,7 +99,7 @@ The entry can import pilot dependencies and mount into `root`. The named package
 After the [local application setup](#comparing-development-cases), run from the repository root.
 
 ```sh
-vp run evaluate sentry-browser --runtime-diff
+vp run catalog evaluate sentry-browser --runtime-diff
 vp exec node tools/evaluation/index.mts sentry-browser --runtime-diff --watch __SENTRY__ --json
 ```
 

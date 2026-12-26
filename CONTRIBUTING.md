@@ -16,11 +16,24 @@ Changes to fingerprint normalization need a comparison between the trainer and t
 
 Use the [catalog reference](catalog/README.md) for file formats. Replace `ID` with the technology ID in the commands below.
 
+For an existing entry, the usual loop is to freeze, edit, compare, and check the fixtures. Choose a fresh snapshot path. Include `--render` in both evaluations for trusted browser cases.
+
+```sh
+vp run catalog evaluate ID --freeze /tmp/ID-before.json
+# Edit the entry and add a regression case.
+vp run catalog evaluate ID --compare /tmp/ID-before.json
+vp run catalog inspect ID
+vp run verify
+```
+
+Use `vp run catalog --help` for page contributions and `vp run fingerprints --help` for reference work. The [first detector walkthrough](#try-a-page-detector) uses an isolated directory. The [batch guide](docs/research/contribution-trial.md#batch-handoffs) covers delegated work separately.
+
 ### 1. Define the claim and check the source
 
 - [ ] Read the [research profile](docs/research/profiles.md). Record sources, observed versions, distribution variants, lookalikes and limits in the entry’s `notes.md`. Explain why you rejected tempting weak signals.
 - [ ] Choose [layers and functions](catalog/README.md#layers-functions-and-evidence) that help someone find the technology. Check whether a component can identify the [parent product](catalog/README.md#product-names-and-component-evidence). Keep independently useful matches visible.
 - [ ] Identify what you wrote, what you observed and what you copied or generated from third-party material. Apply the [licensing policy](#catalog-licensing-and-attribution) to each part of the contribution.
+- [ ] Check the official product URL and [artwork](catalog/README.md#popup-icons). Record the source, terms, changes and packaged credit for included artwork. If using a fallback, note why (no suitable mark, uncertain identity or terms, or pending review). Product icons are optional.
 
 #### Catalog licensing and attribution
 
@@ -45,9 +58,9 @@ Keep required notices with material retained in the repository. Review each rele
 
 ### 2. Establish a baseline
 
-- [ ] For an existing entry, run `vp run evaluate ID --freeze /tmp/ID-before.json` before editing. Use a fresh path outside the entry. Record the starting revision, time and counts. Include `--render` throughout for existing trusted browser cases. If there are no evaluation cases, record that gap.
+- [ ] For an existing entry, run `vp run catalog evaluate ID --freeze /tmp/ID-before.json` before editing. Use a fresh path outside the entry. Record the starting revision, time and counts. Include `--render` throughout for existing trusted browser cases. If there are no evaluation cases, record that gap.
 - [ ] For a new entry, choose an existing evidence source. Start a [page detector](#try-a-page-detector) or [prepare a reference package](docs/fingerprints.md#starting-a-reference-entry). Record the first evaluation before tuning the rule.
-- [ ] For parallel work, use a draft directory named after the ID and run `vp run evaluate ID --draft path/to/ID`. Drafts replace page rules in memory. Rust modules and reference fingerprints require a build.
+- [ ] For parallel work, use a draft directory named after the ID and run `vp run catalog evaluate ID --draft path/to/ID`. Drafts replace page rules in memory. Rust modules and reference fingerprints require a build.
 
 #### Reproduce a correction report
 
@@ -64,16 +77,16 @@ Run this example from the repository root in a POSIX shell. It creates a fiction
 ```sh
 work=$(mktemp -d)
 draft="$work/example-widget"
-vp run detector:new example-widget "Example Widget" cdn.example.org --prefix /widget/ --draft "$draft"
-vp run evaluate example-widget --draft "$draft" --freeze "$work/before.json"
-vp run catalog "$draft"
+vp run catalog new example-widget "Example Widget" cdn.example.org --prefix /widget/ --draft "$draft"
+vp run catalog evaluate example-widget --draft "$draft" --freeze "$work/before.json"
+vp run catalog inspect "$draft"
 ```
 
-Expect three positive matches and no matches on four controls. `catalog` runs the HTML fixtures. `evaluate` also tests a removed script and an image request using simulated Resource Timing. To see why a shared CDN needs a constrained path, delete the `prefix` property in the draft's `resources.json` and rerun the comparison. The control with the path in its query should now trigger.
+Expect three positive matches and no matches on four controls. `catalog inspect` runs the HTML fixtures. `catalog evaluate` also tests a removed script and an image request using simulated Resource Timing. To see why a shared CDN needs a constrained path, delete the `prefix` property in the draft's `resources.json` and rerun the comparison. The control with the path in its query should now trigger.
 
 ```sh
-vp run evaluate example-widget --draft "$draft" --compare "$work/before.json"
-vp exec node tools/evaluation/index.mts example-widget --draft "$draft" --json
+vp run catalog evaluate example-widget --draft "$draft" --compare "$work/before.json"
+vp exec node tools/catalog/cli.mts evaluate example-widget --draft "$draft" --json
 ```
 
 The comparison should exit with `Regression against saved snapshot`. Restore `"prefix": "/widget/",` before the reason in the resource rule and repeat the comparison. Expect `retained 7`. The JSON report includes the evidence behind each match.
@@ -119,9 +132,9 @@ Prefer the strongest available source for the profile. Generic utilities, copied
 
 ### 5. Compare and submit
 
-- [ ] Run `vp run catalog ID` or `vp run catalog /tmp/ID` for a draft. Append an HTML path in a separate run to explain page findings. HTML inspection skips the fixture suite and cannot observe live globals, request history or executed scripts.
-- [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/evaluation/index.mts ID --json` for individual reasons.
-- [ ] Run `vp run validate` for the installed catalog. Use `vp run test:fixtures` for HTML cases in Chromium and `vp run test` for boolean cases and Node tests. The full `vp run verify` includes both suites and production integration. In parallel trials the coordinator runs full checks after merging. Report results, unsupported cases and remaining risks. Keep holdout inputs, labels and scoring thresholds separate from authoring.
+- [ ] Run `vp run catalog inspect ID` or `vp run catalog inspect /tmp/ID` for a draft. Append an HTML path in a separate run to explain page findings. HTML inspection skips the fixture suite and cannot observe live globals, request history or executed scripts.
+- [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/catalog/cli.mts evaluate ID --json` for individual reasons.
+- [ ] Run `vp run verify` once on the integrated repository. This checks formatting, types, catalogue compilation, reference integrity, builds, tests, fixtures and extension smoke tests. For parallel work the coordinator runs it after integration. Report uncovered cases and remaining risks. Keep holdout inputs, labels and thresholds separate from authoring.
 
 ## Who verifies what?
 

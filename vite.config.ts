@@ -64,11 +64,11 @@ export default defineConfig({
 			],
 
 			optional: "node tools/optional.mts",
-			catalog: { dependsOn: ["catalog:build"], command: "node tools/catalog/inspect.mts" },
-			"detector:new": "node tools/catalog/new.mts",
-			fingerprints: "node tools/fingerprints/index.mts",
-			"fingerprint:new": "node tools/fingerprints/new.mts",
-			evaluate: { dependsOn: ["catalog:build"], command: "node tools/evaluation/index.mts" },
+			catalog: "node tools/catalog/cli.mts",
+			"detector:new": "node tools/catalog/cli.mts new",
+			fingerprints: "node tools/fingerprints/cli.mts",
+			"fingerprint:new": "node tools/fingerprints/cli.mts new",
+			evaluate: "node tools/catalog/cli.mts evaluate",
 			backlog: "node tools/catalog/backlog.mts",
 
 			store: "node tools/store.mts",

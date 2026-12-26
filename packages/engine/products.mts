@@ -1,3 +1,4 @@
+import { confidence } from "./decision.mts";
 import type { Finding } from "./types.mts";
 import type { Technology } from "../technologies/types.mts";
 import { technologies } from "@fox-dive/technologies";
@@ -14,15 +15,7 @@ const runtimes = new Map<string, Technology & { name: string }>();
 for (const meta of roots.values())
 	for (const runtime of Object.keys(meta.productRuntimes ?? {})) runtimes.set(runtime, meta);
 
-const levels = [
-	"Confirmed match",
-	"Probable",
-	"Possible",
-	"Observed",
-	"Review",
-	"Family only",
-	"Runtime only",
-];
+const levels = [...confidence, "Observed", "Review", "Family only", "Runtime only"];
 export function products(findings: Finding[]) {
 	const groups = new Map<
 		string,

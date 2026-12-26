@@ -1,3 +1,6 @@
+import type { Qualification } from "./decision.mts";
+export { decision } from "./decision.mts";
+export type { Qualification } from "./decision.mts";
 import type { Evidence, Finding } from "./types.mts";
 import { technologies, version } from "@fox-dive/technologies";
 import { mergePage } from "./rules.mts";
@@ -10,6 +13,7 @@ export function inspect(
 	scan: Awaited<ReturnType<typeof import("../parser/index.mts").engine>> | undefined | null,
 	scripts: { code?: string; error?: string }[],
 	page: Record<string, unknown> = {},
+	qualifications?: Qualification[],
 ) {
 	const records = new Map<
 		string,
@@ -19,6 +23,7 @@ export function inspect(
 			expanded: Set<string>;
 			files: Set<number>;
 			shape: boolean;
+			votes?: Qualification["votes"];
 		}
 	>();
 
@@ -32,6 +37,7 @@ export function inspect(
 				expanded: new Set(),
 				files: new Set(),
 				shape: false,
+				votes: qualifications ? [] : undefined,
 			});
 		return records.get(name)!;
 	}
@@ -56,6 +62,11 @@ export function inspect(
 		// still vote by hash, and the same hash may belong to both sets.
 		for (const [name, hash, mask, vote] of votes) {
 			const r = record(packageName(name) ?? name);
+			r.votes?.push({
+				file: i,
+				base: mask & 1 ? (vote ?? hash) : undefined,
+				expanded: mask & 2 ? hash : undefined,
+			});
 			if (mask & 1) r.base.add(vote ?? hash);
 			if (mask & 2) r.expanded.add(hash);
 			r.files.add(i);
@@ -81,7 +92,18 @@ export function inspect(
 	const findings: (Evidence & Partial<Finding>)[] = [];
 	for (const r of records.values()) {
 		const runtime = r.name === "@solidjs/signals";
-		const exact = runtime ? r.base.size >= 8 : r.base.size >= 2 || r.expanded.size >= 8;
+		const required = runtime ? 8 : 2;
+		const expandedRequired = 8;
+		const exact = r.base.size >= required || (!runtime && r.expanded.size >= expandedRequired);
+		if (r.votes)
+			qualifications?.push({
+				name: r.name,
+				base: { required, matched: r.base.size },
+				expanded: runtime ? null : { required: expandedRequired, matched: r.expanded.size },
+				votes: r.votes,
+				qualified: exact,
+				structural: r.shape,
+			});
 		if (!exact && !r.shape) continue;
 
 		const why = [];
@@ -94,11 +116,16 @@ export function inspect(
 					" distinct " +
 					(runtime ? "runtime" : "base") +
 					" fingerprints (threshold " +
-					(runtime ? 8 : 2) +
+					required +
 					").",
 			);
 		if (r.expanded.size)
-			why.push(r.expanded.size + " expanded fingerprints (threshold 8, may overlap base).");
+			why.push(
+				r.expanded.size +
+					" expanded fingerprints (threshold " +
+					expandedRequired +
+					", may overlap base).",
+			);
 		if (r.shape)
 			why.push(technologies[r.name]?.structuralReason ?? "Structural JavaScript signature.");
 

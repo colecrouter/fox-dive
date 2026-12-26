@@ -28,6 +28,10 @@ type Legacy = { id: string; source: string | string[]; positive: string[]; negat
 type Options = { id: string; split: string; draft?: string };
 
 export type Row = {
+	qualifications?: import("@fox-dive/engine").Qualification[];
+	targetName?: string;
+	decisions?: ReturnType<typeof import("@fox-dive/engine").decision>[];
+	other?: string[];
 	id: string;
 	pattern: string;
 	expected: boolean;
@@ -351,8 +355,23 @@ export const printSummary = Effect.fn("evaluate.summary")(function* (
 		for (const c of changes.filter((c) => ["recovered", "regression"].includes(c.outcome)))
 			yield* Console.log(c.outcome, c.id, c.pattern);
 	}
-	for (const r of rows.filter((x) => x.issue))
-		yield* Console.log(r.id, r.pattern, r.environment, r.issue, r.signals);
+	for (const r of rows.filter((x) => x.issue)) {
+		const q = r.qualifications?.find((item) => item.name === r.targetName);
+		const detail = q
+			? [
+					q.base.matched + "/" + q.base.required + " base groups",
+					...(q.expanded?.matched
+						? [q.expanded.matched + "/" + q.expanded.required + " expanded"]
+						: []),
+					...(q.structural ? ["structural"] : []),
+				]
+			: r.qualifications
+				? ["no direct target votes"]
+				: r.signals;
+		yield* Console.log(r.id, r.pattern, r.environment, r.issue, detail);
+	}
+	const others = new Set(rows.flatMap((row) => row.other ?? []));
+	if (others.size) yield* Console.log("Also detected (unscored):", [...others].sort().join(", "));
 	yield* Console.log(
 		"Secondary findings and individual reasons available with --json. No release decision.",
 	);

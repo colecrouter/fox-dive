@@ -77,3 +77,18 @@ node tools/fingerprints/index.mts scoring > dist/scoring.json
 The default run includes the census, primary builds, export checks and versioned development, baseline and holdout bundle recipes. For local research, pass a manifest path after `scoring`. Its optional `current` field points to a directory containing the locked current package installation. Its optional `remove` array lists full 24-character keys. Each optional `samples` entry supplies `split`, `record` (the packed name), `pattern`, boolean `expected`, `file` and `sha256`. Paths resolve from the workspace root. These external research scripts and the removal manifest are outside Git. They are necessary for the last four rows of the split table and the removal comparison.
 
 The command checks the production bytes against the current selection, verifies sample digests and parses scripts without running them. The JSON contains per-record coverage, individual judgments, and split summaries. Each summary counts activations for the given label. The four `afterRemoval` entries use thresholds two through five in order. An empty removal list reproduces the original threshold sweep.
+
+## Single-export replay
+
+Using the development assets at `45816bc`, replay the 71 catalogue evaluation bundle recipes with the [existing bundler](../../tools/evaluation/bundles.mts). For each recipe also bundle each export in isolation, deduplicating the isolated runs by target package, entry point and export. The bundler verifies retained input bytes for both target and control labels. Count distinct target base groups before qualification. Compare serialized findings and product summaries on the same script bytes before and after enabling diagnostics.
+
+| Sample | Zero groups | One group | At least two groups |
+| --- | ---: | ---: | ---: |
+| Original positive recipes | 2 | 0 | 38 |
+| Original controls | 31 | 0 | 0 |
+| Isolated positive exports | 4 | 2 | 51 |
+| Isolated controls | 48 | 0 | 0 |
+
+All 176 serialized finding and product results were byte-identical across the refactor. The isolated runs overlap the original recipes and are development evidence. Their controls were chosen for the original detectors. They cannot establish the safety of accepting a single vote across the index.
+
+Reducing the base threshold to one in this sample would add two isolated gl-matrix exports, `mat3.normalFromMat4` and `mat3.invert`, with no gains on the full recipes. Neither disputed shared-helper case retained a vote. Keep the existing policy pending independent lookalike testing. Group numbers depend on the index build.

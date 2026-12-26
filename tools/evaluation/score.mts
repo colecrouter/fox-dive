@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
 import { mergePage } from "@fox-dive/engine/rules";
-import { inspect } from "@fox-dive/engine";
+import { inspect, decision, type Qualification } from "@fox-dive/engine";
 
 export const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
 
@@ -71,10 +71,11 @@ export function score(
 		coverage = {},
 		ms;
 
+	const qualifications: Qualification[] = [];
 	if (js !== undefined) {
 		const files: { code: string; error?: string }[] = [{ code: js }];
 		const start = performance.now();
-		hits = inspect(scan, files);
+		hits = inspect(scan, files, {}, qualifications);
 		ms = performance.now() - start;
 		assert(!files[0].error, files[0].error);
 	} else {
@@ -125,6 +126,7 @@ export function score(
 			expected,
 			source,
 			signature: signature(input),
+			...(js !== undefined ? { qualifications, targetName: name } : {}),
 			environment:
 				js !== undefined
 					? "bundle"
@@ -186,6 +188,7 @@ export function finding<T extends { expected: boolean }>(
 		issue,
 		signals: Object.keys(signals).filter((k) => signals[k]),
 		why: target?.why ?? [],
+		decisions: hits.map(decision),
 		other: hits.filter((h) => h !== target).map((h) => h.name),
 		ms,
 	};

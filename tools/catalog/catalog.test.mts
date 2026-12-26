@@ -117,7 +117,7 @@ test("scaffold installed and isolated page rules, including passive requests", (
 	const draft = join(cwd, "my drafts", "sample");
 	assert.throws(() => run("--draft", join(cwd, "wrong")), /must end in sample/);
 	assert.throws(() => run("--prefix", "/sdk/?bad"), /literal pathname/);
-	assert.throws(() => run("--typo"), /Unknown option/);
+	assert.throws(() => run("--typo"), /Unknown option|Unrecognized flag/);
 	run("--draft", draft, "--prefix", "/widget/");
 	assert(!existsSync(installed));
 	assert.throws(() => run("--draft", draft), /EEXIST/);
