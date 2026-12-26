@@ -146,3 +146,126 @@ test("bundle diagnostics distinguish an abstention from no votes without promoti
 		},
 	]);
 });
+
+import { analyzeScript, outcome } from "../tools/evaluation/score.mts";
+import { renderedEvidence } from "../tools/evaluation/observe.mts";
+
+test("one rendered case can recover from JavaScript without leaking evidence into page views", () => {
+	const initial = score(row, config);
+	let scans = 0;
+	const script = analyzeScript("example()", (_, vote) => {
+		scans++;
+		for (const name of ["Example", "Companion"]) {
+			vote!(name, "first", 1);
+			vote!(name, "second", 1);
+		}
+		return emptyScan;
+	});
+	const channels = { document: { appRoot: true }, timing: {}, serverTiming: {}, runtime: {} };
+	const { views, hits, without } = renderedEvidence(
+		"Example",
+		config.rules,
+		initial,
+		channels,
+		script,
+	);
+	assert.equal(scans, 1);
+	assert.equal(views.page.matched, false);
+	assert.equal(views.javascript?.matched, true);
+	assert.deepEqual(
+		views.javascript?.observations.map((o) => o.type),
+		["fingerprint"],
+	);
+	const combined = outcome("Example", hits);
+	assert.deepEqual(
+		combined.observations.map((o) => o.type),
+		["fingerprint", "page"],
+	);
+	assert(combined.decisions.some((d) => d.name === "Companion"));
+	assert.equal(without[0].matched, true);
+	const evaluated = { ...initial, ...combined, views, environment: "chromium" };
+	const entry = {
+		id: "example",
+		name: "Example",
+		layers: ["client"],
+		functions: ["ui"],
+		checks: [],
+	};
+	assert.equal(matrix(entry, [evaluated]).javascript.positive, 1);
+	const pageOnly = { ...evaluated, views: { ...views, javascript: views.page } };
+	assert.equal(matrix(entry, [pageOnly]).javascript.positive, 0);
+	assert.equal(
+		matrix(entry, [pageOnly], { javascript: { status: "untested" } }).javascript.status,
+		"scanned",
+	);
+	assert.equal(
+		matrix(entry, [{ ...evaluated, views: { ...views, javascript: null } }]).javascript.status,
+		"untested",
+	);
+	assert.equal(summary([evaluated]).positives, 1);
+});
+
+test("shared keys count once, initial markup stays diagnostic and a missing bundle stays distinct", () => {
+	const initial = score({ ...row, requests }, config);
+	const shared = { requestExample: true };
+	const channels = { document: shared, timing: shared, runtime: {}, serverTiming: {} };
+	const { views, without, hits } = renderedEvidence(
+		"Example",
+		config.rules,
+		initial,
+		channels,
+		null,
+	);
+	assert(views.document.matched && views.timing.matched);
+	assert.equal(views.javascript, null);
+	assert.equal(hits[0].observations.length, 1);
+	assert.deepEqual(without, [{ key: "requestExample", matched: false, decision: null }]);
+	const partial = analyzeScript("example()", (_, vote) => {
+		vote!("Example", "first", 1);
+		return emptyScan;
+	});
+	const missing = renderedEvidence(
+		"Example",
+		config.rules,
+		initial,
+		{ ...channels, document: {}, timing: {} },
+		partial,
+	);
+	assert(missing.views.initial.matched);
+	assert.equal(missing.views.javascript?.matched, false);
+	assert.deepEqual(missing.hits, []);
+});
+
+test("combined replay resolves page prerequisites against script findings and measures redundant keys", () => {
+	const initial = score(row, config);
+	const script = analyzeScript("dependency()", (_, vote) => {
+		vote!("Dependency", "first", 1);
+		vote!("Dependency", "second", 1);
+		return emptyScan;
+	});
+	const rules = [
+		{
+			name: "Example",
+			requires: ["Dependency"],
+			signals: { marker: "identifying", binding: "distinctive" },
+			reasons: { marker: "markup", binding: "API" },
+		},
+	];
+	const channels = {
+		document: { marker: true },
+		timing: {},
+		serverTiming: {},
+		runtime: { binding: true },
+	};
+	const { views, hits, without } = renderedEvidence("Example", rules, initial, channels, script);
+	assert.equal(views.page.matched, false);
+	assert.equal(views.javascript?.matched, false);
+	assert.equal(outcome("Example", hits).decision?.confidence, "confirmed");
+	assert.deepEqual(
+		without.map((o) => [o.key, o.matched, o.decision?.confidence]),
+		[
+			["marker", true, "probable"],
+			["binding", true, "confirmed"],
+		],
+	);
+});

@@ -32,7 +32,8 @@ export function matrix(
 	for (const channel of channels) {
 		const keys = entry.checks.filter((c) => channelsFor(c).includes(channel)).map((c) => c.key);
 		const activated = rows.filter((r) => {
-			if (channel === "javascript") return r.environment === "bundle" && r.matched;
+			if (channel === "javascript")
+				return r.environment === "bundle" ? r.matched : r.views?.javascript?.matched;
 			const observed =
 				{
 					responseHeaders: r.responseHeaderSignals,
@@ -47,8 +48,11 @@ export function matrix(
 		});
 		const positive = activated.filter((r) => r.expected).length;
 		const note = notes[channel];
+		const scanned =
+			channel === "javascript" &&
+			rows.some((r) => r.environment === "bundle" || r.views?.javascript);
 		data[channel] = {
-			status: positive ? "observed" : (note?.status ?? "untested"),
+			status: positive ? "observed" : scanned ? "scanned" : (note?.status ?? "untested"),
 			reason: note?.reason,
 			positive,
 			controls: activated.length - positive,

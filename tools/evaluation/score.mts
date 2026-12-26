@@ -32,6 +32,40 @@ export function signature({
 	]);
 }
 
+type Scanner = Awaited<ReturnType<typeof import("@fox-dive/parser").engine>>;
+type Rules = Parameters<typeof mergePage>[2];
+
+export function analyzeScript(js: string, scan?: Scanner) {
+	const files: { code: string; error?: string }[] = [{ code: js }];
+	const qualifications: Qualification[] = [];
+	const hits = inspect(scan, files, {}, qualifications);
+	assert(!files[0].error, files[0].error);
+	return { hits, qualifications };
+}
+
+// mergePage mutates existing observations. Replays must start with pristine
+// script evidence, including secondary findings that affect prerequisites.
+export function replay(signals: Record<string, unknown>, rules: Rules, scripts: Hit[] = []) {
+	const hits = structuredClone(scripts);
+	mergePage(hits, signals, rules);
+	return hits;
+}
+
+export function omissions(
+	name: string,
+	signals: Record<string, unknown>,
+	rules: Rules,
+	scripts: Hit[] = [],
+) {
+	return Object.keys(signals)
+		.filter((key) => signals[key] === true)
+		.map((key) => {
+			const hits = replay({ ...signals, [key]: false }, rules, scripts);
+			const decision = hits.find((h) => h.name === name)?.decision ?? null;
+			return { key, decision, matched: strong(decision ?? undefined) };
+		});
+}
+
 /**
  * Replay one labeled input. A bundle goes through the parser and engine.
  * HTML uses an inert document with only the observations supplied by the case.
@@ -40,7 +74,7 @@ export function signature({
 export function score(
 	input: Input,
 	compiled: ReturnType<typeof import("../catalog/compile.mts").compile>,
-	scan?: Awaited<ReturnType<typeof import("@fox-dive/parser").engine>>,
+	scan?: Scanner,
 ) {
 	const { id, pattern, expected, source, html, js, serverTiming, requests = [] } = input;
 	assert(
@@ -72,13 +106,11 @@ export function score(
 		coverage = {},
 		ms;
 
-	const qualifications: Qualification[] = [];
+	let qualifications: Qualification[] | undefined;
 	if (js !== undefined) {
-		const files: { code: string; error?: string }[] = [{ code: js }];
 		const start = performance.now();
-		hits = inspect(scan, files, {}, qualifications);
+		({ hits, qualifications } = analyzeScript(js, scan));
 		ms = performance.now() - start;
-		assert(!files[0].error, files[0].error);
 	} else {
 		// The markup cohort never executes or downloads scripts. Timing entries are supplied data.
 		const { window } = new JSDOM(html, {
@@ -127,7 +159,9 @@ export function score(
 			expected,
 			source,
 			signature: signature(input),
-			...(js !== undefined ? { qualifications, targetName: name } : {}),
+			qualifications,
+			targetName: js !== undefined ? name : undefined,
+			without: js === undefined ? omissions(name, signals, rules) : undefined,
 			environment:
 				js !== undefined
 					? "bundle"
@@ -155,6 +189,16 @@ export function score(
 	);
 }
 
+export function outcome(name: string, hits: Hit[]) {
+	const target = hits.find((h) => h.name === name);
+	return {
+		decision: target?.decision ?? null,
+		observations: target?.observations ?? [],
+		matched: strong(target?.decision),
+		decisions: hits.map((h) => ({ name: h.name, ...h.decision })),
+	};
+}
+
 /**
  * Compare the target alone against its label. Other technologies may genuinely
  * coexist on a page. Keep those findings for review without scoring them as
@@ -169,14 +213,14 @@ export function finding<T extends { expected: boolean }>(
 	ms: number | null,
 ) {
 	const { expected } = input;
-	const target = hits.find((h) => h.name === name);
-	const matched = strong(target?.decision);
+	const result = outcome(name, hits);
+	const { matched, decision } = result;
 	const issue =
 		expected === matched
 			? null
 			: matched
 				? "collision"
-				: target
+				: decision
 					? "weak evidence"
 					: coverage.css?.unreadable || coverage.css?.truncated
 						? "partial collection"
@@ -184,13 +228,10 @@ export function finding<T extends { expected: boolean }>(
 	return {
 		...input,
 		coverage,
-		decision: target?.decision ?? null,
-		observations: target?.observations ?? [],
-		matched,
+		...result,
 		issue,
 		signals: Object.keys(signals).filter((k) => signals[k]),
-		decisions: hits.map((h) => ({ name: h.name, ...h.decision })),
-		other: hits.filter((h) => h !== target).map((h) => h.name),
+		other: hits.filter((h) => h.name !== name).map((h) => h.name),
 		ms,
 	};
 }

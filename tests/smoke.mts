@@ -37,6 +37,8 @@ try {
 	);
 	assert(row.matched);
 	assert(row.documentSignals.length);
+	assert(!row.views.initial.matched && row.views.document.matched);
+	assert.equal(row.views.javascript, null);
 } finally {
 	rmSync(draft, { recursive: true, force: true });
 }

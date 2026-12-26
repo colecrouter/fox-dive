@@ -7,7 +7,7 @@ import { catalogReader, readJson } from "../catalog/reader.mts";
 import { EvaluationError, failure } from "./browser.mts";
 import { freeze, compare, matrix } from "./research.mts";
 import { compile } from "../catalog/compile.mts";
-import { engine } from "@fox-dive/parser";
+import { loadScanner } from "./scanner.mts";
 import { digest, score, signature, summary } from "./score.mts";
 
 export type Input = {
@@ -28,6 +28,8 @@ type Fixtures = { positive: unknown[]; negative: unknown[] };
 type Options = { id: string; split: string; draft?: string };
 
 export type Row = {
+	views?: ReturnType<typeof import("./observe.mts").renderedEvidence>["views"];
+	without?: ReturnType<typeof import("./score.mts").omissions>;
 	qualifications?: import("@fox-dive/engine").Qualification[];
 	targetName?: string;
 	decision: Decision | null;
@@ -142,7 +144,15 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		);
 
 	// Page-only development runs can skip the optional bundler and WASM assets.
-	let scan: Awaited<ReturnType<typeof engine>> | undefined, assets: string | undefined;
+	let scan: Effect.Success<typeof loadScanner>["scan"] | undefined, assets: string | undefined;
+	const scanner = yield* Effect.cached(
+		loadScanner.pipe(
+			Effect.map((loaded) => {
+				assets = loaded.assets;
+				return loaded.scan;
+			}),
+		),
+	);
 	if (split !== "development" || inputs.some((x) => x.bundle || x.js)) {
 		const current = yield* path.fromFileUrl(
 			new URL("../fingerprints/training/current/", import.meta.url),
@@ -162,15 +172,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			catch: failure("Bundling"),
 		});
 
-		const read = (file: string) => path.join("dist", "development", file);
-		const wasm = yield* fs.readFile(read("engine.wasm"));
-		const db = yield* fs.readFile(read("catalog.bin"));
-		const signals = yield* readJson<string[]>(read("signals.json"));
-		assets = digest([wasm.toBase64(), db.toBase64(), signals]);
-		scan = yield* Effect.tryPromise({
-			try: () => engine(wasm, db, signals),
-			catch: failure("Starting parser"),
-		});
+		scan = yield* scanner;
 	}
 
 	// Development examples can overlap. Frozen trials require unique inputs
@@ -195,7 +197,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		catch: failure("Scoring " + id),
 	});
 
-	return { ids, compiled, finish };
+	return { ids, compiled, scanner, finish };
 
 	function finish(
 		rendered: Row[],
@@ -340,7 +342,25 @@ export const printSummary = Effect.fn("evaluate.summary")(function* (
 		for (const c of changes.filter((c) => ["recovered", "regression"].includes(c.outcome)))
 			yield* Console.log(c.outcome, c.id, c.pattern);
 	}
-	for (const r of rows.filter((x) => x.issue)) {
+	for (const r of rows) {
+		if (r.views && (r.expected || r.matched || r.views.page.matched)) {
+			const label = (view: { decision: Decision | null } | null) =>
+				view === null
+					? "no bundle"
+					: (view.decision?.confidence ?? view.decision?.disposition ?? "—");
+			yield* Console.log(
+				r.id,
+				r.pattern,
+				"initial=" + label(r.views.initial),
+				"page=" + label(r.views.page),
+				"JS=" + label(r.views.javascript),
+				"combined=" + label(r),
+				...(r.matched
+					? (r.without?.filter((o) => !o.matched).map((o) => "needs " + o.key) ?? [])
+					: []),
+			);
+		}
+		if (!r.issue) continue;
 		const q = r.qualifications?.find((item) => item.name === r.targetName);
 		const detail = q
 			? [
@@ -353,7 +373,13 @@ export const printSummary = Effect.fn("evaluate.summary")(function* (
 			: r.qualifications
 				? ["no direct target votes"]
 				: r.signals;
-		yield* Console.log(r.id, r.pattern, r.environment, r.issue, detail);
+		yield* Console.log(
+			r.id,
+			r.pattern,
+			r.environment,
+			r.issue,
+			r.qualifications ? [...r.signals, ...detail] : detail,
+		);
 	}
 	const others = new Set(rows.flatMap((row) => row.other ?? []));
 	if (others.size) yield* Console.log("Also detected (unscored):", [...others].sort().join(", "));

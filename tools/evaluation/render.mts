@@ -1,3 +1,4 @@
+import { loadScanner } from "./scanner.mts";
 import { createRequire } from "node:module";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -73,12 +74,14 @@ export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (reci
 	return { assets, css, js: entry ? js : null, source: pkg ? pkg + "@" + version : "control" };
 });
 
+const defaultScanner = loadScanner.pipe(Effect.map((loaded) => loaded.scan));
 export const renderEffect = Effect.fn("evaluate.render")(function* (
 	ids: string[],
 	compiled: ReturnType<typeof compile>,
 	draft?: string,
 	diff?: Diff,
 	jobs = 1,
+	scanner?: typeof defaultScanner,
 ) {
 	const fs = yield* FileSystem.FileSystem;
 	const path = yield* Path.Path;
@@ -91,13 +94,14 @@ export const renderEffect = Effect.fn("evaluate.render")(function* (
 				recipes.push({ ...recipe, id });
 		}
 	}
+	const scan = recipes.some((r) => r.entry) ? yield* scanner ?? defaultScanner : undefined;
 	return yield* renderBatch(
 		recipes,
 		(browser, page, recipe) =>
 			Effect.gen(function* () {
 				const prepared = yield* prepareRecipe(recipe);
 				return yield* Effect.tryPromise(() =>
-					observe(browser, page, recipe, compiled, diff, prepared),
+					observe(browser, page, recipe, compiled, diff, prepared, scan),
 				);
 			}),
 		jobs,

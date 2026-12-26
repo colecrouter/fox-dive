@@ -24,7 +24,7 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 			draft: optional("draft", "Substitute a draft entry directory"),
 			save: optional("freeze", "Create a new snapshot at this path"),
 			prior: optional("compare", "Compare with a saved snapshot"),
-			render: toggle("render", "Run trusted Chromium recipes"),
+			render: toggle("render", "Evaluate trusted Chromium recipes and their application bundles"),
 			runtime: toggle("runtime-diff", "Compare runtime state before and after initialization"),
 			watch: optional("watch", "Comma-separated runtime keys"),
 			values: toggle("values", "Include runtime values in the diff"),
@@ -57,14 +57,14 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 					},
 					catch: failure("Loading evaluator"),
 				});
-				const { ids, compiled, finish } = yield* prepareEvaluation({ id, split, draft });
+				const { ids, compiled, scanner, finish } = yield* prepareEvaluation({ id, split, draft });
 				const rendered = live
 					? yield* Effect.gen(function* () {
 							const { renderEffect } = yield* Effect.tryPromise({
 								try: () => import("./render.mts"),
 								catch: failure("Loading renderer"),
 							});
-							return yield* renderEffect(ids, compiled, draft, diff, jobs ?? 1);
+							return yield* renderEffect(ids, compiled, draft, diff, jobs ?? 1, scanner);
 						})
 					: [];
 				const report = yield* finish(rendered, { live, save, prior });

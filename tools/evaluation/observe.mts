@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 import { snapshot, type State, type Changes } from "./runtime-diff.mts";
 import { discover } from "@fox-dive/browser/discover";
 import { runtime } from "@fox-dive/browser/runtime";
-import { mergePage } from "@fox-dive/engine/rules";
-import { digest, finding } from "./score.mts";
+
+import { digest, finding, analyzeScript, omissions, outcome, replay, score } from "./score.mts";
 const origin = "https://fixture.invalid/";
 /** Render one trusted recipe. Abort every request outside its supplied assets and record live document and timing evidence separately. */
 export async function observe(
@@ -18,6 +18,7 @@ export async function observe(
 	compiled: ReturnType<typeof import("../catalog/compile.mts").compile>,
 	diff: Diff | undefined,
 	prepared: Effect.Success<ReturnType<typeof prepareRecipe>>,
+	scan?: Parameters<typeof analyzeScript>[1],
 ) {
 	const { plan, rules, technologies } = compiled;
 	const { assets, css, js, source } = prepared;
@@ -92,17 +93,23 @@ export async function observe(
 		},
 		{ plan, loaded },
 	);
-	const signals = {
-		...documentSignals,
-		...timingSignals,
-		...serverTimingSignals,
-		...runtimeSignals,
-	};
-	const hits: import("./score.mts").Hit[] = [];
-	mergePage(hits, signals, rules);
 	const name = Object.keys(technologies).find((k) => technologies[k].id === recipe.id);
 	assert(name);
 	const { pattern, expected, id } = recipe;
+	const initial = score({ id, pattern, expected, source, html: assets.get(origin)![1] }, compiled);
+	const script = js ? analyzeScript(assets.get(js)![1], scan) : null;
+	const { hits, views, without, signals } = renderedEvidence(
+		name,
+		rules,
+		initial,
+		{
+			document: documentSignals,
+			timing: timingSignals,
+			serverTiming: serverTimingSignals,
+			runtime: runtimeSignals,
+		},
+		script,
+	);
 	const signature = digest([
 		id,
 		source,
@@ -122,6 +129,9 @@ export async function observe(
 			expected,
 			source,
 			environment: "chromium",
+			views,
+			without,
+			...(script ? { qualifications: script.qualifications, targetName: name } : {}),
 			browser: browser.version(),
 			runtimeDiff,
 			markup: await page.locator("body").evaluate((el) => el.innerHTML.slice(0, 2048)),
@@ -138,4 +148,37 @@ export async function observe(
 		coverage,
 		null,
 	);
+}
+
+// Initial markup is a diagnostic baseline. Only final page signals and
+// the exact application bundle served to this page enter the scored finding.
+export function renderedEvidence(
+	name: string,
+	rules: Parameters<typeof replay>[1],
+	initial: ReturnType<typeof score>,
+	channels: Record<"document" | "timing" | "serverTiming" | "runtime", Record<string, unknown>>,
+	script: ReturnType<typeof analyzeScript> | null,
+) {
+	const signals = {
+		...channels.document,
+		...channels.timing,
+		...channels.serverTiming,
+		...channels.runtime,
+	};
+	const { decision, matched, decisions, observations } = initial;
+	const page = (keys: Record<string, unknown>) => outcome(name, replay(keys, rules));
+	return {
+		signals,
+		hits: replay(signals, rules, script?.hits),
+		without: omissions(name, signals, rules, script?.hits),
+		views: {
+			initial: { decision, matched, decisions, observations },
+			document: page(channels.document),
+			timing: page(channels.timing),
+			serverTiming: page(channels.serverTiming),
+			runtime: page(channels.runtime),
+			page: page(signals),
+			javascript: script ? outcome(name, script.hits) : null,
+		},
+	};
 }
