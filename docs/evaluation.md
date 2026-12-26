@@ -63,7 +63,7 @@ Use `vp exec node tools/catalog/cli.mts evaluate ID --json` for clean stdout. Ta
 - `base` counts distinct source groups and `expanded` counts distinct hashes. The two thresholds are alternatives. Solid signals use only the base threshold. `votes` ties each contribution to a zero-based script index. Repeated groups across files count once. Compare group numbers only within a record and the same asset digest.
 - `qualified` covers exact votes only. A structural signature can independently produce a finding. `decisions` separates confidence, attribution scope and review status. Additional names in `other` need review and may be legitimate dependencies.
 
-Diagnostic detail stays out of snapshot scoring and ordinary extension scans. See the [single-export replay](research/scoring-audit.md#single-export-replay) for the threshold experiment.
+Diagnostic detail stays out of snapshot scoring and ordinary extension scans. See the [single-export replay](research/scoring-audit.md#single-export-replay) and [rendered detection audit](research/detection-effectiveness.md) for threshold experiments.
 
 
 ## Comparing development cases

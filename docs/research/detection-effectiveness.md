@@ -1,0 +1,60 @@
+# Detection effectiveness, 26 December 2026
+
+**Keep the two-group fingerprint threshold.** Reducing it to one would recover no missed rendered target or full catalogue bundle in this replay. It would admit 13 unsupported secondary package attributions on 10 distinct application bundles. The next promising work is component markup for unstyled Element Plus applications.
+
+This is a development audit at `39cac9b`. Labels, thresholds, detector rules and reference assets were held fixed. Repeated variants and examples used to author rules are included. These counts measure this corpus only.
+
+## What the browser added
+
+Across 44 technologies, inert initial markup matched 13 of 96 positives, final page evidence matched 85 and combined evidence matched 86. All 93 assigned controls stayed clear in each view. Of the 189 recipes, only 52 positives and 27 controls supplied an application bundle. Inline setup ran in Chromium but was outside the bundle scan.
+
+- Seven positives matched from JavaScript alone. Six already matched from page evidence (React, Vue 3 and four Sentry variants). Sentry browser breadcrumbs was the only additional match.
+- Eight matches required combining page sources. Three CKEditor and three ProseMirror cases needed both an editor surface and a runtime binding. Shopify combined a section with navigation timing, and Turbo combined a persistent element with a runtime global.
+- In 73 of the 85 page matches, dropping at least one particular active key lost the combined match. In the remaining 12, no single removal lost it. Six had JavaScript backup. The others were three Bootstrap themes, Element Plus CSS, Select2 and Splide. A single omission can still lower confidence. Treat this as a way to design contrasting cases, never as a deletion list.
+
+## Ten unresolved browser cases
+
+| Cases | Observed evidence and recommended disposition |
+| --- | --- |
+| Element Plus ElSwitch and ElRate | Both mounts exposed Vue. ElRate also fired a supporting Element class. The styled variants matched. Test the component structures below. |
+| MapLibre custom marker | The button retained the marker and anchor classes but lacked the default SVG. Compare copied styles and custom Mapbox markers before relaxing the rule. |
+| Bootstrap programmatic button | Only generic button classes and pressed state remained. A native toggle is a lookalike. Keep abstaining without corroboration. |
+| HubSpot and Typeform | The late frame lacked a region. The live embed had an ID without options. Test genuine minimal integrations and copied or inactive placeholders before changing either rule. |
+| MediaWiki | The synthetic ResourceLoader bootstrap had no generator or skin wrapper. Investigate typed runtime properties against the existing inert and commented lookalikes. |
+| PrestaShop, Livewire and Squarespace | A token without URL configuration, a legacy token alone and an empty context without a website ID supplied less evidence than the current checks require. Keep these conservative boundaries. |
+
+Only the first four cases supplied bundles. None of those had a direct target qualification record. Zero votes cannot establish whether a suitable reference exists or distinctive code survived. The six inline or markup cases lack a scanned bundle. Runtime differences start after inline setup, so an empty diff cannot rule out a global created during parsing.
+
+### Element Plus exploratory checks
+
+In isolated local Chromium pages, test each structure once per page, regardless of the number of matching descendants.
+
+- `.el-switch > .el-switch__core > .el-switch__action`
+- `.el-rate[role=slider] > .el-rate__item > .el-rate__icon > svg`
+
+Both matched the default and disabled mounts of Element Plus 2.14.10 (disabled model values true and 3 respectively). Neither matched the corresponding Element UI 2.15.14 component mounted with Vue 2.7.16. Neither fired on 1,106 distinct negative HTML strings parsed inertly across development fixtures, evaluation files and disclosed development examples. Many are unrelated controls. The selectors were chosen after seeing the misses. Check another release, custom icons, SSR, copied markup and independent controls before promotion.
+
+## What a single vote would buy
+
+The 71 complete [bundle recipes](../../tools/evaluation/bundles.mts) matched 38/40 positives and 0/31 controls. Both missed gl-matrix recipes retained zero target groups. The [isolated export replay](scoring-audit.md#single-export-replay) again matched 51/57 positives and 0/48 controls. A single group would add only gl-matrix `mat3.normalFromMat4` and `mat3.invert` in that overlapping sample. Vue 2 had one direct group on its rendered positive but already matched through runtime.
+
+The assigned controls miss the main risk. These currently unqualified records would meet a one-group base threshold on rendered pages.
+
+| Candidate | Application | Recipes | Distinct bundles |
+| --- | --- | ---: | ---: |
+| Effect | Bootstrap | 3 | 2 |
+| redux | Element Plus | 5 | 3 |
+| markdown-it | Ant Design and Font Awesome | 3 | 3 |
+| culori | Emotion and Material UI | 2 | 2 |
+
+For each, the named package was absent from the renderer lockfile and the emitted module paths. The application bytes matched the original recipe signature. This supports rejecting package attribution even if vendored code shares an implementation. Two other single votes were genuine Vue 2 imports via the `vue2` alias. The 13 candidates are potential additional names, not 13 assigned-control failures.
+
+As a separate check, the production index yielded nine single-group retained-package judgments and zero single-group nonmember judgments across 202 cached export controls. Those controls inform reference selection. Their clean result did not generalize to the application bundles.
+
+## Replay
+
+Use the [development setup](../evaluation.md#comparing-development-cases) and trainer dependencies. The development scanner asset digest was `4adb774f3587c17b38962b694065ad7555a48894ba65f2bc04396d19a641f470`.
+
+1. Evaluate each ID with a trusted browser recipe using `vp exec node tools/catalog/cli.mts evaluate ID --runtime-diff --jobs 2 --json`. Filter to Chromium rows. Count each signature once. Compare `views.initial`, `views.page`, `views.javascript`, individual page views and the top-level match. For omissions, test whether any `without` item loses the match.
+2. Inspect all qualifications with one base group, no structural match and no expanded qualification. Separate target from secondary records. Rebuild with the [renderer settings](../../tools/evaluation/render.mts), verify the signature, group identical script bytes and inspect esbuild output inputs with positive bytes, including aliases.
+3. Repeat the linked single-export procedure separately. For the cached comparison use the [scoring audit](../../tools/fingerprints/scoring.mts) export logic, counting distinct packed base votes per non-namespaced record and comparing with each control’s retained package list. Production catalogue SHA-256 was `db0f0c6ed4afb00159683ef2db0101bcf0d9dac33b4db053926e021272eaf80d`.
