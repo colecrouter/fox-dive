@@ -43,28 +43,6 @@
 	const rows = $derived(report?.rows ?? preview);
 
 	const candidates = $derived(report ? report.scripts.length + report.overflow : 0);
-	let settings = $state(false);
-	let saveError = $state(false);
-	type Preference = "compact" | "reduceMotion";
-
-	function readPreference(key: Preference) {
-		try {
-			return localStorage.getItem(key) === "true";
-		} catch {
-			return false;
-		}
-	}
-	let compact = $state(readPreference("compact"));
-	let reduceMotion = $state(readPreference("reduceMotion"));
-
-	function save(key: Preference, enabled: boolean) {
-		try {
-			localStorage.setItem(key, String(enabled));
-		} catch {
-			saveError = true;
-		}
-	}
-
 	const extensionVersion = chrome.runtime.getManifest().version;
 
 	// Query names match the text field IDs in .github/ISSUE_TEMPLATE.
@@ -313,7 +291,7 @@
 {/snippet}
 
 <header>Fox Dive</header>
-<main class={{ compact, still: reduceMotion }}>
+<main class={{ compact: !sidebar }}>
 	<div class="toolbar">
 		<div id="host" bind:clientWidth={availableWidth}>
 			<strong class={{ measuring: longHost }} aria-hidden={longHost} bind:offsetWidth={hostWidth}>
@@ -412,55 +390,15 @@
 		{/if}
 		{#if __FOX_FIREFOX__ && answer}
 			<button onclick={() => answer?.(false)}>Cancel</button>
-		{:else}
-			<button
-				id="settings"
-				aria-expanded={settings}
-				aria-controls="preferences"
-				onclick={() => {
-					settings = !settings;
-				}}
-			>
-				Settings
-			</button>
 		{/if}
 	</div>
 	{#if __FOX_SIDEBAR__ && panelError}<p role="alert">Couldn’t open the side panel.</p>{/if}
-	<section id="preferences" hidden={!settings} aria-label="Settings">
-		<div class="options">
-			<label>
-				<input
-					id="compact"
-					type="checkbox"
-					bind:checked={compact}
-					onchange={(event) => save("compact", event.currentTarget.checked)}
-				/>Compact rows
-			</label>
-			<label>
-				<input
-					id="motion"
-					type="checkbox"
-					bind:checked={reduceMotion}
-					onchange={(event) => save("reduceMotion", event.currentTarget.checked)}
-				/>Reduce motion
-			</label>
-		</div>
-		<a
-			id="extension-bug"
-			class="correction"
-			href={issueLink("extension-bug")}
-			target="_blank"
-			rel="external noopener noreferrer"
-		>
-			Report an extension bug on GitHub {@render glyph("M6 14 15 5M6 5h9v9")}
-		</a>
-		<small class="sharing">Shares Fox Dive version.</small>
-		{#if saveError}<p role="alert">Changes only apply until you close this popup.</p>{/if}
-		{#if !sidebar}<p id="reload-help">
-				Reload &amp; scan reloads this tab and checks its document response headers. Save your work
-				first. Ordinary scans skip header access.
-			</p>{/if}
-	</section>
+	{#if !sidebar}
+		<p id="reload-help" hidden>
+			Reload &amp; scan reloads this tab and checks its document response headers. Save your work
+			first. Ordinary scans skip header access.
+		</p>
+	{/if}
 	{#if __FOX_FIREFOX__ && cleanupWarning}<p class="hint" role="alert">
 			Could not confirm cleanup. Check site access in Firefox Add-ons Manager.
 		</p>{/if}
@@ -614,5 +552,14 @@
 </main>
 <footer>
 	Local scan · May request page scripts ·
-	<a href="./PRIVACY.txt" target="_blank" rel="external noopener noreferrer">Privacy</a>
+	<a href="./PRIVACY.txt" target="_blank" rel="external noopener noreferrer">Privacy</a> ·
+	<a
+		id="extension-bug"
+		href={issueLink("extension-bug")}
+		target="_blank"
+		rel="external noopener noreferrer"
+		title="Opens GitHub with your Fox Dive version"
+	>
+		Report bug
+	</a>
 </footer>

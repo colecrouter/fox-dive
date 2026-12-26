@@ -360,7 +360,7 @@ try {
 		);
 		await popup.send("Emulation.setEmulatedMedia", { features: [] });
 		await popup.send("Emulation.setFocusEmulationEnabled", { enabled: true });
-		await popup.evaluate('document.querySelector("#settings").focus()');
+		await popup.evaluate('document.querySelector("#coverage summary").focus()');
 		async function pressSpace(target: typeof popup) {
 			for (const type of ["rawKeyDown", "keyUp"])
 				await target.send("Input.dispatchKeyEvent", {
@@ -371,7 +371,7 @@ try {
 				});
 		}
 		await pressSpace(popup);
-		assert.equal(await popup.evaluate('document.querySelector("#settings").ariaExpanded'), "true");
+		assert.ok(await popup.evaluate('document.querySelector("#coverage").open'));
 		assert.ok(
 			await popup.evaluate(`(async () => {
         const link = document.querySelector("footer a");
@@ -381,20 +381,18 @@ try {
       })()`),
 		);
 		assert.equal(await popup.evaluate('!!document.querySelector("#revoke")'), false);
-		assert.ok(
-			await popup.evaluate(`(async()=>{
-        const row = document.querySelector(".technology summary");
-        const height = row.offsetHeight;
-        document.querySelector("#compact").click();
-        document.querySelector("#motion").click();
-        await Promise.resolve();
-        return row.offsetHeight < height && getComputedStyle(document.querySelector(".category")).animationName === "none" &&
-          localStorage.compact === "true" && localStorage.reduceMotion === "true";
-      })()`),
+		assert.equal(
+			await popup.evaluate('!!document.querySelector("#settings, #preferences")'),
+			false,
 		);
-		await popup.evaluate('document.querySelector("#settings").click()');
+		assert.equal(
+			await popup.evaluate(
+				'getComputedStyle(document.querySelector(".technology summary")).minHeight',
+			),
+			"30px",
+		);
 		assert.doesNotMatch(report, /scripts? analyzed/);
-		await popup.evaluate('document.querySelector("#coverage summary").click()');
+		await popup.evaluate("Promise.allSettled(document.getAnimations().map(a => a.finished))");
 		assert.match(await popup.report(), /1 of 1 script analyzed/);
 		await popup.evaluate('document.querySelector("#coverage summary").click()');
 		assert.match(report, /Shopify\nLikely/);
@@ -536,7 +534,7 @@ try {
 			assert.ok(sockets.size);
 			assert.ok(
 				await popup.evaluate(`(() => {
-				const row = document.querySelector("#results details");
+				const row = document.querySelector('#results article[aria-label="SvelteKit"]')?.closest("details");
 				if (!row) return false;
 				row.open = true;
 				return row.innerText.includes("SvelteKit") && document.querySelector("#again").disabled &&
@@ -570,7 +568,7 @@ try {
 			document.querySelector("#again").click();
 			await Promise.resolve();
 			return document.querySelector("#status").innerText.includes("previous results") &&
-				document.querySelector("#results details").open && !document.querySelector("#coverage");
+				document.querySelector('#results article[aria-label="SvelteKit"]')?.closest("details").open && !document.querySelector("#coverage");
 		})()`),
 		);
 		const updated = await popup.report();
@@ -578,21 +576,16 @@ try {
 		assert.doesNotMatch(updated, /skipped|Early results|Redux Toolkit|Reload scan interrupted/);
 		assert.ok(
 			await popup.evaluate(`(() => {
-			const row = document.querySelector("#results details");
-			return row.open && row.querySelectorAll("summary img,summary svg").length === 1;
+			const row = document.querySelector('#results article[aria-label="SvelteKit"]')?.closest("details");
+			return row?.open && row.querySelectorAll("summary img,summary svg").length === 1;
 		})()`),
 		);
-		// A fresh extension document must restore only the display preferences.
+		// A fresh extension document has no saved display settings.
 		const url = await popup.evaluate<string>("location.href");
 		const fresh = await context.newPage();
 		await fresh.goto(url);
-		await fresh.getByRole("button", { name: "Settings" }).press("Enter");
-		assert.ok(await fresh.getByLabel("Compact rows").isChecked());
-		assert.ok(await fresh.getByLabel("Reduce motion").isChecked());
-		assert.deepEqual(await fresh.evaluate(() => Object.keys(localStorage).sort()), [
-			"compact",
-			"reduceMotion",
-		]);
+		await fresh.locator("main.compact").waitFor();
+		assert.deepEqual(await fresh.evaluate(() => Object.keys(localStorage)), []);
 		await fresh.close();
 		await page.bringToFront();
 		const retry = await open();

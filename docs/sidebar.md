@@ -1,11 +1,11 @@
 # Chromium side panel
 
-Keep a snapshot visible while interacting with the page. The panel shares the popup’s categories, confidence labels, display preferences and expanded evidence. It starts with an explicit scan and can follow navigation if you enable it.
+Keep a snapshot visible while interacting with the page. The panel shares the popup’s categories, confidence labels and expanded evidence, with more space per row. It starts with an explicit scan and can follow navigation if you enable it.
 
 ## Try it
 
 1. [Build Fox Dive](../README.md#build) and load `dist/extension` in `chrome://extensions`. If this folder is already loaded, click **Reload** on the extension card.
-2. Open a web page and click Fox Dive in the toolbar. Choose **Side panel** next to **Settings**, then **Scan tab** for a snapshot or **Auto-rescan** to scan now and follow navigation. Both can request page scripts again.
+2. Open a web page and click Fox Dive in the toolbar. Choose **Side panel** beside the result count, then **Scan tab** for a snapshot or **Auto-rescan** to scan now and follow navigation. Both can request page scripts again.
 3. Expand a technology, then interact with the page without navigating. The timestamp identifies the snapshot. Select **Rescan** to refresh it. Matching disclosures stay open on the same document. **Reload & scan** remains in the popup.
 4. Navigate to a different subdomain with **Auto-rescan** on. The panel clears the report and pauses. Click Fox Dive in the toolbar to resume. Restricted pages still cannot be inspected.
 5. Switch tabs. The report clears and Auto-rescan stays checked. Choose **Scan tab** to follow the new tab. If the panel asks for access, click Fox Dive in the toolbar.

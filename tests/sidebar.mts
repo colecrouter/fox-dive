@@ -58,6 +58,10 @@ try {
 	const cleared =
 		'document.querySelector("#status").innerText.includes("Page changed") && !document.querySelector("#content") && document.querySelector("#host").innerText === "Current tab"';
 	await until('!!document.querySelector("#scan-tab")');
+	assert.equal(
+		await evaluate('!!document.querySelector("#settings, #preferences, main.compact")'),
+		false,
+	);
 	assert.equal(await evaluate('!!document.querySelector("#content")'), false);
 	const toggle = () => evaluate('document.querySelector("#auto-rescan").click()');
 	const enabled = () => evaluate('document.querySelector("#auto-rescan").checked');
@@ -67,6 +71,20 @@ try {
 	assert.equal(await enabled(), false);
 	await toggle();
 	await until(finished);
+	assert.equal(
+		await evaluate('getComputedStyle(document.querySelector(".technology summary")).minHeight'),
+		"38px",
+	);
+	await panel.send("Emulation.setEmulatedMedia", {
+		features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+	});
+	assert.equal(
+		await evaluate(
+			'getComputedStyle(document.querySelector(".technology summary")).transitionDuration',
+		),
+		"0s",
+	);
+	await panel.send("Emulation.setEmulatedMedia", { features: [] });
 	assert.match(await evaluate<string>("document.body.innerText"), /SvelteKit\nConfirmed/);
 	assert.equal(await enabled(), true);
 	await toggle();

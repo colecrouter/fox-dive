@@ -12,7 +12,7 @@ Draft for the Chromium build. Nothing here submits or publishes an extension.
 - **Support** — https://github.com/colecrouter/fox-dive/issues
 - **Privacy policy** — https://github.com/colecrouter/fox-dive/blob/main/PRIVACY.md
 
-The name and summary come from the [manifest](../apps/extension/wxt.config.ts). Verify all three URLs while signed out after the repository becomes public. Confirm the publisher contact and [privacy disclosures](store-privacy.md) before submission.
+The name and summary come from the [manifest](../apps/extension/wxt.config.ts). All three URLs were accessible signed out on December 26, 2026. Recheck them before each submission. Confirm the publisher contact and [privacy disclosures](store-privacy.md) before submission.
 
 ## Detailed description
 
@@ -34,7 +34,7 @@ vp run build
 vp run store
 ```
 
-The [generator](../tools/store.mts) writes the following files to `dist/store/`, outside the extension archive. Keep the source artwork and generator in Git. Regenerate the PNGs from the candidate build and retain the reviewed images with the submission.
+The [generator](../tools/store.mts) writes the following files to `dist/store/`, outside the extension archive. Keep the source artwork, generator and one reviewed README overview in Git. To refresh the README, inspect the result and copy `dist/store/overview.png` to `docs/images/overview.png`. Ordinary generation leaves tracked files untouched. Regenerate the PNGs from the candidate build and retain the reviewed images with the submission.
 
 | Filename | Pixels | Use |
 | --- | --- | --- |
@@ -42,9 +42,11 @@ The [generator](../tools/store.mts) writes the following files to `dist/store/`,
 | `01-results.png` | 1280 × 800 | First screenshot, ordinary scan |
 | `02-evidence.png` | 1280 × 800 | Expanded SvelteKit match |
 | `03-libraries.png` | 1280 × 800 | Redux Toolkit match and contributing script |
+| `04-side-panel.png` | 1280 × 800 | Side panel following navigation |
+| `overview.png` | 1360 × 1120 | README only, popup and side panel |
 | `small.png` | 440 × 280 | Small promotional tile |
 | `marquee.png` | 1400 × 560 | Marquee promotional tile |
 
-Playwright intercepts the demo page locally in a temporary Chromium profile. The screenshots show the actual toolbar popup with synthetic page signals, including the inline example from the smoke test. Generation stops if any result in the demo uses a placeholder or has a broken icon. The last two screenshots use compact rows to fit the expanded results. They illustrate the interface and do not measure accuracy. The promotional tiles reuse the [fox illustration](../apps/extension/hero.svg).
+Playwright intercepts the demo page locally in a temporary Chromium profile. The screenshots show the actual toolbar popup and Chromium side panel with synthetic page signals, including the inline example from the smoke test. Generation stops if any result in the demo uses a placeholder or has a broken icon. The popup uses compact rows and the panel uses regular rows. The side panel scans the same tab with Auto-rescan enabled. They illustrate the interface and do not measure accuracy. The promotional tiles reuse the [fox illustration](../apps/extension/hero.svg).
 
-Check the [store image guidance](https://developer.chrome.com/docs/webstore/images) and [listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) before upload. Review the three screenshots in order at full and half size. Check for clipping, missing icons, stale button names and unexpected page information. If the expanded build is selected, recapture its popup before submission.
+Check the [store image guidance](https://developer.chrome.com/docs/webstore/images) and [listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) before upload. Review the four screenshots in order at full and half size. Check for clipping, missing icons, stale button names and unexpected page information. Publish screenshots only for features available in the submitted version.

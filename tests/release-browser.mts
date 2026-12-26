@@ -91,7 +91,7 @@ async function scan(
 			await popup.evaluate("chrome.runtime.getManifest().version"),
 			stage === "prior" ? previous : version,
 		);
-		// A retained preference alone cannot tell us which index Chromium loaded.
+		// Check the installed index independently of the popup layout.
 		const digest = await popup.evaluate<string>(`(async () => {
 			const response = await fetch(chrome.runtime.getURL("db.bin"));
 			const hash = await crypto.subtle.digest("SHA-256", await response.arrayBuffer());
@@ -104,15 +104,23 @@ async function scan(
 		assert.match(results, /SvelteKit\nConfirmed/);
 		assert.match(results, /Redux Toolkit\nLikely/);
 		assert.doesNotMatch(results, /Express|headers checked/);
-		assert.equal(
-			await popup.evaluate('document.querySelector("#compact").checked'),
-			stage === "updated",
-		);
 		if (stage === "prior") {
-			await popup.evaluate(
-				'document.querySelector("#settings").click();document.querySelector("#compact").click()',
+			// Save a conflicting legacy choice through the 0.1.0 UI.
+			await popup.evaluate(`document.querySelector("#settings").click();
+				document.querySelector("#compact").click();
+				document.querySelector("#compact").click()`);
+			assert.equal(await popup.evaluate("localStorage.compact"), "false");
+		} else {
+			assert.equal(
+				await popup.evaluate('!!document.querySelector("#settings, #preferences")'),
+				false,
 			);
-			assert.equal(await popup.evaluate("localStorage.compact"), "true");
+			assert.equal(
+				await popup.evaluate(
+					'getComputedStyle(document.querySelector(".technology summary")).minHeight',
+				),
+				"30px",
+			);
 		}
 		assert.equal(loads, before + 1);
 		console.log(context.browser()?.version(), stage, id, "ordinary scan passed");

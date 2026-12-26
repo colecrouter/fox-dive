@@ -4,7 +4,7 @@ A Manifest V3 extension for on-demand, local JavaScript and page technology dete
 
 For the [desktop Firefox preview](../../docs/firefox.md), load `dist/extension-firefox/manifest.json` as a temporary add-on. Firefox may ask for site access on **Reload & scan**. Fox Dive releases access it requested after inspecting the page. If Firefox also clears activeTab, reopen the popup to scan again.
 
-For the [Chromium side panel](../../docs/sidebar.md), choose **Side panel** next to **Settings** in the popup, then **Scan tab** for a snapshot or **Auto-rescan** to scan immediately and follow navigation. After an origin change, click Fox Dive in the toolbar to resume. This choice lasts only for the current panel session. Firefox keeps the popup only.
+For the [Chromium side panel](../../docs/sidebar.md), choose **Side panel** beside the result count in the popup, then **Scan tab** for a snapshot or **Auto-rescan** to scan immediately and follow navigation. After an origin change, click Fox Dive in the toolbar to resume. This choice lasts only for the current panel session. Firefox keeps the popup only.
 
 ## Install and try it in Chromium
 
@@ -23,7 +23,7 @@ Ordinary scans use activeTab and scripting. The extension declares webRequest at
 
 If a page dialog closes the popup during a reload, dismiss it and reopen Fox Dive. The new scan runs without response headers. A [short-lived retry hint](../../docs/network-evidence.md) uses the tab ID and expiry in local storage. Only another explicit click can reload the page again.
 
-**Settings** saves only two display choices in the popup’s local storage. **Compact rows** fits more results on screen. **Reduce motion** disables transitions and animations. The system’s reduced-motion preference always takes priority. Neither option changes detection or hides results.
+The popup uses compact rows. The side panel gives results more room. Both respect the system’s reduced-motion preference through CSS. **Report bug** in the footer opens GitHub with the extension version.
 
 Results share one scrolling area with a heading and count for each populated category. Technologies appear alphabetically under their first catalogue layer, with libraries in a final section of their own. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
 

@@ -50,15 +50,15 @@ try {
 	assert.deepEqual(missing, [], "Missing store artwork for " + missing.join(", "));
 
 	// Capture all states before opening a design canvas, which would close the popup.
-	async function capture() {
-		const bounds = await popup.evaluate<{ width: number; height: number }>(`(async()=>{
+	async function capture(surface = popup) {
+		const bounds = await surface.evaluate<{ width: number; height: number }>(`(async()=>{
       await document.fonts.ready;
       await Promise.all([...document.images].map(image=>image.decode()));
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      await Promise.all(document.getAnimations().map(a=>a.finished));
+      await Promise.allSettled(document.getAnimations().map(a=>a.finished));
       return {width:document.body.offsetWidth,height:document.body.offsetHeight};
     })()`);
-		const shot = await popup.send<{ data: string }>("Page.captureScreenshot", {
+		const shot = await surface.send<{ data: string }>("Page.captureScreenshot", {
 			format: "png",
 			captureBeyondViewport: true,
 			clip: { x: 0, y: 0, ...bounds, scale: 2 },
@@ -66,10 +66,6 @@ try {
 		return shot.data;
 	}
 	const list = await capture();
-	// Use the real compact preference to keep the expanded match in view.
-	await popup.evaluate(`document.querySelector("#settings").click();
-    document.querySelector("#compact").click();
-    document.querySelector("#settings").click()`);
 	await popup.evaluate(
 		`[...document.querySelectorAll("#results summary")].find(row=>row.textContent.includes("SvelteKit")).click()`,
 	);
@@ -78,7 +74,44 @@ try {
     const library = [...document.querySelectorAll("#results summary")].find(row=>row.textContent.includes("Redux Toolkit"));
     library.click()`);
 
+	// Align the category boundary after the disclosure finishes expanding.
+	await popup.evaluate(`(async () => {
+		await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+		await Promise.allSettled(document.getAnimations().map(animation => animation.finished));
+		const list = document.querySelector("#content");
+		const section = document.querySelector("#heading-library").parentElement;
+		list.scrollTop += section.getBoundingClientRect().top - list.getBoundingClientRect().top;
+	})()`);
 	const library = await capture();
+
+	// Keep the original tab active while the real panel exercises activeTab.
+	await popup.evaluate('document.querySelector("#open-panel").click()', true);
+	const panel = await open("popup.html?sidebar");
+	await panel.send("Emulation.setDeviceMetricsOverride", {
+		width: 376,
+		height: 750,
+		deviceScaleFactor: 1,
+		mobile: false,
+	});
+	async function waitForPanel(selector: string) {
+		for (let i = 0; i < 150; i++) {
+			if (await panel.evaluate(`!!document.querySelector("${selector}")`)) return;
+			await page.waitForTimeout(50);
+		}
+		assert.fail("Panel did not render " + selector);
+	}
+	await waitForPanel("#auto-rescan");
+	await panel.evaluate('document.querySelector("#auto-rescan").click()');
+	await waitForPanel(".snapshot");
+	assert.ok(
+		await panel.evaluate(
+			'document.querySelector(".snapshot")?.textContent.includes("Following navigation")',
+		),
+	);
+	await panel.evaluate(
+		`[...document.querySelectorAll("#results summary")].find(row=>row.textContent.includes("SvelteKit")).click()`,
+	);
+	const sidebar = await capture(panel);
 
 	const canvas = await context.newPage();
 	async function render(name: string, width: number, height: number, html: string) {
@@ -126,7 +159,7 @@ try {
         span{color:#0067b9}
         p{font:normal 31px/1.38 Arial;letter-spacing:-.02em;width:490px;margin:0}
         aside{position:absolute;inset:0 52px 0 auto;width:550px;display:grid;place-items:center}
-        aside img{width:470px;height:auto;border-radius:16px;box-shadow:0 18px 54px #08468738}
+        aside img{max-width:470px;max-height:720px;width:auto;height:auto;border-radius:16px;box-shadow:0 18px 54px #08468738}
       </style>
       <svg width="1280" height="270" viewBox="0 0 1280 270">
         <path fill="#ffffff77" d="M0 146Q170 98 395 159T970 87T1280 38V270H0Z"/>
@@ -154,6 +187,30 @@ try {
 		library,
 		"Look inside<br><span>JavaScript.</span>",
 		"Find libraries by their code, even when the script name gives nothing away.",
+	);
+	await screenshot(
+		"04-side-panel",
+		sidebar,
+		"Explore with<br><span>the side panel.</span>",
+		"Keep results in view and follow navigation with Auto-rescan.",
+	);
+
+	// A single comparison for the repository front page.
+	await render(
+		"overview",
+		1360,
+		1120,
+		`
+		<style>
+			body{height:100vh;background:linear-gradient(130deg,#f0fbff,#badfff 72%,#87c6ff);display:flex;align-items:center;justify-content:center;gap:68px}
+			img{width:544px;border-radius:20px;box-shadow:0 18px 48px #08468733}
+			figure{margin:0;text-align:center}
+			figcaption{margin-bottom:20px;color:#09346b;font-size:30px;letter-spacing:-.03em}
+			figure+figure img{width:486px}
+		</style>
+		<figure><figcaption>Toolbar popup</figcaption><img src="data:image/png;base64,${list}"></figure>
+		<figure><figcaption>Side panel</figcaption><img src="data:image/png;base64,${sidebar}"></figure>
+	`,
 	);
 	rmSync(resolve(output, "03-settings.png"), { force: true });
 	copyFileSync(resolve(dir, "icon128.png"), resolve(output, "icon128.png"));
