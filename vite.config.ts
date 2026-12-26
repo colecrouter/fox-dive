@@ -9,7 +9,11 @@ export default defineConfig({
 			"catalog:build": "node tools/catalog/build.mts",
 			typecheck: {
 				dependsOn: ["prepare", "catalog:build"],
-				command: ["tsrs --noEmit", "rsvelte typecheck"],
+				// WXT declarations use bundler resolution. Keep NodeNext for executable scripts.
+				command: [
+					"tsrs --noEmit",
+					"cd apps/extension && wxt prepare && tsrs --noEmit && rsvelte typecheck",
+				],
 			},
 			validate: {
 				dependsOn: ["typecheck"],

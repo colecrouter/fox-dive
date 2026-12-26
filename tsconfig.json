@@ -67,10 +67,5 @@
 		"tools/**/*.ts",
 		"tests/**/*.ts"
 	],
-	"exclude": [
-		"apps/extension/.wxt",
-		"tools/fingerprints/training",
-		"**/dist/**",
-		"**/node_modules/**"
-	]
+	"exclude": ["apps/extension", "tools/fingerprints/training", "**/dist/**", "**/node_modules/**"]
 }

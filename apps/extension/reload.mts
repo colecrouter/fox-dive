@@ -1,20 +1,31 @@
-import type { Browser } from "wxt/browser";
+import { sitePattern } from "./firefox-cleanup.mts";
+import type { Browser, WxtBrowser } from "wxt/browser";
 import type { Plan } from "../../packages/technologies/types.mts";
 import { responseSignals } from "@fox-dive/browser/headers";
 
-declare const chrome: typeof import("wxt/browser").browser;
+declare const chrome: WxtBrowser;
+declare const __FOX_FIREFOX__: boolean;
 
 // Popup lifetime only. Capture a single same-URL main-frame GET and wait for
 // the tab to finish loading before probing its new document.
-export async function reloadSignals(tab: { id: number; url: string }, plan: Plan, api = chrome) {
+export async function reloadSignals(
+	tab: { id: number; url: string },
+	plan: Plan,
+	api = chrome,
+	signal?: AbortSignal,
+) {
 	// Firefox needs a host grant for webRequest even when activeTab permits discovery.
 	// Fail before navigating. Chrome can observe the main frame with activeTab alone.
-	if (api.runtime && "getBrowserInfo" in api.runtime) {
-		const url = new URL(tab.url);
-		const origin = url.protocol + "//" + url.hostname + "/*";
+	if (
+		(typeof __FOX_FIREFOX__ === "undefined" || __FOX_FIREFOX__) &&
+		api.runtime &&
+		"getBrowserInfo" in api.runtime
+	) {
+		const origin = sitePattern(tab.url);
 		if (!(await api.permissions.contains({ origins: [origin] })))
 			throw Error("Firefox needs site access to check headers. The tab was not reloaded.");
 	}
+	signal?.throwIfAborted();
 	return new Promise<Record<string, boolean>>((resolve, reject) => {
 		const { webRequest, tabs } = api;
 		const filter: Browser.webRequest.RequestFilter = {
@@ -29,12 +40,12 @@ export async function reloadSignals(tab: { id: number; url: string }, plan: Plan
 			earlyCompletion = false;
 
 		// Tab completion and response headers can arrive in either order.
-		const timeout = setTimeout(
-			() => finish(Error("Reload timed out. Use Rescan for a normal scan.")),
-			20000,
-		);
+		const timeout = setTimeout(() => finish(Error("Reload timed out.")), 20000);
 
+		const abort = () => finish(signal?.reason);
+		signal?.addEventListener("abort", abort);
 		function finish(error?: Error) {
+			signal?.removeEventListener("abort", abort);
 			clearTimeout(timeout);
 			webRequest.onBeforeRequest.removeListener(begin);
 			webRequest.onCompleted.removeListener(complete);
@@ -44,9 +55,11 @@ export async function reloadSignals(tab: { id: number; url: string }, plan: Plan
 			else if (signals) resolve(signals);
 		}
 
-		function begin(event: Browser.webRequest.OnBeforeRequestDetails) {
-			if (request !== undefined || event.method !== "GET" || event.url.split("#")[0] !== expected)
-				return finish(Error("Navigation changed. Use Rescan on the new page."));
+		function begin(event: Browser.webRequest.OnBeforeRequestDetails): undefined {
+			if (request !== undefined || event.method !== "GET" || event.url.split("#")[0] !== expected) {
+				finish(Error("Navigation changed."));
+				return;
+			}
 			request = event.requestId;
 		}
 
@@ -62,7 +75,7 @@ export async function reloadSignals(tab: { id: number; url: string }, plan: Plan
 				event.statusCode < 200 ||
 				event.statusCode >= 300
 			)
-				return finish(Error("Document headers unavailable. Use Rescan for a normal scan."));
+				return finish(Error("Document headers unavailable."));
 			signals = responseSignals(plan, event.responseHeaders);
 			if (loaded) return finish();
 
@@ -83,8 +96,7 @@ export async function reloadSignals(tab: { id: number; url: string }, plan: Plan
 				earlyCompletion = true;
 				return;
 			}
-			if (current.url?.split("#")[0] !== expected)
-				return finish(Error("Navigation changed. Use Rescan on the new page."));
+			if (current.url?.split("#")[0] !== expected) return finish(Error("Navigation changed."));
 			loaded = true;
 			if (signals) finish();
 		}

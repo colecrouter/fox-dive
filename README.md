@@ -33,6 +33,7 @@ The [build](tools/build.mts) compiles and validates detector declarations, build
 | --- | --- |
 | `dist/extension/` | Select Load unpacked on chrome://extensions with Developer mode enabled |
 | `dist/fox-dive.zip` | Chromium extension with the production fingerprint index |
+| `dist/extension-firefox/` and `dist/fox-dive-firefox.zip` | Unsigned [desktop Firefox preview](docs/firefox.md) for temporary installation |
 | `dist/playground/index.html` | Open locally to inspect inert HTML |
 | `dist/cli/index.mjs` | Node CLI, with the sibling assets folder and installed workspace dependencies (Effect, its Node platform and jsdom) |
 | `dist/assets/` | Compiled WASM and versioned fingerprint inputs |
@@ -98,17 +99,17 @@ Validation repacks human-readable reference data and verifies it against the [re
 
 ## TypeScript and editor setup
 
-Use `vp run typecheck` to generate catalogue inputs and run TSRS without emitting JavaScript. The build and verification paths include this check. Use `vp run test` for the Node test suite. For machine-readable scan output use `vp exec node dist/cli/index.mjs tests/example.html` to avoid task banners.
+Use `vp run typecheck` to generate catalogue inputs and WXT declarations and run TSRS without emitting JavaScript. The build and verification paths include this check. Use `vp run test` for the Node test suite. For machine-readable scan output use `vp exec node dist/cli/index.mjs tests/example.html` to avoid task banners.
 
 Run `vp run dev` from the repository root for [extension development](apps/extension/README.md#development). Load `dist/extension-dev` unpacked and keep the command running for hot updates. Use `vp run build` for the release folder and ZIP.
 
 The [extension popup](apps/extension/Popup.svelte) uses Svelte 5 runes. The [popup lint configuration](apps/extension/rsvelte-lint.json) explicitly requires keyed each blocks and treats compiler diagnostics as errors so the CLI and editor agree. Mark external links with the `external` token in `rel` so the navigation rule can recognize dynamic website URLs. `vp run typecheck` also runs `rsvelte typecheck` with TSRS for component and template types. `vp run format` delegates Svelte files to rsvelte. The Svelte Vite plugin only runs for the popup bundle.
 
-New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration checks typed sources across apps, packages, tools and tests plus the Vite+ config. The isolated fingerprint trainer has its own strict project. After [installing training dependencies](docs/fingerprints.md#retrain-the-full-index), run `vp exec tsrs --noEmit -p tools/fingerprints/training`. CI checks it separately so ordinary builds need no reference packages.
+New native ESM sources use `.mts` with explicit import extensions and erasable types. Node executes them directly. The root configuration uses NodeNext for Node apps, packages, tools, tests and the Vite+ config. The [extension project](apps/extension/tsconfig.json) uses bundler resolution for WXT browser declarations. The isolated fingerprint trainer has its own strict project. After [installing training dependencies](docs/fingerprints.md#retrain-the-full-index), run `vp exec tsrs --noEmit -p tools/fingerprints/training`. CI checks it separately so ordinary builds need no reference packages.
 
 Open the repository root in VS Code for [catalogue JSON validation](catalog/README.md#editor-validation). The workspace maps filenames to local schemas. No per-file schema fields or editor extensions are required.
 
-After installing dependencies, run `vp run prepare` if you want editor diagnostics before the first build. The `dev`, `typecheck` and `build` tasks automatically run this prerequisite to patch TypeScript and TSRS with the [Effect language service](https://github.com/Effect-TS/tsgo). The [VS Code settings](.vscode/settings.json) select the [TSRS SDK](https://github.com/oxc-project/tsrs/blob/main/docs/LSP.md#editor-setup) on Linux and macOS. Accept the workspace SDK prompt in a trusted checkout. On Windows, use the native TSRS platform directory described in the SDK guide. Check `vp exec tsrs --version` for the Effect build suffix. Update the compiler and Effect tooling together.
+After installing dependencies, run `vp run typecheck` to prepare the editor and generate extension types before the first build. The `dev`, `typecheck` and `build` tasks automatically run `vp run prepare` to patch TypeScript and TSRS with the [Effect language service](https://github.com/Effect-TS/tsgo). The [VS Code settings](.vscode/settings.json) select the [TSRS SDK](https://github.com/oxc-project/tsrs/blob/main/docs/LSP.md#editor-setup) on Linux and macOS. Accept the workspace SDK prompt in a trusted checkout. On Windows, use the native TSRS platform directory described in the SDK guide. Check `vp exec tsrs --version` for the Effect build suffix. Update the compiler and Effect tooling together.
 
 The [Vite+ extension pack](https://viteplus.dev/guide/ide-integration) includes Oxc, which runs the workspace formatter and linter using [vite.config.ts](vite.config.ts). JavaScript, TypeScript and CSS format on save. For JSON, HTML, Markdown and YAML, use Format Document. Avoid incidental changes to fingerprint references because their exact bytes are recorded. VS Code delegates Svelte and Rust to their language extensions. The repository format check uses rsvelte and rustfmt for those files.
 

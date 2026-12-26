@@ -1,8 +1,10 @@
 # Fox Dive
 
-A Chromium Manifest V3 prototype for on-demand, local JavaScript and page technology detection.
+A Manifest V3 extension for on-demand, local JavaScript and page technology detection.
 
-## Install and try it
+For the [desktop Firefox preview](../../docs/firefox.md), load `dist/extension-firefox/manifest.json` as a temporary add-on. Firefox may ask for site access on **Reload & scan**. Fox Dive releases access it requested after inspecting the page. If Firefox also clears activeTab, reopen the popup to scan again.
+
+## Install and try it in Chromium
 
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Select **Load unpacked** and choose the root **dist/extension** folder. If using an extension ZIP, extract it first and choose the folder containing manifest.json.
@@ -22,6 +24,8 @@ If a page dialog closes the popup during a reload, dismiss it and reopen Fox Div
 Results share one scrolling area with a heading and count for each populated category. Technologies appear alphabetically under their first catalogue layer, with libraries in a final section of their own. Each detected package retains its own confidence. For example, Redux Toolkit can appear without Redux. Shared code appears under its recognizable name, such as Lodash. When a confirmed package already has that name, the popup shows its row once. The engine retains both findings for diagnostics.
 
 ## Development
+
+Run `vp run typecheck` from the workspace root to generate the catalogue and WXT declarations and check both projects. The extension uses TypeScript’s bundler resolver because WXT’s browser types import a directory. The workspace’s NodeNext resolver cannot resolve that declaration. The [browser type checks](browser-types.test.mts) catch a silent fallback to `any`. WXT prepares the default Chromium entrypoints, and the extension TypeScript project also checks the Firefox background script.
 
 After [workspace setup](../../README.md#build), run `vp run dev` from the repository root. It prepares the catalogue, the production fingerprint index and WASM, then starts WXT. In a Chromium development profile, disable any other Fox Dive copy and load `dist/extension-dev` unpacked. Keep WXT running. Open the popup on a regular site to see Svelte and CSS edits immediately. Restart the command after changing generated catalogue inputs or Rust code.
 

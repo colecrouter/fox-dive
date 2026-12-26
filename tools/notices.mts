@@ -93,18 +93,25 @@ function parserNotices(target: string) {
 export function checkBundledModules(
 	modules: Record<string, { renderedLength: number }>,
 	extension = false,
+	firefox = false,
 ) {
 	for (const [id, info] of Object.entries(modules)) {
 		const path = id.replaceAll("\\", "/");
 		if (!info.renderedLength || !path.includes("/node_modules/")) continue;
 		const pkg = path.split("/node_modules/").at(-1)!;
 		if (extension && /^(svelte|wxt)\//.test(pkg)) continue;
+		if (firefox && pkg.startsWith("@wxt-dev/browser/")) continue;
 		throw Error("Add a third-party notice for bundled module " + id);
 	}
 }
 
-function extensionNotices() {
+function extensionNotices(firefox: boolean) {
 	const notices = new Notices();
+	if (firefox) {
+		const pkg = json("node_modules/@wxt-dev/browser/package.json");
+		assert.equal(pkg.license, "MIT");
+		notices.add(pkg.name + "@" + pkg.version, text("node_modules/@wxt-dev/browser/LICENSE"));
+	}
 	for (const pkg of ["svelte", "wxt", "vite"]) {
 		const dir = "node_modules/" + pkg;
 		const { name, version, license } = json(dir + "/package.json");
@@ -143,11 +150,12 @@ export function writeNotices(assets: string, target: string) {
 		sources.map((s) => [s.name + "@" + s.version, s.license, s.resolved].join(" | ")).join("\n"),
 	].join("\n\n");
 	writeFileSync(join(assets, "THIRD_PARTY_NOTICES.txt"), common + "\n");
-	writeFileSync(
-		join(assets, "extension-notices.txt"),
-		common +
-			"\n\nExtension JavaScript\n\n" +
-			extensionNotices() +
-			"\n\nSee ICON-CREDITS.txt for technology artwork.\n",
-	);
+	for (const firefox of [false, true])
+		writeFileSync(
+			join(assets, firefox ? "firefox-notices.txt" : "extension-notices.txt"),
+			common +
+				"\n\nExtension JavaScript\n\n" +
+				extensionNotices(firefox) +
+				"\n\nSee ICON-CREDITS.txt for technology artwork.\n",
+		);
 }

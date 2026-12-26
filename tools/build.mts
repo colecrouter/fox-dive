@@ -25,6 +25,7 @@ if (dev) {
 }
 
 run("wxt", ["zip"], { cwd });
+run("wxt", ["zip", "-b", "firefox", "-c", "wxt.firefox.config.ts"], { cwd });
 
 /** Redirect both catalogue import paths to production. The callers below
  * write one executable or embed one script, so extra chunks would be lost. */

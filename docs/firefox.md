@@ -2,7 +2,21 @@
 
 ## Phase 9.4 — Desktop compatibility
 
-Keep the Chromium release unchanged. For a first Firefox preview, offer ordinary scans and rescans with the full index. Omit the reload action, its help text and webRequest permission until the site access experience is settled. There is no Firefox distribution artifact or publishing job yet.
+Run `vp run build`, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `dist/extension-firefox/manifest.json`. The build also writes an unsigned `dist/fox-dive-firefox.zip`. The release jobs still publish only Chromium.
+
+### Site access in the preview
+
+Ordinary scans use activeTab. **Reload & scan** checks for existing access first. If needed, **Allow & reload** calls [permissions.request](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/permissions/request) directly in the click handler. Waiting for a tab lookup inside that handler lost Firefox's user activation in the desktop trial. Refusal stops before navigation. A grant covers the current scheme and hostname across ports, paths and tabs. Reloads are disabled in private windows.
+
+The Firefox-only background script manages permission cleanup. Only the popup observes network events. A port reserves a site while requesting access and capturing the document. A second popup attempting to borrow that temporary grant must wait and retry. The background records the exact pattern before offering the prompt. The popup sends a message every 15 seconds to keep the Firefox event page alive. The two-minute cleanup deadline starts when access is granted. It releases temporary access on completion, failure or disconnect. If a native prompt outlives the popup, a permission event catches late approval. Firefox does not tell the closed popup about refusal. Until a grant arrives or Firefox restarts, another reload of that site is blocked and granting the exact same pattern manually can trigger cleanup. Broader grants are left intact. A one-minute alarm checks expiry and retries cleanup. Startup recovers abandoned records. Existing access is left alone. See [privacy and retention](../PRIVACY.md).
+
+In disposable Firefox 162.0.2 profiles the loopback page below showed five technologies before reload and six including Express after approval. Removing the grant before script injection prevented inspection. Both probes now finish before revocation, and external script fetching starts afterwards. Refusal made no second document request. A pre-granted site needed no prompt and retained its grant. Revocation also cleared activeTab, so the popup keeps the report and directs users to reopen for another scan. Closing the popup at approval and restarting the extension with a seeded grant and record both ended with no grant or record.
+
+To reproduce the pre-granted case, copy `dist/extension-firefox/` outside the workspace and add `"host_permissions": ["http://127.0.0.1/*"]` to the copy’s manifest. Load it in a separate profile. Confirm **Reload & scan** proceeds without a prompt and inspect `await browser.permissions.getAll()` and `await browser.storage.local.get(null)` in the extension debugger afterwards.
+
+The preview passed addons-linter with zero errors and one warning. The flagged `innerHTML` assignment is Svelte’s generated template creation helper. The popup uses compiled markup and text interpolation, with no raw HTML directive for scanned values.
+
+### Initial compatibility trials
 
 Tested December 25, 2026 on Linux in disposable Firefox profiles with the 0.2.0 build following `0544fbe`. Temporary copies used a local popup script to report the visible text and focus the button. Toolbar activation supplied activeTab. The fixture below and a loopback HTTPS server provided all test content. No production permission or store listing changed.
 
@@ -12,11 +26,11 @@ Tested December 25, 2026 on Linux in disposable Firefox profiles with the 0.2.0 
 - **With a loopback grant**, Firefox sometimes reported tab completion before the first webRequest callback. The previous code discarded that update. The [reload listener](../apps/extension/reload.mts) now rechecks tab readiness after validating the matching response when completion arrived early. The revised build made exactly one additional document GET and reported Express. The ordinary scan omitted Express.
 - **Firefox 135.0.1** exposed a stylesheet collection without a usable iterator. Indexed access restored the four page and bundle results. Popper needed the runtime probe. When the document ID is unavailable, the popup skips the probe and reports limited coverage. It also handles missing per-frame results without exposing a JavaScript exception. [Document targeting](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/InjectionTarget) starts at Firefox 153 in MDN browser compatibility data 8.1.14. Test the actual minimum version before declaring one.
 
-### Site permission decision
+### Original permission experiment
 
 Mozilla documents [host access for webRequest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest) and [optional host permissions](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions). On Firefox 162, activeTab alone exposed no request events in the test. An explicit grant for `http://127.0.0.1/*` exposed the matching main-frame request and response. A host pattern covers multiple ports and paths.
 
-In a separate scratch manifest, declare that exact loopback pattern under `optional_host_permissions`. Call `browser.permissions.request` for the pattern from the reload button click. Accept the Firefox prompt and invoke reload only after success. Express appeared and an explicit `permissions.remove` after completion changed `permissions.contains` from true to false. In a fresh profile, close the popup immediately after approval instead. On reopening, the grant was still present. Popup cleanup cannot guarantee one-scan access. Either provide clearly disclosed, revocable per-site access or design and test cleanup that survives interruption and preserves pre-existing grants. The production extension does not request this grant.
+In a separate scratch manifest, declare that exact loopback pattern under `optional_host_permissions`. Call `browser.permissions.request` for the pattern from the reload button click. Accept the Firefox prompt and invoke reload only after success. Express appeared and an explicit `permissions.remove` after completion changed `permissions.contains` from true to false. In a fresh profile, close the popup immediately after approval instead. On reopening, the grant was still present. This failure motivated the Firefox background script.
 
 ### External script requests
 
@@ -24,11 +38,9 @@ Two loopback TLS servers on different ports shared a hostname. A disposable prof
 
 ### Remaining release work
 
-1. Prepare a Firefox-specific manifest and ZIP. Mozilla requires a [Gecko ID for MV3 signing](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings). The Chromium directory checked with addons-linter 10.18.0 produced one error for the missing ID and two warnings for the missing data declaration and generated Svelte innerHTML assignment. Review the generated helper and provide reproducible source.
-2. Review [Mozilla's built-in consent rules](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/) and update the Chromium-only [policy](../PRIVACY.md) for Firefox. Account for third-party script URLs, queries and the observed Origin header. Local matching alone cannot establish the correct declaration.
-3. Validate the chosen desktop minimum, ESR, signed installation and updates, private browsing behavior, permission refusal and revocation. Android is outside this desktop trial.
-
-To repeat ordinary and reload checks, run `vp run build`, copy `dist/extension/` to a temporary directory and use steps 2–4 below. Use a fresh profile for each grant. For the pre-granted case add `"host_permissions": ["http://127.0.0.1/*"]` only to the temporary manifest. Confirm the document count and popup result. The scripted permission prompt and TLS trials above used separate test-only fixtures.
+1. Confirm the provisional Gecko ID and review the `browsingActivity` declaration against [Mozilla’s built-in consent rules](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/), including script URLs, query strings and Origin headers. Provide reproducible source for review.
+2. Test the provisional Firefox 153 minimum, ESR, private windows, signed installation and updates. The restart trial reloaded the extension in a running browser. A full browser crash with a signed install remains untested. Android is outside this desktop trial.
+3. Before publishing, retest with the loopback fixture below in fresh profiles. Check the document GET count, Express, refusal, pre-existing access and interruption. Inspect permissions and extension storage after each run.
 
 ## Historical Phase 8.4 trial
 

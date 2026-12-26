@@ -58,7 +58,7 @@ Further detector work belongs in the catalogue backlog. The [GSAP](../catalog/te
 
 **9.3 — Contributor experience (complete).** The [contributor rehearsal](research/contribution-trial.md#phase-93--contributor-rehearsal) covers isolated page drafts, passive requests, shared-host controls and a reference authoring replay. The [walkthrough](../CONTRIBUTING.md#try-a-page-detector) includes a deliberate regression and recovery. New reference entries start with attributed JavaScript.
 
-**9.4 — Firefox compatibility (assessment complete).** The [desktop trial](firefox.md) verified ordinary scans with the full index and header scans with an explicit loopback grant. A grant can outlive the popup. Firefox packaging, consent and signed distribution remain open. Keep Chromium as the release target.
+**9.4 — Firefox compatibility (local preview).** The [desktop build](firefox.md) supports ordinary scans and temporary access for reloads. Chromium remains the release target pending Firefox consent review, minimum-version testing and signed distribution.
 
 ## Research and deferred decisions
 

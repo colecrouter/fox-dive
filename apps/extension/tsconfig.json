@@ -1,0 +1,9 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"module": "Preserve",
+		"moduleResolution": "Bundler"
+	},
+	"include": ["**/*.ts", "**/*.mts", "**/*.svelte", ".wxt/wxt.d.ts"],
+	"exclude": ["node_modules"]
+}

@@ -158,3 +158,36 @@ test("only reviewed third-party modules can contribute JavaScript to bundles", (
 		/notice/,
 	);
 });
+
+test("only the Firefox preview ships temporary access and background cleanup", () => {
+	const firefox = [...ZipEntry.read(readFileSync("dist/fox-dive-firefox.zip"))];
+	const chrome = [...ZipEntry.read(readFileSync("dist/fox-dive.zip"))];
+	const dir = "dist/extension-firefox";
+	for (const entry of firefox)
+		assert.ok(entry.contentSync().equals(readFileSync(join(dir, entry.name))), entry.name);
+	const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+	assert.equal(manifest.manifest_version, 3);
+	assert.equal(manifest.version, version);
+	assert.deepEqual(manifest.permissions, [
+		"activeTab",
+		"scripting",
+		"webRequest",
+		"storage",
+		"alarms",
+	]);
+	assert.equal(manifest.host_permissions, undefined);
+	assert.deepEqual(manifest.optional_host_permissions, ["http://*/*", "https://*/*"]);
+	assert.deepEqual(manifest.background, { scripts: ["background.js"] });
+	assert.ok(manifest.browser_specific_settings.gecko.id);
+	assert.match(readFileSync(join(dir, "THIRD_PARTY_NOTICES.txt"), "utf8"), /@wxt-dev\/browser@/);
+	assert.ok(firefox.some((entry) => entry.name === "background.js"));
+	assert.ok(!chrome.some((entry) => entry.name === "background.js"));
+	for (const entries of [chrome, firefox]) {
+		const code = entries
+			.filter((e) => e.name.endsWith(".js"))
+			.map((e) => e.contentSync().toString())
+			.join("\n");
+		for (const marker of ["fox-dive-reload", "permissions.request", "fox-dive-cleanup"])
+			assert.equal(code.includes(marker), entries === firefox, marker);
+	}
+});

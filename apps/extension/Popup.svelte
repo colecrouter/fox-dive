@@ -1,7 +1,12 @@
+<script module lang="ts">
+	declare const __FOX_FIREFOX__: boolean;
+</script>
+
 <script lang="ts">
 	import { onMount, untrack } from "svelte";
 	import { technologyIcon } from "./icons.mts";
 	import { popupSections } from "./results.mts";
+	import { ReloadRefused } from "./firefox.mts";
 	import { scan } from "./scan.mts";
 
 	type Report = Awaited<ReturnType<typeof scan>>;
@@ -9,6 +14,9 @@
 	let { icons }: { icons: Record<string, string> } = $props();
 	let host = $state("Current tab");
 	let status = $state("Reading this tab…");
+	let answer = $state.raw<(allow: boolean) => void>();
+	let cleanupWarning = $state(false);
+	let reopen = $state(false);
 	let busy = $state(true);
 	let report = $state.raw<Report>();
 	let preview = $state.raw<Row[]>([]);
@@ -46,11 +54,15 @@
 
 	async function run(deep = false) {
 		busy = true;
+		const previous = __FOX_FIREFOX__ && deep ? report : undefined;
 		if (deep || !report?.rows.length) report = undefined;
 		preview = [];
 		status = "Reading this tab…";
 		try {
 			report = await scan(deep, {
+				reopen: () => (reopen = true),
+				warn: (failed) => (cleanupWarning = failed),
+				confirm: (callback) => (answer = callback),
 				host: (value) => (host = value),
 				status: (value) => (status = value),
 				document: (id) => {
@@ -62,7 +74,7 @@
 			});
 			status = report.title;
 		} catch (error) {
-			report = undefined;
+			report = __FOX_FIREFOX__ && error instanceof ReloadRefused ? previous : undefined;
 			status = error instanceof Error ? error.message : String(error);
 		} finally {
 			preview = [];
@@ -100,30 +112,34 @@
 <main class={{ compact, still: reduceMotion }}>
 	<div class="toolbar">
 		<strong id="host" dir="auto">{host}</strong>
-		<button id="again" disabled={busy} onclick={() => run()} title="Rescan" aria-label="Rescan">
-			<svg
-				viewBox="0 0 20 20"
-				width="16"
-				height="16"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.8"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
+		{#if __FOX_FIREFOX__ && reopen}
+			<small role="status">Reopen Fox Dive to scan again</small>
+		{:else}
+			<button id="again" disabled={busy} onclick={() => run()} title="Rescan" aria-label="Rescan">
+				<svg
+					viewBox="0 0 20 20"
+					width="16"
+					height="16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M17 8a7 7 0 1 0 0 5M17 3v5h-5" />
+				</svg>
+			</button>
+			<button
+				id="deep"
+				disabled={busy && !answer}
+				onclick={() => (answer ? answer(true) : run(true))}
+				aria-describedby="reload-help"
+				title="Save your work first. Reload this tab to check document response headers."
 			>
-				<path d="M17 8a7 7 0 1 0 0 5M17 3v5h-5" />
-			</svg>
-		</button>
-		<button
-			id="deep"
-			disabled={busy}
-			onclick={() => run(true)}
-			aria-describedby="reload-help"
-			title="Save your work first. Reload this tab to check document response headers."
-		>
-			Reload &amp; scan
-		</button>
+				{__FOX_FIREFOX__ && answer ? "Allow & reload" : "Reload & scan"}
+			</button>
+		{/if}
 	</div>
 
 	<div class="summary-line">
@@ -140,16 +156,20 @@
 					? "Early results · " + status
 					: status}
 		</h1>
-		<button
-			id="settings"
-			aria-expanded={settings}
-			aria-controls="preferences"
-			onclick={() => {
-				settings = !settings;
-			}}
-		>
-			Settings
-		</button>
+		{#if __FOX_FIREFOX__ && answer}
+			<button onclick={() => answer?.(false)}>Cancel</button>
+		{:else}
+			<button
+				id="settings"
+				aria-expanded={settings}
+				aria-controls="preferences"
+				onclick={() => {
+					settings = !settings;
+				}}
+			>
+				Settings
+			</button>
+		{/if}
 	</div>
 	<section id="preferences" hidden={!settings} aria-label="Settings">
 		<div class="options">
@@ -176,6 +196,9 @@
 			first. Ordinary scans skip header access.
 		</p>
 	</section>
+	{#if __FOX_FIREFOX__ && cleanupWarning}<p class="hint" role="alert">
+			Could not confirm cleanup. Check site access in Firefox Add-ons Manager.
+		</p>{/if}
 	{#if report || preview.length}
 		<section id="content" aria-label="Scan report">
 			{#if !busy && report?.interrupted}
@@ -248,7 +271,7 @@
 				</details>
 			{/if}
 		</section>
-	{:else if !busy}
+	{:else if !busy && !reopen}
 		<p class="hint">Use Rescan on a regular web page to try again without reloading.</p>
 	{/if}
 </main>

@@ -121,6 +121,19 @@ test("reload matches one request, returns only booleans and detaches on success 
 			assert.equal(e.listeners.size, 0);
 	}
 
+	// A Firefox port disconnect must stop observing the tab immediately.
+	const controller = new AbortController();
+	const interrupted = reloadSignals(
+		tab,
+		plan,
+		api as unknown as Parameters<typeof reloadSignals>[2],
+		controller.signal,
+	);
+	controller.abort(Error("Port closed"));
+	await assert.rejects(interrupted, /Port closed/);
+	for (const e of [onBeforeRequest, onCompleted, onErrorOccurred, onUpdated])
+		assert.equal(e.listeners.size, 0);
+
 	// Firefox may deliver both tab updates before the first webRequest callback.
 	const granted = {
 		...api,
