@@ -28,5 +28,17 @@
     "selector": "button.el-button:is([ariadisabled=\"true\"],[ariadisabled=\"false\"]) > span",
     "reason": "Element Plus server-rendered button state and label.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "elementplusSwitch",
+    "selector": ".el-switch > input.el-switch__input[role=\"switch\"] ~ .el-switch__core > .el-switch__action",
+    "specificity": "distinctive",
+    "reason": "Element Plus places the switch input beside a track containing a separate action element."
+  },
+  {
+    "key": "elementplusRate",
+    "selector": ".el-rate[role=\"slider\"] > .el-rate__item > i.el-icon.el-rate__icon > :not(.el-rate__decimal)",
+    "specificity": "distinctive",
+    "reason": "Element Plus rating items render icon content inside the shared ElIcon wrapper. A fractional overlay alone is insufficient."
   }
 ]

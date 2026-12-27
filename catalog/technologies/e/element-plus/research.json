@@ -1,14 +1,18 @@
 {
   "runtime": {
-    "status": "untested",
-    "reason": "No target binding check. A stable own property could identify a component without distinctive markup."
+    "status": "investigated",
+    "reason": "Vue mount evidence is shared with the Element UI controls. No separate component binding was needed."
   },
   "javascript": {
-    "status": "untested",
-    "reason": "The runner executes bundled code but does not score its AST. An owned bundle signature might cover programmatic usage."
+    "status": "investigated",
+    "reason": "The local switch and rating bundles produced dependency findings without direct Element Plus votes. Inline markup and SSR may have no application bundle."
   },
   "css": {
     "status": "investigated",
     "reason": "Tested full and component styles against Element UI and unrelated themes. Renamed selectors, absent styles and unreadable CSS remain gaps."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Switch input and action structure and rating icon content survived six releases, server rendering and alternate icons. Custom namespaces and exact markup copies limit attribution."
   }
 }

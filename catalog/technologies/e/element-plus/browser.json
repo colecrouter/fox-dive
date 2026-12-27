@@ -127,5 +127,35 @@
     "stylesheet": {
       "file": "dist/vuetify.css"
     }
+  },
+  {
+    "pattern": "Custom rating icons without SVG",
+    "expected": true,
+    "html": "",
+    "ready": ".el-rate__icon > span.custom",
+    "package": "element-plus",
+    "entry": "import {createApp,h} from 'vue';import {ElRate} from 'element-plus';const icon=()=>h('span',{class:'custom'},'X');createApp({render:()=>h(ElRate,{modelValue:3,icons:[icon,icon,icon],voidIcon:icon})}).mount(root)"
+  },
+  {
+    "pattern": "Element UI switch",
+    "expected": false,
+    "html": "",
+    "ready": ".el-switch",
+    "package": "element-ui",
+    "alias": {
+      "vue": "vue2"
+    },
+    "entry": "import Vue from 'vue';import Control from 'element-ui/lib/switch';new Vue({render:h=>h(Control,{props:{value:true}})}).$mount(root)"
+  },
+  {
+    "pattern": "Element UI rate",
+    "expected": false,
+    "html": "",
+    "ready": ".el-rate",
+    "package": "element-ui",
+    "alias": {
+      "vue": "vue2"
+    },
+    "entry": "import Vue from 'vue';import Control from 'element-ui/lib/rate';new Vue({render:h=>h(Control,{props:{value:2.5,disabled:true,iconClasses:['el-icon','el-icon','el-icon']}})}).$mount(root)"
   }
 ]
