@@ -30,7 +30,7 @@ Use `vp run catalog --help` for page contributions and `vp run fingerprints --he
 
 ### 1. Define the claim and check the source
 
-- [ ] Read the [research profile](docs/research/profiles.md). Record sources, observed versions, distribution variants, lookalikes and limits in the entry’s `notes.md`. Explain why you rejected tempting weak signals.
+- [ ] Read the [research profile](docs/research/profiles.md). Record sources, observed versions, distribution variants, lookalikes and limits in the entry’s `notes.md`. Check which common variants a successful example leaves untested. For a CDN script, consider the unminified file, companion styles and a request that survives element removal. Note what you exercised, what remains uncertain and why you rejected weak signals.
 - [ ] Choose [layers and functions](catalog/README.md#layers-functions-and-evidence) that help someone find the technology. Check whether a component can identify the [parent product](catalog/README.md#product-names-and-component-evidence). Keep independently useful matches visible.
 - [ ] Identify what you wrote, what you observed and what you copied or generated from third-party material. Apply the [licensing policy](#catalog-licensing-and-attribution) to each part of the contribution.
 - [ ] Check the official product URL and [artwork](catalog/README.md#popup-icons). Record the source, terms, changes and packaged credit for included artwork. If using a fallback, note why (no suitable mark, uncertain identity or terms, or pending review). Product icons are optional.

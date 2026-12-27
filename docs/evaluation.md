@@ -11,6 +11,16 @@ A technology's coverage and the strength of a particular finding answer differen
 
 Separate rendered applications, inert HTML, passive requests and bundled JavaScript into identifiable cohorts. Record unavailable inputs and abstentions. Label targets before inspecting predictions. Include different usage patterns and versions. For catalogue negatives, choose [plausible collisions](../CONTRIBUTING.md#3-choose-and-implement-evidence) such as another product with shared markup. Omit negatives when no such case is known. Exclude duplicate development examples and inspect secondary findings. Once a result informs a change, that case becomes regression evidence.
 
+## Independent inputs and derived cases
+
+Freeze the original examples before inspecting predictions. Keep the source, expected product, assigned controls, acquisition mode, baseline revision and a digest of each input in the evaluator's private manifest. Preserve the actual inputs so a reviewer can reproduce the run when a publisher changes a page.
+
+When isolating a signal, save a separate case. Record the parent digest, exact transformation, reason, evidence expected to remain and derived digest. Review the difference before scoring. For example, removing an external SDK loader can isolate an inline initialization call. Removing every external script also erases a page whose only declaration is a ResourceLoader startup URL. Check that the intended declaration survived.
+
+Score the same frozen inputs on both revisions and reconcile the scored signatures with the manifest. Compare originals and variations separately. If a preparation error surfaces after scoring, preserve the first results, record the correction and report which decisions changed. Count related variations as correlated evidence.
+
+Review every secondary finding, including on successful cases. Compare the observed signals with actual dependencies, source maps or an isolated reproduction. Record whether each extra product is supported, a collision or unresolved. Keep discoveries outside the assigned controls separate from the prespecified control counts. The [closing trial](research/independent-validation.md#closing-trial-27-december-2026) shows how to report corrections and browser differences.
+
 ## Reading a case result
 
 The [scorer](../tools/evaluation/score.mts) compares one target with its label. A positive counts as a hit at Probable or Confirmed. On a negative, the same levels count as a false positive. Other technologies go in `other` for review. A case labeled for React alone says nothing about whether Vue is present.

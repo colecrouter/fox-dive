@@ -2,16 +2,35 @@
 
 ## Running a delegated catalog batch
 
+The [Fox Dive batch skill](../../.agents/skills/fox-dive-batch/SKILL.md) summarizes worker selection and coordination.
+
 The [December 26 expansion](catalog-batch.md) used three groups of twenty assignments after the pilot. Each group included both missing products and uncovered releases. Split large groups by technology family so that one reviewer can examine the lookalikes, shared dependencies and alternative versions together. Keep a single owner for shared collector changes and for the final catalog.
 
-1. **Selection lead.** Give separate scouts responsibility for adoption and for gaps in existing coverage. Ask them to record adoption evidence before looking for detection signals. Prefer direct use across unrelated applications. Identify the sampling limits of package counts, surveys and technology crawls. A ranking based on recognizable sites favors conspicuous integrations. Require a common usage that hides an obvious signal, a convincing lookalike and an accessible way to reproduce both. The lead checks sources, reconciles aliases and chooses the candidates.
-2. **Independent evaluator.** Give a fresh reviewer just the product, scope and target versions. Have them freeze labeled examples and their provenance outside the catalog before seeing draft rules, author fixtures or predictions. Include a different integration and a close substitute. Record the revision and input digests. Exclude duplicates when reconciling the two sets.
+1. **Selection lead.** Give separate scouts responsibility for adoption and for gaps in existing coverage. Ask them to record adoption evidence before looking for detection signals. Prefer direct use across unrelated applications. Identify the sampling limits of package counts, surveys and technology crawls. A ranking based on recognizable sites favors conspicuous integrations. Find a common usage that hides an obvious signal. Where a genuine lookalike exists, record how to reproduce the collision risk. The lead checks sources, reconciles aliases and chooses the candidates.
+2. **Independent evaluator.** Give a fresh reviewer just the product, scope and target versions. Have them freeze labeled examples and their provenance outside the catalog before seeing draft rules, author fixtures or predictions. Include an alternative distribution or integration and a real close substitute where one exists. Record the revision and input digests. Exclude duplicates when reconciling the two sets.
 3. **Authors.** Assign one isolated draft per entry. Use faster workers for source inventories, metadata, artwork provenance and fixture preparation. Give uncertain attribution and version differences to an experienced author. Follow the [catalog checklist](../../CONTRIBUTING.md#catalog-changes). Return the draft, frozen comparison, reasons for misses and the focused fixture result. Flag any shared dependency or engine change for the coordinator.
-4. **Coordinator.** Review specificity, cost, product scope, artwork terms and official links. Score the frozen drafts on the independent examples. Once a failure informs a revision, keep it as regression evidence and use fresh cases for another independent assessment. Decide whether to ship, retain for research or decline each entry. Integrate accepted files, regenerate the backlog and run `vp run verify`.
+4. **Reviewer.** Reconcile the inventory with the exact draft revision. Check specificity, cost, product scope, artwork terms and official links. Return a report with a disposition for every gap.
+5. **Coordinator.** After review passes, have the evaluator score the reviewed revision against the frozen baseline. Once a failure informs a revision, keep it as regression evidence and use fresh cases for another independent assessment. Decide whether to ship, retain for research or decline each entry. Integrate accepted files, regenerate the backlog and run `vp run verify`.
 
 Track fixed recoveries, regressions, new misses, control activations, independent outcomes and review rounds per entry. Compare the same input signatures on both sides and retain the initial results even after a disputed label is reviewed. Run a live local comparison when a reduced capture strips a channel such as stylesheet contents, mounted editor classes or script timing.
 
 Scale by adding independent groups as review capacity grows. Carry forward a single list of assigned IDs, frozen inputs and unresolved decisions. If multiple entries stall on the same evidence source, isolate that limitation for engineering review before assigning more of that kind.
+
+### Coverage inventory
+
+Before implementation, have the author or a research worker list the common distributions in scope, the evidence each can expose and a source for each claim. Start with the [research profiles](profiles.md). Check actual release files and redirects. A package listing alone says little about which files reach a browser.
+
+During review, require a case or a reason for every row. A row is **covered** when a case exercises the intended signal, **deferred** when a known opportunity needs later work, **ambiguous** when attribution is unreliable, or **unavailable** when the evidence could not be obtained. Give deferred rows a next step and unavailable rows the acquisition limit. These are review terms. Keep them in the comparison report and use the existing channel statuses in `research.json`.
+
+An example inventory for a Quill review follows. The rows illustrate the evidence a reviewer should ask for.
+
+| Distribution and source | Evidence to isolate | Review outcome |
+| --- | --- | --- |
+| [Publisher CDN](../../catalog/technologies/q/quill/resources.json) | Snow stylesheet imported without an editor script | Covered by the [CSS import fixture](../../catalog/technologies/q/quill/fixtures.json) |
+| [Bundled editor](../../tests/validation/fresh/closing-apps.json) | Mounted editor after formatting a block quote | Covered by the rendered Quill recipe. The page match leaves bundle-only detection unproven. |
+| Renamed local theme | Filename alone | Ambiguous because another site can reuse the name |
+
+Check the signal that fired, even on a passing case. If an unrelated loader or a generator tag explains the result, request an isolated variation. Compare static and rendered evidence when mounting, fallback parsing or script removal could change the outcome. Keep the list proportional to the agreed versions and integrations.
 
 ### Batch handoffs
 
@@ -45,15 +64,15 @@ console.log(JSON.stringify(nextAssignments(batch), null, 2));
 EOF
 ```
 
-Record each result on its entry and rerun the same invocation. Use `coverage` for an existing product. Artifact references are nonempty strings such as paths in the coordinator's workspace.
+Record each result on its entry and rerun the same invocation. Use `coverage` for an existing product. Artifact references are nonempty strings such as paths in the coordinator's workspace. The [batch validator](../../tools/catalog/batch.mts) checks routing, ownership and revision order. The coordinator checks the referenced evidence. Keep the inventory in `draft.comparison` and [input provenance](../evaluation.md#independent-inputs-and-derived-cases) in the private `holdout.manifest`. Extra record fields fail validation.
 
 | Assignment | What to record |
 | --- | --- |
 | `freeze-holdout` | `holdout` with `manifest` and `baselineRevision`. The evaluator freezes independent inputs, labels, provenance and input digests before seeing draft material. Keep the manifest private to the evaluator and coordinator. |
 | `resolve-artwork` | `artwork` with `disposition` (`retain`, `include` or `omit`) and `evidence`. Record publisher source and reuse terms for included artwork, or the reason for retaining or omitting it. Give the author the approved disposition for the draft. |
 | `author` | `draft` with `directory`, `revision`, `developmentFreeze`, `comparison` and `fixtures`. Use an isolated directory ending in the technology ID. Use a commit or immutable artifact digest as the revision. |
-| `review` | `review` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Check rule specificity, cost, integration variants, links, artwork and focused fixtures. |
-| `evaluate` | `evaluation` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Score the unchanged inputs against the baseline and reviewed draft. Reconcile duplicates with development cases before scoring. |
+| `review` | `review` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Reconcile each inventory row with the observed signal or documented gap. Check links, artwork and focused fixtures. |
+| `evaluate` | `evaluation` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Score the unchanged inputs against the baseline and reviewed draft. Reconcile duplicates with development cases before scoring. Report secondary findings, control activations and any static versus rendered differences. |
 | `decide` | `decision` with `outcome` (`ship`, `research` or `decline`) and `reason`. For another round, archive the record and clear the draft, review and evaluation. Replace the holdout if its results informed revisions. Preserve the original development freeze and retain disclosed misses as regressions. |
 
 For existing entries, copy the entry to `DRAFT` and run `vp run catalog evaluate ID --split development --draft DRAFT --freeze PATH` before editing. For a new page entry, start with `vp run catalog new ID "Product name" scripts.example.org --draft DRAFT`. Replace the synthetic fixtures with the initial development cases before freezing the scaffold result with the same command. Record that starting point in the notes. After edits, rerun with `--compare PATH` in place of `--freeze PATH`. Include `--render` on both runs when comparing existing trusted browser cases. Use `vp run catalog inspect DRAFT` for focused fixtures and `vp run fingerprints inspect ID` for reference entries. See the [evaluation guide](../evaluation.md) for reports and browser setup.
