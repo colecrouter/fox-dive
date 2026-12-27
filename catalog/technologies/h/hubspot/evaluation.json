@@ -301,5 +301,41 @@
         "initiatorType": "fetch"
       }
     ]
+  },
+  {
+    "pattern": "Removed EU form iframe",
+    "source": "Local Chromium SDK replay",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72",
+        "initiatorType": "iframe"
+      }
+    ]
+  },
+  {
+    "pattern": "Form application path fetched as data",
+    "source": "Synthetic lookalike",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Frame path suffix",
+    "source": "Synthetic lookalike",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.hsforms.net/ui-forms-embed-components-app/frame.html.bak?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72",
+        "initiatorType": "iframe"
+      }
+    ]
   }
 ]

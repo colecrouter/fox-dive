@@ -84,5 +84,17 @@
     "specificity": "distinctive",
     "reason": "HubSpot CTA loader script.",
     "path": "/cta/current.js"
+  },
+  {
+    "key": "hubspotFrameRequest",
+    "hosts": [
+      "js.hsforms.net",
+      "js-eu1.hsforms.net"
+    ],
+    "tag": "request",
+    "initiator": "iframe",
+    "path": "/ui-forms-embed-components-app/frame.html",
+    "specificity": "distinctive",
+    "reason": "An iframe requested the HubSpot embedded form application."
   }
 ]

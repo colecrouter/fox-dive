@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Publisher WordPress and CDN releases support identified form containers and legacy form markup. The exact generator tag was observed on HubSpot properties. Rejected inline source text, empty and partial attributes, and body metadata."
+    "reason": "The publisher frame loader defaults to na1, checks form ID syntax and inserts a direct iframe on the embed application path. A regionless placeholder alone remains insufficient."
   },
   "resources": {
     "status": "investigated",
@@ -9,7 +9,7 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Script initiator only. Publisher loader produced timing after removal in isolated Chromium. Two third-party wrappers independently attempted the legacy alias locally. The CTA loader signal survived node removal with an isolated Chromium stub response. The ordinary rendered fixture measures the late declaration because the harness blocks the external request. Fetch initiators stayed clear."
+    "reason": "Observed iframe timing for the EU1 form application in isolated Chromium. This indicates an attempt and can survive node removal. Script initiator only. Publisher loader produced timing after removal in isolated Chromium. Two third-party wrappers independently attempted the legacy alias locally. The CTA loader signal survived node removal with an isolated Chromium stub response. The ordinary rendered fixture measures the late declaration because the harness blocks the external request. Fetch initiators stayed clear."
   },
   "runtime": {
     "status": "investigated",

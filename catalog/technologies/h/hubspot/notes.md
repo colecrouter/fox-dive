@@ -26,7 +26,7 @@ The existing labels and inputs remain in the rendered recipes and [development o
 | Lazy inline create call, no loader yet | Unsupported static mechanism. A legitimate configuration can remain unobserved until a real loader or runtime function appears. |
 | Rendered legacy form snapshot | Incomplete synthetic markup. The publisher renderer also supplies both identifiers, which distinguish generated forms from imported class/ID examples. A stripped real form can still be missed. |
 | CMS powered-by header | Suspected invalid label as publisher evidence. The proposed header value was absent from the first-party samples. An older or differently hosted source could support reopening this. |
-| Late mounted form frame | Incomplete synthetic markup. The sample omits the region required by the publisher's frame and uses a placeholder form ID. |
+| Late mounted form frame | Suspected invalid label. The publisher loader defaults the missing region to `na1` but rejects the placeholder form ID `x`. See the replay below. |
 
 ## Limits
 
@@ -39,3 +39,11 @@ HubSpot's [HubL CTA tag documentation](https://developers.hubspot.com/docs/cms/r
 The rendered draft freeze began at 2026-12-26 07:11:30 UTC on `fc173a1d`. The final rendered `--compare` retained 37 fixed outcomes, with 16/20 positives and 0/21 control matches, four unresolved misses and zero regressions. Added cases scored 4/4 positives and 0/7 control matches. The fixed misses were the inline-only create call (unsupported static mechanism), legacy snapshot and late frame (ambiguous attribution from incomplete markup), and CMS header (suspected invalid label). The direct rendered `--compare --json` confirmed the CTA loader reason with no secondary findings on the added cases. Existing shared CDN controls reported cdnjs and jsDelivr. Focused `vp run catalog <draft>` passed 10 positive and 20 negative fixtures.
 
 The first comparison had one new miss because the renderer aborts external routes and collected no timing after node removal. The second comparison used late insertion for the rendered recipe. A separate isolated Chromium check fulfilled the loader and source-map paths with local stubs, removed both nodes, and verified that only the exact loader triggered from script timing. Publisher code was inspected as delivery evidence only. Current-editor CTA loaders, proxied URLs and live CTA initialization were unavailable in this check. A declaration or timing entry can survive a failed or copied embed, and blocked or evicted requests can leave no timing evidence.
+
+## Mounted forms, 27 December 2026
+
+The 01:45 UTC rendered freeze at `6b202e1` matched 20/24 positives and 0/28 controls. The [default loader](https://js.hsforms.net/forms/embed/25858380.js) and [EU1 loader](https://js-eu1.hsforms.net/forms/embed/25858380.js) had the same SHA-256, `01f2b27ed4542d0ac9f125604a701ea3a44bddb0df83902d3a8db96245a6f8e6`. This corrects the previous region assumption. The loader defaults to na1 and checks UUID syntax before creating the iframe.
+
+In fresh Chromium pages, insert the local loader bytes after a frame container, remove the script element and block external requests. With a UUID and positive portal ID, both an omitted region and explicit EU1 produced an embedded application frame and an iframe timing entry. Replay captured markup and timing independently. The placeholder form ID x and a zero portal ID produced neither. No form contents or submissions were required. The new checks attribute a declaration or request, even when delivery fails. Exact copies may match. Other regional frame hosts remain unverified.
+
+One iteration added the direct child iframe and exact request path on the two observed hosts. The frozen counts held. Added inputs matched 4/4 with 0/7 false positives, including path and host lookalikes and a fetch control. The synthetic late mount still lacks valid configuration. Keep its label pending independent review. The other three misses retain their earlier dispositions. No new runtime binding or JavaScript fingerprint was needed.

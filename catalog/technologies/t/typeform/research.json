@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Corroborated live or widget markup and direct iframe declarations on form.typeform.com qualify. A lone attribute may be a template. Organization subdomains and custom form routes remain untested."
+    "reason": "The live SDK sets loading and loaded flags on the container and accepts an EU region option. Require a live ID and corroboration. A lone ID may be stale."
   },
   "resources": {
     "status": "investigated",
@@ -9,15 +9,15 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Chromium observed both SDK paths after removing scripts fulfilled with inert local responses. The legacy observation supplements existing simulated timing."
+    "reason": "Local SDK runs observed fetch requests to the US and EU single-embed endpoints. Existing loader rules cover script timing after removal. Standalone API fetches were not used to infer a mounted embed."
   },
   "css": {
     "status": "untested",
     "reason": "No stylesheet capture or trusted local application was supplied; embed styles can be cross-origin and conditional."
   },
   "runtime": {
-    "status": "untested",
-    "reason": "No trusted local app was available to compare Typeform embed initialization with an unrelated iframe control."
+    "status": "investigated",
+    "reason": "The publisher SDK exposes window.tf in Chromium. The container state identifies live embeds without depending on that global. The legacy distribution lacks the tested state flags."
   },
   "javascript": {
     "status": "untested",

@@ -1,7 +1,7 @@
 [
   {
-    "selector": "div[data-tf-widget]:not([data-tf-widget=\"\"]):is([data-tf-hidden], [data-tf-height], [data-tf-opacity], [data-tf-iframe-props]), div[data-tf-live]:not([data-tf-live=\"\"]):is([data-tf-hidden], [data-tf-height], [data-tf-iframe-props])",
-    "reason": "A Typeform embed container declares a form identifier and embed options.",
+    "selector": "div[data-tf-widget]:not([data-tf-widget=\"\"]):is([data-tf-hidden], [data-tf-height], [data-tf-opacity], [data-tf-iframe-props])",
+    "reason": "Typeform widget container declares a form identifier and embed options.",
     "key": "typeformEmbed",
     "specificity": "distinctive"
   },
@@ -10,5 +10,11 @@
     "selector": "iframe:is([src^=\"https://form.typeform.com/to/\"], [src^=\"//form.typeform.com/to/\"]):not([src$=\"/to/\"], [src*=\"/to/?\"], [src*=\"/to/#\"], [src*=\"/to//\"])",
     "specificity": "distinctive",
     "reason": "An iframe declares a form on the Typeform form host."
+  },
+  {
+    "key": "typeformLive",
+    "selector": "div[data-tf-live]:not([data-tf-live=\"\"],[data-tf-live*=\" \"],[data-tf-live*=\"{\"]):is([data-tf-hidden],[data-tf-height],[data-tf-iframe-props],[data-tf-loading=\"true\"],[data-tf-loaded=\"true\"],[data-tf-region=\"eu\"])",
+    "specificity": "distinctive",
+    "reason": "Typeform live embed declares options or carries an SDK loading or loaded flag."
   }
 ]

@@ -10,5 +10,23 @@
     "expected": false,
     "html": "<script data-tf-live=\"fixtureLive\" src=\"https://example.invalid/other.js\"></script>",
     "ready": "script[data-tf-live]"
+  },
+  {
+    "pattern": "Live SDK request pending",
+    "expected": true,
+    "html": "<div data-tf-live=\"fixtureLive\" ></div><script>document.querySelector(\"[data-tf-live]\").dataset.tfLoading=\"true\"</script>",
+    "ready": "[data-tf-loading]"
+  },
+  {
+    "pattern": "EU live embed after loading",
+    "expected": true,
+    "html": "<div data-tf-live=\"fixtureLive\" data-tf-region=\"eu\"></div><script>document.querySelector(\"[data-tf-live]\").dataset.tfLoaded=\"true\"</script>",
+    "ready": "[data-tf-loaded]"
+  },
+  {
+    "pattern": "A live ID and a separate loading flag",
+    "expected": false,
+    "html": "<div data-tf-live=\"fixtureLive\" ></div><span data-tf-loading=\"true\"></span>",
+    "ready": "span"
   }
 ]

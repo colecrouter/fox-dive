@@ -46,5 +46,17 @@
     "expected": false,
     "html": "<main></main><script>const node=document.createElement(\"script\");node.src=\"https://js.hscta.net/cta/current.js.map\";document.head.append(node);document.querySelector(\"main\").dataset.mounted=\"yes\";</script>",
     "ready": "main[data-mounted=\"yes\"]"
+  },
+  {
+    "pattern": "Publisher frame inserted without a region",
+    "expected": true,
+    "html": "<div class=\"hs-form-frame\" data-portal-id=\"1234567\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></div><script>const f=document.createElement(\"iframe\");f.src=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\";document.querySelector(\".hs-form-frame\").append(f)</script>",
+    "ready": ".hs-form-frame > iframe"
+  },
+  {
+    "pattern": "Unrelated iframe inside a copied container",
+    "expected": false,
+    "html": "<div class=\"hs-form-frame\"><iframe src=\"https://example.invalid/frame.html\"></iframe></div>",
+    "ready": ".hs-form-frame > iframe"
   }
 ]

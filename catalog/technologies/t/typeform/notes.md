@@ -15,3 +15,11 @@ At revision `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f` on 2026-12-26 UTC, the 06
 A placeholder alone is ambiguous. The revised rule asks for an embed option on the container, an SDK reference or a direct iframe declaration. A standalone live ID can still be valid. The markup and rendered examples remain labeled positive, documenting the resulting abstentions. This check cannot validate a form ID or tell whether the frame loaded. Organization subdomains and custom hosts are outside its scope.
 
 At 07:11 UTC the second review froze 10/10 positives with 0/10 false positives. The final rules retained 8/10 positives on those inputs. The disputed direct frame activated as expected, yielding one raw control match. Three added positives matched and seven added controls stayed clear. The portable suite has 11/13 positives and 0/16 control matches after the label review.
+
+## Live embed lifecycle, 27 December 2026
+
+The 01:45 UTC rendered freeze at `6b202e1` matched 11/13 positives and 0/16 controls. In local Chromium, inject the [current SDK](https://embed.typeform.com/next/embed.js) inline after a live container, then remove the script. Block external requests. SDK SHA-256 was `b0109ef34066eb86c0124d2d2b4dc386b3ba43e90f576aca75a3b7d14dcff52b`.
+
+Both the synthetic live ID and a sample placeholder triggered a single-embed fetch with the SDK present. The loading flag remained true after an aborted request. A local JSON response with inert HTML replaced that flag with the loaded flag. The EU region selected api.typeform.eu instead of api.typeform.com. The [legacy script](https://embed.typeform.com/embed.js) did not produce these flags. Replaying the captured markup alone detected pending and loaded cases without relying on a script URL or window.tf. These flags indicate SDK activity or copied state. They cannot prove a usable form.
+
+The first iteration accepted true loading or loaded flags on the live container. The second included the observed EU option. Both kept the fixed counts. Added inputs scored 5/5 and 0/8, including separate elements, template values, unknown region and false flags. Two lone-ID positives remain ambiguous. The existing sample control also has a nonempty live ID on a div. An unrelated script elsewhere on the page cannot reliably resolve that conflict. Keep all labels intact for independent evaluation.

@@ -16,5 +16,11 @@
     "specificity": "distinctive",
     "reason": "The generator meta tag names HubSpot.",
     "selector": "head > meta[name=\"generator\" i][content=\"HubSpot\"]"
+  },
+  {
+    "key": "hubspotEmbeddedFrame",
+    "selector": "div.hs-form-frame > iframe:is([src^=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html?\"],[src^=\"https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?\"])",
+    "specificity": "distinctive",
+    "reason": "HubSpot form container has a direct frame on the publisher embed application path."
   }
 ]

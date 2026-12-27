@@ -9,7 +9,9 @@
     "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1234567\"></div>",
     "<script src=\"https://js-na3.hs-scripts.com/1234567.js?integration=WordPress\"></script>",
     "<script src=\"//js.hscta.net/cta/current.js\"></script>",
-    "<script defer src=\"https://js.hscta.net/cta/current.js?cache=1\"></script>"
+    "<script defer src=\"https://js.hscta.net/cta/current.js?cache=1\"></script>",
+    "<div class=\"hs-form-frame\"><iframe src=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
+    "<div class=\"hs-form-frame\"><iframe src=\"https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>"
   ],
   "negative": [
     "<img src=\"https://f.hubspotusercontent00.net/hubfs/1/logo.png\"><a href=\"https://share.hsforms.com/abc\">Form</a>",
@@ -31,6 +33,10 @@
     "<script src=\"https://js.hscta.net/cta/current.js.map\"></script>",
     "<script src=\"https://js.hsforms.net/forms/embed/{hubId}.js\"></script><script src=\"https://js.hsforms.net/forms/embed/developer/{hubId}.js\"></script><script src=\"https://js.hs-scripts.com/{hubId}.js\"></script>",
     "<div class=\"hs-cta-embed\" data-hubspot-wrapper-cta-id=\"123\"><a href=\"https://js.hscta.net/cta/current.js\">CTA</a></div>",
-    "<script src=\"https://js.hscta.net/assets/other.js?next=/cta/current.js\"></script>"
+    "<script src=\"https://js.hscta.net/assets/other.js?next=/cta/current.js\"></script>",
+    "<div class=\"hs-form-frame\"><iframe src=\"https://js.hsforms.net.invalid/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
+    "<div class=\"hs-form-frame\"><iframe src=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html.old?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
+    "<div class=\"hs-form-frame\"><iframe src=\"https://example.invalid/?next=https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
+    "<div class=\"hs-form-frame\" data-form-id=\"{{form}}\" data-portal-id=\"1\"></div>"
   ]
 }
