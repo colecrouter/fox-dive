@@ -126,3 +126,39 @@ Review competing ownership at the source group level. The [PouchDB investigation
 1. Review the 24 exercised runtime routes first. Replaying just these upgrades moved 38 target results and two secondary editor findings to Confirmed. This needs no new scoring system.
 2. Decide whether to allow reviewed selector signatures to be identifying. Add schema and compiler tests together before promoting the three exercised CSS routes. These account for six more target upgrades.
 3. Review the teardown and split-script labels separately. Validate the 13 unexercised candidates with focused evidence. Preserve genuine competing implementations as controls.
+
+## Implementation and validation, 27 December 2026
+
+The audit above describes the starting revision. The follow-up promoted all 40 candidates in 30 entries. Exact CSS signatures can now identify a product at the existing threshold. A distinctive check may also contribute to an identifying combination. The compiler rejects combinations that cannot improve on a standalone result. The runtime collector, fingerprint assets and vote thresholds are unchanged.
+
+### Evidence beyond the initial browser set
+
+The first 29 entries retained all 914 development outcomes in the confidence-only comparison against `4990e1b`. Confirmed targets increased from 56 to 106, with 348/368 positive matches and 0/546 control matches. This includes markup, timing, bundles and rendered examples. The browser replay overlaps these counts.
+
+- Chromium with outbound requests blocked exercised Angular 19.2.14 with the version attribute removed, TinyMCE 8.9.0, Slick 1.8.1 and jQuery UI 1.13.3. jQuery 3.7.1 alone stayed at Likely without either plugin. Angular required both scope and context.
+- The same local harness read Bulma 1.0.4 standard and prefixed minified stylesheets and Mantine 7.17.8 core styles. Each identified its intended library with no truncation. Legacy Bulma retains Likely.
+- The recorded distribution replays for [Elementor](../../catalog/technologies/e/elementor/notes.md), [WooCommerce](../../catalog/technologies/w/woocommerce/notes.md), [Matomo](../../catalog/technologies/m/matomo/notes.md), [Mixpanel](../../catalog/technologies/m/mixpanel/notes.md) and [PostHog](../../catalog/technologies/p/posthog/notes.md) cover the remaining API shapes. Reused those observations and reran catalogue evaluation. These five installations were not recreated.
+- The [Shopify review](../../catalog/technologies/s/shopify/notes.md#section-confidence-27-december-2026) retained 8/8 positives and 0/12 control matches. A reduced Dawn example adds one Confirmed result. Buy Button alone did not qualify. Only the section and namespace pair was promoted.
+
+### Activity labels and residual gaps
+
+Compared the editor and MediaWiki drafts with the original labels before editing expectations. The comparison reported five browser regressions. The [CKEditor](../../catalog/technologies/c/ckeditor/notes.md) and [ProseMirror](../../catalog/technologies/p/prosemirror/notes.md) properties survive teardown. Their names alone yield Likely. The editable surface raises confidence to Confirmed. [MediaWiki](../../catalog/technologies/m/mediawiki/notes.md) now accepts configuration split across scripts. Typed partial declarations yield Likely with the page name present. Removed the redundant inline substring check. Comments, inert data and a throwing page-name getter stayed clear.
+
+Preserved the inputs and reclassified those five declarations. Four additional editor examples contain product code but lack a surviving runtime binding. Count them as misses. The CKEditor constructor and destroyed Inline bundles contain CKEditor code, the unmounted Tiptap bundle contains ProseMirror and the state-only recipe constructs EditorState. Do not add string matches just to recover these cases. Delivery-only editor labels remain pending the separate CDN review.
+
+The final Chromium replay had 119/124 positives and 0/101 assigned control matches. The original 113 positive hits all survived and 44 moved from Likely to Confirmed. Five declarations and one new Dawn case account for the additional hits. The four newly recorded bundle misses join the existing Bootstrap Button miss. No secondary names changed on the 224 original cases. These are development results.
+
+### Two-group ownership review
+
+Used the production index lookup to map each vote to the cached source observations, excluding extractor-only rows. Reviewed every two-group positive lost at three groups in the scoring table plus the browser breadcrumbs recipe. These are disclosed examples. The source names below remain useful across builds even when numeric group IDs change.
+
+| Examples | Two groups | Interpretation |
+| --- | --- | --- |
+| Sentry browser breadcrumbs | `_getSentryBreadcrumbHandler` and its `addSentryBreadcrumb` | Nested pair |
+| Sentry fetch transport | `makeFetchTransport` and its `makeRequest` | Nested pair |
+| Zustand, two export builds, vanilla and traditional | `createStoreImpl` and its `setState` | Same nested pair in four judgments |
+| gl-matrix | `mat3.invert` and `mat3.normalFromMat4` | Separate functions in one module |
+| Redux Toolkit export | Redux `compose` and `isPlainObject` | Both paths resolve to Redux within the wrapper |
+| UUID export | `unsafeStringify` and `_v4` | Separate modules |
+
+The nested pairs are correlated. No alternative owner appeared for them in this inventory. Collapsing each pair would remove the sole qualifying pair from these examples. Retain the two-group rule and record actual competing ownership before changing references. No baseline or holdout label was edited.

@@ -26,7 +26,7 @@
         "shopifySection",
         "shopifyGlobal"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     },
     {
       "allOf": [

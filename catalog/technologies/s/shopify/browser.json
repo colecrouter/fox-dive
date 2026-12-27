@@ -31,5 +31,11 @@
       "_cmp"
     ],
     "expected": false
+  },
+  {
+    "pattern": "Dawn theme section and Shopify namespace without delivery clues",
+    "html": "<div id=\"shopify-section-template--123__image_banner\"></div><script>var Shopify = Shopify || {}; Shopify.theme = {id: 123};</script>",
+    "ready": "[id^=\"shopify-section-\"]",
+    "expected": true
   }
 ]
