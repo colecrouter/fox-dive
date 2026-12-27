@@ -1,0 +1,109 @@
+[
+	{
+		"id": "ckeditor",
+		"pattern": "Shift handover checklist editing",
+		"expected": true,
+		"html": "<h1>Shift handover</h1><div id=\"draft\"><p>Incoming checks</p></div><button id=\"add\">Add checklist</button><output></output>",
+		"package": "ckeditor5",
+		"entry": "import { ClassicEditor, Essentials, Paragraph, TodoList } from './node_modules/ckeditor5/dist/browser/ckeditor5.js';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\n\nconst editorReady = ClassicEditor.create({\n  attachTo: document.querySelector('#draft'),\n  licenseKey: 'GPL',\n  plugins: [Essentials, Paragraph, TodoList],\n  toolbar: ['todoList', 'undo']\n});\ndocument.querySelector('#add').onclick = async () => {\n  const editor = await editorReady;\n  editor.execute('todoList');\n  if (editor.getData().includes('todo-list')) done('Checklist saved');\n};",
+		"ready": "output[data-done]",
+		"controls": ["quill", "prosemirror"],
+		"stylesheet": {
+			"file": "dist/ckeditor5.css"
+		},
+		"click": "#add"
+	},
+	{
+		"id": "ckeditor",
+		"pattern": "Inline bulletin hyperlink publishing",
+		"expected": true,
+		"html": "<h1>Library bulletin</h1><div id=\"bulletin\"><p>Branch hours</p></div><output></output>",
+		"package": "ckeditor5",
+		"entry": "import { InlineEditor, Essentials, Paragraph, Link } from './node_modules/ckeditor5/dist/browser/ckeditor5.js';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\n\nInlineEditor.create(document.querySelector('#bulletin'), {\n  licenseKey: 'GPL',\n  plugins: [Essentials, Paragraph, Link],\n  toolbar: ['link']\n}).then((editor) => {\n  editor.model.change((writer) => {\n    writer.setSelection(writer.createRangeIn(editor.model.document.getRoot().getChild(0)));\n  });\n  editor.execute('link', '/branches/hours');\n  if (editor.getData().includes('href=\"/branches/hours\"')) done('Branch hours linked');\n});",
+		"ready": "output[data-done]",
+		"controls": ["quill", "prosemirror"],
+		"stylesheet": {
+			"file": "dist/ckeditor5.css"
+		}
+	},
+	{
+		"id": "prosemirror",
+		"pattern": "Incident log with structured insertion and selection",
+		"expected": true,
+		"html": "<h1>Incident log</h1><div id=\"log\"></div><button id=\"stamp\">Insert timestamp</button><output></output>",
+		"package": "prosemirror-view",
+		"entry": "import { EditorState, TextSelection } from 'prosemirror-state';\nimport { EditorView } from 'prosemirror-view';\nimport { schema } from 'prosemirror-schema-basic';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\n\nconst doc = schema.node('doc', null, [schema.node('paragraph', null, schema.text('Gate checked'))]);\nconst view = new EditorView(document.querySelector('#log'), {\n  state: EditorState.create({ doc })\n});\ndocument.querySelector('#stamp').onclick = () => {\n  const timestamp = schema.text('06:45 ', [schema.marks.code.create()]);\n  view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 1)).replaceSelectionWith(timestamp, false));\n  if (view.dom.querySelector('code')?.textContent === '06:45 ') done('Timestamp inserted');\n};",
+		"ready": "output[data-done]",
+		"controls": ["ckeditor", "quill"],
+		"stylesheet": {
+			"file": "style/prosemirror.css"
+		},
+		"click": "#stamp"
+	},
+	{
+		"id": "quill",
+		"pattern": "Trail report with image embed and formatted caption",
+		"expected": true,
+		"html": "<h1>Trail report</h1><div id=\"report\"></div><output></output>",
+		"package": "quill",
+		"entry": "import Quill from 'quill';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\n\nconst quill = new Quill('#report', { theme: 'snow', modules: { toolbar: [['italic'], ['image']] } });\nquill.setText('Footbridge inspection');\nquill.formatText(0, quill.getLength() - 1, 'italic', true);\nquill.insertEmbed(0, 'image', 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');\nconst photo = quill.root.querySelector('img');\nphoto.alt = 'Footbridge photograph';\nphoto.decode().then(() => {\n  if (quill.root.querySelector('em')?.textContent === 'Footbridge inspection') done('Photo and caption added');\n});",
+		"ready": "output[data-done]",
+		"controls": ["ckeditor", "prosemirror"],
+		"stylesheet": {
+			"file": "dist/quill.snow.css"
+		}
+	},
+	{
+		"id": "leaflet",
+		"pattern": "Survey boundary and plot popup",
+		"expected": true,
+		"html": "<h1>Wetland survey</h1><div id=\"map\" style=\"height:300px\"></div><output></output>",
+		"package": "leaflet",
+		"entry": "import L from 'leaflet';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\n\nconst map = L.map('map', { attributionControl: false }).setView([45.52, -122.68], 13);\nconst plots = L.geoJSON({\n  type: 'Feature',\n  properties: { name: 'North transect' },\n  geometry: { type: 'Polygon', coordinates: [[[-122.69,45.52],[-122.67,45.52],[-122.68,45.53],[-122.69,45.52]]] }\n}, {\n  onEachFeature: (plot, layer) => layer.bindPopup(plot.properties.name)\n}).addTo(map);\nmap.fitBounds(plots.getBounds(), { animate: false });\nmap.on('popupopen', ({ popup }) => {\n  if (popup.getElement()?.textContent.includes('North transect')) done('Transect selected');\n});\nplots.getLayers()[0].openPopup();",
+		"ready": "output[data-done]",
+		"controls": ["maplibre-gl-js", "mapbox-gl-js"],
+		"stylesheet": {
+			"file": "dist/leaflet.css"
+		}
+	},
+	{
+		"id": "leaflet",
+		"pattern": "Floor plan with selectable refuge area",
+		"expected": true,
+		"html": "<h1>Evacuation plan</h1><button id=\"focus\">Show refuge area</button><div id=\"plan\" style=\"height:280px\"></div><output></output>",
+		"package": "leaflet",
+		"entry": "import { map, CRS, rectangle, polyline } from 'leaflet';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\n\nconst plan = map('plan', { crs: CRS.Simple, attributionControl: false, zoomControl: false, minZoom: -3 });\nplan.fitBounds([[0, 0], [100, 160]], { animate: false });\nrectangle([[0, 0], [100, 160]], { fillOpacity: 0.03 }).addTo(plan);\npolyline([[15, 10], [15, 110], [65, 110]]).addTo(plan);\nconst refuge = rectangle([[60, 105], [80, 130]], { color: '#176438' }).addTo(plan);\nrefuge.bindTooltip('Refuge A');\ndocument.querySelector('#focus').onclick = () => {\n  refuge.openTooltip();\n  if (refuge.isTooltipOpen()) done('Refuge A highlighted');\n};",
+		"ready": "output[data-done]",
+		"controls": ["maplibre-gl-js", "mapbox-gl-js"],
+		"stylesheet": {
+			"file": "dist/leaflet.css"
+		},
+		"click": "#focus"
+	},
+	{
+		"id": "maplibre-gl-js",
+		"pattern": "Harbor monitoring map with rendered station selection",
+		"expected": true,
+		"html": "<h1>Harbor monitoring</h1><div id=\"map\" style=\"height:300px\"></div><output></output>",
+		"package": "oldmap",
+		"entry": "import maplibregl from 'oldmap';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\nconst style = {\n  version: 8,\n  sources: {\n    observations: {\n      type: 'geojson',\n      data: { type: 'Feature', id: 7, properties: { station: 'Pier 4' },\n        geometry: { type: 'Point', coordinates: [-122.33, 47.61] } }\n    }\n  },\n  layers: [\n    { id: 'water', type: 'background', paint: { 'background-color': '#d9e8ec' } },\n    { id: 'station', type: 'circle', source: 'observations', paint: { 'circle-radius': 13, 'circle-color': '#285373' } }\n  ]\n};\n\nconst map = new maplibregl.Map({ container: 'map', style, center: [-122.33, 47.61], zoom: 12, attributionControl: false });\nmap.once('idle', () => {\n  const hits = map.queryRenderedFeatures(map.project([-122.33, 47.61]), { layers: ['station'] });\n  if (!hits.length) return;\n  const popup = new maplibregl.Popup().setLngLat(hits[0].geometry.coordinates).setText(hits[0].properties.station).addTo(map);\n  if (popup.isOpen()) done('Pier 4 selected');\n});",
+		"ready": "output[data-done]",
+		"controls": ["mapbox-gl-js", "leaflet"],
+		"stylesheet": {
+			"file": "dist/maplibre-gl.css"
+		}
+	},
+	{
+		"id": "mapbox-gl-js",
+		"pattern": "Harbor dispatch map with selected station state",
+		"expected": true,
+		"html": "<h1>Harbor dispatch</h1><div id=\"map\" style=\"height:300px\"></div><output></output>",
+		"package": "mapbox-gl",
+		"entry": "import mapboxgl from 'mapbox-gl';\nconst done = (message) => {\n  const output = root.querySelector('output');\n  output.textContent = message;\n  output.setAttribute('data-done', '');\n};\nconst style = {\n  version: 8,\n  sources: {\n    observations: {\n      type: 'geojson',\n      data: { type: 'Feature', id: 7, properties: { station: 'Pier 4' },\n        geometry: { type: 'Point', coordinates: [-122.33, 47.61] } }\n    }\n  },\n  layers: [\n    { id: 'water', type: 'background', paint: { 'background-color': '#d9e8ec' } },\n    { id: 'station', type: 'circle', source: 'observations', paint: { 'circle-radius': 13, 'circle-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#d04432', '#285373'] } }\n  ]\n};\n\nmapboxgl.baseApiUrl = location.origin;\nconst map = new mapboxgl.Map({\n  container: 'map', style, center: [-122.33, 47.61], zoom: 12,\n  attributionControl: false, performanceMetricsCollection: false, projection: 'mercator'\n});\nmap.once('idle', () => {\n  const hit = map.queryRenderedFeatures(map.project([-122.33, 47.61]), { layers: ['station'] })[0];\n  if (!hit) return;\n  const feature = { source: 'observations', id: hit.id };\n  map.setFeatureState(feature, { selected: true });\n  map.once('idle', () => {\n    if (map.getFeatureState(feature).selected) done(hit.properties.station + ' assigned');\n  });\n});",
+		"ready": "output[data-done]",
+		"controls": ["maplibre-gl-js", "leaflet"],
+		"stylesheet": {
+			"file": "dist/mapbox-gl.css"
+		}
+	}
+]

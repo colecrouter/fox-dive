@@ -8,11 +8,16 @@ import { engine } from "@fox-dive/parser";
 import { technologies, version } from "../../packages/technologies/dist/production.mjs";
 import { digest } from "../../tools/evaluation/deployments/cohort.mts";
 import { mappedSegments } from "./mappings.mts";
-import receipt from "./releases.json" with { type: "json" };
+import charts from "./fresh/charts.json" with { type: "json" };
+import original from "./releases.json" with { type: "json" };
 
-const { draws: releases, targets, catalogVersion } = receipt;
-const [mode] = process.argv.slice(2);
-assert(mode && process.argv.length === 3, "Supply an archive directory or --download");
+const [mode, cohort = "original"] = process.argv.slice(2);
+assert(
+	mode && process.argv.length <= 4,
+	"Supply an archive directory or --download and optional cohort",
+);
+assert(cohort === "original" || cohort === "charts");
+const { draws: releases, targets, catalogVersion } = cohort === "charts" ? charts : original;
 const scan = await engine(
 	readFileSync("dist/assets/engine.wasm"),
 	readFileSync("dist/assets/catalog.bin"),

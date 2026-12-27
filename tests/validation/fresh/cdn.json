@@ -1,0 +1,90 @@
+[
+	{
+		"id": "bootstrap",
+		"pattern": "jsdelivr-css",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css\">",
+		"source": "https://getbootstrap.com/",
+		"controls": ["tailwindcss"]
+	},
+	{
+		"id": "bootstrap",
+		"pattern": "jsdelivr-bundle",
+		"expected": true,
+		"html": "<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js\"></script>",
+		"source": "https://getbootstrap.com/",
+		"controls": ["jquery"]
+	},
+	{
+		"id": "ckeditor",
+		"pattern": "cloud-umd",
+		"expected": true,
+		"html": "<script src=\"https://cdn.ckeditor.com/ckeditor5/49.3.2/ckeditor5.umd.js\"></script>",
+		"source": "https://ckeditor.com/docs/ckeditor5/latest/getting-started/installation/cloud/quick-start.html",
+		"controls": ["prosemirror", "monaco-editor"]
+	},
+	{
+		"id": "ckeditor",
+		"pattern": "cloud-css",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"https://cdn.ckeditor.com/ckeditor5/49.3.2/ckeditor5.css\">",
+		"source": "https://ckeditor.com/docs/ckeditor5/latest/getting-started/installation/cloud/quick-start.html",
+		"controls": ["prosemirror"]
+	},
+	{
+		"id": "ckeditor",
+		"pattern": "classic-build",
+		"expected": true,
+		"html": "<script src=\"https://cdn.ckeditor.com/ckeditor5/36.0.0/classic/ckeditor.js\"></script>",
+		"source": "https://ckeditor.com/blog/rich-text-editors-guide-for-enterprises/",
+		"controls": ["prosemirror"]
+	},
+	{
+		"id": "vue",
+		"pattern": "unpkg-global",
+		"expected": true,
+		"html": "<script src=\"https://unpkg.com/vue@3/dist/vue.global.js\"></script>",
+		"source": "https://vuejs.org/guide/quick-start",
+		"controls": ["alpinejs"]
+	},
+	{
+		"id": "leaflet",
+		"pattern": "jsdelivr-css",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css\">",
+		"source": "https://leafletjs.com/examples/quick-start/",
+		"controls": ["maplibre-gl-js", "mapbox-gl-js"]
+	},
+	{
+		"id": "swiper",
+		"pattern": "unpkg-css",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"https://unpkg.com/swiper/swiper-bundle.min.css\">",
+		"source": "https://swiperjs.com/blog/swiper-v12",
+		"controls": ["bootstrap"]
+	},
+	{
+		"id": "swiper",
+		"pattern": "element-bundle",
+		"expected": true,
+		"html": "<script src=\"https://cdn.jsdelivr.net/npm/swiper@12/swiper-element-bundle.min.js\"></script>",
+		"source": "https://swiperjs.com/element",
+		"controls": ["bootstrap"]
+	},
+	{
+		"id": "maplibre-gl-js",
+		"pattern": "unpkg-css",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"https://unpkg.com/maplibre-gl@^6.23.1/dist/maplibre-gl.css\">",
+		"source": "https://maplibre.org/maplibre-gl-js/docs/",
+		"controls": ["mapbox-gl-js", "leaflet"]
+	},
+	{
+		"id": "mapbox-gl-js",
+		"pattern": "mapbox-css",
+		"expected": true,
+		"html": "<link rel=\"stylesheet\" href=\"https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.css\">",
+		"source": "https://docs.mapbox.com/mapbox-gl-js/guides/get-started/use-with-cdn/",
+		"controls": ["maplibre-gl-js", "leaflet"]
+	}
+]

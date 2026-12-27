@@ -1,0 +1,134 @@
+{
+	"catalogVersion": "ee650755b754ca87",
+	"targets": [
+		"d3-array",
+		"d3-color",
+		"d3-ease",
+		"d3-format",
+		"d3-interpolate",
+		"d3-path",
+		"d3-scale",
+		"d3-selection",
+		"d3-shape",
+		"d3-time"
+	],
+	"draws": [
+		{
+			"name": "@observablehq/plot",
+			"version": "0.6.17",
+			"url": "https://registry.npmjs.org/@observablehq/plot/-/plot-0.6.17.tgz",
+			"sha256": "4dcc9f7afd10caee8b2283c0075a5765610cfbbf6d7d93cdb153b3b5d3501afc",
+			"maps": 0,
+			"cases": []
+		},
+		{
+			"name": "recharts",
+			"version": "2.15.4",
+			"url": "https://registry.npmjs.org/recharts/-/recharts-2.15.4.tgz",
+			"sha256": "650407243c3cf94f412baf3fa9f1e081a9603772d5b6cabbc4f6715a6c9fe89b",
+			"maps": 1,
+			"cases": [
+				{
+					"path": "package/umd/Recharts.js",
+					"js": "7eaf8c65bba4d3b6847bd00011c359605b528b5cb12e13fce09180bfa7bd456f",
+					"map": "99c6434ebf42dd0403d5a09e209e7c0dcaa6020acf0dd15ff6d406bd41a33adb",
+					"segments": {
+						"d3-shape": 3340,
+						"d3-path": 525,
+						"d3-scale": 3541,
+						"d3-array": 1090,
+						"d3-color": 1404,
+						"d3-interpolate": 907,
+						"d3-format": 1165,
+						"d3-time": 1163
+					},
+					"supported": [
+						"d3-array",
+						"d3-color",
+						"d3-format",
+						"d3-interpolate",
+						"d3-path",
+						"d3-scale",
+						"d3-shape",
+						"d3-time"
+					]
+				}
+			]
+		},
+		{
+			"name": "vega",
+			"version": "5.30.0",
+			"url": "https://registry.npmjs.org/vega/-/vega-5.30.0.tgz",
+			"sha256": "96352a8d06d34f3263ff60404024a8e8acb9bcbcbb2e4a54e8df0bdd3ffa9a89",
+			"maps": 4,
+			"cases": [
+				{
+					"path": "package/build-es5/vega.min.js",
+					"js": "acee627eef389d03082d1b210dbd9a2ab76414e446440340943893e506a86bce",
+					"map": "92c9564ca72fdcfcd26abd64ded059db856c33d51e8a17794401a352b6c86769",
+					"segments": {
+						"d3-array": 2218,
+						"d3-format": 1200,
+						"d3-time": 1319,
+						"d3-shape": 5001,
+						"d3-path": 678,
+						"d3-scale": 2994,
+						"d3-color": 2270,
+						"d3-interpolate": 1982
+					},
+					"supported": [
+						"d3-array",
+						"d3-color",
+						"d3-format",
+						"d3-interpolate",
+						"d3-path",
+						"d3-scale",
+						"d3-shape",
+						"d3-time"
+					]
+				},
+				{
+					"path": "package/build/vega.min.js",
+					"js": "e432c751a6363f4a61da62920cc7d7ebd13cf09d82949f8f486248f8071dc3ce",
+					"map": "b7c5d18a890003e73016d46a16e60ffd36bfac36b4fdda7fff8a2c7f84e54598",
+					"segments": {
+						"d3-array": 1605,
+						"d3-format": 1175,
+						"d3-time": 1177,
+						"d3-shape": 4997,
+						"d3-path": 533,
+						"d3-scale": 2883,
+						"d3-color": 2213,
+						"d3-interpolate": 1974
+					},
+					"supported": [
+						"d3-array",
+						"d3-color",
+						"d3-format",
+						"d3-interpolate",
+						"d3-path",
+						"d3-scale",
+						"d3-shape",
+						"d3-time"
+					]
+				}
+			]
+		},
+		{
+			"name": "vega-embed",
+			"version": "6.26.0",
+			"url": "https://registry.npmjs.org/vega-embed/-/vega-embed-6.26.0.tgz",
+			"sha256": "74b6ffafdb4c5205a17b03ae53100070b656da3698f25fce24412f3ce3e42280",
+			"maps": 3,
+			"cases": []
+		},
+		{
+			"name": "vega-lite",
+			"version": "5.21.0",
+			"url": "https://registry.npmjs.org/vega-lite/-/vega-lite-5.21.0.tgz",
+			"sha256": "48e7a352a7d49811c3d1e15c400f5f9386b16e2affd1835939eb41b3f30b88ff",
+			"maps": 2,
+			"cases": []
+		}
+	]
+}

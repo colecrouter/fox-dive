@@ -1,0 +1,108 @@
+[
+	{
+		"id": "bootstrap",
+		"pattern": "Help-desk ticket drawer and confirmation toast",
+		"expected": true,
+		"package": "bootstrap",
+		"html": "<nav class=\"navbar\"><button id=\"open\" class=\"btn btn-primary\" data-bs-toggle=\"offcanvas\" data-bs-target=\"#ticket\">Review ticket 4471</button></nav><div class=\"offcanvas offcanvas-end\" tabindex=\"-1\" id=\"ticket\"><div class=\"offcanvas-body\"><p>Printer on floor 3 jams on duplex.</p></div></div><div class=\"toast\" id=\"note\"><div class=\"toast-body\">Ticket opened by dispatcher</div></div>",
+		"entry": "import {Offcanvas,Toast} from \"bootstrap\";const panel=document.getElementById(\"ticket\");panel.addEventListener(\"shown.bs.offcanvas\",()=>{Toast.getOrCreateInstance(document.getElementById(\"note\"),{autohide:false}).show();});document.getElementById(\"note\").addEventListener(\"shown.bs.toast\",()=>document.body.dataset.done=\"1\");",
+		"stylesheet": {
+			"file": "dist/css/bootstrap.min.css"
+		},
+		"click": "#open",
+		"ready": "body[data-done=\"1\"]",
+		"controls": ["uikit", "element-plus"]
+	},
+	{
+		"id": "alpinejs",
+		"pattern": "Potluck sign-up list with filtering",
+		"expected": true,
+		"package": "alpinejs",
+		"html": "<section x-data=\"potluck\"><input x-model=\"dish\" id=\"dish\"><button id=\"add\" @click=\"add()\">Sign up</button><ul><template x-for=\"d in dishes\" :key=\"d\"><li x-text=\"d\"></li></template></ul><p x-show=\"dishes.length > 2\" x-transition x-text=\"dishes.length + ' dishes promised'\" id=\"total\"></p></section>",
+		"entry": "import Alpine from \"alpinejs\";Alpine.data(\"potluck\",()=>({dish:\"Lentil salad\",dishes:[\"Cornbread\",\"Fruit tart\"],add(){if(this.dish.trim()){this.dishes.push(this.dish.trim());this.dish=\"\";this.$nextTick(()=>document.body.dataset.done=this.dishes.length);}}}));Alpine.start();",
+		"click": "#add",
+		"ready": "body[data-done=\"3\"]",
+		"controls": ["htmx", "vue", "angularjs"]
+	},
+	{
+		"id": "jquery",
+		"pattern": "Invoice line-item calculator",
+		"expected": true,
+		"package": "jquery",
+		"html": "<table id=\"lines\"><tbody><tr data-price=\"12.5\"><td>Toner</td><td><input class=\"qty\" value=\"2\"></td><td class=\"sub\"></td></tr><tr data-price=\"4\"><td>Staples</td><td><input class=\"qty\" value=\"5\"></td><td class=\"sub\"></td></tr></tbody></table><button id=\"calc\">Total</button><output id=\"total\"></output>",
+		"entry": "import $ from \"jquery\";$(function(){$(\"#lines\").on(\"input\",\"input.qty\",recalc);$(\"#calc\").on(\"click\",recalc);function recalc(){let sum=0;$(\"#lines tbody tr\").each(function(){const v=$(this).data(\"price\")*Number($(this).find(\".qty\").val()||0);$(this).find(\".sub\").text(v.toFixed(2));sum+=v;});$(\"#total\").text(sum.toFixed(2)).attr(\"data-sum\",sum).addClass(\"fresh\");}});",
+		"click": "#calc",
+		"ready": "#total[data-sum=\"45\"]",
+		"controls": ["alpinejs", "select2"]
+	},
+	{
+		"id": "select2",
+		"pattern": "Conference workshop picker",
+		"expected": true,
+		"package": "select2",
+		"html": "<label for=\"ws\">Workshops</label><select id=\"ws\" multiple style=\"width:320px\"><optgroup label=\"Morning\"><option value=\"soil\">Soil testing</option><option value=\"graft\">Grafting</option></optgroup><optgroup label=\"Afternoon\"><option value=\"bees\">Beekeeping</option></optgroup></select><button id=\"preset\">Use beginner track</button><p id=\"chosen\"></p>",
+		"entry": "import $ from \"jquery\";import factory from \"select2\";factory(window,$);$(\"#ws\").select2({placeholder:\"Pick sessions\",closeOnSelect:false}).on(\"change\",function(){$(\"#chosen\").text($(this).select2(\"data\").map(d=>d.text).join(\", \")).attr(\"data-count\",$(this).val().length);});$(\"#preset\").on(\"click\",()=>{$(\"#ws\").val([\"soil\",\"bees\"]).trigger(\"change\");$(\"#ws\").select2(\"open\");});",
+		"stylesheet": {
+			"file": "dist/css/select2.min.css"
+		},
+		"click": "#preset",
+		"ready": "#chosen[data-count=\"2\"]",
+		"controls": ["element-plus", "bootstrap"]
+	},
+	{
+		"id": "swiper",
+		"pattern": "Museum exhibit carousel",
+		"expected": true,
+		"package": "swiper",
+		"html": "<div class=\"swiper\" style=\"width:360px;height:160px\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\">Bronze astrolabe</div><div class=\"swiper-slide\">Tide clock</div><div class=\"swiper-slide\">Orrery</div></div><div class=\"swiper-pagination\"></div><button class=\"swiper-button-next\" id=\"next\"></button></div>",
+		"entry": "import Swiper from \"swiper\";import {Navigation,Pagination,Keyboard} from \"swiper/modules\";new Swiper(\".swiper\",{modules:[Navigation,Pagination,Keyboard],speed:0,keyboard:{enabled:true},pagination:{el:\".swiper-pagination\",clickable:true},navigation:{nextEl:\"#next\"},on:{slideChange(s){document.body.dataset.slide=s.activeIndex;}}});",
+		"stylesheet": {
+			"file": "swiper-bundle.min.css"
+		},
+		"click": "#next",
+		"ready": "body[data-slide=\"1\"]",
+		"controls": ["splide", "bootstrap", "uikit"]
+	},
+	{
+		"id": "uikit",
+		"pattern": "Allotment plot dashboard with modal and notification",
+		"expected": true,
+		"package": "uikit",
+		"html": "<ul uk-accordion><li class=\"uk-open\"><a class=\"uk-accordion-title\" href>Plot 7</a><div class=\"uk-accordion-content\">Beans and chard</div></li></ul><button id=\"water\" class=\"uk-button uk-button-primary\">Log watering</button><div id=\"dlg\" uk-modal><div class=\"uk-modal-dialog uk-modal-body\"><p>Watering recorded for Plot 7.</p></div></div>",
+		"entry": "import UIkit from \"uikit\";document.getElementById(\"water\").addEventListener(\"click\",()=>{UIkit.util.on(\"#dlg\",\"shown\",()=>{UIkit.notification({message:\"Rota updated\",timeout:0});document.body.dataset.done=\"1\";});UIkit.modal(\"#dlg\").show();});",
+		"stylesheet": {
+			"file": "dist/css/uikit.min.css"
+		},
+		"click": "#water",
+		"ready": "body[data-done=\"1\"]",
+		"controls": ["bootstrap"]
+	},
+	{
+		"id": "element-plus",
+		"pattern": "Bike-repair booking table and drawer",
+		"expected": true,
+		"package": "element-plus",
+		"html": "<div id=\"app\"></div>",
+		"entry": "import {createApp,h,ref} from \"vue\";import {ElTable,ElTableColumn,ElButton,ElDrawer,ElMessage} from \"element-plus\";const open=ref(false);createApp({setup:()=>()=>h(\"div\",[h(ElTable,{data:[{bike:\"Blue tourer\",job:\"True rear wheel\"},{bike:\"Cargo trike\",job:\"Brake pads\"}]},{default:()=>[h(ElTableColumn,{prop:\"bike\",label:\"Bike\"}),h(ElTableColumn,{prop:\"job\",label:\"Job\"})]}),h(ElButton,{id:\"book\",type:\"primary\",onClick:()=>{open.value=true;}},()=>\"Booking details\"),h(ElDrawer,{modelValue:open.value,\"onUpdate:modelValue\":v=>open.value=v,title:\"Next booking\",onOpened:()=>{ElMessage({message:\"Slot held\",duration:0});document.body.dataset.done=\"1\";}},()=>\"Tuesday 10:30\")])}).mount(\"#app\");",
+		"stylesheet": {
+			"file": "dist/index.css"
+		},
+		"click": "#book",
+		"ready": "body[data-done=\"1\"]",
+		"controls": ["ant-design", "vuetify", "quasar"]
+	},
+	{
+		"id": "element-plus",
+		"pattern": "Recipe scaling form with validation",
+		"expected": true,
+		"package": "element-plus",
+		"html": "<div id=\"app\"></div>",
+		"entry": "import {createApp,reactive,ref} from \"vue/dist/vue.esm-bundler.js\";import {ElForm,ElFormItem,ElInputNumber,ElSwitch,ElButton,ElTag} from \"element-plus\";const app=createApp({setup(){const form=reactive({servings:6,metric:true});const f=ref();const saved=ref(false);const save=()=>f.value.validate(ok=>{saved.value=ok;});return {form,f,saved,save};},template:'<el-form ref=\"f\" :model=\"form\"><el-form-item label=\"Servings\" prop=\"servings\" :rules=\"[{required:true}]\"><el-input-number v-model=\"form.servings\" :min=\"1\"/></el-form-item><el-form-item label=\"Metric\"><el-switch v-model=\"form.metric\"/></el-form-item><el-button id=\"save\" @click=\"save\">Scale recipe</el-button><el-tag v-if=\"saved\" id=\"ok\">Flour: {{form.servings*60}} g</el-tag></el-form>'});[ElForm,ElFormItem,ElInputNumber,ElSwitch,ElButton,ElTag].forEach(c=>app.use(c));app.mount(\"#app\");",
+		"stylesheet": {
+			"file": "dist/index.css"
+		},
+		"click": "#save",
+		"ready": "#ok",
+		"controls": ["ant-design", "vuetify", "quasar"]
+	}
+]
