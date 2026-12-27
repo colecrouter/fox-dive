@@ -68,7 +68,7 @@ Start with the [reporter's steps](README.md#report-a-detection-issue). Confirm t
 
 Freeze the existing cases, then add a minimal positive and any relevant lookalikes. For a false positive, make the reported lookalike the control. Use a rendered case for interactions and a request case for transient resources. Treat a reported failure as a development case. Document the original miss or false activation before changing a rule.
 
-To rehearse a missing match, run the example below through the freeze step. Suppose a user verified Example Widget on a page that loads `https://cdn.example.org/embed/widget.js`. In the temporary draft's `fixtures.json`, append `<script src="https://cdn.example.org/embed/widget.js"></script>` to the positive array and a copy with `other.js` to the negative array. Run the comparison below without changing the resource rule. The original seven cases should hold, with three of four positives detected and zero false positives across five controls. The new path falls outside `/widget/`. Record that gap and investigate the shared host before broadening the rule. Use a fresh draft for the separate regression exercise below.
+To rehearse a missing match, run the example below through the freeze step. Suppose a user verified Example Widget on a page that loads `https://cdn.example.org/embed/widget.js`. In the temporary draft's `fixtures.json`, append `<script src="https://cdn.example.org/embed/widget.js"></script>` to the positive array. Run the comparison below without changing the resource rule. Expect three of four positives detected and the original control still clear. The new path falls outside `/widget/`. Record that gap and investigate the shared host before broadening the rule. Use a fresh draft for the separate regression exercise below.
 
 #### Try a page detector
 
@@ -78,18 +78,22 @@ Run this example from the repository root in a POSIX shell. It creates a fiction
 work=$(mktemp -d)
 draft="$work/example-widget"
 vp run catalog new example-widget "Example Widget" cdn.example.org --prefix /widget/ --draft "$draft"
+# In this example the same CDN serves a separate calendar product.
+node -e 'const fs = require("node:fs"), path = process.argv[1], data = JSON.parse(fs.readFileSync(path))
+data.negative.push(`<script src="https://cdn.example.org/calendar/sdk.js"></script>`)
+fs.writeFileSync(path, JSON.stringify(data, null, 2) + "\n")' "$draft/fixtures.json"
 vp run catalog evaluate example-widget --draft "$draft" --freeze "$work/before.json"
 vp run catalog inspect "$draft"
 ```
 
-Expect three positive matches and no matches on four controls. `catalog inspect` runs the HTML fixtures. `catalog evaluate` also tests a removed script and an image request using simulated Resource Timing. To see why a shared CDN needs a constrained path, delete the `prefix` property in the draft's `resources.json` and rerun the comparison. The control with the path in its query should now trigger.
+Expect three positive matches and one clear control. The scaffold starts with an empty negative list. This walkthrough adds a sibling product because the host is shared. `catalog inspect` runs the HTML fixtures. `catalog evaluate` also tests a removed script using simulated Resource Timing. To see why a shared CDN needs a constrained path, delete the `prefix` property in the draft's `resources.json` and rerun the comparison. The calendar script should now trigger.
 
 ```sh
 vp run catalog evaluate example-widget --draft "$draft" --compare "$work/before.json"
 vp exec node tools/catalog/cli.mts evaluate example-widget --draft "$draft" --json
 ```
 
-The comparison should exit with `Regression against saved snapshot`. Restore `"prefix": "/widget/",` before the reason in the resource rule and repeat the comparison. Expect `retained 7`. The JSON report includes the evidence behind each match.
+The comparison should exit with `Regression against saved snapshot`. Restore `"prefix": "/widget/",` before the reason in the resource rule and repeat the comparison. Expect `retained 4`. The JSON report includes the evidence behind each match.
 
 For a real entry, use a fresh directory and ID. Omit `--draft` to write directly under `catalog/technologies/<initial>/<id>/`. Both modes refuse to overwrite existing directories. Use `--prefix` for a literal path such as `/widget/`. Omitting it matches every script on the host. Review whether the host is dedicated, whether passive requests identify the product, and whether the default integration and UI tags fit.
 
@@ -99,7 +103,9 @@ Replace the starter cases with your own examples before freezing the cases you i
 
 **Detect presence.** A product-specific declaration is evidence even if the integration never starts, is misconfigured or has been disabled. Describe exactly what was observed in the reason. A declared embed does not establish that a form loaded. A runtime binding does not establish that a user interacted with it.
 
-Use controls to resolve a specific attribution question. Examples include a sibling library that shares code, a generic class used by a different product, or a URL that only mentions the target in a query. If a control actually declares the product, revisit the label. Avoid inventing a page that deliberately imitates the detector just to fill a quota. Keep parser boundary and safety tests separate from claims about real-world accuracy.
+**Reserve catalogue negatives for collisions.** Name the other product or ordinary usage that could produce the same evidence. A reduced example is useful when it represents that real alternative. Mapbox and MapLibre both render anchored map markers. Keep a Mapbox marker as a MapLibre control. Removing an anchor from a MapLibre marker only tests the selector against an incomplete example of its own product. Leave that out.
+
+Use `"negative": []` when no collision is known. Exercise generic URL parsing, inert scripts and runtime accessors in the [shared evidence tests](tests/evidence.test.mts). A missing detector rule is a coverage question. Removing a misleading negative does not justify broadening the rule or relabeling the example as a positive.
 
 | Priority | Evidence | Typical noise risk | Expected incremental work |
 | --- | --- | --- | --- |

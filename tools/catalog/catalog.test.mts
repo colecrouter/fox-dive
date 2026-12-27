@@ -153,10 +153,23 @@ test("scaffold installed and isolated page rules, including passive requests", (
 			}
 		}
 		const examples = JSON.parse(read(join(dir, "fixtures.json"), "utf8"));
-		for (const k of ["positive", "negative"])
-			for (const html of examples[k]) assert.equal(detected(html), k === "positive", html);
-		for (const row of JSON.parse(read(join(dir, "evaluation.json"), "utf8")))
-			assert.equal(detected(row.html, row.requests), row.expected, row.pattern);
+		assert.deepEqual(examples.negative, []);
+		assert.equal(examples.positive.length, 2);
+		for (const html of examples.positive) assert(detected(html), html);
+		const rows = JSON.parse(read(join(dir, "evaluation.json"), "utf8"));
+		assert.equal(rows.length, 1);
+		const [row] = rows;
+		assert.equal(row.expected, true);
+		assert(detected(row.html, row.requests));
+		const path = dir === draft ? "/widget/" : "/";
+		const url = "https://cdn.example.org" + path + "lazy.js";
+		assert(!detected("", [{ name: url, initiatorType: "img" }]));
+		assert(!detected('<script src="https://cdn.example.org.invalid' + path + 'sdk.js"></script>'));
+		assert(
+			!detected('<script src="https://cdn.example.org.invalid/app.js?next=' + url + '"></script>'),
+		);
+		if (dir === draft)
+			assert(!detected('<script src="https://cdn.example.org/?next=/widget/sdk.js"></script>'));
 		assert.equal(
 			detected('<script src="https://cdn.example.org/other.js"></script>'),
 			dir === installed,

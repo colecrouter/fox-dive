@@ -5,7 +5,7 @@ import { rules, technologies } from "@fox-dive/technologies/generated";
 import { checked, entryDir } from "./source.mts";
 
 type Signals = Record<string, boolean>;
-type Examples = Record<"positive" | "negative", (string | Signals)[]>;
+export type Examples = Record<"positive" | "negative", (string | Signals)[]>;
 type Fixture<T = string | Signals> = {
 	id: string;
 	name: string;

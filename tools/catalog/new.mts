@@ -40,7 +40,7 @@ export function createEntry(
 	save("technology", {
 		name,
 		status: "research",
-		statusReason: "Replace scaffold examples with reviewed evidence and controls.",
+		statusReason: "Replace scaffold examples with reviewed evidence.",
 		layers: ["integration"],
 		functions: ["ui"],
 	});
@@ -60,23 +60,17 @@ export function createEntry(
 	const script = (src: string) => '<script src="' + src + '"></script>';
 	save("fixtures", {
 		positive: [script(url + "sdk.js"), script(url + "v2/client.js")],
-		negative: [
-			script("https://" + host + ".invalid" + path + "sdk.js"),
-			script("https://" + host + ".invalid/app.js?next=" + url + "sdk.js"),
-			...(prefix ? [script("https://" + host + "/?next=" + prefix + "sdk.js")] : []),
-		],
+		negative: [],
 	});
-	// A removed script can leave a timing entry. The same URL as an image is a control.
-	save(
-		"evaluation",
-		["script", "img"].map((initiatorType) => ({
-			pattern: initiatorType === "script" ? "removed script" : "image request",
+	save("evaluation", [
+		{
+			pattern: "removed script",
 			source: "Synthetic starter example",
-			expected: initiatorType === "script",
+			expected: true,
 			html: "",
-			requests: [{ name: url + "lazy.js", initiatorType }],
-		})),
-	);
+			requests: [{ name: url + "lazy.js", initiatorType: "script" }],
+		},
+	]);
 	writeFileSync(
 		join(base, "notes.md"),
 		`# ${name}
@@ -84,7 +78,7 @@ export function createEntry(
 Research draft. Replace the synthetic examples before review.
 
 - Sources, observed releases and distribution variants
-- Signals checked, lookalikes and rejected weak evidence
+- Signals checked, plausible collisions (if any) and rejected weak evidence
 - Baseline revision, start time, fixed cases and changes
 - Unavailable channels, misses and independent validation gaps
 - Artwork and attribution review (record the source or explain the fallback)

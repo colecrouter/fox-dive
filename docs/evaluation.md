@@ -9,7 +9,7 @@ A technology's coverage and the strength of a particular finding answer differen
 - **Evaluated** means someone independent of implementation has supplied unseen examples and the frozen detector has been scored on them.
 - **Reviewed** records human judgment about the sample, limitations, attribution and acceptable tradeoffs. CI cannot supply this judgment.
 
-Separate rendered applications, inert HTML, passive requests and bundled JavaScript into identifiable cohorts. Record unavailable inputs and abstentions. Label targets before inspecting predictions. Include different usage patterns, near neighbors, versions and negative examples. Exclude duplicate development examples and inspect secondary findings. Once a result informs a change, that case becomes regression evidence.
+Separate rendered applications, inert HTML, passive requests and bundled JavaScript into identifiable cohorts. Record unavailable inputs and abstentions. Label targets before inspecting predictions. Include different usage patterns and versions. For catalogue negatives, choose [plausible collisions](../CONTRIBUTING.md#3-choose-and-implement-evidence) such as another product with shared markup. Omit negatives when no such case is known. Exclude duplicate development examples and inspect secondary findings. Once a result informs a change, that case becomes regression evidence.
 
 ## Reading a case result
 

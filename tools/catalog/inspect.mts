@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
 import { compile } from "./compile.mts";
-import { entryDir, loadCatalog, loadEntry } from "./source.mts";
+import type { Examples } from "./fixtures.mts";
+import { checked, entryDir, loadCatalog, loadEntry } from "./source.mts";
 export async function inspectEntry(arg: string, file?: string) {
 	const { mergePage } = await import("@fox-dive/engine/rules");
 	const { entries } = loadCatalog();
@@ -60,11 +61,14 @@ export async function inspectEntry(arg: string, file?: string) {
 	}
 	if (file) run(readFileSync(file, "utf8"));
 	else if (d.checks.length) {
-		const fixtures = JSON.parse(readFileSync(dir + "/fixtures.json", "utf8"));
+		const fixtures = checked("fixtures", dir + "/fixtures.json") as Examples;
 		if (fixtures.positive.length < 2)
 			console.warn("Only one positive fixture. Add a separate usage pattern before review.");
-		for (const type of ["positive", "negative"]) {
-			assert(Array.isArray(fixtures[type]) && fixtures[type].length, type + " required");
+		for (const type of ["positive", "negative"] as const) {
+			if (!fixtures[type].length) {
+				console.log("No collision controls supplied.");
+				continue;
+			}
 			for (const x of fixtures[type]) run(x, type === "positive");
 			console.log(type, fixtures[type].length, "passed");
 		}

@@ -44,7 +44,7 @@ test("catalog scaffolds and inspects drafts through explicit subcommands", (t) =
 	const inspected = run(catalog, "inspect", draft);
 	assert.equal(inspected.status, 0, inspected.stderr);
 	assert.match(inspected.stdout, /positive 2 passed/);
-	assert.match(inspected.stdout, /negative 3 passed/);
+	assert.match(inspected.stdout, /No collision controls supplied/);
 	const html = join(root, "sample.html");
 	writeFileSync(html, '<script src="https://scripts.example.org/sdk/client.js"></script>');
 	assert.notEqual(run(catalog, draft).status, 0);
