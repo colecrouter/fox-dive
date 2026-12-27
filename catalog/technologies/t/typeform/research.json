@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The live SDK sets loading and loaded flags on the container and accepts an EU region option. Require a live ID and corroboration. A lone ID may be stale."
+    "reason": "A populated data-tf-live or data-tf-widget declares a Typeform embed independently of SDK loading, flags or region. Empty values and obvious template placeholders are excluded."
   },
   "resources": {
     "status": "investigated",

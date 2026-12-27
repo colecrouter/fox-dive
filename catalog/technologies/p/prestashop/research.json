@@ -17,7 +17,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "Require an own string at prestashop.urls.base_url. Empty URL registries and inherited or accessor properties are insufficient. Removed or filtered URL configuration may be missed."
+    "reason": "Either prestashop.urls.base_url or prestashop.static_token as an own string identifies the storefront. A bare static_token is shared with thirty bees. Inherited fields and accessors are ignored."
   },
   "javascript": {
     "status": "untested",

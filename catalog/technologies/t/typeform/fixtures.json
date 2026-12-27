@@ -9,11 +9,18 @@
     "<div data-tf-live=\"01ABCDE\" data-tf-hidden=\"source=signup\"></div>",
     "<div data-tf-live=\"fixtureLive\" data-tf-loading=\"true\"></div>",
     "<div data-tf-live=\"fixtureLive\" data-tf-loaded=\"true\"></div>",
-    "<div data-tf-live=\"fixtureLive\" data-tf-region=\"eu\"></div>"
+    "<div data-tf-live=\"fixtureLive\" data-tf-region=\"eu\"></div>",
+    "<div data-tf-live=\"fixtureLive\" data-tf-region=\"test\"></div>",
+    "<script data-tf-live=\"form\" data-tf-loaded=\"true\"></script>",
+    "<div data-tf-live=\"fixtureLive\"></div><div data-tf-loaded=\"true\"></div>",
+    "<div data-tf-live=\"fixtureLive\" data-tf-loaded=\"\"></div>",
+    "<div data-tf-live=\"fixtureLive\" data-tf-loading=\"false\"></div>",
+    "<div data-tf-live=\"sample\"></div><script src=\"https://forms.example.org/next/embed.js\"></script>",
+    "<script data-tf-live=\"fixtureLive\" src=\"https://example.invalid/other.js\"></script>",
+    "<section data-tf-widget=\"abc123\"></section>"
   ],
   "negative": [
     "<div data-other-live=\"01ABCDEF\"></div>",
-    "<script data-tf-live=\"fixtureLive\" src=\"https://example.invalid/other.js\"></script>",
     "<div data-tf-widget=\"\"></div>",
     "<div data-tf-live=\"\"></div>",
     "<script src=\"https://embed.typeform.com/other/embed.js?next=/next/embed.js\"></script>",
@@ -23,13 +30,7 @@
     "<iframe src=\"https://form.typeform.com/to/\"></iframe>",
     "<iframe src=\"//form.typeform.com/to/?mode=preview\"></iframe>",
     "<iframe src=\"https://form.typeform.com/to/#about\"></iframe>",
-    "<div data-tf-live=\"sample\"></div><script src=\"https://forms.example.org/next/embed.js\"></script>",
-    "<div data-tf-live=\"fixtureLive\" data-tf-loading=\"false\"></div>",
-    "<div data-tf-live=\"fixtureLive\" data-tf-loaded=\"\"></div>",
     "<div data-tf-live=\"{{id}}\" data-tf-loaded=\"true\"></div>",
-    "<div data-tf-live=\" \" data-tf-loading=\"true\"></div>",
-    "<div data-tf-live=\"fixtureLive\"></div><div data-tf-loaded=\"true\"></div>",
-    "<script data-tf-live=\"form\" data-tf-loaded=\"true\"></script>",
-    "<div data-tf-live=\"fixtureLive\" data-tf-region=\"test\"></div>"
+    "<div data-tf-live=\" \" data-tf-loading=\"true\"></div>"
   ]
 }

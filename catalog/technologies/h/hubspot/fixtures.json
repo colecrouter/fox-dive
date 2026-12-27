@@ -11,7 +11,8 @@
     "<script src=\"//js.hscta.net/cta/current.js\"></script>",
     "<script defer src=\"https://js.hscta.net/cta/current.js?cache=1\"></script>",
     "<div class=\"hs-form-frame\"><iframe src=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
-    "<div class=\"hs-form-frame\"><iframe src=\"https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>"
+    "<div class=\"hs-form-frame\"><iframe src=\"https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
+    "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>"
   ],
   "negative": [
     "<img src=\"https://f.hubspotusercontent00.net/hubfs/1/logo.png\"><a href=\"https://share.hsforms.com/abc\">Form</a>",
@@ -26,7 +27,6 @@
     "<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"\" data-portal-id=\"\"></div>",
     "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"{{form}}\" data-portal-id=\" \"></div>",
     "<form class=\"hs-form\" id=\"hsForm_copied\"><input name=\"email\"></form>",
-    "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>",
     "<script src=\"https://js-eu1.hsforms.net/forms/embed/developer/1234567.js.map\"></script>",
     "<!doctype html><head><title>Importer</title></head><body><div><meta name=\"generator\" content=\"HubSpot\"></div></body>",
     "<script src=\"https://js.hscta.net.example.org/cta/current.js\"></script>",
@@ -37,6 +37,7 @@
     "<div class=\"hs-form-frame\"><iframe src=\"https://js.hsforms.net.invalid/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
     "<div class=\"hs-form-frame\"><iframe src=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html.old?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
     "<div class=\"hs-form-frame\"><iframe src=\"https://example.invalid/?next=https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\"></iframe></div>",
-    "<div class=\"hs-form-frame\" data-form-id=\"{{form}}\" data-portal-id=\"1\"></div>"
+    "<div class=\"hs-form-frame\" data-form-id=\"{{form}}\" data-portal-id=\"1\"></div>",
+    "<script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>"
   ]
 }

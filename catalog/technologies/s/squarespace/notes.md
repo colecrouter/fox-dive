@@ -41,3 +41,7 @@ The first comparison had one new miss because the renderer aborts external route
 The 02:12 UTC rendered freeze at `5923cc2` matched 11/15 positives and 0/24 controls. Extracted just the head static-context script and site stylesheet from the Base, Bedford and Paloma Fluid publisher demos linked above. In inert replay, each pair qualified. Each of the six individual fragments stayed clear. Base and Bedford used the sitecss directory, Paloma Fluid used versioned-site-css. No publisher script execution was needed.
 
 One iteration retained the fixed results and added 3/3 positives with 0/6 control matches. A late head insertion qualified without other findings. A copied stylesheet, wrong host, sibling path and inert JSON lookalike stayed clear. Copying both elements could still identify a static export. The empty context stub and three isolated static fragments remain insufficient for attribution.
+
+## Product presence, 27 December 2026
+
+The 02:58 UTC rendered development freeze at `8e4c103` matched 14/18 and 0/30 (positives and controls). One rule iteration preserved all previous positive matches. Recovered the computed empty context object. Added the literal empty object as a second spelling. Neither requires a website ID. A string, comment or conditional reference alone does not establish an object. Static acquisition may miss the declaration. With current labels and examples the development result is 16/19 and 0/30. This measures presence only.

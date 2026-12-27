@@ -7,7 +7,7 @@
   },
   {
     "pattern": "Orphan embed attribute on an unrelated script in Chromium",
-    "expected": false,
+    "expected": true,
     "html": "<script data-tf-live=\"fixtureLive\" src=\"https://example.invalid/other.js\"></script>",
     "ready": "script[data-tf-live]"
   },
@@ -25,7 +25,7 @@
   },
   {
     "pattern": "A live ID and a separate loading flag",
-    "expected": false,
+    "expected": true,
     "html": "<div data-tf-live=\"fixtureLive\" ></div><span data-tf-loading=\"true\"></span>",
     "ready": "span"
   }

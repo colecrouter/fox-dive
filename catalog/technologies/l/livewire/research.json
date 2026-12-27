@@ -17,7 +17,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "No-component replays exposed connection, components and the load callback in 2.12.8 and dispatchTo and getByName in 3.0.0, 3.8.9 and 4.4.13. Existing element bindings and configured URIs remain independent. A token by itself overlaps controls."
+    "reason": "The legacy livewire_token string identifies a declaration even without a URI. No-component replays also exposed connection, components and the load callback in 2.12.8 and dispatchTo and getByName in 3.0.0, 3.8.9 and 4.4.13."
   },
   "javascript": {
     "status": "untested",

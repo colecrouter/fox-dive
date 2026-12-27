@@ -2,15 +2,13 @@
   {
     "key": "squarespaceContext",
     "specificity": "distinctive",
-    "reason": "Squarespace runtime context contains a website ID.",
+    "reason": "The page declares the Squarespace context object under window.Static.",
     "runtime": {
       "global": "Static",
       "path": [
-        "SQUARESPACE_CONTEXT",
-        "website",
-        "id"
+        "SQUARESPACE_CONTEXT"
       ],
-      "type": "string"
+      "type": "object"
     }
   }
 ]

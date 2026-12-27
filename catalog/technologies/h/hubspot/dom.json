@@ -2,8 +2,8 @@
   {
     "key": "hubspotFrame",
     "specificity": "distinctive",
-    "reason": "HubSpot form embed markup with a known region and both identifiers.",
-    "selector": ":is(div.hs-form-frame,div.hs-form-html):is([data-region=na1],[data-region=eu1],[data-region=na2],[data-region=na3],[data-region=ap1])[data-form-id][data-portal-id]:not([data-form-id=\"\"],[data-form-id*=\"{\"],[data-portal-id=\"\"],[data-portal-id*=\" \"])"
+    "reason": "HubSpot form container declares both a form and a portal identifier.",
+    "selector": "div:is(.hs-form-frame,.hs-form-html)[data-form-id][data-portal-id]:not([data-form-id=\"\"],[data-form-id*=\" \"],[data-form-id*=\"{\"],[data-portal-id=\"\"],[data-portal-id*=\" \"],[data-portal-id*=\"{\"])"
   },
   {
     "key": "hubspotForm",

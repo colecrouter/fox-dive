@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Paired header comments and the head static-context marker paired with a publisher site stylesheet were observed on 7.0 and 7.1 demos. Empty contexts and copied blocks alone remain insufficient."
+    "reason": "Paired header comments and the head static-context marker paired with a publisher site stylesheet were observed on 7.0 and 7.1 demos. Copied blocks alone remain insufficient."
   },
   "resources": {
     "status": "investigated",
@@ -13,7 +13,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "Website ID path in the publisher's emitted context and a minimal rendered replay. The renderer did not execute full template initialization. Full component initialization and component-only runtime attribution remain unverified."
+    "reason": "An own Static.SQUARESPACE_CONTEXT object identifies Squarespace even before website metadata appears. Reading a name in a script or comment does not establish the object."
   },
   "responseHeaders": {
     "status": "investigated",

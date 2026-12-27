@@ -48,5 +48,11 @@
     "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"https://static1.squarespace.com/static/sitecss/1234/1/site.css\";document.head.append(l);document.body.dataset.ready=\"yes\"}</script>",
     "click": "button",
     "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Empty Squarespace context before metadata arrives",
+    "expected": true,
+    "html": "<main></main><script>window.Static={SQUARESPACE_CONTEXT:{}}</script>",
+    "ready": "main"
   }
 ]

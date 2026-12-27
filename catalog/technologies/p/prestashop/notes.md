@@ -59,3 +59,7 @@ The 02:12 UTC rendered freeze at `5923cc2` matched 8/14 positives and 0/22 contr
 The [image slider module](https://github.com/PrestaShop/ps_imageslider/blob/dev/ps_imageslider.php) registers its own homeslider.js and a shared ResponsiveSlides dependency. Match the exact module suffix in script declarations or script timing. Ignore generic filenames, file extensions added after the script and data fetches.
 
 One iteration retained the fixed results. Added cases matched 4/4 with 0/7 control matches. Late initialization qualified. Empty, inherited and accessor URL examples stayed clear. No secondary names appeared on the new click-driven positive. The earlier six misses remain ambiguous or unavailable from static markup.
+
+## Product presence, 27 December 2026
+
+The 02:58 UTC rendered development freeze at `8e4c103` matched 12/18 and 0/29 (positives and controls). One rule iteration preserved all previous positive matches. Recovered the storefront token after script removal. Keep the prestashop namespace because thirty bees can also use an unqualified static_token. The runtime check observes the field type without collecting its value. Static markup alone can still miss this declaration. With current labels and examples the development result is 13/18 and 0/29. This measures presence only.

@@ -80,5 +80,14 @@
     },
     "specificity": "supporting",
     "reason": "Livewire.onLoadCallback is a function."
+  },
+  {
+    "key": "livewireLegacyToken",
+    "specificity": "distinctive",
+    "reason": "The page declares the legacy Livewire token global.",
+    "runtime": {
+      "global": "livewire_token",
+      "type": "string"
+    }
   }
 ]

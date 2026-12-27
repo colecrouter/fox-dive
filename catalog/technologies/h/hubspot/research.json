@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The publisher frame loader defaults to na1, checks form ID syntax and inserts a direct iframe on the embed application path. A regionless placeholder alone remains insufficient."
+    "reason": "The HubSpot form container and both IDs declare the integration even if the region is omitted or unsupported. Loader URLs still require a known host and path."
   },
   "resources": {
     "status": "investigated",

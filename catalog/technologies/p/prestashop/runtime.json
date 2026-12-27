@@ -11,5 +11,17 @@
     },
     "specificity": "distinctive",
     "reason": "The PrestaShop storefront declares a base URL in its front-end URL configuration."
+  },
+  {
+    "key": "prestashopStaticToken",
+    "specificity": "distinctive",
+    "reason": "The PrestaShop namespace declares its storefront token field.",
+    "runtime": {
+      "global": "prestashop",
+      "path": [
+        "static_token"
+      ],
+      "type": "string"
+    }
   }
 ]

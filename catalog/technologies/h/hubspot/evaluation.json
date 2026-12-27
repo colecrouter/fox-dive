@@ -220,8 +220,8 @@
   },
   {
     "pattern": "unknown region or unsupported host",
-    "expected": false,
-    "source": "Original synthetic review control",
+    "expected": true,
+    "source": "Synthetic HubSpot form declaration with an unsupported region and loader",
     "html": "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>"
   },
   {
