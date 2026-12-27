@@ -1,7 +1,7 @@
 {
   "runtime": {
     "status": "investigated",
-    "reason": "After initialization in browser.json, runtime changes by case were colored marker (1), early MapLibre (0). One marker difference needs replication across versions before use."
+    "reason": "After initialization in browser.json, runtime changes by case were colored marker (1), early MapLibre (0). One marker difference needs replication across versions before use. Before map creation, Mapbox 3.37.1 exposed mapboxgl.Map while MapLibre 1.15.3 exposed maplibregl.Map. An inline declaration can precede either binding."
   },
   "timing": {
     "status": "investigated",
@@ -10,5 +10,9 @@
   "resources": {
     "status": "investigated",
     "reason": "Exact Mapbox GL script and stylesheet filenames on the publisher and package CDNs identify distribution assets. A generic map canvas or a local stylesheet filename is insufficient."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The inline mapboxgl.Map constructor distinguishes the declaration from maplibregl.Map, including when options are passed by variable. Source text alone cannot resolve aliases or distinguish quoted examples."
   }
 }

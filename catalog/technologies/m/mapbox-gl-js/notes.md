@@ -19,3 +19,11 @@ One iteration. On fixed inputs, 4/5 positives and 0/8 controls matched. On added
 Started 17:35 UTC at `e0252b9`. One iteration retained 9/10 fixed positives and 0/5 control matches. With added examples the result was 13/14 and 0/5. The disclosed [CDN examples](../../../../tests/validation/fresh/cdn.json) served as regressions.
 
 Exact Mapbox GL script and stylesheet filenames on the publisher and package CDNs identify distribution assets. A generic map canvas or a local stylesheet filename is insufficient. Chromium retained the package stylesheet request after removal. Synthetic script and link timings also matched versioned api.mapbox.com paths. The 2.15.0 and 3.10.0 publisher paths use the same version token as 3.37.0. Replaced the raw script selector. The existing inline constructor miss remains ambiguous with compatible implementations and supplies no URL. A URL alone yields Likely and cannot establish a successful load or initialization.
+
+## Inline constructor, 27 December 2026
+
+Started 17:51 UTC at `9cee45d`. The rendered development freeze matched 13/14 positives and 0/5 controls. The [simple map](https://docs.mapbox.com/mapbox-gl-js/example/simple-map/) declaration in legacy-positive-2 was a missing rule. The explicit namespace identifies the intended integration even before the library loads. A bare Map constructor and generic option names do not distinguish implementations. Passing options by variable also removes the literal keys.
+
+In isolated Chromium pages, loading the 3.37.1 Mapbox GL JS distribution exposed mapboxgl.Map before map creation. MapLibre 1.15.3 exposed maplibregl.Map and left mapboxgl.Map undefined despite its shared marker classes. The inline probe needs no runtime binding. It compares literal source text in executable inline scripts. Comments, quoted examples or a deliberate namespace alias can match. Alternate spacing, renamed bindings and external script bodies can escape this probe. Report Likely without inferring successful initialization.
+
+One iteration recovered the fixed example at Likely, reaching 14/14 and 0/5. A module script passing an options variable also matched at Likely. The competing MapLibre constructor activated only MapLibre. Totals reached 15/15 and 0/6. The rendered marker and removed stylesheet kept their previous signals.

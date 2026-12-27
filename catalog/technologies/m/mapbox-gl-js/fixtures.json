@@ -5,10 +5,12 @@
     "<script src=\"https://cdn.jsdelivr.net/npm/mapbox-gl@3.10.0/dist/mapbox-gl.js\"></script>",
     "<script src=\"https://unpkg.com/mapbox-gl@2.15.0/dist/mapbox-gl.js\"></script>",
     "<script src=\"https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js\"></script>",
-    "<link rel=\"stylesheet\" href=\"https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css\">"
+    "<link rel=\"stylesheet\" href=\"https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css\">",
+    "<script type=\"module\">const map = new mapboxgl.Map(options)</script>"
   ],
   "negative": [
     "<div class=\"maplibregl-marker mapboxgl-marker mapboxgl-marker-anchor-center\"><svg></svg></div>",
-    "<div class=\"mapboxgl-map maplibregl-map\"><div class=\"mapboxgl-canvas-container\"><canvas class=\"mapboxgl-canvas\"></canvas></div></div>"
+    "<div class=\"mapboxgl-map maplibregl-map\"><div class=\"mapboxgl-canvas-container\"><canvas class=\"mapboxgl-canvas\"></canvas></div></div>",
+    "<script>new maplibregl.Map({container: el, style: url})</script>"
   ]
 }

@@ -10,5 +10,15 @@
     "selector": ".mapboxgl-marker:not(.maplibregl-marker)[class*=\"mapboxgl-marker-anchor-\"] > svg",
     "reason": "Anchored mapboxgl marker with its default SVG.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "mapboxgljsInit",
+    "probe": {
+      "inlineAll": [
+        "new mapboxgl.Map("
+      ]
+    },
+    "reason": "Inline script contains a Mapbox GL JS map constructor declaration.",
+    "specificity": "distinctive"
   }
 ]
