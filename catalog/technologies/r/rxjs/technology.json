@@ -10,5 +10,6 @@
   "structuralReason": "The same observable constructor links lift, subscribe and subscription delegation.",
   "status": "supported",
   "library": true,
-  "website": "https://rxjs.dev"
+  "website": "https://rxjs.dev",
+  "icon": "icon.png"
 }

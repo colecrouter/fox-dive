@@ -9,5 +9,6 @@
   "package": "fast-xml-parser",
   "status": "supported",
   "library": true,
-  "website": "https://github.com/NaturalIntelligence/fast-xml-parser#readme"
+  "website": "https://github.com/NaturalIntelligence/fast-xml-parser#readme",
+  "icon": "icon.svg"
 }

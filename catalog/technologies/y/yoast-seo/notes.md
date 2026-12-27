@@ -19,3 +19,7 @@ Run `vp run evaluate yoast-seo` and `vp run catalog yoast-seo` after inclusion. 
 A schema script with no content is too weak. The selector checks for a child node and does not validate the linked data.
 
 The December 26, 2026 comparison against the 07:28 UTC freeze retained 9/9 positives with no matches on 10 fixed controls. The added control stayed clear.
+
+## Popup icon
+
+[Source artwork](https://yoast.com/app/uploads/2026/11/yoast_logos.zip) from Yoast. [Referential icon use](https://yoast.com/about-us/brand-resource-center/). Rendered yoast_logos/Products/free/free_icon.png at 40 px with proportions and colors preserved. See the [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt).

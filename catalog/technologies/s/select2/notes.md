@@ -19,3 +19,7 @@ The integrated detector treats both the component structure and the public asset
 [SelectWoo](https://github.com/woocommerce/selectWoo) is a fork of [Select2](https://github.com/select2/select2). A second reviewer mounted single and multiple selects in fresh Chromium pages with jQuery 3.7.1. All eight mounts across the four SelectWoo 1.0.10 builds and both Select2 4.1.0-rc.0 mounts produced the same selector chain. All four native or jQuery-only controls stayed clear. No outbound browser requests were needed.
 
 SelectWoo exposed the same function under both jQuery plugin names. The window descriptor comparison skipped those nested properties on the jQuery function. Direct inspection showed the alias. Accessible elements and ID attributes varied by version and options. The markup finding therefore identifies the family. Only the package paths indicate the upstream distribution. Coexisting plugins and load order remain untested.
+
+## Popup icon
+
+[Project artwork](https://github.com/select2/select2/blob/89ce9cc1cef8f51fbc6db93f290cfb4058bf8738/docs/images/logo.png) from the upstream repository under its [MIT license](https://github.com/select2/select2/blob/89ce9cc1cef8f51fbc6db93f290cfb4058bf8738/LICENSE.md). Copyright (c) 2012-2017 Kevin Brown, Igor Vaynberg, and Select2 contributors. Original PNG unchanged. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the full notice.

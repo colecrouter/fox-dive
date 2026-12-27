@@ -10,5 +10,6 @@
   "label": "Three.js",
   "status": "supported",
   "library": true,
-  "website": "https://threejs.org/"
+  "website": "https://threejs.org/",
+  "icon": "icon.svg"
 }

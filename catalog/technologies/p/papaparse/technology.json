@@ -10,5 +10,6 @@
   "label": "Papa Parse",
   "status": "supported",
   "library": true,
-  "website": "https://www.papaparse.com/"
+  "website": "https://www.papaparse.com/",
+  "icon": "icon.png"
 }

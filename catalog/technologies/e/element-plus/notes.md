@@ -47,3 +47,7 @@ The fixed comparison recovered ElSwitch and ElRate with 21/21 positives, 0/23 fa
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 24/24 positives and 0/29 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 5. Identifying evidence now includes `elSwitchTheme`, `elRateTheme`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Popup icon
+
+[Project artwork](https://github.com/element-plus/element-plus/blob/e15833238d36609eb9a2065103edc57bfb977969/docs/public/images/element-plus-logo-small.svg) from the upstream repository under its [MIT license](https://github.com/element-plus/element-plus/blob/e15833238d36609eb9a2065103edc57bfb977969/LICENSE). Copyright (c) 2020-PRESENT Element Plus. Inlined the fill and fill rule and removed the stylesheet. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the full notice.

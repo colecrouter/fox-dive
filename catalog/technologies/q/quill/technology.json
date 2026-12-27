@@ -9,5 +9,6 @@
   "description": "Rich text editor with a document model and configurable toolbar.",
   "website": "https://quilljs.com/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.png"
 }

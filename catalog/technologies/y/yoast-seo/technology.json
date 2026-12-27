@@ -9,5 +9,6 @@
   ],
   "description": "WordPress search engine optimization plugin.",
   "website": "https://wordpress.org/plugins/wordpress-seo/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.png"
 }

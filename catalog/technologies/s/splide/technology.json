@@ -11,5 +11,6 @@
   "website": "https://splidejs.com/",
   "package": "@splidejs/splide",
   "library": true,
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.png"
 }

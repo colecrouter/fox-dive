@@ -10,5 +10,6 @@
   "description": "Vue component library derived from Element UI.",
   "website": "https://element-plus.org/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

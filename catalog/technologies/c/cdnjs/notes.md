@@ -14,3 +14,7 @@ passed. The evaluation returned no secondary findings. This limited set
 covers a declaration and a lookalike, without an independent timing rule.
 The [delivery check](../../../../docs/research/catalog-validation.md) exercises
 versioned paths separately for Leaflet and Swiper.
+
+## Popup icon
+
+[Source artwork](https://github.com/cdnjs/static-website/blob/7c0211a7f6060feaddf857970bb33eb231ad4967/static/favicon.png). Copyright (c) 2020 cdnjs. [MIT](https://github.com/cdnjs/static-website/blob/7c0211a7f6060feaddf857970bb33eb231ad4967/LICENSE). Rendered the project favicon as a 40 px PNG. See the [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt).

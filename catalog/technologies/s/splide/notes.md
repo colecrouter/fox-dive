@@ -11,3 +11,7 @@ Started 2026-12-26 06:24 UTC at baseline revision `fc173a1`. New ID had no exist
 Actual local render runs used 4.1.4 and an alternate 4.1.3 package copy. Both gave 2/2 rendered positive hits and the Swiper render stayed negative. Runtime difference checks found no changed global while watching `Splide`. The generated DOM supplied the match. The local CSS is not independently fingerprinted because its class names can be copied. A quiet custom-class build with no package CDN path remains uncovered. Custom bundles without the package CDN and without the public DOM structure need JavaScript evidence, which was not added. Resource timing is passive and may be unavailable after eviction. These development cases need independent evaluation.
 
 The integrated detector treats both the component structure and the public asset paths as Probable. Copied markup and a requested asset alone cannot establish an initialized widget.
+
+## Popup icon
+
+[Project artwork](https://github.com/Splidejs/splide/blob/d7e1f08e6b4f4b02a7c6ccbfbeb2d569d85715e6/images/logo.svg) from the upstream repository under its [MIT license](https://github.com/Splidejs/splide/blob/d7e1f08e6b4f4b02a7c6ccbfbeb2d569d85715e6/LICENSE). Copyright (c) 2022 Naotoshi Fujita. Rendered the original gradient SVG to a 40 px PNG. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the full notice.

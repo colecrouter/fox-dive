@@ -15,3 +15,7 @@ One iteration reduced the Three.js reference count from 3,203 to 3,151. The [com
 These are static inclusion checks. Code reduced to just the shared triangulator intentionally loses attribution. Application-local scripts can obscure the original URL, and canvas output alone cannot distinguish the renderer.
 
 The rebuilt index retained all six focused examples at Confirmed with no secondary findings. Replaying [the frozen applications and declarations](../../../../tests/validation/fresh.mts) kept all primary decisions and controls unchanged. Only the two spurious Three.js findings disappeared. MapLibre and Mapbox both retained gl-matrix. The original independent sample is now a regression replay.
+
+## Popup icon
+
+[Project artwork](https://github.com/mrdoob/three.js/blob/9f75186752b0f456519e854f49f326e368bfa956/files/icon.svg) from the upstream repository under its [MIT license](https://github.com/mrdoob/three.js/blob/9f75186752b0f456519e854f49f326e368bfa956/LICENSE). Copyright © 2010-2026 three.js authors. Removed the XML declaration. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the full notice.

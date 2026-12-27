@@ -11,5 +11,6 @@
   "website": "https://datatables.net/",
   "package": "datatables.net",
   "library": true,
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.png"
 }

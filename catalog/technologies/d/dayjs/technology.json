@@ -10,5 +10,6 @@
   "label": "Day.js",
   "status": "supported",
   "library": true,
-  "website": "https://day.js.org"
+  "website": "https://day.js.org",
+  "icon": "icon.png"
 }

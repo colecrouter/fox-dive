@@ -2,7 +2,7 @@
 
 Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/ace-builds@1.39.0/src/ace.js) identifies the class or element vocabulary. Checks the attached renderer hierarchy. A source block styled as an Ace preview is insufficient.
 
-Popup icon fallback. Verify redistribution of the editor favicon separately from Cloud9 branding. [Review source](https://ace.c9.io/doc/site/images/favicon.ico).
+Popup icon fallback. The 16 px favicon blurs at 20 px. Its cloud silhouette loses the lettering that distinguishes Ace from Cloud9. [Source](https://github.com/ajaxorg/ace/blob/2e1b35190636654b14b089383e031ff3f065369b/doc/site/images/favicon.ico).
 
 ## Development trial
 

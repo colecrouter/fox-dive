@@ -9,5 +9,6 @@
   ],
   "description": "Static documentation generator for Markdown projects.",
   "website": "https://www.mkdocs.org/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.png"
 }

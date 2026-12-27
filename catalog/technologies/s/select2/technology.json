@@ -11,5 +11,6 @@
   "website": "https://select2.org/",
   "package": "select2",
   "library": true,
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.png"
 }
