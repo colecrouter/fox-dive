@@ -16,7 +16,7 @@ body {
 header {
 	flex: none;
 	aspect-ratio: 3 / 1;
-	background: #07347a url(hero.svg) right center / cover no-repeat;
+	background: #07347a url(../hero.svg) right center / cover no-repeat;
 	color: white;
 	font-weight: 800;
 	font-size: 26px;
@@ -169,7 +169,6 @@ button:disabled {
 h1,
 footer,
 #note,
-.source,
 .file,
 #metrics,
 p {
@@ -211,29 +210,6 @@ summary::after {
 details[open] > summary::after {
 	transform: rotate(45deg);
 }
-.tag {
-	margin-left: auto;
-	flex: none;
-	border-radius: 6px;
-	font:
-		600 11px/20px system-ui,
-		sans-serif;
-	padding: 0 7px;
-	background: #dcf5eb;
-	color: #116148;
-}
-.likely {
-	background: #e5effb;
-	color: #285587;
-}
-.possible {
-	background: #fff0d4;
-	color: #85470b;
-}
-.observed {
-	background: #eef2f5;
-	color: #42566a;
-}
 p {
 	margin: 0;
 	padding: 0 14px 10px;
@@ -243,37 +219,15 @@ p {
 	min-height: 0;
 	overflow: clip;
 }
-.profile {
-	padding: 0 14px 12px 42px;
-	color: #38516a;
-	font-size: 12px;
-	overflow-wrap: anywhere;
-}
-.identity,
-.tags,
-.profile a,
-.profile h3,
-.source,
 .coverage-line {
 	display: flex;
 	align-items: center;
 }
-.identity {
-	gap: 6px;
-	flex-wrap: wrap;
-}
-.tags,
-.evidence ul,
 #files {
 	list-style: none;
 	padding: 0;
 	margin: 0;
 }
-.tags {
-	gap: 4px;
-	flex-wrap: wrap;
-}
-.tags li,
 .badge {
 	color: #51428a;
 	background: #eeeafb;
@@ -283,67 +237,11 @@ p {
 		600 11px/16px system-ui,
 		sans-serif;
 }
-.profile a {
-	font-size: 11px;
-	font-weight: 650;
-	text-decoration: none;
-	margin-left: auto;
-	gap: 2px;
-	min-height: 24px;
-}
-.profile a:hover {
-	text-decoration: underline;
-}
-.glyph {
-	flex: none;
-}
-.description {
-	padding: 4px 0 0;
-	color: #304961;
-}
-.evidence {
-	margin-top: 8px;
-	border-top: 1px solid #dce9ef;
-	padding-top: 8px;
-}
-.evidence:first-child {
-	margin: 0;
-	border: 0;
-	padding: 0;
-}
-.profile h3 {
-	gap: 5px;
-	font-size: 11px;
-	letter-spacing: 0.01em;
-	margin: 0 0 3px;
-	color: #12677a;
-}
-.evidence li {
-	padding-left: 21px;
-	position: relative;
-}
-.evidence li + li {
-	margin-top: 4px;
-}
-.evidence li:not(:only-child)::before {
-	content: "";
-	position: absolute;
-	left: 6px;
-	top: 7px;
-	width: 4px;
-	height: 4px;
-	border-radius: 50%;
-	background: #4d93a0;
-}
-.source,
 .file {
 	gap: 6px;
 	align-items: baseline;
 	font-size: 11px;
 	overflow-wrap: anywhere;
-}
-.source {
-	margin: 6px 0 0 21px;
 }
 .index {
 	flex: none;
@@ -497,22 +395,6 @@ footer {
 	letter-spacing: normal;
 	font-variant-numeric: tabular-nums;
 }
-.technology[open] {
-	position: relative;
-	background: #f7fbfc;
-}
-.technology[open]::after {
-	content: "";
-	position: absolute;
-	inset: 0 auto 0 0;
-	width: 3px;
-	background: #258092;
-	pointer-events: none;
-}
-.technology[open] summary {
-	color: #125568;
-}
-
 #status[data-busy="true"]::before {
 	content: "";
 	display: inline-block;
@@ -569,7 +451,6 @@ footer {
 		transform: rotate(1turn);
 	}
 }
-
 .summary-line {
 	display: flex;
 	align-items: center;
@@ -584,19 +465,9 @@ footer {
 .compact .category h2 {
 	padding-block: 3px;
 }
-.compact .profile {
-	padding-bottom: 10px;
-}
-.compact .technology summary {
-	min-height: 30px;
-	padding-block: 4px;
-}
 #deep:focus-visible {
 	outline-color: white;
 	outline-offset: -4px;
-}
-.technology a:focus-visible {
-	outline-offset: 2px;
 }
 
 /* The Chromium side panel uses the full-height rows. */
@@ -654,7 +525,6 @@ body.sidebar {
 	color: #506579;
 	font-size: 11px;
 }
-
 .missing-report {
 	padding: 8px 14px 12px;
 }

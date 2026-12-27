@@ -1,5 +1,5 @@
 import type { WxtBrowser } from "wxt/browser";
-import { sitePattern, type CleanupReply } from "./firefox-cleanup.mts";
+import { sitePattern, type CleanupReply } from "./permission-cleanup.mts";
 
 declare const browser: WxtBrowser;
 export class ReloadRefused extends Error {}

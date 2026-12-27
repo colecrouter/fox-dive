@@ -1,5 +1,5 @@
 import { explain } from "@fox-dive/engine/observations";
-import type { Finding } from "../../packages/engine/types.mts";
+import type { Finding } from "../../../packages/engine/types.mts";
 import { technologies } from "@fox-dive/technologies";
 
 const entries = Object.values(technologies);
@@ -79,3 +79,5 @@ export function tagLabel(tag: string) {
 	if (tag === "date-time") return "Date & time";
 	return tag.charAt(0).toUpperCase() + tag.slice(1).replaceAll("-", " ");
 }
+
+export type ResultRow = ReturnType<typeof popupRows>[number];

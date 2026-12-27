@@ -1,6 +1,6 @@
 import type { WxtBrowser } from "wxt/browser";
 import { defineBackground } from "wxt/utils/define-background";
-import { installCleanup } from "../firefox-cleanup.mts";
+import { installCleanup } from "../browser/firefox/permission-cleanup.mts";
 
 declare const browser: WxtBrowser;
 

@@ -1,11 +1,15 @@
 import type { Browser, WxtBrowser } from "wxt/browser";
-import { firefoxHeaders, ReloadRefused, type ConfirmAccess } from "./firefox.mts";
+import {
+	firefoxHeaders,
+	ReloadRefused,
+	type ConfirmAccess,
+} from "../browser/firefox/permissions.mts";
 import type { ScanRequest, ScanResult, WorkerReply } from "./messages.mts";
-import { reloadSignals, beginReload, takeInterruption } from "./reload.mts";
+import { reloadSignals, beginReload, takeInterruption } from "../browser/reload.mts";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
-import { notifyPanel, routeKey } from "./sidebar.mts";
-import { popupRows } from "./results.mts";
+import { notifyPanel, routeKey } from "../browser/side-panel.mts";
+import { popupRows } from "../ui/results.mts";
 import { plan } from "@fox-dive/technologies";
 
 declare const chrome: WxtBrowser;
@@ -242,3 +246,5 @@ async function inspectTab(
 		probed: !!probe?.result,
 	};
 }
+
+export type ScanReport = Awaited<ReturnType<typeof scan>>;

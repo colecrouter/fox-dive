@@ -8,11 +8,12 @@
 <script lang="ts">
 	import type { Browser } from "wxt/browser";
 	import { onMount } from "svelte";
-	import TechnologyIcon from "./ui/TechnologyIcon.svelte";
-	import { popupSections, tagLabel } from "./results.mts";
-	import { ReloadRefused } from "./firefox.mts";
-	import { scan } from "./scan.mts";
-	import { accessHint, openSidebar, panelTarget } from "./sidebar.mts";
+	import TechnologyRow from "./TechnologyRow.svelte";
+	import Glyph from "./Glyph.svelte";
+	import { popupSections } from "./results.mts";
+	import { ReloadRefused } from "../browser/firefox/permissions.mts";
+	import { scan } from "../scan/scan.mts";
+	import { accessHint, openSidebar, panelTarget } from "../browser/side-panel.mts";
 
 	const sidebar = __FOX_SIDEBAR__ && location.search === "?sidebar";
 
@@ -205,92 +206,6 @@
 	});
 </script>
 
-{#snippet glyph(path: string)}
-	<svg
-		class="glyph"
-		width="16"
-		height="16"
-		viewBox="0 0 20 20"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="1.6"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-	>
-		<path d={path} />
-	</svg>
-{/snippet}
-
-{#snippet technology(row: Row, scripts: Report["scripts"])}
-	<details class="technology" ontoggle={reveal}>
-		<summary>
-			<TechnologyIcon {row} src={icons[row.finding.id]} />
-			{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
-		</summary>
-		<div class="fold">
-			<article class="profile" aria-label={row.name}>
-				{#if row.finding.functions.length || row.info?.website}
-					<div class="identity">
-						{#if row.finding.functions.length}
-							<ul class="tags" aria-label="Functions">
-								{#each row.finding.functions as tag (tag)}
-									<li>{tagLabel(tag)}</li>
-								{/each}
-							</ul>
-						{/if}
-						{#if row.info?.website}
-							<a
-								href={row.info.website}
-								target="_blank"
-								rel="external noopener noreferrer"
-								aria-label={row.name + " official site"}
-							>
-								Official site {@render glyph("M6 14 15 5M6 5h9v9")}
-							</a>
-						{/if}
-					</div>
-				{/if}
-				{#if row.info?.description}<p class="description">{row.info.description}</p>{/if}
-				{#if row.why.length}
-					<div class="evidence">
-						<h3>
-							{@render glyph("M9 2a7 7 0 1 0 0 14A7 7 0 1 0 9 2M14 14l4 4M6 9l2 2 4-4")}Why it
-							matched
-						</h3>
-						<ul>
-							{#each row.why as reason, i (i)}
-								<li>{reason}</li>
-							{/each}
-						</ul>
-						{#if row.finding.signals.some(({ channels }) => channels.includes("resources") || channels.includes("timing"))}
-							<p class="description">
-								A reference or request can match even if the file failed to load.
-							</p>
-						{/if}
-					</div>
-				{/if}
-				{#each row.finding.files as index (index)}
-					<div class="source">
-						<span class="index">#{index + 1}</span><bdi>{scripts[index].label}</bdi>
-					</div>
-				{/each}
-				{#if report && !busy}
-					<a
-						class="correction"
-						href={issueLink("incorrect-detection", row)}
-						target="_blank"
-						rel="external noopener noreferrer"
-					>
-						Report incorrect match on GitHub {@render glyph("M6 14 15 5M6 5h9v9")}
-					</a>
-					<small class="sharing">Shares name, confidence and Fox Dive version.</small>
-				{/if}
-			</article>
-		</div>
-	</details>
-{/snippet}
-
 <header>Fox Dive</header>
 <main class={{ compact: !sidebar }}>
 	<div class="toolbar">
@@ -462,7 +377,14 @@
 					>
 						<h2 id={"heading-" + section.id}>{section.label}<span>{section.rows.length}</span></h2>
 						{#each section.rows as row (row.finding.id)}
-							{@render technology(row, report?.scripts ?? [])}
+							<TechnologyRow
+								{row}
+								scripts={report?.scripts ?? []}
+								src={icons[row.finding.id]}
+								correctionUrl={report && !busy ? issueLink("incorrect-detection", row) : undefined}
+								compact={!sidebar}
+								{reveal}
+							/>
 						{/each}
 					</section>
 				{/each}
@@ -471,12 +393,21 @@
 				{#if report.observations.length}
 					<details id="implementation" class="diagnostic" ontoggle={reveal}>
 						<summary id="implementationCount">
-							{@render glyph("M6 5l-5 5 5 5M14 5l5 5-5 5M12 3 8 17")}
+							<Glyph path="M6 5l-5 5 5 5M14 5l5 5-5 5M12 3 8 17" />
 							Implementation details <span class="badge">{report.observations.length}</span>
 						</summary>
 						<div class="fold" id="observations">
 							{#each report.observations as row (row.finding.id)}
-								{@render technology(row, report.scripts)}
+								<TechnologyRow
+									{row}
+									scripts={report.scripts}
+									src={icons[row.finding.id]}
+									correctionUrl={report && !busy
+										? issueLink("incorrect-detection", row)
+										: undefined}
+									compact={!sidebar}
+									{reveal}
+								/>
 							{/each}
 						</div>
 					</details>
@@ -484,7 +415,7 @@
 
 				<details id="coverage" bind:this={coverage} class="diagnostic" ontoggle={reveal}>
 					<summary>
-						{@render glyph("M2 10h4l3-7 3 14 3-7h3")}
+						<Glyph path="M2 10h4l3-7 3 14 3-7h3" />
 						Scan details
 						<span class="duration">{Math.round(report.total)} ms</span>
 					</summary>
@@ -539,7 +470,7 @@
 						target="_blank"
 						rel="external noopener noreferrer"
 					>
-						Report a missing technology on GitHub {@render glyph("M6 14 15 5M6 5h9v9")}
+						Report a missing technology on GitHub <Glyph path="M6 14 15 5M6 5h9v9" />
 					</a>
 					<small class="sharing">Shares Fox Dive version.</small>
 				</div>
