@@ -1,0 +1,106 @@
+[
+	{
+		"id": "statsig",
+		"expected": true,
+		"pattern": "Browser SDK client constructed before initialization",
+		"html": "<script>\nif (window.Statsig?.StatsigClient) {\n  window.experiments = new window.Statsig.StatsigClient(\n    'client-REPLACE_ME', {}, { disableLogging: true }\n  );\n}\n</script>",
+		"source": "https://docs.statsig.com/client/html-snippet",
+		"controls": ["mixpanel"]
+	},
+	{
+		"id": "mixpanel",
+		"expected": true,
+		"pattern": "Named browser instance configured through the pre-load init queue",
+		"html": "<script>\nvar mixpanel = window.mixpanel || [];\nmixpanel._i = mixpanel._i || [];\nmixpanel.init = mixpanel.init || function (token, options, name) {\n  mixpanel._i.push([token, options, name]);\n};\nmixpanel.init('REPLACE_ME', { track_pageview: false }, 'helpCenter');\n</script>",
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"controls": ["statsig", "google-analytics"]
+	},
+	{
+		"id": "hubspot",
+		"expected": true,
+		"pattern": "Initial virtual path queued before the tracking loader runs",
+		"html": "<script>\n(window._hsq = window._hsq || []).push(['setPath', '/resources/quickstart']);\n</script>",
+		"source": "https://developers.hubspot.com/docs/api-reference/latest/account/settings/tracking-code/overview",
+		"controls": ["mixpanel", "google-analytics"]
+	},
+	{
+		"id": "meta-pixel",
+		"expected": true,
+		"pattern": "Pixel command stub queues consent revocation before initialization",
+		"html": "<script>\nif (!window.fbq) {\n  window.fbq = function () {\n    var pixel = window.fbq;\n    if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);\n    else pixel.queue.push(arguments);\n  };\n  window._fbq = window.fbq;\n  window.fbq.queue = [];\n  window.fbq.loaded = true;\n  window.fbq.version = '2.0';\n}\nfbq('consent', 'revoke');\n</script>",
+		"source": "https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr",
+		"controls": ["google-analytics", "mixpanel"]
+	},
+	{
+		"id": "livewire",
+		"expected": true,
+		"pattern": "Livewire 3 server-emitted script config for a manual ESM bundle",
+		"html": "<script data-navigate-once=\"true\">window.livewireScriptConfig = {\"csrf\":\"\",\"uri\":\"/livewire/update\",\"progressBar\":\"\",\"nonce\":\"\"};</script>",
+		"source": "https://github.com/livewire/livewire/blob/v3.6.4/src/Mechanisms/FrontendAssets/FrontendAssets.php",
+		"controls": ["prestashop"]
+	},
+	{
+		"id": "mediawiki",
+		"expected": true,
+		"pattern": "ResourceLoader emits initial wiki configuration and module state",
+		"html": "<script>RLCONF={\"wgPageName\":\"Trail_guide\",\"wgNamespaceNumber\":0,\"wgIsArticle\":true};RLSTATE={\"site.styles\":\"ready\"};</script>",
+		"source": "https://doc.wikimedia.org/cover/mediawiki-core/includes/ResourceLoader/ClientHtml.php.html",
+		"controls": ["wordpress"]
+	},
+	{
+		"id": "squarespace",
+		"expected": true,
+		"pattern": "Site head static context emitted before platform scripts run",
+		"html": "<script data-name=\"static-context\">Static = window.Static || {}; Static.SQUARESPACE_CONTEXT = {\"betaFeatureFlags\":[]};</script>",
+		"source": "https://www.squarespace.com/",
+		"controls": ["wordpress", "prestashop"]
+	},
+	{
+		"id": "prestashop",
+		"expected": true,
+		"pattern": "Server-defined storefront data available before theme initialization",
+		"html": "<script>var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"page\":{\"page_name\":\"category\"},\"language\":{\"iso_code\":\"en\"}};</script>",
+		"source": "https://github.com/PrestaShop/PrestaShop/blob/develop/classes/controller/FrontController.php",
+		"controls": ["squarespace", "wordpress"]
+	},
+	{
+		"id": "quill",
+		"expected": true,
+		"pattern": "Browser global configures a compact article editor",
+		"html": "<div id=\"article-draft\"></div>\n<script>\nif (window.Quill) {\n  new Quill('#article-draft', {\n    theme: 'snow',\n    modules: { toolbar: [['bold', 'italic'], ['link']] }\n  });\n}\n</script>",
+		"source": "https://quilljs.com/docs/installation",
+		"controls": ["ckeditor", "ace"]
+	},
+	{
+		"id": "ace",
+		"expected": true,
+		"pattern": "Embedded editor configured for a read-only plain-text sample",
+		"html": "<pre id=\"settings-sample\">enabled = true</pre>\n<script>\nif (window.ace) {\n  var sampleEditor = ace.edit('settings-sample');\n  sampleEditor.setReadOnly(true);\n  sampleEditor.setShowPrintMargin(false);\n}\n</script>",
+		"source": "https://ace.c9.io/",
+		"controls": ["monaco-editor", "quill"]
+	},
+	{
+		"id": "katex",
+		"expected": true,
+		"pattern": "Client-side typesetting of a formula already present in the page",
+		"html": "<span id=\"energy-equation\">E = mc^2</span>\n<script>\nconst equation = document.getElementById('energy-equation');\nif (window.katex) katex.render(equation.textContent, equation, { throwOnError: false });\n</script>",
+		"source": "https://katex.org/docs/api",
+		"controls": ["mathjax"]
+	},
+	{
+		"id": "maplibre-gl-js",
+		"expected": true,
+		"pattern": "Browser global configures a map with a self-contained style",
+		"html": "<div id=\"site-map\"></div>\n<script>\nif (window.maplibregl) {\n  new maplibregl.Map({\n    container: 'site-map',\n    center: [-122.4, 37.8],\n    zoom: 8,\n    style: {\n      version: 8,\n      sources: {},\n      layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#edf0e9' } }]\n    }\n  });\n}\n</script>",
+		"source": "https://maplibre.org/maplibre-gl-js/docs/examples/display-a-map/",
+		"controls": ["mapbox-gl-js"]
+	},
+	{
+		"id": "monaco-editor",
+		"expected": true,
+		"pattern": "Standalone editor renders a read-only plaintext snippet",
+		"html": "<div id=\"config-preview\"></div>\n<script>\nif (window.monaco?.editor) {\n  monaco.editor.create(document.getElementById('config-preview'), {\n    value: 'mode = preview',\n    language: 'plaintext',\n    readOnly: true,\n    minimap: { enabled: false }\n  });\n}\n</script>",
+		"source": "https://microsoft.github.io/monaco-editor/playground.html?source=v0.50.0",
+		"controls": ["ace", "ckeditor"]
+	}
+]

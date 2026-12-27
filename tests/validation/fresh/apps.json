@@ -1,0 +1,90 @@
+[
+	{
+		"id": "quill",
+		"pattern": "compose-and-format-note",
+		"expected": true,
+		"package": "quill",
+		"html": "<div id=\"editor\"></div><output id=\"result\"></output>",
+		"entry": "import Quill from 'quill'; const q=new Quill('#editor',{theme:'snow'}); q.setText('Ship the release notes'); q.formatText(0,4,'bold',true); const d=q.getContents(); if(q.getText().includes('release notes') && d.ops.some(x=>x.attributes?.bold)) root.dataset.ready='yes';",
+		"stylesheet": {
+			"file": "dist/quill.snow.css"
+		},
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["ace", "ckeditor"]
+	},
+	{
+		"id": "ace",
+		"pattern": "edit-and-find-source",
+		"expected": true,
+		"package": "ace-builds",
+		"html": "<div id=\"editor\" style=\"height:160px;width:400px\"></div>",
+		"entry": "import ace from 'ace-builds/src-noconflict/ace'; const e=ace.edit('editor'); e.setValue('const price = 12;\\nprice * 2;',-1); e.session.insert({row:0,column:16},'0'); const range=e.find('120'); if(range && e.session.getLine(0).includes('120')) root.dataset.ready='yes';",
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["monaco-editor", "codemirror"]
+	},
+	{
+		"id": "katex",
+		"pattern": "render-invoice-formula",
+		"expected": true,
+		"package": "katex",
+		"html": "<p id=\"formula\"></p>",
+		"entry": "import katex from 'katex'; const el=document.querySelector('#formula'); katex.render('\\\\text{total}=3\\\\times 12=36',el,{throwOnError:true}); if(el.querySelector('.katex-mathml math') && el.textContent.includes('36')) root.dataset.ready='yes';",
+		"stylesheet": {
+			"file": "dist/katex.min.css"
+		},
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["mathjax", "quill"]
+	},
+	{
+		"id": "maplibre-gl-js",
+		"pattern": "inspect-site-boundary",
+		"expected": true,
+		"package": "maplibre-gl",
+		"html": "<div id=\"map\" style=\"width:400px;height:240px\"></div>",
+		"entry": "import * as maplibregl from 'maplibre-gl'; const map=new maplibregl.Map({container:'map',style:{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#dce8d2'}}]},center:[0,0],zoom:1,attributionControl:false}); map.on('load',()=>{map.jumpTo({center:[12,34],zoom:3}); if(Math.abs(map.getCenter().lng-12)<0.01 && map.getZoom()===3 && map.getLayer('background')) root.dataset.ready='yes';});",
+		"stylesheet": {
+			"file": "dist/maplibre-gl.css"
+		},
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["mapbox-gl-js", "leaflet", "three"]
+	},
+	{
+		"id": "select2",
+		"pattern": "choose-shipping-destination",
+		"expected": true,
+		"package": "select2",
+		"html": "<label>Destination <select id=\"destination\"><option value=\"\">Choose</option><option value=\"oslo\">Oslo</option><option value=\"kyoto\">Kyoto</option></select></label><output id=\"result\"></output>",
+		"entry": "import $ from 'jquery'; import select2 from 'select2'; select2(window,$); const el=$('#destination'); el.select2(); el.on('change',()=>document.querySelector('#result').textContent=el.val()); el.val('kyoto').trigger('change'); if(document.querySelector('#result').textContent==='kyoto' && document.querySelector('.select2-selection__rendered')?.textContent.includes('Kyoto')) root.dataset.ready='yes';",
+		"stylesheet": {
+			"file": "dist/css/select2.min.css"
+		},
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["bootstrap", "quill"]
+	},
+	{
+		"id": "bootstrap",
+		"pattern": "open-shipping-details",
+		"expected": true,
+		"package": "bootstrap",
+		"html": "<button id=\"toggle\" type=\"button\">Shipping details</button><div id=\"details\" class=\"collapse\">Delivery in three days</div>",
+		"entry": "import {Collapse} from 'bootstrap'; const panel=document.querySelector('#details'); const collapse=new Collapse(panel,{toggle:false}); panel.addEventListener('shown.bs.collapse',()=>{if(panel.classList.contains('show')) root.dataset.ready='yes';}); document.querySelector('#toggle').addEventListener('click',()=>collapse.show()); document.querySelector('#toggle').click();",
+		"stylesheet": {
+			"file": "dist/css/bootstrap.min.css"
+		},
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["uikit", "select2"]
+	},
+	{
+		"id": "leaflet",
+		"pattern": "locate-delivery-hub",
+		"expected": true,
+		"package": "leaflet",
+		"html": "<div id=\"map\" style=\"width:400px;height:240px\"></div>",
+		"entry": "import L from 'leaflet'; const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([51.5,-0.1],10); const marker=L.marker([51.5,-0.1]).addTo(map).bindPopup('Delivery hub'); map.setView([51.51,-0.12],12,{animate:false}); marker.openPopup(); if(map.getZoom()===12 && marker.isPopupOpen() && document.querySelector('.leaflet-popup-content')?.textContent==='Delivery hub') root.dataset.ready='yes';",
+		"stylesheet": {
+			"file": "dist/leaflet.css"
+		},
+		"ready": "[data-ready=\"yes\"]",
+		"controls": ["maplibre-gl-js", "mapbox-gl-js"]
+	}
+]

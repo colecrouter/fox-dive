@@ -2,11 +2,11 @@
 
 Production catalogue `ee650755b754ca87` at `1985363`. The highest priority finding is a false attribution of **Three.js to Earcut** in both GL map applications. No detector, threshold or previous label changed during this trial. These examples are now disclosed. Future runs on them measure regressions.
 
-| Evidence supplied | Positive matches | Confirmed positives | Assigned control hits |
-| --- | ---: | ---: | ---: |
-| Activated local applications and bundles | 16/16 | 13 | 0/35 |
-| Inert publisher CDN declarations | 6/11 | 5 | 0/15 |
-| D3 modules in published chart bundles | 23/24 | 23 | Unassigned |
+| Evidence supplied                        | Positive matches | Confirmed positives | Assigned control hits |
+| ---------------------------------------- | ---------------: | ------------------: | --------------------: |
+| Activated local applications and bundles |            16/16 |                  13 |                  0/35 |
+| Inert publisher CDN declarations         |             6/11 |                   5 |                  0/15 |
+| D3 modules in published chart bundles    |            23/24 |                  23 |            Unassigned |
 
 The unit is one labelled technology per input. Likely and Confirmed qualify. Controls are prespecified other products on the same inputs. The chart rows have inclusion evidence only. Several observations share products, applications or source code. These ratios do not estimate accuracy on arbitrary live websites.
 
@@ -57,3 +57,42 @@ vp exec node tests/validation/releases.mts --download charts > /tmp/fox-charts.j
 ```
 
 The application and declaration corpus digest was `ee803e4385d5c12bc12ddee3cf620a044310803a8de98ac0829c0c2cc14cb7ee`. Compare the digest and catalogue version before interpreting reruns. Failed preparation or activation aborts the application run. The release report lists unavailable archives separately.
+
+## Follow-up trial, 27 December 2026
+
+Revision `bb1f3cc`, production catalogue `2fb6a491346f3e62`. The most important new error is a **Confirmed decimal.js finding on decimal.js-light**. This came from inspecting secondary results outside the assigned controls. The detector rules, scoring, thresholds and earlier labels stayed fixed. These cases are now disclosed.
+
+| Evidence supplied                                                          | Positive matches | Confirmed positives | Assigned control hits |
+| -------------------------------------------------------------------------- | ---------------: | ------------------: | --------------------: |
+| [Activated applications](../../tests/validation/fresh/apps.json)           |              7/7 |                   6 |                  0/15 |
+| [Inline declarations](../../tests/validation/fresh/declarations.json)      |             7/13 |                   0 |                  0/21 |
+| [CDN declarations](../../tests/validation/fresh/distributions.json)        |              4/7 |                   2 |                   0/7 |
+| [Recharts 3.5.1 D3 modules](../../tests/validation/fresh/next-charts.json) |              8/8 |                   8 |            Unassigned |
+
+Three independent authors prepared the applications, inline examples and CDN examples without detector rules or prior scores. Before scoring, we excluded a Leaflet CSS URL already in development, normalized the CKEditor control ID and added Three.js as a MapLibre control. No remaining complete inline HTML, application entry or CDN URL repeated a tracked JSON example in the exact-string check. The authors reused public API patterns and locked dependencies. These are targeted variations and cannot estimate prevalence or overall accuracy.
+
+The seven applications passed the retained-byte and Chromium readiness checks. Select2 was Likely. MapLibre GL JS 6.23.0 reached the requested location and zoom with an empty background style. Its published map includes both gl-matrix and Zustand's vanilla store. Quill depends on lodash-es and Select2 explicitly imported jQuery. The additional CDN findings corresponded to the declared hosts.
+
+### Declaration misses
+
+The inert cases measure declarations alone. A rendered page or fetched script may supply additional evidence. The inline examples are authored excerpts, including reduced configurations. They do not establish what a complete publisher page would emit.
+
+- Statsig used `new window.Statsig.StatsigClient(`. The constructor check expects `new StatsigClient(`.
+- Mixpanel used a named initialization queue, HubSpot queued a tracking path via `_hsq` and Meta Pixel queued consent via `fbq`. The inline rules look for a package import, a form creation call and a loader paired with the API respectively.
+- MediaWiki supplied page configuration without `wgArticleId`. PrestaShop supplied a cart, page and language without the URL block or static token.
+- Quill 1.3.7 used the publisher host `cdn.quilljs.com`. Ace used a cdnjs script preload, which the collector excludes from package matching. KaTeX used a CSS `@import`, which supplies no link or script URL to the inert collector. The latter two involve shared acquisition policy.
+
+### Chart attribution
+
+We reused the ten earlier D3 targets on newer major releases. Recharts supplied eight mapped targets, many with similar segment counts to the earlier release. Vega 6.2.0 mapped only its own entry, so it contributed no labels. We also looked for paired distribution maps in victory 37.3.6, @antv/g2 5.2.12, billboard.js 3.15.1 and @visx/xychart 3.12.0 without finding an eligible bundle. The eight observations share one bundle.
+
+Recharts also reported Immer, React Redux, Redux and Redux Toolkit, consistent with its source map. For the decimal collision, extract `package/umd/Recharts.js.map` from the pinned archive and run `mappedSegments` with targets `["decimal.js", "decimal.js-light"]`. There are 3,661 segments for the light package and none for the full package. Pass the single `sourcesContent` member ending in `/node_modules/decimal.js-light/decimal.js` (selected by its source path) to the scanner alone. It yields five base groups for decimal.js, above the two required. The full bundle yields four groups (24, 4, 2 and 3), all present in the isolated source. The additional isolated group is 62. The catalogue names the full package. Treat this as a package attribution collision when reviewing reference selection.
+
+### Reproduction
+
+After the setup above, run the following. The combined declaration report lists inline inputs first, followed by CDN inputs. The application and declaration digest is `67132772d498f1a6fda5cedaac02e1c0451a96bcfb696ba59844d8b08a5d832d`. The original replay still scored 16/16 applications and 11/11 declarations with zero assigned control hits.
+
+```sh
+vp exec node tests/validation/fresh.mts followup > /tmp/fox-followup.json
+vp exec node tests/validation/releases.mts --download followup > /tmp/fox-followup-charts.json
+```

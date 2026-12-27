@@ -16,10 +16,18 @@ type Controls = { controls: string[] };
 function cases<T>(group: string): (T & Controls)[] {
 	return JSON.parse(read(new URL("./fresh/" + group + ".json", import.meta.url), "utf8"));
 }
-const apps = [...cases<Recipe>("editors"), ...cases<Recipe>("ui")];
-const cdn = cases<Input>("cdn");
+const [cohort = "original"] = process.argv.slice(2);
+assert(process.argv.length <= 3 && (cohort === "original" || cohort === "followup"));
+const apps =
+	cohort === "followup"
+		? cases<Recipe>("apps")
+		: [...cases<Recipe>("editors"), ...cases<Recipe>("ui")];
+const declarations =
+	cohort === "followup"
+		? [...cases<Input>("declarations"), ...cases<Input>("distributions")]
+		: cases<Input>("cdn");
 const names = new Map(Object.entries(catalog.technologies).map(([name, t]) => [t.id, name]));
-for (const { id, expected, controls } of [...apps, ...cdn]) {
+for (const { id, expected, controls } of [...apps, ...declarations]) {
 	assert(expected && new Set([id, ...controls]).size === controls.length + 1);
 	for (const target of [id, ...controls]) assert(names.has(target), target);
 }
@@ -55,11 +63,11 @@ console.log(
 	JSON.stringify(
 		{
 			version: catalog.version,
-			corpus: digest([apps, cdn]),
+			corpus: digest([apps, declarations]),
 			applications: report(apps, rendered),
 			declarations: report(
-				cdn,
-				cdn.map((input) => score(input, catalog)),
+				declarations,
+				declarations.map((input) => score(input, catalog)),
 			),
 		},
 		null,

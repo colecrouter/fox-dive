@@ -1,0 +1,59 @@
+{
+	"catalogVersion": "2fb6a491346f3e62",
+	"targets": [
+		"d3-array",
+		"d3-color",
+		"d3-ease",
+		"d3-format",
+		"d3-interpolate",
+		"d3-path",
+		"d3-scale",
+		"d3-selection",
+		"d3-shape",
+		"d3-time"
+	],
+	"draws": [
+		{
+			"name": "recharts",
+			"version": "3.5.1",
+			"url": "https://registry.npmjs.org/recharts/-/recharts-3.5.1.tgz",
+			"sha256": "1a1a38d8d7173b1809b0b69832d1b0fc913300f00c6dfe3678e845882418ecfd",
+			"maps": 1,
+			"cases": [
+				{
+					"path": "package/umd/Recharts.js",
+					"js": "c51628e53dae4bed38541fbfc41b98d20f9d3c9c83e4d2d340d028413ba77e31",
+					"map": "f6faa4b30f69be9820c816953fa02b987c04c6f0af38ada401b73e3a49ada980",
+					"segments": {
+						"d3-shape": 3340,
+						"d3-path": 523,
+						"d3-scale": 3543,
+						"d3-array": 1090,
+						"d3-color": 1407,
+						"d3-interpolate": 910,
+						"d3-format": 1165,
+						"d3-time": 1163
+					},
+					"supported": [
+						"d3-array",
+						"d3-color",
+						"d3-format",
+						"d3-interpolate",
+						"d3-path",
+						"d3-scale",
+						"d3-shape",
+						"d3-time"
+					]
+				}
+			]
+		},
+		{
+			"name": "vega",
+			"version": "6.2.0",
+			"url": "https://registry.npmjs.org/vega/-/vega-6.2.0.tgz",
+			"sha256": "aa98ba8c2141f60123e98cdac229303450b1401e5c20f4434a18431e9a9a344d",
+			"maps": 1,
+			"cases": []
+		}
+	]
+}
