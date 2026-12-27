@@ -7,8 +7,8 @@
 
 <script lang="ts">
 	import type { Browser } from "wxt/browser";
-	import { onMount, untrack } from "svelte";
-	import { technologyIcon } from "./icons.mts";
+	import { onMount } from "svelte";
+	import TechnologyIcon from "./ui/TechnologyIcon.svelte";
 	import { popupSections, tagLabel } from "./results.mts";
 	import { ReloadRefused } from "./firefox.mts";
 	import { scan } from "./scan.mts";
@@ -68,11 +68,6 @@
 		coverage.querySelector("summary")?.focus({ preventScroll: true });
 		// An already open disclosure won't fire another toggle event.
 		coverage.scrollIntoView({ block: "start" });
-	}
-
-	function icon(summary: HTMLElement, row: Row) {
-		// Keyed rows retain their icon and disclosure state as evidence changes.
-		summary.prepend(technologyIcon(row, icons[row.finding.id]));
 	}
 
 	// Only reveal a newly opened disclosure. Keep the summary in view even
@@ -229,7 +224,8 @@
 
 {#snippet technology(row: Row, scripts: Report["scripts"])}
 	<details class="technology" ontoggle={reveal}>
-		<summary {@attach (node) => untrack(() => icon(node, row))}>
+		<summary>
+			<TechnologyIcon {row} src={icons[row.finding.id]} />
 			{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
 		</summary>
 		<div class="fold">
