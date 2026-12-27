@@ -36,11 +36,8 @@ body {
 header {
 	flex: none;
 	aspect-ratio: 3 / 1;
-	background:
-		linear-gradient(90deg, #172f43e8, #172f4340),
-		url(../hero.svg) right center / cover no-repeat,
-		var(--ink);
-	color: var(--on-action);
+	background: #07347a url(../hero.svg) right center / cover no-repeat;
+	color: white;
 	font-weight: 800;
 	font-size: 26px;
 	letter-spacing: -1px;

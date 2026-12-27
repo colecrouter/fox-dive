@@ -476,7 +476,7 @@ try {
 		assert.ok(
 			await popup.evaluate(`(async () => {
         const hero = new Image();
-        hero.src = getComputedStyle(document.querySelector("header")).backgroundImage.match(/url[(]"?([^")]+)/)?.[1];
+        hero.src = getComputedStyle(document.querySelector("header")).backgroundImage.slice(5, -2);
         await hero.decode();
         const header = document.querySelector("header").getBoundingClientRect();
         const panel = document.querySelector("main").getBoundingClientRect();
