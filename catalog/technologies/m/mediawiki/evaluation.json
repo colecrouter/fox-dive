@@ -10,5 +10,17 @@
     "expected": false,
     "source": "https://github.com/Requarks/wiki/blob/v2.5.308/server/views/page.pug (synthetic import)",
     "html": "<!doctype html><html><head></head><body><div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div class=\"mw-parser-output\"><p>Imported article</p></div></template></page></div></body></html>"
+  },
+  {
+    "pattern": "Startup asset on a separate host after script removal",
+    "expected": true,
+    "source": "Simulated variation of https://www.mediawiki.org/wiki/MediaWiki",
+    "html": "<main>Article</main>",
+    "requests": [
+      {
+        "name": "https://assets.example.org/custom/w/load.php?only=scripts&modules=startup&lang=fr&skin=monobook",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

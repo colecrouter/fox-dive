@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mediawikiStartup",
+    "scriptSuffixes": [
+      "/load.php"
+    ],
+    "scriptQuery": {
+      "modules": "startup",
+      "only": "scripts"
+    },
+    "specificity": "distinctive",
+    "reason": "MediaWiki ResourceLoader startup script declared or observed."
+  }
+]

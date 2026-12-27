@@ -91,7 +91,18 @@ export function discover(
 		// URL parsing silently rewrites backslashes and drops embedded line breaks.
 		// Only the part preceding a query or fragment can change the path.
 		if (raw.length > 8192 || /[\\\t\r\n]/.test(raw.trim().split(/[?#]/, 1)[0])) return;
-		for (const { key, suffix } of index[basename]) if (pathname.endsWith(suffix)) page[key] = true;
+		for (const { key, suffix, query } of index[basename]) {
+			if (!pathname.endsWith(suffix)) continue;
+			if (
+				query &&
+				!query.every(([name, value]) => {
+					const values = url.searchParams.getAll(name);
+					return values.length === 1 && values[0] === value;
+				})
+			)
+				continue;
+			page[key] = true;
+		}
 	}
 
 	// A script declaration goes through the same checks for every resource rule.

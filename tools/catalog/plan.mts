@@ -18,6 +18,7 @@ const checkFields = new Set([
 	"sameOriginImages",
 	"contains",
 	"scriptSuffixes",
+	"scriptQuery",
 	"tag",
 	"path",
 	"prefix",
@@ -98,15 +99,35 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 	if (Object.hasOwn(check, "scriptSuffixes")) {
 		assert(
 			Object.keys(check).every((k) =>
-				["key", "specificity", "reason", "scriptSuffixes"].includes(k),
+				["key", "specificity", "reason", "scriptSuffixes", "scriptQuery"].includes(k),
 			),
 			id + " script suffixes require a standalone check",
 		);
 		assert(specificity !== "identifying", id + " invalid script suffix specificity");
+		if (Object.hasOwn(check, "scriptQuery")) {
+			const query = check.scriptQuery;
+			assert(
+				query && typeof query === "object" && !Array.isArray(query),
+				id + " invalid script query",
+			);
+			const pairs = Object.entries(query);
+			assert(
+				pairs.length >= 1 &&
+					pairs.length <= 4 &&
+					pairs.every(
+						([name, value]) =>
+							/^[A-Za-z][A-Za-z0-9._-]{0,63}$/.test(name) &&
+							typeof value === "string" &&
+							/^[A-Za-z0-9._-]{1,128}$/.test(value),
+					),
+				id + " invalid script query",
+			);
+		}
 		assert(Array.isArray(check.scriptSuffixes), id + " invalid script suffix list");
 		return;
 	}
 
+	assert(!Object.hasOwn(check, "scriptQuery"), id + " script query requires suffixes");
 	assert(
 		[
 			check.package,
@@ -178,7 +199,8 @@ function indexCheck(
 	}
 	if (responseHeader) return indexHeader(plan, signatures, id, key, responseHeader);
 	if (serverTiming) return indexTiming(plan, signatures, id, key, serverTiming);
-	if (check.scriptSuffixes) return indexScriptSuffixes(plan, id, key, check.scriptSuffixes);
+	if (check.scriptSuffixes)
+		return indexScriptSuffixes(plan, id, key, check.scriptSuffixes, check.scriptQuery);
 	if (pkg) return indexPackage(plan, id, check, pkg);
 	if (cssPatterns) return indexPatterns(plan, signatures, id, check, cssPatterns);
 
@@ -275,7 +297,17 @@ function indexCheck(
 	]);
 }
 
-function indexScriptSuffixes(plan: Plan, id: string, key: string, suffixes: string[]) {
+function indexScriptSuffixes(
+	plan: Plan,
+	id: string,
+	key: string,
+	suffixes: string[],
+	scriptQuery?: Check["scriptQuery"],
+) {
+	const query = scriptQuery && Object.entries(scriptQuery);
+	const pattern = query
+		? /^(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$/
+		: /^(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]*){2,}\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.m?js$/;
 	assert(
 		suffixes.length > 0 && suffixes.length <= 16 && new Set(suffixes).size === suffixes.length,
 		id + " invalid script suffix list",
@@ -283,9 +315,7 @@ function indexScriptSuffixes(plan: Plan, id: string, key: string, suffixes: stri
 	const index: NonNullable<Plan["scriptSuffixes"]> = (plan.scriptSuffixes ??= Object.create(null));
 	for (const suffix of suffixes) {
 		assert(
-			typeof suffix === "string" &&
-				suffix.length <= 512 &&
-				/^(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]*){2,}\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.m?js$/.test(suffix),
+			typeof suffix === "string" && suffix.length <= 512 && pattern.test(suffix),
 			id + " invalid script suffix",
 		);
 		const candidates = (index[suffix.slice(suffix.lastIndexOf("/") + 1)] ??= []);
@@ -296,7 +326,7 @@ function indexScriptSuffixes(plan: Plan, id: string, key: string, suffixes: stri
 				(suffix.endsWith(candidate.suffix) || candidate.suffix.endsWith(suffix)),
 		);
 		assert(!owner, id + " overlapping script suffix with " + owner?.key);
-		candidates.push({ key, suffix });
+		candidates.push({ key, suffix, query });
 	}
 }
 

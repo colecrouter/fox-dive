@@ -9,11 +9,11 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "The documented startup example uses load.php with the module in its query and a deployer-selected path. A bare loader filename on an arbitrary origin was rejected."
+    "reason": "MediaWiki.org and ArchWiki both declare load.php with modules=startup and only=scripts. Installation prefixes differ. A bare loader filename cannot identify ResourceLoader."
   },
   "timing": {
     "status": "investigated",
-    "reason": "Simulated removed startup script and wrong initiator check abstention. Passive path rules cannot constrain the startup module query or an arbitrary MediaWiki origin."
+    "reason": "Script timing can retain the startup declaration after removal. Query checks require both fields on one URL. A proxy that rewrites the endpoint or removes those parameters can hide it."
   },
   "runtime": {
     "status": "investigated",

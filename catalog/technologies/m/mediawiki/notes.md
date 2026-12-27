@@ -43,3 +43,13 @@ ResourceLoader configuration can identify special pages without the skin wrapper
 ResourceLoader configuration and wgPageName together identify MediaWiki without an article ID. Imported parser output alone remains ambiguous.
 
 At 19:19 UTC on `b183301`, froze 13/14 positive matches and 0/5 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## ResourceLoader startup, 27 December 2026
+
+At 19:42 UTC on `54cabe3`, froze 14/15 rendered development positives and 0/5 control hits. Only the simulated removed startup script missed. The prior suffix check required two directories and a JavaScript extension, and could not distinguish modules on the same endpoint.
+
+The [MediaWiki homepage](https://www.mediawiki.org/wiki/MediaWiki) and [English Wikipedia article](https://en.wikipedia.org/wiki/MediaWiki) declared `/w/load.php`. [ArchWiki](https://wiki.archlinux.org/title/Main_page) declared `/load.php`. All three script URLs carried `modules=startup` and `only=scripts`. Match this pair on the same endpoint, independent of language, skin, installation directory and query order. A bare PHP filename, a stylesheet request or a generic startup parameter alone cannot identify the loader.
+
+One iteration recovered the timing-only case as Likely, reaching 15/15 fixed positives and 0/5 control hits. Both added cases matched as Likely without secondary findings. Each of the three isolated publisher script declarations produced only `mediawikiStartup` with production catalogue `f5d47df0c257707f`. These observations are development evidence.
+
+In Chromium 161, serve a local article and stub `/w/load.php?only=scripts&modules=startup` with an empty script. Remove the element after loading and run the collector. Script timing alone retained the signal until clearing the resource buffer. A fetch of that URL and a script requesting the site module instead both stayed clear. A renamed endpoint or missing timing buffer can still hide startup.

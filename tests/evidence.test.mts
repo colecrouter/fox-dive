@@ -840,3 +840,64 @@ test("document hosting requires one label on the page itself", () => {
 		}
 	}
 });
+
+test("script queries require all parameters on one URL and emit a single boolean", () => {
+	const check = {
+		...scriptSuffixCheck,
+		scriptSuffixes: ["/load.php"],
+		scriptQuery: { modules: "startup", only: "scripts" },
+	};
+	const validate = validator(() => resourceSchema);
+	validate("resources", "endpoint", [check]);
+	const plan = JSON.parse(JSON.stringify(compile([scriptSuffixEntry(check)]).plan));
+	const url = "https://cdn.example.org/sub/load.php?only=scripts&lang=en&modules=start%75p";
+	const script = { name: url, initiatorType: "script" };
+	const html = '<script src="/load.php?modules=startup&amp;only=scripts"></script>';
+	for (const result of [
+		collect(plan, html),
+		collect(plan, "", [script]),
+		collect(plan, html, [script]),
+	])
+		assert.deepEqual(result.page, { pluginScript: true });
+	for (const name of [
+		url.split("?")[0],
+		url.replace("load.php", "preload.php"),
+		url.replace("scripts", "styles"),
+		url.replace("modules", "other"),
+		url.replace("modules", "#modules"),
+		url + "x",
+		url + "&modules=startup",
+		url + "&only=styles",
+		url.replace("modules", "Modules"),
+	])
+		assert.deepEqual(collect(plan, "", [{ ...script, name }]).page, {}, name);
+	assert.deepEqual(
+		collect(plan, '<script src="/load.php?modules=startup"></script>', [
+			{ ...script, name: "https://example.org/load.php?only=scripts" },
+		]).page,
+		{},
+	);
+	for (const initiatorType of ["fetch", "link", "img"])
+		assert.deepEqual(collect(plan, "", [{ ...script, initiatorType }]).page, {});
+	for (const bad of [
+		{ ...scriptSuffixCheck, scriptSuffixes: ["/load.php"] },
+		{ ...check, scriptSuffixes: ["/../load.php"] },
+		{
+			key: "bad",
+			reason: "test",
+			specificity: "distinctive",
+			selector: "body",
+			scriptQuery: check.scriptQuery,
+		},
+		...[
+			{},
+			{ "bad key": "startup" },
+			{ only: "" },
+			{ only: "a&b" },
+			{ a: "a", b: "b", c: "c", d: "d", e: "e" },
+		].map((scriptQuery) => ({ ...check, scriptQuery })),
+	]) {
+		assert.throws(() => validate("resources", "endpoint", [bad]));
+		assert.throws(() => compile([scriptSuffixEntry(bad as Check)]));
+	}
+});

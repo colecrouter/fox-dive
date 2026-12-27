@@ -17,7 +17,8 @@
       "mediawikiModuleState": true
     },
     "<script>var RLCONF={wgPageName:'Main_Page',wgArticleId:1}</script>",
-    "<script>window.RLCONF = {\"wgPageName\":\"Special:Search\"}</script>"
+    "<script>window.RLCONF = {\"wgPageName\":\"Special:Search\"}</script>",
+    "<script async src=\"/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022\"></script>"
   ],
   "negative": [
     "<!doctype html><html><head></head><body><div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div><p>Project guide</p></div></template></page></div></body></html>",

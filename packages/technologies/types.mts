@@ -17,6 +17,7 @@ export type Check = {
 	sameOriginImages?: boolean;
 	contains?: string;
 	scriptSuffixes?: string[];
+	scriptQuery?: Record<string, string>;
 	tag?: string;
 	path?: string;
 	prefix?: string;
@@ -87,7 +88,7 @@ export type Plan = {
 	hosts: Record<string, Host[]>;
 	documentSubdomains?: Record<string, string>;
 	paths: { key: string; contains: string }[];
-	scriptSuffixes?: Record<string, { key: string; suffix: string }[]>;
+	scriptSuffixes?: Record<string, { key: string; suffix: string; query?: [string, string][] }[]>;
 	probes?: { key: string; probe: Probe }[];
 	runtime?: { key: string; runtime: Runtime }[];
 	responseHeaders?: ({ key: string } & NonNullable<Check["responseHeader"]>)[];
