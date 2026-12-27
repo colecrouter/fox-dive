@@ -108,3 +108,44 @@ After disclosure, catalogue `972b60370f0594d0` matched all 13 inline and seven C
 The collector uses the declared destination of a preload and reads top-level import URLs from accessible stylesheets within the existing CSS budget. It does not fetch imports. Chromium 161 with requests blocked supplied the expected signals on all seven CDN examples. The Ace preload and KaTeX import added no scripts to the acquisition queue.
 
 Across the nine affected entries, the separate development comparison retained 119/126 fixed positives, 0/43 control hits and matched nine added fixtures. Seven earlier misses remain outside this change. HubSpot's legacy form and CMS header and the Meta Pixel noscript image lack matching rules. MediaWiki startup timing would need to distinguish the startup query from other load.php requests. PrestaShop cart previews alone and theme classes remain ambiguous. Inline matching still compares literal text in one executable script, so comments may match and rewritten calls may escape detection.
+
+## Closing trial, 27 December 2026
+
+Revision `16c3af6`, production catalogue `f5d47df0c257707f`. Four independent authors prepared cases without detector rules or earlier results. We checked the hashes of the scanner, catalogue, signals, generated production module and renderer lock before and after scoring. No changes to detectors, thresholds, previous inputs or scoring. The examples below are now disclosed.
+
+| Evidence                                                                 | Matched | Confirmed positives | Assigned control hits |
+| ------------------------------------------------------------------------ | ------: | ------------------: | --------------------: |
+| [Activated applications](../../tests/validation/fresh/closing-apps.json) |     6/6 |                   5 |                  0/10 |
+| [Page declarations](../../tests/validation/fresh/closing-inline.json)    |    9/13 |                   0 |                  0/20 |
+| [CDN and timing cases](../../tests/validation/fresh/closing-assets.json) |     4/7 |                   2 |                  0/14 |
+
+The scores count Likely and Confirmed findings. These targeted variations reuse products, APIs and locked dependencies. The control assignments cover plausible alternative products on the same inputs. No unexpected attribution surfaced. Quill's Lodash family finding agrees with its lodash-es dependency, and CDN findings correspond to the declared hosts. No claim about live-site accuracy follows from this sample.
+
+### Preparation and corrections
+
+We normalized case IDs to catalogue IDs and checked authored application entries and HTML against development and earlier validation examples. We excluded a Statsig script differing only in its example key and two standalone URLs previously supplied in development. Of those two, Quill matched and the Meta Pixel script supplied through timing alone missed. The HubSpot loader case uses an illustrative account number. Its endpoint returned 410, so it tests presence only.
+
+We removed external loaders from the Statsig, Mixpanel, HubSpot and Meta Pixel inline cases to isolate their declarations. This also removed the sole startup script from one MediaWiki page and two local theme scripts from PrestaShop in error. The first run scored 12/20. Restoring those two original inputs changed only the MediaWiki result. The other 18 declaration decisions and all six application decisions were unchanged. The table reports the corrected replay. The original four pages with their external loaders all matched. Only the Meta Pixel outcome depended on the loader.
+
+### Findings
+
+- Ace, Quill, Bootstrap, Leaflet and CodeMirror reached their expected interaction states and were Confirmed. KaTeX rendered MathML alone and was Likely.
+- The isolated Meta Pixel example aliases the queue as `pixel` and assigns its properties through Object.assign. The two noscript image variants and the loader-backed example matched. The HubSpot form with only the ID-specific class `hs-form-<uuid>` lacks the standalone `hs-form` class. Its case is a synthetic sanitized example.
+- Both MediaWiki startup declarations matched. The MonoBook stylesheet request has `only=styles` and no startup script. PrestaShop's `prestashop.on('updatedCart', ...)` hook and theme assets also missed.
+- Three distribution variants missed. Ace preloaded the unminified cdnjs file, Quill imported the publisher's Snow stylesheet, and KaTeX supplied the cdnjs JavaScript file through script timing. The current rules cover the minified Ace file, publisher Quill script and cdnjs KaTeX stylesheet respectively.
+- As a separate diagnostic, serve each of the 18 HTML cases locally in Chromium 161, block external requests and apply `default-src 'none'; style-src 'unsafe-inline'`. Run the serialized collector and replay page signals. Only the Google Tag Manager case changed primary outcome. The offline parser exposed the iframe, while Chromium retained fallback text and missed it. Both Meta Pixel images matched through the raw fallback check. The two synthetic timing inputs are outside this diagnostic.
+
+### Decimal attribution
+
+Separately, we checked four additional registry releases selected by the coordinator. Scan each published `package/decimal.js`, `package/decimal.mjs` and, where present, `package/decimal.min.js` independently with the frozen production scanner. Verify the archive's package name and version before scanning. All eleven files had distinct hashes. Full releases were Confirmed in 5/5 files with 12–55 base groups. The six light files cast zero decimal.js votes. No secondary findings appeared. These files share implementation history and are separate from the blind author sample.
+
+| Registry archive                                                                                   | SHA-256                                                            |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [decimal.js-light@2.3.1](https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.3.1.tgz) | `5cf3bbfb16a49794c4dd62772d13b61ee1d4dc029d006fd4238558e144b9a193` |
+| [decimal.js-light@2.5.0](https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.0.tgz) | `21f9391100a92283ac9f44d4d49bf8606177d694fbcd78be11dcc7ebf07e962b` |
+| [decimal.js@10.3.1](https://registry.npmjs.org/decimal.js/-/decimal.js-10.3.1.tgz)                 | `705b30a8dff25837b3e38402bf94247ad11eb94410b1d0dcfc92c174f3400dad` |
+| [decimal.js@9.0.1](https://registry.npmjs.org/decimal.js/-/decimal.js-9.0.1.tgz)                   | `1b0bf2e693599403a35b9534bc105711d46503123d49c32f885b01d9589538b6` |
+
+### Closing replay
+
+After the setup above, run `vp exec node tests/validation/fresh.mts closing`. The corpus digest is `9590e0c7881528ad33b7cdb06fb224680a3401c33ac181c9c8e63982c344b865`. The first 13 declaration rows are page examples. The final seven are CDN and timing cases. The original and follow-up cohorts retained their earlier digests, all 54 matches and zero hits across 93 assigned controls.

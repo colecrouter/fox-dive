@@ -1,0 +1,71 @@
+[
+	{
+		"id": "ace",
+		"package": "ace-builds",
+		"pattern": "Indent the second line of a packing list",
+		"expected": true,
+		"html": "<div id=\"editor\" style=\"width:420px;height:150px\"></div>",
+		"entry": "import ace from 'ace-builds';\nconst editor = ace.edit(root.querySelector('#editor'));\neditor.session.setUseWorker(false);\neditor.session.setTabSize(2);\neditor.session.setUseSoftTabs(true);\neditor.setValue('tent\\nlantern', -1);\neditor.moveCursorTo(1, 0);\neditor.execCommand('indent');\neditor.renderer.on('afterRender', () => {\n  if (editor.getValue() === 'tent\\n  lantern' && editor.container.querySelectorAll('.ace_line').length === 2)\n    editor.container.dataset.indented = 'true';\n});",
+		"ready": "#editor[data-indented=\"true\"]",
+		"controls": ["codemirror", "monaco-editor"]
+	},
+	{
+		"id": "quill",
+		"package": "quill",
+		"pattern": "Format a field note as a block quotation",
+		"expected": true,
+		"html": "<div id=\"note\"></div>",
+		"entry": "import Quill from 'quill';\nconst editor = new Quill(root.querySelector('#note'), {modules: {toolbar: false}});\neditor.setText('Fog lifted at dawn.\\n');\neditor.formatLine(0, 1, 'blockquote', true);",
+		"ready": "#note blockquote",
+		"controls": ["ckeditor", "ace"],
+		"stylesheet": {
+			"file": "dist/quill.core.css"
+		}
+	},
+	{
+		"id": "katex",
+		"package": "katex",
+		"pattern": "Render a binomial coefficient as native MathML",
+		"expected": true,
+		"html": "<div id=\"formula\"></div>",
+		"entry": "import katex from 'katex';\nkatex.render('\\\\binom{12}{4}', root.querySelector('#formula'), {\n  output: 'mathml', displayMode: true, throwOnError: true\n});",
+		"ready": "#formula math mfrac",
+		"controls": ["mathjax"]
+	},
+	{
+		"id": "bootstrap",
+		"package": "bootstrap",
+		"pattern": "Switch to the departures tab",
+		"expected": true,
+		"html": "<div class=\"nav nav-tabs\" role=\"tablist\"><button class=\"nav-link active\" data-bs-toggle=\"tab\" data-bs-target=\"#arrivals\" aria-selected=\"true\" role=\"tab\">Arrivals</button><button id=\"departures-tab\" class=\"nav-link\" data-bs-toggle=\"tab\" data-bs-target=\"#departures\" aria-selected=\"false\" role=\"tab\">Departures</button></div><div class=\"tab-content\"><div id=\"arrivals\" class=\"tab-pane active\" role=\"tabpanel\">Arrivals board</div><div id=\"departures\" class=\"tab-pane\" role=\"tabpanel\">Departures board</div></div>",
+		"entry": "import Tab from 'bootstrap/js/src/tab.js';\nconst trigger = root.querySelector('#departures-tab');\ntrigger.addEventListener('shown.bs.tab', () => {\n  if (trigger.getAttribute('aria-selected') === 'true' && root.querySelector('#departures').classList.contains('active'))\n    trigger.dataset.activated = 'true';\n});\nTab.getOrCreateInstance(trigger).show();",
+		"ready": "#departures-tab[data-activated=\"true\"]",
+		"controls": ["uikit"],
+		"stylesheet": {
+			"file": "dist/css/bootstrap.min.css"
+		}
+	},
+	{
+		"id": "leaflet",
+		"package": "leaflet",
+		"pattern": "Open an information popup on a tile-free circle",
+		"expected": true,
+		"html": "<div id=\"map\" style=\"width:420px;height:270px;background:#edf4f1\"></div>",
+		"entry": "import L from 'leaflet';\nconst center = [45.51, -122.67];\nconst map = L.map(root.querySelector('#map'), {zoomControl: false, attributionControl: false}).setView(center, 12);\nL.circleMarker(center, {radius: 18}).addTo(map)\n  .bindPopup('<span id=\"site-label\">River sampling site</span>')\n  .openPopup();",
+		"ready": "#map .leaflet-popup #site-label",
+		"controls": ["mapbox-gl-js", "maplibre-gl-js"],
+		"stylesheet": {
+			"file": "dist/leaflet.css"
+		}
+	},
+	{
+		"id": "codemirror",
+		"package": "codemirror",
+		"pattern": "Undo a replacement in a plain-text editor",
+		"expected": true,
+		"html": "<div id=\"draft\"></div>",
+		"entry": "import { EditorView, basicSetup } from 'codemirror';\nimport { undo } from '@codemirror/commands';\nconst view = new EditorView({\n  parent: root.querySelector('#draft'), doc: 'Tide: low', extensions: [basicSetup]\n});\nview.dispatch({changes: {from: 6, to: 9, insert: 'high'}});\nif (view.state.doc.toString() === 'Tide: high' && undo(view) && view.state.doc.toString() === 'Tide: low')\n  view.dom.dataset.undoCompleted = 'true';",
+		"ready": "#draft [data-undo-completed=\"true\"] .cm-line",
+		"controls": ["ace", "monaco-editor"]
+	}
+]

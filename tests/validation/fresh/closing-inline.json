@@ -1,0 +1,106 @@
+[
+	{
+		"id": "statsig",
+		"expected": true,
+		"pattern": "Manual feature-gate lookup through the Statsig namespace",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<main><h1>Dispatch board</h1></main>\n<script>\n(async () => {\n  const client = new window.Statsig.StatsigClient('client-EXAMPLE-DISPATCH', { userID: 'fixture-reader' });\n  await client.initializeAsync();\n  document.body.classList.toggle('compact-board', client.checkGate('compact_dispatch_board'));\n})();\n</script>\n</body></html>",
+		"source": "https://docs.statsig.com/client/html-snippet",
+		"controls": ["mixpanel"]
+	},
+	{
+		"id": "mixpanel",
+		"expected": true,
+		"pattern": "Mixpanel page-view configuration",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<main><h1>Browse lanterns</h1></main>\n<script>\ndocument.addEventListener('DOMContentLoaded', () => {\n  mixpanel.init('00000000000000000000000000000000', { track_pageview: true });\n});\n</script>\n</body></html>",
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"controls": ["google-analytics", "meta-pixel"]
+	},
+	{
+		"id": "mixpanel",
+		"expected": true,
+		"pattern": "Browser package import with custom event tracking",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<main><button id=\"parts\" type=\"button\">Show replacement parts</button></main>\n<script type=\"module\">\nimport mixpanel from 'mixpanel-browser';\nmixpanel.init('11111111111111111111111111111111', { track_pageview: false });\ndocument.querySelector('#parts').addEventListener('click', () => {\n  mixpanel.track('Parts List Opened', { family: 'wall-lantern' });\n});\n</script>\n</body></html>",
+		"source": "https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript",
+		"controls": ["statsig", "google-analytics"]
+	},
+	{
+		"id": "hubspot",
+		"expected": true,
+		"pattern": "Legacy v2 form mounted in a named container",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<main><h1>Request a trade brochure</h1><div id=\"trade-brochure\"></div></main>\n<script>\nhbspt.forms.create({\n  target: '#trade-brochure',\n  region: 'eu1',\n  formId: 'de9971b0-9694-46a1-abfe-3a5ebf2d807a',\n  portalId: '900000001'\n});\n</script>\n</body></html>",
+		"source": "https://developers.hubspot.com/docs/cms/start-building/building-blocks/modules/forms",
+		"controls": ["typeform", "wordpress"]
+	},
+	{
+		"id": "meta-pixel",
+		"expected": true,
+		"pattern": "Pixel SDK with custom interaction event",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<main><button id=\"repair-sheet\" type=\"button\">Show repair sheet</button></main>\n<script>\nconst pixel = window.fbq = function (...args) {\n  if (pixel.callMethod) pixel.callMethod.apply(pixel, args);\n  else pixel.queue.push(args);\n};\nObject.assign(pixel, { queue: [], loaded: true, version: '2.0', push: pixel });\nwindow._fbq = pixel;\nfbq('init', '900000000000001');\ndocument.querySelector('#repair-sheet').addEventListener('click', () => {\n  fbq('trackCustom', 'RepairSheetOpened', { series: 'Harbor' });\n});\n</script>\n</body></html>",
+		"source": "https://developers.facebook.com/docs/meta-pixel/get-started/",
+		"controls": ["mixpanel", "google-analytics"]
+	},
+	{
+		"id": "meta-pixel",
+		"expected": true,
+		"pattern": "Standalone noscript tracking image",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<main><h1>Your reservation is ready</h1></main>\n<noscript>\n  <img alt=\"\" hidden width=\"1\" height=\"1\"\n       src=\"https://www.facebook.com/tr?ev=PageView&amp;noscript=1&amp;id=900000000000002\">\n</noscript>\n</body></html>",
+		"source": "https://developers.facebook.com/docs/meta-pixel/get-started/",
+		"controls": ["google-analytics", "mixpanel"]
+	},
+	{
+		"id": "mediawiki",
+		"expected": true,
+		"pattern": "Subdirectory ResourceLoader startup with Vector",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<script async src=\"/handbook/load.php?modules=startup&amp;only=scripts&amp;lang=en&amp;skin=vector\"></script>\n<main><h1>Fuel reservoir maintenance</h1></main>\n</body></html>",
+		"source": "https://www.mediawiki.org/wiki/ResourceLoader/Vocabulary",
+		"controls": ["wordpress", "prestashop"]
+	},
+	{
+		"id": "mediawiki",
+		"expected": true,
+		"pattern": "Styles-only ResourceLoader request with MonoBook",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<link rel=\"stylesheet\" href=\"/kb/load.php?lang=en&amp;modules=mediawiki.skinning.interface%7Cskins.monobook.styles&amp;only=styles&amp;skin=monobook\">\n<main class=\"mw-body\"><h1>Glass shade dimensions</h1></main>\n</body></html>",
+		"source": "https://www.mediawiki.org/wiki/ResourceLoader/Vocabulary",
+		"controls": ["wordpress"]
+	},
+	{
+		"id": "prestashop",
+		"expected": true,
+		"pattern": "Classic theme assets with front-office event hook",
+		"html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; base-uri 'none'; form-action 'none'\">\n<title>Harbor Lantern Workshop</title></head><body>\n<link rel=\"stylesheet\" href=\"/themes/classic/assets/css/theme.css\">\n<main><h1>Spare wicks</h1><span id=\"basket-status\" aria-live=\"polite\"></span></main>\n<script src=\"/themes/core.js\"></script>\n<script src=\"/themes/classic/assets/js/theme.js\"></script>\n<script>\nprestashop.on('updatedCart', () => {\n  document.querySelector('#basket-status').textContent = 'Basket updated';\n});\n</script>\n</body></html>",
+		"source": "https://devdocs.prestashop-project.org/9/themes/getting-started/asset-management/",
+		"controls": ["wordpress", "mediawiki"]
+	},
+	{
+		"id": "hubspot",
+		"expected": true,
+		"pattern": "Sanitized rendered legacy form with vendor-documented form ID and class",
+		"html": "<form id=\"hsForm_12345678-1234-1234-1234-123456789abc_contact\" class=\"hs-form-12345678-1234-1234-1234-123456789abc\"><label>Email <input type=\"email\" name=\"email\"></label><input type=\"submit\" value=\"Submit\"></form>",
+		"source": "https://community.hubspot.com/t/upcoming-form-element-id-attribute-is-being-changed-to-be-more-unique/17264",
+		"controls": ["typeform"]
+	},
+	{
+		"id": "typeform",
+		"expected": true,
+		"pattern": "Typeform widget declaration without its embed script",
+		"html": "<div data-tf-widget=\"VNZZfcDL\" data-tf-iframe-props=\"title=Survey\" data-tf-medium=\"snippet\" style=\"width:100%;height:400px\"></div>",
+		"source": "https://community.typeform.com/share-your-typeform-6/embedding-form-in-hivebrite-platform-7015",
+		"controls": ["hubspot"]
+	},
+	{
+		"id": "google-tag-manager",
+		"expected": true,
+		"pattern": "Google Tag Manager noscript iframe declaration",
+		"html": "<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-ABCDE12\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>",
+		"source": "https://support.google.com/tagmanager/answer/14847097",
+		"controls": ["meta-pixel"]
+	},
+	{
+		"id": "meta-pixel",
+		"expected": true,
+		"pattern": "Meta Pixel noscript image with reordered query parameters and alternate attributes",
+		"html": "<noscript><img alt=\"\" width=\"1\" height=\"1\" style=\"display:none\" src=\"https://www.facebook.com/tr?ev=PageView&amp;id=123456789012345&amp;noscript=1\"></noscript>",
+		"source": "https://developers.facebook.com/docs/meta-pixel/get-started/",
+		"controls": ["google-tag-manager"]
+	}
+]

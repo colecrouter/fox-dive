@@ -1,0 +1,70 @@
+[
+	{
+		"id": "ace",
+		"expected": true,
+		"pattern": "Ace script preload",
+		"html": "<link rel=\"preload\" as=\"script\" href=\"https://cdnjs.cloudflare.com/ajax/libs/ace/1.44.0/ace.js\">",
+		"source": "https://cdnjs.cloudflare.com/ajax/libs/ace/1.44.0/ace.js",
+		"controls": ["monaco-editor", "quill"]
+	},
+	{
+		"id": "ace",
+		"expected": true,
+		"pattern": "Ace alternative distribution resource timing",
+		"html": "",
+		"source": "https://cdn.jsdelivr.net/npm/ace-builds@1.36.5/src-min-noconflict/ace.js",
+		"controls": ["monaco-editor", "ckeditor"],
+		"requests": [
+			{
+				"name": "https://cdn.jsdelivr.net/npm/ace-builds@1.36.5/src-min-noconflict/ace.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "quill",
+		"expected": true,
+		"pattern": "Quill 1 theme stylesheet import",
+		"html": "<style>@import url(\"https://cdn.quilljs.com/1.3.6/quill.snow.css\");</style>",
+		"source": "https://cdn.quilljs.com/1.3.6/quill.snow.css",
+		"controls": ["ckeditor", "monaco-editor"]
+	},
+	{
+		"id": "katex",
+		"expected": true,
+		"pattern": "KaTeX stylesheet preload",
+		"html": "<link rel=\"preload\" as=\"style\" href=\"https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css\">",
+		"source": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+		"controls": ["mathjax", "quill"]
+	},
+	{
+		"id": "katex",
+		"expected": true,
+		"pattern": "KaTeX script resource timing",
+		"html": "",
+		"source": "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js",
+		"controls": ["mathjax", "ace"],
+		"requests": [
+			{
+				"name": "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "mediawiki",
+		"expected": true,
+		"pattern": "MediaWiki ResourceLoader startup script",
+		"html": "<script src=\"https://en.wikipedia.org/w/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1\"></script>",
+		"source": "https://en.wikipedia.org/w/load.php?lang=en&modules=startup&only=scripts&raw=1",
+		"controls": ["wordpress", "quill"]
+	},
+	{
+		"id": "hubspot",
+		"expected": true,
+		"pattern": "HubSpot tracking loader with illustrative account ID",
+		"html": "<script id=\"hs-script-loader\" async defer src=\"https://js.hs-scripts.com/123456.js\"></script>",
+		"source": "https://developers.hubspot.com/docs/api-reference/latest/account/settings/tracking-code/overview",
+		"controls": ["google-analytics", "meta-pixel"]
+	}
+]

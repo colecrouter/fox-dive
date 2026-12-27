@@ -16,16 +16,16 @@ type Controls = { controls: string[] };
 function cases<T>(group: string): (T & Controls)[] {
 	return JSON.parse(read(new URL("./fresh/" + group + ".json", import.meta.url), "utf8"));
 }
+const cohorts = {
+	original: { apps: ["editors", "ui"], declarations: ["cdn"] },
+	followup: { apps: ["apps"], declarations: ["declarations", "distributions"] },
+	closing: { apps: ["closing-apps"], declarations: ["closing-inline", "closing-assets"] },
+};
 const [cohort = "original"] = process.argv.slice(2);
-assert(process.argv.length <= 3 && (cohort === "original" || cohort === "followup"));
-const apps =
-	cohort === "followup"
-		? cases<Recipe>("apps")
-		: [...cases<Recipe>("editors"), ...cases<Recipe>("ui")];
-const declarations =
-	cohort === "followup"
-		? [...cases<Input>("declarations"), ...cases<Input>("distributions")]
-		: cases<Input>("cdn");
+assert(process.argv.length <= 3 && Object.hasOwn(cohorts, cohort));
+const groups = cohorts[cohort as keyof typeof cohorts];
+const apps = groups.apps.flatMap(cases<Recipe>);
+const declarations = groups.declarations.flatMap(cases<Input>);
 const names = new Map(Object.entries(catalog.technologies).map(([name, t]) => [t.id, name]));
 for (const { id, expected, controls } of [...apps, ...declarations]) {
 	assert(expected && new Set([id, ...controls]).size === controls.length + 1);
