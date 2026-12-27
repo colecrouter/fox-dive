@@ -4,8 +4,6 @@ Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/map
 
 This check inspects main-document markup. It cannot establish a JS bundle import, active execution or a version.
 
-[Icon candidate](https://maplibre.org/favicon.ico) from the project site. Review rights before redistribution.
-
 Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/pilot/cases.mjs) using maplibre-gl 6.23.0, checked against maplibre-gl 1.15.3 which emits both prefixes. Anchored maplibregl marker with its default SVG. This pattern contributes probable evidence only.
 
 ## Development trial
@@ -43,3 +41,7 @@ The resulting evaluation matched 17/17 positives and 0/5 negatives. Three contro
 Started 17:35 UTC at `e0252b9`. One iteration retained 17/17 fixed positives and 0/5 control matches. With added examples the result was 19/19 and 0/5. The disclosed [CDN examples](../../../../tests/validation/fresh/cdn.json) served as regressions.
 
 Exact maplibre-gl package files identify scripts and the distribution stylesheet. The unpkg example uses a caret range. A generic CSS name is insufficient. Chromium retained a jsDelivr stylesheet request after the link disappeared. No script or map instance was present. The 5.0.0 caret declaration and 6.23.0 stylesheet timing exercise different delivery paths. Mapbox and MapLibre can coexist, including via each other’s styles. A URL alone yields Likely and cannot establish a successful load or initialization.
+
+## Popup icon
+
+Use the [official square mark](https://maplibre.org/brand-assets/) for the MapLibre GL JS entry. The [source SVG](https://github.com/maplibre/maplibre.github.io/blob/3bbc9e7c6abcc1be774740efd2a33124b263aade/public/img/maplibre-logos/maplibre-logo-square-for-light-bg.svg) is in the website repository under [CC0 1.0](https://github.com/maplibre/maplibre.github.io/blob/3bbc9e7c6abcc1be774740efd2a33124b263aade/LICENSE). Removed the XML declaration and redundant clipping rectangles and inlined the dark blue fill. [Packaged credit](../../../../apps/extension/public/ICON-CREDITS.txt).

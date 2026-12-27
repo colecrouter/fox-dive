@@ -9,5 +9,6 @@
   "description": "Open-source WebGL rendering for interactive maps.",
   "website": "https://maplibre.org/maplibre-gl-js/docs/",
   "status": "supported",
-  "library": true
+  "library": true,
+  "icon": "icon.svg"
 }

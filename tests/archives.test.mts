@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, sep } from "node:path";
+import { extname, join, sep } from "node:path";
 import test from "node:test";
 import { brandSvg } from "../tools/catalog/brand-svg.mts";
 import { checkBundledModules } from "../tools/notices.mts";
@@ -87,7 +87,11 @@ test("every product icon has a packaged credit, including shared artwork", () =>
 	const credited = new Set(
 		Array.from(credits.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm), (m) => m[1]),
 	);
-	for (const [, id] of credits.matchAll(/^.+ \(([a-z0-9-]+)\.(?:svg|png)\)$/gm)) credited.add(id);
+	for (const [, id, suffix] of credits.matchAll(/^.+ \(([a-z0-9-]+)\.(svg|png)\)$/gm)) {
+		const icon = Object.values(technologies).find((t) => t.id === id)?.icon;
+		assert.equal(icon && extname(icon), "." + suffix, id);
+		credited.add(id);
+	}
 	// Redux Toolkit explicitly shares the credited Redux mark.
 	if (credits.includes("Redux and Redux Toolkit (redux.svg)")) {
 		assert.deepEqual(
@@ -106,6 +110,34 @@ test("every product icon has a packaged credit, including shared artwork", () =>
 	);
 });
 
+test("both browser archives ship exactly the reviewed artwork and credits", () => {
+	const sources = new Map<string, string>();
+	for (const { id, icon } of Object.values(technologies)) {
+		if (!icon) continue;
+		const bytes = readFileSync(join("catalog/technologies", id[0], id, icon));
+		const digest = createHash("sha256").update(bytes).digest("hex");
+		// Packaging uses the first catalogue ID for identical files.
+		if (!sources.has(digest)) sources.set(digest, "icons/" + id + extname(icon));
+	}
+	const credits = readFileSync("apps/extension/public/ICON-CREDITS.txt");
+	for (const archive of ["dist/fox-dive.zip", "dist/fox-dive-firefox.zip"]) {
+		const remaining = new Map(sources);
+		let notices = 0;
+		for (const entry of ZipEntry.read(readFileSync(archive))) {
+			if (entry.name === "ICON-CREDITS.txt") {
+				assert.deepEqual(entry.contentSync(), credits, archive);
+				notices++;
+			}
+			if (!entry.name.startsWith("icons/")) continue;
+			const digest = createHash("sha256").update(entry.contentSync()).digest("hex");
+			assert.equal(remaining.get(digest), entry.name, archive + " " + entry.name);
+			remaining.delete(digest);
+		}
+		assert.equal(notices, 1, archive);
+		assert.deepEqual([...remaining.values()], [], archive);
+	}
+});
+
 test("bundled brand artwork has local credits and no active or remote content", () => {
 	const root = "dist/extension";
 	const credits = readFileSync(join(root, "ICON-CREDITS.txt"), "utf8");
@@ -114,33 +146,29 @@ test("bundled brand artwork has local credits and no active or remote content", 
 	// Check every credited source, including aliases that deduplicate at packaging time.
 	const notice =
 		"<!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->";
-	const artwork = new Set<string>();
+
 	const [fontAwesome, simpleIcons] = credits.split("\nSimple Icons 16.41.0 ");
 	assert.ok(simpleIcons?.includes("CC0 1.0"));
 	for (const [, id] of fontAwesome.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm)) {
 		const svg = readFileSync(join("catalog/technologies", id[0], id, "icon.svg"), "utf8");
 		assert.ok(svg.includes(notice), id);
-		artwork.add(svg);
 	}
 	for (const [, id] of simpleIcons.matchAll(/^([a-z0-9-]+) = [a-z0-9-]+\.svg$/gm)) {
 		const svg = readFileSync(join("catalog/technologies", id[0], id, "icon.svg"), "utf8");
 		assert.match(svg, /^<svg /, id);
-		artwork.add(svg);
 	}
-	assert.ok(artwork.size);
+
 	// Several catalogue IDs can share one file. Inspect every shipped SVG,
 	// including assets outside the Font Awesome attribution list.
 	for (const file of readdirSync(join(root, "icons"))) {
 		if (!file.endsWith(".svg")) continue;
 		const svg = readFileSync(join(root, "icons", file), "utf8");
-		artwork.delete(svg);
 		assert.match(svg, /^<svg /);
 		assert.doesNotMatch(
 			svg,
 			/<(?:script|foreignObject|image|style)\b|\bon\w+\s*=|href\s*=|url\s*\(/i,
 		);
 	}
-	assert.equal(artwork.size, 0, "Missing credited artwork from the bundle");
 });
 
 test("release outputs retain the project license and distinguish references from bundled code", () => {
@@ -173,15 +201,6 @@ test("release outputs retain the project license and distinguish references from
 			"ICON-CREDITS.txt",
 		])
 			assert.ok(notices.includes(notice), notice);
-		const credits = readFileSync(join(dir, "ICON-CREDITS.txt"), "utf8");
-		for (const icon of readdirSync(join(dir, "icons")))
-			assert.ok(
-				credits.includes("(" + icon + ")") ||
-					credits
-						.split("\n")
-						.some((line) => icon === line.split(" = ")[0] + ".svg" && line.includes(" = ")),
-				icon,
-			);
 	}
 });
 

@@ -4,8 +4,6 @@ Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/lea
 
 Markup and resource checks cannot establish a JS bundle import, active execution or a version.
 
-[Icon candidate](https://leafletjs.com/docs/images/favicon.svg) from the project site. Review rights before redistribution.
-
 ## Development trial
 
 Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. Inspected [version 1.9.4](https://cdn.jsdelivr.net/npm/leaflet@1.9.4/) in tools/evaluation/rendered. Compared local bundled rendering, exact jsDelivr and unpkg distribution paths, and passive requests after link removal. A CDN reference establishes asset evidence only. Timing entries can be evicted. Tested lookalike packages, unrelated hosts and query-only paths.

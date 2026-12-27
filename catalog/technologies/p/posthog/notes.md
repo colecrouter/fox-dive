@@ -31,3 +31,7 @@ JSON review retained the expected jsDelivr secondary finding on a package CDN ca
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 13/13 positives and 0/23 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `posthogRuntimeLoaded + posthogRuntimeFeatureFlags + posthogRuntimeSessionPersistence + posthogRuntimeRequestRouter`. The 1.230.0 and 1.467.13 replays above establish the four-field shape. The shared loaded flag alone is insufficient.
+
+## Popup icon
+
+The [publisher's four-color logomark](https://brand.posthog.com/logo/posthog-logomark-print.svg) is included unchanged. The [usage guidelines](https://brand.posthog.com/logo#using-the-logo) permit product references in icon sets. [Packaged credit](../../../../apps/extension/public/ICON-CREDITS.txt).

@@ -2,7 +2,7 @@
 
 Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.core.css) identifies the class or element vocabulary. Read-only Quill instances may set contenteditable to false. Static HTML exports without the attribute are skipped.
 
-[Icon candidate](https://quilljs.com/assets/images/favicon.ico) from the project site. Review rights before redistribution.
+Popup icon fallback. Check redistribution of the Quill editor favicon. Neither pinned pack contains a Quill editor mark. [Review source](https://quilljs.com/assets/images/favicon.ico).
 
 ## Development trial
 

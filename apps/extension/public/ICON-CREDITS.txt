@@ -429,6 +429,16 @@ Apache License
 Third-party names and marks belong to their respective owners.
 Their use identifies technologies and does not imply endorsement.
 
+PostHog (posthog.svg)
+Unmodified four-color logomark. The PostHog name and logo are trademarks of PostHog, Inc.
+https://brand.posthog.com/logo/posthog-logomark-print.svg
+https://brand.posthog.com/logo#using-the-logo
+
+MapLibre GL JS (maplibre-gl-js.svg)
+MapLibre square logo for light backgrounds, CC0 1.0. Removed unused clipping and inlined the fill.
+https://github.com/maplibre/maplibre.github.io/blob/3bbc9e7c6abcc1be774740efd2a33124b263aade/public/img/maplibre-logos/maplibre-logo-square-for-light-bg.svg
+https://github.com/maplibre/maplibre.github.io/blob/3bbc9e7c6abcc1be774740efd2a33124b263aade/LICENSE
+
 Simple Icons 16.41.0 (https://simpleicons.org/), CC0 1.0.
 https://creativecommons.org/publicdomain/zero/1.0/
 Brand names and trademarks belong to their respective owners.

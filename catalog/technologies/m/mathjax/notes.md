@@ -4,7 +4,7 @@ Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/mat
 
 This check inspects main-document markup. It cannot establish a JS bundle import, active execution or a version.
 
-[Icon candidate](https://www.mathjax.org/favicon.ico) from the project site. Review rights before redistribution.
+Popup icon fallback. Check whether the badge instructions allow a standalone popup icon in a technology list. [Review source](https://docs.mathjax.org/en/stable/misc/badges.html).
 
 ## Phase 4.6, 2026-12-21
 

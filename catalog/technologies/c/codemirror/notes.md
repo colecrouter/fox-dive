@@ -2,8 +2,6 @@
 
 Checked 2026-12-20. [Upstream release artifact](https://cdn.jsdelivr.net/npm/@codemirror/view@6.36.5/dist/index.js) identifies the class or element vocabulary. The original selector targets the CodeMirror 6 view.
 
-[Icon candidate](https://codemirror.net/style/logo.svg) from the project site. Review rights before redistribution.
-
 ## Development trial
 
 Started 2026-12-20 23:10 UTC with 2/4 positives and 0/4 false positives. One iteration with Chromium reached 4/4 fixed positives and 0/4 fixed false positives. Added 5/5 positives and 0/8 false positives. No regressions, control signals, secondary findings or new failures. These are development cases only.
