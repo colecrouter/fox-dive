@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ConfidenceBadge from "./ConfidenceBadge.svelte";
 	import Glyph from "./Glyph.svelte";
 	import TechnologyIcon from "./TechnologyIcon.svelte";
 	import { tagLabel, type ResultRow } from "./results.mts";
@@ -24,7 +25,8 @@
 <details class={["technology", { compact }]} ontoggle={reveal}>
 	<summary>
 		<TechnologyIcon {row} {src} />
-		{row.name}<span class={"tag " + row.confidence.toLowerCase()}>{row.confidence}</span>
+		{row.name}
+		<div class="confidence"><ConfidenceBadge confidence={row.confidence} /></div>
 	</summary>
 	<div class="fold">
 		<article class="profile" aria-label={row.name}>
@@ -88,33 +90,14 @@
 </details>
 
 <style>
+	.confidence {
+		margin-left: auto;
+		flex: none;
+	}
 	.source {
 		font-size: 12px;
 		color: var(--muted-ink);
 		font-weight: 400;
-	}
-	.tag {
-		margin-left: auto;
-		flex: none;
-		border-radius: 6px;
-		font:
-			600 11px/20px system-ui,
-			sans-serif;
-		padding: 0 7px;
-		background: var(--confirmed-surface);
-		color: var(--confirmed-ink);
-	}
-	.likely {
-		background: var(--likely-surface);
-		color: var(--likely-ink);
-	}
-	.possible {
-		background: var(--warning-surface);
-		color: var(--warning-ink);
-	}
-	.observed {
-		background: var(--neutral-surface);
-		color: var(--neutral-ink);
 	}
 	.profile {
 		padding: 0 14px 12px 42px;
@@ -145,8 +128,8 @@
 		flex-wrap: wrap;
 	}
 	.tags li {
-		color: var(--category-ink, var(--neutral-ink));
-		background: var(--category-surface, var(--neutral-surface));
+		color: var(--neutral-ink);
+		background: var(--neutral-surface);
 		border-radius: 5px;
 		padding: 2px 7px;
 		font:
@@ -213,22 +196,18 @@
 	}
 	.technology[open] {
 		position: relative;
-		background: color-mix(
-			in srgb,
-			var(--category-surface, var(--neutral-surface)) 28%,
-			var(--surface)
-		);
+		background: color-mix(in srgb, var(--neutral-surface) 28%, var(--surface));
 	}
 	.technology[open]::after {
 		content: "";
 		position: absolute;
 		inset: 0 auto 0 0;
 		width: 3px;
-		background: var(--category-ink, var(--neutral-ink));
+		background: var(--neutral-ink);
 		pointer-events: none;
 	}
 	.technology[open] summary {
-		color: var(--category-ink, var(--neutral-ink));
+		color: var(--neutral-ink);
 	}
 	.compact .profile {
 		padding-bottom: 10px;

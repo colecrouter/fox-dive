@@ -1,10 +1,10 @@
 :root {
-	--ink: #252c31;
-	--muted-ink: #555d61;
-	--canvas: #f7f4ed;
+	--ink: #172f43;
+	--muted-ink: #506579;
+	--canvas: #eef4f5;
 	--surface: #ffffff;
-	--subtle-surface: #f3eee6;
-	--line: #ddd6ca;
+	--subtle-surface: #edf5f6;
+	--line: #dce9ef;
 	--action: #a23d20;
 	--action-hover: #843019;
 	--on-action: #ffffff;
@@ -38,7 +38,7 @@ header {
 	flex: none;
 	aspect-ratio: 3 / 1;
 	background:
-		linear-gradient(90deg, #252c31e8, #252c3140),
+		linear-gradient(90deg, #172f43e8, #172f4340),
 		url(../hero.svg) right center / cover no-repeat,
 		var(--ink);
 	color: var(--on-action);
@@ -55,8 +55,8 @@ main {
 	border-radius: 15px;
 	margin: -20px 12px 0;
 	box-shadow:
-		0 3px 12px #252c3114,
-		0 1px 2px #252c3114;
+		0 3px 12px #172f4314,
+		0 1px 2px #172f4314;
 }
 .toolbar,
 summary,
@@ -252,7 +252,7 @@ p {
 	padding: 0;
 	margin: 0;
 }
-.badge {
+.diagnostic .badge {
 	color: var(--neutral-ink);
 	background: var(--neutral-surface);
 	border-radius: 5px;
@@ -293,7 +293,7 @@ p {
 	margin-left: 4px;
 }
 .duration,
-.badge {
+.diagnostic .badge {
 	margin-left: auto;
 	font-size: 11px;
 	font-variant-numeric: tabular-nums;
@@ -301,10 +301,6 @@ p {
 .duration {
 	color: var(--muted-ink);
 	font-weight: 500;
-}
-.badge {
-	color: var(--action);
-	background: var(--neutral-surface);
 }
 .diagnostics {
 	padding: 12px 14px;

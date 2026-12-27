@@ -302,13 +302,12 @@ try {
 		assert.ok(
 			await popup.evaluate(`(() => {
           const sections = [...document.querySelectorAll("#results .category")];
-          const colors = sections.map(section => getComputedStyle(section.querySelector("h2")).backgroundColor);
-          return new Set(colors).size === sections.length &&
-            sections.at(-1).querySelector("h2").id === "heading-library" &&
+          return sections.at(-1).querySelector("h2").id === "heading-library" &&
             sections.at(-1).textContent.includes("Redux Toolkit") &&
             sections.every(section => {
               const heading = section.querySelector("h2");
               return getComputedStyle(heading).position === "sticky" &&
+                getComputedStyle(heading).backgroundColor === getComputedStyle(sections[0].querySelector("h2")).backgroundColor &&
                 Number(heading.querySelector("span").textContent) === section.querySelectorAll("details").length;
             });
         })()`),
@@ -327,9 +326,8 @@ try {
           const article = row.querySelector("article");
           const visible = article.querySelector(".source").getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom;
           const tag = article.querySelector(".tags li");
-          const heading = document.querySelector("#heading-library");
           const correct = tag?.textContent === "State management" &&
-            getComputedStyle(tag).backgroundColor === getComputedStyle(heading).backgroundColor &&
+            getComputedStyle(tag).backgroundColor === "rgb(237, 241, 245)" &&
             article.querySelector("a")?.hostname === "redux-toolkit.js.org" &&
             article.querySelector(".source .index")?.textContent === "#1";
           summary.click();
@@ -368,7 +366,7 @@ try {
 		await checkForm(toolkitRow + " .correction", "incorrect-detection.yml", {
 			technology: "Redux Toolkit",
 			confidence: await popup.evaluate<string>(
-				`document.querySelector('${toolkitRow}').closest("details").querySelector(".tag").textContent`,
+				`document.querySelector('${toolkitRow}').closest("details").querySelector("[data-confidence]").textContent`,
 			),
 		});
 		await checkForm("#extension-bug", "extension-bug.yml");
