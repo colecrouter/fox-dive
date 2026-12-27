@@ -123,9 +123,8 @@ test("idb-keyval request handling supplies no Sentry votes", () => {
 	}
 });
 
-test("shared graphics helpers contribute no gl-matrix or d3-shape votes, even across chunks", () => {
-	// Cover the older clone implementation and readable variants that the
-	// current zrender and PixiJS comparison builds no longer reproduce.
+test("shared graphics helpers contribute no gl-matrix, d3-shape or three votes, even across chunks", () => {
+	// Cover older implementations no longer present in the current comparison builds.
 	const keys = new Set([
 		"3f828f6d424a790cdf104d68", // zrender 4 vector.clone
 		"849a7c356d5b01872508ba93",
@@ -134,10 +133,19 @@ test("shared graphics helpers contribute no gl-matrix or d3-shape votes, even ac
 		"cffed1e8a0c452053095b1cb", // mat3.multiply
 		"7554ae304a4ca7ba3fc93c88", // intersect
 		"02541f261800a748348d14c5", // cornerTangents
+		// Earcut in the MapLibre 1.15.3 and Mapbox 3.37.1 distributions.
+		"51b3beba4ce3b294e09ba32a",
+		"832b0e8c1a462ed7ff72bd82",
+		"30b7f778cfdc7d9e88df6265",
+		"ee2eca155e1690b38b19d724",
+		"c3dc95d7e6b58cc7842d2565",
+		"8c1e1ebdee84d257a0a297f3",
+		"aab49c138d70ff0813e48011",
 	]);
 	const controls = {
 		"gl-matrix": ["zrender/lib/core/vector.js", "zrender/lib/core/matrix.js", "pixi.js", "d3-geo"],
 		"d3-shape": ["zrender/lib/graphic/helper/roundSector.js"],
+		three: ["earcut"],
 	};
 	for (const [id, paths] of Object.entries(controls)) {
 		const file = `catalog/technologies/${id[0]}/${id}/javascript/comparisons.lock`;

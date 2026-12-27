@@ -1,0 +1,6 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Three.js includes a copy of Earcut. Standalone triangulation and both GL map controls must contribute no Three.js votes. Genuine shape and extrusion builds retain other evidence."
+  }
+}

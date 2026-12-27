@@ -1,0 +1,70 @@
+[
+  {
+    "expected": true,
+    "pattern": "Scene meshes",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "Scene",
+        "Mesh",
+        "MeshStandardMaterial"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three/v/0.187.0"
+  },
+  {
+    "expected": true,
+    "pattern": "Triangulated shapes",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "ShapeGeometry"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three/v/0.187.0"
+  },
+  {
+    "expected": true,
+    "pattern": "Shape utilities alone",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "ShapeUtils"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three/v/0.187.0"
+  },
+  {
+    "expected": true,
+    "pattern": "Extruded solids",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "ExtrudeGeometry"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three/v/0.187.0"
+  },
+  {
+    "expected": true,
+    "pattern": "Vector math",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "Vector3"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three/v/0.187.0"
+  },
+  {
+    "expected": true,
+    "pattern": "Camera projection",
+    "bundle": {
+      "entry": "three",
+      "exports": [
+        "PerspectiveCamera"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/three/v/0.187.0"
+  }
+]

@@ -3,5 +3,8 @@
   "exports": [
     "Mesh"
   ],
-  "sourceVariants": "exact"
+  "sourceVariants": "exact",
+  "comparisons": [
+    "earcut"
+  ]
 }
