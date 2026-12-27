@@ -21,5 +21,23 @@
     },
     "reason": "Inline script sets up the Meta Pixel command queue and issues a command.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "metaPixelImage",
+    "selector": "img[src^=\"https://www.facebook.com/tr?\"], img[src^=\"//www.facebook.com/tr?\"]",
+    "reason": "Image declares the Facebook Pixel tracking endpoint.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "metaPixelFallback",
+    "probe": {
+      "noscriptAll": [
+        "<img",
+        "//www.facebook.com/tr?",
+        "noscript=1"
+      ]
+    },
+    "reason": "Noscript fallback declares the Facebook Pixel tracking image.",
+    "specificity": "distinctive"
   }
 ]

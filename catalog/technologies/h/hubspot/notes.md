@@ -67,3 +67,11 @@ The qualified forms factory declares HubSpot even inside a deferred function. A 
 The HubSpot _hsq tracking queue can precede the loader. Check for an array command in the same script. Generic analytics verbs alone are ambiguous. Computed aliases may be missed.
 
 At 19:19 UTC on `b183301`, froze 28/30 positive matches and 0/6 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Presence review, 27 December 2026
+
+The [v2 renderer](https://js.hsforms.net/forms/embed/v2.js) constructs an hsForm_ instance ID and hs-form class. Imported forms may omit both data attributes. Keep the data attribute route and accept a hyphenated instance ID on the form itself. A generic hs-form class or an arbitrary prefix alone is weak. This is a shape check, so hand-authored IDs can match.
+
+The [homepage](https://www.hubspot.com/), [blog](https://blog.hubspot.com/), [academy](https://academy.hubspot.com/), [knowledge base](https://knowledge.hubspot.com/), [German](https://www.hubspot.de/) and [French](https://www.hubspot.fr/) homepages all returned HTTP 200 and X-Hs headers on GET. None returned X-Powered-By. The synthetic HubSpot value remains unverified. No header rule or label change.
+
+At 19:33 UTC on `f225ca6`, froze the rendered development cases at 29/31 positives and 0/6 control hits. One iteration recovered the stripped legacy form as Likely for 30/31 fixed positives, retained all controls and matched the one added instance variation. The synthetic CMS header is the sole remaining miss. The revised selector matched only the expected legacy form across 254 development markup inputs.

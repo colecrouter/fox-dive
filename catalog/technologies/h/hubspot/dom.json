@@ -8,8 +8,8 @@
   {
     "key": "hubspotForm",
     "specificity": "distinctive",
-    "reason": "HubSpot legacy form markup with portal and form identifiers.",
-    "selector": "form.hs-form[id^=\"hsForm_\"]:not([id=\"hsForm_\"])[data-form-id][data-portal-id]:not([data-form-id=\"\"],[data-form-id*=\" \"],[data-form-id*=\"{\"],[data-portal-id=\"\"],[data-portal-id*=\" \"],[data-portal-id*=\"{\"])"
+    "reason": "HubSpot legacy form class with a hyphenated instance ID or both form and portal attributes.",
+    "selector": "form.hs-form[id^=\"hsForm_\"]:not([id=\"hsForm_\"])[data-form-id][data-portal-id]:not([data-form-id=\"\"],[data-form-id*=\" \"],[data-form-id*=\"{\"],[data-portal-id=\"\"],[data-portal-id*=\" \"],[data-portal-id*=\"{\"]), form.hs-form[id^=\"hsForm_\"][id*=\"-\"]"
   },
   {
     "key": "hubspotGenerator",

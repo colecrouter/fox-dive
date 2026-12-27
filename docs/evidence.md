@@ -15,6 +15,7 @@ For an external script, select the `script[src]` element itself. The collector s
 | `attributePrefixes` | At least one attribute name starts with a listed prefix among the first 400 elements |
 | `classPrefix` | A whole class token has this prefix and a lowercase ASCII alphanumeric suffix between `min` and `max` characters inclusive. With `digit` true the suffix must contain a digit |
 | `cartForm` | A same-origin form action matches a cart or cart-add route with optional locale prefix |
+| `noscriptAll` | All literal fragments occur in the same raw fallback text node. Examine up to 32 noscript elements and skip blocks over 8,192 UTF-16 units. Parsed fallback elements use ordinary selectors. |
 | `inlineAll`, `inlineAny` | One collected executable inline script contains all or any of the strings, respectively |
 
 Inline checks compare source text, including comments. The collector skips external script bodies for these checks and does not execute the scripts. A 300-item script cap and an inline budget of 2,097,152 UTF-16 code units limit coverage.

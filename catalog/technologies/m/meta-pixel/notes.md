@@ -27,3 +27,9 @@ A script can construct the loader before inserting it. Require the Facebook host
 The fbq queue and a call together cover a consent stub without a loader. The loader and call remain an alternative. A Facebook SDK script alone does not identify Pixel.
 
 At 19:19 UTC on `b183301`, froze 6/7 positive matches and 0/3 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Presence review, 27 December 2026
+
+The [development example](../../../../tools/evaluation/fixtures/development/services.json) declares the tracking image without calling fbq. An HTML parser with scripting disabled can expose an img, while Chromium with scripting enabled exposes raw fallback text. Check the Facebook /tr endpoint in both representations. A bare Facebook host or an unrelated noscript block cannot identify Pixel. Neither declaration establishes a request or a successful event.
+
+At 19:33 UTC on `f225ca6`, froze the development cases at 7/8 positives and 0/3 control hits. One iteration recovered the parsed image as Likely for 8/8 fixed positives and retained all controls. The added protocol-relative image and Chromium fallback both matched as Likely. Only the expected Pixel example matched the new checks across 254 development markup inputs. The raw fallback probe compares literal fragments within one bounded block. It can miss rewritten or oversized fallbacks and cannot distinguish markup inside comments.

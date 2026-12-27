@@ -7,6 +7,7 @@ type Coverage = {
 	serverTiming?: { available: boolean; truncated: boolean };
 	comments?: { truncated: boolean };
 	importMaps?: { truncated: boolean };
+	noscript?: { truncated: boolean };
 	images?: { truncated: boolean };
 };
 
@@ -456,6 +457,18 @@ export function discover(
 			}
 		}
 	}
+	// With scripting enabled the fallback is raw text. Never parse it as HTML.
+	const fallbacks: string[] = [];
+	if (plan.probes?.some((c) => c.probe.noscriptAll)) {
+		const blocks = document.getElementsByTagName("noscript");
+		if (blocks.length > 32) coverage.noscript = { truncated: true };
+		for (let i = 0; i < Math.min(blocks.length, 32); i++) {
+			const text = blocks[i].firstChild;
+			if (text?.nodeType !== 3 || text.nextSibling) continue;
+			if ((text as Text).length > 8192) coverage.noscript = { truncated: true };
+			else fallbacks.push((text as Text).data);
+		}
+	}
 	const attrs = [];
 
 	for (const { key, probe } of plan.probes ?? []) {
@@ -485,6 +498,9 @@ export function discover(
 			}
 		}
 		if (probe.attributePrefixes) attrs.push({ key, prefixes: probe.attributePrefixes });
+		const tokens = probe.noscriptAll;
+		if (tokens && fallbacks.some((text) => tokens.every((token) => text.includes(token))))
+			page[key] = true;
 		// Each inline conjunction must occur in one script. Combining snippets
 		// from unrelated widgets would create evidence absent from either widget.
 		if (probe.inlineAll || probe.inlineAny) {

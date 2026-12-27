@@ -1,0 +1,8 @@
+[
+  {
+    "pattern": "Pixel fallback preserved as text with scripting enabled",
+    "expected": true,
+    "html": "<noscript><img width=\"1\" height=\"1\" src=\"https://www.facebook.com/tr?id=123&amp;ev=PageView&amp;noscript=1\"></noscript>",
+    "ready": "noscript"
+  }
+]

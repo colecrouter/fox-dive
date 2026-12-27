@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The HubSpot form container and both IDs declare the integration even if the region is omitted or unsupported. Loader URLs still require a known host and path. hbspt.forms.create also covers lazy declarations without a loader. A generic forms.create method would lose attribution. The HubSpot _hsq tracking queue can precede the loader. Check for an array command in the same script. Generic analytics verbs alone are ambiguous. Computed aliases may be missed."
+    "reason": "The HubSpot form container and both IDs declare the integration even if the region is omitted or unsupported. Loader URLs still require a known host and path. hbspt.forms.create also covers lazy declarations without a loader. A generic forms.create method would lose attribution. The HubSpot _hsq tracking queue can precede the loader. Check for an array command in the same script. Generic analytics verbs alone are ambiguous. Computed aliases may be missed. A legacy form with a hyphenated hsForm_ ID and hs-form class can survive stripping of data attributes."
   },
   "resources": {
     "status": "investigated",

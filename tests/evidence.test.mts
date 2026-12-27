@@ -34,6 +34,28 @@ function collect(
 		window.close();
 	}
 }
+test("noscript fragments share one bounded raw block and never enter acquisition", () => {
+	const plan = { probes: [{ key: "fallback", probe: { noscriptAll: ["<img", "/pixel?"] } }] };
+	function scan(...texts: string[]) {
+		return collect(plan, "", [], (doc) => {
+			for (const text of texts) {
+				const el = doc.createElement("noscript");
+				el.textContent = text;
+				doc.body.append(el);
+			}
+		});
+	}
+	const html = '<img src="/pixel?id=1">';
+	const result = scan(html);
+	assert.deepEqual(result.page, { fallback: true });
+	assert.equal(result.scripts.length, 0);
+	assert.deepEqual(scan("<img", "/pixel?").page, {});
+	for (const limited of [scan(" ".repeat(8192) + html), scan(...Array(32).fill("x"), html)]) {
+		assert.deepEqual(limited.page, {});
+		assert.equal(limited.coverage.noscript?.truncated, true);
+	}
+});
+
 test("CSS signatures count distinct declarations across nested rules, not values or overrides", () => {
 	const example = "<style>:root {--fox-x: red} .a {--fox-x: blue; --Fox-y: var(--fox-z)}</style>";
 	assert.equal(collect({ css }, example).page.theme, undefined);

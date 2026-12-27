@@ -62,6 +62,7 @@ export type Probe = {
 	importMap?: string;
 	attributePrefixes?: string[];
 	inlineAll?: string[];
+	noscriptAll?: string[];
 	inlineAny?: string[];
 	classPrefix?: string;
 	min?: number;
