@@ -4,11 +4,12 @@
     "runtime": {
       "global": "prestashop",
       "path": [
-        "urls"
+        "urls",
+        "base_url"
       ],
-      "type": "object"
+      "type": "string"
     },
     "specificity": "distinctive",
-    "reason": "The PrestaShop front-end object contains its URL configuration."
+    "reason": "The PrestaShop storefront declares a base URL in its front-end URL configuration."
   }
 ]

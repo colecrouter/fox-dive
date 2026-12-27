@@ -14,5 +14,13 @@
     "scriptSuffixes": [
       "/modules/ps_searchbar/ps_searchbar.js"
     ]
+  },
+  {
+    "key": "prestashopSliderAsset",
+    "specificity": "distinctive",
+    "reason": "The page references the PrestaShop image slider module script.",
+    "scriptSuffixes": [
+      "/modules/ps_imageslider/js/homeslider.js"
+    ]
   }
 ]

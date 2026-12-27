@@ -9,15 +9,15 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "Exact shopping cart and search bar module script paths are covered. Combined assets can hide the module paths."
+    "reason": "Exact module scripts cover shopping cart, search and the image slider. Shared slider dependencies, copied assets and combined files cannot establish the storefront on their own."
   },
   "timing": {
     "status": "investigated",
-    "reason": "Synthetic script timing covers exact official module scripts, including removed declarations. Bundled or renamed assets lose this signal."
+    "reason": "Synthetic script timing covers exact shopping cart, search and image slider paths. Fetches and renamed paths stay clear."
   },
   "runtime": {
     "status": "investigated",
-    "reason": "The own prestashop.urls object is exercised with a synthetic initialized page. The markup fallback uses descriptive property names without token properties."
+    "reason": "Require an own string at prestashop.urls.base_url. Empty URL registries and inherited or accessor properties are insufficient. Removed or filtered URL configuration may be missed."
   },
   "javascript": {
     "status": "untested",

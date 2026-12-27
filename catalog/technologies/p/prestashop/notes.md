@@ -51,3 +51,11 @@ The static probe depends on stock assignment spacing and the compact JSON cart o
 A generator copied into an article no longer qualifies. The rule inspects metadata directly under the document head.
 
 The December 26, 2026 comparison against the 07:28 UTC freeze retained 8/14 positives with no matches on 21 fixed controls. The added control stayed clear.
+
+## Storefront URL and slider module, 27 December 2026
+
+The 02:12 UTC rendered freeze at `5923cc2` matched 8/14 positives and 0/22 controls. An empty URL registry met the old object check. Require a string at the own base_url property, as defined by getTemplateVarUrls in the [core front controller](https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php). Filtered front-end objects may omit the field. A token alone remains insufficient. No token contents are inspected.
+
+The [image slider module](https://github.com/PrestaShop/ps_imageslider/blob/dev/ps_imageslider.php) registers its own homeslider.js and a shared ResponsiveSlides dependency. Match the exact module suffix in script declarations or script timing. Ignore generic filenames, file extensions added after the script and data fetches.
+
+One iteration retained the fixed results. Added cases matched 4/4 with 0/7 control matches. Late initialization qualified. Empty, inherited and accessor URL examples stayed clear. No secondary names appeared on the new click-driven positive. The earlier six misses remain ambiguous or unavailable from static markup.

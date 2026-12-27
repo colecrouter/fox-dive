@@ -178,5 +178,29 @@
     "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php",
     "expected": false,
     "html": "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script>var prestashop = {\"cart\":{}};</script><script>var shop = {\"urls\":{\"base_url\":\"/\"}};</script>"
+  },
+  {
+    "pattern": "Image slider module via script",
+    "source": "https://github.com/PrestaShop/ps_imageslider/blob/dev/ps_imageslider.php",
+    "html": "",
+    "expected": true,
+    "requests": [
+      {
+        "name": "https://shop.example/store/modules/ps_imageslider/js/homeslider.js?v=2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Image slider module via fetch",
+    "source": "https://github.com/PrestaShop/ps_imageslider/blob/dev/ps_imageslider.php",
+    "html": "",
+    "expected": false,
+    "requests": [
+      {
+        "name": "https://shop.example/store/modules/ps_imageslider/js/homeslider.js?v=2",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]
