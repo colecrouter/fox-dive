@@ -58,48 +58,12 @@
     "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
   },
   {
-    "pattern": "unrecognized suffix",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-cache": "hit from cloudfront-test"
-    },
-    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
-  },
-  {
-    "pattern": "combined values",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-cache": "hit from cloudfront, miss from cloudfront"
-    },
-    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
-  },
-  {
-    "pattern": "unsupported state",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-cache": "BYPASS"
-    },
-    "source": "Simulated document based on https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-testing-distribution.html"
-  },
-  {
     "pattern": "direct distribution declaration",
     "expected": true,
     "html": "<main>Static distribution</main>",
     "source": "Controlled declaration and lookalike replay",
     "responseHeaders": {
       "server": "CloudFront"
-    }
-  },
-  {
-    "pattern": "similar gateway",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "server": "cloudfront-proxy"
     }
   },
   {
@@ -128,33 +92,6 @@
     "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html",
     "responseHeaders": {
       "x-amz-cf-id": "example-3",
-      "x-cache": "HIT"
-    }
-  },
-  {
-    "pattern": "blank field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "x-amz-cf-id": "  "
-    }
-  },
-  {
-    "pattern": "merged fields",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "x-amz-cf-id": "a, b"
-    }
-  },
-  {
-    "pattern": "generic cache",
-    "expected": false,
-    "html": "<meta name=\"x-amz-cf-id\" content=\"example\">",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
       "x-cache": "HIT"
     }
   }

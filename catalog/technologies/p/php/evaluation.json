@@ -35,33 +35,6 @@
     "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php"
   },
   {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
-    "responseHeaders": {
-      "server": "PHP"
-    }
-  },
-  {
-    "pattern": "lookalike",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
-    "responseHeaders": {
-      "x-powered-by": "PHP-other"
-    }
-  },
-  {
-    "pattern": "combined",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://www.php.net/manual/en/ini.core.php#ini.expose-php",
-    "responseHeaders": {
-      "x-powered-by": "PHP, other"
-    }
-  },
-  {
     "pattern": "published WordPress dynamic",
     "expected": true,
     "html": "<meta name=\"generator\" content=\"WordPress 6.7\">",

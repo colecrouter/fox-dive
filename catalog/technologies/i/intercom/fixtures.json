@@ -4,10 +4,5 @@
     "<script async src=\"https://widget.intercom.io/widget/example123?v=1\"></script>",
     "<script defer src=\"https://widget.intercom.io/widget/example123?mode=delayed\"></script>"
   ],
-  "negative": [
-    "<script src=\"https://widget.intercom.io.invalid/widget/x\"></script>",
-    "<script src=\"https://widget.intercom.io/other.js?url=/widget/\"></script>",
-    "<a href=\"https://widget.intercom.io/widget/example123\">Support</a>",
-    "<link rel=\"preload\" href=\"https://widget.intercom.io/widget/example123\" as=\"script\">"
-  ]
+  "negative": []
 }

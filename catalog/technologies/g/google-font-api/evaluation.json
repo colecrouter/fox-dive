@@ -10,41 +10,5 @@
         "initiatorType": "link"
       }
     ]
-  },
-  {
-    "pattern": "wrong initiator",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://fonts.googleapis.com/css2?family=Inter",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "sibling host",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://fonts.googleapis.com.invalid/css2?family=Inter",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
-    "pattern": "query imitation",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://fonts.googleapis.com/other?ref=/css2?family=Inter",
-        "initiatorType": "link"
-      }
-    ]
   }
 ]

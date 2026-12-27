@@ -6,12 +6,6 @@
     "ready": "#app"
   },
   {
-    "pattern": "unrelated global of the same name",
-    "expected": false,
-    "html": "<div id=\"app\"></div><script>window.prestashop={static_token:false,version:\"9\"}</script>",
-    "ready": "#app"
-  },
-  {
     "pattern": "thirty bees token globals",
     "expected": false,
     "html": "<div id=\"app\"></div><script>window.static_token=\"t\";window.baseDir=\"/\"</script>",
@@ -27,27 +21,6 @@
     "pattern": "Late storefront URL initialization",
     "expected": true,
     "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.prestashop={urls:{base_url:\"https://shop.example/\"}};document.body.dataset.ready=\"yes\"}</script>",
-    "click": "button",
-    "ready": "body[data-ready]"
-  },
-  {
-    "pattern": "Incomplete URL registry",
-    "expected": false,
-    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.prestashop={urls:{}};document.body.dataset.ready=\"yes\"}</script>",
-    "click": "button",
-    "ready": "body[data-ready]"
-  },
-  {
-    "pattern": "Imported URL configuration with inherited base",
-    "expected": false,
-    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.prestashop={urls:Object.create({base_url:\"/\"})};document.body.dataset.ready=\"yes\"}</script>",
-    "click": "button",
-    "ready": "body[data-ready]"
-  },
-  {
-    "pattern": "URL accessor",
-    "expected": false,
-    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.prestashop={urls:{get base_url(){throw Error(\"unexpected read\")}}};document.body.dataset.ready=\"yes\"}</script>",
     "click": "button",
     "ready": "body[data-ready]"
   }

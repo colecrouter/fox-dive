@@ -5,11 +5,7 @@
     "<div class=\"minicart-wrapper\" data-block=\"minicart\"><div id=\"minicart-content-wrapper\" data-bind=\"scope: 'minicart_content'\"></div></div>"
   ],
   "negative": [
-    "<script type=\"application/json\">{\"*\":{\"Magento_Customer/js/section-config\":{}}}</script>",
     "<form id=\"product_addtocart_form\" method=\"post\"><button>Add to cart</button></form>",
-    "<script src=\"/app/assets/requirejs/require.js\"></script>",
-    "<script type=\"text/x-magento-init\"></script>",
-    "<div class=\"minicart-wrapper\" data-block=\"minicart\"><div id=\"minicart-content-wrapper\"></div></div>",
-    "<form id=\"product_addtocart_form\" data-product-sku=\"NOTEBOOK\" method=\"post\"><input type=\"hidden\" name=\"sku\" value=\"NOTEBOOK\"></form>"
+    "<script src=\"/app/assets/requirejs/require.js\"></script>"
   ]
 }

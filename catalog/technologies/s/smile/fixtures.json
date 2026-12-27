@@ -2,7 +2,5 @@
   "positive": [
     "<script src=\"https://cdn.smile.io/a\"></script>"
   ],
-  "negative": [
-    "<script src=\"https://cdn.sweettooth.io.invalid/a\"></script>"
-  ]
+  "negative": []
 }

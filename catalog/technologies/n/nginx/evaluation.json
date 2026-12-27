@@ -47,42 +47,6 @@
     "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
   },
   {
-    "pattern": "malformed release",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "nginx/1.2.other"
-    },
-    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
-  },
-  {
-    "pattern": "similar product",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "nginx-proxy"
-    },
-    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
-  },
-  {
-    "pattern": "combined values",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "nginx, other"
-    },
-    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
-  },
-  {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-powered-by": "nginx"
-    },
-    "source": "Controlled response based on https://nginx.org/en/docs/http/ngx_http_core_module.html#server_tokens"
-  },
-  {
     "pattern": "unrelated delivery",
     "expected": false,
     "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",

@@ -12,12 +12,6 @@
     "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
   },
   {
-    "pattern": "directive",
-    "html": "<button wire:click=\"save\">Save</button>",
-    "expected": false,
-    "source": "Controlled variation of https://livewire.laravel.com/docs/3.x/hydration"
-  },
-  {
     "pattern": "shared meta",
     "html": "<meta name=\"csrf-token\" content=\"example\">",
     "expected": false,

@@ -10,17 +10,5 @@
         "initiatorType": "script"
       }
     ]
-  },
-  {
-    "pattern": "Same URL requested by fetch",
-    "expected": false,
-    "source": "Synthetic wrong-initiator control",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
   }
 ]

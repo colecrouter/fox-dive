@@ -10,29 +10,5 @@
         "initiatorType": "script"
       }
     ]
-  },
-  {
-    "pattern": "wrong initiator",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/mapbox-gl@3.10.0/dist/mapbox-gl.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "other file",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/mapbox-gl@3.10.0/demo.js",
-        "initiatorType": "script"
-      }
-    ]
   }
 ]

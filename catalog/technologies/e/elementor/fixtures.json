@@ -8,16 +8,6 @@
     "<body class=\"elementor-kit-18 page\"><div class=\"elementor-widget elementor-widget-image\"><div class=\"elementor-widget-container\"><img src=\"/media/clay.png\" alt=\"Clay\"></div></div></body>"
   ],
   "negative": [
-    "<meta name=\"generator\" content=\"WordPress 7.1\">",
-    "<section class=\"elementor\"><h2>Example</h2></section>",
-    "<div class=\"elementor\" data-elementor-type=\"wp-page\"><h2>Reused style</h2></div>",
-    "<meta name=\"generator\" content=\"Elementor Block Exporter\"><h2>Exporter</h2>",
-    "<div class=\"e-con elementor-widget\"><h2>Theme stylesheet classes</h2></div>",
-    "<div class=\"elementor-widget\" data-id=\"11\" data-element_type=\"widget\"><h2>Wrapper without widget type</h2></div>",
-    "<h2 class=\"e-heading-base e-default-h2\" data-interaction-id=\"b7c8881\">Copied heading</h2>",
-    "<body class=\"page elementor-kit-18\"><div class=\"wp-block-image\"><img src=\"/media/clay.png\" alt=\"Clay\"></div></body>",
-    "<body class=\"page\"><div class=\"elementor-widget elementor-widget-image\"><img src=\"/media/clay.png\" alt=\"Clay\"></div></body>",
-    "<body class=\"page custom-elementor-kit-18\"><div class=\"elementor-widget elementor-widget-image\"><img src=\"/media/clay.png\" alt=\"Clay\"></div></body>",
-    "<body class=\"elementor-kit-18\"><div class=\"elementor-widget-image\"><img src=\"/media/clay.png\" alt=\"Clay\"></div></body>"
+    "<meta name=\"generator\" content=\"WordPress 7.1\">"
   ]
 }

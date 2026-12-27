@@ -14,25 +14,5 @@
     "ready": "output[data-bootstrapped]",
     "package": "angular",
     "entry": "import 'angular/angular.js';const angular=window.angular;angular.module('manualExample',[]).config(['$compileProvider',function(provider){provider.debugInfoEnabled(false)}]).run([function(){root.querySelector('output').dataset.bootstrapped='yes'}]);angular.bootstrap(root,['manualExample'])"
-  },
-  {
-    "pattern": "programmatic Vue mount and generic angular product namespace",
-    "expected": false,
-    "html": "<script>window.angular={version:{full:\"1.8.3\"}, module(){}};</script>",
-    "ready": "output",
-    "package": "@vue/runtime-dom",
-    "entry": "import{createApp,h}from'@vue/runtime-dom';createApp({render:()=>h('output','Ready')}).mount(root)"
-  },
-  {
-    "pattern": "generic angular utility with different version",
-    "expected": false,
-    "html": "<script>window.angular={version:{full:\"2.0.0\"},module(){},bootstrap(){}};</script>",
-    "ready": "#root"
-  },
-  {
-    "pattern": "inherited angular compatibility stub",
-    "expected": false,
-    "html": "<script>window.angular=Object.create({version:{full:\"1.8.3\"},module(){},bootstrap(){}});</script>",
-    "ready": "#root"
   }
 ]

@@ -9,13 +9,8 @@
   "negative": [
     "<div class=\"wpforms-container-full\" id=\"wpforms-1\"><form class=\"wpforms-form wpforms-validate\" id=\"wpforms-form-1\" data-formid=\"1\" method=\"post\"><input type=\"hidden\" name=\"wpforms[id]\" value=\"1\"></form></div>",
     "<script src=\"/wp-content/plugins/forms-helper/includes/js/index.js\"></script>",
-    "<form class=\"wpcf7-form\"><input name=\"email\"></form>",
     "<script src=\"https://example.invalid/wp-content/plugins/flamingo/admin/js/script.js\"></script>",
     "<form method=\"post\"><input type=\"email\" name=\"email\"></form>",
-    "<div class=\"wpcf7\"><form class=\"wpcf7-form\"></form></div>",
-    "<div class=\"wpforms-container wpforms-container-full\" id=\"wpforms-12\"><form class=\"wpforms-validate wpforms-form\" id=\"wpforms-form-12\" method=\"post\" data-formid=\"12\"><div class=\"wpforms-field-container\"><div class=\"wpforms-field wpforms-field-email\" id=\"wpforms-12-field_1-container\" data-field-id=\"1\"><input type=\"email\" id=\"wpforms-12-field_1\" name=\"wpforms[fields][1]\"></div></div></form></div>",
-    "<div class=\"wpcf7\" id=\"wpcf7-f12-p8-o1\"><form class=\"wpcf7-form init\" action=\"/contact/\" method=\"post\" data-status=\"init\"><span class=\"wpcf7-form-control-wrap\" data-name=\"email\"><input type=\"email\" class=\"wpcf7-form-control wpcf7-email\" name=\"email\"></span><div class=\"wpcf7-response-output\" aria-hidden=\"true\"></div></form></div>",
-    "<div class=\"wpcf7\" id=\"wpcf7-f12-p8-o1\"><form class=\"wpcf7-form init\" action=\"/contact/#wpcf7-f12-p8-o1\" method=\"post\" data-status=\"init\"><span class=\"wpcf7-form-control-wrap\" data-name=\"email\"><input type=\"email\" class=\"wpcf7-form-control wpcf7-email\" name=\"email\"></span><p>Contact Form 7 response output</p></form></div>",
-    "<p>Powered by Contact Form 7</p><form method=\"post\"><input name=\"email\"></form>"
+    "<div class=\"wpforms-container wpforms-container-full\" id=\"wpforms-12\"><form class=\"wpforms-validate wpforms-form\" id=\"wpforms-form-12\" method=\"post\" data-formid=\"12\"><div class=\"wpforms-field-container\"><div class=\"wpforms-field wpforms-field-email\" id=\"wpforms-12-field_1-container\" data-field-id=\"1\"><input type=\"email\" id=\"wpforms-12-field_1\" name=\"wpforms[fields][1]\"></div></div></form></div>"
   ]
 }

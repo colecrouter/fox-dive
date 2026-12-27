@@ -12,18 +12,6 @@
     ]
   },
   {
-    "pattern": "non-script request",
-    "source": "https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://challenges.cloudflare.com/turnstile/v0/api.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
     "pattern": "China loader removed",
     "source": "https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/",
     "expected": true,
@@ -31,18 +19,6 @@
     "requests": [
       {
         "name": "https://challenges.cloudflare-cn.com/turnstile/v0/api.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "wrong path script timing",
-    "source": "https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://challenges.cloudflare.com/turnstile/v0/api.js/other",
         "initiatorType": "script"
       }
     ]

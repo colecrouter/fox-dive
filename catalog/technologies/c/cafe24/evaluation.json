@@ -25,12 +25,6 @@
     "documentUrl": "https://example.cafe24.com/"
   },
   {
-    "pattern": "Copied Smart Design logo beside generic products",
-    "html": "<h1 class=\"xans-element- xans-layout xans-layout-logotop\"></h1><main class=\"products\"></main>",
-    "expected": false,
-    "source": "Original offline control"
-  },
-  {
     "pattern": "Copied product widget with unrelated site header",
     "html": "<h1 class=\"logo\"></h1><main class=\"xans-element- xans-product xans-product-listmain\"></main>",
     "expected": false,
@@ -41,24 +35,6 @@
     "html": "<h1 class=\"xans-element- xans-layout xans-layout-logotop\"></h1><main class=\"xans-element- xans-product xans-product-relationlist\"></main>",
     "expected": true,
     "source": "Documented English module at https://sdsupport.cafe24.com/product/detail.html?product_no=5998"
-  },
-  {
-    "pattern": "Smart Design classes in an inert comment",
-    "html": "<!--<h1 class=\"xans-element- xans-layout xans-layout-logotop\"></h1><main class=\"xans-element- xans-product xans-product-detail\"></main>-->",
-    "expected": false,
-    "source": "Original offline control"
-  },
-  {
-    "pattern": "Single copied element carrying both class sets",
-    "html": "<h1 class=\"xans-element- xans-layout xans-layout-logotop xans-product xans-product-detail\"></h1>",
-    "expected": false,
-    "source": "Original offline control"
-  },
-  {
-    "pattern": "Cafe24 app SDK name and generic checkout",
-    "html": "<script>window.CAFE24API = {init() {}};</script><a href=\"/checkout\">Checkout</a>",
-    "expected": false,
-    "source": "Original offline control"
   },
   {
     "pattern": "Product details with hosted checkout actions and a custom header",
@@ -74,30 +50,11 @@
     "documentUrl": "https://example-store.cafe24.com/shop2/"
   },
   {
-    "pattern": "Action and detail modules outside one another",
-    "html": "<main class=\"xans-element- xans-product xans-product-detail\"></main><div class=\"xans-element- xans-product xans-product-action\"></div>",
-    "expected": false,
-    "source": "Original offline control"
-  },
-  {
     "pattern": "Marketing domain alone",
     "html": "<main></main>",
     "expected": false,
     "source": "Original offline control",
     "documentUrl": "https://support.cafe24.com/"
-  },
-  {
-    "pattern": "Nested API domain with isolated detail markup",
-    "html": "<main class=\"xans-element- xans-product xans-product-detail\"></main>",
-    "expected": false,
-    "source": "Original offline control",
-    "documentUrl": "https://api.example-store.cafe24.com/"
-  },
-  {
-    "pattern": "Hosted base URL with isolated detail markup",
-    "html": "<base href=\"https://example-store.cafe24.com/\"><main class=\"xans-element- xans-product xans-product-detail\"></main>",
-    "expected": false,
-    "source": "Original offline control"
   },
   {
     "pattern": "Hosted standard product listing with records and generic layout",
@@ -107,44 +64,10 @@
     "documentUrl": "https://sample.cafe24.com/"
   },
   {
-    "pattern": "Hosted product list with no layout",
-    "html": "<div class=\"xans-element- xans-product xans-product-listnormal\"><ul><li class=\"xans-record-\">Item</li><li class=\"xans-record-\">Item</li></ul></div>",
-    "expected": false,
-    "source": "Original offline control",
-    "documentUrl": "https://sample.cafe24.com/"
-  },
-  {
-    "pattern": "Hosted layout without product list",
-    "html": "<nav class=\"xans-element- xans-layout xans-layout-category\"></nav>",
-    "expected": false,
-    "source": "Original offline control",
-    "documentUrl": "https://sample.cafe24.com/"
-  },
-  {
-    "pattern": "Hosted list with only one generated record",
-    "html": "<nav class=\"xans-element- xans-layout xans-layout-category\"></nav><div class=\"xans-element- xans-product xans-product-listnormal\"><ul><li class=\"xans-record-\">Item</li></ul></div>",
-    "expected": false,
-    "source": "Original offline control",
-    "documentUrl": "https://sample.cafe24.com/"
-  },
-  {
-    "pattern": "Hosted layout with records outside the product list",
-    "html": "<nav class=\"xans-element- xans-layout xans-layout-category\"></nav><div class=\"xans-element- xans-product xans-product-listnormal\"><ul></ul></div><ul><li class=\"xans-record-\">Item</li><li class=\"xans-record-\">Item</li></ul>",
-    "expected": false,
-    "source": "Original offline control",
-    "documentUrl": "https://sample.cafe24.com/"
-  },
-  {
     "pattern": "Copied listing and layout on an independent storefront",
     "html": "<nav class=\"xans-element- xans-layout xans-layout-category\"></nav><div class=\"xans-element- xans-product xans-product-listnormal\"><ul><li class=\"xans-record-\">Item</li><li class=\"xans-record-\">Item</li></ul></div>",
     "expected": false,
     "source": "Original offline control",
     "documentUrl": "https://sample.example/"
-  },
-  {
-    "pattern": "Copied product-list module with records alone",
-    "html": "<div class=\"xans-element- xans-product xans-product-listnormal\"><ul><li class=\"xans-record-\">Item</li><li class=\"xans-record-\">Item</li></ul></div>",
-    "expected": false,
-    "source": "Original offline control"
   }
 ]

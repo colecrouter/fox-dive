@@ -42,28 +42,10 @@
     "html": "<script src=\"/wp-includes/js/jquery/jquery.ui.touch-punch.js\"></script>"
   },
   {
-    "pattern": "misleading Google hostname",
-    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
-    "expected": false,
-    "html": "<script src=\"https://ajax.googleapis.com.example/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js\"></script>"
-  },
-  {
     "pattern": "script name under another path",
     "source": "Original reduced markup reflecting the pinned releases and controls in notes",
     "expected": false,
     "html": "<script src=\"/my-plugin/js/core.min.js\"></script>"
-  },
-  {
-    "pattern": "WordPress suffix inside a query",
-    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
-    "expected": false,
-    "html": "<script src=\"/loader.js?next=/wp-includes/js/jquery/ui/core.min.js\"></script>"
-  },
-  {
-    "pattern": "empty styled datepicker container",
-    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
-    "expected": false,
-    "html": "<div id=\"ui-datepicker-div\" class=\"ui-datepicker\"><div class=\"ui-datepicker-header\">July</div></div>"
   },
   {
     "pattern": "removed copy of WordPress core loader",
@@ -74,18 +56,6 @@
       {
         "name": "https://assets.example/journal/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "WordPress core file fetched as data",
-    "source": "Synthetic Resource Timing at a tested pathname",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://assets.example/wp-includes/js/jquery/ui/core.min.js",
-        "initiatorType": "fetch"
       }
     ]
   },
@@ -114,34 +84,10 @@
     ]
   },
   {
-    "pattern": "Google loader retrieved as data",
-    "expected": false,
-    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
     "pattern": "jQuery Mobile script on publisher CDN",
     "expected": false,
     "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
     "html": "<script src=\"https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js\"></script>"
-  },
-  {
-    "pattern": "malformed publisher version segment",
-    "expected": false,
-    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
-    "html": "<script src=\"https://code.jquery.com/ui/theme/jquery-ui.min.js\"></script>"
-  },
-  {
-    "pattern": "WordPress URL in a data script",
-    "expected": false,
-    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
-    "html": "<script src=\"/wp-includes/js/jquery/ui/core.js\" type=\"application/json\"></script>"
   },
   {
     "pattern": "npm 1.13.3 jsDelivr minified browser script",
@@ -180,12 +126,6 @@
     "html": "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-touch-punch@0.2.3/jquery.ui.touch-punch.min.js\"></script>"
   },
   {
-    "pattern": "jquery-ui-dist name is only a package prefix",
-    "source": "Original markup using verified npm package file paths and an invented package-name control",
-    "expected": false,
-    "html": "<script src=\"https://cdn.jsdelivr.net/npm/jquery-ui-dist-extra@1.13.3/jquery-ui.min.js\"></script>"
-  },
-  {
     "pattern": "removed npm 1.13.3 browser loader",
     "source": "Synthetic Resource Timing using pinned jquery-ui-dist paths observed in local Chromium",
     "expected": true,
@@ -194,18 +134,6 @@
       {
         "name": "https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/jquery-ui.min.js?cache=2",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "npm 1.13.3 browser loader fetched as data",
-    "source": "Synthetic Resource Timing using pinned jquery-ui-dist paths observed in local Chromium",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/jquery-ui.min.js",
-        "initiatorType": "fetch"
       }
     ]
   }

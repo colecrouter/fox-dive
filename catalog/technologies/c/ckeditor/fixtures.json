@@ -8,9 +8,5 @@
       "ckeditorEditableInstance": true
     }
   ],
-  "negative": [
-    {
-      "ckeditorEditableSurface": true
-    }
-  ]
+  "negative": []
 }

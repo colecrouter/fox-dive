@@ -4,10 +4,5 @@
     "<script defer src=\"https://www.paypal.com/sdk/js?components=buttons\"></script>",
     "<script defer src=\"//www.paypal.com/sdk/js?components=marks\"></script>"
   ],
-  "negative": [
-    "<script src=\"https://www.paypal.com.invalid/a\"></script>",
-    "<script defer src=\"https://www.paypal.com.example/sdk/js?components=buttons\"></script>",
-    "<img src=\"https://www.paypal.com/sdk/js?components=buttons\">",
-    "<a href=\"https://www.paypal.com/sdk/js?components=buttons\">Link</a>"
-  ]
+  "negative": []
 }

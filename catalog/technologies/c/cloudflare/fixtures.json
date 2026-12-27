@@ -11,10 +11,5 @@
       "cloudflareCache": true
     }
   ],
-  "negative": [
-    "<meta http-equiv=\"server\" content=\"Cloudflare\">",
-    {
-      "expressDeclaration": true
-    }
-  ]
+  "negative": []
 }

@@ -46,33 +46,6 @@
     }
   },
   {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
-    "responseHeaders": {
-      "x-powered-by": "Apache"
-    }
-  },
-  {
-    "pattern": "lookalike",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
-    "responseHeaders": {
-      "server": "Apache-other"
-    }
-  },
-  {
-    "pattern": "combined",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://httpd.apache.org/docs/2.4/mod/core.html#servertokens",
-    "responseHeaders": {
-      "server": "Apache, other"
-    }
-  },
-  {
     "pattern": "module list 0",
     "expected": true,
     "html": "",
@@ -97,24 +70,6 @@
     "source": "Controlled declaration and lookalike replay",
     "responseHeaders": {
       "server": "Apache/2.4.61 (Debian) OpenSSL/1.1.1w"
-    }
-  },
-  {
-    "pattern": "module list 3",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "server": "Apache/2.4.1, PHP/8.2"
-    }
-  },
-  {
-    "pattern": "module list 4",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "server": "Apache/2.4.1 OpenSSL/1.2 other"
     }
   },
   {

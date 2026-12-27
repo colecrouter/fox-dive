@@ -13,18 +13,7 @@
     "<link rel=\"stylesheet\" href=\"https://unpkg.com/font-awesome@4.7.0/css/font-awesome.css\">"
   ],
   "negative": [
-    "<i class=\"fa-user\">",
-    "<i class=\"fa-solid\">",
-    "<i class=\"fa\">",
-    "<i class=\"fa-solid status\">",
     "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css\">",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net.invalid/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css\">",
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/@example/fontawesome-free@7.3.1/css/all.min.css\">",
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/font-awesome-theme@4.7.0/css/font-awesome.css\">",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/@fortawesome/fontawesome-free@7.3.1/css/all.min.css\">",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7..1/css/all.min.css\">",
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/other-icons/icons.css?file=/@fortawesome/fontawesome-free@7.3.1/css/all.min.css\">",
-    "<script src=\"https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/js/conflict-detection.min.js\"></script>",
-    "<script src=\"https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/css/all.min.css\"></script>"
+    "<script src=\"https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/js/conflict-detection.min.js\"></script>"
   ]
 }

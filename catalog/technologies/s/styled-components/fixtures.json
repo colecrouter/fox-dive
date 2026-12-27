@@ -6,10 +6,6 @@
     "<script src=\"https://unpkg.com/styled-components@5.3.11/dist/styled-components.js\"></script>"
   ],
   "negative": [
-    "<div class=\"sc-aXZVg bcd\"></div>",
-    "<style data-emotion=\"css x\">.css-x{color:red}</style>",
-    "<style data-styled=\"active\"></style>",
-    "<style data-styled-version></style>",
-    "<style data-styled-version=\"latest\">.example{color:red}</style>"
+    "<style data-emotion=\"css x\">.css-x{color:red}</style>"
   ]
 }

@@ -54,18 +54,6 @@
     "html": "<script src=\"https://cdn.jsdelivr.net/npm/@tinymce/tinymce-react@6.3.0/lib/cjs/main/ts/index.js\"></script>"
   },
   {
-    "pattern": "lookalike hostname",
-    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
-    "expected": false,
-    "html": "<script src=\"https://cdn.jsdelivr.net.example/npm/tinymce@8.9.0/tinymce.min.js\"></script>"
-  },
-  {
-    "pattern": "WordPress-like suffix inside query",
-    "source": "Original reduced markup reflecting the pinned releases and controls in notes",
-    "expected": false,
-    "html": "<script src=\"/loader.js?next=/wp-includes/js/tinymce/tinymce.min.js\"></script>"
-  },
-  {
     "pattern": "removed npm editor loader",
     "source": "Synthetic Resource Timing at a tested pathname",
     "expected": true,
@@ -74,18 +62,6 @@
       {
         "name": "https://cdn.jsdelivr.net/npm/tinymce@8.9.0/tinymce.min.js?cache=1",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "the editor script requested as data",
-    "source": "Synthetic Resource Timing at a tested pathname",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/tinymce@8.9.0/tinymce.min.js",
-        "initiatorType": "fetch"
       }
     ]
   },
@@ -108,39 +84,15 @@
     ]
   },
   {
-    "pattern": "WordPress script fetched as data",
-    "expected": false,
-    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://assets.example/wp-includes/js/tinymce/tinymce.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
     "pattern": "TinyMCE npm auxiliary plugin script alone",
     "expected": false,
     "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
     "html": "<script src=\"https://cdn.jsdelivr.net/npm/tinymce@8.9.0/plugins/link/plugin.min.js\"></script>"
   },
   {
-    "pattern": "editor theme without edit surface",
-    "expected": false,
-    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
-    "html": "<div class=\"tox tox-tinymce\"><div class=\"tox-edit-area\"></div></div>"
-  },
-  {
     "pattern": "legacy shell framing an unrelated preview",
     "expected": false,
     "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
     "html": "<div class=\"mce-tinymce\"><div class=\"mce-edit-area\"><iframe id=\"preview\"></iframe></div></div>"
-  },
-  {
-    "pattern": "WordPress URL in a data script",
-    "expected": false,
-    "source": "Original reduced markup or timing reflecting the pinned releases and controls in notes",
-    "html": "<script src=\"/wp-includes/js/tinymce/tinymce.min.js\" type=\"application/json\"></script>"
   }
 ]

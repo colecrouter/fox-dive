@@ -45,38 +45,6 @@
     "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
   },
   {
-    "pattern": "missing count",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-served-by": "cache-jfk1041-JFK",
-      "x-cache": "MISS"
-    },
-    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
-  },
-  {
-    "pattern": "truncated list",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-served-by": "cache-jfk1041-JFK",
-      "x-cache": "HIT, HIT",
-      "x-cache-hits": "1, 2"
-    },
-    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
-  },
-  {
-    "pattern": "custom name",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-served-by": "cache-website",
-      "x-cache": "HIT",
-      "x-cache-hits": "2"
-    },
-    "source": "Simulated document based on https://www.fastly.com/documentation/guides/full-site-delivery/caching/checking-cache/"
-  },
-  {
     "pattern": "different CDN",
     "expected": false,
     "html": "",

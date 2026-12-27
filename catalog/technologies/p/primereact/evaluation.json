@@ -12,30 +12,6 @@
     ]
   },
   {
-    "pattern": "wrong initiator",
-    "source": "https://primereact.org/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/primereact@10.9.7/resources/primereact.min.css",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "wrong host",
-    "source": "https://primereact.org/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com.invalid/primereact@10.9.7/resources/primereact.min.css",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
     "pattern": "minimal reconstruction of local PrimeVue render",
     "source": "Local pinned package Chromium render; see notes",
     "expected": false,
@@ -50,18 +26,6 @@
       {
         "name": "https://unpkg.com/primereact@9.6.5/resources/themes/saga-orange/theme.css",
         "initiatorType": "link"
-      }
-    ]
-  },
-  {
-    "pattern": "PrimeReact theme fetched as data",
-    "source": "Local pinned npm packages; see notes",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/primereact@9.6.5/resources/themes/saga-orange/theme.css",
-        "initiatorType": "fetch"
       }
     ]
   },

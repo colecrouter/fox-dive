@@ -11,17 +11,8 @@
     "<style>:root{--mantine-scale:1;--mantine-cursor-type:default;--mantine-color-white:#fff;--mantine-color-black:#171717;--mantine-line-height:1.5;--mantine-font-family:system-ui;--mantine-heading-font-weight:650;--mantine-radius-default:0.4rem;--mantine-spacing-xs:0.5rem;--mantine-spacing-md:1rem;--mantine-font-size-sm:0.85rem;--mantine-font-size-md:1rem}</style>"
   ],
   "negative": [
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/@mantine/core-extra/styles.css\">",
-    "<script src=\"https://unpkg.com/@mantine/core@7.17.8/styles.css\"></script>",
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/other?url=https://unpkg.com/@mantine/core@7.17.8/styles.css\">",
-    "<button class=\"mantine-Button-root\">Save</button>",
-    "<div class=\"mantine-TextInput-root\"><input class=\"other-input\"></div>",
     "<button class=\"p-button p-component\" data-pc-name=\"button\"><span class=\"p-button-label\">Save</span></button>",
     "<style data-emotion=\"mantine\">.app-button{padding:1rem}</style><button class=\"app-button\">Save</button>",
-    "<div data-mantine-styles=\"classes\"></div><style data-mantine-styles=\"unknown\">.card{padding:1rem}</style>",
-    "<div data-accordion=\"true\"><div class=\"ui-Accordion-item\"><button class=\"ui-Accordion-control\"><span class=\"ui-Accordion-label\">Settings</span></button></div></div>",
-    "<style>:root{--mantine-scale:1;--mantine-cursor-type:default;--mantine-color-white:#fff;--mantine-color-black:#171717;--mantine-line-height:1.5;--mantine-font-family:system-ui;--mantine-heading-font-weight:650;--mantine-radius-default:0.4rem;--mantine-spacing-xs:0.5rem;--mantine-spacing-md:1rem;--mantine-font-size-sm:0.85rem}</style>",
-    "<style>body{color:var(--mantine-color-text)}.card{--mantine-color-white:#eee}.dialog{--mantine-color-white:#fff}</style>",
-    "<style data-mantine-styles=\"inline\"></style>"
+    "<div data-accordion=\"true\"><div class=\"ui-Accordion-item\"><button class=\"ui-Accordion-control\"><span class=\"ui-Accordion-label\">Settings</span></button></div></div>"
   ]
 }

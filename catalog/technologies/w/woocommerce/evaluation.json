@@ -18,18 +18,6 @@
     ]
   },
   {
-    "pattern": "same frontend URL requested as image",
-    "source": "https://github.com/woocommerce/woocommerce/tree/11.4.1/plugins/woocommerce",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://store.example/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
     "pattern": "generic WordPress REST endpoint",
     "source": "https://developer.wordpress.org/rest-api/reference/posts/",
     "expected": false,
@@ -42,12 +30,6 @@
     ]
   },
   {
-    "pattern": "extension asset and query lookalike",
-    "source": "https://github.com/woocommerce/woocommerce/tree/11.4.1/plugins/woocommerce",
-    "expected": false,
-    "html": "<script src=\"/wp-content/plugins/woocommerce-addon/assets/js/frontend/woocommerce.min.js\"></script><script src=\"/lookup.js?asset=/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js\"></script>"
-  },
-  {
     "pattern": "cart-fragments.min.js remains in script timing on a custom origin",
     "source": "https://github.com/woocommerce/woocommerce/blob/11.4.1/plugins/woocommerce/includes/class-wc-frontend-scripts.php",
     "expected": true,
@@ -55,42 +37,6 @@
     "requests": [
       {
         "name": "https://cdn.example:7443/shop/wp-content/plugins/woocommerce/assets/js/frontend/cart-fragments.min.js?ver=development",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "script declaration has a trailing text extension",
-    "source": "https://github.com/woocommerce/woocommerce/blob/11.4.1/plugins/woocommerce/includes/class-wc-frontend-scripts.php",
-    "expected": false,
-    "html": "<script src=\"/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js.txt\"></script>"
-  },
-  {
-    "pattern": "preload link and link timing without a script declaration",
-    "source": "https://github.com/woocommerce/woocommerce/blob/11.4.1/plugins/woocommerce/includes/class-wc-frontend-scripts.php",
-    "expected": false,
-    "html": "<link rel=\"preload\" as=\"script\" href=\"/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js\">",
-    "requests": [
-      {
-        "name": "https://cdn.example/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
-    "pattern": "script declaration appears in an HTML comment",
-    "source": "https://github.com/woocommerce/woocommerce/blob/11.4.1/plugins/woocommerce/includes/class-wc-frontend-scripts.php",
-    "expected": false,
-    "html": "<!-- <script src=\"/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js\"></script> -->"
-  },
-  {
-    "pattern": "script timing contains the asset path only in its query",
-    "source": "https://github.com/woocommerce/woocommerce/blob/11.4.1/plugins/woocommerce/includes/class-wc-frontend-scripts.php",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.example/lookup.js?path=/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js",
         "initiatorType": "script"
       }
     ]

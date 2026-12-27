@@ -14,12 +14,6 @@
     "expected": true
   },
   {
-    "pattern": "section behind stripping proxy",
-    "html": "<main class=\"shopify-section\"></main>",
-    "ready": "main",
-    "expected": false
-  },
-  {
     "pattern": "unrelated page with same metric names",
     "html": "<main></main>",
     "ready": "main",

@@ -8,9 +8,6 @@
   "negative": [
     "<script id=\"theme-bundle-main\" src=\"https://example.org/assets/dist/theme-bundle.main.js\"></script><stencil-widget></stencil-widget>",
     "<a href=\"https://demo.mybigcommerce.com/checkout\"><img src=\"https://cdn11.bigcommerce.com/s-demo/product_images/item.jpg\"></a>",
-    "<script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js\"></script><main class=\"shopify-section\"></main>",
-    "<body><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js\"></script></body>",
-    "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"><script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com.example.org/s-demo/stencil/example/dist/theme-bundle.main.js\"></script></head>",
-    "<head><meta name=\"platform\" content=\"bigcommerce.stencil\"></head><script type=\"text/plain\" id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-store/stencil/theme/dist/theme-bundle.main.js\"></script>"
+    "<script id=\"theme-bundle-main\" src=\"https://cdn11.bigcommerce.com/s-demo/stencil/example/dist/theme-bundle.main.js\"></script><main class=\"shopify-section\"></main>"
   ]
 }

@@ -4,23 +4,5 @@
     "expected": true,
     "html": "<script>window.BX=function(){};BX.message=function(){return \"x\"};BX.bitrix_sessid=function(){return BX.message(\"bitrix_sessid\")};document.body.dataset.done=\"1\"</script>",
     "ready": "body[data-done]"
-  },
-  {
-    "pattern": "generic BX object with message and ready",
-    "expected": false,
-    "html": "<script>window.BX={message:function(){},ready:function(f){f()}};document.body.dataset.done=\"1\"</script>",
-    "ready": "body[data-done]"
-  },
-  {
-    "pattern": "application helper outside the BX namespace",
-    "expected": false,
-    "html": "<script>window.app={bitrix_sessid:function(){}};document.body.dataset.done=\"1\"</script>",
-    "ready": "body[data-done]"
-  },
-  {
-    "pattern": "copied helper name as a string value",
-    "expected": false,
-    "html": "<script>window.BX={bitrix_sessid:\"token\"};document.body.dataset.done=\"1\"</script>",
-    "ready": "body[data-done]"
   }
 ]

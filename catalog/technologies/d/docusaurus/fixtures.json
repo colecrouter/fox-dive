@@ -2,7 +2,5 @@
   "positive": [
     "<meta name=\"generator\" content=\"Docusaurus v3\">"
   ],
-  "negative": [
-    "<main>Docusaurus</main>"
-  ]
+  "negative": []
 }

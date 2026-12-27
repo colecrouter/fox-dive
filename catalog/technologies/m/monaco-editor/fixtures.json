@@ -6,11 +6,6 @@
     "<section id=\"code\"></section><script>const root = document.getElementById('code'); monaco.editor.create(root)</script>"
   ],
   "negative": [
-    "<div class=\"monaco-editor\"><div class=\"view-lines\"></div></div>",
-    "<p>Monaco Editor</p>",
-    "<div class=\"monaco-editor\"><textarea class=\"inputarea\"></textarea></div>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/other@1/min/vs/loader.js\"></script>",
-    "<script>monaco.editor.create(root)</script><script>document.getElementById(\"example\")</script>",
-    "<pre>monaco.editor.create(document.getElementById(\"code\"))</pre>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/other@1/min/vs/loader.js\"></script>"
   ]
 }

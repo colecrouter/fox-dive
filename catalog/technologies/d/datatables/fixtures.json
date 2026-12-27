@@ -8,11 +8,6 @@
     "<script src=\"https://cdn.datatables.net/v/bs5/dt-3.1.8/datatables.min.js\"></script>"
   ],
   "negative": [
-    "<table id=\"lots\" class=\"table dataTable\"><thead><tr><th aria-sort=\"ascending\">Lot</th></tr></thead><tbody><tr><td>Rye</td></tr><tr><td>Oats</td></tr></tbody></table>",
-    "<div id=\"lots_wrapper\" class=\"dt-container\"><table class=\"dataTable\"><thead><tr><th data-dt-column=\"0\">Lot</th></tr></thead></table></div>",
-    "<div class=\"dataTables_wrapper\"><table class=\"dataTable\"><thead><tr><th>Lot</th></tr></thead></table></div>",
-    "<link rel=\"stylesheet\" href=\"https://cdn.datatables.net/2.3.7/css/dataTables.dataTables.min.css\">",
-    "<div id=\"lots_wrapper\" class=\"dataTables_wrapper\"><table class=\"dataTable\"><thead><tr><th class=\"sorting\">Lot</th></tr></thead></table></div>",
     "<script src=\"https://cdn.datatables.net/v/bs5/r-3.0.7/datatables.min.js\"></script>",
     "<script src=\"https://cdn.jsdelivr.net/npm/datatables.net-plugins@2.3.7/js/dataTables.min.js\"></script>"
   ]

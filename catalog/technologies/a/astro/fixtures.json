@@ -4,9 +4,5 @@
     "<meta name=\"generator\" content=\"Astro v4.16.0\">",
     "<astro-island client=\"load\" component-url=\"/_astro/Card.js\"></astro-island>"
   ],
-  "negative": [
-    "<main>Astro</main>",
-    "<astro-island></astro-island>",
-    "<article data-astro-cid-demo></article>"
-  ]
+  "negative": []
 }

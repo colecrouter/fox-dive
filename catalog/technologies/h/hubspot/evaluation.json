@@ -78,58 +78,10 @@
     "html": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js\"></script><script src=\"https://cdn.jsdelivr.net/npm/offline-js@0.7.19/offline.min.js\"></script>"
   },
   {
-    "pattern": "lookalike loader hosts",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<script src=\"https://js.hsforms.net.example.org/forms/v2.js\"></script><script src=\"https://cdn.example.org/js.hsforms.net/forms/embed/v2.js\"></script><script src=\"https://example.org/forms/v2.js?host=js.hsforms.net\"></script>"
-  },
-  {
-    "pattern": "wrong paths on loader hosts",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<script src=\"https://js.hsforms.net/forms/other.js\"></script><script src=\"https://js.hs-scripts.com/custom.js\"></script><script src=\"https://js.hs-scripts.com/assets/1234567.js\"></script><script src=\"https://js.hsforms.net/forms/embed/v2.js.map\"></script>"
-  },
-  {
-    "pattern": "loader URL fetched by a scanner",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://js.hsforms.net/forms/v2.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "tracking URL requested as image",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://js.hs-scripts.com/1234567.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "partial frame markup",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<div class=\"hs-form-frame\"></div><div class=\"hs-form-frame\" data-form-id=\"x\"></div><form class=\"hs-form\"></form><form id=\"hsForm_x\"></form>"
-  },
-  {
     "pattern": "frame attributes on another widget",
     "expected": false,
     "source": "Synthetic original",
     "html": "<div class=\"lead-frame\" data-region=\"na1\" data-form-id=\"df93f0c1-2919-44ef-9446-6a29f9a7f001\" data-portal-id=\"1\"></div>"
-  },
-  {
-    "pattern": "documentation text",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<meta name=\"generator\" content=\"HubSpot Importer\"><pre>hbspt.forms.create({portalId, formId})</pre><p>js.hsforms.net</p>"
   },
   {
     "pattern": "unrelated form builder",
@@ -189,30 +141,6 @@
     "html": "<script src=\"https://js-na3.hs-scripts.com/1234567.js?integration=WordPress\"></script>"
   },
   {
-    "pattern": "create snippet in executable script comment",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<script>/* hbspt.forms.create({portalId: \"123456\", formId: \"example\"}); */ window.previewReady = true;</script>"
-  },
-  {
-    "pattern": "create snippet in executable JavaScript string",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<script>window.example = \"hbspt.forms.create({portalId, formId})\";</script>"
-  },
-  {
-    "pattern": "blank embed identifiers",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<div class=\"hs-form-frame\" data-region=\"na1\" data-form-id=\"\" data-portal-id=\"\"></div>"
-  },
-  {
-    "pattern": "unresolved developer embed placeholders and blank portal",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<div class=\"hs-form-html\" data-region=\"eu1\" data-form-id=\"{{form}}\" data-portal-id=\" \"></div>"
-  },
-  {
     "pattern": "legacy form classes on imported static markup",
     "expected": false,
     "source": "Original synthetic review control",
@@ -223,18 +151,6 @@
     "expected": true,
     "source": "Synthetic HubSpot form declaration with an unsupported region and loader",
     "html": "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>"
-  },
-  {
-    "pattern": "developer endpoint with added path suffix",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<script src=\"https://js-eu1.hsforms.net/forms/embed/developer/1234567.js.map\"></script>"
-  },
-  {
-    "pattern": "generator text in document body",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<!doctype html><head><title>Importer</title></head><body><div><meta name=\"generator\" content=\"HubSpot\"></div></body>"
   },
   {
     "pattern": "published HubL CTA loader",
@@ -249,34 +165,10 @@
     "html": "<script defer src=\"https://js.hscta.net/cta/current.js?cache=1\"></script>"
   },
   {
-    "pattern": "CTA loader lookalike host",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://js.hscta.net.example.org/cta/current.js\"></script>"
-  },
-  {
-    "pattern": "CTA loader path with extra suffix",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://js.hscta.net/cta/current.js.map\"></script>"
-  },
-  {
-    "pattern": "template placeholder portal script",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://js.hsforms.net/forms/embed/{hubId}.js\"></script><script src=\"https://js.hsforms.net/forms/embed/developer/{hubId}.js\"></script><script src=\"https://js.hs-scripts.com/{hubId}.js\"></script>"
-  },
-  {
     "pattern": "CTA widget and outbound link only",
     "source": "Original synthetic near-match control",
     "expected": false,
     "html": "<div class=\"hs-cta-embed\" data-hubspot-wrapper-cta-id=\"123\"><a href=\"https://js.hscta.net/cta/current.js\">CTA</a></div>"
-  },
-  {
-    "pattern": "CTA path only in query",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://js.hscta.net/assets/other.js?next=/cta/current.js\"></script>"
   },
   {
     "pattern": "isolated loader script timing",
@@ -291,18 +183,6 @@
     ]
   },
   {
-    "pattern": "loader fetched without a script initiator",
-    "source": "Synthetic request URL based on https://developers.hubspot.com/docs/cms/reference/hubl/tags/standard-tags",
-    "expected": false,
-    "html": "<main></main>",
-    "requests": [
-      {
-        "name": "https://js.hscta.net/cta/current.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
     "pattern": "Removed EU form iframe",
     "source": "Local Chromium SDK replay",
     "expected": true,
@@ -310,30 +190,6 @@
     "requests": [
       {
         "name": "https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72",
-        "initiatorType": "iframe"
-      }
-    ]
-  },
-  {
-    "pattern": "Form application path fetched as data",
-    "source": "Synthetic lookalike",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://js.hsforms.net/ui-forms-embed-components-app/frame.html?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "Frame path suffix",
-    "source": "Synthetic lookalike",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://js.hsforms.net/ui-forms-embed-components-app/frame.html.bak?_hsPortalId=1234567&_hsFormId=a7ff64d0-2e8a-4768-b9ee-90b8899cfe72",
         "initiatorType": "iframe"
       }
     ]

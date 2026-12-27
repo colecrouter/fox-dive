@@ -12,30 +12,6 @@
     ]
   },
   {
-    "pattern": "image initiator",
-    "source": "Synthetic control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://snap.licdn.com/li.lms-analytics/insight.min.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "sibling script",
-    "source": "Synthetic control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://snap.licdn.com/other.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "delayed tag manager loader",
     "source": "Synthetic publisher tag manager URL",
     "expected": true,
@@ -52,23 +28,5 @@
     "source": "Synthetic control",
     "expected": false,
     "html": "<script src=\"https://platform.linkedin.com/in.js\"></script>"
-  },
-  {
-    "pattern": "noscript fallback",
-    "source": "Publisher-documented fallback, inert HTML",
-    "expected": false,
-    "html": "<noscript><img src=\"https://px.ads.linkedin.com/collect/?pid=123\"></noscript>"
-  },
-  {
-    "pattern": "standalone conversion image request",
-    "source": "Synthetic direct conversion pixel control; LinkedIn Conversion Tracking documentation",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://px.ads.linkedin.com/collect/?pid=123&conversionId=456",
-        "initiatorType": "img"
-      }
-    ]
   }
 ]

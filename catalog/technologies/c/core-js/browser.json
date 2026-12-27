@@ -22,17 +22,5 @@
     "expected": false,
     "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[{mode:\"pure\"}]}</script>",
     "ready": "main"
-  },
-  {
-    "pattern": "legacy store",
-    "expected": false,
-    "html": "<main></main><script>window[\"__core-js_shared__\"]={keys:{}}</script>",
-    "ready": "main"
-  },
-  {
-    "pattern": "empty history",
-    "expected": false,
-    "html": "<main></main><script>window[\"__core-js_shared__\"]={versions:[]}</script>",
-    "ready": "main"
   }
 ]

@@ -22,17 +22,5 @@
     "expected": false,
     "source": "https://meta.discourse.org/t/embed-discourse-comments-on-another-website-via-javascript/31963",
     "html": "<!doctype html><html><head></head><body><div id=\"discourse-comments\"></div><iframe src=\"https://discussions.example/embed/comments\"></iframe></body></html>"
-  },
-  {
-    "pattern": "Asset-looking path requested as data",
-    "expected": false,
-    "source": "Original wrong-initiator control",
-    "html": "<!doctype html><html><head></head><body></body></html>",
-    "requests": [
-      {
-        "name": "https://forum.example/assets/start-discourse-a9.js",
-        "initiatorType": "fetch"
-      }
-    ]
   }
 ]

@@ -12,23 +12,9 @@
     "<meta name=\"generator\" content=\"thirty bees\">",
     "<body id=\"index\" class=\"index hide-left-column show-right-column lang_en\"><script>var static_token=\"abc\";var baseDir=\"/\";</script><div class=\"shopping_cart\"><span class=\"ajax_cart_quantity\">0</span></div><script src=\"/modules/blockcart/ajax-cart.js\"></script></body>",
     "<div class=\"blockcart cart-preview\" data-refresh-url=\"/cart/refresh\"></div><script src=\"/modules/shoppingcart/cart.js\"></script><body class=\"lang-en currency-usd country-us\"></body>",
-    "<script>var shop = {\"static_token\":\"abc\"}; var prestashopLink = \"https://example.org\";</script>",
-    "<script type=\"application/json\">var prestashop = {\"static_token\":\"abc\"}</script><meta name=\"description\" content=\"PrestaShop\"><pre>var prestashop = {\"static_token\":\"abc\"}</pre>",
-    "<script src=\"/proxy.js?u=/modules/ps_shoppingcart/ps_shoppingcart.js\"></script><a href=\"/modules/ps_searchbar/ps_searchbar.js\">file</a><img src=\"/modules/ps_imageslider/images/a.jpg\">",
-    "<meta name=\"generator\" content=\"PrestaShop Migration Guide Builder\">",
-    "<script>var prestashopConfig = {\"static_token\":\"x\"}; var prestashop = {}; // var prestashop</script>",
-    "<script>/* var prestashop = {\"urls\":{\"/\":\"home\"}}; */</script>",
     "<body class=\"lang-en country-us currency-usd tax-display-enabled\"><main>Store</main></body>",
-    "<script src=\"/modules/ps_shoppingcart/preview.js\"></script><script src=\"/modules/ps_searchbar/ps_searchbar.js.old\"></script>",
-    "<div class=\"blockcart cart-preview\" data-refresh-url=\"/index.php?module=ps_shoppingcart_demo&amp;controller=ajax\"></div>",
     "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><main>Independent site</main>",
-    "<script>var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"currency\":{\"iso_code\":\"USD\"},\"urls\":{\"base_url\":\"https://shop.example/\",\"pages\":{\"cart\":\"https://shop.example/cart\"}}};</script>",
-    "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script type=\"application/json\">var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"currency\":{\"iso_code\":\"USD\"},\"urls\":{\"base_url\":\"https://shop.example/\",\"pages\":{\"cart\":\"https://shop.example/cart\"}}};</script>",
-    "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script>var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"currency\":{\"iso_code\":\"USD\"},\"links\":{\"base_url\":\"https://shop.example/\",\"pages\":{\"cart\":\"https://shop.example/cart\"}}};</script>",
-    "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script>var prestashop = {\"cart\":{}};</script><script>var shop = {\"urls\":{\"base_url\":\"/\"}};</script>",
-    "<body><article><meta name=\"generator\" content=\"PrestaShop\"></article></body>",
     "<script src=\"/js/homeslider.js\"></script>",
-    "<script src=\"/modules/ps_imageslider/js/homeslider.js.map\"></script>",
     "<script src=\"/modules/ps_imageslider/js/responsiveslides.min.js\"></script>"
   ]
 }

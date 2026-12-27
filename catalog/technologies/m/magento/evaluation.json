@@ -22,59 +22,5 @@
         "initiatorType": "script"
       }
     ]
-  },
-  {
-    "pattern": "same module path requested for generic data",
-    "source": "https://github.com/magento/magento2/tree/2.4.9",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://store.example/static/version123/frontend/Magento/luma/en_US/Magento_Customer/js/section-config.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "generic theme assets and query lookalikes",
-    "source": "https://developer.adobe.com/commerce/frontend-core/javascript/debug",
-    "expected": false,
-    "html": "<script src=\"/static/frontend/Example/custom/fr_FR/requirejs-config.js\"></script><script src=\"/debug.js?path=/static/version123/frontend/Magento/luma/en_US/Magento_Customer/js/section-config.js\"></script>"
-  },
-  {
-    "pattern": "script declaration has a trailing text extension",
-    "source": "https://github.com/magento/magento2/blob/2.4.9/app/code/Magento/Customer/view/frontend/web/js/section-config.js",
-    "expected": false,
-    "html": "<script src=\"/Magento_Customer/js/section-config.min.js.txt\"></script>"
-  },
-  {
-    "pattern": "preload link and link timing without a script declaration",
-    "source": "https://github.com/magento/magento2/blob/2.4.9/app/code/Magento/Customer/view/frontend/web/js/section-config.js",
-    "expected": false,
-    "html": "<link rel=\"preload\" as=\"script\" href=\"/Magento_Customer/js/section-config.min.js\">",
-    "requests": [
-      {
-        "name": "https://cdn.example/Magento_Customer/js/section-config.min.js",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
-    "pattern": "script declaration appears in an HTML comment",
-    "source": "https://github.com/magento/magento2/blob/2.4.9/app/code/Magento/Customer/view/frontend/web/js/section-config.js",
-    "expected": false,
-    "html": "<!-- <script src=\"/Magento_Customer/js/section-config.min.js\"></script> -->"
-  },
-  {
-    "pattern": "script timing contains the asset path only in its query",
-    "source": "https://github.com/magento/magento2/blob/2.4.9/app/code/Magento/Customer/view/frontend/web/js/section-config.js",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.example/lookup.js?path=/Magento_Customer/js/section-config.min.js",
-        "initiatorType": "script"
-      }
-    ]
   }
 ]

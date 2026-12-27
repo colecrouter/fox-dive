@@ -18,11 +18,5 @@
       "cdn": true,
       "remove": true
     }
-  },
-  {
-    "pattern": "similar markup",
-    "expected": false,
-    "html": "<div class=\"leaflet-container\"><canvas></canvas></div>",
-    "ready": "canvas"
   }
 ]

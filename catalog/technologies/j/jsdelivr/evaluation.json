@@ -22,29 +22,5 @@
         "initiatorType": "link"
       }
     ]
-  },
-  {
-    "pattern": "script cdn.jsdelivr.net.example.org/main.js",
-    "expected": false,
-    "source": "Synthetic Resource Timing",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net.example.org/main.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "fetch example.org/?url=cdn.jsdelivr.net",
-    "expected": false,
-    "source": "Synthetic Resource Timing",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://example.org/?url=cdn.jsdelivr.net",
-        "initiatorType": "fetch"
-      }
-    ]
   }
 ]

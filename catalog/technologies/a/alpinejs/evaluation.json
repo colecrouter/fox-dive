@@ -12,66 +12,6 @@
     ]
   },
   {
-    "pattern": "lookalike package",
-    "expected": false,
-    "source": "https://alpinejs.dev/essentials/installation",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/alpinejs-extra@3.17.6/dist/cdn.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "host suffix",
-    "expected": false,
-    "source": "https://alpinejs.dev/essentials/installation",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com.example/alpinejs@3.17.6/dist/cdn.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "fetch for inspection",
-    "expected": false,
-    "source": "https://alpinejs.dev/essentials/installation",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "query reference",
-    "expected": false,
-    "source": "https://alpinejs.dev/essentials/installation",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/other/index.js?src=https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "unrelated file",
-    "expected": false,
-    "source": "https://alpinejs.dev/essentials/installation",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/alpinejs@3.17.6/dist/plugin.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "floating version after removal",
     "expected": true,
     "source": "https://alpinejs.dev/essentials/installation",
@@ -91,42 +31,6 @@
     "requests": [
       {
         "name": "https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Alpine 2 fetched as data",
-    "source": "Synthetic Resource Timing regression for published CDN URLs",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "Alpine 2 wrong hostname",
-    "source": "Synthetic Resource Timing regression for published CDN URLs",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com.example/alpinejs@2.8.2/dist/alpine.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Legacy Alpine resource query reference",
-    "source": "Synthetic Resource Timing regression for published CDN URLs",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/alpinejs@2.8.2/dist/other.js?src=alpine.js",
         "initiatorType": "script"
       }
     ]

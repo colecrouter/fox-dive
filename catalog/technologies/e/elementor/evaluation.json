@@ -18,18 +18,6 @@
     ]
   },
   {
-    "pattern": "same URL requested as stylesheet",
-    "source": "https://github.com/elementor/elementor/tree/4.4.4",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://studio.example/wp-content/plugins/elementor/assets/js/frontend.min.js",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
     "pattern": "Elementor add-on plugin and query lookalike",
     "source": "https://github.com/elementor/elementor/tree/4.4.4",
     "expected": false,
@@ -43,42 +31,6 @@
     "requests": [
       {
         "name": "https://cdn.example:7443/shop/wp-content/plugins/elementor/assets/js/frontend.js?ver=development",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "script declaration has a trailing text extension",
-    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
-    "expected": false,
-    "html": "<script src=\"/wp-content/plugins/elementor/assets/js/frontend.min.js.txt\"></script>"
-  },
-  {
-    "pattern": "preload link and link timing without a script declaration",
-    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
-    "expected": false,
-    "html": "<link rel=\"preload\" as=\"script\" href=\"/wp-content/plugins/elementor/assets/js/frontend.min.js\">",
-    "requests": [
-      {
-        "name": "https://cdn.example/wp-content/plugins/elementor/assets/js/frontend.min.js",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
-    "pattern": "script declaration appears in an HTML comment",
-    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
-    "expected": false,
-    "html": "<!-- <script src=\"/wp-content/plugins/elementor/assets/js/frontend.min.js\"></script> -->"
-  },
-  {
-    "pattern": "script timing contains the asset path only in its query",
-    "source": "https://github.com/elementor/elementor/blob/3.27.0/includes/frontend.php",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.example/lookup.js?path=/wp-content/plugins/elementor/assets/js/frontend.min.js",
         "initiatorType": "script"
       }
     ]

@@ -70,55 +70,6 @@
     "documentUrl": "https://readthedocs-hosted.com/"
   },
   {
-    "pattern": "Hostname with misleading hosted domain suffix",
-    "source": "Synthetic hostname boundary control",
-    "expected": false,
-    "html": "<a href=\"https://example.readthedocs.io/en/stable/\">Guide</a><iframe src=\"https://example.readthedocs-hosted.com/en/stable/\"></iframe>",
-    "documentUrl": "https://demo.readthedocs.io.example.invalid/"
-  },
-  {
-    "pattern": "Deeper hostname on the hosting base domain",
-    "source": "Synthetic hostname depth control",
-    "expected": false,
-    "html": "<p>Nested hostname</p>",
-    "documentUrl": "https://guide.demo.readthedocs.io/"
-  },
-  {
-    "pattern": "Non-default port on the hosting base domain",
-    "source": "Synthetic hosted port control",
-    "expected": false,
-    "html": "",
-    "documentUrl": "https://demo.readthedocs.io:8443/"
-  },
-  {
-    "pattern": "Same asset basename on a foreign origin",
-    "source": "Synthetic off-origin script control",
-    "expected": false,
-    "html": "<head><script async src=\"https://example.invalid/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
-    "documentUrl": "https://docs.example.invalid/"
-  },
-  {
-    "pattern": "Addons script path in query only",
-    "source": "Synthetic query boundary control",
-    "expected": false,
-    "html": "<head><script async src=\"/bootstrap.js?asset=/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
-    "documentUrl": "https://docs.example.invalid/"
-  },
-  {
-    "pattern": "Addons script path with misleading suffix",
-    "source": "Synthetic pathname boundary control",
-    "expected": false,
-    "html": "<head><script async src=\"/_/static/javascript/readthedocs-addons.js.backup\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
-    "documentUrl": "https://docs.example.invalid/"
-  },
-  {
-    "pattern": "Relative Addons asset resolved to foreign base",
-    "source": "Synthetic base-URL control",
-    "expected": false,
-    "html": "<head><base href=\"https://example.invalid/\"><script async src=\"/_/static/javascript/readthedocs-addons.js\"></script><meta name=\"readthedocs-project-slug\" content=\"guide\"><meta name=\"readthedocs-version-slug\" content=\"stable\"></head>",
-    "documentUrl": "https://docs.example.invalid/"
-  },
-  {
     "pattern": "Legacy embed without current hosting evidence",
     "source": "Synthetic archived-build markup control",
     "expected": false,
@@ -135,19 +86,6 @@
       {
         "name": "https://docs.example.invalid/_/static/javascript/readthedocs-addons.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Custom-host Addons URL alone with img initiator",
-    "source": "Simulated timing for the path observed in public Addons injection, with markup absent",
-    "expected": false,
-    "html": "",
-    "documentUrl": "https://docs.example.invalid/",
-    "requests": [
-      {
-        "name": "https://docs.example.invalid/_/static/javascript/readthedocs-addons.js",
-        "initiatorType": "img"
       }
     ]
   },

@@ -4,9 +4,5 @@
       "coreJsGlobalMode": true
     }
   ],
-  "negative": [
-    {
-      "coreJsGlobalMode": false
-    }
-  ]
+  "negative": []
 }

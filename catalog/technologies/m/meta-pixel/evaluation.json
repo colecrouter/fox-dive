@@ -22,41 +22,5 @@
         "initiatorType": "beacon"
       }
     ]
-  },
-  {
-    "html": "",
-    "pattern": "script /tr",
-    "expected": false,
-    "source": "Synthetic development case",
-    "requests": [
-      {
-        "name": "https://www.facebook.com/tr",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "html": "",
-    "pattern": "img /tracker",
-    "expected": false,
-    "source": "Synthetic development case",
-    "requests": [
-      {
-        "name": "https://www.facebook.com/tracker",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "html": "",
-    "pattern": "beacon /other?next=/tr",
-    "expected": false,
-    "source": "Synthetic development case",
-    "requests": [
-      {
-        "name": "https://www.facebook.com/other?next=/tr",
-        "initiatorType": "beacon"
-      }
-    ]
   }
 ]

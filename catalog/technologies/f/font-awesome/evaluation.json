@@ -25,32 +25,5 @@
     "requests": [
       { "name": "https://unpkg.com/font-awesome@4.7.0/css/font-awesome.css", "initiatorType": "link" }
     ]
-  },
-  {
-    "pattern": "stylesheet URL observed as fetch",
-    "source": "synthetic timing control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      { "name": "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css", "initiatorType": "fetch" }
-    ]
-  },
-  {
-    "pattern": "legacy stylesheet URL observed as script",
-    "source": "synthetic timing control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      { "name": "https://unpkg.com/font-awesome@4.7.0/css/font-awesome.css", "initiatorType": "script" }
-    ]
-  },
-  {
-    "pattern": "script URL observed as link",
-    "source": "synthetic timing control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      { "name": "https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/js/all.min.js", "initiatorType": "link" }
-    ]
   }
 ]

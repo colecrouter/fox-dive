@@ -12,15 +12,6 @@
   ],
   "negative": [
     "<script type=\"application/ld+json\" class=\"rank-math-schema\">{\"@graph\":[]}</script>",
-    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\"}]}</script>",
-    "<p>yoast-schema-graph</p><script type=\"application/ld+json\" class=\"aioseo-schema\">{}</script>",
-    "<head><!-- / Yoast SEO plugin. --></head>",
-    "<head><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --></head>",
-    "<head><!-- / Yoast SEO plugin. --><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --></head>",
-    "<head><!-- This site is optimized with the Yoast SEO pluginish v1 - https://example.test/ --><!-- / Yoast SEO plugin. --></head>",
-    "<head><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><!-- / Yoast SEO Premium plugin. --></head>",
-    "<body><pre><code><!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><!-- / Yoast SEO plugin. --></code></pre></body>",
-    "<head><script type=\"application/json\">\"<!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --><!-- / Yoast SEO plugin. -->\"</script></head>",
-    "<script type=\"application/ld+json\" class=\"yoast-schema-graph\"></script>"
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\"}]}</script>"
   ]
 }

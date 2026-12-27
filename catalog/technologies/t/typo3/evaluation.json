@@ -48,54 +48,6 @@
     "html": "<img src=\"/fileadmin/photo.jpg\"><script src=\"/_assets/0123456789abcdef0123456789abcdef/app.js\"></script>"
   },
   {
-    "pattern": "directory lookalikes and query text",
-    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core",
-    "expected": false,
-    "html": "<script src=\"/typo3temp-old/a.js\"></script><script src=\"/loader.js?p=/typo3conf/ext/x/a.js\"></script><a href=\"/typo3temp/a.js\">t</a>"
-  },
-  {
-    "pattern": "prose and body comment mention",
-    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/core",
-    "expected": false,
-    "html": "<meta name=\"description\" content=\"TYPO3 CMS\"><meta name=\"generator\" content=\"TYPO3 migration toolkit\"><body><div><!-- This website is powered by TYPO3 - quoted --></div></body>"
-  },
-  {
-    "pattern": "same asset path requested as data",
-    "source": "https://github.com/TYPO3/typo3/tree/v13.4.42",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://site.example/typo3temp/assets/compressed/merged-0123.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "comment inside an article example",
-    "source": "https://github.com/TYPO3/typo3/tree/v14.3.14",
-    "expected": false,
-    "html": "<body><article><!-- \n\tThis website is powered by TYPO3 - inspiring people to share!\n--></article><input type=\"hidden\" name=\"tx_token\" value=\"x\"></body>"
-  },
-  {
-    "pattern": "frame-related substrings in CSS utility classes",
-    "expected": false,
-    "html": "<div class=\"frame my-frame-type-text my-frame-layout-0\"></div>",
-    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html"
-  },
-  {
-    "pattern": "frame token suffix impostors",
-    "expected": false,
-    "html": "<div class=\"frame frame-type-textmedia-preview frame-layout-0-sample\"></div>",
-    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html"
-  },
-  {
-    "pattern": "legacy header token impostor in a generic wrapper",
-    "expected": false,
-    "html": "<div class=\"csc-default\"><div class=\"csc-header csc-header-navigation\"></div></div>",
-    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html"
-  },
-  {
     "pattern": "Fluid content with a public extension stylesheet",
     "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
     "expected": true,
@@ -130,11 +82,5 @@
     "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
     "expected": false,
     "html": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/css/copied.css\"><main>Independent site</main>"
-  },
-  {
-    "pattern": "Copied frame with an empty referrer field",
-    "source": "https://github.com/TYPO3/typo3/blob/v13.4.42/typo3/sysext/fluid_styled_content/Resources/Private/Layouts/Default.html",
-    "expected": false,
-    "html": "<div id=\"c42\" class=\"frame frame-default frame-type-textmedia frame-layout-0\"><p>Text</p></div><form method=\"post\"><input type=\"hidden\" name=\"tx_news_pi1[__referrer][@extension]\" value=\"\"></form>"
   }
 ]

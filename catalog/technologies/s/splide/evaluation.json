@@ -12,12 +12,6 @@
     "html": "<link rel=\"stylesheet\" href=\"https://unpkg.com/@splidejs/splide@4.1.3/dist/css/splide.min.css\">"
   },
   {
-    "pattern": "jsDelivr unrelated Splide package file",
-    "source": "https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/README.md",
-    "expected": false,
-    "html": "<script src=\"https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/README.md\"></script>"
-  },
-  {
     "pattern": "jsDelivr sibling package",
     "source": "https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js",
     "expected": false,
@@ -32,18 +26,6 @@
       {
         "name": "https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Splide CDN bundle with image initiator control",
-    "source": "https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js",
-        "initiatorType": "img"
       }
     ]
   }

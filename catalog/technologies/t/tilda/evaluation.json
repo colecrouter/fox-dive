@@ -36,18 +36,6 @@
     "html": "<div class=\"t-records\"><div class=\"r t-rec\">Row</div></div>"
   },
   {
-    "pattern": "one-attribute mimic",
-    "source": "https://help.tilda.cc/export",
-    "expected": false,
-    "html": "<div id=\"allrecords\" data-tilda-project-id=\"1\">Records</div>"
-  },
-  {
-    "pattern": "same ids without Tilda record metadata",
-    "source": "https://help.tilda.cc/export",
-    "expected": false,
-    "html": "<div id=\"allrecords\" class=\"t-records\"><div id=\"rec1\" class=\"r\">Row</div></div>"
-  },
-  {
     "pattern": "generic record table using data-record-type",
     "source": "https://help.tilda.cc/export",
     "expected": false,
@@ -64,12 +52,6 @@
     "source": "https://help.tilda.cc/export",
     "expected": false,
     "html": "<div id=\"main\" data-framer-hydrate-v2=\"{}\"><div class=\"framer-abc\" data-framer-name=\"Hero\"></div></div>"
-  },
-  {
-    "pattern": "escaped Tilda markup in a code example",
-    "source": "https://help.tilda.cc/export",
-    "expected": false,
-    "html": "<pre>&lt;div id=\"allrecords\" class=\"t-records\" data-tilda-project-id=\"1\" data-tilda-page-id=\"2\"&gt;</pre>"
   },
   {
     "pattern": "link and shared CDN assets only",

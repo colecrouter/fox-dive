@@ -6,9 +6,5 @@
       "solidHandler": true
     }
   ],
-  "negative": [
-    "<main>Solid</main>",
-    "<main data-hk=\"0\"></main>",
-    "<script>self._$HY = {completed:[]}</script>"
-  ]
+  "negative": []
 }

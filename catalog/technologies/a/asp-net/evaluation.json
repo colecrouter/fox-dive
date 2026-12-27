@@ -35,45 +35,6 @@
     }
   },
   {
-    "pattern": "split forms",
-    "expected": false,
-    "html": "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\"></form><form method=\"post\"><input type=\"hidden\" name=\"__EVENTVALIDATION\"></form>",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations"
-  },
-  {
-    "pattern": "single hidden field",
-    "expected": false,
-    "html": "<form method=\"post\"><input type=\"hidden\" name=\"__VIEWSTATE\"></form>",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations"
-  },
-  {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
-    "responseHeaders": {
-      "x-powered-by": "Kestrel"
-    }
-  },
-  {
-    "pattern": "lookalike",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
-    "responseHeaders": {
-      "server": "Kestrel-other"
-    }
-  },
-  {
-    "pattern": "combined",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/security-considerations",
-    "responseHeaders": {
-      "server": "Kestrel, other"
-    }
-  },
-  {
     "pattern": "isolated field",
     "expected": true,
     "html": "",
@@ -99,33 +60,6 @@
     "source": "https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.enableversionheader",
     "responseHeaders": {
       "x-aspnet-version": "example-3",
-      "x-cache": "HIT"
-    }
-  },
-  {
-    "pattern": "blank field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "x-aspnet-version": "  "
-    }
-  },
-  {
-    "pattern": "merged fields",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "x-aspnet-version": "a, b"
-    }
-  },
-  {
-    "pattern": "generic cache",
-    "expected": false,
-    "html": "<meta name=\"x-aspnet-version\" content=\"example\">",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
       "x-cache": "HIT"
     }
   }

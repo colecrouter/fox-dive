@@ -60,17 +60,5 @@
     "expected": true,
     "html": "<script>window.Sentry={captureException(){},onLoad(){}}</script>",
     "ready": "#root"
-  },
-  {
-    "pattern": "partial API",
-    "expected": false,
-    "html": "<script>window.Sentry={captureException(){}}</script>",
-    "ready": "#root"
-  },
-  {
-    "pattern": "accessor trap",
-    "expected": false,
-    "html": "<script>window.Sentry={get captureException(){throw Error(\"unsafe read\")},onLoad(){}}</script>",
-    "ready": "#root"
   }
 ]

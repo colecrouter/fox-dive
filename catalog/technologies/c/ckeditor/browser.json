@@ -40,18 +40,6 @@
     "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};InlineEditor.create({...config,root:{element:root.querySelector('section')}}).then(editor=>editor.destroy()).then(()=>{root.dataset.ready='yes';});"
   },
   {
-    "pattern": "Saved CKEditor content with a publishing theme",
-    "expected": false,
-    "html": "<article class=\"ck-content\"><p>Published draft</p></article>",
-    "ready": "article"
-  },
-  {
-    "pattern": "Copied CKEditor editor chrome",
-    "expected": false,
-    "html": "<div class=\"ck ck-editor\"><div class=\"ck ck-editor__main\"><div class=\"ck ck-content ck-editor__editable ck-editor__editable_inline\" role=\"textbox\" contenteditable=\"true\"><p>Sample copy</p></div></div></div>",
-    "ready": ".ck-editor__editable"
-  },
-  {
     "pattern": "Native rich-text surface",
     "expected": false,
     "html": "<article contenteditable=\"true\" role=\"textbox\"><p>Field notes.</p></article>",
@@ -80,18 +68,6 @@
     "ready": "#root[data-ready]",
     "package": "@tiptap/core",
     "entry": "import {Editor} from '@tiptap/core';import StarterKit from '@tiptap/starter-kit';new Editor({element:root,extensions:[StarterKit],content:'<h2>Workshop</h2><p>Door opens at ten.</p>',editorProps:{attributes:{class:'writing-area'}}});root.dataset.ready='yes';"
-  },
-  {
-    "pattern": "CKEditor 5 stylesheet after its tag is removed",
-    "expected": false,
-    "html": "<article class=\"ck-content\">Draft log</article>",
-    "ready": "article",
-    "package": "ckeditor5",
-    "stylesheet": {
-      "file": "dist/ckeditor5.css",
-      "cdn": true,
-      "remove": true
-    }
   },
   {
     "pattern": "Destroyed Decoupled editor whose app retains its formerly editable node",

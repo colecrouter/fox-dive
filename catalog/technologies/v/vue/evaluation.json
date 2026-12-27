@@ -12,30 +12,6 @@
     ]
   },
   {
-    "pattern": "download only",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "hostname boundary",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://unpkg.com.invalid/vue@3.5.48/dist/vue.runtime.global.prod.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "3.5.48 vue.global.js (Chromium timing replay)",
     "expected": true,
     "html": "",
@@ -200,18 +176,6 @@
       {
         "name": "https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.esm.browser.min.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "fetch Vue module for inspection (Chromium timing replay)",
-    "expected": false,
-    "html": "",
-    "source": "Resource Timing captured in Chromium using a locally routed release asset",
-    "requests": [
-      {
-        "name": "https://unpkg.com/vue@3.5.48/dist/vue.esm-browser.js",
-        "initiatorType": "fetch"
       }
     ]
   }

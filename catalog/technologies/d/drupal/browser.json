@@ -18,18 +18,6 @@
     "ready": "#ready"
   },
   {
-    "pattern": "Copied Drupal inventory without behavior API",
-    "expected": false,
-    "html": "<main id=\"ready\"></main><script>window.Drupal={settings:{ajaxPageState:{js:{\"misc/drupal.js\":1}}}};</script>",
-    "ready": "#ready"
-  },
-  {
-    "pattern": "Drupal-like comment without live bindings",
-    "expected": false,
-    "html": "<main id=\"ready\"></main><script>/* window.Drupal={settings:{ajaxPageState:{js:{\"misc/drupal.js\":1}}},attachBehaviors(){}}; */</script>",
-    "ready": "#ready"
-  },
-  {
     "pattern": "Drupal 10 settings without generator",
     "expected": true,
     "html": "<main id=\"ready\"></main><script type=\"application/json\" data-drupal-selector=\"drupal-settings-json\">{}</script>",

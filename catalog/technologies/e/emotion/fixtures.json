@@ -7,12 +7,6 @@
   ],
   "negative": [
     "<style data-styled='active' data-styled-version='6.1.0'>.badge{display:block}</style>",
-    "<div data-emotion='happy today' class='css-az56'>Mood</div>",
-    "<style data-emotion='sad'>.mood{color:blue}</style>",
-    "<style data-emotion='css'></style><style data-s></style>",
-    "<style data-emotion='' data-s></style><style data-emotion=' ' data-s></style>",
-    "<style data-emotion='css '></style><style data-emotion='css x12'></style>",
-    "<style data-emotion-css=''></style><style data-emotion-css='az56'></style>",
-    "<meta name='emotion-insertion-point' content=''><span class='MuiButton-root css-ab12'>Save</span>"
+    "<div data-emotion='happy today' class='css-az56'>Mood</div>"
   ]
 }

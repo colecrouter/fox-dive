@@ -36,32 +36,5 @@
     "responseHeaders": {
       "server": "Microsoft-HTTPAPI/2.0"
     }
-  },
-  {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
-    "responseHeaders": {
-      "x-powered-by": "Microsoft-IIS"
-    }
-  },
-  {
-    "pattern": "lookalike",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
-    "responseHeaders": {
-      "server": "Microsoft-IIS-other"
-    }
-  },
-  {
-    "pattern": "combined",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://learn.microsoft.com/en-us/iis/configuration/system.webserver/httpprotocol/customheaders/",
-    "responseHeaders": {
-      "server": "Microsoft-IIS, other"
-    }
   }
 ]

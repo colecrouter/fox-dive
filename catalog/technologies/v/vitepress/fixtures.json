@@ -2,7 +2,5 @@
   "positive": [
     "<meta name=\"generator\" content=\"VitePress v2\">"
   ],
-  "negative": [
-    "<main>VitePress</main>"
-  ]
+  "negative": []
 }

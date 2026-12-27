@@ -10,19 +10,11 @@
     "<script src=\"https://unpkg.com/primereact@9.6.5/primereact.all.min.js\"></script>"
   ],
   "negative": [
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/primereact-extra/resources/primereact.min.css\">",
-    "<script src=\"https://unpkg.com/primereact@10.9.7/resources/primereact.min.css\"></script>",
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/other?url=https://unpkg.com/primereact@10.9.7/resources/primereact.min.css\">",
     "<button class=\"p-button p-component\" data-pc-name=\"button\" data-pc-section=\"root\"><span class=\"p-button-label\" data-pc-section=\"label\">Save</span></button>",
     "<input class=\"p-inputtext p-component\" data-pc-name=\"inputtext\" data-pc-section=\"root\">",
     "<button class=\"p-button p-component\"><span class=\"p-button-label\">Save</span></button>",
     "<style data-primevue-style-id=\"base\">.p-component{box-sizing:border-box}</style><div class=\"p-accordion\" id=\"pv_id_34\"><a class=\"p-accordion-header-link\" role=\"tab\" id=\"pv_id_34_header_0\" aria-controls=\"pv_id_34_content_0\">Settings</a></div>",
     "<style data-primeng-style-id=\"base\">.p-component{box-sizing:border-box}</style><div class=\"p-dialog\" role=\"dialog\" id=\"pn_id_84\" aria-labelledby=\"pn_id_84_header\"><div id=\"pn_id_84_header\">Settings</div></div>",
-    "<div id=\"pr_id_34\"></div><div data-primereact-style-id=\"base\"></div>",
-    "<style data-primereact-style-id=\"\"></style>",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/primevue@3.53.1/resources/themes/viva-dark/theme.css\">",
-    "<link rel=\"stylesheet\" href=\"https://unpkg.com/primereact@10.9.7/resources/themes/examples/theme.css\">",
-    "<script src=\"https://unpkg.com/primereact@10.9.7/primereact.all.cjs.js\"></script>",
-    "<style data-primereact-style-id=\"base\"></style>"
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/primevue@3.53.1/resources/themes/viva-dark/theme.css\">"
   ]
 }

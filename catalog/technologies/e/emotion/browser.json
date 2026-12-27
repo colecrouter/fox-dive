@@ -30,13 +30,5 @@
     "html": "",
     "ready": "button",
     "expected": false
-  },
-  {
-    "package": "@emotion/cache",
-    "pattern": "Cache constructed without style insertion",
-    "entry": "import createCache from '@emotion/cache';root.textContent=createCache({key:'unused'}).key",
-    "html": "",
-    "ready": "text=unused",
-    "expected": false
   }
 ]

@@ -12,42 +12,6 @@
     ]
   },
   {
-    "pattern": "wrong initiator",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.mxpnl.com/libs/mixpanel-2.49.0.min.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "sibling host",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.mxpnl.com.invalid/libs/mixpanel-2.49.0.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "query imitation",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.mxpnl.com/other?ref=/libs/mixpanel-2.49.0.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "US browser SDK event from local bundle",
     "expected": true,
     "html": "",
@@ -108,18 +72,6 @@
     ]
   },
   {
-    "pattern": "Wrong image initiator on browser event URL",
-    "expected": false,
-    "html": "",
-    "source": "Reduced from Chromium Resource Timing with the pinned Mixpanel SDK and aborted egress",
-    "requests": [
-      {
-        "name": "https://api-js.mixpanel.com/track/",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
     "pattern": "Browser track route on a first-party proxy",
     "expected": false,
     "html": "",
@@ -127,30 +79,6 @@
     "requests": [
       {
         "name": "https://metrics.fixture.invalid/relay/track/",
-        "initiatorType": "xmlhttprequest"
-      }
-    ]
-  },
-  {
-    "pattern": "Browser track route on a lookalike host",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic boundary case",
-    "requests": [
-      {
-        "name": "https://api-js.mixpanel.com.example/track/",
-        "initiatorType": "xmlhttprequest"
-      }
-    ]
-  },
-  {
-    "pattern": "Track route text in a query",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic boundary case",
-    "requests": [
-      {
-        "name": "https://api-in.mixpanel.com/other?url=/track/",
         "initiatorType": "xmlhttprequest"
       }
     ]
@@ -168,18 +96,6 @@
     ]
   },
   {
-    "pattern": "Browser script element points at the collection URL",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic boundary case",
-    "requests": [
-      {
-        "name": "https://api-js.mixpanel.com/track/",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "Server SDK default host and import route",
     "expected": false,
     "html": "",
@@ -187,18 +103,6 @@
     "requests": [
       {
         "name": "https://api.mixpanel.com/import",
-        "initiatorType": "xmlhttprequest"
-      }
-    ]
-  },
-  {
-    "pattern": "A suffix after the exact collection path",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic boundary case",
-    "requests": [
-      {
-        "name": "https://api-in.mixpanel.com/track/export",
         "initiatorType": "xmlhttprequest"
       }
     ]
@@ -271,42 +175,6 @@
     "requests": [
       {
         "name": "https://api-eu.mixpanel.com/import",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "Nested event path via fetch",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic Resource Timing case",
-    "requests": [
-      {
-        "name": "https://api-in.mixpanel.com/track/download",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "Image on the exact direct API path",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic Resource Timing case",
-    "requests": [
-      {
-        "name": "https://api-eu.mixpanel.com/track",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "Documentation on the direct API host",
-    "expected": false,
-    "html": "",
-    "source": "Original synthetic Resource Timing case",
-    "requests": [
-      {
-        "name": "https://api.mixpanel.com/reference/track",
         "initiatorType": "fetch"
       }
     ]

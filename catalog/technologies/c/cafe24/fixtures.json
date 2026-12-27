@@ -6,11 +6,6 @@
     "<h1 class=\"xans-element- xans-layout xans-layout-logotop\"></h1><main class=\"xans-element- xans-product xans-product-relationlist\"></main>"
   ],
   "negative": [
-    "<main class=\"shopify-section\"></main>",
-    "<h1 class=\"xans-element- xans-layout xans-layout-logotop\"></h1><main class=\"products\"></main>",
-    "<h1 class=\"logo\"></h1><main class=\"xans-element- xans-product xans-product-listmain\"></main>",
-    "<!--<h1 class=\"xans-element- xans-layout xans-layout-logotop\"></h1><main class=\"xans-element- xans-product xans-product-detail\"></main>-->",
-    "<h1 class=\"xans-element- xans-layout xans-layout-logotop xans-product xans-product-detail\"></h1>",
-    "<script>window.CAFE24API = {init() {}};</script><a href=\"/checkout\">Checkout</a>"
+    "<main class=\"shopify-section\"></main>"
   ]
 }

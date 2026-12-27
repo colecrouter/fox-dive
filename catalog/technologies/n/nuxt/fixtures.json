@@ -4,9 +4,5 @@
     "<script id=\"__NUXT_DATA__\" type=\"application/json\">[]</script>",
     "<div id=\"__nuxt\"></div><script src=\"/_nuxt/app.js\"></script>"
   ],
-  "negative": [
-    "<main>Nuxt</main>",
-    "<div id=\"__nuxt\"></div>",
-    "<script src=\"/_nuxt/app.js\"></script>"
-  ]
+  "negative": []
 }

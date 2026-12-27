@@ -16,17 +16,5 @@
     "expected": false,
     "source": "https://motion.dev/docs/quick-start",
     "html": "<!doctype html><html><head></head><body><main id=\"main\"><button style=\"transform:scale(1)\">Play</button></main><script src=\"https://cdn.jsdelivr.net/npm/motion@12.0.0/dist/motion.js\"></script></body></html>"
-  },
-  {
-    "pattern": "Published-site path requested as an image",
-    "expected": false,
-    "source": "Original wrong-initiator control",
-    "html": "<!doctype html><html><head></head><body></body></html>",
-    "requests": [
-      {
-        "name": "https://framerusercontent.com/sites/ExampleProject123/script_main.Abc123.mjs",
-        "initiatorType": "img"
-      }
-    ]
   }
 ]

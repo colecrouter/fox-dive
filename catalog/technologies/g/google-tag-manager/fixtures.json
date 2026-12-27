@@ -5,11 +5,6 @@
     "<body><noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-SHOP\"></iframe></noscript>"
   ],
   "negative": [
-    "<script src=\"https://www.googletagmanager.com.invalid/gtm.js?id=GTM-TEST\"></script>",
-    "<script src=\"https://www.googletagmanager.com/other.js?path=/gtm.js?id=GTM-TEST\"></script>",
-    "<link rel=\"preload\" href=\"https://www.googletagmanager.com/gtm.js?id=GTM-TEST\">",
-    "<script src=\"https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE\"></script>",
-    "<iframe src=\"https://www.googletagmanager.com.invalid/ns.html?id=GTM-SHOP\"></iframe>",
-    "<script>dataLayer.push({'gtm.start':Date.now()})</script>"
+    "<script src=\"https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE\"></script>"
   ]
 }

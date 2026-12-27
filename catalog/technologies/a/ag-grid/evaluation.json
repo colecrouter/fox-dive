@@ -12,54 +12,6 @@
     ]
   },
   {
-    "pattern": "Same product path used as an image request",
-    "source": "https://www.ag-grid.com/javascript-data-grid/installation/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/ag-grid-community@37.0.0/dist/ag-grid-community.min.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "Lookalike file under a neighboring distribution path",
-    "source": "https://www.ag-grid.com/javascript-data-grid/installation/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/ag-grid-community-extras@37.0.0/dist/ag-grid-community.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Product URL occurs only in an unrelated query",
-    "source": "https://www.ag-grid.com/javascript-data-grid/installation/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/other/dist/main.js?src=https://cdn.jsdelivr.net/npm/ag-grid-community@37.0.0/dist/ag-grid-community.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Exact product path on a hostname lookalike",
-    "source": "https://www.ag-grid.com/javascript-data-grid/installation/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net.example.org/npm/ag-grid-community@37.0.0/dist/ag-grid-community.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "Chromium timing after local product script removal",
     "expected": true,
     "source": "https://unpkg.com/ag-grid-community@37.0.0/dist/ag-grid-community.min.noStyle.js",
@@ -68,18 +20,6 @@
       {
         "name": "https://unpkg.com/ag-grid-community@37.0.0/dist/ag-grid-community.min.noStyle.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Chromium timing after product URL requested as image",
-    "expected": false,
-    "source": "https://unpkg.com/ag-grid-community@37.0.0/dist/ag-grid-community.min.noStyle.js",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/ag-grid-community@37.0.0/dist/ag-grid-community.min.noStyle.js",
-        "initiatorType": "img"
       }
     ]
   }

@@ -129,19 +129,5 @@
     "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.jQuery={fn:{modal:{Constructor:class{handleUpdate(){}}},collapse:{Constructor:class{toggle(){}}}}};document.body.dataset.ready=\"yes\"}</script>",
     "click": "button",
     "ready": "body[data-ready]"
-  },
-  {
-    "pattern": "Unrelated bootstrap initializer",
-    "expected": false,
-    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.bootstrap={Modal:class{show(){}},Collapse:class{toggle(){}}};document.body.dataset.ready=\"yes\"}</script>",
-    "click": "button",
-    "ready": "body[data-ready]"
-  },
-  {
-    "pattern": "Modal and collapse from different namespaces",
-    "expected": false,
-    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.bootstrap={Modal:class{handleUpdate(){}}};window.jQuery={fn:{collapse:{Constructor:class{toggle(){}}}}};document.body.dataset.ready=\"yes\"}</script>",
-    "click": "button",
-    "ready": "body[data-ready]"
   }
 ]

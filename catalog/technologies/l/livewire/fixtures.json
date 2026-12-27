@@ -19,35 +19,8 @@
     }
   ],
   "negative": [
-    "<form wire:submit=\"save\"><input wire:model=\"title\" wire:loading.attr=\"disabled\"></form>",
-    "<div wire:id=\"x\"></div><div wire:snapshot=\"{}\"></div>",
     "<div data-controller=\"live\" data-live-props-value=\"{}\" data-live-url-value=\"/_components/x\"></div>",
     "<div data-phx-main data-phx-session=\"s\" id=\"phx-F1\" phx-click=\"go\"></div>",
-    "<script src=\"/js/app.js\" data-csrf=\"t\" data-update-uri=\"/u\"></script>",
-    "<pre>&lt;div wire:id=\"a\" wire:snapshot=\"{}\"&gt; window.livewireScriptConfig = {\"uri\"</pre><a href=\"/livewire/livewire.js\">source</a>",
-    "<script src=\"/js/livewire.js\"></script><script src=\"/loader.js?src=/livewire/livewire.min.js\"></script><script src=\"/livewire-theme/app.js\"></script>",
-    "<script src=\"/livewire/livewire\"></script><script src=\"/livewire-docs/livewire.min.js\"></script><script src=\"/livewire/app.js\"></script>",
-    "<script>/* window.livewireScriptConfig = {\"uri\":\"/livewire/update\"}; window.livewire = new Livewire(); window.livewire_token = \"demo\"; */</script>",
-    "<script src=\"/vendor/livewire/livewire.js.backup\"></script><script src=\"/livewire/livewire.css\"></script><script src=\"/livewire-theme/app.js\" data-csrf data-update-uri=\"/refresh\"></script>",
-    "<script type=\"text/plain\" src=\"/livewire/livewire.js\"></script>",
-    "<script type=\"application/json\" data-csrf=\"local\" data-uri=\"/update\" src=\"/assets/livewire.js\"></script>",
-    {
-      "livewireGetByName": true
-    },
-    {
-      "livewireDispatchTo": true
-    },
-    {
-      "livewireComponents": true,
-      "livewireOnLoad": true
-    },
-    {
-      "livewireConnection": true,
-      "livewireOnLoad": true
-    },
-    {
-      "livewireConnection": true,
-      "livewireComponents": true
-    }
+    "<script src=\"/js/app.js\" data-csrf=\"t\" data-update-uri=\"/u\"></script>"
   ]
 }

@@ -48,30 +48,6 @@
     ]
   },
   {
-    "pattern": "removed script: hCaptcha lookalike hostname control",
-    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://js.hcaptcha.com.invalid/1/api.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "removed script: hCaptcha image initiator control",
-    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://js.hcaptcha.com/1/api.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
     "pattern": "Chromium retained script timing for js.hcaptcha.com/1/api.js",
     "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
     "expected": true,

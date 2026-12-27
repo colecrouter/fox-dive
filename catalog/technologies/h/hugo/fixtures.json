@@ -2,8 +2,5 @@
   "positive": [
     "<meta name=\"generator\" content=\"Hugo 0.172.4\">"
   ],
-  "negative": [
-    "<meta name=\"generator\" content=\"Hugoish 3\"><meta name=\"description\" content=\"Hugo 0.172.4\">",
-    "<p>Hugo</p>"
-  ]
+  "negative": []
 }

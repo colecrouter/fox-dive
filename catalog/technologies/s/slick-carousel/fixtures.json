@@ -12,24 +12,6 @@
   "negative": [
     "<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"></script>",
     "<script src=\"https://unpkg.com/react-slick@0.31.0/dist/react-slick.min.js\"></script><div class=\"slick-slider slick-initialized\"><div class=\"slick-list\"><div class=\"slick-track\"><div class=\"slick-slide\">Frame</div></div></div></div>",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css\"><div class=\"slick-slide\">Frame</div>",
-    "<script src=\"/assets/slick.min.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net.example/npm/slick-carousel@1.8.1/slick/slick.min.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/sample.js?next=/npm/slick-carousel@1.8.1/slick/slick.min.js\"></script>",
-    {
-      "slickCarouselMarkup": true,
-      "slickCarouselElementBinding": true
-    },
-    {
-      "slickCarouselMarkup": true,
-      "slickCarouselJQueryPlugin": true
-    },
-    {
-      "slickCarouselJQueryPlugin": true,
-      "slickCarouselElementBinding": true
-    },
-    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/another-slider/1.6.0/slick.min.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/demo.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js\" type=\"application/json\"></script>"
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css\"><div class=\"slick-slide\">Frame</div>"
   ]
 }

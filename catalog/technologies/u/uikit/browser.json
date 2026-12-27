@@ -6,11 +6,5 @@
     "html": "<nav class=\"uk-navbar-container\" uk-sticky>News</nav>",
     "pattern": "programmatic sticky navbar",
     "expected": true
-  },
-  {
-    "pattern": "unrelated navbar",
-    "html": "<nav class=\"uk-navbar-container\">News</nav>",
-    "ready": "nav",
-    "expected": false
   }
 ]

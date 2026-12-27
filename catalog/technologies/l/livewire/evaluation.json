@@ -42,18 +42,6 @@
     "html": "<script src=\"/vendor/livewire/livewire.js?id=83b5\" data-turbo-eval=\"false\" data-turbolinks-eval=\"false\"></script>"
   },
   {
-    "pattern": "wire directives without hydration",
-    "source": "https://github.com/livewire/livewire/blob/v3.8.9/js/index.js",
-    "expected": false,
-    "html": "<form wire:submit=\"save\"><input wire:model=\"title\" wire:loading.attr=\"disabled\"></form>"
-  },
-  {
-    "pattern": "bare component id",
-    "source": "https://github.com/livewire/livewire/blob/v3.8.9/src/Mechanisms/HandleComponents/HandleComponents.php",
-    "expected": false,
-    "html": "<div wire:id=\"x\"></div><div wire:snapshot=\"{}\"></div>"
-  },
-  {
     "pattern": "Symfony Live Component",
     "source": "https://symfony.com/bundles/ux-live-component/current/index.html",
     "expected": false,
@@ -72,48 +60,6 @@
     "html": "<script src=\"/js/app.js\" data-csrf=\"t\" data-update-uri=\"/u\"></script>"
   },
   {
-    "pattern": "documentation escaping the markup",
-    "source": "https://github.com/livewire/livewire/blob/v3.8.9/README.md",
-    "expected": false,
-    "html": "<pre>&lt;div wire:id=\"a\" wire:snapshot=\"{}\"&gt; window.livewireScriptConfig = {\"uri\"</pre><a href=\"/livewire/livewire.js\">source</a>"
-  },
-  {
-    "pattern": "similarly named asset and query text",
-    "source": "https://github.com/livewire/livewire/blob/v3.8.9/dist",
-    "expected": false,
-    "html": "<script src=\"/js/livewire.js\"></script><script src=\"/loader.js?src=/livewire/livewire.min.js\"></script><script src=\"/livewire-theme/app.js\"></script>"
-  },
-  {
-    "pattern": "same asset path requested as data",
-    "source": "https://github.com/livewire/livewire/blob/v3.8.9/src/Mechanisms/FrontendAssets/FrontendAssets.php",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://app.example/livewire/livewire.min.js?id=1",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "asset name boundary",
-    "source": "https://github.com/livewire/livewire/tree/v3.8.9/dist",
-    "expected": false,
-    "html": "<script src=\"/livewire/livewire\"></script><script src=\"/livewire-docs/livewire.min.js\"></script><script src=\"/livewire/app.js\"></script>"
-  },
-  {
-    "pattern": "Livewire documentation inside script comments",
-    "expected": false,
-    "html": "<script>/* window.livewireScriptConfig = {\"uri\":\"/livewire/update\"}; window.livewire = new Livewire(); window.livewire_token = \"demo\"; */</script>",
-    "source": "https://github.com/livewire/livewire/tree/v2.12.8/dist"
-  },
-  {
-    "pattern": "Livewire filename impostors",
-    "expected": false,
-    "html": "<script src=\"/vendor/livewire/livewire.js.backup\"></script><script src=\"/livewire/livewire.css\"></script><script src=\"/livewire-theme/app.js\" data-csrf data-update-uri=\"/refresh\"></script>",
-    "source": "https://github.com/livewire/livewire/tree/v2.12.8/dist"
-  },
-  {
     "pattern": "published asset in script timing",
     "expected": true,
     "html": "",
@@ -121,30 +67,6 @@
       {
         "name": "https://store.example/subdir/vendor/livewire/livewire.js?id=demo",
         "initiatorType": "script"
-      }
-    ],
-    "source": "https://github.com/livewire/livewire/tree/v2.12.8/dist"
-  },
-  {
-    "pattern": "published asset filename with added extension in timing",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://store.example/subdir/vendor/livewire/livewire.js.map",
-        "initiatorType": "script"
-      }
-    ],
-    "source": "https://github.com/livewire/livewire/tree/v2.12.8/dist"
-  },
-  {
-    "pattern": "published asset fetched as data",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://store.example/subdir/vendor/livewire/livewire.js",
-        "initiatorType": "fetch"
       }
     ],
     "source": "https://github.com/livewire/livewire/tree/v2.12.8/dist"

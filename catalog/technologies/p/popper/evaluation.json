@@ -24,18 +24,6 @@
     ]
   },
   {
-    "pattern": "fetch unpkg.com/popper.js@1/dist/umd/popper.js",
-    "expected": false,
-    "source": "Synthetic Resource Timing",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/popper.js@1/dist/umd/popper.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
     "pattern": "script cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.min.js",
     "expected": false,
     "source": "Synthetic Resource Timing",

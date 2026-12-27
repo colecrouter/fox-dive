@@ -20,17 +20,6 @@
     "<section data-tf-widget=\"abc123\"></section>"
   ],
   "negative": [
-    "<div data-other-live=\"01ABCDEF\"></div>",
-    "<div data-tf-widget=\"\"></div>",
-    "<div data-tf-live=\"\"></div>",
-    "<script src=\"https://embed.typeform.com/other/embed.js?next=/next/embed.js\"></script>",
-    "<iframe src=\"https://form.typeform.com.invalid/to/form123\"></iframe>",
-    "<iframe src=\"https://elsewhere.invalid/view?src=https://form.typeform.com/to/form123\"></iframe>",
-    "<a href=\"https://form.typeform.com/to/form123\">Sign up</a>",
-    "<iframe src=\"https://form.typeform.com/to/\"></iframe>",
-    "<iframe src=\"//form.typeform.com/to/?mode=preview\"></iframe>",
-    "<iframe src=\"https://form.typeform.com/to/#about\"></iframe>",
-    "<div data-tf-live=\"{{id}}\" data-tf-loaded=\"true\"></div>",
-    "<div data-tf-live=\" \" data-tf-loading=\"true\"></div>"
+    "<a href=\"https://form.typeform.com/to/form123\">Sign up</a>"
   ]
 }

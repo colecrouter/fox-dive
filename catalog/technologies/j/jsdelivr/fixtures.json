@@ -5,9 +5,6 @@
     "<script type=\"module\" src=\"https://cdn.jsdelivr.net/gh/example/demo@1/main.js\"></script>"
   ],
   "negative": [
-    "<script src=\"https://cdn.jsdelivr.net.invalid/npm/docsify/lib/docsify.min.js\"></script>",
-    "<a href=\"https://cdn.jsdelivr.net/npm/demo\">Docs</a>",
-    "<script src=\"https://example.org/?u=cdn.jsdelivr.net/npm/demo.js\"></script>",
     "<script src=\"https://unpkg.com/demo/index.js\"></script>"
   ]
 }

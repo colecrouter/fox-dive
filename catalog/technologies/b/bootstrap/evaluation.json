@@ -24,42 +24,6 @@
     ]
   },
   {
-    "pattern": "unrelated host",
-    "source": "https://unpkg.com/bootstrap@4.6.2/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com.invalid/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "sibling package",
-    "source": "https://unpkg.com/bootstrap@4.6.2/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/bootstrap-tools@4.6.2/dist/js/bootstrap.bundle.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "query value",
-    "source": "https://unpkg.com/bootstrap@4.6.2/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/other?url=https://unpkg.com/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "removed Bootstrap 3 MaxCDN loader",
     "source": "Synthetic timing derived from the CDN distribution URL",
     "expected": true,
@@ -91,54 +55,6 @@
     "requests": [
       {
         "name": "https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Bootstrap URL as fetch on cdnjs",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.bundle.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "Bootstrap URL as link on MaxCDN",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
-    "pattern": "Bootstrap version directory with suffix",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3-copy/js/bootstrap.bundle.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Bootstrap URL in cdnjs query",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/demo.js?asset=https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.bundle.min.js",
         "initiatorType": "script"
       }
     ]

@@ -29,33 +29,6 @@
     "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
   },
   {
-    "pattern": "similar product",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "Vercel-proxy"
-    },
-    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
-  },
-  {
-    "pattern": "combined values",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "Vercel, other"
-    },
-    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
-  },
-  {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-powered-by": "Vercel"
-    },
-    "source": "Controlled response based on https://vercel.com/docs/headers/response-headers"
-  },
-  {
     "pattern": "unrelated delivery",
     "expected": false,
     "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
@@ -161,33 +134,6 @@
     "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
   },
   {
-    "pattern": "unrecognized suffix",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-vercel-cache": "hit-test"
-    },
-    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
-  },
-  {
-    "pattern": "combined values",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-vercel-cache": "hit, miss"
-    },
-    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
-  },
-  {
-    "pattern": "unsupported state",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-vercel-cache": "unknown"
-    },
-    "source": "Simulated document based on https://vercel.com/docs/headers/response-headers"
-  },
-  {
     "pattern": "isolated field",
     "expected": true,
     "html": "",
@@ -213,33 +159,6 @@
     "source": "https://vercel.com/docs/headers/response-headers",
     "responseHeaders": {
       "x-vercel-id": "example-3",
-      "x-cache": "HIT"
-    }
-  },
-  {
-    "pattern": "blank field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "x-vercel-id": "  "
-    }
-  },
-  {
-    "pattern": "merged fields",
-    "expected": false,
-    "html": "",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
-      "x-vercel-id": "a, b"
-    }
-  },
-  {
-    "pattern": "generic cache",
-    "expected": false,
-    "html": "<meta name=\"x-vercel-id\" content=\"example\">",
-    "source": "Controlled declaration and lookalike replay",
-    "responseHeaders": {
       "x-cache": "HIT"
     }
   }

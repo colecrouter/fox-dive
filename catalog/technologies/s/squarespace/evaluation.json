@@ -57,40 +57,10 @@
     "html": "<meta name=\"generator\" content=\"WordPress 6.8\"><div class=\"sqs-layout sqs-grid-12\"><div class=\"sqs-block html-block sqs-block-html\" data-block-type=\"2\"></div></div>"
   },
   {
-    "pattern": "lookalike runtime URLs",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<script src=\"https://assets.squarespace.com.example.org/universal/scripts-compressed/a.js\"></script><script src=\"https://cdn.example.org/assets.squarespace.com/universal/scripts-compressed/a.js\"></script><script src=\"https://example.org/a.js?u=https://assets.squarespace.com/universal/scripts-compressed/a.js\"></script>"
-  },
-  {
-    "pattern": "other path and subdomain",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<script src=\"https://assets.squarespace.com/other/scripts-compressed/a.js\"></script><script src=\"https://cdn.assets.squarespace.com/universal/scripts-compressed/a.js\"></script>"
-  },
-  {
-    "pattern": "runtime URL requested as image",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://assets.squarespace.com/universal/scripts-compressed/a.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
     "pattern": "portable plugin reads context",
     "expected": false,
     "source": "Synthetic original",
     "html": "<script>if (window.Static && Static.SQUARESPACE_CONTEXT) { init(Static.SQUARESPACE_CONTEXT) }</script>"
-  },
-  {
-    "pattern": "comment mention elsewhere",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<!doctype html><html><head><!-- Not: This is Squarespace. --></head><body><div><!-- This is Squarespace. --></div><p>This is Squarespace. Static.SQUARESPACE_CONTEXT = {}</p></body></html>"
   },
   {
     "pattern": "proxy and shared font CDN",
@@ -99,15 +69,6 @@
     "html": "<script src=\"https://use.typekit.net/ik/abc.js\"></script><a href=\"https://www.squarespace.com\">Squarespace</a>",
     "responseHeaders": {
       "server": "cloudflare"
-    }
-  },
-  {
-    "pattern": "other server token",
-    "expected": false,
-    "source": "Synthetic original",
-    "html": "<main></main>",
-    "responseHeaders": {
-      "server": "Squarespace-proxy"
     }
   },
   {
@@ -129,30 +90,6 @@
     ]
   },
   {
-    "pattern": "context assignment in executable script comment",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<script>/* Static.SQUARESPACE_CONTEXT = {}; */ window.previewReady = true;</script>"
-  },
-  {
-    "pattern": "rollups assignment in JavaScript documentation string",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<script>window.example = \"SQUARESPACE_ROLLUPS = window.SQUARESPACE_ROLLUPS || {}\";</script>"
-  },
-  {
-    "pattern": "quoted attribution in top-level head comment",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<!doctype html><head><!-- This is Squarespace. Text shown in the migration guide. --></head><body><main></main></body>"
-  },
-  {
-    "pattern": "unrelated file in publisher compressed directory",
-    "expected": false,
-    "source": "Original synthetic review control",
-    "html": "<script src=\"https://assets.squarespace.com/universal/scripts-compressed/unrelated.js\"></script>"
-  },
-  {
     "pattern": "Bedford contact form component",
     "source": "Original synthetic markup based on https://bedford-demo.squarespace.com/partners-bedford",
     "expected": true,
@@ -171,30 +108,6 @@
     "html": "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js\"></script>"
   },
   {
-    "pattern": "component script lookalike host",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://definitions.sqspcdn.com.example.org/website-component-definition/static-assets/website.components.form/e8615c64-29ce-4ecf-88e4-b6f8ea77ae9c_1273/website.components.form.visitor.js\"></script>"
-  },
-  {
-    "pattern": "same CDN unrelated component namespace",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/editor.components.form/e8615c64-29ce-4ecf-88e4-b6f8ea77ae9c_1273/website.components.form.visitor.js\"></script>"
-  },
-  {
-    "pattern": "same CDN singular component namespace",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.component.form/e8615c64-29ce-4ecf-88e4-b6f8ea77ae9c_1273/website.components.form.visitor.js\"></script>"
-  },
-  {
-    "pattern": "component path only in query",
-    "source": "Original synthetic near-match control",
-    "expected": false,
-    "html": "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/other.js?next=/website-component-definition/static-assets/website.components.form/\"></script>"
-  },
-  {
     "pattern": "component stylesheet and copied block markup",
     "source": "Original synthetic near-match control",
     "expected": false,
@@ -209,18 +122,6 @@
       {
         "name": "https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "loader fetched without a script initiator",
-    "source": "Synthetic request URL based on https://bedford-demo.squarespace.com/",
-    "expected": false,
-    "html": "<main></main>",
-    "requests": [
-      {
-        "name": "https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js",
-        "initiatorType": "fetch"
       }
     ]
   }

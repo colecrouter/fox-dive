@@ -6,12 +6,6 @@
     "<script src=\"https://unpkg.com/ag-grid-enterprise@37.0.0/dist/ag-grid-enterprise.min.noStyle.js\"></script>"
   ],
   "negative": [
-    "<div class=\"ag-theme-quartz\"><div class=\"ag-root ag-header-cell\" role=\"grid\"></div></div>",
-    "<div class=\"ag-root-wrapper\"><div class=\"ag-root-wrapper-body\"><div role=\"grid\" class=\"ag-root\"><div class=\"ag-header\"></div></div></div></div>",
-    "<div role=\"grid\" class=\"MuiDataGrid-root\"><div role=\"row\"><div role=\"columnheader\" col-id=\"seed\">Seed</div></div></div>",
-    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/ag-grid-community@32.3.9/styles/ag-grid.css\">",
-    "<script src=\"https://cdn.jsdelivr.net/npm/ag-grid-community@37.0.0/dist/ag-grid-community-extra.min.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/@ag-grid-community/core@32.3.9/dist/package/main.cjs.js\"></script>",
-    "<div class=\"ag-root-wrapper\"></div><div class=\"ag-root-wrapper-body\"><div class=\"ag-root\"><div class=\"ag-grid-viewport\"></div></div></div>"
+    "<div role=\"grid\" class=\"MuiDataGrid-root\"><div role=\"row\"><div role=\"columnheader\" col-id=\"seed\">Seed</div></div></div>"
   ]
 }

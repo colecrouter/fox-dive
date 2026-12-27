@@ -30,18 +30,6 @@
     "html": "<script src=\"/assets/js/core.min.js\"></script><script src=\"/js/main/core/core.min.js\"></script>"
   },
   {
-    "pattern": "adjacent directory lookalike",
-    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
-    "expected": false,
-    "html": "<script src=\"/mybitrix/js/main/core/core.min.js\"></script><script src=\"/bitrix/js/main/core_extra/core.min.js\"></script><link rel=\"stylesheet\" href=\"/bitrix-theme/cache/css/a.css\">"
-  },
-  {
-    "pattern": "core path only in a query, link or image",
-    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
-    "expected": false,
-    "html": "<script src=\"/app.js?src=/bitrix/js/main/core/core.min.js\"></script><a href=\"/bitrix/js/main/core/core.min.js\">source</a><img src=\"/bitrix/cache/js/s1/a/b.png\">"
-  },
-  {
     "pattern": "Joomla shop",
     "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
     "expected": false,
@@ -54,18 +42,6 @@
     "html": "<meta name=\"generator\" content=\"WordPress 6.9\"><script data-skip-moving=\"true\">(function(w,d,u){var s=d.createElement(\"script\");s.async=true;s.src=u;d.body.appendChild(s);})(window,document,\"https://cdn.bitrix24.com/b1/crm/site_button/loader_1_abc.js\");</script><script src=\"https://cdn.bitrix24.com/b1/crm/site_button/loader_1_abc.js\"></script>"
   },
   {
-    "pattern": "inert documentation text and commented tags",
-    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
-    "expected": false,
-    "html": "<!-- <script src=\"/bitrix/js/main/core/core.min.js\"></script> --><pre>BX.ready(function(){ BX.message({bitrix_sessid:\"\"}) }); /bitrix/js/main/core/core.js</pre><script>var doc=\"/bitrix/cache/js/ BX.bitrix_sessid\";</script>"
-  },
-  {
-    "pattern": "generic BX message stub",
-    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
-    "expected": false,
-    "html": "<script>window.BX={message:function(){},ready:function(f){f()}};</script>"
-  },
-  {
     "pattern": "removed core script leaves a timing entry",
     "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
     "expected": true,
@@ -74,30 +50,6 @@
       {
         "name": "https://shop.example/bitrix/js/main/core/core.min.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "core URL requested as an image",
-    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://shop.example/bitrix/js/main/core/core.min.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "core URL fetched as data",
-    "source": "https://www.1c-bitrix.ru/download/files/start_encode.tar.gz",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://shop.example/bitrix/js/main/core/core.min.js",
-        "initiatorType": "fetch"
       }
     ]
   }

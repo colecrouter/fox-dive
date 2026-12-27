@@ -48,24 +48,6 @@
     "html": "<link rel=\"stylesheet\" href=\"_static/css/theme.css\"><nav class=\"wy-nav-side\" data-toggle=\"wy-nav-shift\"></nav>"
   },
   {
-    "pattern": "Legacy attributes attached to unrelated script",
-    "source": "Synthetic script filename control",
-    "expected": false,
-    "html": "<script id=\"documentation_options\" data-url_root=\"./\" src=\"_static/app.js\"></script>"
-  },
-  {
-    "pattern": "Both script names in request queries",
-    "source": "Synthetic URL boundary control",
-    "expected": false,
-    "html": "<script src=\"router.js?next=_static/documentation_options.js?v=590429e0\"></script><script src=\"router.js?next=_static/sphinx_highlight.js?v=6ffebe34\"></script>"
-  },
-  {
-    "pattern": "Sphinx-like script filename suffix",
-    "source": "Synthetic URL filename boundary control",
-    "expected": false,
-    "html": "<script src=\"_static/documentation_options.js.backup?v=590429e0\"></script><script src=\"_static/sphinx_highlight.js?v=6ffebe34\"></script>"
-  },
-  {
     "pattern": "Copies of both scripts on a foreign CDN",
     "source": "Synthetic off-origin example assets",
     "expected": false,

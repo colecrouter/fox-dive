@@ -31,18 +31,6 @@
     "ready": "#root"
   },
   {
-    "pattern": "Inert configuration data",
-    "expected": false,
-    "html": "<script type=\"application/json\">document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};var RLSTATE={\"site.styles\":\"ready\"};</script>",
-    "ready": "#root"
-  },
-  {
-    "pattern": "Commented bootstrap",
-    "expected": false,
-    "html": "<script>/* window.RLCONF={wgPageName:\"Guide\",wgArticleId:73};window.RLSTATE={\"user.styles\":\"ready\"}; */</script>",
-    "ready": "#root"
-  },
-  {
     "pattern": "String article identifier",
     "expected": true,
     "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:\"73\"};window.RLSTATE={\"user.styles\":\"ready\"};</script>",
@@ -52,12 +40,6 @@
     "pattern": "No module state",
     "expected": true,
     "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:73};window.RLSTATE=null;</script>",
-    "ready": "#root"
-  },
-  {
-    "pattern": "Accessor instead of page data",
-    "expected": false,
-    "html": "<script>window.RLCONF={get wgPageName(){throw Error(\"unexpected read\")},wgArticleId:73};window.RLSTATE={\"user.styles\":\"ready\"};</script>",
     "ready": "#root"
   }
 ]

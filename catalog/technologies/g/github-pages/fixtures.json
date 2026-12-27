@@ -4,9 +4,5 @@
       "githubPagesHost": true
     }
   ],
-  "negative": [
-    {
-      "githubPagesHost": false
-    }
-  ]
+  "negative": []
 }

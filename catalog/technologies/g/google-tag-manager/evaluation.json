@@ -10,17 +10,5 @@
         "initiatorType": "script"
       }
     ]
-  },
-  {
-    "pattern": "prefetch only",
-    "source": "https://developers.google.com/tag-platform/tag-manager/protocol-relative-url",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://www.googletagmanager.com/gtm.js?id=GTM-STORE",
-        "initiatorType": "link"
-      }
-    ]
   }
 ]

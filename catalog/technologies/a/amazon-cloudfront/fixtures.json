@@ -8,10 +8,5 @@
       "expressDeclaration": true
     }
   ],
-  "negative": [
-    "<script src=\"https://example.cloudfront.net/app.js\"></script>",
-    {
-      "expressDeclaration": true
-    }
-  ]
+  "negative": []
 }

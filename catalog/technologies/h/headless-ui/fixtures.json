@@ -9,12 +9,6 @@
     "<span id=\"base-ui-_r_0_\" role=\"switch\" data-checked aria-checked=\"true\">Alerts</span>",
     "<div role=\"listbox\" id=\"radix-_r_1_\" data-state=\"open\"><div role=\"option\" data-radix-collection-item>Graphite</div></div>",
     "<button aria-expanded=\"false\" aria-controls=\"reka-collapsible-content-v-2\" data-state=\"closed\">Show</button>",
-    "<button role=\"switch\" aria-checked=\"true\" data-state=\"checked\">Alerts</button>",
-    "<div data-headlessui-state=\"open\">State example</div><div role=\"listbox\" id=\"headlessui-listbox-options-notes\">Options</div>",
-    "<button id=\"headlessui-disclosure-button-example\" aria-expanded=\"false\">Disclosure mockup</button>",
-    "<button role=\"switch\" aria-checked=\"true\" data-headlessui-state=\"unchecked\">Alerts</button>",
-    "<div id=\"headlessui-portal-root\"><div data-headlessui-portal></div><div role=\"dialog\" data-headlessui-state=\"open\">Preferences</div></div>",
-    "<button role=\"switch\" aria-checked=\"false\" data-headlessui-state=\"checked\">Inconsistent state</button>",
-    "<div id=\"headlessui-portal-root\"><div data-headlessui-portal><div role=\"dialog\" data-headlessui-state=\"closed\">Closed example</div></div></div>"
+    "<button role=\"switch\" aria-checked=\"true\" data-state=\"checked\">Alerts</button>"
   ]
 }

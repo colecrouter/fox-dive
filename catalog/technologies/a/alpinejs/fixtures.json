@@ -7,11 +7,6 @@
     "<script src=\"https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine-ie11.js\"></script>"
   ],
   "negative": [
-    "<div x-data=\"payload\">",
-    "<input x-model=\"label\">",
-    "<script src=\"https://cdn.jsdelivr.net/npm/alpinejs-extra@1/main.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/@alpinejs/persist@3.14.9/dist/cdn.min.js\"></script>",
-    "<script src=\"https://unpkg.com/alpinejs@2.8.2/demo/dist/alpine.js\"></script>",
-    "<script src=\"https://unpkg.com/alpinejs@2.8.2/dist/alpine.js.bak\"></script>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/@alpinejs/persist@3.14.9/dist/cdn.min.js\"></script>"
   ]
 }

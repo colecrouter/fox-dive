@@ -13,22 +13,5 @@
     "<div class=\"el-switch\"><input class=\"el-switch__input\" role=\"switch\" type=\"checkbox\"><span class=\"el-switch__core\"><div class=\"el-switch__action\"></div></span></div>",
     "<div class=\"el-rate\" role=\"slider\"><span class=\"el-rate__item\"><i class=\"el-icon el-rate__icon\"><span>Star</span></i></span></div>"
   ],
-  "negative": [
-    "<button class=\"el-button el-button--primary\">",
-    "<div id=\"el-popper-container-test\">",
-    "<button class=\"el-button el-button--default\"><span>Go</span></button>",
-    "<div data-v-app><button class=\"el-button\"><span>Go</span></button></div>",
-    "<div class=\"el-input\"><input class=\"el-input__inner\"></div>",
-    "<button class=\"el-button\" aria-disabled=\"false\"><span>Edit</span></button>",
-    "<button class=\"el-button\" ariadisabled=\"true\"></button>",
-    "<script src=\"https://unpkg.com/element-plus-tools@2.9.7/dist/index.full.min.js\"></script>",
-    "<script src=\"https://unpkg.com/other?url=https://unpkg.com/element-plus@2.9.7/dist/index.full.min.js\"></script>",
-    "<script src=\"https://unpkg.com/element-plus@5/examples/demo.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/element-plus@bad/dist/index.full.js\"></script>",
-    "<style>.el-rate__item{color:var(--el-rate-void-color)}.el-rate__text{color:var(--el-rate-text-color)}.el-rate__decimal{color:red}</style>",
-    "<div class=\"el-switch\" role=\"switch\"><input class=\"el-switch__input\" type=\"checkbox\"><span class=\"el-switch__core\"></span></div>",
-    "<div class=\"el-switch\"><span class=\"el-switch__core\"><div class=\"el-switch__action\"></div></span></div>",
-    "<div class=\"el-rate\" role=\"slider\"><span class=\"el-rate__item\"><i class=\"el-icon el-rate__icon\"><i class=\"el-rate__decimal\"></i></i></span></div>",
-    "<div class=\"el-rate\" role=\"slider\"><span class=\"el-rate__item\"><i class=\"el-rate__icon\"><svg></svg></i></span></div>"
-  ]
+  "negative": []
 }

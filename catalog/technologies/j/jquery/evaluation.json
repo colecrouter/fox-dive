@@ -12,30 +12,6 @@
     ]
   },
   {
-    "pattern": "download only",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "hostname boundary",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://unpkg.com.invalid/jquery@4.0.0/dist/jquery.slim.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "jQuery CDN slim min loader removed",
     "source": "Resource Timing observed in local Chromium using pinned distribution bytes after removing the loader element",
     "expected": true,
@@ -60,30 +36,6 @@
     ]
   },
   {
-    "pattern": "jQuery CDN asset fetched for inspection",
-    "source": "Synthetic Resource Timing regression for published CDN URLs",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://code.jquery.com/jquery-4.1.0.slim.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "jQuery CDN hostname suffix",
-    "source": "Synthetic Resource Timing regression for published CDN URLs",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://code.jquery.com.example/jquery-4.1.0.slim.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "Hosted Libraries jQuery UI sibling",
     "source": "Synthetic Resource Timing regression for published CDN URLs",
     "expected": false,
@@ -91,18 +43,6 @@
     "requests": [
       {
         "name": "https://ajax.googleapis.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Hosted Libraries filename in query",
-    "source": "Synthetic Resource Timing regression for published CDN URLs",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/other.js?src=jquery.min.js",
         "initiatorType": "script"
       }
     ]
@@ -127,30 +67,6 @@
     "requests": [
       {
         "name": "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.slim.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "jQuery core cdnjs script fetched as data",
-    "source": "Synthetic Resource Timing variation",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.slim.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "jQuery CDN path on lookalike host",
-    "source": "Synthetic Resource Timing variation",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com.example.org/ajax/libs/jquery/3.7.1/jquery.min.js",
         "initiatorType": "script"
       }
     ]

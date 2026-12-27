@@ -31,3 +31,9 @@ The rendered freeze at 00:56 UTC on `5f9f724` found 12/13 positives and 0/19 fal
 In local Chromium, append each marker's getElement() without creating a map. For each anchor, use a default marker and three custom elements (button, image, link). The selectors matched 36/36 combinations each on MapLibre 1.15.3 and 6.23.0, and 0/36 on Mapbox GL 3.37.1. Early MapLibre also sets Mapbox classes, so excluding them would discard true positives. Neither selector matched any of 1,114 distinct inert development control documents. A bare container with copied classes stays ambiguous. An exact copy of qualifying markup can match, so the result remains Probable.
 
 One iteration recovered the custom button with 13/13 fixed positives and 0/19 false positives. Added examples scored 4/4 and 0/5. The application bundles exposed dependencies including gl-matrix and three without direct MapLibre votes. The default Mapbox control still identified Mapbox. No fingerprint or runtime rule was needed.
+
+## Collision controls, 27 December 2026
+
+At 04:15 UTC the rendered development freeze at `02ce9f2` matched 17/17 positives and 0/24 negatives. One fixture cleanup kept the Mapbox constructor and the default and custom Mapbox markers as competing implementations. An altered MapLibre anchor tests a selector detail. It supplies no competing source. Shared evidence tests cover generic CDN parsing. The matching rules and positive cases are unchanged.
+
+The resulting evaluation matched 17/17 positives and 0/5 negatives. Three controls belong to this entry. Two earlier [pilot inputs](../../../../tools/evaluation/fixtures/development/libraries.json) remain in the evaluator, a Mapbox canvas and a documentation link. Preserve the original pilot labels separately from the catalogue cleanup. The smaller denominator is not an accuracy gain.

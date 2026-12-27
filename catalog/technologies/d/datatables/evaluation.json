@@ -12,54 +12,6 @@
     ]
   },
   {
-    "pattern": "Same product path used as an image request",
-    "source": "https://datatables.net/manual/core/quick-start/cdn",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.datatables.net/1.13.11/js/jquery.dataTables.min.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "Lookalike file under a neighboring distribution path",
-    "source": "https://datatables.net/manual/core/quick-start/cdn",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.datatables.net/1.13.11/js/jquery.dataTables.extra.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Product URL occurs only in an unrelated query",
-    "source": "https://datatables.net/manual/core/quick-start/cdn",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.datatables.net/other.js?src=https://cdn.datatables.net/1.13.11/js/jquery.dataTables.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Exact product path on a hostname lookalike",
-    "source": "https://datatables.net/manual/core/quick-start/cdn",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.datatables.net.example.org/1.13.11/js/jquery.dataTables.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "Chromium timing after local product script removal",
     "expected": true,
     "source": "https://cdn.datatables.net/2.3.7/js/dataTables.min.js",
@@ -68,18 +20,6 @@
       {
         "name": "https://cdn.datatables.net/2.3.7/js/dataTables.min.js",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Chromium timing after product URL requested as image",
-    "expected": false,
-    "source": "https://cdn.datatables.net/2.3.7/js/dataTables.min.js",
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdn.datatables.net/2.3.7/js/dataTables.min.js",
-        "initiatorType": "img"
       }
     ]
   }

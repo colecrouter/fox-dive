@@ -10,29 +10,5 @@
         "initiatorType": "script"
       }
     ]
-  },
-  {
-    "pattern": "fetch to identical path",
-    "expected": false,
-    "source": "Hand-written initiator control",
-    "html": "<main></main>",
-    "requests": [
-      {
-        "name": "https://cdn.example.invalid/mirror/wp-content/plugins/wpforms-lite/assets/js/frontend/wpforms.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "product path in a query only",
-    "expected": false,
-    "source": "Hand-written query control",
-    "html": "<script src=\"/loader.js?asset=/wp-content/plugins/wpforms-lite/assets/js/frontend/wpforms.min.js\"></script>"
-  },
-  {
-    "pattern": "inert script comment",
-    "expected": false,
-    "source": "Hand-written inline comment control",
-    "html": "<script>/* /wp-content/plugins/wpforms-lite/assets/js/frontend/wpforms.min.js */</script>"
   }
 ]

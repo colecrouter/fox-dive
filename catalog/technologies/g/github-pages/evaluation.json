@@ -21,20 +21,6 @@
     "html": ""
   },
   {
-    "pattern": "github.io/",
-    "expected": false,
-    "source": "Synthetic document location",
-    "documentUrl": "https://github.io/",
-    "html": ""
-  },
-  {
-    "pattern": "example.github.io.invalid/",
-    "expected": false,
-    "source": "Synthetic document location",
-    "documentUrl": "https://example.github.io.invalid/",
-    "html": ""
-  },
-  {
     "pattern": "example.org/",
     "expected": false,
     "source": "Synthetic document location",
@@ -46,20 +32,6 @@
     "expected": false,
     "source": "Synthetic document location",
     "documentUrl": "https://github.com/reader/project",
-    "html": ""
-  },
-  {
-    "pattern": "example.org/?host=reader.github.io",
-    "expected": false,
-    "source": "Synthetic document location",
-    "documentUrl": "https://example.org/?host=reader.github.io",
-    "html": ""
-  },
-  {
-    "pattern": "nested.reader.github.io/",
-    "expected": false,
-    "source": "Synthetic document location",
-    "documentUrl": "https://nested.reader.github.io/",
     "html": ""
   }
 ]

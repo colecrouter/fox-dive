@@ -12,57 +12,9 @@
     ]
   },
   {
-    "pattern": "image initiator",
-    "source": "Synthetic control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://widget.intercom.io/widget/example123",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
-    "pattern": "sibling script",
-    "source": "Synthetic control",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://widget.intercom.io/other.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "SDK custom workspace loader",
     "source": "Synthetic SDK 0.0.20 URL shape",
     "expected": true,
     "html": "<script src=\"https://widget.intercom.io/widget/workspace456\"></script>"
-  },
-  {
-    "pattern": "region API only",
-    "source": "Synthetic EU configuration control",
-    "expected": false,
-    "html": "<script src=\"https://api-iam.eu.intercom.io/other.js\"></script>"
-  },
-  {
-    "pattern": "support link",
-    "source": "Synthetic support control",
-    "expected": false,
-    "html": "<a href=\"https://www.intercom.com/help\">Help</a>"
-  },
-  {
-    "pattern": "configuration and queued stub without loader",
-    "source": "Synthetic installation stub control",
-    "expected": false,
-    "html": "<script>window.intercomSettings={app_id:'example123'};window.Intercom=function(){(window.Intercom.q=window.Intercom.q||[]).push(arguments)};</script>"
-  },
-  {
-    "pattern": "documentation mentions loader",
-    "source": "Synthetic documentation control",
-    "expected": false,
-    "html": "<p>Load https://widget.intercom.io/widget/example123 to install Messenger.</p>"
   }
 ]

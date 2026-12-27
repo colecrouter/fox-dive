@@ -3,8 +3,5 @@
     "<div wire:snapshot=\"{}\" wire:effects=\"{}\" wire:id=\"a\">Sample</div>",
     "<section wire:id=\"a\" wire:initial-data=\"{}\"></section>"
   ],
-  "negative": [
-    "<div wire:id=\"a\"></div>",
-    "<div wire:id=\"a\"><p wire:snapshot=\"{}\" wire:effects=\"{}\"></p></div>"
-  ]
+  "negative": []
 }

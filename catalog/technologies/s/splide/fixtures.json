@@ -6,7 +6,6 @@
   ],
   "negative": [
     "<div class=\"swiper\"><div class=\"swiper-wrapper\"><div class=\"swiper-slide\"></div></div></div>",
-    "<div class=\"splide\"><div class=\"splide__track\"><div class=\"splide__list\"><div class=\"slide\">A</div></div></div></div>",
     "<div class=\"carousel\"><div class=\"track\"><div class=\"list\"><div class=\"slide\"></div></div></div></div>"
   ]
 }

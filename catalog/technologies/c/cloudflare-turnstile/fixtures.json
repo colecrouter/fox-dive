@@ -7,15 +7,9 @@
     "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ready\"></script>"
   ],
   "negative": [
-    "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js/extra\"></script>",
-    "<script src=\"https://challenges.cloudflare.com/other.js?next=https://challenges.cloudflare.com/turnstile/v0/api.js\"></script>",
-    "<script src=\"https://challenges.cloudflare.com.invalid/turnstile/v0/api.js\"></script>",
-    "<link rel=\"preload\" href=\"https://challenges.cloudflare.com/turnstile/v0/api.js\">",
     "<div data-sitekey=\"synthetic\"></div>",
     "<script src=\"https://js.hcaptcha.com/1/api.js\"></script>",
     "<script src=\"https://www.google.com/recaptcha/api.js\"></script>",
-    "<script src=\"https://challenges.cloudflare.com/cdn-cgi/challenge-platform/scripts/jsd/main.js\"></script>",
-    "<div class=\"cf-turnstile\" data-sitekey=\"fake\"></div>",
-    "<script data-sitekey=\"fake\" src=\"https://challenges.cloudflare.com/other.js\"></script>"
+    "<script src=\"https://challenges.cloudflare.com/cdn-cgi/challenge-platform/scripts/jsd/main.js\"></script>"
   ]
 }

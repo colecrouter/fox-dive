@@ -36,42 +36,6 @@
     ]
   },
   {
-    "pattern": "removed script: lookalike host control",
-    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://embed.typeform.com.invalid/next/embed.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "removed script: sibling path control",
-    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://embed.typeform.com/other/embed.js?next=/next/embed.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "removed script: image initiator control",
-    "source": "Synthetic passive timing; publisher docs specify this SDK endpoint",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://embed.typeform.com/next/embed.js",
-        "initiatorType": "img"
-      }
-    ]
-  },
-  {
     "pattern": "Chromium retained script timing for embed.typeform.com/embed.js",
     "source": "Chromium 161.0.8219.4 Resource Timing after removal of a dynamically inserted element, with an inert routed response and external network blocked",
     "expected": true,

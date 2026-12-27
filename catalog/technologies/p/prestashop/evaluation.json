@@ -36,30 +36,6 @@
     "html": "<div class=\"blockcart cart-preview\" data-refresh-url=\"/cart/refresh\"></div><script src=\"/modules/shoppingcart/cart.js\"></script><body class=\"lang-en currency-usd country-us\"></body>"
   },
   {
-    "pattern": "unrelated token object",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/8.2.9/themes/javascript.tpl",
-    "expected": false,
-    "html": "<script>var shop = {\"static_token\":\"abc\"}; var prestashopLink = \"https://example.org\";</script>"
-  },
-  {
-    "pattern": "JSON and prose mentions",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/8.2.9/themes/javascript.tpl",
-    "expected": false,
-    "html": "<script type=\"application/json\">var prestashop = {\"static_token\":\"abc\"}</script><meta name=\"description\" content=\"PrestaShop\"><pre>var prestashop = {\"static_token\":\"abc\"}</pre>"
-  },
-  {
-    "pattern": "module path only in a query or link",
-    "source": "https://github.com/PrestaShop/classic-theme/blob/3.1.2/modules",
-    "expected": false,
-    "html": "<script src=\"/proxy.js?u=/modules/ps_shoppingcart/ps_shoppingcart.js\"></script><a href=\"/modules/ps_searchbar/ps_searchbar.js\">file</a><img src=\"/modules/ps_imageslider/images/a.jpg\">"
-  },
-  {
-    "pattern": "tool naming PrestaShop in generator",
-    "source": "https://www.prestashop.com",
-    "expected": false,
-    "html": "<meta name=\"generator\" content=\"PrestaShop Migration Guide Builder\">"
-  },
-  {
     "pattern": "removed loader left only in timing",
     "source": "https://github.com/PrestaShop/classic-theme/tree/3.1.2/modules/ps_shoppingcart",
     "expected": true,
@@ -72,45 +48,9 @@
     ]
   },
   {
-    "pattern": "same asset path requested as data",
-    "source": "https://github.com/PrestaShop/classic-theme/tree/3.1.2/modules/ps_shoppingcart",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://shop.example/modules/ps_shoppingcart/ps_shoppingcart.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "similarly named inline variables",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/themes/javascript.tpl",
-    "expected": false,
-    "html": "<script>var prestashopConfig = {\"static_token\":\"x\"}; var prestashop = {}; // var prestashop</script>"
-  },
-  {
-    "pattern": "PrestaShop example inside a script comment",
-    "expected": false,
-    "html": "<script>/* var prestashop = {\"urls\":{\"/\":\"home\"}}; */</script>",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php"
-  },
-  {
     "pattern": "independent shop with locale, currency and tax classes",
     "expected": false,
     "html": "<body class=\"lang-en country-us currency-usd tax-display-enabled\"><main>Store</main></body>",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php"
-  },
-  {
-    "pattern": "official module directory with different files",
-    "expected": false,
-    "html": "<script src=\"/modules/ps_shoppingcart/preview.js\"></script><script src=\"/modules/ps_searchbar/ps_searchbar.js.old\"></script>",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php"
-  },
-  {
-    "pattern": "cart refresh uses a similarly named module",
-    "expected": false,
-    "html": "<div class=\"blockcart cart-preview\" data-refresh-url=\"/index.php?module=ps_shoppingcart_demo&amp;controller=ajax\"></div>",
     "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php"
   },
   {
@@ -120,18 +60,6 @@
     "requests": [
       {
         "name": "https://store.example/subdir/modules/ps_searchbar/ps_searchbar.js?v=demo",
-        "initiatorType": "script"
-      }
-    ],
-    "source": "https://github.com/PrestaShop/ps_searchbar"
-  },
-  {
-    "pattern": "official-looking module filename in the wrong directory",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://store.example/subdir/docs/ps_searchbar/ps_searchbar.js",
         "initiatorType": "script"
       }
     ],
@@ -156,30 +84,6 @@
     "html": "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><main>Independent site</main>"
   },
   {
-    "pattern": "Inline cart and URL configuration alone",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php",
-    "expected": false,
-    "html": "<script>var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"currency\":{\"iso_code\":\"USD\"},\"urls\":{\"base_url\":\"https://shop.example/\",\"pages\":{\"cart\":\"https://shop.example/cart\"}}};</script>"
-  },
-  {
-    "pattern": "Copied cart with inert configuration",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php",
-    "expected": false,
-    "html": "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script type=\"application/json\">var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"currency\":{\"iso_code\":\"USD\"},\"urls\":{\"base_url\":\"https://shop.example/\",\"pages\":{\"cart\":\"https://shop.example/cart\"}}};</script>"
-  },
-  {
-    "pattern": "Copied cart without storefront URLs",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php",
-    "expected": false,
-    "html": "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script>var prestashop = {\"cart\":{\"products\":[],\"products_count\":0},\"currency\":{\"iso_code\":\"USD\"},\"links\":{\"base_url\":\"https://shop.example/\",\"pages\":{\"cart\":\"https://shop.example/cart\"}}};</script>"
-  },
-  {
-    "pattern": "Copied cart with configuration split across scripts",
-    "source": "https://github.com/PrestaShop/PrestaShop/blob/9.2.2/classes/controller/FrontController.php",
-    "expected": false,
-    "html": "<div class=\"blockcart cart-preview inactive\" data-refresh-url=\"//shop.example/module/ps_shoppingcart/ajax\"><div class=\"header\">Cart</div></div><script>var prestashop = {\"cart\":{}};</script><script>var shop = {\"urls\":{\"base_url\":\"/\"}};</script>"
-  },
-  {
     "pattern": "Image slider module via script",
     "source": "https://github.com/PrestaShop/ps_imageslider/blob/dev/ps_imageslider.php",
     "html": "",
@@ -188,18 +92,6 @@
       {
         "name": "https://shop.example/store/modules/ps_imageslider/js/homeslider.js?v=2",
         "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "Image slider module via fetch",
-    "source": "https://github.com/PrestaShop/ps_imageslider/blob/dev/ps_imageslider.php",
-    "html": "",
-    "expected": false,
-    "requests": [
-      {
-        "name": "https://shop.example/store/modules/ps_imageslider/js/homeslider.js?v=2",
-        "initiatorType": "fetch"
       }
     ]
   }

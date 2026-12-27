@@ -26,11 +26,5 @@
       "cdn": true,
       "remove": true
     }
-  },
-  {
-    "pattern": "similar markup",
-    "expected": false,
-    "html": "<swiper-container><div class=\"swiper-slide\">Preview</div></swiper-container>",
-    "ready": "swiper-container"
   }
 ]

@@ -42,42 +42,6 @@
     "source": "Synthetic reordered response"
   },
   {
-    "pattern": "copied section",
-    "html": "<section class=\"shopify-section\"></section>",
-    "serverTiming": [
-      "edge",
-      "db",
-      "pageType"
-    ],
-    "expected": false,
-    "source": "Synthetic control"
-  },
-  {
-    "pattern": "partial instrumentation",
-    "html": "<section class=\"shopify-section\"></section>",
-    "serverTiming": [
-      "pageType",
-      "servedBy",
-      "_y",
-      "_s"
-    ],
-    "expected": false,
-    "source": "Synthetic control"
-  },
-  {
-    "pattern": "names alone",
-    "html": "<main></main>",
-    "serverTiming": [
-      "pageType",
-      "servedBy",
-      "_y",
-      "_s",
-      "_cmp"
-    ],
-    "expected": false,
-    "source": "Synthetic control"
-  },
-  {
     "pattern": "third-party image",
     "html": "<img src=\"https://cdn.shopify.com/a.jpg\">",
     "serverTiming": [

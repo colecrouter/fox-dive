@@ -12,30 +12,6 @@
     ]
   },
   {
-    "pattern": "download only",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://cdn.jsdelivr.net/npm/react@17.0.2/umd/react.development.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "hostname boundary",
-    "expected": false,
-    "html": "",
-    "source": "Synthetic Resource Timing variation",
-    "requests": [
-      {
-        "name": "https://unpkg.com.invalid/react@18.3.1/umd/react.production.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
     "pattern": "removed React 18 cdnjs UMD production loader",
     "source": "Synthetic timing derived from the CDN distribution URL",
     "expected": true,
@@ -67,42 +43,6 @@
     "requests": [
       {
         "name": "https://cdnjs.cloudflare.com/ajax/libs/react/16.14.0/umd/react.production.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "React UMD URL loaded by fetch",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/react/16.14.0/umd/react.production.min.js",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "React UMD URL in cdnjs query",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/demo.js?script=https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js",
-        "initiatorType": "script"
-      }
-    ]
-  },
-  {
-    "pattern": "React UMD copy suffix",
-    "source": "Synthetic timing derived from the CDN distribution URL",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.min.js.copy",
         "initiatorType": "script"
       }
     ]

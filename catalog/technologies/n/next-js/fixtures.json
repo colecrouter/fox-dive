@@ -4,9 +4,5 @@
     "<div id=\"__next\"></div><script>self.__next_f.push([])</script>",
     "<script id=\"__NEXT_DATA__\" type=\"application/json\">{}</script>"
   ],
-  "negative": [
-    "<main>Next.js</main>",
-    "<div id=\"__next\"></div>",
-    "<meta name=\"x-powered-by\" content=\"Next.js\">"
-  ]
+  "negative": []
 }

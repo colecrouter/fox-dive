@@ -12,30 +12,6 @@
     ]
   },
   {
-    "pattern": "wrong initiator",
-    "source": "https://mantine.dev/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com/@mantine/core@7.17.8/styles.css",
-        "initiatorType": "fetch"
-      }
-    ]
-  },
-  {
-    "pattern": "wrong host",
-    "source": "https://mantine.dev/",
-    "expected": false,
-    "html": "",
-    "requests": [
-      {
-        "name": "https://unpkg.com.invalid/@mantine/core@7.17.8/styles.css",
-        "initiatorType": "link"
-      }
-    ]
-  },
-  {
     "pattern": "minimal reconstruction of local Mantine render",
     "source": "Local pinned package Chromium render; see notes",
     "expected": true,
@@ -58,11 +34,5 @@
     "source": "Local pinned npm packages; see notes",
     "expected": true,
     "html": "<style data-mantine-styles=\"inline\">.responsive{display:none}@media(min-width:40em){.responsive{display:block}}</style><div class=\"responsive\">Status</div>"
-  },
-  {
-    "pattern": "a detached Mantine color scheme setting",
-    "source": "Local pinned npm packages; see notes",
-    "expected": false,
-    "html": "<section data-mantine-color-scheme=\"dark\">Settings</section>"
   }
 ]

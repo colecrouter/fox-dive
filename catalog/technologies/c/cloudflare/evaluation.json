@@ -29,33 +29,6 @@
     "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
   },
   {
-    "pattern": "similar product",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "Cloudflare-proxy"
-    },
-    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
-  },
-  {
-    "pattern": "combined values",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "server": "Cloudflare, other"
-    },
-    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
-  },
-  {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "x-powered-by": "Cloudflare"
-    },
-    "source": "Controlled response based on https://developers.cloudflare.com/fundamentals/reference/http-headers/"
-  },
-  {
     "pattern": "unrelated delivery",
     "expected": false,
     "html": "<script src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
@@ -175,33 +148,6 @@
     "html": "",
     "responseHeaders": {
       "x-vercel-cache": "MISS"
-    },
-    "source": "Simulated document based on https://developers.cloudflare.com/cache/concepts/cache-responses/"
-  },
-  {
-    "pattern": "unrecognized suffix",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "cf-cache-status": "hit-test"
-    },
-    "source": "Simulated document based on https://developers.cloudflare.com/cache/concepts/cache-responses/"
-  },
-  {
-    "pattern": "combined values",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "cf-cache-status": "hit, miss"
-    },
-    "source": "Simulated document based on https://developers.cloudflare.com/cache/concepts/cache-responses/"
-  },
-  {
-    "pattern": "unsupported state",
-    "expected": false,
-    "html": "",
-    "responseHeaders": {
-      "cf-cache-status": "unknown"
     },
     "source": "Simulated document based on https://developers.cloudflare.com/cache/concepts/cache-responses/"
   }

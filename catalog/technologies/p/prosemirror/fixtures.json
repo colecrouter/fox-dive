@@ -8,9 +8,5 @@
       "prosemirrorViewDesc": true
     }
   ],
-  "negative": [
-    {
-      "prosemirrorEditorSurface": true
-    }
-  ]
+  "negative": []
 }

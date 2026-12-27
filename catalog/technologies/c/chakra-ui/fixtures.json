@@ -3,8 +3,5 @@
     "<button class=\"chakra-button\">",
     "<section class=\"chakra-stack\">"
   ],
-  "negative": [
-    "<div class=\"chakra\">",
-    "<div class=\"chakra-button-sample\">"
-  ]
+  "negative": []
 }

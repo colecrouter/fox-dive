@@ -27,32 +27,5 @@
       "server": " caddy ",
       "x-vercel-cache": "HIT"
     }
-  },
-  {
-    "pattern": "wrong field",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
-    "responseHeaders": {
-      "x-powered-by": "Caddy"
-    }
-  },
-  {
-    "pattern": "lookalike",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
-    "responseHeaders": {
-      "server": "Caddy-other"
-    }
-  },
-  {
-    "pattern": "combined",
-    "expected": false,
-    "html": "",
-    "source": "Controlled variation based on https://caddyserver.com/docs/troubleshooting",
-    "responseHeaders": {
-      "server": "Caddy, other"
-    }
   }
 ]

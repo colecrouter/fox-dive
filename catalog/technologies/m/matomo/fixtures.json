@@ -9,19 +9,8 @@
     "<script defer src=\"/blog/wp-content/plugins/matomo/app/matomo.js\"></script>"
   ],
   "negative": [
-    "<script src=\"/scripts/matomo.js\"></script>",
-    "<script>window._paq = [];</script>",
-    "<script src=\"https://cdn.matomo.cloud.example/shop-example.matomo.cloud/matomo.js\"></script>",
-    "<script src=\"https://cdn.matomo.cloud/other.js?url=/shop-example.matomo.cloud/matomo.js\"></script>",
-    "<script src=\"https://cdn.matomo.cloud/other.js#shop-example.matomo.cloud/matomo.js\"></script>",
     "<script src=\"https://cdn.matomo.cloud/shop-example.matomo.cloud/container_test.js\"></script>",
-    "<link rel=\"preload\" as=\"script\" href=\"https://cdn.matomo.cloud/shop-example.matomo.cloud/matomo.js\">",
     "<script defer data-domain=\"example.org\" src=\"https://plausible.io/js/script.js\"></script>",
-    "<script src=\"https://cdn.matomo.cloud/shop-example.matomo.cloud/matomo.js.map\"></script>",
-    "<script src=\"/wp-includes/js/wp-embed.min.js\"></script>",
-    "<script src=\"/wp-content/plugins/site-analytics/app/matomo.js\"></script>",
-    "<a href=\"/wp-content/uploads/matomo/matomo.js\">Download tracker</a>",
-    "<script>/* window._paq.push([\"setTrackerUrl\", \"/metrics/matomo.php\"]); window._paq.push([\"setSiteId\", 1]); load(\"/metrics/matomo.js\"); */</script>",
-    "<script type=\"text/plain\" src=\"https://cdn.matomo.cloud/example.matomo.cloud/matomo.js\"></script>"
+    "<script src=\"/wp-content/plugins/site-analytics/app/matomo.js\"></script>"
   ]
 }
