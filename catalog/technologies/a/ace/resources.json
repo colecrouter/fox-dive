@@ -17,5 +17,16 @@
     ],
     "reason": "Ace distribution file referenced or observed on a package CDN (ace-builds).",
     "specificity": "identifying"
+  },
+  {
+    "key": "aceCdnjs",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/ace/{version}/ace.min.js",
+    "initiator": "script",
+    "reason": "Versioned Ace editor script declared or observed on cdnjs.",
+    "specificity": "distinctive"
   }
 ]

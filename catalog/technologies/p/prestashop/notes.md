@@ -73,3 +73,9 @@ At 03:24 UTC the `4990e1b` development freeze matched 13/18 positives and 0/29 c
 The named storefront declaration and static_token survive different property orders and compact formatting. A global token alone also appears in thirty bees. The older cart and URL combination remains available without a token.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 13/18 to 15/18 with 0/8 control hits. Added cases matched 1/1.
+
+## Declaration replay, 27 December 2026
+
+A named prestashop declaration with cart and page_name can stand alone even if URLs and static_token are omitted. A generic cart widget or a token shared with thirty bees cannot. Rewritten keys can hide this signal.
+
+At 19:19 UTC on `b183301`, froze 16/19 positive matches and 0/8 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

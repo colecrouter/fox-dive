@@ -32,5 +32,16 @@
     },
     "reason": "Inline script declares a HubSpot form.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "hubspotInlineQueue",
+    "probe": {
+      "inlineAll": [
+        "_hsq",
+        "push(["
+      ]
+    },
+    "reason": "Inline script declares a HubSpot tracking queue command.",
+    "specificity": "distinctive"
   }
 ]

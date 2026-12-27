@@ -9,6 +9,6 @@
   },
   "dom": {
     "status": "investigated",
-    "reason": "Quoted imports of @statsig/js-client and new StatsigClient calls declare the SDK without a CDN request. Alternate spacing or a renamed constructor can hide the literal tokens."
+    "reason": "Quoted imports of @statsig/js-client and new StatsigClient calls declare the SDK without a CDN request. Both the Statsig namespace and window.Statsig expose StatsigClient. Require construction or a package import. A renamed client or alternate spacing can hide the declaration."
   }
 }

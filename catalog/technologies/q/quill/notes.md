@@ -21,3 +21,9 @@ Package CDN checks restrict jsDelivr and unpkg to listed files. Synthetic timing
 The constructor survives switching from a selector and theme to a container reference. Neither the theme name nor an editable element identifies Quill on its own.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 7/8 to 8/8 with 0/4 control hits. Added cases matched 1/1.
+
+## Declaration replay, 27 December 2026
+
+The publisher serves Quill 1.3.7 separately from npm CDNs. Match the versioned minified editor path. A generic quill filename on an arbitrary host is insufficient.
+
+At 19:19 UTC on `b183301`, froze 9/9 positive matches and 0/4 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

@@ -306,14 +306,18 @@ export function discover(
 	}
 
 	// Count distinct CSS names so repeated overrides cannot inflate a signature.
-	if (plan.css?.length || plan.cssPatterns) {
+	const scanCSS = plan.css?.length || plan.cssPatterns;
+	const importsCSS =
+		plan.cdns ||
+		Object.values(plan.hosts).some((checks) => checks.some((c) => c.tag === "stylesheet"));
+	if (scanCSS || importsCSS) {
 		const css: NonNullable<Coverage["css"]> = (coverage.css = { unreadable: 0, truncated: false });
 		const names = new Set();
 		const matched = new Map();
 		const checks = (plan.css ?? []).map((check) => ({ ...check, count: 0 }));
 		let budget = 100000;
 
-		function walk(owner: { cssRules?: CSSRuleList }, depth: number) {
+		function walk(owner: { cssRules?: CSSRuleList; href?: string | null }, depth: number) {
 			let rules: CSSRuleList | undefined;
 			try {
 				rules = owner.cssRules;
@@ -333,6 +337,15 @@ export function discover(
 					return;
 				}
 				const rule = rules[i] as CSSStyleRule;
+				// CSSOM resolves strings and escapes. Inspect the declaration only,
+				// without following the imported sheet or reading its contents.
+				if (depth === 0 && importsCSS && rule.type === 3) {
+					const href = (rules[i] as CSSImportRule).href;
+					const url = href && href.length <= 8192 && parseURL(href, owner.href || document.baseURI);
+					if (url && eligible(url) && url.href.length <= 8192) reference(url, "stylesheet");
+					continue;
+				}
+				if (!scanCSS) continue;
 				const style = rule.style;
 				// Each selector contributes once per fingerprint, across all sheets.
 				// Read only the indexed declaration, never full CSS text or computed styles.
@@ -564,8 +577,13 @@ export function discover(
 	)) {
 		if (!el.getAttribute("href")?.trim()) continue;
 		const url = parseURL(el.href);
-		if (url && eligible(url) && url.href.length <= 8192)
-			reference(url, el.rel === "stylesheet" ? "stylesheet" : "preload");
+		if (!url || !eligible(url) || url.href.length > 8192) continue;
+		// A typed hint declares an asset but never schedules script acquisition.
+		const rel = el.rel.toLowerCase();
+		const as = el.getAttribute("as")?.toLowerCase();
+		if (rel === "stylesheet" || (rel === "preload" && as === "style")) reference(url, "stylesheet");
+		else if (as === "script" || (rel === "modulepreload" && !as)) reference(url, "script");
+		else reference(url, "preload");
 	}
 
 	// Reuse the asset key. Images never enter script acquisition or host checks.

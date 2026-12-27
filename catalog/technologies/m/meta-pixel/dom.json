@@ -10,5 +10,16 @@
     },
     "reason": "Inline script pairs the Meta Pixel loader with its queue API.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "metaPixelQueue",
+    "probe": {
+      "inlineAll": [
+        "fbq.queue",
+        "fbq("
+      ]
+    },
+    "reason": "Inline script sets up the Meta Pixel command queue and issues a command.",
+    "specificity": "distinctive"
   }
 ]

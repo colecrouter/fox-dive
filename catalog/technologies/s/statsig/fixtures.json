@@ -4,7 +4,8 @@
     "<script async src=\"https://unpkg.com/@statsig/js-client@3.33.9/build/statsig-js-client.min.js\"></script>",
     "<script type=\"module\">import { StatsigClient as Client } from \"@statsig/js-client\"</script>",
     "<script>const sdk = import('@statsig/js-client')</script>",
-    "<script>const client = new StatsigClient(key, user)</script>"
+    "<script>const client = new StatsigClient(key, user)</script>",
+    "<script>const gates = new Statsig.StatsigClient(key, user)</script>"
   ],
   "negative": []
 }

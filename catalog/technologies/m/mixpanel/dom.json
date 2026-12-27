@@ -15,5 +15,15 @@
     },
     "reason": "Inline script imports the Mixpanel browser SDK.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "mixpanelInlineInit",
+    "probe": {
+      "inlineAny": [
+        "mixpanel.init("
+      ]
+    },
+    "reason": "Inline script initializes a Mixpanel instance or queues initialization.",
+    "specificity": "distinctive"
   }
 ]

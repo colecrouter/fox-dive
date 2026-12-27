@@ -16,11 +16,10 @@
     "probe": {
       "inlineAll": [
         "RLCONF",
-        "wgPageName",
-        "wgArticleId"
+        "wgPageName"
       ]
     },
-    "reason": "Inline ResourceLoader configuration declares MediaWiki page and article identifiers.",
+    "reason": "Inline ResourceLoader configuration declares a MediaWiki page name.",
     "specificity": "distinctive"
   }
 ]

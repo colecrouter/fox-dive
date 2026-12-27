@@ -19,3 +19,9 @@ Package CDN checks restrict jsDelivr and unpkg to listed files. Synthetic timing
 Tested the factory with an element ID and a container variable. An unqualified edit method is generic. Literal matching can also find ace.edit at the end of a longer property path.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 7/8 to 8/8 with 0/3 control hits. Added cases matched 1/1.
+
+## Declaration replay, 27 December 2026
+
+The cdnjs distribution uses ace rather than the npm name ace-builds. A typed script preload declares the editor. A shared CDN host and separate mode files cannot establish the core script.
+
+At 19:19 UTC on `b183301`, froze 9/9 positive matches and 0/3 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

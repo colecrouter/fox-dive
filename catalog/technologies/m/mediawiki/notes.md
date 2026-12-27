@@ -37,3 +37,9 @@ Retained all three examples as declarations. Removed the redundant same-script t
 ResourceLoader configuration can identify special pages without the skin wrapper. Require RLCONF, the page name field and the article ID field in one script. A zero article ID is valid. Split assignments can still require runtime inspection.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 10/13 to 12/13 with 0/5 control hits. Added cases matched 1/1.
+
+## Declaration replay, 27 December 2026
+
+ResourceLoader configuration and wgPageName together identify MediaWiki without an article ID. Imported parser output alone remains ambiguous.
+
+At 19:19 UTC on `b183301`, froze 13/14 positive matches and 0/5 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

@@ -11,7 +11,9 @@
         "import \"@statsig/js-client\"",
         "import('@statsig/js-client'",
         "import(\"@statsig/js-client\"",
-        "new StatsigClient("
+        "new StatsigClient(",
+        "new Statsig.StatsigClient(",
+        "new window.Statsig.StatsigClient("
       ]
     },
     "reason": "Inline script imports the Statsig browser SDK or constructs a StatsigClient.",

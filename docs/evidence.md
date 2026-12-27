@@ -35,7 +35,7 @@ A [CSS check](../catalog/schemas/css.schema.json) with customPropertyPrefix coun
 ]
 ```
 
-The collector walks readable document stylesheets and adopted stylesheets, including nested groups, only when CSS rules exist. A declaration in an inactive media query still counts. Repeated overrides of one name count once. Property values, references in values, inline style attributes, imported sub-sheets and shadow roots are outside this check.
+The collector walks readable document stylesheets and adopted stylesheets, including nested groups, for CSS fingerprints. A declaration in an inactive media query still counts. Repeated overrides of one name count once. Property values, references in values, inline style attributes, imported sub-sheets and shadow roots are outside this check.
 
 Alternatively, a CSS fingerprint supplies `cssPatterns` and an explicit `minimum`. Each pattern contains a literal CSSOM selector, property and value. The same rule must supply all three. For example, the [Element Plus rating fingerprint](../catalog/technologies/e/element-plus/css.json) checks whether `.el-rate__decimal` declares `color: var(--el-rate-fill-color)`. It requires three distinct selectors from five candidates. No element needs to use the class.
 
@@ -47,7 +47,7 @@ A depth limit of 32 and a combined budget of 100,000 sheets, rules, declarations
 
 `documentSubdomain` matches exactly one DNS label before the specified domain on an HTTP(S) document with a default port. Only the actual document location counts. A base URL, iframe, link or asset cannot establish the hosting provider. Static evaluation cases may specify `documentUrl` to set the inert document location without making a request.
 
-[Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A `contains` check looks for a path fragment followed by at least one further character.
+[Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A typed preload declares its `as="script"` or `as="style"` asset. Module preloads default to scripts. These hints alone do not queue a download. Top-level CSSOM `@import` URLs in readable sheets count as stylesheet declarations within the same CSS budget. Resolve relative URLs against the containing stylesheet or document base. The collector does not follow imports. A `contains` check looks for a path fragment followed by at least one further character.
 
 Script declarations use the same eligibility checks for host, package and local path rules. Classic scripts can declare a JavaScript MIME type or a legacy language. The collector skips inert data blocks, classic scripts with `nomodule` and legacy event handlers targeting another element. Module scripts ignore `nomodule`. A separate script-initiated request can still qualify. Markup and timing resource rules skip credentials and non-HTTP(S) URLs. Named hosts require the default port. Markup references and script acquisition are limited to 8,192 characters. A longer query in a timing entry can still provide a host and pathname for a request rule.
 

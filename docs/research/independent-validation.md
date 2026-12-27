@@ -100,3 +100,11 @@ vp exec node tests/validation/releases.mts --download followup > /tmp/fox-follow
 ### Decimal regression replay
 
 After disclosure, [removing shared decimal functions](../../catalog/technologies/d/decimal-js/notes.md) eliminated all decimal.js votes from both Recharts 3.5.1 and its isolated decimal.js-light source. The follow-up chart replay retained all eight D3 matches and every other secondary finding. The independent results above describe the original trial.
+
+### Declaration regression results
+
+After disclosure, catalogue `972b60370f0594d0` matched all 13 inline and seven CDN declarations on the unchanged follow-up corpus. All nine recovered findings were Likely. KaTeX also gained a cdnjs finding from the imported URL. All seven applications retained their decisions, with zero hits across the 43 assigned controls. The original replay retained all 16 applications and 11 declarations with zero hits across 50 controls. These are regression results.
+
+The collector uses the declared destination of a preload and reads top-level import URLs from accessible stylesheets within the existing CSS budget. It does not fetch imports. Chromium 161 with requests blocked supplied the expected signals on all seven CDN examples. The Ace preload and KaTeX import added no scripts to the acquisition queue.
+
+Across the nine affected entries, the separate development comparison retained 119/126 fixed positives, 0/43 control hits and matched nine added fixtures. Seven earlier misses remain outside this change. HubSpot's legacy form and CMS header and the Meta Pixel noscript image lack matching rules. MediaWiki startup timing would need to distinguish the startup query from other load.php requests. PrestaShop cart previews alone and theme classes remain ambiguous. Inline matching still compares literal text in one executable script, so comments may match and rewritten calls may escape detection.

@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "MediaWiki 1.39 and 1.43 output names the generator and combines the body class with a skin wrapper. The MonoBook ancestor variant qualifies. Imported parser output and ResourceLoader configuration inside comments provide insufficient evidence. Inline RLCONF paired with wgPageName and wgArticleId covers skin-independent declarations. Separate scripts may require runtime evidence."
+    "reason": "MediaWiki 1.39 and 1.43 output names the generator and combines the body class with a skin wrapper. The MonoBook ancestor variant qualifies. Literal probes can also see comments. Separate scripts may require runtime evidence. ResourceLoader configuration and wgPageName together identify MediaWiki without an article ID. Imported parser output alone remains ambiguous."
   },
   "css": {
     "status": "untested",

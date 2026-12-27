@@ -9,6 +9,6 @@
   },
   "dom": {
     "status": "investigated",
-    "reason": "The Facebook event script path and fbq call must share an inline script. A Facebook SDK reference alone is ambiguous."
+    "reason": "The fbq queue and a call together cover a consent stub without a loader. The loader and call remain an alternative. A Facebook SDK script alone does not identify Pixel."
   }
 }

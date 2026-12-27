@@ -19,5 +19,16 @@
     ],
     "reason": "Quill distribution file referenced or observed on a package CDN (quill).",
     "specificity": "identifying"
+  },
+  {
+    "key": "quillPublisher",
+    "hosts": [
+      "cdn.quilljs.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/quill.min.js",
+    "initiator": "script",
+    "reason": "Versioned Quill editor script on the publisher CDN.",
+    "specificity": "distinctive"
   }
 ]

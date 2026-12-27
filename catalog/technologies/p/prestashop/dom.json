@@ -33,5 +33,17 @@
     },
     "reason": "Inline PrestaShop configuration declares a storefront token.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "prestashopInlinePage",
+    "probe": {
+      "inlineAll": [
+        "var prestashop",
+        "\"cart\"",
+        "\"page_name\""
+      ]
+    },
+    "reason": "Inline PrestaShop configuration declares the cart and storefront page.",
+    "specificity": "distinctive"
   }
 ]

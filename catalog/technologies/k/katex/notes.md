@@ -19,3 +19,9 @@ The first pass reached 4/4 fixed positives and 6/6 added positives. The second p
 Both renderer calls name KaTeX without a stylesheet link. The old combination is redundant. A local swap filename alone remains supporting evidence.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 10/10 to 10/10 with 0/4 control hits. Added cases matched 2/2.
+
+## Declaration replay, 27 December 2026
+
+The cdnjs KaTeX stylesheet can be declared by a CSS import. Require its exact versioned path. CSSOM cannot expose imports inside unreadable sheets. Generic math typography is ambiguous.
+
+At 19:19 UTC on `b183301`, froze 12/12 positive matches and 0/4 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

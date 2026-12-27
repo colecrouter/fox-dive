@@ -21,5 +21,16 @@
     ],
     "reason": "KaTeX distribution asset referenced or observed on a package CDN.",
     "specificity": "identifying"
+  },
+  {
+    "key": "katexCdnjs",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/ajax/libs/KaTeX/{version}/katex.min.css",
+    "initiator": "link",
+    "reason": "Versioned KaTeX stylesheet declared or observed on cdnjs.",
+    "specificity": "distinctive"
   }
 ]

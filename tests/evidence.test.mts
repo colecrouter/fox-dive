@@ -196,6 +196,16 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 	);
 	assert(collect(plan, "", [{ name: url, initiatorType: "script" }]).page.cdnDemo);
 	const restricted = make({ ...check, files: ["dist/main.mjs", "theme.css"] });
+	for (const attrs of ['rel="preload" as="script"', 'rel="modulepreload"']) {
+		const result = collect(restricted, "<link " + attrs + ' href="' + url + '">');
+		assert.deepEqual(result.page, { cdnDemo: true });
+		assert.equal(result.scripts.length, 0);
+	}
+	for (const as of ["", "style", "image", "fetch"])
+		assert.deepEqual(
+			collect(restricted, '<link rel="preload" as="' + as + '" href="' + url + '">').page,
+			{},
+		);
 	const root = "https://cdn.jsdelivr.net/npm/@studio/demo";
 	for (const name of [
 		root,
@@ -284,10 +294,26 @@ test("publisher stylesheets share a signal with link timing only", () => {
 		collect(plan, html),
 		collect(plan, "", timing),
 		collect(plan, html, timing),
+		collect(plan, `<link rel="preload" as="style" href="${name}">`),
+		collect(plan, `<style>@import url("${name}");</style>`, timing),
+		collect(plan, `<style>@import "${name}";</style>`),
+		collect(plan, '<style>@import "theme.css";</style>', [], (doc) => {
+			Object.defineProperty(doc.styleSheets[0], "href", {
+				value: "https://cdn.example.org/v1.2.3/main.css",
+			});
+		}),
 	])
 		assert.deepEqual(result.page, { style: true });
 	assert.deepEqual(collect(plan, "", [{ name, initiatorType: "script" }]).page, {});
 	assert.deepEqual(collect(plan, html.replace("theme.css", "theme.css.map")).page, {});
+	assert.deepEqual(
+		collect(plan, `<style>/* @import "${name}"; */ p {background:url("${name}")}</style>`).page,
+		{},
+	);
+	assert.deepEqual(
+		collect(plan, `<style>@import "${name.replace("https://", "https://user@")}";</style>`).page,
+		{},
+	);
 	assert.throws(() => make("script"), /invalid timing initiator/);
 });
 
@@ -436,6 +462,7 @@ test("a versioned or keyed script can be declared and observed under one signal"
 			collect(plan, html),
 			collect(plan, "", timing),
 			collect(plan, html, timing),
+			collect(plan, `<link rel="preload" as="script" href="${name}">`),
 		])
 			assert.deepEqual(result.page, { asset: true });
 		assert.deepEqual(collect(plan, html.replace(path, "/wrong" + path)).page, {});

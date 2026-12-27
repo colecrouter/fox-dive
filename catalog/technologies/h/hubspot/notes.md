@@ -61,3 +61,9 @@ At 03:24 UTC the `4990e1b` development freeze matched 26/29 positives and 0/35 c
 The qualified forms factory declares HubSpot even inside a deferred function. A call with an options variable also qualifies. Generic form identifiers remain ambiguous.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 26/29 to 27/29 with 0/6 control hits. Added cases matched 1/1.
+
+## Declaration replay, 27 December 2026
+
+The HubSpot _hsq tracking queue can precede the loader. Check for an array command in the same script. Generic analytics verbs alone are ambiguous. Computed aliases may be missed.
+
+At 19:19 UTC on `b183301`, froze 28/30 positive matches and 0/6 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

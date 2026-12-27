@@ -14,5 +14,9 @@
   "dom": {
     "status": "investigated",
     "reason": "The Quill constructor identifies editor setup with either a selector or an element. Renamed imports can hide this evidence."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The publisher serves Quill 1.3.7 separately from npm CDNs. Match the versioned minified editor path. A generic quill filename on an arbitrary host is insufficient."
   }
 }

@@ -14,5 +14,9 @@
   "dom": {
     "status": "investigated",
     "reason": "Qualified KaTeX render and renderToString calls stand alone. A local swap stylesheet filename remains supporting evidence. Server rendering may omit both calls."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The cdnjs KaTeX stylesheet can be declared by a CSS import. Require its exact versioned path. CSSOM cannot expose imports inside unreadable sheets. Generic math typography is ambiguous."
   }
 }

@@ -4,7 +4,8 @@
     "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex-swap.css\">",
     "<link rel=\"stylesheet\" href=\"/styles/katex-swap.css\"><script>const text = katex.renderToString(\"a\")</script>",
     "<script>katex.render(formula, output)</script>",
-    "<script>const html = katex.renderToString(formula)</script>"
+    "<script>const html = katex.renderToString(formula)</script>",
+    "<style>@import \"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.min.css\";</style>"
   ],
   "negative": [
     "<link rel=\"stylesheet\" href=\"/styles/katex-swap.css\">"

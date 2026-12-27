@@ -21,3 +21,9 @@ One iteration. Fixed 1/3 positives, 0/6 false positives. Added 3/3 positives, 0/
 A script can construct the loader before inserting it. Require the Facebook host, events filename and queue call together. The locale can vary. The ordinary Facebook SDK remains a control.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 4/6 to 5/6 with 0/3 control hits. Added cases matched 1/1.
+
+## Declaration replay, 27 December 2026
+
+The fbq queue and a call together cover a consent stub without a loader. The loader and call remain an alternative. A Facebook SDK script alone does not identify Pixel.
+
+At 19:19 UTC on `b183301`, froze 6/7 positive matches and 0/3 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

@@ -53,3 +53,9 @@ At 03:25 UTC the `4990e1b` development freeze matched 15/16 positives and 0/26 c
 The [browser SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript) has its own package name. Quoted mixpanel-browser imports work with an alias or lazy import. A generic init call or the separate mixpanel server package would be ambiguous.
 
 [Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 15/16 to 16/16 with 0/8 control hits. Added cases matched 2/2.
+
+## Declaration replay, 27 December 2026
+
+The qualified mixpanel.init call also covers named instances and bootstrap queues. Generic init and track calls are shared by unrelated analytics clients.
+
+At 19:19 UTC on `b183301`, froze 18/18 positive matches and 0/8 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).

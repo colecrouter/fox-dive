@@ -3,7 +3,8 @@
     "<div class=\"ace_editor\"><div class=\"ace_scroller\"><div class=\"ace_content\"></div></div></div>",
     "<script src=\"https://unpkg.com/ace-builds@1.45.2/src/ace.js\"></script>",
     "<script src=\"/ace-builds/src-min-noconflict/ace.js\"></script>",
-    "<script>const editor = ace.edit(container, options)</script>"
+    "<script>const editor = ace.edit(container, options)</script>",
+    "<link rel=\"preload\" as=\"script\" href=\"https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ace.min.js\">"
   ],
   "negative": []
 }
