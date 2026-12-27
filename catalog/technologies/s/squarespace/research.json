@@ -1,11 +1,11 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Paired publisher comments observed on 7.0 and 7.1 demos. Rejected lone comments, copied block classes and inline script text."
+    "reason": "Paired header comments and the head static-context marker paired with a publisher site stylesheet were observed on 7.0 and 7.1 demos. Empty contexts and copied blocks alone remain insufficient."
   },
   "resources": {
     "status": "investigated",
-    "reason": "Exact publisher asset host and two observed script filename stems. Media hosts and individual component asset hosts are insufficient. Bedford and Paloma Fluid source confirm the exact definitions.sqspcdn.com host and stable website component script namespace across form, newsletter and imageFluid. Stylesheet-only use and proxied copies are outside this signal."
+    "reason": "Exact common and performance script families and the website component namespace remain independent. The static1 sitecss and versioned-site-css paths require the head context script. Media links alone remain ambiguous."
   },
   "timing": {
     "status": "investigated",

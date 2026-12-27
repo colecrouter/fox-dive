@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "squarespaceContextTag",
+        "squarespaceSiteCss"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "squarespaceContextTag",
+        "squarespaceVersionedCss"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -10,5 +10,11 @@
         "paired": true
       }
     }
+  },
+  {
+    "key": "squarespaceContextTag",
+    "selector": "head > script[data-name=\"static-context\"]:not([src],[type])",
+    "specificity": "supporting",
+    "reason": "The document head contains an inline static context script."
   }
 ]

@@ -31,5 +31,25 @@
     "specificity": "distinctive",
     "reason": "Squarespace website component script.",
     "prefix": "/website-component-definition/static-assets/website.components."
+  },
+  {
+    "key": "squarespaceSiteCss",
+    "hosts": [
+      "static1.squarespace.com"
+    ],
+    "tag": "stylesheet",
+    "prefix": "/static/sitecss/",
+    "specificity": "supporting",
+    "reason": "A linked stylesheet uses the Squarespace sitecss directory."
+  },
+  {
+    "key": "squarespaceVersionedCss",
+    "hosts": [
+      "static1.squarespace.com"
+    ],
+    "tag": "stylesheet",
+    "prefix": "/static/versioned-site-css/",
+    "specificity": "supporting",
+    "reason": "A linked stylesheet uses the Squarespace versioned-site-css directory."
   }
 ]

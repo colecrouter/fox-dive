@@ -4,7 +4,9 @@
     "<!doctype html><head><!-- This is Squarespace. --><!-- demo --><!-- End of Squarespace Headers --></head><body><main></main></body>",
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.form/e8615c64-29ce-4ecf-88e4-b6f8ea77ae9c_1273/website.components.form.visitor.js\"></script>",
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.imageFluid/b60bc267-e919-4333-b12f-0e50d29de629_1088/image-effect-film-grain.js\"></script>",
-    "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js\"></script>"
+    "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js\"></script>",
+    "<script data-name=\"static-context\">Static = window.Static || {};</script><link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/sitecss/1234/1/site.css\">",
+    "<link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/versioned-site-css/1234/1/site.css\"><script data-name=\"static-context\">Static = window.Static || {};</script>"
   ],
   "negative": [
     "<img src=\"https://images.squarespace-cdn.com/content/v1/0123456789abcdef01234567/a.jpg\"><img src=\"https://static1.squarespace.com/static/0123456789abcdef01234567/t/a.png\">",
@@ -22,6 +24,11 @@
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/editor.components.form/e8615c64-29ce-4ecf-88e4-b6f8ea77ae9c_1273/website.components.form.visitor.js\"></script>",
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.component.form/e8615c64-29ce-4ecf-88e4-b6f8ea77ae9c_1273/website.components.form.visitor.js\"></script>",
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/other.js?next=/website-component-definition/static-assets/website.components.form/\"></script>",
-    "<link rel=\"stylesheet\" href=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.styles.css\"><div class=\"sqs-block newsletter-block\"></div>"
+    "<link rel=\"stylesheet\" href=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.styles.css\"><div class=\"sqs-block newsletter-block\"></div>",
+    "<script data-name=\"static-context\">Static = window.Static || {};</script>",
+    "<link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/sitecss/1234/1/site.css\"><link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/versioned-site-css/1234/1/site.css\">",
+    "<script data-name=\"static-context\">Static = window.Static || {};</script><link rel=\"stylesheet\" href=\"https://static1.squarespace.com.invalid/static/sitecss/1234/1/site.css\">",
+    "<script data-name=\"static-context\">Static = window.Static || {};</script><link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/versioned-site-css-demo/1234/1/site.css\">",
+    "<script type=\"application/json\" data-name=\"static-context\">Static = window.Static || {};</script><link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/sitecss/1234/1/site.css\">"
   ]
 }
