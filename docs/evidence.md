@@ -133,9 +133,12 @@ A single resources.json check can cover markup and resource timing. The compiler
 ]
 ```
 
-The package here identifies the URL path. It does not enroll the package in fingerprint training. The collector recognizes HTTP and HTTPS URLs under cdn.jsdelivr.net/npm/ and unpkg.com/ with optional numeric versions such as @5, @5.3 or @5.3.1 and optional prerelease suffixes. Queries and fragments are ignored. Aliases, version ranges, encoded separators, root imports without a filename and extensionless endpoints are unsupported. A path match cannot establish successful delivery or version authenticity.
+Use a package rule for jsDelivr npm and unpkg assets. It applies the same exact package and asset checks to markup and Resource Timing. Seeing both produces one signal. A provider finding such as jsDelivr is separate. The URL identifies a declaration or request and cannot prove successful delivery, execution or version authenticity. The package field here does not enroll a library in fingerprint training.
 
-Scripts require an eligible script tag or script initiator and a .js or .mjs path. Stylesheets require a stylesheet reference or link initiator and a .css path. An observed link may include a preload. The optional files list limits both paths to exact package-relative files. Omission accepts any matching extension, including examples. Use a list for packages that ship unrelated files. Keep lookalike and wrong-kind controls. [MapLibre](../catalog/technologies/m/maplibre-gl-js/resources.json) deliberately excludes CSS alone.
+- Match HTTP(S) under `cdn.jsdelivr.net/npm/` or `unpkg.com/`. Keep scopes intact. Versions may be absent, numeric (including partial releases and prereleases), `latest`, or use trailing wildcards such as `3.x`, `3.x.x` and `3.1.x`. Aliases, arbitrary ranges and encoded separators are unsupported.
+- A script rule accepts a package entry point such as `https://unpkg.com/vue@3`. A trailing slash denotes a directory. jsDelivr also supports the `/+esm` form on a package or explicit script file. The collector checks the underlying file before accepting a transformed subpath. An unpkg metadata query (`?meta`) is excluded. Other queries and fragments do not identify packages.
+- Explicit script paths must end in `.js` or `.mjs` and stylesheet paths in `.css`. The optional `files` list restricts explicit paths including transformed scripts. Without it, even examples with matching extensions can qualify. Use exact filenames for packages with unrelated assets. Stylesheet rules never accept package roots. [MapLibre](../catalog/technologies/m/maplibre-gl-js/resources.json) deliberately excludes CSS alone.
+- The collector requires an eligible script declaration or script initiator for scripts and a stylesheet reference or link initiator for styles. An observed link may include a preload. An import map probe checks the same script URL against its exact specifier without recording a load.
 
 ### Nested runtime checks
 

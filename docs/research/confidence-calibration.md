@@ -172,3 +172,11 @@ Replayed the same 178 Chromium development cases after control cleanup. Positive
 ## Bootstrap follow-up, 27 December 2026
 
 The [standalone Button check](../../catalog/technologies/b/bootstrap/notes.md#standalone-button-resolution-27-december-2026) recovered the last Chromium development miss as Likely. Replayed the same 178 cases against the editor follow-up. All 124 positives matched, all 54 controls stayed clear and no other target decision or secondary finding changed. These cases were used for development. Independent coverage remains unmeasured.
+
+## Package CDN follow-up, 27 December 2026
+
+At `4276ca5`, froze Alpine, Bootstrap, CKEditor, Monaco, ProseMirror, Statsig and Tailwind development cases. The [shared package matcher](../evidence.md) now handles default script entries, jsDelivr ESM transformations and trailing x versions. Explicit subpaths still pass the file list. Alpine now shares one key across numeric and wildcard versions and both acquisition channels. Monaco, Statsig and the Tailwind browser compiler moved off handwritten URL checks.
+
+The fixed cases retained 67/71 positives and 0/37 control hits. Nine additional cases matched. The four remaining misses are three Tailwind class-only examples and one inline Statsig import without a CDN URL. A separate synthetic timing sweep exercised package roots, directories, explicit files, wrong initiators and jsDelivr transformations across 49 package names. All 1,773 checks agreed with the compiled asset lists. This tests routing and does not verify that a release or endpoint exists.
+
+Restored the two earlier editor stylesheet inputs as positive presence examples. Each yielded Likely from its link timing after removal. The Chromium development replay retained every target decision and secondary name on the original 178 cases and matched both additions, giving 126/126 positives and 0/54 control hits. Neither evidence of a request nor the provider finding establishes a mounted editor. The earlier failed-request trial and its labels remain unchanged.

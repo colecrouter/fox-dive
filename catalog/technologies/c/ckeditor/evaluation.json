@@ -1,0 +1,8 @@
+[
+  {
+    "pattern": "CKEditor 5 module declaration",
+    "expected": true,
+    "source": "https://unpkg.com/ckeditor5@49.3.2/dist/browser/ckeditor5.umd.js",
+    "html": "<script type=\"module\" src=\"https://unpkg.com/ckeditor5@49.3.2/dist/browser/ckeditor5.umd.js\"></script>"
+  }
+]

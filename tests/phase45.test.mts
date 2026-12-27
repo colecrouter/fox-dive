@@ -70,6 +70,7 @@ test("comments require real nodes and import maps require an exact CDN package m
 	const hit = input("https://unpkg.com/demo@2/index.js");
 	assert.deepEqual(hit.page, { item1: true });
 	assert.deepEqual(hit.scripts, []);
+	assert.deepEqual(input("https://unpkg.com/demo@2?module").page, { item1: true });
 	for (const path of ["other/index.js", "demo/other.js", "demo-fork/index.js"])
 		assert.deepEqual(input("https://unpkg.com/" + path).page, {});
 	assert.deepEqual(collect('<script type="importmap">{</script>').page, {});

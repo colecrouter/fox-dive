@@ -13,7 +13,7 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "Official release paths identify requested SDK files. App-local standalone builds can have opaque paths, and a declared SDK does not identify an initialized editor."
+    "reason": "The ckeditor5 49.3.2 browser and module distributions expose exact SDK and editor stylesheet paths. Generic published content and content-only styles are insufficient."
   },
   "responseHeaders": {
     "status": "not applicable",
@@ -29,6 +29,6 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "A local Chromium delivery replay captured a stylesheet link request after removal of the tag. Publication-only content remained clear."
+    "reason": "Restored the removed stylesheet recipe as presence evidence. Chromium retained the link request after tag removal. The unpkg browser module declaration and timing each yield Likely without a live editor."
   }
 }

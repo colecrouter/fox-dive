@@ -1,12 +1,21 @@
 [
   {
-    "hosts": [
-      "cdn.jsdelivr.net"
-    ],
-    "tag": "script",
-    "prefix": "/npm/@statsig/js-client@",
-    "reason": "Statsig script on cdn.jsdelivr.net at /npm/@statsig/js-client@*.",
     "key": "svcStatsig0",
+    "package": "@statsig/js-client",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "build/statsig-js-client.min.js",
+      "build/statsig-js-client+session-replay.min.js",
+      "build/statsig-js-client+web-analytics.min.js",
+      "build/statsig-js-client+session-replay+web-analytics.min.js"
+    ],
+    "reason": "A package CDN URL references Statsig client assets.",
     "specificity": "identifying"
   }
 ]

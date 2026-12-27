@@ -76,5 +76,17 @@
     "ready": "#root[data-ready]",
     "package": "ckeditor5",
     "entry": "import {DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';DecoupledEditor.create({licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold'],root:{initialData:'<p>Transcribed notes</p>'}}).then(editor=>{root.querySelector('header').append(editor.ui.view.toolbar.element);root.append(editor.ui.getEditableElement());return editor.destroy();}).then(()=>{root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "CKEditor 5 stylesheet after its tag is removed",
+    "expected": true,
+    "html": "<article class=\"ck-content\">Draft log</article>",
+    "ready": "article",
+    "package": "ckeditor5",
+    "stylesheet": {
+      "file": "dist/ckeditor5.css",
+      "cdn": true,
+      "remove": true
+    }
   }
 ]

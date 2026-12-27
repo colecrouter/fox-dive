@@ -15,3 +15,9 @@ One iteration reached 5/8 and 0/7 false positives at 22:39:40 UTC. Both gains we
 ## Popup icon
 
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/tailwind-css.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.
+
+## Package CDN review, 27 December 2026
+
+Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 5/8 positives and 0/5 control activations. Final coverage including additional cases was 6/9 with the same controls.
+
+Checked @tailwindcss/browser 4.3.5 dist/index.global.js and the package entry declaration. Replaced the broad version prefix. The three class-only misses still lack compiler attribution. The synthetic unpkg compiler request matched after tag removal. Compiled site CSS need not request a browser compiler.

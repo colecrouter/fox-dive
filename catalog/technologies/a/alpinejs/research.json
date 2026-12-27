@@ -13,11 +13,11 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "The 2.8.2 archive has exact normal and IE11 distribution scripts. Scoped plugins and nested paths stay outside the allowlist."
+    "reason": "The 2.8.2 archive has exact normal and IE11 distribution scripts. Scoped plugins and nested paths stay outside the allowlist. The Alpine 3.x.x script and timing now use the same package check as numeric releases. Scoped plugins belong to different packages."
   },
   "timing": {
     "status": "investigated",
-    "reason": "A classic Alpine 2 script left a script timing entry after removal in Chromium. Fetch, host lookalike and query controls stay negative."
+    "reason": "A classic Alpine 2 script left a script timing entry after removal in Chromium. Fetch, host lookalike and query controls stay negative. The wildcard declaration and removed script yield the same key. An observed request alone cannot prove execution."
   },
   "runtime": {
     "status": "investigated",

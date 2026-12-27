@@ -13,7 +13,7 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "Package CDN paths identify delivered assets, while ordinary app bundles hide the package path and delivered assets can remain unused."
+    "reason": "Checked prosemirror-view 1.45.0 and prosemirror-state 1.4.4. Exact module paths and the view stylesheet identify a component even when no view mounts. Generic editable markup cannot establish this."
   },
   "responseHeaders": {
     "status": "not applicable",
@@ -29,6 +29,6 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "A real captured CDN stylesheet timing survived removal of its link in the local browser, with no mounted view. A first-party app.js URL did not identify the package."
+    "reason": "Restored the removed stylesheet recipe as presence evidence. Chromium retained the link request after tag removal. A jsDelivr ESM declaration and a synthetic unpkg state request also matched at Likely."
   }
 }

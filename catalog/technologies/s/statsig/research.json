@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked the four published @statsig/js-client 3.33.9 build scripts including plus-separated plugin names. The old prefix admitted unrelated package files. The inline bare import still lacks a CDN URL."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The standalone unpkg client declaration and a synthetic analytics bundle request matched. First-party bundled SDKs can hide the original package URL."
+  }
+}

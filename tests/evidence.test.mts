@@ -195,6 +195,33 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 			.cdnDemo,
 	);
 	assert(collect(plan, "", [{ name: url, initiatorType: "script" }]).page.cdnDemo);
+	const restricted = make({ ...check, files: ["dist/main.mjs", "theme.css"] });
+	const root = "https://cdn.jsdelivr.net/npm/@studio/demo";
+	for (const name of [
+		root,
+		root + "@latest/+esm",
+		root + "@2.x.x/dist/main.mjs/+esm",
+		"https://unpkg.com/@studio/demo@2.1.x?module",
+		root + "@2.x/dist/main.mjs",
+	]) {
+		assert(
+			collect(restricted, '<script type="module" src="' + name + '"></script>').page.cdnDemo,
+			name,
+		);
+		assert(collect(restricted, "", [{ name, initiatorType: "script" }]).page.cdnDemo, name);
+		assert(!collect(restricted, "", [{ name, initiatorType: "link" }]).page.cdnDemo, name);
+	}
+	for (const name of [
+		root + "/",
+		root + "@2.x.3",
+		root + "@npm:other",
+		root + "/demo.js/+esm",
+		root + "/theme.css/+esm",
+		"https://unpkg.com/@studio/demo/+esm",
+		"https://unpkg.com/@studio/demo@1?meta",
+	]) {
+		assert(!collect(restricted, "", [{ name, initiatorType: "script" }]).page.cdnDemo, name);
+	}
 	for (const bad of [
 		url.replace("demo@", "demo-lib@"),
 		url.replace("demo@", "demo@@"),

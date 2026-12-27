@@ -1,6 +1,7 @@
 {
   "positive": [
-    "<script src=\"https://cdn.jsdelivr.net/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js?apikey=example\"></script>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/@statsig/js-client@3/build/statsig-js-client+session-replay+web-analytics.min.js?apikey=example\"></script>",
+    "<script async src=\"https://unpkg.com/@statsig/js-client@3.33.9/build/statsig-js-client.min.js\"></script>"
   ],
   "negative": []
 }

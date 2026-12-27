@@ -1,0 +1,23 @@
+[
+  {
+    "key": "ckeditorDistribution",
+    "package": "ckeditor5",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/ckeditor5.js",
+      "dist/browser/ckeditor5.js",
+      "dist/browser/ckeditor5.umd.js",
+      "dist/ckeditor5.css",
+      "dist/browser/ckeditor5.css"
+    ],
+    "reason": "A package CDN URL references CKEditor 5 assets.",
+    "specificity": "distinctive"
+  }
+]

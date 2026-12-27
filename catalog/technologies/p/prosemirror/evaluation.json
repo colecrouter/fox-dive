@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "ProseMirror View module declaration",
+    "expected": true,
+    "source": "https://cdn.jsdelivr.net/npm/prosemirror-view@1.45.0/+esm",
+    "html": "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/prosemirror-view@1.45.0/+esm\"></script>"
+  },
+  {
+    "pattern": "State module observed without a view",
+    "expected": true,
+    "source": "Synthetic script timing from the package distribution path",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/prosemirror-state@1.4.4/dist/index.js?module",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

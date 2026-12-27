@@ -1,0 +1,21 @@
+[
+  {
+    "key": "monacoeditorScript",
+    "package": "monaco-editor",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "min/vs/loader.js",
+      "min/vs/editor/editor.main.js",
+      "dev/vs/loader.js",
+      "dev/vs/editor/editor.main.js"
+    ],
+    "reason": "A package CDN URL references Monaco Editor assets.",
+    "specificity": "distinctive"
+  }
+]

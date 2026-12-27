@@ -1,0 +1,36 @@
+[
+  {
+    "key": "prosemirrorDistribution",
+    "package": "prosemirror-view",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/index.js",
+      "style/prosemirror.css"
+    ],
+    "reason": "A package CDN URL references ProseMirror View assets.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "prosemirrorStateDistribution",
+    "package": "prosemirror-state",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/index.js"
+    ],
+    "reason": "A package CDN URL references ProseMirror State assets.",
+    "specificity": "distinctive"
+  }
+]

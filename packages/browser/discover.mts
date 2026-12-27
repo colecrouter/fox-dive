@@ -173,19 +173,35 @@ export function discover(
 		if (!provider || url.username || url.password || !url.pathname.startsWith(provider.root))
 			return;
 		const path = url.pathname.slice(provider.root.length);
-		// A scope belongs to the package. A trailing @ introduces a numeric
-		// release (including partial releases), never another package or alias.
+		// Keep scoped names intact. Only a script can use the default entry
+		// point. A trailing slash is a directory, not an entry point.
 		const match =
-			/^((?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*)(?:@(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){0,2}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?)?\/(.+)$/.exec(
-				path,
-			);
-		if (specifier && match?.[1] !== specifier) return;
+			/^((?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*)(?:@([^/]+))?(?:\/(.+))?$/.exec(path);
 		if (!match || !Object.hasOwn(provider.packages, match[1])) return;
-		const check = provider.packages[match[1]][kind],
-			file = match[2];
-		if (!check || !/^(?:[\w-][\w.-]*\/)*[\w-][\w.-]*$/.test(file)) return;
-		if (kind === "script" ? !/\.m?js$/.test(file) : !file.endsWith(".css")) return;
-		if (check.files && !check.files.includes(file)) return;
+		const [, name, version, file] = match;
+		if (
+			version &&
+			version !== "latest" &&
+			!/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){0,2}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/.test(
+				version,
+			) &&
+			!/^(?:0|[1-9]\d*)\.(?:x(?:\.x)?|(?:0|[1-9]\d*)\.x)$/.test(version)
+		)
+			return;
+		if (specifier && name !== specifier) return;
+		const check = provider.packages[name][kind];
+		if (!check || (url.host === "unpkg.com" && url.searchParams.has("meta"))) return;
+
+		const esm = kind === "script" && url.host === "cdn.jsdelivr.net";
+		if (file === undefined || (esm && file === "+esm")) {
+			if (kind !== "script") return;
+		} else {
+			// A transformed subpath must still name an allowed script.
+			const asset = esm && file.endsWith("/+esm") ? file.slice(0, -5) : file;
+			if (!/^(?:[\w-][\w.-]*\/)*[\w-][\w.+-]*$/.test(asset)) return;
+			if (kind === "script" ? !/\.m?js$/.test(asset) : !asset.endsWith(".css")) return;
+			if (check.files && !check.files.includes(asset)) return;
+		}
 		if (specifier) return true;
 		page[check.key] = true;
 	}

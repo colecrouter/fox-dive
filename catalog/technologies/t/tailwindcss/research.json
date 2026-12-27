@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked @tailwindcss/browser 4.3.5 dist/index.global.js and the package entry declaration. Replaced the broad version prefix. The three class-only misses still lack compiler attribution."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The synthetic unpkg compiler request matched after tag removal. Compiled site CSS need not request a browser compiler."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Replaced the raw selector with exact monaco-editor package paths for the min and dev loaders and editor entries. Other AMD packages also ship loader.js."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A synthetic 0.52.2 loader timing with a cache query matched without markup. A generic local AMD path cannot identify the package."
+  }
+}

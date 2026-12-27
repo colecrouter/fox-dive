@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Browser compiler observed after tag removal",
+    "expected": true,
+    "source": "Synthetic script timing from the package distribution path",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@tailwindcss/browser@4.3.5/dist/index.global.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

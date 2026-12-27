@@ -76,5 +76,17 @@
     "ready": "#root[data-ready]",
     "package": "ckeditor5",
     "entry": "import {ClassicEditor,InlineEditor,DecoupledEditor,Essentials,Paragraph,Bold} from './node_modules/ckeditor5/dist/browser/ckeditor5.js';const config={licenseKey:'GPL',plugins:[Essentials,Paragraph,Bold],toolbar:['bold']};ClassicEditor.create({...config,attachTo:root,root:{initialData:'<p>Trip log</p>'}}).then(()=>{root.dataset.ready='yes';});"
+  },
+  {
+    "pattern": "ProseMirror stylesheet after its tag is removed",
+    "expected": true,
+    "html": "<article>Harbor log</article>",
+    "ready": "article",
+    "package": "prosemirror-view",
+    "stylesheet": {
+      "file": "style/prosemirror.css",
+      "cdn": true,
+      "remove": true
+    }
   }
 ]

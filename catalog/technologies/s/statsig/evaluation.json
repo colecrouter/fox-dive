@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Analytics build observed after tag removal",
+    "expected": true,
+    "source": "Synthetic script timing from the package distribution path",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@statsig/js-client@3.33.9/build/statsig-js-client+web-analytics.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -19,26 +19,5 @@
       "dist/alpine-ie11.js"
     ],
     "specificity": "identifying"
-  },
-  {
-    "key": "alpinejsWildcardScript",
-    "reason": "Alpine 3 wildcard CDN build.",
-    "hosts": [
-      "cdn.jsdelivr.net"
-    ],
-    "tag": "script",
-    "path": "/npm/alpinejs@3.x.x/dist/cdn.min.js",
-    "specificity": "identifying"
-  },
-  {
-    "key": "alpinejsWildcardRequest",
-    "reason": "Alpine 3 wildcard CDN build.",
-    "hosts": [
-      "cdn.jsdelivr.net"
-    ],
-    "tag": "request",
-    "path": "/npm/alpinejs@3.x.x/dist/cdn.min.js",
-    "initiator": "script",
-    "specificity": "identifying"
   }
 ]

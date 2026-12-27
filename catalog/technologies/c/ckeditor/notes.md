@@ -36,3 +36,9 @@ Retained the original inputs and updated three browser expectations. The constru
 Froze 4/6 positives and 0/4 control activations after control cleanup. One iteration recovered both the unused constructor and destroyed Inline cases. All six ckeditor5@49.3.2 bundles in the browser recipes retain the Editor class with enableReadOnlyMode, disableReadOnlyMode, initPlugins, getData and setData together. Generic data accessors or isolated method names could belong to other editors. The same shape matched the browser ESM and UMD files in the published ckeditor5@44.3.0 package.
 
 Final replay gave 6/6 and 0/4. Mounted Quill, Lexical and Tiptap stayed clear for CKEditor. Bundle evidence alone yields Likely and says nothing about a live editor. Older releases without read-only locks, property mangling or class lowering may remove this evidence. Delivery without the script body remains a separate gap.
+
+## Package CDN review, 27 December 2026
+
+Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 6/6 positives and 0/4 control activations. Final coverage including additional cases was 8/8 with the same controls.
+
+The ckeditor5 49.3.2 browser and module distributions expose exact SDK and editor stylesheet paths. Generic published content and content-only styles are insufficient. Restored the removed stylesheet recipe as presence evidence. Chromium retained the link request after tag removal. The unpkg browser module declaration and timing each yield Likely without a live editor.

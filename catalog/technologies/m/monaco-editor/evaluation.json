@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed AMD loader with a cache key",
+    "expected": true,
+    "source": "Synthetic script timing from the package distribution path",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

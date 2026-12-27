@@ -33,3 +33,9 @@ Focused `vp run catalog` passed 5 positive and 6 negative fixtures. The `--compa
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 12/12 positives and 0/17 controls. One iteration retained every outcome. Confirmed targets changed from 8 to 9. Identifying evidence now includes `alpinejsMount`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Package CDN review, 27 December 2026
+
+Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 12/12 positives and 0/4 control activations. Final coverage including additional cases was 12/12 with the same controls.
+
+The Alpine 3.x.x script and timing now use the same package check as numeric releases. Scoped plugins belong to different packages. The wildcard declaration and removed script yield the same key. An observed request alone cannot prove execution.

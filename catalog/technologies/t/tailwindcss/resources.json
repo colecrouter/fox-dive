@@ -10,12 +10,18 @@
   },
   {
     "key": "tailwindcssPage1",
-    "hosts": [
-      "cdn.jsdelivr.net"
+    "package": "@tailwindcss/browser",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
     ],
-    "tag": "script",
-    "prefix": "/npm/@tailwindcss/browser@",
-    "reason": "Tailwind browser package on jsDelivr.",
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/index.global.js"
+    ],
+    "reason": "A package CDN URL references Tailwind CSS browser assets.",
     "specificity": "identifying"
   }
 ]

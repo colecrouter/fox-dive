@@ -177,13 +177,13 @@
 						}
 					},
 					"files": {
-						"description": "Optional allowlist of exact paths within the package, e.g. dist/browser.min.js. Omit the leading slash and package name. Cover every enabled asset type and no others.",
+						"description": "Optional allowlist of explicit paths within the package, e.g. dist/browser.min.js. Script checks also accept the package entry point. Omit the leading slash and package name. Cover every enabled asset type and no others.",
 						"type": "array",
 						"minItems": 1,
 						"uniqueItems": true,
 						"items": {
 							"type": "string",
-							"pattern": "^([a-zA-Z0-9_-][a-zA-Z0-9._-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9._-]*\\.(m?js|css)$"
+							"pattern": "^([a-zA-Z0-9_-][a-zA-Z0-9._-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9.+-]*\\.(m?js|css)$"
 						}
 					}
 				},
