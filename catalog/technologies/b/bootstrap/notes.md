@@ -41,3 +41,9 @@ The [Bootstrap 3.3.7 release](https://blog.getbootstrap.com/2016/07/25/bootstrap
 Use an exact host and full path for each script. A generic local `bootstrap.min.js`, Popper, React Bootstrap, Bootstrap Icons, a source map, a preload, a query-only URL and incorrect timing initiators remain distinct controls. Bootstrap 3 registered the jQuery Button plugin without `window.bootstrap`, while the Bootstrap 4 files exposed both. A generic Button binding alone is insufficient to cover custom builds. URL observations indicate a declaration or request. They cannot establish response contents, component use or an installed version. A cleared timing buffer or renamed and bundled files can hide these paths.
 
 Focused fixtures passed (13 positive, 19 control). Secondary findings were expected CDN ownership and independently recognized Popper and Element Plus controls.
+
+## Runtime constructor pairs, 27 December 2026
+
+The 02:12 UTC rendered freeze at `5923cc2` matched 26/27 positives and 0/34 controls. Replayed the earlier local distributions in fresh Chromium pages with networking blocked. Removed injected scripts before collecting runtime signals. Require modal handleUpdate and collapse toggle on the constructor prototypes within one registration system. The jQuery plugins qualified on 3.3.7 and 4.5.3. The bootstrap namespace qualified on 4.5.3 and 5.3.9. jQuery and Popper alone stayed clear, with both libraries correctly reported.
+
+One iteration retained the fixed outcomes and added 2/2 positives with 0/2 control matches. A local bundle exposing both constructors matched. A partial namespace and methods split across registration systems did not qualify. The isolated programmatic Button exposes neither pair and has no direct target votes. Its active class and pressed state overlap the native control. Keep that abstention.

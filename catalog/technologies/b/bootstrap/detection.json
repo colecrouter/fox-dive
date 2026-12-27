@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "bootstrapModalApi",
+        "bootstrapCollapseApi"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "bootstrapModalPlugin",
+        "bootstrapCollapsePlugin"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

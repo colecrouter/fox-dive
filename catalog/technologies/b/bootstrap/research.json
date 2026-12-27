@@ -1,11 +1,11 @@
 {
   "runtime": {
     "status": "investigated",
-    "reason": "The downloaded 3.3.7 and 4.5.3 files registered a jQuery Button plugin; only 4.5.3 exposed window.bootstrap. The jQuery and Popper control had neither. No runtime rule for customized or individually bundled components was verified."
+    "reason": "Verified paired modal and collapse methods on the jQuery constructors in 3.3.7 and 4.5.3 and namespace constructors in 4.5.3 and 5.3.9. Individual bundled components may expose neither pair."
   },
   "javascript": {
-    "status": "untested",
-    "reason": "The runner executes bundled code but does not score its AST. An owned bundle signature might cover programmatic usage."
+    "status": "investigated",
+    "reason": "The programmatic Button bundle supplied no direct target votes. Generic active and pressed button states can be reproduced by native controls."
   },
   "css": {
     "status": "investigated",

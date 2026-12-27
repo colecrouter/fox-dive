@@ -1,0 +1,62 @@
+[
+  {
+    "key": "bootstrapModalApi",
+    "runtime": {
+      "path": [
+        "Modal",
+        "prototype",
+        "handleUpdate"
+      ],
+      "type": "function",
+      "global": "bootstrap"
+    },
+    "specificity": "supporting",
+    "reason": "bootstrap.Modal.prototype.handleUpdate is a function."
+  },
+  {
+    "key": "bootstrapCollapseApi",
+    "runtime": {
+      "path": [
+        "Collapse",
+        "prototype",
+        "toggle"
+      ],
+      "type": "function",
+      "global": "bootstrap"
+    },
+    "specificity": "supporting",
+    "reason": "bootstrap.Collapse.prototype.toggle is a function."
+  },
+  {
+    "key": "bootstrapModalPlugin",
+    "runtime": {
+      "path": [
+        "fn",
+        "modal",
+        "Constructor",
+        "prototype",
+        "handleUpdate"
+      ],
+      "type": "function",
+      "global": "jQuery"
+    },
+    "specificity": "supporting",
+    "reason": "jQuery.fn.modal.Constructor.prototype.handleUpdate is a function."
+  },
+  {
+    "key": "bootstrapCollapsePlugin",
+    "runtime": {
+      "path": [
+        "fn",
+        "collapse",
+        "Constructor",
+        "prototype",
+        "toggle"
+      ],
+      "type": "function",
+      "global": "jQuery"
+    },
+    "specificity": "supporting",
+    "reason": "jQuery.fn.collapse.Constructor.prototype.toggle is a function."
+  }
+]

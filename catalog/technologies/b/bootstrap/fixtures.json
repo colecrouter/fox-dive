@@ -12,7 +12,15 @@
     "<style>.carousel.pointer-event{touch-action:pan-y}.navbar-nav .dropdown-menu{position:static}.list-group-item-action{text-align:inherit}.btn-group-vertical{align-items:flex-start}</style>",
     "<script src=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js\"></script>",
     "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js?cache=1\"></script>",
-    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.bundle.min.js\"></script>"
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.bundle.min.js\"></script>",
+    {
+      "bootstrapModalApi": true,
+      "bootstrapCollapseApi": true
+    },
+    {
+      "bootstrapModalPlugin": true,
+      "bootstrapCollapsePlugin": true
+    }
   ],
   "negative": [
     "<div class=\"container row\"><button class=\"btn btn-primary\" data-toggle=\"modal\">",
@@ -33,6 +41,18 @@
     "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js.map\"></script>",
     "<script src=\"https://maxcdn.bootstrapcdn.com.example.test/bootstrap/3.3.7/js/bootstrap.min.js\"></script>",
     "<link rel=\"preload\" as=\"script\" href=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js\">",
-    "<!-- <script src=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js\"></script> -->"
+    "<!-- <script src=\"https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/js/bootstrap.min.js\"></script> -->",
+    {
+      "bootstrapCollapseApi": true
+    },
+    {
+      "bootstrapModalApi": true
+    },
+    {
+      "bootstrapCollapsePlugin": true
+    },
+    {
+      "bootstrapModalPlugin": true
+    }
   ]
 }
