@@ -5,7 +5,10 @@
     "<link rel=\"stylesheet\" href=\"/styles/katex-swap.css\"><script>const text = katex.renderToString(\"a\")</script>",
     "<script>katex.render(formula, output)</script>",
     "<script>const html = katex.renderToString(formula)</script>",
-    "<style>@import \"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.min.css\";</style>"
+    "<style>@import \"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.min.css\";</style>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.js\"></script>",
+    "<script type=\"module\" src=\"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.mjs\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.css\">"
   ],
   "negative": [
     "<link rel=\"stylesheet\" href=\"/styles/katex-swap.css\">"

@@ -25,3 +25,9 @@ Both renderer calls name KaTeX without a stylesheet link. The old combination is
 The cdnjs KaTeX stylesheet can be declared by a CSS import. Require its exact versioned path. CSSOM cannot expose imports inside unreadable sheets. Generic math typography is ambiguous.
 
 At 19:19 UTC on `b183301`, froze 12/12 positive matches and 0/4 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Closing regression review, 27 December 2026
+
+Verified [KaTeX on cdnjs](https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js) for 0.16.11 and 0.16.21. Classic, minified and module scripts and both regular CSS variants returned the expected content types. Both swap CSS variants returned 404 on this provider. A generic CDN host cannot identify the renderer.
+
+At 22:08 UTC on `46320a7`, froze 13/13 positives and 0/4 control hits. One iteration retained the fixed decisions and matched 4/4 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

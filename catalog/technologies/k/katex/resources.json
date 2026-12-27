@@ -32,5 +32,49 @@
     "initiator": "link",
     "reason": "Versioned KaTeX stylesheet declared or observed on cdnjs.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "katexCdnjsScript",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/KaTeX/{version}/katex.js",
+    "initiator": "script",
+    "reason": "Versioned katex.js declared or observed on cdnjs.cloudflare.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "katexCdnjsMin",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/KaTeX/{version}/katex.min.js",
+    "initiator": "script",
+    "reason": "Versioned katex.min.js declared or observed on cdnjs.cloudflare.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "katexCdnjsModule",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/KaTeX/{version}/katex.mjs",
+    "initiator": "script",
+    "reason": "Versioned katex.mjs declared or observed on cdnjs.cloudflare.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "katexCdnjsStyle",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/ajax/libs/KaTeX/{version}/katex.css",
+    "initiator": "link",
+    "reason": "Versioned katex.css declared or observed on cdnjs.cloudflare.com.",
+    "specificity": "distinctive"
   }
 ]

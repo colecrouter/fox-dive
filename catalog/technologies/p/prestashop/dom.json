@@ -45,5 +45,16 @@
     },
     "reason": "Inline PrestaShop configuration declares the cart and storefront page.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "prestashopEvents",
+    "probe": {
+      "inlineAny": [
+        "prestashop.on(",
+        "prestashop.emit("
+      ]
+    },
+    "reason": "Inline script registers or emits a PrestaShop storefront event.",
+    "specificity": "distinctive"
   }
 ]

@@ -79,3 +79,9 @@ The named storefront declaration and static_token survive different property ord
 A named prestashop declaration with cart and page_name can stand alone even if URLs and static_token are omitted. A generic cart widget or a token shared with thirty bees cannot. Rewritten keys can hide this signal.
 
 At 19:19 UTC on `b183301`, froze 16/19 positive matches and 0/8 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Closing regression review, 27 December 2026
+
+The [front-office event bus](https://devdocs.prestashop-project.org/9/themes/reference/javascript-events/) exposes prestashop.on and prestashop.emit. Generic event names such as updatedCart cannot establish attribution alone. Literal calls may miss aliases or alternate spacing. Theme and cart markup alone remain ambiguous.
+
+At 22:08 UTC on `46320a7`, froze 17/20 positives and 0/8 control hits. One iteration retained the fixed decisions and matched 2/2 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

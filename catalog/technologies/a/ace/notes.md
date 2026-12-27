@@ -25,3 +25,9 @@ Tested the factory with an element ID and a container variable. An unqualified e
 The cdnjs distribution uses ace rather than the npm name ace-builds. A typed script preload declares the editor. A shared CDN host and separate mode files cannot establish the core script.
 
 At 19:19 UTC on `b183301`, froze 9/9 positive matches and 0/3 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Closing regression review, 27 December 2026
+
+Verified [Ace on cdnjs](https://cdnjs.cloudflare.com/ajax/libs/ace/1.44.0/ace.js) for 1.36.2 and 1.44.0. Both ace.js and ace.min.js returned JavaScript. Match exact core paths including typed preloads. A CDN host, theme or mode alone cannot identify the editor.
+
+At 22:08 UTC on `46320a7`, froze 10/10 positives and 0/3 control hits. One iteration retained the fixed decisions and matched 1/1 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

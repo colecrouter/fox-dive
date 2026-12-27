@@ -33,3 +33,9 @@ At 19:19 UTC on `b183301`, froze 6/7 positive matches and 0/3 control hits. One 
 The [development example](../../../../tools/evaluation/fixtures/development/services.json) declares the tracking image without calling fbq. An HTML parser with scripting disabled can expose an img, while Chromium with scripting enabled exposes raw fallback text. Check the Facebook /tr endpoint in both representations. A bare Facebook host or an unrelated noscript block cannot identify Pixel. Neither declaration establishes a request or a successful event.
 
 At 19:33 UTC on `f225ca6`, froze the development cases at 7/8 positives and 0/3 control hits. One iteration recovered the parsed image as Likely for 8/8 fixed positives and retained all controls. The added protocol-relative image and Chromium fallback both matched as Likely. Only the expected Pixel example matched the new checks across 254 development markup inputs. The raw fallback probe compares literal fragments within one bounded block. It can miss rewritten or oversized fallbacks and cannot distinguish markup inside comments.
+
+## Closing regression review, 27 December 2026
+
+[Meta Pixel](https://developers.facebook.com/docs/meta-pixel/get-started/) can initialize a queue using an alias. A global fbq binding plus a command in the same script survives that rewrite. Generic queue operations alone are ambiguous. The exact en_US loader also identifies the product through script timing after removal. Other locales and rewritten paths may be missed.
+
+At 22:08 UTC on `46320a7`, froze 10/10 positives and 0/3 control hits. One iteration retained the fixed decisions and matched 2/2 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

@@ -22,5 +22,17 @@
         "initiatorType": "beacon"
       }
     ]
+  },
+  {
+    "pattern": "Removed Meta Pixel loader",
+    "expected": true,
+    "source": "Simulated script timing for https://connect.facebook.net/en_US/fbevents.js?cache=1",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://connect.facebook.net/en_US/fbevents.js?cache=1",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

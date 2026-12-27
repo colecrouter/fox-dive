@@ -17,3 +17,9 @@ Focused fixtures passed by 16:39:10 CST during the shared three-entry run (77 se
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/googletagmanager.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Closing regression review, 27 December 2026
+
+[Container installation](https://developers.google.com/tag-platform/tag-manager/protocol-relative-url) includes an iframe fallback. Chromium with scripting enabled preserves it as raw text. Require the iframe and container URL together in one noscript block. The gtag loader alone remains ambiguous. Escaped or oversized fallback text may be invisible.
+
+At 22:08 UTC on `46320a7`, froze 6/6 positives and 0/3 control hits. One iteration retained the fixed decisions and matched 1/1 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

@@ -10,5 +10,17 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Removed cdnjs KaTeX script",
+    "expected": true,
+    "source": "Simulated script timing for https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.min.js",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.21/katex.min.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

@@ -27,3 +27,9 @@ The constructor survives switching from a selector and theme to a container refe
 The publisher serves Quill 1.3.7 separately from npm CDNs. Match the versioned minified editor path. A generic quill filename on an arbitrary host is insufficient.
 
 At 19:19 UTC on `b183301`, froze 9/9 positive matches and 0/4 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Closing regression review, 27 December 2026
+
+Verified the [Quill publisher CDN](https://cdn.quilljs.com/1.3.6/quill.snow.css) for 1.3.6 and 1.3.7. The full, minified and core scripts and core, Snow and Bubble styles redirect to jsDelivr. Match the declared publisher URL as well as package paths. Theme filenames on unrelated hosts are ambiguous. A stylesheet does not establish editor activation.
+
+At 22:08 UTC on `46320a7`, froze 10/10 positives and 0/4 control hits. One iteration retained the fixed decisions and matched 6/6 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

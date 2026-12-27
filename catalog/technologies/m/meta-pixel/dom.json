@@ -39,5 +39,16 @@
     },
     "reason": "Noscript fallback declares the Facebook Pixel tracking image.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "metaPixelGlobal",
+    "probe": {
+      "inlineAll": [
+        "window.fbq",
+        "fbq("
+      ]
+    },
+    "reason": "Inline script references the window.fbq binding and invokes the Pixel command API.",
+    "specificity": "distinctive"
   }
 ]

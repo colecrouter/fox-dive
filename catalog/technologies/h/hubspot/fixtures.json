@@ -15,7 +15,8 @@
     "<div class=\"hs-form-frame\" data-region=\"test1\" data-form-id=\"a7ff64d0-2e8a-4768-b9ee-90b8899cfe72\" data-portal-id=\"1\"></div><script src=\"https://js-test1.hsforms.net/forms/embed/1.js\"></script>",
     "<script>hbspt.forms.create(formOptions)</script>",
     "<script>var _hsq = window._hsq || []; _hsq.push([\"trackPageView\"])</script>",
-    "<form class=\"hs-form hs-form-private\" id=\"hsForm_7cfc8a4b-8ee0-4ab4-87c4-cc1e5f087270_2\"></form>"
+    "<form class=\"hs-form hs-form-private\" id=\"hsForm_7cfc8a4b-8ee0-4ab4-87c4-cc1e5f087270_2\"></form>",
+    "<form class=\"contact hs-form-660a6db9-e6e7-4715-8a86-e124d966e21c\" id=\"hsForm_660a6db9-e6e7-4715-8a86-e124d966e21c_news\"></form>"
   ],
   "negative": [
     "<img src=\"https://f.hubspotusercontent00.net/hubfs/1/logo.png\"><a href=\"https://share.hsforms.com/abc\">Form</a>",

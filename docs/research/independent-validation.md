@@ -149,3 +149,11 @@ Separately, we checked four additional registry releases selected by the coordin
 ### Closing replay
 
 After the setup above, run `vp exec node tests/validation/fresh.mts closing`. The corpus digest is `9590e0c7881528ad33b7cdb06fb224680a3401c33ac181c9c8e63982c344b865`. The first 13 declaration rows are page examples. The final seven are CDN and timing cases. The original and follow-up cohorts retained their earlier digests, all 54 matches and zero hits across 93 assigned controls.
+
+### Closing regression results
+
+After disclosure, production catalogue `a4d59cad4907b3bb` replayed the unchanged closing corpus with 6/6 applications, 19/20 declarations and 0/44 assigned control hits. Six misses became Likely with no changes to other decisions. The remaining MediaWiki stylesheet case is deferred. The results above remain the independent scores.
+
+The Chromium 161 diagnostic now matches 17/18 HTML declarations, including the Google Tag Manager fallback through raw noscript text. The only miss is the same MediaWiki case. For the separate timing diagnostic, intercept the en_US Meta Pixel loader, unminified Ace script, minified KaTeX script and Quill Snow stylesheet locally. A fetch alone matched none of those product rules. Loading with the corresponding script or stylesheet element and removing it retained all four signals through Resource Timing.
+
+Across the seven affected entries, fixed development decisions remained at 97/101 positives and 0/31 control hits. All 17 added cases matched. The four earlier misses are three ambiguous PrestaShop markup cases and an unverified HubSpot response header.

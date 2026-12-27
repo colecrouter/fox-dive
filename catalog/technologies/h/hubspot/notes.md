@@ -75,3 +75,9 @@ The [v2 renderer](https://js.hsforms.net/forms/embed/v2.js) constructs an hsForm
 The [homepage](https://www.hubspot.com/), [blog](https://blog.hubspot.com/), [academy](https://academy.hubspot.com/), [knowledge base](https://knowledge.hubspot.com/), [German](https://www.hubspot.de/) and [French](https://www.hubspot.fr/) homepages all returned HTTP 200 and X-Hs headers on GET. None returned X-Powered-By. The synthetic HubSpot value remains unverified. No header rule or label change.
 
 At 19:33 UTC on `f225ca6`, froze the rendered development cases at 29/31 positives and 0/6 control hits. One iteration recovered the stripped legacy form as Likely for 30/31 fixed positives, retained all controls and matched the one added instance variation. The synthetic CMS header is the sole remaining miss. The revised selector matched only the expected legacy form across 254 development markup inputs.
+
+## Closing regression review, 27 December 2026
+
+[Legacy form identifiers](https://community.hubspot.com/t/upcoming-form-element-id-attribute-is-being-changed-to-be-more-unique/17264) can survive sanitization with only the ID-specific class. Pair the hyphenated hsForm_ instance ID with an hs-form- class token on the same form. This cannot compare the two UUIDs. A form class alone is weak.
+
+At 22:08 UTC on `46320a7`, froze 31/32 positives and 0/6 control hits. One iteration retained the fixed decisions and matched 1/1 added cases. See the [closing replay](../../../../docs/research/independent-validation.md#closing-regression-results).

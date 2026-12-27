@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Raw noscript text declares a Google Tag Manager container iframe."
+  }
+}

@@ -15,7 +15,8 @@
       "dist/quill.core.js",
       "dist/quill.snow.css",
       "dist/quill.core.css",
-      "dist/quill.bubble.css"
+      "dist/quill.bubble.css",
+      "dist/quill.min.js"
     ],
     "reason": "Quill distribution file referenced or observed on a package CDN (quill).",
     "specificity": "identifying"
@@ -29,6 +30,61 @@
     "path": "/{version}/quill.min.js",
     "initiator": "script",
     "reason": "Versioned Quill editor script on the publisher CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "quillPublisherSource",
+    "hosts": [
+      "cdn.quilljs.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/quill.js",
+    "initiator": "script",
+    "reason": "Versioned quill.js declared or observed on cdn.quilljs.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "quillPublisherCore",
+    "hosts": [
+      "cdn.quilljs.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/quill.core.js",
+    "initiator": "script",
+    "reason": "Versioned quill.core.js declared or observed on cdn.quilljs.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "quillPublisherBase",
+    "hosts": [
+      "cdn.quilljs.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/{version}/quill.core.css",
+    "initiator": "link",
+    "reason": "Versioned quill.core.css declared or observed on cdn.quilljs.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "quillPublisherSnow",
+    "hosts": [
+      "cdn.quilljs.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/{version}/quill.snow.css",
+    "initiator": "link",
+    "reason": "Versioned quill.snow.css declared or observed on cdn.quilljs.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "quillPublisherBubble",
+    "hosts": [
+      "cdn.quilljs.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/{version}/quill.bubble.css",
+    "initiator": "link",
+    "reason": "Versioned quill.bubble.css declared or observed on cdn.quilljs.com.",
     "specificity": "distinctive"
   }
 ]

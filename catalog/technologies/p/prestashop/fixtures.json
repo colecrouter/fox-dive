@@ -8,7 +8,9 @@
     "<script src=\"/modules/ps_imageslider/js/homeslider.js\"></script>",
     "<script defer src=\"https://shop.example/store/modules/ps_imageslider/js/homeslider.js?v=2\"></script>",
     "<script>var prestashop={static_token:'token',urls:{}}</script>",
-    "<script>var prestashop={\"page\":{\"page_name\":\"index\"},\"cart\":{}}</script>"
+    "<script>var prestashop={\"page\":{\"page_name\":\"index\"},\"cart\":{}}</script>",
+    "<script>prestashop.on(\"updatedProduct\", refreshDetails)</script>",
+    "<script>window.prestashop.emit(\"updateCart\", change)</script>"
   ],
   "negative": [
     "<meta name=\"generator\" content=\"thirty bees\">",

@@ -5,9 +5,10 @@
     ],
     "tag": "script",
     "path": "/en_US/fbevents.js",
-    "reason": "Meta Pixel script on connect.facebook.net at /en_US/fbevents.js.",
+    "reason": "Meta Pixel loader declared or observed on connect.facebook.net at /en_US/fbevents.js.",
     "key": "svcMetaPixel0",
-    "specificity": "identifying"
+    "specificity": "identifying",
+    "initiator": "script"
   },
   {
     "key": "metaPixelImg",

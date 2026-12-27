@@ -43,5 +43,11 @@
     },
     "reason": "Inline script declares a HubSpot tracking queue command.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "hubspotFormInstance",
+    "selector": "form[id^=\"hsForm_\"][id*=\"-\"]:not(.hs-form):is([class^=\"hs-form-\"],[class*=\" hs-form-\"])",
+    "reason": "Legacy HubSpot form instance ID paired with a prefixed form class after sanitization.",
+    "specificity": "distinctive"
   }
 ]

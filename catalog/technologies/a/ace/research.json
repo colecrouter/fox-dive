@@ -17,6 +17,6 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "The cdnjs distribution uses ace rather than the npm name ace-builds. A typed script preload declares the editor. A shared CDN host and separate mode files cannot establish the core script."
+    "reason": "The cdnjs distribution uses ace rather than the npm name ace-builds. A typed script preload declares the editor. A shared CDN host and separate mode files cannot establish the core script. Verified distribution variants on cdnjs.cloudflare.com. Only exact versioned core asset paths qualify on this host."
   }
 }

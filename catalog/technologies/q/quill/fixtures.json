@@ -4,7 +4,13 @@
     "<script src=\"https://unpkg.com/quill@2.0.3/dist/quill.js\"></script>",
     "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css\">",
     "<script>const editor = new Quill(container)</script>",
-    "<script defer src=\"https://cdn.quilljs.com/1.3.7/quill.min.js?v=1\"></script>"
+    "<script defer src=\"https://cdn.quilljs.com/1.3.7/quill.min.js?v=1\"></script>",
+    "<script src=\"https://cdn.quilljs.com/1.3.7/quill.js\"></script>",
+    "<script src=\"https://cdn.quilljs.com/1.3.7/quill.core.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.quilljs.com/1.3.7/quill.core.css\">",
+    "<style>@import \"https://cdn.quilljs.com/1.3.7/quill.snow.css\";</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.quilljs.com/1.3.7/quill.bubble.css\">",
+    "<script src=\"https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js\"></script>"
   ],
   "negative": [
     "<article class=\"ql-container\"><div class=\"ql-editor\"></div></article>"

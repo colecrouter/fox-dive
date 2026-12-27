@@ -17,6 +17,6 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "The cdnjs KaTeX stylesheet can be declared by a CSS import. Require its exact versioned path. CSSOM cannot expose imports inside unreadable sheets. Generic math typography is ambiguous."
+    "reason": "The cdnjs KaTeX stylesheet can be declared by a CSS import. Require its exact versioned path. CSSOM cannot expose imports inside unreadable sheets. Generic math typography is ambiguous. Verified distribution variants on cdnjs.cloudflare.com. Only exact versioned core asset paths qualify on this host."
   }
 }

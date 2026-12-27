@@ -16,5 +16,16 @@
     "reason": "Google Tag Manager fallback iframe with a container ID prefix.",
     "key": "gtmFrame",
     "specificity": "distinctive"
+  },
+  {
+    "key": "gtmFallback",
+    "probe": {
+      "noscriptAll": [
+        "<iframe",
+        "//www.googletagmanager.com/ns.html?id=GTM-"
+      ]
+    },
+    "reason": "Raw noscript text declares a Google Tag Manager container iframe.",
+    "specificity": "distinctive"
   }
 ]

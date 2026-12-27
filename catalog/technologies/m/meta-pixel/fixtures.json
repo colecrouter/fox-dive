@@ -4,7 +4,8 @@
     "<script src=\"//connect.facebook.net/en_US/fbevents.js?v=2\"></script>",
     "<script>const url='//connect.facebook.net/fr_FR/fbevents.js';load(url);fbq(\"init\",pixelId)</script>",
     "<script>window.fbq.queue = []; fbq(\"track\",\"PageView\")</script>",
-    "<body><noscript><img src=\"//www.facebook.com/tr?id=123&amp;noscript=1\"></noscript></body>"
+    "<body><noscript><img src=\"//www.facebook.com/tr?id=123&amp;noscript=1\"></noscript></body>",
+    "<script>const enqueue = window.fbq = function () { enqueue.queue.push(arguments) }; enqueue.queue = []; fbq(\"init\", id)</script>"
   ],
   "negative": [
     "<script src=\"https://connect.facebook.net/en_US/sdk.js\"></script>"

@@ -1,7 +1,7 @@
 {
   "timing": {
     "status": "investigated",
-    "reason": "The Chromium test intercepts image and beacon requests locally. A noscript image in markup does not supply a request observation."
+    "reason": "The Chromium test intercepts image and beacon requests locally. A noscript image in markup does not supply a request observation. Script timing can retain the en_US loader after removal. A fetch alone does not establish a loader."
   },
   "runtime": {
     "status": "untested",
@@ -9,6 +9,6 @@
   },
   "dom": {
     "status": "investigated",
-    "reason": "The fbq queue and a call together cover a consent stub without a loader. The loader and call remain an alternative. A Facebook SDK script alone does not identify Pixel. The fallback can be a parsed tracking image or literal noscript text. Alternate escaping and oversized blocks can hide the latter."
+    "reason": "The fbq queue and a call together cover a consent stub without a loader. The loader and call remain an alternative. A Facebook SDK script alone does not identify Pixel. The fallback can be a parsed tracking image or literal noscript text. Alternate escaping and oversized blocks can hide the latter. Inline script references the window.fbq binding and invokes the Pixel command API."
   }
 }

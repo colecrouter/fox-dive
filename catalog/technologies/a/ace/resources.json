@@ -28,5 +28,16 @@
     "initiator": "script",
     "reason": "Versioned Ace editor script declared or observed on cdnjs.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "aceCdnjsSource",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/ace/{version}/ace.js",
+    "initiator": "script",
+    "reason": "Versioned ace.js declared or observed on cdnjs.cloudflare.com.",
+    "specificity": "distinctive"
   }
 ]

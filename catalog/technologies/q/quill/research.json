@@ -17,6 +17,6 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "The publisher serves Quill 1.3.7 separately from npm CDNs. Match the versioned minified editor path. A generic quill filename on an arbitrary host is insufficient."
+    "reason": "The publisher serves Quill 1.3.7 separately from npm CDNs. Match the versioned minified editor path. A generic quill filename on an arbitrary host is insufficient. Verified distribution variants on cdn.quilljs.com. Only exact versioned core asset paths qualify on this host."
   }
 }
