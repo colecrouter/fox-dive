@@ -168,3 +168,7 @@ The nested pairs are correlated. No alternative owner appeared for them in this 
 Recovered the four editor misses recorded above using class structure. CKEditor 5 retains its editor methods without a live binding. ProseMirror retains EditorState in both the unmounted Tiptap export and the state-only example. The CommonJS build keeps the methods in one instance descriptor array. All four findings are Likely. Existing mounted findings kept their confidence.
 
 Replayed the same 178 Chromium development cases after control cleanup. Positive detections rose from 119/124 to 123/124. All 54 controls stayed clear, secondary findings were unchanged and the programmatic Bootstrap button remained unmatched. No labels or thresholds changed. These cases informed the detectors and do not establish independent accuracy. Delivery-only labels remain open for the CDN review.
+
+## Bootstrap follow-up, 27 December 2026
+
+The [standalone Button check](../../catalog/technologies/b/bootstrap/notes.md#standalone-button-resolution-27-december-2026) recovered the last Chromium development miss as Likely. Replayed the same 178 cases against the editor follow-up. All 124 positives matched, all 54 controls stayed clear and no other target decision or secondary finding changed. These cases were used for development. Independent coverage remains unmeasured.

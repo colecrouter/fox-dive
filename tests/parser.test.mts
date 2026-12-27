@@ -92,3 +92,12 @@ test("ProseMirror CommonJS keeps transaction methods in one instance descriptor 
 	assert.deepEqual(run([`a(b,[${methods}],[])`]).shapes, ["ProseMirror"]);
 	assert.deepEqual(run([`a(b,[${methods.slice(1)}],[${methods[0]}])`]).shapes, []);
 });
+
+test("Bootstrap registry diagnostic survives bundling but quoted source stays inert", () => {
+	const message =
+		"`Bootstrap doesn't allow more than one instance per element. Bound instance: ${Array.from(n.keys())[0]}.`";
+	const code = `console.error(${message})`;
+	assert.deepEqual(run([code]).shapes, ["Bootstrap"]);
+	assert.deepEqual(run([JSON.stringify(code)]).shapes, []);
+	assert.deepEqual(run([code.replace("Bootstrap", "CoreUI")]).shapes, []);
+});

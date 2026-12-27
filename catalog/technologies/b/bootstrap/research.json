@@ -5,7 +5,7 @@
   },
   "javascript": {
     "status": "investigated",
-    "reason": "The programmatic Button bundle supplied no direct target votes. Generic active and pressed button states can be reproduced by native controls."
+    "reason": "Bootstrap 5 component bundles retain the instance registry diagnostic. Builds that strip console calls can lose this signal. Generic active and pressed button states overlap native controls."
   },
   "css": {
     "status": "investigated",

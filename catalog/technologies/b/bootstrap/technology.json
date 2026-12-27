@@ -9,6 +9,7 @@
   ],
   "description": "CSS toolkit with interactive components.",
   "website": "https://getbootstrap.com/",
+  "structuralReason": "The bundle contains Bootstrap’s component instance registry diagnostic.",
   "icon": "icon.png",
   "status": "supported"
 }

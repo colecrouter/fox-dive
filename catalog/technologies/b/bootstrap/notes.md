@@ -59,3 +59,13 @@ Re-extracting the individual functions in the recipe located four keys in `js/sr
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 28/29 positives and 0/36 controls. One iteration retained every outcome. Confirmed targets changed from 11 to 17. Identifying evidence now includes `bootstrapComponents`, `bootstrapModalApi + bootstrapCollapseApi`, `bootstrapModalPlugin + bootstrapCollapsePlugin`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Standalone Button resolution, 27 December 2026
+
+At 05:07 UTC the rendered freeze at `4409172` matched 28/29 positives and 0/15 controls. One iteration recovered the programmatic Button as Likely, bringing the same cases to 29/29 and 0/15 with 17 Confirmed. Secondary products remained Element Plus, Popper, cdnjs and jsDelivr.
+
+The published Bootstrap 5 `js/src/dom/data.js` instance registry emits a distinctive console.error template when a second component tries to register on an element. Check the call and both literal parts in the parsed script. The error need never fire. Native pressed state is shared with ordinary toggles. Even the paired DATA_KEY and EVENT_KEY getters with a bs. prefix occur in CoreUI's Bootstrap compatibility build.
+
+Bundled Button, Alert, Modal and Collapse separately from both js/src and js/dist with esbuild minification and legal comments removed. All 40 builds from 5.0.0, 5.1.2, 5.2.2, 5.3.3 and 5.3.9 matched, as did all five published bootstrap.min.js files. Both coreui.min.js and bootstrap.min.js in @coreui/coreui 5.10.0 stayed clear. The mdb-ui-kit 9.4.0 UMD bundle matched and its source includes Bootstrap's registry under src/js/bootstrap/src/dom/data.js. This supports presence of Bootstrap code without identifying its host package, component or version.
+
+Stripping console calls, lowering template literals or omitting the registry removes this route. Bootstrap 3 and 4 still rely on other evidence. No generic toggle rules or fingerprint threshold changes were needed.
