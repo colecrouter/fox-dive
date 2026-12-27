@@ -7,6 +7,7 @@
     "visualization"
   ],
   "package": "d3-array",
+  "structuralReason": "The bisector center method calls its left search with a reduced upper bound and chooses between adjacent indices.",
   "label": "D3 modules",
   "website": "https://d3js.org/",
   "status": "supported",

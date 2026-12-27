@@ -1,0 +1,34 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "ES5 lowering changed the function hashes in Vega. The bisector still connects center to left and selects adjacent indices. Builds that remove the factory rely on remaining fingerprints."
+  },
+  "dom": {
+    "status": "not applicable",
+    "reason": "Array operations produce data without prescribing markup."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Array operations require no styles."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "In Chromium the standalone script exposes d3.bisector before use. d3-path exposes only the shared namespace of those two signals. A bundled center lookup leaves both absent."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "Standalone distribution paths may identify the package. The Vega URL cannot establish retained modules."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed standalone script might leave a resource entry. The combined build has no separate array request."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client array operations have no associated server metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The library requires no document response header."
+  }
+}

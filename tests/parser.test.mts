@@ -14,7 +14,19 @@ C.prototype._trySubscribe=function(x){return this._subscribe(x)}`;
 const effect = `const k=Symbol.for("effect/Effect"),v={_A:x,_E:y,_R:z},p={[k]:v,[Symbol.iterator](){return new Wrap(this)}}`;
 const toolkit = `function slice(name,actions,caseReducers){let r,other;return {name,actions,caseReducers,reducer:function(s,a){return r(s,a)},getInitialState:function(){return r.getInitialState()}}}`;
 const store = `function store(){let s,t,l=new Set,m=new Set;const setState=(x,y)=>{if(!Object.is(x,s)){let old=s;s=Object.assign({},s,x);l.forEach(f=>f(s,old))}};return{setState,getState:()=>s,subscribe:f=>(l.add(f),()=>l.delete(f))}}`;
+const bisector = `function search(l,r,d){return {left:l,right:r,center:function(a,x,lo,hi){
+var i=l(a,x,lo,hi-1);return i>lo&&d(a[i-1],x)>-d(a[i],x)?i-1:i}}}`;
 for (const [name, code, changes] of [
+	[
+		"d3-array",
+		bisector,
+		[
+			["var i=", "var l=r,i="],
+			["l(a,x,", "l(x,a,"],
+			["hi-1", "hi"],
+			["?i-1", "?lo-1"],
+		],
+	],
 	[
 		"RxJS",
 		rx,

@@ -42,6 +42,8 @@ The [chart receipt](../../tests/validation/fresh/charts.json) records five npm r
 
 Recharts and modern Vega each matched all eight mapped D3 packages. Vega's ES5 bundle matched seven. Its d3-array code produced one base vote where the modern build produced three. Both variants include d3-shape. The two Vega outputs are correlated.
 
+After disclosure, the [d3-array bisector check](../../catalog/technologies/d/d3-array/notes.md) recovered Vega ES5 as Likely. Catalogue `114d18c6095866d4` replayed 24/24 with no other chart decision changes. The application and declaration findings were unchanged. The original independent score remains 23/24.
+
 ## Replay
 
 From the repository root with project dependencies installed, run the following. The final command downloads the two scored registry archives and checks the frozen archive, file and map hashes. An archive directory containing files named by SHA-256 with a `.tgz` suffix can replace `--download`.

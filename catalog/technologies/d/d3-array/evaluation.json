@@ -1,0 +1,76 @@
+[
+  {
+    "expected": true,
+    "pattern": "Accessor bisector",
+    "bundle": {
+      "entry": "d3-array",
+      "exports": [
+        "bisector"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-array"
+  },
+  {
+    "expected": true,
+    "pattern": "Numeric bisection",
+    "bundle": {
+      "entry": "d3-array",
+      "exports": [
+        "bisectLeft",
+        "bisectRight",
+        "bisectCenter"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-array"
+  },
+  {
+    "expected": true,
+    "pattern": "Axis ticks",
+    "bundle": {
+      "entry": "d3-array",
+      "exports": [
+        "ticks",
+        "tickStep",
+        "range"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-array"
+  },
+  {
+    "expected": true,
+    "pattern": "Quantiles",
+    "bundle": {
+      "entry": "d3-array",
+      "exports": [
+        "quantile",
+        "median",
+        "mean"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-array"
+  },
+  {
+    "expected": true,
+    "pattern": "Summary statistics",
+    "bundle": {
+      "entry": "d3-array",
+      "exports": [
+        "extent",
+        "mean"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/d3-array"
+  },
+  {
+    "expected": false,
+    "pattern": "Lodash sorted insertion bounds",
+    "bundle": {
+      "entry": "lodash-es",
+      "exports": [
+        "sortedIndex",
+        "sortedLastIndex"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/lodash-es"
+  }
+]
