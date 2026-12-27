@@ -30,6 +30,12 @@ A third independent author supplied [publisher examples with source links](../..
 - MapLibre and Mapbox stylesheet declarations missed. Both entries restrict package detection to scripts. MapLibre's caret range also falls outside the shared version grammar. Mapbox uses its own host. Decide how to distinguish map styling from a loaded library before broadening either rule.
 - Bootstrap, Vue, Leaflet and Swiper declarations matched. A URL alone cannot establish delivery or execution.
 
+### Declaration regression replay
+
+After the trial, [CKEditor](../../catalog/technologies/c/ckeditor/notes.md), [MapLibre](../../catalog/technologies/m/maplibre-gl-js/notes.md) and [Mapbox](../../catalog/technologies/m/mapbox-gl-js/notes.md) gained publisher or package stylesheet coverage. Catalogue `19edacb7fad95144` recovered all five disclosed misses as Likely. The same declarations scored 11/11 with five Confirmed and 0/15 assigned control hits. All 16 applications and 35 controls kept the decisions from the Earcut follow-up. The previous independent result remains 6/11.
+
+A separate synthetic sweep checked package roots, explicit files, transformed scripts and initiator boundaries for 49 packages. All 1,781 checks passed for each of a numeric version, a literal caret range and an encoded caret range. These checks establish URL routing only. The Chromium development replay matched 128/128 positives with 0/54 control activations, including two new removed-link cases.
+
 ## Published bundles
 
 The [chart receipt](../../tests/validation/fresh/charts.json) records five npm releases selected for visualization workloads. Before scanning, the existing source-map reader counted mapped segments for all ten catalogue D3 packages in distribution JavaScript with adjacent maps outside source directories. Only Recharts 2.15.4 and Vega 5.30.0 yielded eligible package labels. Plot had no matching maps. Vega-Lite and Vega Embed had no mapped target segments. Absence of a mapping supplied no negative label. Only JavaScript entered detection.

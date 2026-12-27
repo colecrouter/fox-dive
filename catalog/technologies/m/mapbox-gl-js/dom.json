@@ -10,11 +10,5 @@
     "selector": ".mapboxgl-marker:not(.maplibregl-marker)[class*=\"mapboxgl-marker-anchor-\"] > svg",
     "reason": "Anchored mapboxgl marker with its default SVG.",
     "specificity": "distinctive"
-  },
-  {
-    "key": "mapboxPublisher",
-    "selector": "script[src^=\"https://api.mapbox.com/mapbox-gl-js/v\"][src$=\"/mapbox-gl.js\"]:not([src*=\"?\"]):not([src*=\"#\"])",
-    "reason": "Mapbox GL JS versioned publisher script.",
-    "specificity": "distinctive"
   }
 ]

@@ -81,7 +81,7 @@
 						"minLength": 1
 					},
 					"initiator": {
-						"description": "Exact Resource Timing initiator type or list of alternatives for request rules. For script tags only the string script is allowed, to also detect removed scripts.",
+						"description": "Exact Resource Timing initiator type or list of alternatives for request rules. For declarations use script with script tags or link with stylesheets to share a signal with timing.",
 						"oneOf": [
 							{
 								"type": "string",

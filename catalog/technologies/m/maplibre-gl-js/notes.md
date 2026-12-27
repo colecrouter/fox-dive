@@ -37,3 +37,9 @@ One iteration recovered the custom button with 13/13 fixed positives and 0/19 fa
 At 04:15 UTC the rendered development freeze at `02ce9f2` matched 17/17 positives and 0/24 negatives. One fixture cleanup kept the Mapbox constructor and the default and custom Mapbox markers as competing implementations. An altered MapLibre anchor tests a selector detail. It supplies no competing source. Shared evidence tests cover generic CDN parsing. The matching rules and positive cases are unchanged.
 
 The resulting evaluation matched 17/17 positives and 0/5 negatives. Three controls belong to this entry. Two earlier [pilot inputs](../../../../tools/evaluation/fixtures/development/libraries.json) remain in the evaluator, a Mapbox canvas and a documentation link. Preserve the original pilot labels separately from the catalogue cleanup. The smaller denominator is not an accuracy gain.
+
+## Publisher and stylesheet declarations, 27 December 2026
+
+Started 17:35 UTC at `e0252b9`. One iteration retained 17/17 fixed positives and 0/5 control matches. With added examples the result was 19/19 and 0/5. The disclosed [CDN examples](../../../../tests/validation/fresh/cdn.json) served as regressions.
+
+Exact maplibre-gl package files identify scripts and the distribution stylesheet. The unpkg example uses a caret range. A generic CSS name is insufficient. Chromium retained a jsDelivr stylesheet request after the link disappeared. No script or map instance was present. The 5.0.0 caret declaration and 6.23.0 stylesheet timing exercise different delivery paths. Mapbox and MapLibre can coexist, including via each other’s styles. A URL alone yields Likely and cannot establish a successful load or initialization.

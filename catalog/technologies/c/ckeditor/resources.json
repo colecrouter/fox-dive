@@ -19,5 +19,49 @@
     ],
     "reason": "A package CDN URL references CKEditor 5 assets.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "ckeditorPublisherModule",
+    "hosts": [
+      "cdn.ckeditor.com"
+    ],
+    "tag": "script",
+    "path": "/ckeditor5/{version}/ckeditor5.js",
+    "initiator": "script",
+    "reason": "CKEditor 5 module referenced or requested from the publisher CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "ckeditorPublisherUmd",
+    "hosts": [
+      "cdn.ckeditor.com"
+    ],
+    "tag": "script",
+    "path": "/ckeditor5/{version}/ckeditor5.umd.js",
+    "initiator": "script",
+    "reason": "CKEditor 5 UMD bundle referenced or requested from the publisher CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "ckeditorPublisherClassic",
+    "hosts": [
+      "cdn.ckeditor.com"
+    ],
+    "tag": "script",
+    "path": "/ckeditor5/{version}/classic/ckeditor.js",
+    "initiator": "script",
+    "reason": "CKEditor 5 Classic build referenced or requested from the publisher CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "ckeditorPublisherStyle",
+    "hosts": [
+      "cdn.ckeditor.com"
+    ],
+    "tag": "stylesheet",
+    "path": "/ckeditor5/{version}/ckeditor5.css",
+    "initiator": "link",
+    "reason": "CKEditor 5 stylesheet referenced or requested from the publisher CDN.",
+    "specificity": "distinctive"
   }
 ]

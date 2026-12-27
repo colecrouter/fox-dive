@@ -16,8 +16,7 @@ export function channelsFor(c: import("../../packages/technologies/types.mts").C
 		(c.hosts && c.tag !== "request")
 	)
 		channels.push("resources");
-	if (c.package || c.scriptSuffixes || c.tag === "request" || c.initiator === "script")
-		channels.push("timing");
+	if (c.package || c.scriptSuffixes || c.tag === "request" || c.initiator) channels.push("timing");
 	if (c.responseHeader) channels.push("responseHeaders");
 	if (c.serverTiming) channels.push("serverTiming");
 	if (c.runtime) channels.push("runtime");

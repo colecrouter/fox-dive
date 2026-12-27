@@ -135,7 +135,8 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 	assert(
 		!check.initiator ||
 			check.tag === "request" ||
-			(check.tag === "script" && check.initiator === "script"),
+			(check.tag === "script" && check.initiator === "script") ||
+			(check.tag === "stylesheet" && check.initiator === "link"),
 		id + " invalid timing initiator",
 	);
 	assert(
@@ -250,8 +251,8 @@ function indexCheck(
 			}
 		}
 
-		// A script rule may also observe removed scripts via the same key.
-		if (tag === "request" || initiator === "script") {
+		// A validated declaration and its timing entry share one signal.
+		if (tag === "request" || initiator) {
 			for (const kind of Array.isArray(initiator) ? initiator : [initiator]) {
 				assert(
 					kind === undefined || (typeof kind === "string" && kind.length),

@@ -13,3 +13,9 @@ Follow-up from [local Chromium cases](https://github.com/colecrouter/fox-dive/bl
 Started 20:09 UTC. Fixed 3/5 positives and 0/8 control matches. Compare v2 and v3 official distribution paths with MapLibre forks. Reject generic new Map calls, CSS alone and renamed local scripts. https://docs.mapbox.com/mapbox-gl-js/guides/install/ Existing component structures support rendered installations.
 
 One iteration. On fixed inputs, 4/5 positives and 0/8 controls matched. On added inputs, 5/5 positives and 0/6 controls matched. Related or control detections included MapLibre GL JS. The remaining fixed miss has ambiguous attribution. A constructor call can refer to a compatible implementation. After initialization in browser.json, runtime changes by case were colored marker (1), early MapLibre (0). One marker difference needs replication across versions before use. An intercepted browser load still matched after element removal. Timing buffer eviction can hide this evidence.
+
+## Publisher and stylesheet declarations, 27 December 2026
+
+Started 17:35 UTC at `e0252b9`. One iteration retained 9/10 fixed positives and 0/5 control matches. With added examples the result was 13/14 and 0/5. The disclosed [CDN examples](../../../../tests/validation/fresh/cdn.json) served as regressions.
+
+Exact Mapbox GL script and stylesheet filenames on the publisher and package CDNs identify distribution assets. A generic map canvas or a local stylesheet filename is insufficient. Chromium retained the package stylesheet request after removal. Synthetic script and link timings also matched versioned api.mapbox.com paths. The 2.15.0 and 3.10.0 publisher paths use the same version token as 3.37.0. Replaced the raw script selector. The existing inline constructor miss remains ambiguous with compatible implementations and supplies no URL. A URL alone yields Likely and cannot establish a successful load or initialization.

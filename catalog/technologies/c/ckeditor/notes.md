@@ -42,3 +42,9 @@ Final replay gave 6/6 and 0/4. Mounted Quill, Lexical and Tiptap stayed clear fo
 Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 6/6 positives and 0/4 control activations. Final coverage including additional cases was 8/8 with the same controls.
 
 The ckeditor5 49.3.2 browser and module distributions expose exact SDK and editor stylesheet paths. Generic published content and content-only styles are insufficient. Restored the removed stylesheet recipe as presence evidence. Chromium retained the link request after tag removal. The unpkg browser module declaration and timing each yield Likely without a live editor.
+
+## Publisher and stylesheet declarations, 27 December 2026
+
+Started 17:35 UTC at `e0252b9`. One iteration retained 8/8 fixed positives and 0/4 control matches. With added examples the result was 13/13 and 0/4. The disclosed [CDN examples](../../../../tests/validation/fresh/cdn.json) served as regressions.
+
+Exact versioned cdn.ckeditor.com paths identify the CKEditor 5 module, UMD bundle, Classic build and editor stylesheet. Generic ck-content markup remains insufficient. Synthetic timing entries for the removed Classic script, UMD script and stylesheet matched on the same keys as declarations. Checked 36.0.0 and 44.3.0 paths alongside the disclosed 49.3.2 declarations. This does not cover every legacy editor layout. A URL alone yields Likely and cannot establish a successful load or initialization.

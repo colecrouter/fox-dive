@@ -10,5 +10,29 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Removed publisher stylesheet",
+    "source": "Synthetic timing from a publisher distribution path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed publisher script",
+    "source": "Synthetic timing from a publisher distribution path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

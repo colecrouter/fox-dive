@@ -9,10 +9,18 @@
   },
   "css": {
     "status": "investigated",
-    "reason": "A standalone stylesheet may be unused. The current distribution rule requires script evidence."
+    "reason": "No CSS content fingerprint is needed. Named distribution URLs provide resource evidence even if the styles are unused."
   },
   "dom": {
     "status": "investigated",
     "reason": "Compared anchored button, image, link and SVG markers across releases with Mapbox, copied classes and malformed anchors. Arbitrary containers remain ambiguous."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact maplibre-gl package files identify scripts and the distribution stylesheet. The unpkg example uses a caret range. A generic CSS name is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained a jsDelivr stylesheet request after the link disappeared. No script or map instance was present."
   }
 }

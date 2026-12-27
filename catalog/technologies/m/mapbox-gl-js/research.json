@@ -5,6 +5,10 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+    "reason": "Chromium retained the package stylesheet request after removal. Synthetic script and link timings also matched versioned api.mapbox.com paths."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact Mapbox GL script and stylesheet filenames on the publisher and package CDNs identify distribution assets. A generic map canvas or a local stylesheet filename is insufficient."
   }
 }

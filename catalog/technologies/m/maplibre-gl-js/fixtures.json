@@ -7,7 +7,8 @@
     "<script src=\"https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js?cache=1\"></script>",
     "<script src=\"https://unpkg.com/maplibre-gl/dist/maplibre-gl.js\"></script>",
     "<button class=\"maplibregl-marker maplibregl-marker-anchor-center\">Pin</button>",
-    "<a href=\"/place\" class=\"maplibregl-marker-anchor-top-left maplibregl-marker\">Place</a>"
+    "<a href=\"/place\" class=\"maplibregl-marker-anchor-top-left maplibregl-marker\">Place</a>",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/maplibre-gl@^5.0.0/dist/maplibre-gl.css\">"
   ],
   "negative": [
     "<script>new mapboxgl.Map({container: el, style: url})</script>"

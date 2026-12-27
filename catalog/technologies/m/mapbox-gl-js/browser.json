@@ -14,5 +14,17 @@
     "html": "",
     "pattern": "early MapLibre",
     "expected": false
+  },
+  {
+    "pattern": "Distribution stylesheet after link removal",
+    "expected": true,
+    "html": "<main>Trail conditions</main>",
+    "ready": "main",
+    "package": "mapbox-gl",
+    "stylesheet": {
+      "file": "dist/mapbox-gl.css",
+      "cdn": true,
+      "remove": true
+    }
   }
 ]

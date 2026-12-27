@@ -54,5 +54,17 @@
     "ready": "button.mapboxgl-marker",
     "html": "",
     "entry": "import lib from 'mapbox-gl';const {Marker}=lib;const element=document.createElement('button');root.append(new Marker({element,anchor:'center'}).getElement())"
+  },
+  {
+    "pattern": "Distribution stylesheet after link removal",
+    "expected": true,
+    "html": "<main>Trail conditions</main>",
+    "ready": "main",
+    "package": "maplibre-gl",
+    "stylesheet": {
+      "file": "dist/maplibre-gl.css",
+      "cdn": true,
+      "remove": true
+    }
   }
 ]

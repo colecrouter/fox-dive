@@ -4,5 +4,41 @@
     "expected": true,
     "source": "https://unpkg.com/ckeditor5@49.3.2/dist/browser/ckeditor5.umd.js",
     "html": "<script type=\"module\" src=\"https://unpkg.com/ckeditor5@49.3.2/dist/browser/ckeditor5.umd.js\"></script>"
+  },
+  {
+    "pattern": "Removed Classic build",
+    "source": "Synthetic timing from a publisher distribution path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.ckeditor.com/ckeditor5/36.0.0/classic/ckeditor.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed UMD build",
+    "source": "Synthetic timing from a publisher distribution path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.ckeditor.com/ckeditor5/44.3.0/ckeditor5.umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed editor stylesheet",
+    "source": "Synthetic timing from a publisher distribution path",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.ckeditor.com/ckeditor5/44.3.0/ckeditor5.css",
+        "initiatorType": "link"
+      }
+    ]
   }
 ]

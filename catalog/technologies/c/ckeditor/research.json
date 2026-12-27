@@ -13,7 +13,7 @@
   },
   "resources": {
     "status": "investigated",
-    "reason": "The ckeditor5 49.3.2 browser and module distributions expose exact SDK and editor stylesheet paths. Generic published content and content-only styles are insufficient."
+    "reason": "The ckeditor5 49.3.2 browser and module distributions expose exact SDK and editor stylesheet paths. Generic published content and content-only styles are insufficient. Exact versioned cdn.ckeditor.com paths identify the CKEditor 5 module, UMD bundle, Classic build and editor stylesheet. Generic ck-content markup remains insufficient."
   },
   "responseHeaders": {
     "status": "not applicable",
@@ -29,6 +29,6 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Restored the removed stylesheet recipe as presence evidence. Chromium retained the link request after tag removal. The unpkg browser module declaration and timing each yield Likely without a live editor."
+    "reason": "Restored the removed stylesheet recipe as presence evidence. Chromium retained the link request after tag removal. The unpkg browser module declaration and timing each yield Likely without a live editor. Synthetic timing entries for the removed Classic script, UMD script and stylesheet matched on the same keys as declarations."
   }
 }

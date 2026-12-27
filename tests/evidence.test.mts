@@ -200,6 +200,8 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 	for (const name of [
 		root,
 		root + "@latest/+esm",
+		root + "@^2.1.0/dist/main.mjs",
+		root + "@%5E2.1.0/dist/main.mjs",
 		root + "@2.x.x/dist/main.mjs/+esm",
 		"https://unpkg.com/@studio/demo@2.1.x?module",
 		root + "@2.x/dist/main.mjs",
@@ -214,6 +216,9 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 	for (const name of [
 		root + "/",
 		root + "@2.x.3",
+		root + "@^latest",
+		root + "@%5E2%2Fdist/main.mjs",
+		root + "@^2.1.0/other.js",
 		root + "@npm:other",
 		root + "/demo.js/+esm",
 		root + "/theme.css/+esm",
@@ -247,6 +252,43 @@ test("CDN declarations share evidence across markup and timing and respect npm b
 	);
 	assert.throws(() => make({ ...check, distributions: ["other"] }));
 	assert.throws(() => make({ ...check, files: ["other.js"] }), /no matching files/);
+});
+
+test("publisher stylesheets share a signal with link timing only", () => {
+	const make = (initiator: string) =>
+		compile([
+			{
+				id: "theme",
+				name: "Theme",
+				layers: ["client"],
+				functions: ["ui"],
+				checks: [
+					{
+						key: "style",
+						reason: "Publisher stylesheet",
+						specificity: "distinctive",
+						hosts: ["cdn.example.org"],
+						path: "/v{version}/theme.css",
+						tag: "stylesheet",
+						initiator,
+					},
+				],
+			},
+		]);
+	const { plan, technologies } = make("link");
+	assert.deepEqual(technologies.Theme.observability.page.style, ["resources", "timing"]);
+	const name = "https://cdn.example.org/v1.2.3/theme.css?v=2";
+	const html = '<link rel="stylesheet" href="' + name + '">';
+	const timing = [{ name, initiatorType: "link" }];
+	for (const result of [
+		collect(plan, html),
+		collect(plan, "", timing),
+		collect(plan, html, timing),
+	])
+		assert.deepEqual(result.page, { style: true });
+	assert.deepEqual(collect(plan, "", [{ name, initiatorType: "script" }]).page, {});
+	assert.deepEqual(collect(plan, html.replace("theme.css", "theme.css.map")).page, {});
+	assert.throws(() => make("script"), /invalid timing initiator/);
 });
 
 test("CSS fingerprints require distinct exact selector and declaration pairs", () => {
