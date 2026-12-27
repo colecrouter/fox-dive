@@ -101,3 +101,10 @@ test("Bootstrap registry diagnostic survives bundling but quoted source stays in
 	assert.deepEqual(run([JSON.stringify(code)]).shapes, []);
 	assert.deepEqual(run([code.replace("Bootstrap", "CoreUI")]).shapes, []);
 });
+
+test("D3 symbols forward the draw invocation to separate type and size accessors", () => {
+	const draw = "function s(){t.apply(this,arguments).draw(c,+n.apply(this,arguments))}";
+	assert.deepEqual(run([draw]).shapes, ["d3-shape"]);
+	assert.deepEqual(run([draw.replace("n.apply", "t.apply")]).shapes, []);
+	assert.deepEqual(run([draw.replace("+n.apply(this,arguments)", "size")]).shapes, []);
+});

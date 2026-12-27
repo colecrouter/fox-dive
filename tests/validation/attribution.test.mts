@@ -26,6 +26,11 @@ test("ECharts bundles leave package attribution to genuine library code", async 
 		});
 		assert(hits.includes("react"), pattern);
 		assert.deepEqual(votes, [], pattern);
+		assert.deepEqual(
+			hits.filter((name) => targets.includes(name)),
+			[],
+			pattern,
+		);
 		charts.push(code);
 	}
 	assert.equal(charts.length, 2);

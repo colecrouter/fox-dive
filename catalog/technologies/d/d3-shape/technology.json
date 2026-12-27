@@ -7,6 +7,7 @@
     "visualization"
   ],
   "package": "d3-shape",
+  "structuralReason": "The D3 symbol generator calls separate type and size accessors with the same arguments to draw a symbol.",
   "componentOf": "d3-array",
   "status": "supported",
   "library": true,

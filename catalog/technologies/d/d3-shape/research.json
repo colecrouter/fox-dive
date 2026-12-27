@@ -1,7 +1,7 @@
 {
   "javascript": {
     "status": "investigated",
-    "reason": "Compared arcs and other exports across two releases against standalone path utilities and neighboring renderers. The centroid and one setter group retain older arcs. See notes.md for gaps."
+    "reason": "Compared arcs and other exports across two releases against standalone path utilities and neighboring renderers. The centroid and one setter group retain older arcs. The symbol generator forwards its arguments to type and size accessors in one draw call. Standalone symbol objects omit this generator."
   },
   "dom": {
     "status": "not applicable",
