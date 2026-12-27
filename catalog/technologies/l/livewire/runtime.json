@@ -20,5 +20,65 @@
     },
     "specificity": "distinctive",
     "reason": "Livewire script configuration declares an update URI."
+  },
+  {
+    "key": "livewireDispatchTo",
+    "runtime": {
+      "path": [
+        "dispatchTo"
+      ],
+      "type": "function",
+      "global": "Livewire"
+    },
+    "specificity": "supporting",
+    "reason": "Livewire.dispatchTo is a function."
+  },
+  {
+    "key": "livewireGetByName",
+    "runtime": {
+      "path": [
+        "getByName"
+      ],
+      "type": "function",
+      "global": "Livewire"
+    },
+    "specificity": "supporting",
+    "reason": "Livewire.getByName is a function."
+  },
+  {
+    "key": "livewireConnection",
+    "runtime": {
+      "path": [
+        "connection"
+      ],
+      "type": "object",
+      "global": "Livewire"
+    },
+    "specificity": "supporting",
+    "reason": "Livewire.connection is an object."
+  },
+  {
+    "key": "livewireComponents",
+    "runtime": {
+      "path": [
+        "components"
+      ],
+      "type": "object",
+      "global": "Livewire"
+    },
+    "specificity": "supporting",
+    "reason": "Livewire.components is an object."
+  },
+  {
+    "key": "livewireOnLoad",
+    "runtime": {
+      "path": [
+        "onLoadCallback"
+      ],
+      "type": "function",
+      "global": "Livewire"
+    },
+    "specificity": "supporting",
+    "reason": "Livewire.onLoadCallback is a function."
   }
 ]

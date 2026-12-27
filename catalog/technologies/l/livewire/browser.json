@@ -28,5 +28,40 @@
     "expected": false,
     "html": "<div id=\"app\"></div><script>window.livewireScriptConfig={};window.livewire_token=\"demo\"</script>",
     "ready": "#app"
+  },
+  {
+    "pattern": "Livewire 3 and 4 API without mounted components",
+    "expected": true,
+    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.Livewire={dispatchTo(){},getByName(){}};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "button",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Livewire 2 instance without mounted components",
+    "expected": true,
+    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.Livewire={connection:{},components:{},onLoadCallback(){}};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "button",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Unrelated component registry",
+    "expected": false,
+    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.Livewire={connection:{},components:{},getByName(){}};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "button",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Dispatcher with inherited lookup",
+    "expected": false,
+    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.Livewire=Object.assign(Object.create({getByName(){}}),{dispatchTo(){}});document.body.dataset.ready=\"yes\"}</script>",
+    "click": "button",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Dispatcher with accessor trap",
+    "expected": false,
+    "html": "<button>Initialize</button><script>document.querySelector(\"button\").onclick=()=>{window.Livewire={dispatchTo(){},get getByName(){throw Error(\"unexpected read\")}};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "button",
+    "ready": "body[data-ready]"
   }
 ]

@@ -1,0 +1,19 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "livewireDispatchTo",
+        "livewireGetByName"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "livewireConnection",
+        "livewireComponents",
+        "livewireOnLoad"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -43,3 +43,9 @@ Standalone colored ghost from the [Livewire project logo](https://github.com/liv
 Both a script parked as plain text and an inert JSON declaration with update attributes stay clear. URL evidence from an actual script request is evaluated separately.
 
 The December 26, 2026 comparison against the 07:28 UTC freeze retained 11/15 positives with no matches on 15 fixed controls. Both added controls stayed clear.
+
+## Runtime without mounted components, 27 December 2026
+
+The 02:12 UTC rendered freeze at `5923cc2` matched 11/15 positives and 0/17 controls. In fresh Chromium contexts with networking blocked, replay the four tagged builds from the earlier pilot after removing the hydration attributes. The element binding disappears. Version 2.12.8 still exposes an instance with own connection and components objects and an onLoadCallback function. Versions 3.0.0, 3.8.9 and 4.4.13 expose dispatchTo and getByName functions. The runtime collector and rule merger matched all four builds and stayed clear on the no-library page. The 2.x example also reported core-js.
+
+One iteration retained the fixed outcomes and added 2/2 positives and 0/3 control matches. Click-driven recipes expose the startup changes. A partial registry, inherited lookup and getter stay clear. The legacy string token occurs in both a positive and a control. Never infer the framework from that value. The two inert script cases and the default-route timing limitation remain as documented above.
