@@ -5,6 +5,18 @@ use oxc_semantic::{Semantic, SemanticBuilder, SymbolId};
 use rustc_hash::FxHashMap;
 type E<'a> = Expression<'a>;
 type Id = Option<SymbolId>;
+fn has_instance_methods(node: AstKind, names: &[&str]) -> bool {
+	let AstKind::ClassBody(body) = node else {
+		return false;
+	};
+	names.iter().all(|name| {
+		body.body.iter().any(|element| {
+			matches!(element, ClassElement::MethodDefinition(method)
+				if method.kind == MethodDefinitionKind::Method && !method.r#static
+					&& method.key.static_name().is_some_and(|key| key.as_str() == Some(*name)))
+		})
+	})
+}
 fn prop<'a>(o: &'a ObjectExpression<'a>, name: &str) -> Option<&'a E<'a>> {
 	o.properties.iter().find_map(|p| match p {
 		ObjectPropertyKind::ObjectProperty(p) if p.key.static_name()?.as_str() == Some(name) => {

@@ -162,3 +162,9 @@ Used the production index lookup to map each vote to the cached source observati
 | UUID export | `unsafeStringify` and `_v4` | Separate modules |
 
 The nested pairs are correlated. No alternative owner appeared for them in this inventory. Collapsing each pair would remove the sole qualifying pair from these examples. Retain the two-group rule and record actual competing ownership before changing references. No baseline or holdout label was edited.
+
+## Editor bundle follow-up, 27 December 2026
+
+Recovered the four editor misses recorded above using class structure. CKEditor 5 retains its editor methods without a live binding. ProseMirror retains EditorState in both the unmounted Tiptap export and the state-only example. The CommonJS build keeps the methods in one instance descriptor array. All four findings are Likely. Existing mounted findings kept their confidence.
+
+Replayed the same 178 Chromium development cases after control cleanup. Positive detections rose from 119/124 to 123/124. All 54 controls stayed clear, secondary findings were unchanged and the programmatic Bootstrap button remained unmatched. No labels or thresholds changed. These cases informed the detectors and do not establish independent accuracy. Delivery-only labels remain open for the CDN review.

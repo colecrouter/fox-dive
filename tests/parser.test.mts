@@ -70,3 +70,25 @@ test("chunks aggregate hits and reset between scans", () => {
 	]);
 	assert.deepEqual(run(["const plain=1"]).hits, []);
 });
+
+for (const [name, methods] of [
+	[
+		"CKEditor",
+		"enableReadOnlyMode(){} disableReadOnlyMode(){} initPlugins(){} getData(){} setData(){}",
+	],
+	["ProseMirror", "filterTransaction(){} applyTransaction(){} applyInner(){} reconfigure(){}"],
+] as const) {
+	test(name + " requires instance methods on one class", () => {
+		assert.deepEqual(run([`class a {${methods}}`]).shapes, [name]);
+		assert.deepEqual(run([`class a {${methods.replace(" ", "} class b {")}}`]).shapes, []);
+		assert.deepEqual(run([`class a {static ${methods}}`]).shapes, []);
+	});
+}
+
+test("ProseMirror CommonJS keeps transaction methods in one instance descriptor list", () => {
+	const methods = ["filterTransaction", "applyTransaction", "applyInner", "reconfigure"].map(
+		(key) => `{key:"${key}",value:function(){}}`,
+	);
+	assert.deepEqual(run([`a(b,[${methods}],[])`]).shapes, ["ProseMirror"]);
+	assert.deepEqual(run([`a(b,[${methods.slice(1)}],[${methods[0]}])`]).shapes, []);
+});

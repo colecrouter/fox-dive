@@ -30,3 +30,9 @@ At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/13 con
 The second iteration against the same freeze activated one previous browser control. The retained Decoupled node still owns ckeditorInstance after teardown. Its name alone now yields Likely. The editable surface with the binding yields Confirmed. Static chrome alone stays clear. The name check never reads the value.
 
 Retained the original inputs and updated three browser expectations. The constructor-only and destroyed Inline bundles both contain CKEditor code but leave no sampled binding. These are missing bundle coverage, not negative controls. Current development results are 4/6 positives and 0/10 controls. Review the separate delivery-only cases with CDN coverage.
+
+## Bundle presence, 27 December 2026, 04:43 UTC
+
+Froze 4/6 positives and 0/4 control activations after control cleanup. One iteration recovered both the unused constructor and destroyed Inline cases. All six ckeditor5@49.3.2 bundles in the browser recipes retain the Editor class with enableReadOnlyMode, disableReadOnlyMode, initPlugins, getData and setData together. Generic data accessors or isolated method names could belong to other editors. The same shape matched the browser ESM and UMD files in the published ckeditor5@44.3.0 package.
+
+Final replay gave 6/6 and 0/4. Mounted Quill, Lexical and Tiptap stayed clear for CKEditor. Bundle evidence alone yields Likely and says nothing about a live editor. Older releases without read-only locks, property mangling or class lowering may remove this evidence. Delivery without the script body remains a separate gap.

@@ -8,6 +8,7 @@
   ],
   "description": "Toolkit for mounting structured rich-text editors.",
   "website": "https://prosemirror.net/",
+  "structuralReason": "One class implements ProseMirror EditorState transaction filtering, application and reconfiguration.",
   "library": true,
   "icon": "icon.svg",
   "status": "supported"

@@ -41,3 +41,11 @@ At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/11 con
 The second iteration against the same freeze activated one previous browser control. The own pmViewDesc property survives on a retained mount with an undefined value. The name yields Likely while the editable surface with the name yields Confirmed. Copied markup and generic editable roots alone remain insufficient.
 
 Retained the original inputs and updated three browser expectations. The unmounted Tiptap bundle includes ProseMirror code. The state-only recipe constructs EditorState without a view. Neither supplies a runtime view binding. Both remain misses without reviewed bundle attribution. Current development results are 4/6 positives and 0/8 controls. Review the separate delivery-only cases with CDN coverage.
+
+## Bundle presence, 27 December 2026, 04:43 UTC
+
+Froze 4/6 positives and 0/4 control activations after control cleanup. The first iteration recovered both Tiptap export and state-only usage. EditorState groups filterTransaction, applyTransaction, applyInner and reconfigure on one class. Plugin callbacks can also define filterTransaction, so an isolated name is insufficient.
+
+The ESM builds of prosemirror-state@1.4.2 and 1.4.4 matched while both CommonJS builds missed. The second iteration recognized those same methods as function values in one instance descriptor array in the lowered class helper call. Both releases matched in both formats before and after esbuild minification. Both iterations scored 6/6 and 0/4. Mounted Quill, Lexical and CKEditor stayed clear for ProseMirror.
+
+This identifies the state component even inside a wrapper. Model-only code, renamed methods, other prototype transformations or absent script bodies can still leave no evidence.

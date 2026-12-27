@@ -8,8 +8,8 @@
     "reason": "Current, older, and Tiptap views emit the ProseMirror class with an editing attribute. Saved HTML, copied roots, and generic editability do not establish a mount."
   },
   "javascript": {
-    "status": "untested",
-    "reason": "No reviewed bundle signature is available. Bundled imports can establish presence even if no editable view survives. A class name in source text alone is ambiguous."
+    "status": "investigated",
+    "reason": "EditorState retains transaction filtering, application, applyInner and reconfiguration on one class even in Tiptap. The CommonJS build groups these in the instance descriptor list. Model-only imports and other prototype rewrites may lack this shape."
   },
   "resources": {
     "status": "investigated",

@@ -8,6 +8,7 @@
   ],
   "description": "Rich-text editor with an extensible document model and multiple editor layouts.",
   "website": "https://ckeditor.com/",
+  "structuralReason": "One class implements CKEditor 5 read-only locks, plugin initialization and data access.",
   "library": true,
   "status": "supported"
 }

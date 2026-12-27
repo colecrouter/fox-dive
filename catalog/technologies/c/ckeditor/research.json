@@ -8,8 +8,8 @@
     "reason": "Classic, Inline and Decoupled produce a CKEditor 5 editable root with a shared class combination. Classic-only chrome misses the other types. Saved ck-content and copied editor UI are insufficient."
   },
   "javascript": {
-    "status": "untested",
-    "reason": "No reviewed bundle signature is available. Bundled imports can establish presence even if no editable view survives. A class name in source text alone is ambiguous."
+    "status": "investigated",
+    "reason": "CKEditor 5 Editor retains the paired read-only lock methods, plugin initialization and data access on one class even after Inline teardown. Older builds and rewritten prototypes may lack this shape."
   },
   "resources": {
     "status": "investigated",
