@@ -45,3 +45,7 @@ The candidate was rejected because the path and core binding can identify reuse 
 A copied generator in an article and an empty Drupal settings script both abstain. The metadata belongs in the head. The JSON settings selector requires a child node and does not parse the payload.
 
 The December 26, 2026 comparison against the 07:28 UTC freeze retained 9/9 positives with no matches on 10 fixed controls. Both added controls stayed clear.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 9/9 positives and 0/12 controls. One iteration retained every outcome. Confirmed targets changed from 3 to 5. Identifying evidence now includes `drupalLegacyCoreInventory + drupalLegacyBehaviorAPI`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

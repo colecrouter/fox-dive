@@ -31,3 +31,7 @@ The second freeze kept the earlier Google CDN, DOM and runtime work at 16/16 pos
 The allowlist names the exact unscoped `angular` npm package and its two root core files. AngularJS add-ons, modern `@angular/core`, the package's CommonJS entry, unexpected subdirectories, untrusted hosts, preloads, data blocks and non-script initiators are controls. A package path alone does not identify the browser core, and a version in a URL does not authenticate the executed release. Alternate CDNs, transformed URLs and unobserved requests can still escape detection.
 
 One iteration recovered 7/7 added positives with 0/12 added false positives, retaining all 38 fixed cases. Focused fixtures passed (13 positive, 22 control). Offline Chromium replay served the four original files on the release URLs and verified the same key from the declaration and independently from script timing after tag removal. Two real fetch controls, the core and routing add-on, stayed clear. Secondary jsDelivr findings describe CDN delivery and did not activate AngularJS on controls.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 23/23 positives and 0/34 controls. One iteration retained every outcome. Confirmed targets changed from 3 to 5. Identifying evidence now includes `angularjsCoreVersion + angularjsCoreBootstrap + angularjsCoreModule`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

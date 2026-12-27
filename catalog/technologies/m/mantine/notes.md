@@ -31,3 +31,7 @@ The focused Chromium fixture harness also passed all markup fixtures. In a route
 The provider style needs content. Chromium rendered a 7.17.8 button, text input and badge with React 18.3.1. All three matched and four controls stayed clear. Removing stylesheet bodies preserved the button and text input findings but lost the badge. The reduced badge capture remains an acquisition miss.
 
 The December 26, 2026 comparison against the 07:28 UTC freeze retained 14/14 positives with no matches on 14 fixed controls. The added control stayed clear.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 14/14 positives and 0/15 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 1. Identifying evidence now includes `mantineThemeProperties`. Chromium read the Mantine 7.17.8 core stylesheet without provider markup. Its product-specific namespace qualified. Bulma 1.0.4 stayed clear.

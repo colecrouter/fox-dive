@@ -22,3 +22,7 @@ selection was attempted.
 ## Popup icon
 
 [Popper website artwork](https://github.com/floating-ui/popper.js.org/blob/f72c93116d58f7ab7626b2a0dcbb668c0f86c81e/src/images/popper-logo.svg), rendered at 40 × 40 px. The site repository’s MIT notice ships in the icon credits.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 8/8 positives and 0/9 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 2. Identifying evidence now includes `popperCreate`, `popperDefaults`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

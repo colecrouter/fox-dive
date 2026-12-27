@@ -25,3 +25,7 @@ One rule iteration retained 2/2 fixed positives and 0/15 matched controls. Added
 A plain text script declaring the Matomo Cloud URL stays clear. An observed script request can still qualify after the tag disappears.
 
 The December 26, 2026 comparison against the 07:28 UTC freeze retained 6/6 positives with no matches on 22 fixed controls. The added control stayed clear.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 6/6 positives and 0/23 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `matomoTrackerApi`. The recorded plugin and 6.0.1 tracker replays expose the namespaced retry method even after script removal.

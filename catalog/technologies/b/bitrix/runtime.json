@@ -8,7 +8,7 @@
       ],
       "type": "function"
     },
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The BX object has the Bitrix session identifier helper."
   }
 ]

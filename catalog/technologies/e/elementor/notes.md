@@ -32,3 +32,7 @@ One rule iteration replaced the substring with exact, product-scoped JavaScript 
 The frozen development set moved from 7/8 to 8/8 positives with all 13 controls clear. Separately, 1/1 added positives and all 4 added controls had the expected outcomes. The original author snapshot also retained all of its fixed cases. Focused catalog fixtures passed. The JSON report gives both timing positives Probable findings from the Elementor frontend asset key and shows the expected WordPress finding on the core-only control.
 
 Optimized assets with rewritten paths and standalone atomic markup stripped of metadata, runtime and Elementor document attributes still need other evidence.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 9/9 positives and 0/17 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `elementorInitializedFrontend`. The two release replays above exposed the exact initialization API. The ordinary WordPress and WooCommerce controls did not.

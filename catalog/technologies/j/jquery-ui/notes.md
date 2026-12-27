@@ -28,3 +28,7 @@ Both top-level browser filenames, `jquery-ui.js` and `jquery-ui.min.js`, matched
 - [jQuery UI distribution 1.12.1 archive](https://registry.npmjs.org/jquery-ui-dist/-/jquery-ui-dist-1.12.1.tgz)
 - [jsDelivr 1.13.3 browser script](https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.13.3/jquery-ui.min.js)
 - [unpkg 1.12.1 browser script](https://unpkg.com/jquery-ui-dist@1.12.1/jquery-ui.js)
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 13/13 positives and 0/16 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `jqueryUiVersion + jqueryUiWidgetFactory`. Chromium with jQuery UI 1.13.3 over jQuery 3.7.1 exposed both widget factory and UI version. jQuery alone exposed neither.

@@ -1,7 +1,7 @@
 [
   {
     "key": "squarespaceContext",
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The page declares the Squarespace context object under window.Static.",
     "runtime": {
       "global": "Static",

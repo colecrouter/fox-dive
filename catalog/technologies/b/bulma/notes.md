@@ -23,3 +23,7 @@ These checks identify stylesheet presence. Selective Sass builds, changed class 
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/bulma.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 6/6 positives and 0/9 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 2. Identifying evidence now includes `bulmaComponentVariables`, `bulmaPrefixedComponentVariables`. Chromium read both standard and prefixed minified Bulma 1.0.4 distributions. Each fired its own variable-based signature. Unnamespaced legacy values remain distinctive.

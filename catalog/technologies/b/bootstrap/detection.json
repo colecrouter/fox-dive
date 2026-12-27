@@ -5,14 +5,14 @@
         "bootstrapModalApi",
         "bootstrapCollapseApi"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     },
     {
       "allOf": [
         "bootstrapModalPlugin",
         "bootstrapCollapsePlugin"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

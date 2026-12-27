@@ -11,6 +11,6 @@
       "equals": "global"
     },
     "reason": "The first core-js registry entry declares global mode.",
-    "specificity": "distinctive"
+    "specificity": "identifying"
   }
 ]

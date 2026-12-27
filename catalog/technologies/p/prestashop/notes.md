@@ -63,3 +63,7 @@ One iteration retained the fixed results. Added cases matched 4/4 with 0/7 contr
 ## Product presence, 27 December 2026
 
 The 02:58 UTC rendered development freeze at `8e4c103` matched 12/18 and 0/29 (positives and controls). One rule iteration preserved all previous positive matches. Recovered the storefront token after script removal. Keep the prestashop namespace because thirty bees can also use an unqualified static_token. The runtime check observes the field type without collecting its value. Static markup alone can still miss this declaration. With current labels and examples the development result is 13/18 and 0/29. This measures presence only.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 13/18 positives and 0/29 controls. One iteration retained every outcome. Confirmed targets changed from 1 to 4. Identifying evidence now includes `prestashopObject`, `prestashopStaticToken`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

@@ -8,7 +8,7 @@
       ],
       "type": "string"
     },
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "WooCommerce frontend settings expose the commerce AJAX URL."
   }
 ]

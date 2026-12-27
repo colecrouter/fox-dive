@@ -34,3 +34,7 @@ One rule iteration replaced the substring with exact, product-scoped JavaScript 
 The frozen development set moved from 7/9 to 8/9 positives with all 14 controls clear. Separately, 1/1 added positives and all 4 added controls had the expected outcomes. The original author snapshot also retained all of its fixed cases. Focused catalog fixtures passed. The JSON report gives Probable findings from the WooCommerce asset key on both timing positives and shows the expected WordPress finding on a core-only control.
 
 The remaining frozen miss is WooCommerce Store API cart traffic on an arbitrary host. The fetch-only case is an unsupported mechanism under the host-constrained request rule and the script-only pathname check. Optimized or renamed assets and stripped headless pages still need other evidence.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 9/10 positives and 0/18 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `wooFrontendAjax`. The two local storefront releases above exposed the plugin-specific AJAX configuration. Keep generic cart behavior separate.

@@ -8,7 +8,7 @@
       ],
       "type": "function"
     },
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The Elementor frontend exposes its element initialization method."
   }
 ]

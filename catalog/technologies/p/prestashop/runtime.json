@@ -9,12 +9,12 @@
       ],
       "type": "string"
     },
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The PrestaShop storefront declares a base URL in its front-end URL configuration."
   },
   {
     "key": "prestashopStaticToken",
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The PrestaShop namespace declares its storefront token field.",
     "runtime": {
       "global": "prestashop",

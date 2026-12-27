@@ -15,3 +15,7 @@ Offline Chromium 161 matched 8/8 positives and 0/4 controls with external networ
 The entry keeps original reduced markup, scoring fixtures, and synthetic timing inputs. To reproduce the real replay, run each pinned package on a local page using `tinymce.init({ selector: '#draft' })` and the supplied package theme, selecting either a textarea or an element with `inline: true`. For 8.9.0 choose the distribution's GPL configuration for local testing. Inspect the renderer after initialization and Resource Timing after script removal. Run `vp run evaluate tinymce --draft PATH` and `vp run catalog PATH` from the repository root.
 
 Only npm and the verified WordPress script path are covered for asset-only evidence. Tiny Cloud and unverified legacy paths are outside the allowlist. A renamed build with private runtime and only inline editing can remain undetected. Saved editor chrome can retain the markup signal.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 7/7 positives and 0/13 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `tinyMceInit + tinyMceEditorConstructor`. Chromium with TinyMCE 8.9.0 exposed both init and Editor. Retain the pair so a single callback is insufficient.

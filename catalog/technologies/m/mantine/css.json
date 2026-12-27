@@ -4,6 +4,6 @@
     "customPropertyPrefix": "--mantine-",
     "minimum": 12,
     "reason": "Stylesheet declares a group of Mantine theme properties.",
-    "specificity": "distinctive"
+    "specificity": "identifying"
   }
 ]

@@ -81,3 +81,7 @@ The [Chromium smoke test](../../../../tests/smoke.mts) intercepted a loader scri
 Started at 17:39 UTC on 9b0114d. Development positives and false positives were 20/20 and 0/27. Compare readable, esbuild-minified and SWC builds of idb-keyval. Treat shared utility matches as review evidence only. See the [comparison trial](../../../../docs/research/comparison-trial.md) for distributions and controls.
 
 One comparison pass found four distinct overlapping observations and zero selected overlaps. Development retained 20/20 positives and 0/27 false positives. Secondary findings were jsDelivr and Bugsnag. The locked comparison uses idb-keyval 6.3.0.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 26/26 positives and 0/31 controls. One iteration retained every outcome. Confirmed targets changed from 12 to 13. Identifying evidence now includes `sentryCapture + sentryOnLoad`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

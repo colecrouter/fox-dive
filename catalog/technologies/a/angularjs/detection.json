@@ -13,7 +13,7 @@
         "angularjsCoreBootstrap",
         "angularjsCoreModule"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

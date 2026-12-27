@@ -6,7 +6,7 @@
         "slickCarouselJQueryPlugin",
         "slickCarouselElementBinding"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

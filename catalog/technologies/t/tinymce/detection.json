@@ -5,7 +5,7 @@
         "tinyMceInit",
         "tinyMceEditorConstructor"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

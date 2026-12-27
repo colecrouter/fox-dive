@@ -31,3 +31,7 @@ CKEditor and ProseMirror together add 273 bytes to the compiled collection plan,
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/prosemirror.svg) adapted the [ProseMirror logo](https://github.com/ProseMirror/prosemirror/blob/e30c5109570a6c05abab853c29920eb614dd8e35/assets/prosemirror_light.svg), MIT, copyright 2015–2017 Marijn Haverbeke and others. The owl matches [the project logo added by its author](https://github.com/ProseMirror/prosemirror/commit/bd7766a7568da1ba04777602a7a97d1cb3793abd). The SVGO importer retained the source path. The packaged credits contain the full [upstream MIT notice](https://github.com/ProseMirror/prosemirror/blob/e30c5109570a6c05abab853c29920eb614dd8e35/LICENSE).
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/11 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `prosemirrorViewDesc + prosemirrorEditorSurface`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

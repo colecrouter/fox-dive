@@ -29,3 +29,7 @@ Focused `vp run catalog` passed 5 positive and 6 negative fixtures. The `--compa
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/alpinedotjs.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 12/12 positives and 0/17 controls. One iteration retained every outcome. Confirmed targets changed from 8 to 9. Identifying evidence now includes `alpinejsMount`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

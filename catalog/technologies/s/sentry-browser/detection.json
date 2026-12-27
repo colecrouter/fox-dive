@@ -5,7 +5,7 @@
         "sentryCapture",
         "sentryOnLoad"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

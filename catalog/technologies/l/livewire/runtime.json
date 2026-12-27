@@ -6,7 +6,7 @@
         "__livewire"
       ]
     },
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "An element holds a Livewire component binding."
   },
   {
@@ -18,7 +18,7 @@
         "uri"
       ]
     },
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "Livewire script configuration declares an update URI."
   },
   {
@@ -83,7 +83,7 @@
   },
   {
     "key": "livewireLegacyToken",
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The page declares the legacy Livewire token global.",
     "runtime": {
       "global": "livewire_token",

@@ -51,3 +51,7 @@ One iteration added the direct child iframe and exact request path on the two ob
 ## Product presence, 27 December 2026
 
 The 02:58 UTC rendered development freeze at `8e4c103` matched 24/28 and 0/35 (positives and controls). One rule iteration preserved all previous positive matches. Recovered the late form frame. The previous unknown-region control also declares a form and portal on a HubSpot container. Count that declaration even if the loader rejects it. The unsupported loader URL alone stayed clear in a new case. Generic form IDs alone remain ambiguous. With current labels and examples the development result is 26/29 and 0/35. This measures presence only.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 26/29 positives and 0/35 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 1. Identifying evidence now includes `hubspotCreate`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

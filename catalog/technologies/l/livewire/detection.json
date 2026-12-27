@@ -5,7 +5,7 @@
         "livewireDispatchTo",
         "livewireGetByName"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     },
     {
       "allOf": [
@@ -13,7 +13,7 @@
         "livewireComponents",
         "livewireOnLoad"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

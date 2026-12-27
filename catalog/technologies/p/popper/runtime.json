@@ -9,7 +9,7 @@
       "type": "function"
     },
     "reason": "Popper exposes the createPopper factory.",
-    "specificity": "distinctive"
+    "specificity": "identifying"
   },
   {
     "key": "popperDefaults",
@@ -24,6 +24,6 @@
       "type": "function"
     },
     "reason": "Popper exposes the legacy default placement configuration.",
-    "specificity": "distinctive"
+    "specificity": "identifying"
   }
 ]

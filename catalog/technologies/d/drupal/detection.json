@@ -5,7 +5,7 @@
         "drupalLegacyCoreInventory",
         "drupalLegacyBehaviorAPI"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

@@ -43,3 +43,7 @@ Fixed development cases retained 15/16 positive matches and 0/26 false positives
 The PostHog alias supplied the loaded flag, persistence object and People object to the Mixpanel checks. It lacked the own _jsc function, so the result abstained. The existing legacy markup miss remains unresolved. Its evaluation input supplies no runtime acquisition, and its JSON row reports no matching signals or secondary findings.
 
 Both focused catalogs passed four positive and eight negative fixtures apiece.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 15/16 positives and 0/26 controls. One iteration retained every outcome. Confirmed targets changed from 4 to 4. Identifying evidence now includes `mixpanelRuntimeLoaded + mixpanelRuntimeJsonpCallback + mixpanelRuntimePersistence + mixpanelRuntimePeople`. The 2.49.0 and 2.88.0 replays above establish the complete shape. The PostHog alias lacks the required callback.

@@ -15,3 +15,7 @@ Offline Chromium 161 replay matched 6/7 positives and 0/6 controls. Removing the
 The one live miss is Slick 1.8.1 under a renamed path after `jQuery.noConflict(true)`. The rendered tree and element property survive, but runtime evidence then has ambiguous attribution. An element property check samples a bounded set of elements and cannot require that the property and matching selector belong to the same node. A page imitating all three markers may still match, and a large page can hide the sampled binding. Privately imported, renamed and unmounted copies lack sufficient page evidence.
 
 The entry keeps original reduced markup, scoring fixtures, and synthetic timing cases. To reproduce the real replay, load the pinned versions and jQuery 3.7.1 on a local page with three slides, call `.slick()` on their container, and compare the own descriptors and generated structure with the React Slick mount. Inspect timing after removing the script tag. Run `vp run evaluate slick-carousel --draft PATH` and `vp run catalog PATH` from the repository root.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 5/5 positives and 0/11 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `slickCarouselMarkup + slickCarouselJQueryPlugin + slickCarouselElementBinding`. Chromium initialized Slick 1.8.1 over jQuery 3.7.1. Its markup and both bindings appeared together. jQuery alone stayed clear.

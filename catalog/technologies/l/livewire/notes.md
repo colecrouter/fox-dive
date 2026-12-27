@@ -53,3 +53,7 @@ One iteration retained the fixed outcomes and added 2/2 positives and 0/3 contro
 ## Product presence, 27 December 2026
 
 The 02:58 UTC rendered development freeze at `8e4c103` matched 13/17 and 0/20 (positives and controls). One rule iteration preserved all previous positive matches. Recovered the legacy token global. One browser control also sets an own livewire_token string. Count both as declarations even without a configured URI. The rule checks the type without collecting the value. A generic token field would be ambiguous. With current labels and examples the development result is 15/18 and 0/19. This measures presence only.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 15/18 positives and 0/19 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 6. Identifying evidence now includes `livewireElement`, `livewireConfig`, `livewireLegacyToken`, `livewireDispatchTo + livewireGetByName`, `livewireConnection + livewireComponents + livewireOnLoad`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

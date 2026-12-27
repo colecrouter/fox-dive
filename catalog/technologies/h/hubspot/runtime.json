@@ -1,7 +1,7 @@
 [
   {
     "key": "hubspotCreate",
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "The HubSpot legacy form creation function is present.",
     "runtime": {
       "global": "hbspt",

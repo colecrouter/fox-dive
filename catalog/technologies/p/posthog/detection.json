@@ -7,7 +7,7 @@
         "posthogRuntimeSessionPersistence",
         "posthogRuntimeRequestRouter"
       ],
-      "specificity": "distinctive"
+      "specificity": "identifying"
     }
   ]
 }

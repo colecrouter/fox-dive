@@ -27,3 +27,7 @@ On 2026-12-26 at 07:03 UTC, development verification began at revision fc173a1df
 Fixed development cases retained 13/13 positive matches and 0/23 false positives across the frozen comparison. These markup and timing cases do not exercise the runtime signal, which is covered by the separate blocked-network replay. The runtime result supports initialized SDK presence even when capture is opted out. It provides no event evidence. Module-private or renamed clients remain outside this probe, and a page could imitate the descriptor shape.
 
 JSON review retained the expected jsDelivr secondary finding on a package CDN case and Mixpanel on the sibling script control. Both focused catalogs passed four positive and eight negative fixtures apiece.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 13/13 positives and 0/23 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `posthogRuntimeLoaded + posthogRuntimeFeatureFlags + posthogRuntimeSessionPersistence + posthogRuntimeRequestRouter`. The 1.230.0 and 1.467.13 replays above establish the four-field shape. The shared loaded flag alone is insufficient.

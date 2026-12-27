@@ -21,3 +21,7 @@ already found both exact and family evidence on the global builds and
 only family evidence on the pure 3.41.0 builds. No fingerprints changed.
 The pinned scripts were inspected statically. Whether either page
 initializes a readable global-mode record remains unverified.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/3 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `coreJsGlobalMode`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

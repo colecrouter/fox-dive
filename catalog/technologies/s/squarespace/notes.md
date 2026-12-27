@@ -45,3 +45,7 @@ One iteration retained the fixed results and added 3/3 positives with 0/6 contro
 ## Product presence, 27 December 2026
 
 The 02:58 UTC rendered development freeze at `8e4c103` matched 14/18 and 0/30 (positives and controls). One rule iteration preserved all previous positive matches. Recovered the computed empty context object. Added the literal empty object as a second spelling. Neither requires a website ID. A string, comment or conditional reference alone does not establish an object. Static acquisition may miss the declaration. With current labels and examples the development result is 16/19 and 0/30. This measures presence only.
+
+## Confidence review, 27 December 2026
+
+At 03:25 UTC the `4990e1b` development freeze matched 16/19 positives and 0/30 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `squarespaceContext`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

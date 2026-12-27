@@ -29,7 +29,7 @@
       }
     ],
     "minimum": 3,
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "Several Bulma component rules use their corresponding Bulma CSS variables."
   },
   {
@@ -62,7 +62,7 @@
       }
     ],
     "minimum": 3,
-    "specificity": "distinctive",
+    "specificity": "identifying",
     "reason": "Several class-prefixed Bulma component rules use their corresponding Bulma CSS variables."
   },
   {

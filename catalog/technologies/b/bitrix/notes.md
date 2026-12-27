@@ -11,3 +11,7 @@ Offline Chromium 161 ran real core from both releases with a small message stub.
 Generic BX names, inline strings, embed attributes and hotlinkable directories were rejected. CSS, bundle fingerprints, Server Timing and headers were untested. Embedded widgets may load core into another CMS, and hotlinks may match. Removed cache scripts, offline runtime, rewritten paths, headless pages and pages without core can be missed. Composite, administration and pre-2025 releases were not run.
 
 Cache directory checks also include preload links. They establish a resource reference even when no script ran. The core filename rule requires a script declaration or a script-initiated request.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 6/6 positives and 0/12 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 1. Identifying evidence now includes `bitrixSessid`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

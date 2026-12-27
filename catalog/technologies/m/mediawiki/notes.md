@@ -21,3 +21,7 @@ The rendered freeze at 00:56 UTC on `5f9f724` found 4/8 positives and 0/12 false
 In synthetic Chromium cases the click-driven initialization added RLCONF and RLSTATE after the runtime snapshot. Initial inline assignments ran before the snapshot. Comments activated only the text probe. Split scripts activated only runtime checks. Inert JSON, a wrong type, null state and a throwing accessor all stayed clear. No secondary findings appeared. These cases model the ClientHtml output linked above, without executing a real wiki server or testing how long configuration remains available.
 
 One iteration recovered the rendered initialization, reaching 5/8 fixed positives and 0/12 false positives. Added examples scored 2/2 and 0/6. Two inert HTML cases still lack runtime acquisition. The timing-only startup request remains ambiguous because the path cannot establish ownership or the startup query. Keep all three labels for future evaluation.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 7/10 positives and 0/18 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `mediawikiBootstrap + mediawikiPageName + mediawikiArticleId + mediawikiModuleState`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.

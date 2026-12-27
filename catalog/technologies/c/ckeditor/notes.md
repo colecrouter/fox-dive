@@ -20,3 +20,7 @@ Repository CKEditor browser recipes retain the 49.3.2 cases. Prebuilt Classic an
 ## Collection cost
 
 CKEditor and ProseMirror together add 273 bytes to the compiled collection plan, two DOM selectors and two exact own-name checks to the current runtime sample. A warmed Chromium 161.0.8219.4 microbenchmark on 104, 2,004 and 10,004 mostly empty elements observed median paired runtime deltas of +0.025, +0.100 and +0.025 ms per call, respectively. Full document-collector timings were noisy and moved in both directions. The measurement covered in-page collection.
+
+## Confidence review, 27 December 2026
+
+At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/13 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `ckeditorEditableInstance + ckeditorEditableSurface`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
