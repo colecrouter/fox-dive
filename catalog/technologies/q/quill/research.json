@@ -10,5 +10,9 @@
   "javascript": {
     "status": "untested",
     "reason": "Rendered applications exercise page evidence only. Bundle analysis might identify renamed local scripts before mounting."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The Quill constructor identifies editor setup with either a selector or an element. Renamed imports can hide this evidence."
   }
 }

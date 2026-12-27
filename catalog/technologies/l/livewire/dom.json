@@ -22,5 +22,17 @@
     "selector": "script:is([src=\"/livewire/livewire.js\"], [src^=\"/livewire/livewire.js?\"], [src=\"/livewire/livewire.min.js\"], [src^=\"/livewire/livewire.min.js?\"])",
     "specificity": "distinctive",
     "reason": "A script uses the default Livewire route and browser filename."
+  },
+  {
+    "key": "livewireInlineBoot",
+    "probe": {
+      "inlineAny": [
+        "new Livewire(",
+        "window.livewireScriptConfig = {",
+        "window.livewireScriptConfig={"
+      ]
+    },
+    "reason": "Inline script constructs Livewire or declares its script configuration.",
+    "specificity": "distinctive"
   }
 ]

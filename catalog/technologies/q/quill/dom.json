@@ -4,5 +4,15 @@
     "selector": ".ql-container > .ql-editor[contenteditable]",
     "reason": "Quill container with a contenteditable editor root.",
     "specificity": "identifying"
+  },
+  {
+    "key": "quillInlineEditor",
+    "probe": {
+      "inlineAny": [
+        "new Quill("
+      ]
+    },
+    "reason": "Inline script constructs a Quill editor.",
+    "specificity": "distinctive"
   }
 ]

@@ -67,3 +67,9 @@ The 02:58 UTC rendered development freeze at `8e4c103` matched 12/18 and 0/29 (p
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 13/18 positives and 0/29 controls. One iteration retained every outcome. Confirmed targets changed from 1 to 4. Identifying evidence now includes `prestashopObject`, `prestashopStaticToken`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Inline presence, 27 December 2026
+
+The named storefront declaration and static_token survive different property orders and compact formatting. A global token alone also appears in thirty bees. The older cart and URL combination remains available without a token.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 13/18 to 15/18 with 0/8 control hits. Added cases matched 1/1.

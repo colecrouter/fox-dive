@@ -45,3 +45,9 @@ Exact maplibre-gl package files identify scripts and the distribution stylesheet
 ## Popup icon
 
 Use the [official square mark](https://maplibre.org/brand-assets/) for the MapLibre GL JS entry. The [source SVG](https://github.com/maplibre/maplibre.github.io/blob/3bbc9e7c6abcc1be774740efd2a33124b263aade/public/img/maplibre-logos/maplibre-logo-square-for-light-bg.svg) is in the website repository under [CC0 1.0](https://github.com/maplibre/maplibre.github.io/blob/3bbc9e7c6abcc1be774740efd2a33124b263aade/LICENSE). Removed the XML declaration and redundant clipping rectangles and inlined the dark blue fill. [Packaged credit](../../../../apps/extension/public/ICON-CREDITS.txt).
+
+## Inline presence, 27 December 2026
+
+The same namespace distinction used for Mapbox holds when the constructor receives an options variable. Requiring the literal container and style keys excluded that form. Both map constructors remain controls for each other.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 19/19 to 19/19 with 0/5 control hits. Added cases matched 1/1.

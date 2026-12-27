@@ -19,3 +19,9 @@ New findings are probable. Inline creation requires a DOM lookup in the same scr
 Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 7/7 positives and 0/3 control activations. Final coverage including additional cases was 8/8 with the same controls.
 
 Replaced the raw selector with exact monaco-editor package paths for the min and dev loaders and editor entries. Other AMD packages also ship loader.js. A synthetic 0.52.2 loader timing with a cache query matched without markup. A generic local AMD path cannot identify the package.
+
+## Inline presence, 27 December 2026
+
+A direct element reference bypasses document.getElementById. The qualified editor factory remains visible. An element lookup alone says nothing about Monaco.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 8/8 to 8/8 with 0/3 control hits. Added cases matched 1/1.

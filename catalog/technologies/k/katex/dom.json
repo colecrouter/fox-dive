@@ -31,7 +31,7 @@
         "katex.renderToString("
       ]
     },
-    "reason": "Inline script mentions a KaTeX renderer.",
-    "specificity": "supporting"
+    "reason": "Inline script calls a KaTeX renderer.",
+    "specificity": "distinctive"
   }
 ]

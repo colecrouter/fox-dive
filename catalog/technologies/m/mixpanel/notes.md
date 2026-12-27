@@ -47,3 +47,9 @@ Both focused catalogs passed four positive and eight negative fixtures apiece.
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 15/16 positives and 0/26 controls. One iteration retained every outcome. Confirmed targets changed from 4 to 4. Identifying evidence now includes `mixpanelRuntimeLoaded + mixpanelRuntimeJsonpCallback + mixpanelRuntimePersistence + mixpanelRuntimePeople`. The 2.49.0 and 2.88.0 replays above establish the complete shape. The PostHog alias lacks the required callback.
+
+## Inline presence, 27 December 2026
+
+The [browser SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript) has its own package name. Quoted mixpanel-browser imports work with an alias or lazy import. A generic init call or the separate mixpanel server package would be ambiguous.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 15/16 to 16/16 with 0/8 control hits. Added cases matched 2/2.

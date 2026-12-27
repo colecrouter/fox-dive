@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The 1.6 generator identifies the product. Classic and Hummingbird cart routes require corroboration from a same-script inline declaration with cart and base URL configuration. Literal probes can miss rewritten declarations and cannot parse comments."
+    "reason": "The 1.6 generator identifies the product. Classic and Hummingbird cart routes require corroboration from a same-script inline declaration with cart and base URL configuration. Literal probes can miss rewritten declarations and cannot parse comments. The named prestashop object with static_token is distinctive. Older forks can share a standalone token. The separate cart route still needs configuration when no token is present."
   },
   "css": {
     "status": "untested",

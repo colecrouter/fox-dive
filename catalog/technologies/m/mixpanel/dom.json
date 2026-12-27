@@ -1,0 +1,19 @@
+[
+  {
+    "key": "mixpanelBrowserImport",
+    "probe": {
+      "inlineAny": [
+        "from 'mixpanel-browser'",
+        "from \"mixpanel-browser\"",
+        "from'mixpanel-browser'",
+        "from\"mixpanel-browser\"",
+        "import 'mixpanel-browser'",
+        "import \"mixpanel-browser\"",
+        "import('mixpanel-browser'",
+        "import(\"mixpanel-browser\""
+      ]
+    },
+    "reason": "Inline script imports the Mixpanel browser SDK.",
+    "specificity": "distinctive"
+  }
+]

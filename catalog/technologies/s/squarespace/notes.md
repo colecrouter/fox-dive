@@ -49,3 +49,9 @@ The 02:58 UTC rendered development freeze at `8e4c103` matched 14/18 and 0/30 (p
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 16/19 positives and 0/30 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `squarespaceContext`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Inline presence, 27 December 2026
+
+Site context assignments and rollups initializers survive without a publisher stylesheet. An empty assigned object qualifies. The portable plugin that only reads context stays clear.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 16/19 to 18/19 with 0/9 control hits. Added cases matched 2/2.

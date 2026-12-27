@@ -22,5 +22,16 @@
     },
     "specificity": "supporting",
     "reason": "An inline PrestaShop declaration contains the cart and storefront URL configuration."
+  },
+  {
+    "key": "prestashopInlineToken",
+    "probe": {
+      "inlineAll": [
+        "var prestashop",
+        "static_token"
+      ]
+    },
+    "reason": "Inline PrestaShop configuration declares a storefront token.",
+    "specificity": "distinctive"
   }
 ]

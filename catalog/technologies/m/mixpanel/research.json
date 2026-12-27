@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The maintained snippet declares a CDN script. The inline module case remains unresolved because inert HTML cannot establish that an import loaded. Generic global names and button IDs do not identify the SDK."
+    "reason": "The exact quoted mixpanel-browser import identifies the browser SDK before loading. The server package and generic button IDs do not. Computed module names can escape the probe."
   },
   "resources": {
     "status": "investigated",

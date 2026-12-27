@@ -13,7 +13,7 @@
   },
   "dom": {
     "status": "investigated",
-    "reason": "Compared anchored button, image, link and SVG markers across releases with Mapbox, copied classes and malformed anchors. Arbitrary containers remain ambiguous."
+    "reason": "Compared anchored button, image, link and SVG markers across releases with Mapbox, copied classes and malformed anchors. Arbitrary containers remain ambiguous. The maplibregl.Map constructor accepts an options variable. A Mapbox constructor uses a different namespace."
   },
   "resources": {
     "status": "investigated",

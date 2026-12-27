@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Paired header comments and the head static-context marker paired with a publisher site stylesheet were observed on 7.0 and 7.1 demos. Copied blocks alone remain insufficient."
+    "reason": "Paired header comments and the head static-context marker paired with a publisher site stylesheet were observed on 7.0 and 7.1 demos. Copied blocks alone remain insufficient. Context object assignments and rollups initialization declare Squarespace. A plugin reading a preexisting context remains insufficient."
   },
   "resources": {
     "status": "investigated",

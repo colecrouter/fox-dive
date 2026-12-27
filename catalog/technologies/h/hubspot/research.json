@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The HubSpot form container and both IDs declare the integration even if the region is omitted or unsupported. Loader URLs still require a known host and path."
+    "reason": "The HubSpot form container and both IDs declare the integration even if the region is omitted or unsupported. Loader URLs still require a known host and path. hbspt.forms.create also covers lazy declarations without a loader. A generic forms.create method would lose attribution."
   },
   "resources": {
     "status": "investigated",

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "metaPixelInline",
+    "probe": {
+      "inlineAll": [
+        "//connect.facebook.net/",
+        "/fbevents.js",
+        "fbq("
+      ]
+    },
+    "reason": "Inline script pairs the Meta Pixel loader with its queue API.",
+    "specificity": "distinctive"
+  }
+]

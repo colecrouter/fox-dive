@@ -14,12 +14,11 @@
   {
     "key": "monacoeditorInit",
     "probe": {
-      "inlineAll": [
-        "monaco.editor.create(",
-        "document.getElementById("
+      "inlineAny": [
+        "monaco.editor.create("
       ]
     },
-    "reason": "Inline Monaco editor creation with a DOM lookup.",
+    "reason": "Inline script creates a Monaco editor.",
     "specificity": "distinctive"
   }
 ]

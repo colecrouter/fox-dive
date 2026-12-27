@@ -87,3 +87,34 @@ Before changing any expectations, the five focused development comparisons recov
 The browser subset gives a separate view of those results. On the 223 recipes from `8e4c103`, matches rose from 104 to 109 of the same 110 positives. The late HubSpot frame, Typeform live declaration, Livewire token, PrestaShop storefront token and empty Squarespace context account for the gain. Three of the original 113 controls matched (two Typeform, one Livewire). No secondary names changed. Reclassifying those three and adding one literal empty Squarespace context gives 113/114 positives and 0/110 assigned control matches. These are development results and include cases used to select the rules.
 
 The remaining browser miss is [Bootstrap Button](../../catalog/technologies/b/bootstrap/notes.md#standalone-button-investigation-27-december-2026). Five releases shared six candidate functions. The event and Data registries merit separate attribution tests. Counting a packaging wrapper or two nested forms of one filter would inflate the evidence.
+
+## Inline declaration audit, 27 December 2026
+
+Started at 18:40 UTC on `5c5ffae`. The development catalogue moved from `2ddb621fc2660132` to `5d7e971fbb73f6e3` in one iteration. No labels, evidence primitives or confidence thresholds changed.
+
+Across 238 entries, inspected string HTML cases from catalogue fixtures, evaluation files and the four [development input files](../../tools/evaluation/fixtures/development/). Of 1,646 inputs, 56 supplied executable inline text through the [collector](../../packages/browser/discover.mts). Scored the original inputs with all their supplied channels. These are labelled rows, including repeated snippets. No inference about population accuracy follows.
+
+- Fixed inline subset: 26/42 to 40/42 positives. All 14 controls stayed clear. No secondary names changed. The 14 recovered declarations all yielded Likely.
+- Hotjar's lone `hj()` call also occurs in unrelated local event code. The Apple Pay example tests browser capability using `canMakePayments()`. Neither establishes a product-specific integration on its own. Kept both unmatched labels.
+- The wider focused evaluations below include rendered cases where available. They overlap the inline subset. Fixed matches went from 154/177 to 168/177. All 63 controls stayed clear and no existing positive changed confidence. The 19 added examples all yielded Likely. MapLibre, Monaco and KaTeX already passed their fixed cases but required unrelated options, a DOM lookup or a local stylesheet.
+- Replayed the 50 inline rows for these 13 entries as inert module script bodies in Chromium. The inline probe keys agreed with the static evaluation. The separate [application and CDN replay](independent-validation.md) retained its findings across 16 applications and 11 declarations, with 0/50 assigned control hits.
+
+| Technology | Fixed before | Fixed after | Added hits | Control hits |
+| --- | ---: | ---: | ---: | ---: |
+| [statsig](../../catalog/technologies/s/statsig/notes.md#inline-presence-27-december-2026) | 4/5 | 5/5 | 3/3 | 0/2 |
+| [mixpanel](../../catalog/technologies/m/mixpanel/notes.md#inline-presence-27-december-2026) | 15/16 | 16/16 | 2/2 | 0/8 |
+| [maplibre-gl-js](../../catalog/technologies/m/maplibre-gl-js/notes.md#inline-presence-27-december-2026) | 19/19 | 19/19 | 1/1 | 0/5 |
+| [monaco-editor](../../catalog/technologies/m/monaco-editor/notes.md#inline-presence-27-december-2026) | 8/8 | 8/8 | 1/1 | 0/3 |
+| [katex](../../catalog/technologies/k/katex/notes.md#inline-presence-27-december-2026) | 10/10 | 10/10 | 2/2 | 0/4 |
+| [hubspot](../../catalog/technologies/h/hubspot/notes.md#inline-presence-27-december-2026) | 26/29 | 27/29 | 1/1 | 0/6 |
+| [quill](../../catalog/technologies/q/quill/notes.md#inline-presence-27-december-2026) | 7/8 | 8/8 | 1/1 | 0/4 |
+| [ace](../../catalog/technologies/a/ace/notes.md#inline-presence-27-december-2026) | 7/8 | 8/8 | 1/1 | 0/3 |
+| [livewire](../../catalog/technologies/l/livewire/notes.md#inline-presence-27-december-2026) | 15/18 | 17/18 | 2/2 | 0/3 |
+| [mediawiki](../../catalog/technologies/m/mediawiki/notes.md#inline-presence-27-december-2026) | 10/13 | 12/13 | 1/1 | 0/5 |
+| [squarespace](../../catalog/technologies/s/squarespace/notes.md#inline-presence-27-december-2026) | 16/19 | 18/19 | 2/2 | 0/9 |
+| [prestashop](../../catalog/technologies/p/prestashop/notes.md#inline-presence-27-december-2026) | 13/18 | 15/18 | 1/1 | 0/8 |
+| [meta-pixel](../../catalog/technologies/m/meta-pixel/notes.md#inline-presence-27-december-2026) | 4/6 | 5/6 | 1/1 | 0/3 |
+
+The nine other misses across these entries involve a HubSpot snapshot and unsupported header, Livewire and MediaWiki request timing, a Meta Pixel noscript image, three PrestaShop theme or cart cases and a Squarespace comment. None supplies an executable inline declaration.
+
+The [inline probes](../evidence.md#dom) compare case-sensitive text in individual scripts. Comments, strings and longer identifiers can contain the same fragments. Formatting changes, computed imports, renamed bindings, removed nodes or unavailable code can hide them. An import or constructor establishes a declaration only. No SDK execution, consent, request success or version is inferred.

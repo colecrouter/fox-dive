@@ -11,3 +11,9 @@ Evidence checked 2026-12-20 against [source 1](https://docs.statsig.com/sdks/qui
 Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 2/3 positives and 0/2 control activations. Final coverage including additional cases was 4/5 with the same controls.
 
 Checked the four published @statsig/js-client 3.33.9 build scripts including plus-separated plugin names. The old prefix admitted unrelated package files. The inline bare import still lacks a CDN URL. The standalone unpkg client declaration and a synthetic analytics bundle request matched. First-party bundled SDKs can hide the original package URL.
+
+## Inline presence, 27 December 2026
+
+The [publisher example](https://docs.statsig.com/client/javascript-sdk) names the client package directly. Accept a quoted package in a static or dynamic import and the StatsigClient constructor. The alias fixture omits initialization. A bare flag key or initializeAsync call has no product identity.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 4/5 to 5/5 with 0/2 control hits. Added cases matched 3/3.

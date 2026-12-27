@@ -6,5 +6,9 @@
   "timing": {
     "status": "investigated",
     "reason": "A synthetic 0.52.2 loader timing with a cache query matched without markup. A generic local AMD path cannot identify the package."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "monaco.editor.create identifies the editor even when the host element is passed by reference. A DOM lookup alone is generic."
   }
 }

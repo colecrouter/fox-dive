@@ -22,5 +22,15 @@
     "selector": "div.hs-form-frame > iframe:is([src^=\"https://js.hsforms.net/ui-forms-embed-components-app/frame.html?\"],[src^=\"https://js-eu1.hsforms.net/ui-forms-embed-components-app/frame.html?\"])",
     "specificity": "distinctive",
     "reason": "HubSpot form container has a direct frame on the publisher embed application path."
+  },
+  {
+    "key": "hubspotInlineForm",
+    "probe": {
+      "inlineAny": [
+        "hbspt.forms.create("
+      ]
+    },
+    "reason": "Inline script declares a HubSpot form.",
+    "specificity": "distinctive"
   }
 ]

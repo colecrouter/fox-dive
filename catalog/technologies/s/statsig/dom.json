@@ -1,0 +1,20 @@
+[
+  {
+    "key": "statsigClientDeclaration",
+    "probe": {
+      "inlineAny": [
+        "from '@statsig/js-client'",
+        "from \"@statsig/js-client\"",
+        "from'@statsig/js-client'",
+        "from\"@statsig/js-client\"",
+        "import '@statsig/js-client'",
+        "import \"@statsig/js-client\"",
+        "import('@statsig/js-client'",
+        "import(\"@statsig/js-client\"",
+        "new StatsigClient("
+      ]
+    },
+    "reason": "Inline script imports the Statsig browser SDK or constructs a StatsigClient.",
+    "specificity": "distinctive"
+  }
+]

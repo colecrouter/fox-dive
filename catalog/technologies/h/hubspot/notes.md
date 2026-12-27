@@ -55,3 +55,9 @@ The 02:58 UTC rendered development freeze at `8e4c103` matched 24/28 and 0/35 (p
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 26/29 positives and 0/35 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 1. Identifying evidence now includes `hubspotCreate`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Inline presence, 27 December 2026
+
+The qualified forms factory declares HubSpot even inside a deferred function. A call with an options variable also qualifies. Generic form identifiers remain ambiguous.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 26/29 to 27/29 with 0/6 control hits. Added cases matched 1/1.

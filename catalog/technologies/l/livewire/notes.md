@@ -57,3 +57,9 @@ The 02:58 UTC rendered development freeze at `8e4c103` matched 13/17 and 0/20 (p
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 15/18 positives and 0/19 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 6. Identifying evidence now includes `livewireElement`, `livewireConfig`, `livewireLegacyToken`, `livewireDispatchTo + livewireGetByName`, `livewireConnection + livewireComponents + livewireOnLoad`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Inline presence, 27 December 2026
+
+The v2 bootstrap constructs Livewire. Newer script configuration can precede any mounted component. The object assignment survives compact formatting. Generic CSRF fields alone carry no identity.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 15/18 to 17/18 with 0/3 control hits. Added cases matched 2/2.

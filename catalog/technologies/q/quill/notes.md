@@ -15,3 +15,9 @@ Package CDN checks restrict jsDelivr and unpkg to listed files. Synthetic timing
 ## Popup icon
 
 [Project artwork](https://github.com/slab/quill/blob/539cbffd0a13b18e9c65eb84dd35e6596e403158/packages/quill/src/assets/favicon.png) from the upstream repository under its [BSD-3-Clause license](https://github.com/slab/quill/blob/539cbffd0a13b18e9c65eb84dd35e6596e403158/LICENSE). Copyright (c) 2017-2024, Slab · Copyright (c) 2014, Jason Chen · Copyright (c) 2013, salesforce.com. Original PNG unchanged. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the full notice.
+
+## Inline presence, 27 December 2026
+
+The constructor survives switching from a selector and theme to a container reference. Neither the theme name nor an editable element identifies Quill on its own.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 7/8 to 8/8 with 0/4 control hits. Added cases matched 1/1.

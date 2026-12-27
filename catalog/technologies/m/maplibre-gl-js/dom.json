@@ -20,13 +20,11 @@
   {
     "key": "maplibregljsInit",
     "probe": {
-      "inlineAll": [
-        "new maplibregl.Map(",
-        "container",
-        "style"
+      "inlineAny": [
+        "new maplibregl.Map("
       ]
     },
-    "reason": "Inline MapLibre map construction with container and style options.",
+    "reason": "Inline script declares a MapLibre GL JS map.",
     "specificity": "distinctive"
   }
 ]

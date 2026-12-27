@@ -6,7 +6,9 @@
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.imageFluid/b60bc267-e919-4333-b12f-0e50d29de629_1088/image-effect-film-grain.js\"></script>",
     "<script src=\"https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.newsletter/405993db-3699-46b3-bb03-52d96f888fc6_264/website.components.newsletter.visitor.js\"></script>",
     "<script data-name=\"static-context\">Static = window.Static || {};</script><link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/sitecss/1234/1/site.css\">",
-    "<link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/versioned-site-css/1234/1/site.css\"><script data-name=\"static-context\">Static = window.Static || {};</script>"
+    "<link rel=\"stylesheet\" href=\"https://static1.squarespace.com/static/versioned-site-css/1234/1/site.css\"><script data-name=\"static-context\">Static = window.Static || {};</script>",
+    "<script>window.Static.SQUARESPACE_CONTEXT={};</script>",
+    "<script>var SQUARESPACE_ROLLUPS=window.SQUARESPACE_ROLLUPS||{}</script>"
   ],
   "negative": [
     "<img src=\"https://images.squarespace-cdn.com/content/v1/0123456789abcdef01234567/a.jpg\"><img src=\"https://static1.squarespace.com/static/0123456789abcdef01234567/t/a.png\">",

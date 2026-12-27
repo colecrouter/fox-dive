@@ -16,5 +16,18 @@
     "selector": "head > script[data-name=\"static-context\"]:not([src],[type])",
     "specificity": "supporting",
     "reason": "The document head contains an inline static context script."
+  },
+  {
+    "key": "squarespaceInlineConfig",
+    "probe": {
+      "inlineAny": [
+        "Static.SQUARESPACE_CONTEXT = {",
+        "Static.SQUARESPACE_CONTEXT={",
+        "SQUARESPACE_ROLLUPS = window.SQUARESPACE_ROLLUPS",
+        "SQUARESPACE_ROLLUPS=window.SQUARESPACE_ROLLUPS"
+      ]
+    },
+    "reason": "Inline script assigns a Squarespace site context or initializes its rollups.",
+    "specificity": "distinctive"
   }
 ]

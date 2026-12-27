@@ -16,7 +16,9 @@
       "livewireConnection": true,
       "livewireComponents": true,
       "livewireOnLoad": true
-    }
+    },
+    "<script>window.livewireScriptConfig={uri:\"/livewire/update\",csrf:token}</script>",
+    "<script>const app = new Livewire(options)</script>"
   ],
   "negative": [
     "<div data-controller=\"live\" data-live-props-value=\"{}\" data-live-url-value=\"/_components/x\"></div>",

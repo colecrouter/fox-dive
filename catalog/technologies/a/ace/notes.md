@@ -13,3 +13,9 @@ The [ace-builds package](https://www.npmjs.com/package/ace-builds) ships four sr
 The remaining legacy-positive-2 is ambiguous attribution. Inline ace.edit text also occurs in comments and an unrelated object can implement edit. Reliable recovery needs binding-aware analysis or an observed mount.
 
 Package CDN checks restrict jsDelivr and unpkg to listed files. Synthetic timing covers a removed loader and rejects a fetch, a lookalike hostname and an example file. Neither declared URLs nor timing prove successful execution. Evicted requests, renamed bundles without a visible editor and shadow roots can escape detection. See research.json for runtime, stylesheet and bundle limitations.
+
+## Inline presence, 27 December 2026
+
+Tested the factory with an element ID and a container variable. An unqualified edit method is generic. Literal matching can also find ace.edit at the end of a longer property path.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 7/8 to 8/8 with 0/3 control hits. Added cases matched 1/1.

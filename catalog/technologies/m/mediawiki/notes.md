@@ -31,3 +31,9 @@ At 03:24 UTC the `4990e1b` development freeze matched 7/10 positives and 0/18 co
 The second iteration against the same freeze activated three previous browser controls. A split declaration supplies all three typed runtime fields and now confirms presence. The page name plus either the numeric article ID or module state gives Likely. This covers a string article identifier with module state and a numeric identifier without state. The field names are specific to the configuration. Do not infer that startup succeeded.
 
 Retained all three examples as declarations. Removed the redundant same-script text probe. Inert configuration, comments and a getter in place of page data stayed clear. The static collector cannot establish these runtime values. The two static configuration examples and startup timing alone remain unresolved. Current development results are 10/13 positives and 0/15 controls.
+
+## Inline presence, 27 December 2026
+
+ResourceLoader configuration can identify special pages without the skin wrapper. Require RLCONF, the page name field and the article ID field in one script. A zero article ID is valid. Split assignments can still require runtime inspection.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 10/13 to 12/13 with 0/5 control hits. Added cases matched 1/1.

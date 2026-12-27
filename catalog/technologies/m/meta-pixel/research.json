@@ -1,10 +1,14 @@
 {
   "timing": {
     "status": "investigated",
-    "reason": "Two static cases remain unmatched. The dynamic loader needs unavailable acquisition in inert HTML. Noscript fallback text is ambiguous evidence of delivery. The Chromium test intercepts real image and beacon requests locally. No event or tracking success is inferred."
+    "reason": "The Chromium test intercepts image and beacon requests locally. A noscript image in markup does not supply a request observation."
   },
   "runtime": {
     "status": "untested",
     "reason": "Compare loader stubs with initialized clients before relying on a global queue."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The Facebook event script path and fbq call must share an inline script. A Facebook SDK reference alone is ambiguous."
   }
 }

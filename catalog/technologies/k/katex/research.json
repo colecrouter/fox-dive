@@ -10,5 +10,9 @@
   "javascript": {
     "status": "unavailable",
     "reason": "No trained reference or structural module for KaTeX in this page draft. An opaque bundle before rendering could be missed."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Qualified KaTeX render and renderToString calls stand alone. A local swap stylesheet filename remains supporting evidence. Server rendering may omit both calls."
   }
 }

@@ -15,3 +15,9 @@ One iteration. Fixed 1/3 positives, 0/6 false positives. Added 3/3 positives, 0/
 ## Popup icon
 
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/meta.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.
+
+## Inline presence, 27 December 2026
+
+A script can construct the loader before inserting it. Require the Facebook host, events filename and queue call together. The locale can vary. The ordinary Facebook SDK remains a control.
+
+[Development audit](../../../../docs/research/detection-effectiveness.md#inline-declaration-audit-27-december-2026), 18:40 UTC. One iteration took fixed matches from 4/6 to 5/6 with 0/3 control hits. Added cases matched 1/1.

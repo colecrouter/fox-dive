@@ -10,5 +10,9 @@
   "javascript": {
     "status": "untested",
     "reason": "Rendered applications exercise page evidence only. Bundle analysis might identify renamed local scripts before mounting."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The ace.edit factory accepts a container or ID. The literal fragment may also occur at the end of a longer identifier."
   }
 }

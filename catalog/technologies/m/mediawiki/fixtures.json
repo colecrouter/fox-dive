@@ -15,7 +15,8 @@
     {
       "mediawikiPageName": true,
       "mediawikiModuleState": true
-    }
+    },
+    "<script>var RLCONF={wgPageName:'Main_Page',wgArticleId:1}</script>"
   ],
   "negative": [
     "<!doctype html><html><head></head><body><div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div><p>Project guide</p></div></template></page></div></body></html>",
