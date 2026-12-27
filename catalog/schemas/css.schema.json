@@ -15,7 +15,7 @@
 				"pattern": "^[a-z][a-zA-Z0-9]*$"
 			},
 			"specificity": {
-				"description": "Supporting needs a combination. Distinctive yields Probable. Identifying yields Confirmed and is allowed only for custom property checks.",
+				"description": "Supporting needs a combination. Distinctive yields Probable. Identifying yields Confirmed when the declaration group identifies the product.",
 				"enum": ["supporting", "distinctive", "identifying"]
 			},
 			"reason": {
@@ -80,10 +80,6 @@
 						"type": "integer",
 						"minimum": 3,
 						"maximum": 32
-					},
-					"specificity": {
-						"description": "Supporting needs a combination. Distinctive yields Probable. Identifying yields Confirmed and is allowed only for custom property checks.",
-						"enum": ["supporting", "distinctive"]
 					}
 				}
 			}

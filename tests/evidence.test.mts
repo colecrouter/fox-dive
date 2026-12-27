@@ -6,6 +6,8 @@ import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
 import { compile } from "../tools/catalog/compile.mts";
 import { validator } from "../tools/catalog/entry.mts";
+import { replay } from "../tools/evaluation/score.mts";
+import cssSchema from "../catalog/schemas/css.schema.json" with { type: "json" };
 import resourceSchema from "../catalog/schemas/resources.schema.json" with { type: "json" };
 
 const empty = { selectors: {}, hosts: {}, paths: [] };
@@ -245,6 +247,20 @@ test("CSS fingerprints require distinct exact selector and declaration pairs", (
 	assert.deepEqual(scan(a + b + c.replace(".demo-c", ".demo-copy")), {});
 	assert.deepEqual(scan(a + b + "@media print {" + c + "}"), { theme: true });
 	assert.deepEqual(scan(a), {});
+	const validate = validator(() => cssSchema);
+	for (const [specificity, confidence] of [
+		["distinctive", "probable"],
+		["identifying", "confirmed"],
+	]) {
+		const candidate = { ...check, specificity };
+		validate("css", "example css", [candidate]);
+		const { rules } = make(candidate);
+		assert.equal(replay(scan(a + b + c), rules)[0].decision.confidence, confidence);
+		assert.deepEqual(replay(scan(a.repeat(5) + b), rules), []);
+	}
+	assert.throws(() =>
+		validate("css", "example css", [{ ...check, specificity: "identifying", minimum: 2 }]),
+	);
 	const split = collect(plan, "<style>" + a + b + "</style><style>" + a + "</style>", [], (doc) => {
 		const blocked = {
 			get cssRules() {
@@ -262,7 +278,7 @@ test("CSS fingerprints require distinct exact selector and declaration pairs", (
 		{ minimum: 2 },
 		{ minimum: 5 },
 		{ minimum: undefined },
-		{ specificity: "identifying" },
+		{ specificity: "invalid" },
 		{ customPropertyPrefix: "--demo" },
 		{ cssPatterns: [...cssPatterns, cssPatterns[0]] },
 		{ cssPatterns: [...cssPatterns, { ...cssPatterns[0], selector: "*" }] },

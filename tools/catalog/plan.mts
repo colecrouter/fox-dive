@@ -445,14 +445,13 @@ function indexPatterns(
 	check: Check,
 	cssPatterns: NonNullable<Check["cssPatterns"]>,
 ) {
-	const { key, minimum, specificity } = check;
+	const { key, minimum } = check;
 	assert(
 		Array.isArray(cssPatterns) &&
 			cssPatterns.length <= 32 &&
 			Number.isInteger(minimum) &&
 			minimum! >= 3 &&
-			minimum! <= cssPatterns.length &&
-			specificity !== "identifying",
+			minimum! <= cssPatterns.length,
 		id + " invalid CSS fingerprint",
 	);
 
