@@ -75,3 +75,13 @@ The remaining six positive labels are unchanged. Before tuning on them again, se
 | [Bootstrap programmatic Button](../../catalog/technologies/b/bootstrap/notes.md) | The component really ran. Its native lookalike has the same button state. Test isolated script attribution across builds and controls before changing DOM rules. |
 
 A higher count on new cases does not resolve these disagreements. Only the Bootstrap example supplied an application bundle, and it had no direct target votes. Lowering the vote threshold still cannot recover any of the six.
+
+## Presence review, 27 December 2026
+
+A distinctive product declaration counts even when initialization fails. The finding records the observed declaration. A claim about successful execution would require separate evidence. Keep controls for plausible alternate ownership, such as a fork sharing a token name or an unrelated product using the same class.
+
+Before changing any expectations, the five focused development comparisons recovered six positives and activated eleven previous controls. Nine carried Typeform live IDs, one declared a HubSpot form with an unsupported region and one set a legacy Livewire token. Retained their inputs as positives under the presence rule. The HubSpot loader on the unsupported host alone stayed clear. The original comparison reported regressions for all three affected entries. No trial or holdout data changed.
+
+The browser subset gives a separate view of those results. On the 223 recipes from `8e4c103`, matches rose from 104 to 109 of the same 110 positives. The late HubSpot frame, Typeform live declaration, Livewire token, PrestaShop storefront token and empty Squarespace context account for the gain. Three of the original 113 controls matched (two Typeform, one Livewire). No secondary names changed. Reclassifying those three and adding one literal empty Squarespace context gives 113/114 positives and 0/110 assigned control matches. These are development results and include cases used to select the rules.
+
+The remaining browser miss is [Bootstrap Button](../../catalog/technologies/b/bootstrap/notes.md#standalone-button-investigation-27-december-2026). Five releases shared six candidate functions. The event and Data registries merit separate attribution tests. Counting a packaging wrapper or two nested forms of one filter would inflate the evidence.
