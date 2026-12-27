@@ -6,42 +6,26 @@
 </script>
 
 <script lang="ts">
-	import type { Browser } from "wxt/browser";
 	import { onMount } from "svelte";
+	import { createScanSession } from "./scan-session.svelte";
+	import ScanToolbar from "./ScanToolbar.svelte";
+	import ScanDetails from "./ScanDetails.svelte";
 	import ResultCategory from "./ResultCategory.svelte";
 	import TechnologyRow from "./TechnologyRow.svelte";
 	import Glyph from "./Glyph.svelte";
 	import { popupSections } from "./results.mts";
-	import { ReloadRefused } from "../browser/firefox/permissions.mts";
-	import { scan } from "../scan/scan.mts";
-	import { accessHint, openSidebar, panelTarget } from "../browser/side-panel.mts";
+	import { openSidebar } from "../browser/side-panel.mts";
 
 	const sidebar = __FOX_SIDEBAR__ && location.search === "?sidebar";
 
-	type Report = Awaited<ReturnType<typeof scan>>;
-	type Row = Report["rows"][number];
+	import type { ResultRow as Row } from "./results.mts";
 	let { icons }: { icons: Record<string, string> } = $props();
-	let host = $state("Current tab");
-	let hostWidth = $state(0);
-	let availableWidth = $state(0);
-	let expandedHost = $state(false);
-	const longHost = $derived(availableWidth > 0 && hostWidth > availableWidth);
-	// Use two lines for long hosts so a port never crowds out the entire domain.
-	const split = $derived(Math.ceil(host.length / 2));
-	let coverage = $state.raw<HTMLDetailsElement>();
-	let watch: AbortController | undefined;
-	let request: AbortController | undefined;
-	let auto = $state(false);
-	let automatic = $state(false);
+	const session = createScanSession(sidebar);
+	let { auto, captured, status, answer, cleanupWarning, reopen, busy, report, preview } =
+		$derived(session);
+	const { setAuto } = session;
 	let panelError = $state(false);
-	let captured = $state("");
-	let status = $state(sidebar ? "Scan when you’re ready." : "Reading this tab…");
-	let answer = $state.raw<(allow: boolean) => void>();
-	let cleanupWarning = $state(false);
-	let reopen = $state(false);
-	let busy = $state(!sidebar);
-	let report = $state.raw<Report>();
-	let preview = $state.raw<Row[]>([]);
+	let coverage: ReturnType<typeof ScanDetails> | undefined = $state.raw();
 	const rows = $derived(report?.rows ?? preview);
 
 	const candidates = $derived(report ? report.scripts.length + report.overflow : 0);
@@ -62,14 +46,6 @@
 			fields.set("confidence", row.confidence);
 		}
 		return "https://github.com/colecrouter/fox-dive/issues/new?" + fields;
-	}
-
-	function showSkipped() {
-		if (!coverage) return;
-		coverage.open = true;
-		coverage.querySelector("summary")?.focus({ preventScroll: true });
-		// An already open disclosure won't fire another toggle event.
-		coverage.scrollIntoView({ block: "start" });
 	}
 
 	// Only reveal a newly opened disclosure. Keep the summary in view even
@@ -99,182 +75,15 @@
 		});
 	}
 
-	const bytes = (n: number) =>
-		n < 1000 ? n + " B" : n < 1e6 ? (n / 1e3).toFixed(1) + " kB" : (n / 1e6).toFixed(1) + " MB";
-
-	// The checkbox is a panel preference. Ending a page's scan must not
-	// undo it, even when Chrome withdraws access on an origin change.
-	function clearPanel(state: "idle" | "waiting" | "access" = "idle") {
-		const waiting = state === "waiting";
-		request?.abort();
-		if (state === "idle") watch?.abort();
-		if (!waiting) host = "Current tab";
-		report = undefined;
-		preview = [];
-		expandedHost = false;
-		automatic = waiting;
-		busy = waiting;
-		status =
-			state === "access"
-				? accessHint
-				: waiting
-					? "Waiting for the page to settle…"
-					: "Page changed. Scan this tab for fresh results.";
-	}
-
-	function setAuto(enabled: boolean) {
-		auto = enabled;
-		if (enabled && !report && !busy) void run(false, undefined, true);
-		if (!enabled && (automatic || (!report && !busy))) clearPanel();
-	}
-
-	async function run(deep = false, tab?: Browser.tabs.Tab, autoStart = false) {
-		if (sidebar) {
-			request?.abort();
-			request = new AbortController();
-			automatic = autoStart || !!tab;
-		}
-		const signal = request?.signal;
-		busy = true;
-		const previous = __FOX_FIREFOX__ && deep ? report : undefined;
-		if (deep || !report?.rows.length) report = undefined;
-		preview = [];
-		status = "Reading this tab…";
-		try {
-			if (__FOX_SIDEBAR__ && signal && !tab) {
-				watch?.abort();
-				watch = new AbortController();
-				tab = await panelTarget(watch.signal, {
-					enabled: () => auto,
-					clear: () => clearPanel(),
-					wait: () => clearPanel("waiting"),
-					pause: () => clearPanel("access"),
-					rescan: (next) => void run(false, next),
-				});
-			}
-			const target = signal && tab ? { signal, tab } : undefined;
-			const next = await scan(
-				deep,
-				{
-					reopen: () => (reopen = true),
-					warn: (failed) => (cleanupWarning = failed),
-					confirm: (callback) => (answer = callback),
-					host: (value) => {
-						if (host !== value) expandedHost = false;
-						host = value;
-					},
-					status: (value) => (status = value),
-					document: (id) => {
-						if (!id || report?.documentId !== id) report = undefined;
-					},
-					preview: (value) => {
-						if (!report) preview = value;
-					},
-				},
-				target,
-			);
-			if (signal?.aborted) return;
-			if (sidebar) captured = new Date().toLocaleTimeString();
-			report = next;
-			status = report.title;
-		} catch (error) {
-			if (signal?.aborted) return;
-			// Keep listening after denied access so the hint clears on tab change.
-			report = __FOX_FIREFOX__ && error instanceof ReloadRefused ? previous : undefined;
-			status = error instanceof Error ? error.message : String(error);
-		} finally {
-			if (!signal?.aborted) {
-				preview = [];
-				busy = false;
-				automatic = false;
-			}
-		}
-	}
 	onMount(() => {
-		if (sidebar) {
-			document.body.classList.add("sidebar");
-			const hide = () => {
-				if (document.hidden) clearPanel();
-			};
-			document.addEventListener("visibilitychange", hide);
-			return () => {
-				document.removeEventListener("visibilitychange", hide);
-				watch?.abort();
-				request?.abort();
-			};
-		}
-		void run();
+		if (sidebar) document.body.classList.add("sidebar");
+		return session.start();
 	});
 </script>
 
 <header>Fox Dive</header>
 <main class={{ compact: !sidebar }}>
-	<div class="toolbar">
-		<div id="host" bind:clientWidth={availableWidth}>
-			<strong class={{ measuring: longHost }} aria-hidden={longHost} bind:offsetWidth={hostWidth}>
-				{host}
-			</strong>
-			{#if longHost}
-				<button
-					title={host}
-					aria-label={"Full hostname " + host}
-					aria-expanded={expandedHost}
-					aria-controls="full-host"
-					onclick={() => (expandedHost = !expandedHost)}
-				>
-					<span>{host.slice(0, split)}</span><span class="suffix">
-						<bdi dir="ltr">{host.slice(split)}</bdi>
-					</span>
-				</button>
-			{/if}
-		</div>
-		{#if sidebar}
-			<button id="scan-tab" disabled={busy} onclick={() => run()}>
-				{report ? "Rescan" : "Scan tab"}
-			</button>
-		{:else if __FOX_FIREFOX__ && reopen}
-			<small role="status">Reopen Fox Dive to scan again</small>
-		{:else}
-			<button
-				id="again"
-				disabled={busy}
-				onclick={() => run()}
-				title="Rescan without reloading"
-				aria-label="Rescan"
-			>
-				<svg
-					viewBox="0 0 20 20"
-					width="16"
-					height="16"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M17 8a7 7 0 1 0 0 5M17 3v5h-5" />
-				</svg>
-			</button>
-			<button
-				id="deep"
-				disabled={busy && !answer}
-				onclick={() => (answer ? answer(true) : run(true))}
-				aria-describedby="reload-help"
-				title="Save your work first. Reload this tab to check document response headers."
-			>
-				{__FOX_FIREFOX__ && answer ? "Allow & reload" : "Reload & scan"}
-			</button>
-		{/if}
-	</div>
-
-	{#if longHost}
-		<p id="full-host" hidden={!expandedHost}>
-			<bdi>
-				{#each host.split(".") as label, i (i)}{#if i}.<wbr />{/if}{label}{/each}
-			</bdi>
-		</p>
-	{/if}
+	<ScanToolbar {session} {sidebar} />
 	<div class="summary-line">
 		<h1
 			id="status"
@@ -291,7 +100,7 @@
 			{#if !busy && report?.missed}
 				· <button
 					class="skipped-link"
-					onclick={showSkipped}
+					onclick={() => coverage?.showSkipped()}
 					aria-controls="coverage"
 					title="Show skipped scripts in Scan details"
 				>
@@ -415,55 +224,7 @@
 					</details>
 				{/if}
 
-				<details id="coverage" bind:this={coverage} class="diagnostic" ontoggle={reveal}>
-					<summary>
-						<Glyph path="M2 10h4l3-7 3 14 3-7h3" />
-						Scan details
-						<span class="duration">{Math.round(report.total)} ms</span>
-					</summary>
-					<div class="fold">
-						<div class="diagnostics">
-							<dl id="metrics">
-								{#each Object.entries({ Total: report.total, Acquisition: report.acquisition, Analysis: report.analysis }) as [label, value] (label)}
-									<div>
-										<dt>{label}</dt>
-										<dd><b>{Math.round(value)}</b> ms</dd>
-									</div>
-								{/each}
-							</dl>
-							<div class="coverage-line">
-								<strong id="count">
-									{report.scanned} of {candidates}
-									{candidates === 1 ? "script" : "scripts"} analyzed
-								</strong>
-								<span>{bytes(report.size)}</span>
-							</div>
-							{#if candidates}
-								<div class="meter" aria-hidden="true">
-									<div style:width={(report.scanned / candidates) * 100 + "%"}></div>
-								</div>
-							{/if}
-							{#if report.missed}<p class="skipped">{report.missed} skipped</p>{/if}
-							<ol id="files">
-								{#each report.scripts as script, i (i)}
-									<li class="file">
-										<span class="index">#{i + 1}</span>
-										<bdi>{script.label}</bdi>
-										<span class={{ error: !!script.error }}>
-											{script.error || bytes(script.bytes)}
-										</span>
-									</li>
-								{/each}
-							</ol>
-							{#if report.overflow}<p>{report.overflow} beyond the 300-script limit.</p>{/if}
-							<p id="note">
-								{report.rows.length || report.observations.length
-									? "A match doesn’t establish active use or an exact version."
-									: "No recognizable page or script evidence. Unreadable scripts may hide matches."}
-							</p>
-						</div>
-					</div>
-				</details>
+				<ScanDetails {report} {reveal} bind:this={coverage} />
 				<div class="missing-report">
 					<a
 						id="missing"
