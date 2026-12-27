@@ -96,3 +96,7 @@ After the setup above, run the following. The combined declaration report lists 
 vp exec node tests/validation/fresh.mts followup > /tmp/fox-followup.json
 vp exec node tests/validation/releases.mts --download followup > /tmp/fox-followup-charts.json
 ```
+
+### Decimal regression replay
+
+After disclosure, [removing shared decimal functions](../../catalog/technologies/d/decimal-js/notes.md) eliminated all decimal.js votes from both Recharts 3.5.1 and its isolated decimal.js-light source. The follow-up chart replay retained all eight D3 matches and every other secondary finding. The independent results above describe the original trial.

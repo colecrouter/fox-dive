@@ -1,0 +1,13 @@
+[
+  {
+    "expected": true,
+    "pattern": "Decimal constructor for arbitrary precision arithmetic",
+    "bundle": {
+      "entry": "decimal.js",
+      "exports": [
+        "default"
+      ]
+    },
+    "source": "https://www.npmjs.com/package/decimal.js/v/10.6.0"
+  }
+]

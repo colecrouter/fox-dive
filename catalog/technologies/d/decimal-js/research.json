@@ -1,0 +1,6 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "CommonJS and ESM builds retain full-package functions. The light distribution and Recharts share arithmetic helpers that must cast no full-package votes. A renamed or bundled Decimal global cannot establish package identity."
+  }
+}

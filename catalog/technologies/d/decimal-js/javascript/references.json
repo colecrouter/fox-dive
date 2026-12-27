@@ -3,5 +3,8 @@
   "exports": [
     "default"
   ],
-  "sourceVariants": "exact"
+  "sourceVariants": "exact",
+  "comparisons": [
+    "decimal.js-light"
+  ]
 }

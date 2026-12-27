@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync as read } from "node:fs";
 import { lookup } from "@fox-dive/fingerprints";
 import { engine } from "@fox-dive/parser";
+import { technologies } from "@fox-dive/technologies";
 import { inspect, products } from "@fox-dive/engine";
 import { encode } from "../tools/fingerprints/grouped.mts";
 import { hashes, wasm } from "../tools/fingerprints/hashes.mts";
@@ -142,13 +143,33 @@ test("shared graphics helpers contribute no gl-matrix, d3-shape or three votes, 
 		"8c1e1ebdee84d257a0a297f3",
 		"aab49c138d70ff0813e48011",
 	]);
-	const controls = {
+	assertNoSharedVotes(keys, {
 		"gl-matrix": ["zrender/lib/core/vector.js", "zrender/lib/core/matrix.js", "pixi.js", "d3-geo"],
 		"d3-shape": ["zrender/lib/graphic/helper/roundSector.js"],
 		three: ["earcut"],
-	};
-	for (const [id, paths] of Object.entries(controls)) {
-		const file = `catalog/technologies/${id[0]}/${id}/javascript/comparisons.lock`;
+	});
+});
+
+test("decimal.js-light contributes no decimal.js votes", () => {
+	// Recharts 3.5.1 UMD and its mapped decimal.js-light source.
+	const keys = new Set([
+		"948fe517234c1b763a8a845a",
+		"c88f58d728bad71b859de29e",
+		"e54c372439883cea07fa3e54",
+		"70647d0d722c14fa33b98181",
+		"9dae326f592cd4c911a8b89e",
+		"92b829d1bb72ca2203ce9ad8",
+		"462562a5dff7dcae0baa5b92",
+		"1ec58476ee363bed102c7b6d",
+		"d66692a0547321ef639321a2",
+	]);
+	assertNoSharedVotes(keys, { "decimal.js": ["decimal.js-light"] });
+});
+
+function assertNoSharedVotes(keys: Set<string>, controls: Record<string, string[]>) {
+	for (const [name, paths] of Object.entries(controls)) {
+		const dir = technologies[name].id;
+		const file = `catalog/technologies/${dir[0]}/${dir}/javascript/comparisons.lock`;
 		const { builds }: { builds: { entry: string; variant: string; keys: string[] }[] } = JSON.parse(
 			read(file, "utf8"),
 		);
@@ -165,7 +186,7 @@ test("shared graphics helpers contribute no gl-matrix, d3-shape or three votes, 
 		for (const key of keys)
 			assert.ok(!find(key)?.some((hit) => Object.hasOwn(controls, hit.name)), key);
 	}
-});
+}
 
 test("d3-shape 3.1 arcs retain a centroid and one setter vote across three builds", () => {
 	for (const path of ["dist/development/catalog.bin", "dist/extension/db.bin"]) {
