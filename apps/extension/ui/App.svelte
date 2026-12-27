@@ -8,6 +8,7 @@
 <script lang="ts">
 	import type { Browser } from "wxt/browser";
 	import { onMount } from "svelte";
+	import ResultCategory from "./ResultCategory.svelte";
 	import TechnologyRow from "./TechnologyRow.svelte";
 	import Glyph from "./Glyph.svelte";
 	import { popupSections } from "./results.mts";
@@ -370,12 +371,13 @@
 			{/if}
 			<div id="results" role="region" aria-label="Detected technologies">
 				{#each popupSections(rows) as section, index (section.id)}
-					<section
-						class="category"
-						aria-labelledby={"heading-" + section.id}
-						style:--order={Math.min(index, 4)}
+					<ResultCategory
+						id={section.id}
+						label={section.label}
+						count={section.rows.length}
+						compact={!sidebar}
+						order={Math.min(index, 4)}
 					>
-						<h2 id={"heading-" + section.id}>{section.label}<span>{section.rows.length}</span></h2>
 						{#each section.rows as row (row.finding.id)}
 							<TechnologyRow
 								{row}
@@ -386,7 +388,7 @@
 								{reveal}
 							/>
 						{/each}
-					</section>
+					</ResultCategory>
 				{/each}
 			</div>
 			{#if report && !busy}

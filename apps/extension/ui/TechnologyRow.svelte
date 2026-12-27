@@ -90,7 +90,7 @@
 <style>
 	.source {
 		font-size: 12px;
-		color: #506579;
+		color: var(--muted-ink);
 		font-weight: 400;
 	}
 	.tag {
@@ -101,24 +101,24 @@
 			600 11px/20px system-ui,
 			sans-serif;
 		padding: 0 7px;
-		background: #dcf5eb;
-		color: #116148;
+		background: var(--confirmed-surface);
+		color: var(--confirmed-ink);
 	}
 	.likely {
-		background: #e5effb;
-		color: #285587;
+		background: var(--likely-surface);
+		color: var(--likely-ink);
 	}
 	.possible {
-		background: #fff0d4;
-		color: #85470b;
+		background: var(--warning-surface);
+		color: var(--warning-ink);
 	}
 	.observed {
-		background: #eef2f5;
-		color: #42566a;
+		background: var(--neutral-surface);
+		color: var(--neutral-ink);
 	}
 	.profile {
 		padding: 0 14px 12px 42px;
-		color: #38516a;
+		color: var(--ink);
 		font-size: 12px;
 		overflow-wrap: anywhere;
 	}
@@ -145,8 +145,8 @@
 		flex-wrap: wrap;
 	}
 	.tags li {
-		color: #51428a;
-		background: #eeeafb;
+		color: var(--category-ink, var(--neutral-ink));
+		background: var(--category-surface, var(--neutral-surface));
 		border-radius: 5px;
 		padding: 2px 7px;
 		font:
@@ -166,11 +166,11 @@
 	}
 	.description {
 		padding: 4px 0 0;
-		color: #304961;
+		color: var(--ink);
 	}
 	.evidence {
 		margin-top: 8px;
-		border-top: 1px solid #dce9ef;
+		border-top: 1px solid var(--line);
 		padding-top: 8px;
 	}
 	.evidence:first-child {
@@ -183,7 +183,7 @@
 		font-size: 11px;
 		letter-spacing: 0.01em;
 		margin: 0 0 3px;
-		color: #12677a;
+		color: var(--action);
 	}
 	.evidence li {
 		padding-left: 21px;
@@ -200,7 +200,7 @@
 		width: 4px;
 		height: 4px;
 		border-radius: 50%;
-		background: #4d93a0;
+		background: var(--action);
 	}
 	.source {
 		gap: 6px;
@@ -213,18 +213,22 @@
 	}
 	.technology[open] {
 		position: relative;
-		background: #f7fbfc;
+		background: color-mix(
+			in srgb,
+			var(--category-surface, var(--neutral-surface)) 28%,
+			var(--surface)
+		);
 	}
 	.technology[open]::after {
 		content: "";
 		position: absolute;
 		inset: 0 auto 0 0;
 		width: 3px;
-		background: #258092;
+		background: var(--category-ink, var(--neutral-ink));
 		pointer-events: none;
 	}
 	.technology[open] summary {
-		color: #125568;
+		color: var(--category-ink, var(--neutral-ink));
 	}
 	.compact .profile {
 		padding-bottom: 10px;

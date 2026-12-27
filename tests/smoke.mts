@@ -302,7 +302,9 @@ try {
 		assert.ok(
 			await popup.evaluate(`(() => {
           const sections = [...document.querySelectorAll("#results .category")];
-          return sections.at(-1).querySelector("h2").id === "heading-library" &&
+          const colors = sections.map(section => getComputedStyle(section.querySelector("h2")).backgroundColor);
+          return new Set(colors).size === sections.length &&
+            sections.at(-1).querySelector("h2").id === "heading-library" &&
             sections.at(-1).textContent.includes("Redux Toolkit") &&
             sections.every(section => {
               const heading = section.querySelector("h2");
@@ -324,7 +326,10 @@ try {
           await frame();
           const article = row.querySelector("article");
           const visible = article.querySelector(".source").getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom;
-          const correct = article.querySelector(".tags li")?.textContent === "State management" &&
+          const tag = article.querySelector(".tags li");
+          const heading = document.querySelector("#heading-library");
+          const correct = tag?.textContent === "State management" &&
+            getComputedStyle(tag).backgroundColor === getComputedStyle(heading).backgroundColor &&
             article.querySelector("a")?.hostname === "redux-toolkit.js.org" &&
             article.querySelector(".source .index")?.textContent === "#1";
           summary.click();
@@ -473,7 +478,7 @@ try {
 		assert.ok(
 			await popup.evaluate(`(async () => {
         const hero = new Image();
-        hero.src = getComputedStyle(document.querySelector("header")).backgroundImage.slice(5, -2);
+        hero.src = getComputedStyle(document.querySelector("header")).backgroundImage.match(/url[(]"?([^")]+)/)?.[1];
         await hero.decode();
         const header = document.querySelector("header").getBoundingClientRect();
         const panel = document.querySelector("main").getBoundingClientRect();

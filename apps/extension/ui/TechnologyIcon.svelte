@@ -25,7 +25,7 @@
 	}
 	svg {
 		fill: none;
-		stroke: #62788b;
+		stroke: var(--muted-ink);
 		stroke-width: 1.5;
 		stroke-linecap: round;
 		stroke-linejoin: round;
