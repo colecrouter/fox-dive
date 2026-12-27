@@ -23,6 +23,16 @@ import {
 import { join, matchesGlob, resolve } from "node:path";
 import { checked, entryDir, loadCatalog, loadEntry } from "./source.mts";
 
+test("page fixtures require a positive but allow an empty control set", (t) => {
+	const dir = mkdtempSync(join(tmpdir(), "fox-fixtures-"));
+	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	const file = join(dir, "fixtures.json");
+	writeFileSync(file, JSON.stringify({ positive: ["<main></main>"], negative: [] }));
+	checked("fixtures", file);
+	writeFileSync(file, JSON.stringify({ positive: [], negative: [] }));
+	assert.throws(() => checked("fixtures", file), /positive/);
+});
+
 // Boolean examples test scoring without a browser. The Chromium suite exercises
 // the HTML examples using the same cases and the same assertions.
 for (const input of detectorFixtures().signals) {

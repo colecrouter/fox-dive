@@ -14,7 +14,7 @@ type Fixture<T = string | Signals> = {
 	label: string;
 };
 
-/** Require both positive and negative examples for every detector with a page rule.
+/** Load positive examples and any available controls for each page detector.
  * The fixture schema checks each side before we split HTML from boolean examples. */
 export function detectorFixtures() {
 	const markup: Fixture<string>[] = [];

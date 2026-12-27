@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"description": "Quick regression cases for page rules. Provide at least one example of each outcome.",
+	"description": "Quick regression cases for page rules. Include a positive case and any meaningful controls.",
 	"type": "object",
 	"required": ["positive", "negative"],
 	"additionalProperties": false,
@@ -11,10 +11,12 @@
 				{
 					"$ref": "#/definitions/examples"
 				}
-			]
+			],
+			"type": "array",
+			"minItems": 1
 		},
 		"negative": {
-			"description": "Controls that must leave this entry unmatched. Use plausible lookalike markup or boolean maps with incomplete evidence.",
+			"description": "Observed or plausible collisions that must stay clear. Use an empty array when none are known.",
 			"allOf": [
 				{
 					"$ref": "#/definitions/examples"
@@ -25,7 +27,6 @@
 	"definitions": {
 		"examples": {
 			"type": "array",
-			"minItems": 1,
 			"uniqueItems": true,
 			"items": {
 				"oneOf": [

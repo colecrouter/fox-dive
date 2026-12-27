@@ -66,7 +66,7 @@ Keep required notices with material retained in the repository. Review each rele
 
 Start with the [reporter's steps](README.md#report-a-detection-issue). Confirm the expected technology independently and note whether a particular interaction, distribution or reload matters. If the report concerns a version, distinguish the installed package from what the page actually serves. Ask for a public example or minimal reproduction if the evidence is unclear. Keep private site data and third-party scripts out of fixtures.
 
-Freeze the existing cases, then add a minimal positive and a nearby control. For a false positive, make the reported lookalike the control. Use a rendered case for interactions and a request case for transient resources. Treat a reported failure as a development case. Document the original miss or false activation before changing a rule.
+Freeze the existing cases, then add a minimal positive and any relevant lookalikes. For a false positive, make the reported lookalike the control. Use a rendered case for interactions and a request case for transient resources. Treat a reported failure as a development case. Document the original miss or false activation before changing a rule.
 
 To rehearse a missing match, run the example below through the freeze step. Suppose a user verified Example Widget on a page that loads `https://cdn.example.org/embed/widget.js`. In the temporary draft's `fixtures.json`, append `<script src="https://cdn.example.org/embed/widget.js"></script>` to the positive array and a copy with `other.js` to the negative array. Run the comparison below without changing the resource rule. The original seven cases should hold, with three of four positives detected and zero false positives across five controls. The new path falls outside `/widget/`. Record that gap and investigate the shared host before broadening the rule. Use a fresh draft for the separate regression exercise below.
 
@@ -97,6 +97,10 @@ Replace the starter cases with your own examples before freezing the cases you i
 
 ### 3. Choose and implement evidence
 
+**Detect presence.** A product-specific declaration is evidence even if the integration never starts, is misconfigured or has been disabled. Describe exactly what was observed in the reason. A declared embed does not establish that a form loaded. A runtime binding does not establish that a user interacted with it.
+
+Use controls to resolve a specific attribution question. Examples include a sibling library that shares code, a generic class used by a different product, or a URL that only mentions the target in a query. If a control actually declares the product, revisit the label. Avoid inventing a page that deliberately imitates the detector just to fill a quota. Keep parser boundary and safety tests separate from claims about real-world accuracy.
+
 | Priority | Evidence | Typical noise risk | Expected incremental work |
 | --- | --- | --- | --- |
 | 1 | Explicit generator or distinctive host with constrained path | Low | Attribute or URL lookup |
@@ -105,9 +109,9 @@ Replace the starter cases with your own examples before freezing the cases you i
 | 4 | Reference matches and semantic JS relationships | Low when ownership is resolved | Parsing and optional semantic traversal, shared across rules |
 | 5 | Generic names and isolated tokens | High | Usually cheap, supporting evidence only |
 
-Prefer the strongest available source for the profile. Generic utilities, copied snippets and unused imports can mislead. Multiple views of one asset provide correlated evidence. Behavioral probing and active HTTP interception are outside this workflow. See [focused evaluation](docs/evaluation.md) for measured results and limits.
+Prefer the strongest available source for the profile. Generic utilities and shared dependencies can mislead. Multiple views of one asset provide correlated evidence. Behavioral probing and active HTTP interception are outside this workflow. See [focused evaluation](docs/evaluation.md) for measured results and limits.
 
-- [ ] Prefer the cheapest reliable combination. For page rules, supply at least two distinct usage patterns and a plausible negative control in `fixtures.json`. For research trials, aim for three distinct positives and three controls where available. Include an alternate release or distribution and explain coverage gaps.
+- [ ] Prefer the cheapest reliable combination. For page rules, supply representative positives in `fixtures.json`. Keep regression cases for known collisions. Use `"negative": []` when there is no meaningful control. Include an alternate release or distribution and explain coverage gaps.
 - [ ] Include rendered usage and observed resource cases where relevant. For [runtime differences](docs/evaluation.md#investigating-runtime-evidence), compare initialization with a core-only control, a wrapper and another release. Check whether shared dependencies produce the same signal.
 - [ ] For JavaScript, follow the [structural tests](docs/structural.md) or the reference steps below. Catalog Rust modules execute inside the analyzer and require code review.
 
