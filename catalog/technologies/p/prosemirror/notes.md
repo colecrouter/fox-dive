@@ -35,3 +35,9 @@ CKEditor and ProseMirror together add 273 bytes to the compiled collection plan,
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/11 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `prosemirrorViewDesc + prosemirrorEditorSurface`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Presence after teardown, 27 December 2026
+
+The second iteration against the same freeze activated one previous browser control. The own pmViewDesc property survives on a retained mount with an undefined value. The name yields Likely while the editable surface with the name yields Confirmed. Copied markup and generic editable roots alone remain insufficient.
+
+Retained the original inputs and updated three browser expectations. The unmounted Tiptap bundle includes ProseMirror code. The state-only recipe constructs EditorState without a view. Neither supplies a runtime view binding. Both remain misses without reviewed bundle attribution. Current development results are 4/6 positives and 0/8 controls. Review the separate delivery-only cases with CDN coverage.

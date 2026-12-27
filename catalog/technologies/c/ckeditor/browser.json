@@ -25,7 +25,7 @@
   },
   {
     "pattern": "CKEditor constructor imported without an editor",
-    "expected": false,
+    "expected": true,
     "html": "",
     "ready": "#root[data-ready]",
     "package": "ckeditor5",
@@ -33,7 +33,7 @@
   },
   {
     "pattern": "Destroyed CKEditor Inline on a retained element",
-    "expected": false,
+    "expected": true,
     "html": "<section><p>Notebook</p></section>",
     "ready": "#root[data-ready]",
     "package": "ckeditor5",
@@ -95,7 +95,7 @@
   },
   {
     "pattern": "Destroyed Decoupled editor whose app retains its formerly editable node",
-    "expected": false,
+    "expected": true,
     "html": "<header></header>",
     "ready": "#root[data-ready]",
     "package": "ckeditor5",

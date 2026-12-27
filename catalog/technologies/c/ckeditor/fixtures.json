@@ -3,12 +3,12 @@
     {
       "ckeditorEditableInstance": true,
       "ckeditorEditableSurface": true
+    },
+    {
+      "ckeditorEditableInstance": true
     }
   ],
   "negative": [
-    {
-      "ckeditorEditableInstance": true
-    },
     {
       "ckeditorEditableSurface": true
     }

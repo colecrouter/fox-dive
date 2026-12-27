@@ -9,7 +9,7 @@
   },
   "javascript": {
     "status": "untested",
-    "reason": "No bundle fingerprint was selected because retaining an editor constructor in a bundle does not prove a view has mounted."
+    "reason": "No reviewed bundle signature is available. Bundled imports can establish presence even if no editable view survives. A class name in source text alone is ambiguous."
   },
   "resources": {
     "status": "investigated",
@@ -21,7 +21,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "Mounted CKEditor 5 editable elements own ckeditorInstance. A retained Decoupled editable can keep the own property with a null value. CKEditor 4 uses a different instance registry and a generic expando. The sampled check reads only own names, and runs independently of the DOM selector."
+    "reason": "The own property can survive teardown. Its name suggests product presence even when its value is cleared. The editable surface strengthens the finding. Neither check asserts an active mount or reads the property value."
   },
   "serverTiming": {
     "status": "not applicable",

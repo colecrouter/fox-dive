@@ -17,7 +17,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "Tested typed ResourceLoader page name, numeric article ID and module state with a same-script check. Inline setup precedes the runtime diff. Configuration can disappear after startup. No live server was sampled."
+    "reason": "Own typed ResourceLoader properties can arrive in separate scripts. Require a page name plus an article ID or module state. All three confirm presence. Removed configuration and inert markup can still be missed."
   },
   "javascript": {
     "status": "untested",

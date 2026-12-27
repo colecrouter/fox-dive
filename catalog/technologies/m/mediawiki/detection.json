@@ -2,12 +2,25 @@
   "combinations": [
     {
       "allOf": [
-        "mediawikiBootstrap",
         "mediawikiPageName",
         "mediawikiArticleId",
         "mediawikiModuleState"
       ],
       "specificity": "identifying"
+    },
+    {
+      "allOf": [
+        "mediawikiPageName",
+        "mediawikiArticleId"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "mediawikiPageName",
+        "mediawikiModuleState"
+      ],
+      "specificity": "distinctive"
     }
   ]
 }

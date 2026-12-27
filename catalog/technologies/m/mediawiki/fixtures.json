@@ -4,9 +4,16 @@
     "<!doctype html><html><head></head><body class=\"mediawiki skin-vector\"><div id=\"mw-content-text\" class=\"mw-body-content\"><p>Project handbook</p></div></body></html>",
     "<html><body class=\"mediawiki skin-monobook\"><div id=\"content\" class=\"mw-body-content\"><div id=\"mw-content-text\"><p>Guide</p></div></div></body></html>",
     {
-      "mediawikiBootstrap": true,
       "mediawikiPageName": true,
       "mediawikiArticleId": true,
+      "mediawikiModuleState": true
+    },
+    {
+      "mediawikiPageName": true,
+      "mediawikiArticleId": true
+    },
+    {
+      "mediawikiPageName": true,
       "mediawikiModuleState": true
     }
   ],
@@ -21,24 +28,8 @@
     "<html><body><div class=\"mw-body-content\"><div id=\"mw-content-text\"><div class=\"mw-parser-output\">Imported wiki</div></div></div></body></html>",
     "<html><head><script>/* var RLCONF={\"wgCanonicalNamespace\":\"\",\"wgPageName\":\"X\",\"wgArticleId\":1};var RLSTATE={}; */</script></head></html>",
     {
-      "mediawikiPageName": true,
       "mediawikiArticleId": true,
       "mediawikiModuleState": true
-    },
-    {
-      "mediawikiBootstrap": true,
-      "mediawikiArticleId": true,
-      "mediawikiModuleState": true
-    },
-    {
-      "mediawikiBootstrap": true,
-      "mediawikiPageName": true,
-      "mediawikiModuleState": true
-    },
-    {
-      "mediawikiBootstrap": true,
-      "mediawikiPageName": true,
-      "mediawikiArticleId": true
     }
   ]
 }

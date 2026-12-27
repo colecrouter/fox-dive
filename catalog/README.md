@@ -67,7 +67,7 @@ Each check has an alphanumeric key beginning with a lowercase letter and a reaso
 | distinctive | Probable | Probable |
 | identifying | Confirmed match | Confirmed match |
 
-Declare complementary supporting keys in the entry's [detection.json](schemas/detection.schema.json). For example, [Alpine.js](technologies/a/alpinejs/detection.json) pairs scope and directive checks.
+Declare complementary keys in the entry's [detection.json](schemas/detection.schema.json). For example, [Alpine.js](technologies/a/alpinejs/detection.json) pairs scope and directive checks.
 
 ```json
 {
@@ -80,7 +80,7 @@ Declare complementary supporting keys in the entry's [detection.json](schemas/de
 }
 ```
 
-Every key must belong to this entry and be supporting. Use at least two distinct keys. Duplicate sets in any order are invalid. Encode a self-contained pattern as a single check when a more specific predicate already includes the weaker one. Never combine two views of the same resource to increase confidence. Only the strongest qualifying match applies. No repetition bonus applies to a key or pattern.
+Every key must belong to this entry. Use supporting checks for combinations. An identifying combination can also include distinctive checks. For example, a retained editor binding alone suggests presence, and the corresponding editor surface raises confidence to Confirmed. Use at least two distinct keys. Duplicate sets in any order are invalid. Encode a self-contained pattern as a single check when a more specific predicate already includes the weaker one. Never combine two views of the same resource to increase confidence. Only the strongest qualifying match applies. No repetition bonus applies to a key or pattern.
 
 The CLI and evaluator return a [structured decision](../docs/architecture.md#finding-decisions). Implementation entries have scope `implementation` and the popup displays Observed. An optional `"review": true` retains unmatched supporting hints for diagnostics. The popup hides review hints and displays probable as Likely. Only probable and confirmed technology decisions can satisfy prerequisites or trigger implications.
 

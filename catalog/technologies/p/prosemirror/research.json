@@ -9,7 +9,7 @@
   },
   "javascript": {
     "status": "untested",
-    "reason": "No bundle fingerprint was selected. State-only imports and unmounted wrappers need to remain clear when evaluating bundle attribution."
+    "reason": "No reviewed bundle signature is available. Bundled imports can establish presence even if no editable view survives. A class name in source text alone is ambiguous."
   },
   "resources": {
     "status": "investigated",
@@ -21,7 +21,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "The mounted view and rendered children own pmViewDesc. Destruction can leave an undefined own property on an existing mount. The sampled own-name check cannot inspect a value or require the selector to match the same node."
+    "reason": "The own property can survive teardown. Its name suggests product presence even when its value is cleared. The editable surface strengthens the finding. Neither check asserts an active mount or reads the property value."
   },
   "serverTiming": {
     "status": "not applicable",

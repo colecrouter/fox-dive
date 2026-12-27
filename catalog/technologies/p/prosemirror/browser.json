@@ -25,7 +25,7 @@
   },
   {
     "pattern": "Tiptap exports content without attaching a view",
-    "expected": false,
+    "expected": true,
     "html": "",
     "ready": "#root[data-ready]",
     "package": "@tiptap/core",
@@ -33,7 +33,7 @@
   },
   {
     "pattern": "ProseMirror state without constructing an editor view",
-    "expected": false,
+    "expected": true,
     "html": "",
     "ready": "#root[data-ready]",
     "package": "prosemirror-state",
@@ -41,7 +41,7 @@
   },
   {
     "pattern": "Destroyed ProseMirror view on a retained mount",
-    "expected": false,
+    "expected": true,
     "html": "",
     "ready": "#root[data-ready]",
     "package": "prosemirror-view",

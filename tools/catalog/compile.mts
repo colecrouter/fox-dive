@@ -201,7 +201,7 @@ function scoringRule(entry: Entry, byId: ReadonlyMap<string, Entry>): Rule {
 		rule.reasons[check.key] = check.reason;
 	}
 
-	// A group promotes a specific set of supporting signals. Reordering the
+	// Only a stronger group can promote an existing match. Reordering the
 	// same keys cannot create a second independent group.
 	if (entry.combinations !== undefined) {
 		assert(
@@ -218,7 +218,12 @@ function scoringRule(entry: Entry, byId: ReadonlyMap<string, Entry>): Rule {
 					Array.isArray(allOf) &&
 					allOf.length >= 2 &&
 					new Set(allOf).size === allOf.length &&
-					allOf.every((key) => typeof key === "string" && rule.signals[key] === "supporting"),
+					allOf.every(
+						(key) =>
+							typeof key === "string" &&
+							(rule.signals[key] === "supporting" ||
+								(specificity === "identifying" && rule.signals[key] === "distinctive")),
+					),
 				entry.id + " invalid combination",
 			);
 

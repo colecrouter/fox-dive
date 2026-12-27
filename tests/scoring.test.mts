@@ -65,6 +65,24 @@ const example = {
 };
 const pair = { allOf: ["a", "b"], specificity: "distinctive" };
 
+test("distinctive evidence can only join a combination that raises confidence", () => {
+	const build = (single: string, group: string) =>
+		compile([
+			{
+				...example,
+				checks: example.checks.map((c) => (c.key === "a" ? { ...c, specificity: single } : c)),
+				combinations: [{ ...pair, specificity: group }],
+			},
+		]).rules;
+	const rules = build("distinctive", "identifying");
+	assert.deepEqual(matches({ a: true }, rules), [["Example", "probable"]]);
+	assert.deepEqual(matches({ b: true }, rules), []);
+	assert.deepEqual(matches({ a: true, b: true }, rules), [["Example", "confirmed"]]);
+	for (const strength of ["supporting", "distinctive"])
+		assert.throws(() => build("distinctive", strength), /invalid combination/);
+	assert.throws(() => build("identifying", "identifying"), /invalid combination/);
+});
+
 test("only named combinations qualify, strongest wins regardless of order", () => {
 	const possible = { allOf: ["b", "c"], specificity: "supporting" };
 	const identifying = { allOf: ["a", "c"], specificity: "identifying" };
@@ -200,4 +218,30 @@ test("direct confidence upgrades preserve implications and their provenance", ()
 		parent.observations.map((o) => o.type),
 		["implied", "page"],
 	);
+});
+
+test("retained editor bindings suggest presence and editable surfaces confirm it", () => {
+	for (const [name, binding, surface] of [
+		["CKEditor", "ckeditorEditableInstance", "ckeditorEditableSurface"],
+		["ProseMirror", "prosemirrorViewDesc", "prosemirrorEditorSurface"],
+	]) {
+		assert.deepEqual(matches({ [surface]: true }), []);
+		assert.deepEqual(matches({ [binding]: true }), [[name, "probable"]]);
+		assert.deepEqual(matches({ [binding]: true, [surface]: true }), [[name, "confirmed"]]);
+	}
+});
+
+test("MediaWiki confidence follows typed page data regardless of script placement", () => {
+	const fields = { mediawikiArticleId: true, mediawikiModuleState: true };
+	assert.deepEqual(matches(fields), []);
+	const page = { mediawikiPageName: true };
+	assert.deepEqual(matches({ ...page, mediawikiArticleId: true }), [["MediaWiki", "probable"]]);
+	assert.deepEqual(matches({ ...page, mediawikiModuleState: true }), [["MediaWiki", "probable"]]);
+	assert.deepEqual(matches({ ...page, ...fields }), [["MediaWiki", "confirmed"]]);
+});
+
+test("UnoCSS Wind4 with a tw- variable prefix can emit all three Tailwind groups", () => {
+	assert.deepEqual(matches({ tailwindRings: true, tailwindSpacing: true, tailwindInset: true }), [
+		["Tailwind CSS", "probable"],
+	]);
 });

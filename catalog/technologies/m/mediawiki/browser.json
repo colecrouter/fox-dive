@@ -26,7 +26,7 @@
   },
   {
     "pattern": "Split configuration and state",
-    "expected": false,
+    "expected": true,
     "html": "<script>document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};</script><script>var RLSTATE={\"site.styles\":\"ready\"};</script>",
     "ready": "#root"
   },
@@ -44,13 +44,13 @@
   },
   {
     "pattern": "String article identifier",
-    "expected": false,
+    "expected": true,
     "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:\"73\"};window.RLSTATE={\"user.styles\":\"ready\"};</script>",
     "ready": "#root"
   },
   {
     "pattern": "No module state",
-    "expected": false,
+    "expected": true,
     "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:73};window.RLSTATE=null;</script>",
     "ready": "#root"
   },

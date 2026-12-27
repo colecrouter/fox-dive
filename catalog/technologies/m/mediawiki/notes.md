@@ -25,3 +25,9 @@ One iteration recovered the rendered initialization, reaching 5/8 fixed positive
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 7/10 positives and 0/18 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `mediawikiBootstrap + mediawikiPageName + mediawikiArticleId + mediawikiModuleState`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Split ResourceLoader configuration, 27 December 2026
+
+The second iteration against the same freeze activated three previous browser controls. A split declaration supplies all three typed runtime fields and now confirms presence. The page name plus either the numeric article ID or module state gives Likely. This covers a string article identifier with module state and a numeric identifier without state. The field names are specific to the configuration. Do not infer that startup succeeded.
+
+Retained all three examples as declarations. Removed the redundant same-script text probe. Inert configuration, comments and a getter in place of page data stayed clear. The static collector cannot establish these runtime values. The two static configuration examples and startup timing alone remain unresolved. Current development results are 10/13 positives and 0/15 controls.

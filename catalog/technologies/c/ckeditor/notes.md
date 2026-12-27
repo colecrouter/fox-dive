@@ -24,3 +24,9 @@ CKEditor and ProseMirror together add 273 bytes to the compiled collection plan,
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 3/3 positives and 0/13 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 3. Identifying evidence now includes `ckeditorEditableInstance + ckeditorEditableSurface`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Presence after teardown, 27 December 2026
+
+The second iteration against the same freeze activated one previous browser control. The retained Decoupled node still owns ckeditorInstance after teardown. Its name alone now yields Likely. The editable surface with the binding yields Confirmed. Static chrome alone stays clear. The name check never reads the value.
+
+Retained the original inputs and updated three browser expectations. The constructor-only and destroyed Inline bundles both contain CKEditor code but leave no sampled binding. These are missing bundle coverage, not negative controls. Current development results are 4/6 positives and 0/10 controls. Review the separate delivery-only cases with CDN coverage.

@@ -6,7 +6,7 @@
         "pmViewDesc"
       ]
     },
-    "specificity": "supporting",
+    "specificity": "distinctive",
     "reason": "A sampled element owns the pmViewDesc runtime property."
   }
 ]

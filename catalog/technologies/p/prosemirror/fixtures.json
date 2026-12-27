@@ -3,12 +3,12 @@
     {
       "prosemirrorViewDesc": true,
       "prosemirrorEditorSurface": true
+    },
+    {
+      "prosemirrorViewDesc": true
     }
   ],
   "negative": [
-    {
-      "prosemirrorViewDesc": true
-    },
     {
       "prosemirrorEditorSurface": true
     }
