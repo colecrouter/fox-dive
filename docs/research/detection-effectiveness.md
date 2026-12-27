@@ -58,3 +58,20 @@ Use the [development setup](../evaluation.md#comparing-development-cases) and tr
 1. Evaluate each ID with a trusted browser recipe using `vp exec node tools/catalog/cli.mts evaluate ID --runtime-diff --jobs 2 --json`. Filter to Chromium rows. Count each signature once. Compare `views.initial`, `views.page`, `views.javascript`, individual page views and the top-level match. For omissions, test whether any `without` item loses the match.
 2. Inspect all qualifications with one base group, no structural match and no expanded qualification. Separate target from secondary records. Rebuild with the [renderer settings](../../tools/evaluation/render.mts), verify the signature, group identical script bytes and inspect esbuild output inputs with positive bytes, including aliases.
 3. Repeat the linked single-export procedure separately. For the cached comparison use the [scoring audit](../../tools/fingerprints/scoring.mts) export logic, counting distinct packed base votes per non-namespaced record and comparing with each control’s retained package list. Production catalogue SHA-256 was `db0f0c6ed4afb00159683ef2db0101bcf0d9dac33b4db053926e021272eaf80d`.
+
+## Follow-up, 27 December 2026
+
+Replayed all 189 original Chromium signatures after the catalogue changes. Four positives recovered (Element Plus Switch and Rate, MapLibre custom marker, MediaWiki initialization), bringing the original set from 86/96 to 90/96 with 0/93 assigned control matches. All 14 added positives matched and all 20 added controls stayed clear. They include examples designed alongside the rules. Keep them separate from the original comparison.
+
+The remaining six positive labels are unchanged. Before tuning on them again, separate the attribution question from the availability of evidence.
+
+| Case | Next decision |
+| --- | --- |
+| [HubSpot placeholder](../../catalog/technologies/h/hubspot/notes.md) | Review the label. The publisher loader rejected the supplied ID even though the absent region can default to na1. |
+| [Typeform standalone declaration](../../catalog/technologies/t/typeform/notes.md) | Decide how to label a bare live ID consistently with the placeholder control. Loading and loaded states are now covered separately. |
+| [Livewire token](../../catalog/technologies/l/livewire/notes.md) | A string token also occurs on a negative page. Use an actual legacy startup capture to determine which initialization evidence survives. |
+| [PrestaShop token](../../catalog/technologies/p/prestashop/notes.md) | Check whether a deployed storefront emits only this property after initialization. Compare a stripped storefront with the fork and copied snippets. |
+| [Squarespace empty context](../../catalog/technologies/s/squarespace/notes.md) | Review the empty stub against initialized publisher contexts. All three sampled demos also exposed a head marker and site CSS. |
+| [Bootstrap programmatic Button](../../catalog/technologies/b/bootstrap/notes.md) | The component really ran. Its native lookalike has the same button state. Test isolated script attribution across builds and controls before changing DOM rules. |
+
+A higher count on new cases does not resolve these disagreements. Only the Bootstrap example supplied an application bundle, and it had no direct target votes. Lowering the vote threshold still cannot recover any of the six.
