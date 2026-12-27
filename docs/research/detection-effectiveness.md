@@ -4,6 +4,8 @@
 
 This is a development audit at `39cac9b`. Labels, thresholds, detector rules and reference assets were held fixed. Repeated variants and examples used to author rules are included. These counts measure this corpus only.
 
+See the [confidence calibration audit](confidence-calibration.md) for the separate review of Likely and Confirmed findings.
+
 ## What the browser added
 
 Across 44 technologies, inert initial markup matched 13 of 96 positives, final page evidence matched 85 and combined evidence matched 86. All 93 assigned controls stayed clear in each view. Of the 189 recipes, only 52 positives and 27 controls supplied an application bundle. Inline setup ran in Chromium but was outside the bundle scan.
