@@ -30,5 +30,29 @@
     "ready": ".mapboxgl-marker",
     "package": "mapbox-gl",
     "entry": "import lib from 'mapbox-gl';root.append(new lib.Marker().getElement())"
+  },
+  {
+    "package": "oldmap",
+    "pattern": "oldmap custom a",
+    "expected": true,
+    "ready": "a.maplibregl-marker",
+    "html": "",
+    "entry": "import lib from 'oldmap';const {Marker}=lib;const element=document.createElement('a');element.href='/place';root.append(new Marker({element,anchor:'bottom-left'}).getElement())"
+  },
+  {
+    "package": "maplibre-gl",
+    "pattern": "maplibre-gl custom img",
+    "expected": true,
+    "ready": "img.maplibregl-marker",
+    "html": "",
+    "entry": "import {Marker} from 'maplibre-gl';const element=document.createElement('img');root.append(new Marker({element,anchor:'right'}).getElement())"
+  },
+  {
+    "package": "mapbox-gl",
+    "pattern": "mapbox-gl custom button",
+    "expected": false,
+    "ready": "button.mapboxgl-marker",
+    "html": "",
+    "entry": "import lib from 'mapbox-gl';const {Marker}=lib;const element=document.createElement('button');root.append(new Marker({element,anchor:'center'}).getElement())"
   }
 ]

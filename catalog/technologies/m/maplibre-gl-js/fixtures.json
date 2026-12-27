@@ -5,7 +5,9 @@
     "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.0/dist/maplibre-gl.mjs\"></script>",
     "<section id=\"world\"></section><script>new maplibregl.Map({ style: theme, container: \"world\" })</script>",
     "<script src=\"https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js?cache=1\"></script>",
-    "<script src=\"https://unpkg.com/maplibre-gl/dist/maplibre-gl.js\"></script>"
+    "<script src=\"https://unpkg.com/maplibre-gl/dist/maplibre-gl.js\"></script>",
+    "<button class=\"maplibregl-marker maplibregl-marker-anchor-center\">Pin</button>",
+    "<a href=\"/place\" class=\"maplibregl-marker-anchor-top-left maplibregl-marker\">Place</a>"
   ],
   "negative": [
     "<div class=\"maplibregl-map\"><div class=\"maplibregl-canvas-container\"><canvas class=\"mapboxgl-canvas\"></canvas></div></div>",
@@ -19,6 +21,10 @@
     "<script src=\"https://unpkg.com/maplibre-gl-tools@5.0.0/dist/maplibre-gl.js\"></script>",
     "<script src=\"https://unpkg.com/other?url=https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js\"></script>",
     "<script src=\"https://unpkg.com/maplibre-gl@5/examples/demo.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/maplibre-gl@bad/dist/maplibre-gl.js\"></script>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/maplibre-gl@bad/dist/maplibre-gl.js\"></script>",
+    "<div class=\"maplibregl-marker maplibregl-marker-anchor-center\"></div>",
+    "<button class=\"maplibregl-marker maplibregl-marker-anchor-center-preview\"></button>",
+    "<div class=\"maplibregl-marker not-maplibregl-marker-anchor-top\"><svg></svg></div>",
+    "<button class=\"maplibregl-marker mapboxgl-marker-anchor-bottom\"></button>"
   ]
 }

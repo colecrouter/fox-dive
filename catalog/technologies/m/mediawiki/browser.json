@@ -10,5 +10,54 @@
     "expected": false,
     "html": "<div id=\"root\"><page locale=\"en\" path=\"guide\"><template slot=\"contents\"><div class=\"mw-parser-output\"><p>Imported glossary</p></div></template></page></div>",
     "ready": "page"
+  },
+  {
+    "pattern": "Article with explicit window assignments",
+    "expected": true,
+    "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:73};window.RLSTATE={\"user.styles\":\"ready\"};</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "ResourceLoader config added after the first parse",
+    "expected": true,
+    "html": "<button>Load</button><script>document.querySelector(\"button\").onclick=()=>{const s=document.createElement(\"script\");s.textContent=\"window.RLCONF={wgPageName:\\\"Help:FAQ\\\",wgArticleId:73};window.RLSTATE={\\\"user.styles\\\":\\\"ready\\\"};\";document.head.append(s);document.body.dataset.ready=\"yes\"}</script>",
+    "ready": "body[data-ready]",
+    "click": "button"
+  },
+  {
+    "pattern": "Split configuration and state",
+    "expected": false,
+    "html": "<script>document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};</script><script>var RLSTATE={\"site.styles\":\"ready\"};</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "Inert configuration data",
+    "expected": false,
+    "html": "<script type=\"application/json\">document.documentElement.className=\"client-js\";var RLCONF={\"wgCanonicalNamespace\":\"Special\",\"wgPageName\":\"Special:RecentChanges\",\"wgArticleId\":0};var RLSTATE={\"site.styles\":\"ready\"};</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "Commented bootstrap",
+    "expected": false,
+    "html": "<script>/* window.RLCONF={wgPageName:\"Guide\",wgArticleId:73};window.RLSTATE={\"user.styles\":\"ready\"}; */</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "String article identifier",
+    "expected": false,
+    "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:\"73\"};window.RLSTATE={\"user.styles\":\"ready\"};</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "No module state",
+    "expected": false,
+    "html": "<script>window.RLCONF={wgPageName:\"Guide\",wgArticleId:73};window.RLSTATE=null;</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "Accessor instead of page data",
+    "expected": false,
+    "html": "<script>window.RLCONF={get wgPageName(){throw Error(\"unexpected read\")},wgArticleId:73};window.RLSTATE={\"user.styles\":\"ready\"};</script>",
+    "ready": "#root"
   }
 ]

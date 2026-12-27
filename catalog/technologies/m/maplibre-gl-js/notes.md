@@ -23,3 +23,11 @@ Started with 7/7 and 0/10 target positives and false positives respectively. One
 ## Rendered development trial, 2026-12-20 23:01:59 UTC
 
 Initial positives and false positives were 10/10 and 0/18. One [browser pass](browser.json) added 2/3 and 0/1 respectively. The repeat preserved all outcomes. Missing rule. The custom button keeps both marker and anchor classes without the default SVG. Check custom elements against Mapbox and copied styles before relaxing the SVG requirement. Both default releases matched. Mapbox registered on its control. Stopped after measurement with rules frozen. See [channel gaps](research.json).
+
+## Custom markers, 27 December 2026
+
+The rendered freeze at 00:56 UTC on `5f9f724` found 12/13 positives and 0/19 false positives. The missing rule required a default SVG even for a custom button. The [marker constructor](https://github.com/maplibre/maplibre-gl-js/blob/v6.23.0/src/ui/marker.ts) applies a base class and [one of nine anchor classes](https://github.com/maplibre/maplibre-gl-js/blob/v6.23.0/src/ui/anchor.ts). Require exact class tokens on the same marker, with a direct SVG or a button, linked anchor or image. Separate edge and corner groups keep each selector under the catalogue length limit.
+
+In local Chromium, append each marker's getElement() without creating a map. For each anchor, use a default marker and three custom elements (button, image, link). The selectors matched 36/36 combinations each on MapLibre 1.15.3 and 6.23.0, and 0/36 on Mapbox GL 3.37.1. Early MapLibre also sets Mapbox classes, so excluding them would discard true positives. Neither selector matched any of 1,114 distinct inert development control documents. A bare container with copied classes stays ambiguous. An exact copy of qualifying markup can match, so the result remains Probable.
+
+One iteration recovered the custom button with 13/13 fixed positives and 0/19 false positives. Added examples scored 4/4 and 0/5. The application bundles exposed dependencies including gl-matrix and three without direct MapLibre votes. The default Mapbox control still identified Mapbox. No fingerprint or runtime rule was needed.

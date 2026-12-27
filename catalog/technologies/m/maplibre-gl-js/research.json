@@ -1,14 +1,18 @@
 {
   "runtime": {
-    "status": "untested",
-    "reason": "No target binding check. A stable own property could identify a component without distinctive markup."
+    "status": "investigated",
+    "reason": "Local marker construction exposed no required runtime binding. Anchored elements survive without a global map instance."
   },
   "javascript": {
-    "status": "untested",
-    "reason": "The runner executes bundled code but does not score its AST. An owned bundle signature might cover programmatic usage."
+    "status": "investigated",
+    "reason": "Local marker bundles produced dependency findings but no direct MapLibre votes. Mapbox shares dependencies."
   },
   "css": {
     "status": "investigated",
     "reason": "A standalone stylesheet may be unused. The current distribution rule requires script evidence."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Compared anchored button, image, link and SVG markers across releases with Mapbox, copied classes and malformed anchors. Arbitrary containers remain ambiguous."
   }
 }

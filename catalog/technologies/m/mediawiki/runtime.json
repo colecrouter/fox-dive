@@ -1,0 +1,35 @@
+[
+  {
+    "key": "mediawikiPageName",
+    "specificity": "supporting",
+    "reason": "RLCONF.wgPageName has type string.",
+    "runtime": {
+      "global": "RLCONF",
+      "path": [
+        "wgPageName"
+      ],
+      "type": "string"
+    }
+  },
+  {
+    "key": "mediawikiArticleId",
+    "specificity": "supporting",
+    "reason": "RLCONF.wgArticleId has type number.",
+    "runtime": {
+      "global": "RLCONF",
+      "path": [
+        "wgArticleId"
+      ],
+      "type": "number"
+    }
+  },
+  {
+    "key": "mediawikiModuleState",
+    "specificity": "supporting",
+    "reason": "RLSTATE has type object.",
+    "runtime": {
+      "global": "RLSTATE",
+      "type": "object"
+    }
+  }
+]

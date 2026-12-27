@@ -7,8 +7,14 @@
   },
   {
     "key": "maplibregljsRendered",
-    "selector": ".maplibregl-marker[class*=\"maplibregl-marker-anchor-\"] > svg",
-    "reason": "Anchored maplibregl marker with its default SVG.",
+    "selector": ".maplibregl-marker:is(.maplibregl-marker-anchor-center,.maplibregl-marker-anchor-top,.maplibregl-marker-anchor-bottom,.maplibregl-marker-anchor-left,.maplibregl-marker-anchor-right):is(button,a[href],img,:has(> svg))",
+    "reason": "MapLibre marker with a center or edge anchor and a direct SVG, button, link or image.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "maplibregljsCorner",
+    "selector": ".maplibregl-marker:is(.maplibregl-marker-anchor-top-left,.maplibregl-marker-anchor-top-right,.maplibregl-marker-anchor-bottom-left,.maplibregl-marker-anchor-bottom-right):is(button,a[href],img,:has(> svg))",
+    "reason": "MapLibre marker with a corner anchor and a direct SVG, button, link or image.",
     "specificity": "distinctive"
   },
   {

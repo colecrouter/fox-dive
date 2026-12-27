@@ -10,5 +10,18 @@
     "selector": "body.mediawiki div.mw-body-content div#mw-content-text, body.mediawiki div#mw-content-text.mw-body-content",
     "specificity": "distinctive",
     "reason": "The MediaWiki body class surrounds the core skin content wrapper and content area."
+  },
+  {
+    "key": "mediawikiBootstrap",
+    "probe": {
+      "inlineAll": [
+        "RLCONF",
+        "wgPageName",
+        "wgArticleId",
+        "RLSTATE"
+      ]
+    },
+    "specificity": "supporting",
+    "reason": "One inline script contains ResourceLoader configuration, page keys and module state."
   }
 ]

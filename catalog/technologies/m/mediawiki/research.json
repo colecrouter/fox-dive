@@ -16,8 +16,8 @@
     "reason": "Simulated removed startup script and wrong initiator check abstention. Passive path rules cannot constrain the startup module query or an arbitrary MediaWiki origin."
   },
   "runtime": {
-    "status": "unavailable",
-    "reason": "The local recipe declares synthetic configuration and does not initialize ResourceLoader. A pinned server replay with Wiki.js and imported-content controls would test likely mw globals."
+    "status": "investigated",
+    "reason": "Tested typed ResourceLoader page name, numeric article ID and module state with a same-script check. Inline setup precedes the runtime diff. Configuration can disappear after startup. No live server was sampled."
   },
   "javascript": {
     "status": "untested",

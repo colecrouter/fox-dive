@@ -1,0 +1,13 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "mediawikiBootstrap",
+        "mediawikiPageName",
+        "mediawikiArticleId",
+        "mediawikiModuleState"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}
