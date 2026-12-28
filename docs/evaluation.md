@@ -93,6 +93,8 @@ Optional evaluation.json in a technology directory is an array of objects with p
 
 The markup collector runs in jsdom without executing scripts. Bundle cases use independently minified exports with dependency retention checked by esbuild. Durations exclude fixture construction and are diagnostic only. A false positive is a strong finding for a negatively labeled target. Other findings require manual review.
 
+For an exact script regression, supply a nonblank `js` string instead of HTML, requests or a bundle recipe. The scanner reads those bytes without executing or rebundling them. Fingerprint scoring includes raw scripts from active entries alongside development bundles.
+
 A bundle row replaces html and requests with `"bundle": {"entry": "zustand/middleware", "exports": ["persist", "createJSONStorage"]}`. Its technology metadata supplies the expected npm package. Negative rows select an actual alternative dependency. The runner rejects a recipe when emitted package membership disagrees with its label. See the [Zustand examples](../catalog/technologies/z/zustand/evaluation.json). The CLI evaluates available inputs and reports missing cases explicitly. The release gate remains a separate decision.
 
 ### Explaining a bundle result

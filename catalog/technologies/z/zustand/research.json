@@ -1,0 +1,22 @@
+{
+	"javascript": {
+		"status": "investigated",
+		"reason": "Published vanilla and React bundles retain the store factory in several 4.x and 5.x releases. The v4.0.0 and v4.1.0 strict-inequality setters, standalone v4 React adapter and standalone v4 persist middleware remain misses in the sampled builds. The replay covers Vite lower targets, Babel IE11, parameter-reusing minifiers and sampled SWC ES5 forms with local, inlined or namespace helpers, including numeric module IDs in production webpack and Rspack bundles with the undefined guard and `_` export. SWC ES5 followed by three-pass unsafe Terser can hide the update in an unsupported temporary alias. Faithful copies can still match the same bindings."
+	},
+	"dom": {
+		"status": "not applicable",
+		"reason": "The shipped store controls state. The observed DOM belongs to the consuming application or React renderer."
+	},
+	"runtime": {
+		"status": "not applicable",
+		"reason": "The local applications initialize and update store objects in closures. The exposed API can be implemented by a compatible store and provides insufficient package evidence."
+	},
+	"resources": {
+		"status": "not applicable",
+		"reason": "The tested distributions are bundled into application assets. Their request paths belong to the consuming build."
+	},
+	"timing": {
+		"status": "not applicable",
+		"reason": "The applications request the generated bundle. A timing entry for that bundle exposes no store identity."
+	}
+}

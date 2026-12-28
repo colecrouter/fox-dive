@@ -29,6 +29,8 @@ The historical Query reason is “Reference package: @tanstack/query-core.” an
 
 For future review, group Lodash votes by implementation before assessing independent corroboration or narrowing a family label. Preserve Query Core’s shared dependency scope when the consumer is a widget and the page combines multiple data clients. Treat the Zustand structural reason as compatibility evidence until there is separate release-specific corroboration. The compatible-store false attribution is a disclosed regression control. Use a separately acquired competing store and genuine historical positive before promoting a detector correction.
 
+The observations above describe the original scanner. The corrected scanner must retain EX2 and leave the compatible local store clear in both modes. The replay now asserts that distinction.
+
 ## Reproduction
 
 The [isolated replay](../../tests/validation/attribution-stores/replay.mjs) verifies the sealed manifest and historical bodies, two application lock digests, dependency edges and canonical source comparisons. It never executes the original scripts. It prints full digests for the consumed scanner artifacts, relevant Metro factories, and generated builds. The npm lock records registry integrity for the exact package comparisons and alternatives. The last optional argument exports just the newly assembled JavaScript bundles for separately running an extension scan. Historical evidence and output files stay outside the checkout.

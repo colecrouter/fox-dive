@@ -1,15 +1,11 @@
 {
-  "name": "Zustand",
-  "layers": [
-    "client"
-  ],
-  "functions": [
-    "state-management"
-  ],
-  "package": "zustand",
-  "structuralReason": "State reads, writes and listener notifications share lexical bindings.",
-  "status": "supported",
-  "library": true,
-  "website": "https://github.com/pmndrs/zustand",
-  "icon": "icon.png"
+	"name": "Zustand",
+	"layers": ["client"],
+	"functions": ["state-management"],
+	"package": "zustand",
+	"structuralReason": "This script contains a state store built the way published Zustand releases build theirs. A copy or close reimplementation can look the same.",
+	"status": "supported",
+	"library": true,
+	"website": "https://github.com/pmndrs/zustand",
+	"icon": "icon.png"
 }

@@ -223,7 +223,7 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [wpforms](../catalog/technologies/w/wpforms/) | runtime, javascript, css, responseHeaders, serverTiming | — |
 | [yui](../catalog/technologies/y/yui/) | javascript | — |
 
-### No research record (85)
+### No research record (84)
 
 Check existing tests, notes and independent reports before assigning new research.
 
@@ -252,7 +252,7 @@ Check existing tests, notes and independent reports before assigning new researc
 - **W** [wordpress](../catalog/technologies/w/wordpress/)
 - **X** [xstate](../catalog/technologies/x/xstate/)
 - **Y** [yaml](../catalog/technologies/y/yaml/), [yup](../catalog/technologies/y/yup/)
-- **Z** [zod](../catalog/technologies/z/zod/), [zustand](../catalog/technologies/z/zustand/)
+- **Z** [zod](../catalog/technologies/z/zod/)
 
 ## experimental (5)
 

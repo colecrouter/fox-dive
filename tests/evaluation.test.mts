@@ -60,13 +60,28 @@ import { globSync, readFileSync } from "node:fs";
 import { basename, dirname } from "node:path";
 import { plan, rules, technologies, layers, functions } from "@fox-dive/technologies/generated";
 
-test("catalog evaluation examples preserve labeled page behavior", async () => {
+import { engine } from "@fox-dive/parser";
+
+test("catalog evaluation examples preserve labeled page and raw script behavior", async () => {
+	const scan = await engine(
+		readFileSync("dist/development/engine.wasm"),
+		readFileSync("dist/development/catalog.bin"),
+		JSON.parse(readFileSync("dist/development/signals.json", "utf8")),
+	);
+	assert.throws(
+		() => score({ ...row, html: undefined, js: "  " }, config, scan),
+		/Empty JavaScript/,
+	);
+	const raw = JSON.parse(
+		readFileSync("tools/evaluation/fixtures/development/observations.json", "utf8"),
+	).find((input: { id: string; js?: string }) => input.id === "zustand" && input.js);
+	assert.equal(score(raw, { plan, rules, technologies, layers, functions }, scan).matched, true);
 	let scored = 0;
 	for (const file of globSync("catalog/technologies/*/*/evaluation.json")) {
 		const id = basename(dirname(file));
 		for (const input of JSON.parse(readFileSync(file, "utf8"))) {
 			if (input.bundle) continue; // The optional trainer has its own dependency tree.
-			const row = score({ ...input, id }, { plan, rules, technologies, layers, functions });
+			const row = score({ ...input, id }, { plan, rules, technologies, layers, functions }, scan);
 			assert.equal(row.matched, row.expected, id + " " + row.pattern);
 			// Let jsdom finish its queued lifecycle work and release old documents.
 			if (++scored % 20 === 0) await new Promise<void>((resolve) => setImmediate(resolve));

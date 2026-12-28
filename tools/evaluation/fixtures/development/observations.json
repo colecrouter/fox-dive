@@ -330,5 +330,12 @@
 		"expected": true,
 		"source": "Disclosed reduction of a locally rendered Blitz 0.43.0 calendar with SuperJSON data. Application values replaced.",
 		"html": "<script type=\"application/json\" id=\"__NEXT_DATA__\">{\"props\":{\"superjsonProps\":{\"json\":{\"days\":[{\"date\":\"2025-10-04T10:00:00.000Z\"}]},\"meta\":{\"values\":{\"days.0.date\":[\"Date\"]}}}},\"page\":\"/schedule\",\"query\":{},\"buildId\":\"replay\"}</script>"
+	},
+	{
+		"id": "zustand",
+		"pattern": "Zustand 4.5.2 vanilla lowered by Vite to ES2015",
+		"expected": true,
+		"source": "https://registry.npmjs.org/zustand/-/zustand-4.5.2.tgz (MIT, see catalog/technologies/z/zustand/javascript/REFERENCES-LICENSE.txt). Disclosed Vite 8.4.6 es2015 output with modulepreload bootstrap removed.",
+		"js": "var e=e=>{let t,n=new Set,r=(e,r)=>{let i=typeof e==`function`?e(t):e;if(!Object.is(i,t)){let e=t;t=(r==null?typeof i!=`object`||!i:r)?i:Object.assign({},t,i),n.forEach(n=>n(t,e))}},i=()=>t,a={setState:r,getState:i,getInitialState:()=>o,subscribe:e=>(n.add(e),()=>n.delete(e)),destroy:()=>{n.clear()}},o=t=e(r,i,a);return a},t=(t=>t?e(t):e)(e=>({n:0,inc:()=>e(e=>({n:e.n+1}))}));globalThis.demo=t,t.getState().inc();"
 	}
 ]

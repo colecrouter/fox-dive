@@ -90,6 +90,7 @@ export function score(
 		(typeof html === "string") !== (typeof js === "string"),
 		"Supply exactly one of html and js",
 	);
+	assert(js === undefined || js.trim(), "Empty JavaScript input");
 	assert(
 		Array.isArray(requests) &&
 			requests.every((r) => typeof r.name === "string" && typeof r.initiatorType === "string") &&

@@ -1,0 +1,104 @@
+[
+	{
+		"id": "zustand",
+		"claims": [
+			{
+				"diversity": "both",
+				"variant": "Zustand vanilla store",
+				"channel": "javascript"
+			},
+			{
+				"diversity": "both",
+				"variant": "Zustand React store",
+				"channel": "javascript"
+			}
+		],
+		"decision": "ship",
+		"installedRevision": "477b53d98b0d6665f405df46287e06f5f396b06a3df50a571ee3cb6783292615",
+		"draftRevision": "477b53d98b0d6665f405df46287e06f5f396b06a3df50a571ee3cb6783292615",
+		"comparisonDigest": "0b86f718b4216c907b8ab55c7a63a5ad6713732d9a591f9fb3ba9d93399cb227",
+		"review": "pass",
+		"reviewDigest": "b9007ee448d540d3cd4067ee21412e2a95399e2629969dcbd1579ab4080d0cdf",
+		"manifestDigest": "6bc3bd4b9de44ca97db5813d548738902bb4195af3389136896c7f5369716720",
+		"evaluation": "pass",
+		"evaluationDigest": "22fdd2dce2602ebb79f3979500729e12f5b83e9c053d46ded46c0c87b5e3224a",
+		"evidence": {
+			"originalByClaim": [
+				{
+					"diversity": "both",
+					"variant": "Zustand vanilla store",
+					"channel": "javascript",
+					"tested": 1,
+					"hits": 1,
+					"recovered": 0,
+					"channelRecovered": 0,
+					"missed": 0,
+					"controls": 1,
+					"collisions": 0,
+					"regressions": 0,
+					"excluded": 7
+				},
+				{
+					"diversity": "both",
+					"variant": "Zustand React store",
+					"channel": "javascript",
+					"tested": 2,
+					"hits": 2,
+					"recovered": 0,
+					"channelRecovered": 0,
+					"missed": 0,
+					"controls": 3,
+					"collisions": 0,
+					"regressions": 0,
+					"excluded": 5
+				}
+			],
+			"original": {
+				"tested": 3,
+				"hits": 3,
+				"recovered": 0,
+				"channelRecovered": 0,
+				"missed": 0,
+				"controls": 4,
+				"collisions": 0,
+				"regressions": 0,
+				"excluded": 12
+			},
+			"derived": {
+				"tested": 0,
+				"hits": 0,
+				"recovered": 0,
+				"channelRecovered": 0,
+				"missed": 0,
+				"controls": 0,
+				"collisions": 0,
+				"regressions": 0,
+				"excluded": 0
+			},
+			"simulation": {
+				"tested": 0,
+				"hits": 0,
+				"recovered": 0,
+				"channelRecovered": 0,
+				"missed": 0,
+				"controls": 0,
+				"collisions": 0,
+				"regressions": 0,
+				"excluded": 0
+			},
+			"unverifiedRuntime": {
+				"tested": 0,
+				"hits": 0,
+				"recovered": 0,
+				"channelRecovered": 0,
+				"missed": 0,
+				"controls": 0,
+				"collisions": 0,
+				"regressions": 0,
+				"excluded": 0
+			},
+			"unexercised": [],
+			"missingControls": []
+		}
+	}
+]

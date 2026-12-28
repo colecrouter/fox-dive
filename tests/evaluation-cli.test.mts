@@ -182,6 +182,28 @@ test("Effect and synchronous readers decode the same catalogue", async () => {
 	assert.deepEqual(catalog, loadCatalog());
 });
 
+test("development rows accept exactly one of page, raw JavaScript or bundle input", () => {
+	const validate = validator(() => evaluationSchema);
+	const row = { pattern: "Example", expected: true, source: "Original fixture" };
+	const js = { js: "function example() {}" };
+	const html = { html: "<div></div>" };
+	const bundle = { bundle: { entry: "example", exports: ["example"] } };
+	const check = (input: object) =>
+		validate("evaluation", "evaluation.json", [{ ...row, ...input }]);
+	for (const input of [js, html, bundle]) check(input);
+	for (const input of [
+		{},
+		{ js: "" },
+		{ js: "  " },
+		{ ...js, ...html },
+		{ ...js, ...bundle },
+		{ ...html, ...bundle },
+		{ ...js, requests: [] },
+	]) {
+		assert.throws(() => check(input), /evaluation\.json/);
+	}
+});
+
 test("disclosed observations retain labels, channels and technology scope in development", async () => {
 	const path = "tools/evaluation/fixtures/development/observations.json";
 	const observations: Input[] = JSON.parse(readFileSync(path, "utf8"));

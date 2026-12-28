@@ -317,7 +317,7 @@ for (const [id, name, confidence] of [
 	["zustand-five", "Zustand", "confirmed"],
 	["reforest", "Zustand", "probable"],
 	["redux", "Zustand", null],
-	["compatible-local-store", "Zustand", "probable"],
+	["compatible-local-store", "Zustand", null],
 ]) {
 	assert.equal(
 		results[id].findings[name].decision?.confidence ?? null,
@@ -326,10 +326,8 @@ for (const [id, name, confidence] of [
 	);
 }
 assert.deepEqual(results["compatible-local-store"].retainedInputs, ["compatible-local-store.js"]);
-assert.deepEqual(
-	results["compatible-local-store"].findings.Zustand.reasons,
-	historicalFindings.EX2.Zustand.reasons,
-);
+// The historical build assigned both stores the same reason. Only EX2 should qualify now.
+assert(historicalFindings.EX2.Zustand.reasons.length > 0);
 console.log(
 	JSON.stringify(
 		{

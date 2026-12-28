@@ -149,8 +149,9 @@ export async function scoreCatalogue(
 		const file = d.dir + "/../evaluation.json";
 		if (!active.has(d.package) || !existsSync(file)) continue;
 		for (const row of json(file) as Input[])
-			if (row.bundle) {
-				const js = await example(row, d.package, current);
+			if (row.bundle || row.js !== undefined) {
+				const js = row.js ?? (await example(row, d.package, current));
+				assert(js.trim(), "Empty JavaScript input");
 				score("development", d.package, row.pattern, row.expected, hashes(js), digest(js));
 			}
 	}
