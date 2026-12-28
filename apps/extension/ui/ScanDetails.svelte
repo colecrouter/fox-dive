@@ -75,7 +75,7 @@
 	.file {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: var(--space-8);
 	}
 	#note,
 	.file,
@@ -94,13 +94,13 @@
 		margin: 0;
 	}
 	.file {
-		gap: 6px;
+		gap: var(--space-6);
 		align-items: baseline;
 		font-size: var(--text-small);
 		overflow-wrap: anywhere;
 	}
 	.diagnostics {
-		padding: 12px 14px;
+		padding: var(--space-10) var(--space-14);
 		font-size: var(--text-body);
 		font-variant-numeric: tabular-nums;
 	}
@@ -110,8 +110,8 @@
 		gap: 0;
 		background: var(--panel);
 		border-radius: var(--corner-control);
-		margin: 0 0 12px;
-		padding: 9px 0;
+		margin: 0 0 var(--space-10);
+		padding: var(--space-8) 0;
 		text-align: center;
 		font-size: var(--text-small);
 	}
@@ -129,7 +129,7 @@
 	}
 	.coverage-line {
 		justify-content: space-between;
-		gap: 6px;
+		gap: var(--space-6);
 	}
 	.coverage-line span,
 	.file span:last-child {
@@ -141,7 +141,7 @@
 		border-radius: var(--corner-small);
 		overflow: hidden;
 		background: var(--warning-surface);
-		margin: 6px 0 8px;
+		margin: var(--space-6) 0 var(--space-8);
 	}
 	.meter div {
 		height: 100%;
@@ -153,7 +153,7 @@
 		font-weight: var(--weight-strong);
 	}
 	.file {
-		padding: 5px 0;
+		padding: var(--space-4) 0;
 	}
 	.file + .file {
 		border-top: 1px solid var(--line);
@@ -170,8 +170,8 @@
 	#note {
 		font-size: var(--text-small);
 		line-height: 1.5;
-		margin-top: 8px;
-		padding: 8px 0 0;
+		margin-top: var(--space-8);
+		padding: var(--space-8) 0 0;
 		border-top: 1px solid var(--line);
 	}
 </style>

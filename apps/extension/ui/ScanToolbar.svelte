@@ -88,10 +88,10 @@
 	.toolbar {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: var(--space-8);
 	}
 	.toolbar {
-		padding: 14px 14px 0;
+		padding: var(--space-14) var(--space-14) 0;
 	}
 	#host {
 		flex: 1;
@@ -137,8 +137,8 @@
 		text-overflow: ellipsis;
 	}
 	#full-host {
-		margin: 6px 14px 0;
-		padding: 6px 9px;
+		margin: var(--space-6) var(--space-14) 0;
+		padding: var(--space-6) var(--space-8);
 		border-radius: var(--corner-control);
 		background: var(--panel);
 		color: var(--ink);

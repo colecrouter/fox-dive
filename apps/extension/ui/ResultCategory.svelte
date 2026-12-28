@@ -30,9 +30,9 @@
 		z-index: 1;
 		display: flex;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-6);
 		margin: 0;
-		padding: 5px 14px;
+		padding: var(--space-6) var(--space-14);
 		border-top: 1px solid var(--line);
 		color: var(--muted-ink);
 		background: var(--panel);
@@ -48,7 +48,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.compact h2 {
-		padding-block: 3px;
+		padding-block: var(--space-4);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.category {

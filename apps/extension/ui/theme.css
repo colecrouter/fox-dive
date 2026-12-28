@@ -1,12 +1,13 @@
 /*
- * Design system. Only this block may contain literal colours, text sizes, weights or corners.
+ * Design system. Only this block may contain literal colours, text sizes,
+ * weights, corners or spacing.
  *
  * Ramps: each family has one hue and each step has one lightness, so contrast depends on the
  * steps and not the hue. Text at 600 or darker is readable on white, 100 and 200. Step 500 is
  * for marks only.
  *
  * Roles: what a colour is for. Components use roles and never ramp steps. When no role fits,
- * that is a design decision for the maintainer. tests/palette.test.mts checks the pairs.
+ * that is a design decision for the maintainer.
  */
 :root {
 	--l-100: 0.96;
@@ -84,6 +85,21 @@
 	--corner-small: 5px;
 	--corner-control: 8px;
 	--corner-card: 15px;
+
+	/* Space, for every margin, padding and gap. Indents add a step to an icon size. */
+	--space-2: 2px;
+	--space-4: 4px;
+	--space-6: 6px;
+	--space-8: 8px;
+	--space-10: 10px;
+	--space-14: 14px;
+	--icon: 20px;
+	--glyph: 16px;
+
+	/* Header spacing fits the artwork, so it stays off the scale. */
+	--header-padding: 30px 25px;
+	--header-padding-compact: 14px 20px 30px;
+	--header-overlap: -20px;
 }
 * {
 	box-sizing: border-box;
@@ -108,7 +124,7 @@ header {
 	font-weight: var(--weight-brand);
 	font-size: var(--text-brand);
 	letter-spacing: -1px;
-	padding: 30px 25px;
+	padding: var(--header-padding);
 }
 main {
 	display: flex;
@@ -116,7 +132,7 @@ main {
 	min-height: 0;
 	background: var(--surface);
 	border-radius: var(--corner-card);
-	margin: -20px 12px 0;
+	margin: var(--header-overlap) var(--space-10) 0;
 	box-shadow:
 		0 3px 12px var(--shadow),
 		0 1px 2px var(--shadow);
@@ -129,7 +145,7 @@ h3 {
 summary {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: var(--space-8);
 }
 .skipped-link {
 	display: inline;
@@ -141,12 +157,12 @@ summary {
 	color: var(--warning-ink);
 	text-decoration: underline;
 	text-underline-offset: 2px;
-	padding: 2px 0;
+	padding: var(--space-2) 0;
 	border-radius: var(--corner-small);
 }
 .guidance {
-	margin: 0 14px 12px;
-	padding: 10px 12px;
+	margin: 0 var(--space-14) var(--space-10);
+	padding: var(--space-10) var(--space-10);
 	border-radius: var(--corner-control);
 	background: var(--panel);
 }
@@ -155,7 +171,7 @@ summary {
 	line-height: 1.5;
 }
 .guidance p + p {
-	margin-top: 6px;
+	margin-top: var(--space-6);
 }
 .guidance strong {
 	color: var(--ink);
@@ -163,7 +179,7 @@ summary {
 button {
 	display: grid;
 	place-items: center;
-	padding: 0 10px;
+	padding: 0 var(--space-10);
 	flex: none;
 	height: 32px;
 	border: 1px solid var(--primary);
@@ -194,12 +210,12 @@ p {
 	font-weight: var(--weight-regular);
 }
 h1 {
-	margin: 5px 14px 12px;
+	margin: var(--space-6) var(--space-14) var(--space-10);
 }
 #content {
 	overflow: auto;
 	scrollbar-width: thin;
-	scroll-padding-top: 30px;
+	scroll-padding-top: 32px;
 	overscroll-behavior: contain;
 	border-radius: 0 0 var(--corner-card) var(--corner-card);
 }
@@ -208,7 +224,7 @@ details {
 }
 summary {
 	min-height: 38px;
-	padding: 7px 14px;
+	padding: var(--space-8) var(--space-14);
 	font-weight: var(--weight-strong);
 	cursor: pointer;
 	overflow-wrap: anywhere;
@@ -222,14 +238,14 @@ summary::after {
 	border: solid var(--muted-ink);
 	border-width: 0 1.5px 1.5px 0;
 	transform: rotate(-45deg);
-	margin: 0 3px;
+	margin: 0 var(--space-4);
 }
 details[open] > summary::after {
 	transform: rotate(45deg);
 }
 p {
 	margin: 0;
-	padding: 0 14px 10px;
+	padding: 0 var(--space-14) var(--space-10);
 	overflow-wrap: anywhere;
 }
 .fold {
@@ -243,14 +259,13 @@ p {
 	color: var(--neutral-ink);
 	background: var(--neutral-surface);
 	border-radius: var(--corner-small);
-	padding: 2px 7px;
+	padding: var(--space-2) var(--space-6);
 	font:
 		var(--weight-strong) var(--text-small)/16px system-ui,
 		sans-serif;
 }
 .index {
 	color: var(--muted-ink);
-	padding-inline: 5px;
 	font-family: ui-monospace, monospace;
 }
 .diagnostic > summary {
@@ -263,7 +278,7 @@ p {
 	background: var(--panel);
 }
 .diagnostic > summary::after {
-	margin-left: 4px;
+	margin-left: var(--space-4);
 }
 .duration,
 .diagnostic > summary > .badge {
@@ -280,13 +295,13 @@ p {
 }
 #status .glyph {
 	vertical-align: -3px;
-	margin-right: 4px;
+	margin-right: var(--space-4);
 }
 a {
 	color: var(--primary);
 }
 footer {
-	padding: 10px 5px;
+	padding: var(--space-10) var(--space-6);
 	text-align: center;
 	font-size: var(--text-small);
 }
@@ -296,7 +311,7 @@ footer {
 	width: 9px;
 	height: 9px;
 	vertical-align: -2px;
-	margin-right: 6px;
+	margin-right: var(--space-6);
 	border: 2px solid var(--line);
 	border-top-color: var(--primary);
 	border-radius: 50%;
@@ -341,8 +356,8 @@ footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin: 4px 10px 7px 14px;
-	gap: 8px;
+	margin: var(--space-4) var(--space-14) var(--space-8);
+	gap: var(--space-8);
 }
 .summary-line h1 {
 	margin: 0;
@@ -357,13 +372,13 @@ body.sidebar {
 }
 .sidebar header {
 	aspect-ratio: auto;
-	padding: 14px 20px 30px;
+	padding: var(--header-padding-compact);
 	font-size: var(--text-brand-compact);
 	background-position: center bottom;
 }
 .sidebar main {
 	flex: 1;
-	margin-inline: 6px;
+	margin-inline: var(--space-6);
 }
 .sidebar #content {
 	flex: 1;
@@ -375,7 +390,7 @@ body.sidebar {
 #open-panel {
 	margin-left: auto;
 	height: 28px;
-	padding: 0 7px;
+	padding: 0 var(--space-8);
 	color: var(--primary);
 	background: var(--panel);
 	border: none;
@@ -386,10 +401,10 @@ body.sidebar {
 .auto-rescan {
 	display: flex;
 	align-items: baseline;
-	gap: 8px;
+	gap: var(--space-8);
 	background: var(--panel);
-	padding: 9px 12px;
-	margin: 0 12px 10px;
+	padding: var(--space-8) var(--space-10);
+	margin: 0 var(--space-14) var(--space-10);
 	border-radius: var(--corner-control);
 	font-size: var(--text-body);
 	cursor: pointer;
@@ -400,19 +415,19 @@ body.sidebar {
 }
 .auto-rescan small {
 	display: block;
-	margin-top: 2px;
+	margin-top: var(--space-2);
 	color: var(--muted-ink);
 	font-size: var(--text-small);
 }
 .missing-report {
-	padding: 8px 14px 12px;
+	padding: var(--space-8) var(--space-14) var(--space-10);
 }
 a.correction {
 	display: flex;
 	align-items: center;
 	width: fit-content;
-	margin: 4px 0 0;
-	gap: 3px;
+	margin: var(--space-4) 0 0;
+	gap: var(--space-4);
 	font-size: var(--text-body);
 	font-weight: var(--weight-strong);
 	text-decoration: none;
@@ -425,5 +440,5 @@ a.correction {
 	display: block;
 	color: var(--muted-ink);
 	font-size: var(--text-small);
-	margin-bottom: 4px;
+	margin-bottom: var(--space-4);
 }

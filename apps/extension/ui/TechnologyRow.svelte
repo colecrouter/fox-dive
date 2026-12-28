@@ -100,7 +100,7 @@
 		font-weight: var(--weight-regular);
 	}
 	.profile {
-		padding: 0 14px 12px 42px;
+		padding: 0 var(--space-14) var(--space-10) calc(var(--space-14) + var(--icon) + var(--space-8));
 		color: var(--ink);
 		font-size: var(--text-body);
 		overflow-wrap: anywhere;
@@ -114,7 +114,7 @@
 		align-items: center;
 	}
 	.identity {
-		gap: 6px;
+		gap: var(--space-6);
 		flex-wrap: wrap;
 	}
 	.tags,
@@ -124,7 +124,7 @@
 		margin: 0;
 	}
 	.tags {
-		gap: 4px;
+		gap: var(--space-4);
 		flex-wrap: wrap;
 	}
 	.profile a {
@@ -132,20 +132,20 @@
 		font-weight: var(--weight-strong);
 		text-decoration: none;
 		margin-left: auto;
-		gap: 2px;
+		gap: var(--space-2);
 		min-height: 24px;
 	}
 	.profile a:hover {
 		text-decoration: underline;
 	}
 	.description {
-		padding: 4px 0 0;
+		padding: var(--space-4) 0 0;
 		color: var(--ink);
 	}
 	.evidence {
-		margin-top: 8px;
+		margin-top: var(--space-8);
 		border-top: 1px solid var(--line);
-		padding-top: 8px;
+		padding-top: var(--space-8);
 	}
 	.evidence:first-child {
 		margin: 0;
@@ -153,18 +153,18 @@
 		padding: 0;
 	}
 	.profile h3 {
-		gap: 5px;
+		gap: var(--space-6);
 		font-size: var(--text-small);
 		letter-spacing: 0.01em;
-		margin: 0 0 3px;
+		margin: 0 0 var(--space-4);
 		color: var(--neutral-ink);
 	}
 	.evidence li {
-		padding-left: 21px;
+		padding-left: calc(var(--glyph) + var(--space-6));
 		position: relative;
 	}
 	.evidence li + li {
-		margin-top: 4px;
+		margin-top: var(--space-4);
 	}
 	.evidence li:not(:only-child)::before {
 		content: "";
@@ -177,13 +177,13 @@
 		background: var(--muted-ink);
 	}
 	.source {
-		gap: 6px;
+		gap: var(--space-6);
 		align-items: baseline;
 		font-size: var(--text-small);
 		overflow-wrap: anywhere;
 	}
 	.source {
-		margin: 6px 0 0 21px;
+		margin: var(--space-6) 0 0 calc(var(--glyph) + var(--space-6));
 	}
 	.technology[open] {
 		position: relative;
@@ -201,11 +201,11 @@
 		color: var(--neutral-ink);
 	}
 	.compact .profile {
-		padding-bottom: 10px;
+		padding-bottom: var(--space-10);
 	}
 	.technology.compact summary {
 		min-height: 30px;
-		padding-block: 4px;
+		padding-block: var(--space-4);
 	}
 	.technology a:focus-visible {
 		outline-offset: 2px;

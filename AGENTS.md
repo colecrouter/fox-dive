@@ -19,10 +19,4 @@ When runtime evidence is plausible for a trusted local application, compare posi
 
 # Extension UI
 
-These rules cover `apps/extension/ui`.
-
-- [theme.css](apps/extension/ui/theme.css) defines the colour roles, text sizes, weights and corners. Use them instead of literal values or ramp steps. Use the shared `.badge` for every badge, tag, count and script number.
-- Primary marks things people can act on, focus and progress. Accent marks the open row only.
-- If a task needs a design choice the system does not cover, stop and present options with a rendered comparison. This includes a new colour, role, text size or corner, a role used for a new purpose, or a new visual treatment. Do not settle it silently.
-- Name any visual change in the handoff, including side effects of a refactor.
-- Add new text and background pairs to [the palette test](tests/palette.test.mts).
+[theme.css](apps/extension/ui/theme.css) defines the colours, text sizes, corners and spacing, with a note on what each is for. Use those values and the shared `.badge`. Do not add new tones, colours or sizes. If nothing fits, stop and show options before choosing one. Mention any visual change in the handoff.
