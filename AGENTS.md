@@ -16,3 +16,13 @@ For parallel authoring, keep entries in an isolated directory whose basename is 
 For development runs, add `--freeze PATH` before editing and `--compare PATH` on subsequent runs. Keep the snapshot outside the entry. Include `--render` on both runs for existing trusted browser cases. Use the [matrix](docs/evaluation.md#reading-the-research-matrix) to choose an alternative that bypasses a successful check. Record channel gaps in research.json. Review control activations, fixed regressions and added failures separately. A perfect development score still needs independent evaluation.
 
 When runtime evidence is plausible for a trusted local application, compare positives and controls using [runtime differences](docs/evaluation.md#investigating-runtime-evidence). Record the initialization step and whether a shared dependency produces the same signal. Distinguish product evidence from package ownership and active use.
+
+# Extension UI
+
+These rules cover `apps/extension/ui`.
+
+- [theme.css](apps/extension/ui/theme.css) defines the colour ramps and what each role is for. Use the existing roles. Do not write literal colours or ramp steps in components.
+- Primary marks things people can act on, focus and progress. Accent marks the open row only.
+- If a task needs a design choice the system does not cover, stop and present options with a rendered comparison. This includes a new colour or role, a role used for a new purpose, or a new visual treatment. Do not settle it silently.
+- Name any visual change in the handoff, including side effects of a refactor.
+- Add new text and background pairs to [the palette test](tests/palette.test.mts).

@@ -166,7 +166,7 @@
 		font-size: 11px;
 		letter-spacing: 0.01em;
 		margin: 0 0 3px;
-		color: var(--action);
+		color: var(--neutral-ink);
 	}
 	.evidence li {
 		padding-left: 21px;
@@ -183,7 +183,7 @@
 		width: 4px;
 		height: 4px;
 		border-radius: 50%;
-		background: var(--action);
+		background: var(--muted-ink);
 	}
 	.source {
 		gap: 6px;
@@ -203,7 +203,7 @@
 		position: absolute;
 		inset: 0 auto 0 0;
 		width: 3px;
-		background: var(--neutral-ink);
+		background: var(--accent);
 		pointer-events: none;
 	}
 	.technology[open] summary {

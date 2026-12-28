@@ -108,7 +108,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 0;
-		background: var(--subtle-surface);
+		background: var(--panel);
 		border-radius: 9px;
 		margin: 0 0 12px;
 		padding: 9px 0;
@@ -126,9 +126,6 @@
 		font-size: 16px;
 		letter-spacing: -0.4px;
 		color: var(--ink);
-	}
-	#metrics div:first-child b {
-		color: var(--action);
 	}
 	.coverage-line {
 		justify-content: space-between;

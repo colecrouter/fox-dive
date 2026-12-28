@@ -1,22 +1,71 @@
+/*
+ * Colour system. Only this block may contain literal colours.
+ *
+ * Ramps: each family has one hue and each step has one lightness, so contrast depends on the
+ * steps and not the hue. Text at 600 or darker is readable on white, 100 and 200. Step 500 is
+ * for marks only.
+ *
+ * Roles: what a colour is for. Components use roles and never ramp steps. When no role fits,
+ * that is a design decision for the maintainer. tests/palette.test.mts checks the pairs.
+ */
 :root {
-	--ink: #172f43;
-	--muted-ink: #506579;
-	--canvas: #eef4f5;
+	--l-100: 0.96;
+	--l-200: 0.92;
+	--l-500: 0.655;
+	--l-600: 0.49;
+	--l-700: 0.43;
+	--l-900: 0.295;
+
+	--teal-100: oklch(var(--l-100) 0.016 205);
+	--teal-200: oklch(var(--l-200) 0.028 205);
+	--navy-600: oklch(var(--l-600) 0.041 247);
+	--navy-700: oklch(var(--l-700) 0.041 247);
+	--navy-900: oklch(var(--l-900) 0.045 247);
+	--denim-100: oklch(var(--l-100) 0.018 256);
+	--denim-700: oklch(var(--l-700) 0.099 256);
+	--blue-600: oklch(var(--l-600) 0.15 253.5);
+	--blue-700: oklch(var(--l-700) 0.133 253.5);
+	--orange-500: oklch(var(--l-500) 0.196 42);
+	--crimson-700: oklch(var(--l-700) 0.171 18);
+	--yellow-100: oklch(var(--l-100) 0.062 95);
+	--yellow-700: oklch(var(--l-700) 0.087 85);
+	--green-100: oklch(var(--l-100) 0.022 157);
+	--green-700: oklch(var(--l-700) 0.075 157);
+
+	/* Surfaces. White holds results. The panel is the only tinted ground. */
 	--surface: #ffffff;
-	--subtle-surface: #edf5f6;
-	--line: #dce9ef;
-	--action: #a23d20;
-	--action-hover: #843019;
-	--on-action: #ffffff;
-	--warning-ink: #76470f;
-	--warning-surface: #fff0d8;
-	--error-ink: #a53327;
-	--confirmed-ink: #21563d;
-	--confirmed-surface: #e4f3e9;
-	--likely-ink: #284f81;
-	--likely-surface: #e9f0fc;
-	--neutral-ink: #465462;
-	--neutral-surface: #edf1f5;
+	--panel: var(--teal-100);
+	--line: var(--teal-200);
+
+	/* Text. */
+	--ink: var(--navy-900);
+	--muted-ink: var(--navy-600);
+
+	/* Primary: things people can act on, keyboard focus and progress. Never plain text. */
+	--primary: var(--blue-600);
+	--primary-hover: var(--blue-700);
+	--on-primary: #ffffff;
+
+	/* Accent: marks the open row, and nothing else. */
+	--accent: var(--orange-500);
+
+	/* Status. Pair a failure message with an icon. */
+	--error-ink: var(--crimson-700);
+	--warning-ink: var(--yellow-700);
+	--warning-surface: var(--yellow-100);
+	--confirmed-ink: var(--green-700);
+	--confirmed-surface: var(--green-100);
+	--likely-ink: var(--denim-700);
+	--likely-surface: var(--denim-100);
+
+	/* Badges and tags without a status. */
+	--neutral-ink: var(--navy-700);
+	--neutral-surface: var(--teal-200);
+
+	/* Header artwork, and the shadow under the results. */
+	--brand: #07347a;
+	--on-brand: #ffffff;
+	--shadow: #172f4314;
 }
 * {
 	box-sizing: border-box;
@@ -27,7 +76,7 @@ body {
 	max-height: 590px;
 	display: flex;
 	flex-direction: column;
-	background: var(--canvas);
+	background: var(--panel);
 	color: var(--ink);
 	font:
 		13px/1.45 system-ui,
@@ -36,8 +85,8 @@ body {
 header {
 	flex: none;
 	aspect-ratio: 3 / 1;
-	background: #07347a url(../hero.svg) right center / cover no-repeat;
-	color: white;
+	background: var(--brand) url(../hero.svg) right center / cover no-repeat;
+	color: var(--on-brand);
 	font-weight: 800;
 	font-size: 26px;
 	letter-spacing: -1px;
@@ -51,8 +100,8 @@ main {
 	border-radius: 15px;
 	margin: -20px 12px 0;
 	box-shadow:
-		0 3px 12px #172f4314,
-		0 1px 2px #172f4314;
+		0 3px 12px var(--shadow),
+		0 1px 2px var(--shadow);
 }
 summary {
 	display: flex;
@@ -76,7 +125,7 @@ summary {
 	margin: 0 14px 12px;
 	padding: 10px 12px;
 	border-radius: 8px;
-	background: var(--subtle-surface);
+	background: var(--panel);
 }
 .guidance p {
 	padding: 0;
@@ -94,24 +143,24 @@ button {
 	padding: 0 10px;
 	flex: none;
 	height: 32px;
-	border: 1px solid var(--action);
+	border: 1px solid var(--primary);
 	border-radius: 8px;
-	color: var(--on-action);
-	background: var(--action);
+	color: var(--on-primary);
+	background: var(--primary);
 	font:
 		600 12px system-ui,
 		sans-serif;
 	cursor: pointer;
 }
 summary:hover {
-	background: var(--subtle-surface);
+	background: var(--panel);
 }
 button:disabled {
 	opacity: 0.55;
 	cursor: wait;
 }
 :focus-visible {
-	outline: 2px solid var(--action);
+	outline: 2px solid var(--primary);
 	outline-offset: -2px;
 }
 h1,
@@ -186,14 +235,11 @@ p {
 .diagnostic > summary {
 	font-size: 12px;
 	color: var(--muted-ink);
-	background: var(--subtle-surface);
-}
-.diagnostic > summary .glyph {
-	color: var(--action);
+	background: var(--panel);
 }
 .diagnostic > summary:hover,
 .diagnostic[open] > summary {
-	background: var(--subtle-surface);
+	background: var(--panel);
 }
 .diagnostic > summary::after {
 	margin-left: 4px;
@@ -211,8 +257,12 @@ p {
 .error {
 	color: var(--error-ink);
 }
+#status .glyph {
+	vertical-align: -3px;
+	margin-right: 4px;
+}
 a {
-	color: var(--action);
+	color: var(--primary);
 }
 footer {
 	padding: 10px 5px;
@@ -227,7 +277,7 @@ footer {
 	vertical-align: -2px;
 	margin-right: 6px;
 	border: 2px solid var(--line);
-	border-top-color: var(--action);
+	border-top-color: var(--primary);
 	border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -298,25 +348,25 @@ body.sidebar {
 	flex: 1;
 }
 .snapshot {
-	color: var(--action);
+	color: var(--muted-ink);
 	font-size: 11px;
 }
 #open-panel {
 	margin-left: auto;
 	height: 28px;
 	padding: 0 7px;
-	color: var(--action);
-	background: var(--subtle-surface);
+	color: var(--primary);
+	background: var(--panel);
 	border: none;
 }
 #open-panel:hover {
-	background: var(--subtle-surface);
+	background: var(--panel);
 }
 .auto-rescan {
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
-	background: var(--subtle-surface);
+	background: var(--panel);
 	padding: 9px 12px;
 	margin: 0 12px 10px;
 	border-radius: 8px;
@@ -324,7 +374,7 @@ body.sidebar {
 	cursor: pointer;
 }
 .auto-rescan input {
-	accent-color: var(--action);
+	accent-color: var(--primary);
 	margin: 0;
 }
 .auto-rescan small {

@@ -128,7 +128,7 @@
 		outline-offset: -2px;
 	}
 	#host button:is(:hover, [aria-expanded="true"]) {
-		color: var(--action);
+		color: var(--primary);
 		text-decoration: underline;
 	}
 	#host button span {
@@ -140,7 +140,7 @@
 		margin: 6px 14px 0;
 		padding: 6px 9px;
 		border-radius: 6px;
-		background: var(--subtle-surface);
+		background: var(--panel);
 		color: var(--ink);
 		user-select: all;
 	}
@@ -152,13 +152,13 @@
 		border-color: var(--line);
 	}
 	#again:hover {
-		background: var(--subtle-surface);
+		background: var(--panel);
 	}
 	#deep:hover {
-		background: var(--action-hover);
+		background: var(--primary-hover);
 	}
 	#deep:focus-visible {
-		outline-color: var(--on-action);
+		outline-color: var(--on-primary);
 		outline-offset: -4px;
 	}
 </style>

@@ -35,7 +35,7 @@
 		padding: 5px 14px;
 		border-top: 1px solid var(--line);
 		color: var(--muted-ink);
-		background: var(--subtle-surface);
+		background: var(--panel);
 		font:
 			700 11px/18px system-ui,
 			sans-serif;
