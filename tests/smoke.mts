@@ -327,7 +327,7 @@ try {
           const visible = article.querySelector(".source").getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom;
           const tag = article.querySelector(".tags li");
           const correct = tag?.textContent === "State management" &&
-            getComputedStyle(tag).backgroundColor === "rgb(237, 241, 245)" &&
+            getComputedStyle(tag).backgroundColor === getComputedStyle(article.querySelector(".source .index")).backgroundColor &&
             article.querySelector("a")?.hostname === "redux-toolkit.js.org" &&
             article.querySelector(".source .index")?.textContent === "#1";
           summary.click();

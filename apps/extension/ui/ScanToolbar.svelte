@@ -88,16 +88,16 @@
 	.toolbar {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: var(--space-8);
 	}
 	.toolbar {
-		padding: 14px 14px 0;
+		padding: var(--space-14) var(--space-14) 0;
 	}
 	#host {
 		flex: 1;
 		min-width: 0;
 		position: relative;
-		font-size: 15px;
+		font-size: var(--text-title);
 		letter-spacing: -0.3px;
 		white-space: nowrap;
 		overflow: clip;
@@ -118,8 +118,8 @@
 		background: transparent;
 		color: inherit;
 		font: inherit;
-		font-weight: bold;
-		font-size: 13px;
+		font-weight: var(--weight-strong);
+		font-size: var(--text-row);
 		line-height: 16px;
 		letter-spacing: inherit;
 		border: none;
@@ -128,7 +128,7 @@
 		outline-offset: -2px;
 	}
 	#host button:is(:hover, [aria-expanded="true"]) {
-		color: var(--action);
+		color: var(--primary);
 		text-decoration: underline;
 	}
 	#host button span {
@@ -137,10 +137,10 @@
 		text-overflow: ellipsis;
 	}
 	#full-host {
-		margin: 6px 14px 0;
-		padding: 6px 9px;
-		border-radius: 6px;
-		background: var(--subtle-surface);
+		margin: var(--space-6) var(--space-14) 0;
+		padding: var(--space-6) var(--space-8);
+		border-radius: var(--corner-control);
+		background: var(--panel);
 		color: var(--ink);
 		user-select: all;
 	}
@@ -152,13 +152,13 @@
 		border-color: var(--line);
 	}
 	#again:hover {
-		background: var(--subtle-surface);
+		background: var(--panel);
 	}
 	#deep:hover {
-		background: var(--action-hover);
+		background: var(--primary-hover);
 	}
 	#deep:focus-visible {
-		outline-color: var(--on-action);
+		outline-color: var(--on-primary);
 		outline-offset: -4px;
 	}
 </style>

@@ -52,7 +52,7 @@
 			<ol id="files">
 				{#each report.scripts as script, i (i)}
 					<li class="file">
-						<span class="index">#{i + 1}</span>
+						<span class="badge index">#{i + 1}</span>
 						<bdi>{script.label}</bdi>
 						<span class={{ error: !!script.error }}>
 							{script.error || bytes(script.bytes)}
@@ -75,14 +75,14 @@
 	.file {
 		display: flex;
 		align-items: center;
-		gap: 8px;
+		gap: var(--space-8);
 	}
 	#note,
 	.file,
 	#metrics {
-		font-size: 12px;
+		font-size: var(--text-body);
 		color: var(--muted-ink);
-		font-weight: 400;
+		font-weight: var(--weight-regular);
 	}
 	.coverage-line {
 		display: flex;
@@ -94,26 +94,26 @@
 		margin: 0;
 	}
 	.file {
-		gap: 6px;
+		gap: var(--space-6);
 		align-items: baseline;
-		font-size: 11px;
+		font-size: var(--text-small);
 		overflow-wrap: anywhere;
 	}
 	.diagnostics {
-		padding: 12px 14px;
-		font-size: 12px;
+		padding: var(--space-10) var(--space-14);
+		font-size: var(--text-body);
 		font-variant-numeric: tabular-nums;
 	}
 	#metrics {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 0;
-		background: var(--subtle-surface);
-		border-radius: 9px;
-		margin: 0 0 12px;
-		padding: 9px 0;
+		background: var(--panel);
+		border-radius: var(--corner-control);
+		margin: 0 0 var(--space-10);
+		padding: var(--space-8) 0;
 		text-align: center;
-		font-size: 11px;
+		font-size: var(--text-small);
 	}
 	#metrics div + div {
 		border-left: 1px solid var(--line);
@@ -123,28 +123,25 @@
 		color: var(--muted-ink);
 	}
 	#metrics b {
-		font-size: 16px;
+		font-size: var(--text-title);
 		letter-spacing: -0.4px;
 		color: var(--ink);
 	}
-	#metrics div:first-child b {
-		color: var(--action);
-	}
 	.coverage-line {
 		justify-content: space-between;
-		gap: 6px;
+		gap: var(--space-6);
 	}
 	.coverage-line span,
 	.file span:last-child {
 		color: var(--muted-ink);
-		font-size: 11px;
+		font-size: var(--text-small);
 	}
 	.meter {
 		height: 5px;
-		border-radius: 5px;
+		border-radius: var(--corner-small);
 		overflow: hidden;
 		background: var(--warning-surface);
-		margin: 6px 0 8px;
+		margin: var(--space-6) 0 var(--space-8);
 	}
 	.meter div {
 		height: 100%;
@@ -153,10 +150,10 @@
 	.skipped {
 		padding: 0;
 		color: var(--warning-ink);
-		font-weight: 600;
+		font-weight: var(--weight-strong);
 	}
 	.file {
-		padding: 5px 0;
+		padding: var(--space-4) 0;
 	}
 	.file + .file {
 		border-top: 1px solid var(--line);
@@ -171,10 +168,10 @@
 		color: var(--error-ink);
 	}
 	#note {
-		font-size: 11px;
+		font-size: var(--text-small);
 		line-height: 1.5;
-		margin-top: 8px;
-		padding: 8px 0 0;
+		margin-top: var(--space-8);
+		padding: var(--space-8) 0 0;
 		border-top: 1px solid var(--line);
 	}
 </style>

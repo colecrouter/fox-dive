@@ -16,3 +16,7 @@ For parallel authoring, keep entries in an isolated directory whose basename is 
 For development runs, add `--freeze PATH` before editing and `--compare PATH` on subsequent runs. Keep the snapshot outside the entry. Include `--render` on both runs for existing trusted browser cases. Use the [matrix](docs/evaluation.md#reading-the-research-matrix) to choose an alternative that bypasses a successful check. Record channel gaps in research.json. Review control activations, fixed regressions and added failures separately. A perfect development score still needs independent evaluation.
 
 When runtime evidence is plausible for a trusted local application, compare positives and controls using [runtime differences](docs/evaluation.md#investigating-runtime-evidence). Record the initialization step and whether a shared dependency produces the same signal. Distinguish product evidence from package ownership and active use.
+
+# Extension UI
+
+[theme.css](apps/extension/ui/theme.css) defines the colours, text sizes, corners and spacing, with a note on what each is for. Use those values and the shared `.badge`. Do not add new tones, colours or sizes. If nothing fits, stop and show options before choosing one. Mention any visual change in the handoff.

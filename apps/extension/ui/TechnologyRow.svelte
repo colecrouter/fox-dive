@@ -35,7 +35,7 @@
 					{#if row.finding.functions.length}
 						<ul class="tags" aria-label="Functions">
 							{#each row.finding.functions as tag (tag)}
-								<li>{tagLabel(tag)}</li>
+								<li class="badge">{tagLabel(tag)}</li>
 							{/each}
 						</ul>
 					{/if}
@@ -71,7 +71,7 @@
 			{/if}
 			{#each row.finding.files as index (index)}
 				<div class="source">
-					<span class="index">#{index + 1}</span><bdi>{scripts[index].label}</bdi>
+					<span class="badge index">#{index + 1}</span><bdi>{scripts[index].label}</bdi>
 				</div>
 			{/each}
 			{#if correctionUrl}
@@ -95,14 +95,14 @@
 		flex: none;
 	}
 	.source {
-		font-size: 12px;
+		font-size: var(--text-body);
 		color: var(--muted-ink);
-		font-weight: 400;
+		font-weight: var(--weight-regular);
 	}
 	.profile {
-		padding: 0 14px 12px 42px;
+		padding: 0 var(--space-14) var(--space-10) calc(var(--space-14) + var(--icon) + var(--space-8));
 		color: var(--ink);
-		font-size: 12px;
+		font-size: var(--text-body);
 		overflow-wrap: anywhere;
 	}
 	.identity,
@@ -114,7 +114,7 @@
 		align-items: center;
 	}
 	.identity {
-		gap: 6px;
+		gap: var(--space-6);
 		flex-wrap: wrap;
 	}
 	.tags,
@@ -124,37 +124,28 @@
 		margin: 0;
 	}
 	.tags {
-		gap: 4px;
+		gap: var(--space-4);
 		flex-wrap: wrap;
 	}
-	.tags li {
-		color: var(--neutral-ink);
-		background: var(--neutral-surface);
-		border-radius: 5px;
-		padding: 2px 7px;
-		font:
-			600 11px/16px system-ui,
-			sans-serif;
-	}
 	.profile a {
-		font-size: 11px;
-		font-weight: 650;
+		font-size: var(--text-small);
+		font-weight: var(--weight-strong);
 		text-decoration: none;
 		margin-left: auto;
-		gap: 2px;
+		gap: var(--space-2);
 		min-height: 24px;
 	}
 	.profile a:hover {
 		text-decoration: underline;
 	}
 	.description {
-		padding: 4px 0 0;
+		padding: var(--space-4) 0 0;
 		color: var(--ink);
 	}
 	.evidence {
-		margin-top: 8px;
+		margin-top: var(--space-8);
 		border-top: 1px solid var(--line);
-		padding-top: 8px;
+		padding-top: var(--space-8);
 	}
 	.evidence:first-child {
 		margin: 0;
@@ -162,18 +153,18 @@
 		padding: 0;
 	}
 	.profile h3 {
-		gap: 5px;
-		font-size: 11px;
+		gap: var(--space-6);
+		font-size: var(--text-small);
 		letter-spacing: 0.01em;
-		margin: 0 0 3px;
-		color: var(--action);
+		margin: 0 0 var(--space-4);
+		color: var(--neutral-ink);
 	}
 	.evidence li {
-		padding-left: 21px;
+		padding-left: calc(var(--glyph) + var(--space-6));
 		position: relative;
 	}
 	.evidence li + li {
-		margin-top: 4px;
+		margin-top: var(--space-4);
 	}
 	.evidence li:not(:only-child)::before {
 		content: "";
@@ -183,16 +174,16 @@
 		width: 4px;
 		height: 4px;
 		border-radius: 50%;
-		background: var(--action);
+		background: var(--muted-ink);
 	}
 	.source {
-		gap: 6px;
+		gap: var(--space-6);
 		align-items: baseline;
-		font-size: 11px;
+		font-size: var(--text-small);
 		overflow-wrap: anywhere;
 	}
 	.source {
-		margin: 6px 0 0 21px;
+		margin: var(--space-6) 0 0 calc(var(--glyph) + var(--space-6));
 	}
 	.technology[open] {
 		position: relative;
@@ -203,18 +194,18 @@
 		position: absolute;
 		inset: 0 auto 0 0;
 		width: 3px;
-		background: var(--neutral-ink);
+		background: var(--accent);
 		pointer-events: none;
 	}
 	.technology[open] summary {
 		color: var(--neutral-ink);
 	}
 	.compact .profile {
-		padding-bottom: 10px;
+		padding-bottom: var(--space-10);
 	}
 	.technology.compact summary {
 		min-height: 30px;
-		padding-block: 4px;
+		padding-block: var(--space-4);
 	}
 	.technology a:focus-visible {
 		outline-offset: 2px;

@@ -30,25 +30,25 @@
 		z-index: 1;
 		display: flex;
 		align-items: center;
-		gap: 7px;
+		gap: var(--space-6);
 		margin: 0;
-		padding: 5px 14px;
+		padding: var(--space-6) var(--space-14);
 		border-top: 1px solid var(--line);
 		color: var(--muted-ink);
-		background: var(--subtle-surface);
+		background: var(--panel);
 		font:
-			700 11px/18px system-ui,
+			var(--weight-strong) var(--text-small)/18px system-ui,
 			sans-serif;
 		letter-spacing: 0.07em;
 		text-transform: uppercase;
 	}
 	h2 span {
-		font-weight: 500;
+		font-weight: var(--weight-regular);
 		letter-spacing: normal;
 		font-variant-numeric: tabular-nums;
 	}
 	.compact h2 {
-		padding-block: 3px;
+		padding-block: var(--space-4);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.category {

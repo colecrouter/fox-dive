@@ -27,6 +27,7 @@
 	let panelError = $state(false);
 	let coverage: ReturnType<typeof ScanDetails> | undefined = $state.raw();
 	const rows = $derived(report?.rows ?? preview);
+	const failed = $derived(!sidebar && !busy && !report);
 
 	const candidates = $derived(report ? report.scripts.length + report.overflow : 0);
 	const extensionVersion = chrome.runtime.getManifest().version;
@@ -85,13 +86,10 @@
 <main class={{ compact: !sidebar }}>
 	<ScanToolbar {session} {sidebar} />
 	<div class="summary-line">
-		<h1
-			id="status"
-			role="status"
-			aria-atomic="true"
-			data-busy={busy}
-			class={{ error: !sidebar && !busy && !report }}
-		>
+		<h1 id="status" role="status" aria-atomic="true" data-busy={busy} class={{ error: failed }}>
+			{#if failed}<Glyph
+					path="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15M10 6v5M10 13.8v.1"
+				/>{/if}
 			{busy && report
 				? "Refreshing previous results…"
 				: preview.length
