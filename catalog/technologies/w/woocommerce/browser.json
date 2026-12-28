@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "WooCommerce localized frontend AJAX settings",
+    "expected": true,
+    "html": "<script>var woocommerce_params = {\"ajax_url\":\"/wp-admin/admin-ajax.php\",\"wc_ajax_url\":\"/?wc-ajax=%%endpoint%%\"};</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "WordPress generic AJAX settings",
+    "expected": false,
+    "html": "<script>var ajaxurl = \"/wp-admin/admin-ajax.php\";</script>",
+    "ready": "#root"
+  }
+]

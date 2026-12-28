@@ -32,3 +32,9 @@ Both top-level browser filenames, `jquery-ui.js` and `jquery-ui.min.js`, matched
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 13/13 positives and 0/16 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `jqueryUiVersion + jqueryUiWidgetFactory`. Chromium with jQuery UI 1.13.3 over jQuery 3.7.1 exposed both widget factory and UI version. jQuery alone exposed neither.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:36 UTC on `981d491`, the freeze matched 13/13 positives and 0/7 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes jQuery 3.7.1 before loading jQuery UI 1.14.1 version, widget and progressbar modules in order. The widget reaches 40 percent without a datepicker or dialog. Only this page had both the version string and factory, giving a Confirmed finding. jQuery alone updates a native progress bar to the same value. Both pages independently identified jQuery. A first draft using top-level await could not build in the renderer’s IIFE format. The retained case loads the modules synchronously.

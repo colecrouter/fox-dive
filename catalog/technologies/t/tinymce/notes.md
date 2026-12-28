@@ -19,3 +19,9 @@ Only npm and the verified WordPress script path are covered for asset-only evide
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 7/7 positives and 0/13 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `tinyMceInit + tinyMceEditorConstructor`. Chromium with TinyMCE 8.9.0 exposed both init and Editor. Retain the pair so a single callback is insufficient.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:37 UTC on `981d491`, the freeze matched 7/7 positives and 0/7 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The local TinyMCE 7.9.1 distribution initializes an inline editor with its bundled DOM model, Silver theme and icons. After initialization the editor sets a paragraph without an iframe. The two own API functions gave a Confirmed finding. TinyMCE embeds DOMPurify 3.2.4, explaining its secondary finding. The Quill 2.0.3 control identified Quill and its eventemitter3 and Lodash dependencies. Generic editable markup could belong to either editor. The global diff hit its traversal limit, while both exact runtime probes succeeded.

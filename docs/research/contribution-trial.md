@@ -16,6 +16,15 @@ Track fixed recoveries, regressions, new misses, control activations, independen
 
 Scale by adding independent groups as review capacity grows. Carry forward a single list of assigned IDs, frozen inputs and unresolved decisions. If multiple entries stall on the same evidence source, isolate that limitation for engineering review before assigning more of that kind.
 
+### Selecting a category
+
+Start with the question a user is trying to answer. In a framework survey, identifying Blazor or Flutter Web can explain more about an application than identifying a common utility. Give that explanatory value and the reliability of the proposed evidence priority. Use adoption to help order work within the category. Do not stop at a fixed number of popular products.
+
+- Survey mainstream frameworks, emerging or experimental projects, established alternatives and legacy stacks. Check related runtimes and adapters separately. Include existing detectors with a missing distribution or a weak review.
+- Return the uncovered integrations, the strongest distinguishing evidence and the closest competing implementation. Record a reason for deferring a candidate. A valuable product can remain an open research question when only shared code survives.
+- Split assignments around meaningful comparisons. An evaluator can check a framework, a neighboring router and a shared rendering library together. Keep a result for each product and channel. Check the [open cases by role](../backlog.md#open-development-cases) before adding another batch.
+- Keep selection priority separate from detector confidence. A finding should describe what the page exposes, including an embedded component or a distinctive declaration. The evidence shown to the user explains why it appeared. There is no requirement to identify which framework owns the entire page.
+
 ### Coverage inventory
 
 Before implementation, have the author or a research worker list the common distributions in scope, the evidence each can expose and a source for each claim. Start with the [research profiles](profiles.md). Check actual release files and redirects. A package listing alone says little about which files reach a browser.
@@ -34,15 +43,18 @@ Check the signal that fired, even on a passing case. If an unrelated loader or a
 
 ### Batch handoffs
 
-Keep a coordinator-only JSON record under `dist/research/` or in an external workspace. Use one entry per technology. The selection lead can import `readBacklog()` from `tools/catalog/backlog.mts` for status counts and coverage candidates, then add independently researched products and supported-release gaps as needed.
+Start a **version 2** record in a private workspace. Earlier handoffs contain revision strings and verdicts without the underlying proof. Archive those results as history. Never fill in missing fields by defaulting an old record to a pass. See [why the workflow changed](detector-workflow-review.md).
+
+One coordinator owns the record. Each entry has a distinct author, reviewer, evaluator and coordinator. The coordinator records who actually performed each task, including its working context, model, returned files and any reassignment. An isolated directory prevents conflicting edits. Use a separate context and restricted input store for independent examples. Send each worker only their assignment.
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "entries": [{
     "id": "example-widget",
     "product": "Example Widget",
-    "scope": "Browser widget v3, hosted and self-hosted loaders",
+    "scope": "Browser widget v3 on the hosted loader",
+    "claims": [{"variant": "Hosted v3", "channel": "resources"}],
     "kind": "new",
     "author": "author-a",
     "artworkOwner": "artwork-b",
@@ -53,33 +65,107 @@ Keep a coordinator-only JSON record under `dist/research/` or in an external wor
 }
 ```
 
-Save that example as `dist/research/batch.json` and run this from the repository root. Send only the matching assignment to each worker.
+Save the example as `dist/research/batch.json` and run the [catalog CLI](../../tools/catalog/cli.mts) from the repository root. A worker may use an absolute artifact path. Resolve relative paths from this checkout.
 
 ```sh
-vp exec node --input-type=module - dist/research/batch.json <<'EOF'
-import { readFileSync } from "node:fs";
-import { nextAssignments } from "./tools/catalog/batch.mts";
-const batch = JSON.parse(readFileSync(process.argv[2], "utf8"));
-console.log(JSON.stringify(nextAssignments(batch), null, 2));
-EOF
+vp exec node tools/catalog/cli.mts batch dist/research/batch.json
 ```
 
-Record each result on its entry and rerun the same invocation. Use `coverage` for an existing product. Artifact references are nonempty strings such as paths in the coordinator's workspace. The [batch validator](../../tools/catalog/batch.mts) checks routing, ownership and revision order. The coordinator checks the referenced evidence. Keep the inventory in `draft.comparison` and [input provenance](../evaluation.md#independent-inputs-and-derived-cases) in the private `holdout.manifest`. Extra record fields fail validation.
+For an existing entry set `kind` to `coverage` and put the **original entry digest** in `original` before authoring. Use the same digest command for a directory or file. Directory identity includes artwork, notes, research and technology metadata. Keep all receipts outside the directory.
 
-| Assignment | What to record |
+```sh
+vp exec node tools/catalog/cli.mts digest catalog/technologies/n/next-js
+```
+
+Define one claim for each version or distribution and channel you plan to assert. An alternative with a different activation path needs its own claim. Valid channels are `dom`, `css`, `resources`, `timing`, `responseHeaders`, `serverTiming`, `runtime` and `javascript`. A package fingerprint cannot establish a framework mode. An application simulated by assigning its expected global cannot establish a runtime claim. If a claimed channel is too broad, preserve the original decision and freeze a separate, narrower assignment.
+
+A runtime claim normally requires a hit from runtime alone. To allow a combination, name a second channel up front, for example `{"variant":"Dawn section","channel":"runtime","runtimePartner":"dom"}`. The optional partner can be `dom`, `css`, `resources`, `timing` or `serverTiming`. Include it in the matching `claims` arrays in the assignment, manifest and review. Keep just `variant` and `channel` for the claim identity in each case and in `claimEvidence`.
+
+**The partner permits a fallback.** A runtime-only hit still qualifies. Otherwise the page must identify the target, both runtime and the assigned partner must contribute to the finding, and the page without runtime must miss. For that combination the development control must exercise the partner too. To investigate a particular pairing, state that aim in the scope and have the reviewer check the pair directly. A pass alone does not guarantee that it ran.
+
+#### Freeze and resolve artwork
+
+The evaluator first freezes the examples, their provenance and labels without seeing author outputs, plans or predictions. The private manifest must have exactly these fields.
+
+| Field | Contents |
 | --- | --- |
-| `freeze-holdout` | `holdout` with `manifest` and `baselineRevision`. The evaluator freezes independent inputs, labels, provenance and input digests before seeing draft material. Keep the manifest private to the evaluator and coordinator. |
-| `resolve-artwork` | `artwork` with `disposition` (`retain`, `include` or `omit`) and `evidence`. Record publisher source and reuse terms for included artwork, or the reason for retaining or omitting it. Give the author the approved disposition for the draft. |
-| `author` | `draft` with `directory`, `revision`, `developmentFreeze`, `comparison` and `fixtures`. Use an isolated directory ending in the technology ID. Use a commit or immutable artifact digest as the revision. |
-| `review` | `review` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Reconcile each inventory row with the observed signal or documented gap. Check links, artwork and focused fixtures. |
-| `evaluate` | `evaluation` with the draft `revision`, `outcome` (`pass` or `revise`) and `report`. Score the unchanged inputs against the baseline and reviewed draft. Reconcile duplicates with development cases before scoring. Report secondary findings, control activations and any static versus rendered differences. |
-| `decide` | `decision` with `outcome` (`ship`, `research` or `decline`) and `reason`. For another round, archive the record and clear the draft, review and evaluation. Replace the holdout if its results informed revisions. Preserve the original development freeze and retain disclosed misses as regressions. |
+| `id`, `evaluator`, `scope`, `claims` | Identical to the assignment |
+| `baselineRevision` | Immutable historical build or source being compared |
+| `cases` | A nonempty array of uniquely identified inputs |
 
-For existing entries, copy the entry to `DRAFT` and run `vp run catalog evaluate ID --split development --draft DRAFT --freeze PATH` before editing. For a new page entry, start with `vp run catalog new ID "Product name" scripts.example.org --draft DRAFT`. Replace the synthetic fixtures with the initial development cases before freezing the scaffold result with the same command. Record that starting point in the notes. After edits, rerun with `--compare PATH` in place of `--freeze PATH`. Include `--render` on both runs when comparing existing trusted browser cases. Use `vp run catalog inspect DRAFT` for focused fixtures and `vp run fingerprints inspect ID` for reference entries. See the [evaluation guide](../evaluation.md) for reports and browser setup.
+Each case has `signature` (64 lowercase SHA-256 digits), `expected` (boolean), `variant` and `channel` from a claim, `source` (reproducible attribution), `origin` and `kind`. Origins are `application`, `capture`, `distribution` or `simulation`. Use `kind: "original"` or `kind: "derived"`. A derived case also needs `parent`, the signature of an original in this manifest. Preserve the transformation and input hashes privately. Use the [same input identity](../../tools/evaluation/score.mts) as the developer run for comparable inputs. Reconcile equivalent content with different encoding, delivery, hosts or interactions manually. Exclude overlaps explicitly in the final replay.
 
-Independent scoring is a separate run. Use the evaluator's frozen input set in a private disposable workspace and score the same inputs on both revisions. When using the repository's holdout runner, install the reviewed draft only in the evaluation copy, rebuild its assets and invoke `vp run catalog evaluate ID --split holdout --json`. The evaluator controls the holdout inputs and verifies which cases the runner actually scored.
+The coordinator records `holdout` with `manifest` (a file path), `digest` (the output of `catalog digest FILE`) and `baselineRevision`. The artwork owner supplies `artwork` with a `disposition` of `include`, `retain` or `omit` and an `evidence` string covering source, terms and credit or the reason for retaining or omitting artwork. Finish artwork before sealing the draft. Rerun `catalog batch FILE` at every step. If a claim lacks an eligible original positive or control, the command returns `freeze-holdout` to the evaluator with a `missing` list. For runtime both must be applications. Fill the missing cases and record a new digest before authoring, or narrow or defer the assignment. The author assignment excludes independent data. The evaluator checks eligibility again after excluding overlaps.
 
-The coordinator verifies the referenced artifacts, reviewer independence and the scoring decisions. The validator checks the record and its prerequisites. Once the coordinator integrates accepted entries, regenerate the backlog and run `vp run verify`.
+#### Author and inspect
+
+Copy the original entry to an isolated directory whose basename is its ID. For a new page detector, run `vp run catalog new ID "Product name" scripts.example.org --draft DRAFT` and replace the scaffold examples before freezing. Record the baseline revision, start time and counts in the entry notes. Use the same [development inputs and optional installs](../evaluation.md#catalog-wide-development-check) on both sides. Add `--render` where the entry has trusted browser recipes and `--bundles` for JavaScript. Make the first freeze on the **exact original directory**, before editing notes, examples or artwork. The snapshot's `draftDigest` must match `original` for a coverage assignment. The handoff rejects nonempty or absent `skippedBrowser` or `skippedBundles` lists on either run. Keep the initial freeze and retain every previous case.
+
+```sh
+vp run catalog evaluate "$id" --draft "$draft" --freeze "$work/before.json"
+# Edit only the draft. Include the matching flags on both evaluations.
+vp exec node tools/catalog/cli.mts evaluate "$id" --draft "$draft" --compare "$work/before.json" --json > "$work/comparison.json"
+vp exec node tools/catalog/cli.mts inspect "$draft" --json > "$work/fixtures.json"
+vp exec node tools/catalog/cli.mts digest "$draft"
+vp exec node tools/catalog/cli.mts digest "$work/comparison.json"
+```
+
+Set `draft` to the `directory`, its `revision` digest, and the three paths `developmentFreeze`, `comparison` and `fixtures`. `inspect --json` checks the entire page fixture suite and records counts and the compiled plan. A JavaScript-only entry has zero page fixtures. Copy the approved JavaScript sources to the corresponding entry in the isolated build checkout and rebuild there before any replay. The [scanner receipt](../../tools/catalog/artifacts.mts) checks both installed inputs and actual outputs. Use `vp run fingerprints inspect ID` for reference work. End the author turn only when the comparison, inventory and focused tests are available.
+
+For JavaScript, compare the candidate’s plan and `assets` with the evaluator’s build before opening the private cases. Reproduce the same source tree, locks, toolchain and catalog mode. If digests differ, compare `engine.wasm`, `catalog.bin` and `signals.json` separately. The [build path experiment](detector-audit-resolution.md#reproducing-a-javascript-handoff) shows how identical sources once produced different scanner bytes. Resolve the discrepancy or use the verified candidate assets with the same reviewed sources. Retain both original receipts and never rewrite a digest to make a pass.
+
+#### Review and independently replay
+
+The reviewer checks version coverage, nearest controls, signal ownership, secondary names, licensing, corrections and limits against the actual bytes. The coordinator sets `review` to `revision`, `outcome` (`pass` or `revise`) and `report` (a JSON file path). The [report schemas](../../tools/catalog/handoff.mts) reject unknown fields.
+
+| Review report fields | Contents |
+| --- | --- |
+| `id`, `reviewer`, `scope`, `claims`, `revision`, `outcome` | Match the current assignment and review |
+| `comparisonDigest` | Digest of the full comparison JSON file |
+| `variants`, `controls`, `limitations` | Three concrete, nonempty explanations |
+| `claimEvidence` | For a pass supply one `{variant, channel, positive, control}` per claim. Use actual development input signatures. For a revision request this can be an empty array. |
+| `gaps` | Array with one `{signature, reason, next}` for each missed development positive, or an empty array |
+
+A reviewer must open the selected rows. Inspect the [individual checks and sources](check-coverage.md) for the named variant. Confirm that a newer API, a different release or a second acquisition route did not supply the only hit. Confirm the example exercises the **specified distribution** and the control exercises the nearest alternative. A positive signature must show how the named channel contributed to the target hit. A supporting signal needs a satisfied strong combination. A different decisive signal on the same page cannot supply this proof. For example, Shopify checkout metadata can identify a site even when a shared CDN URL would be insufficient. Require a real request in a timing control and a supplied metric for server timing. Two variants on the same channel need separate positive signatures. For example, three Perf Kit hits cannot justify a CartForm claim even though both use DOM evidence. The validator can check signatures, outcomes and channels. It cannot establish that a reviewer has chosen the right merchant integration or version.
+
+After review passes, the evaluator scores the exact frozen inputs on both builds in isolation. Use the same engine mode and plan as the reviewed comparison and verify any separate production replay. Record `evaluation` with `revision`, `outcome` (`pass`, `revise` or `inconclusive`) and `report` (a JSON file path).
+
+| Evaluator report fields | Contents |
+| --- | --- |
+| `id`, `evaluator`, `revision`, `outcome` | Match the current assignment and evaluation |
+| `manifestDigest`, `plan` | Frozen manifest digest and 16-digit development plan version from the actual replay |
+| `assets` | Scanner asset digest, required for JavaScript claims |
+| `secondaryReview` | Explanation of other findings and any unresolved attribution |
+| `results` | Exactly one record per frozen signature, including exclusions |
+
+Each scored result contains `signature`, booleans `before` and `after` for the target finding on the two builds, an array `observed` of channels that contributed to the target finding on the reviewed build, and a `reason`. For a positive with `before: true` also include `beforeObserved`, the corresponding array for the previous build. Losing the claimed contribution counts as a regression even if a second mechanism keeps reporting the product. Add a `next` experiment for every missed or unexercised positive. An excluded result has only `signature` and an `excluded` reason. A target detected through an unrelated channel cannot satisfy a claim. Count an actual application for runtime. Preserve the initialization step, a control with the same dependency and an isolated view of the decisive signal.
+
+For runtime, replay the [same page sources](../evaluation.md#explaining-a-rendered-result) separately on both builds. Leave JavaScript bundle evidence out of these views.
+
+| Scored runtime result | Additional fields |
+| --- | --- |
+| Every case, including controls | Set `runtimeOnly` and `withoutRuntime` to the boolean outcomes of `views.runtime` and `views.withoutRuntime`. |
+| A positive with `before: true` | Report `beforeRuntimeOnly` and `beforeWithoutRuntime` as well as `beforeObserved`. Losing either previously successful view blocks approval, even when the product still appears. |
+
+If another source now supplies a complete combination and one source repeats only part of it, put the partial source in the optional `redundant` array. Keep it out of `observed`. This requires a hit and a separate contributor. Redundant runtime requires a hit without runtime. This distinction prevents a false regression when a second source becomes sufficient. A repeated key cannot establish a claim. See the [Remix comparison](runtime-source-review.md#when-two-sources-repeat-the-same-key).
+
+Check HTTP errors, blocked requests, console errors and page exceptions separately for the application and its control. Verify the expected route, document change or retained state after the interaction. Preserve the first result and record repairs as follow-ups. A working counter in a Qwik control hid a missing bundle graph response. When initialization can replace state, record the field type and whether it is an own data property before startup, after startup and after interaction. Do not invoke a getter or export property values. The [PrestaShop replay](runtime-source-review.md#what-initialization-can-remove) shows how a combined match can conceal that transition.
+
+#### Decide and verify integration
+
+The coordinator receives the measured counts before deciding. Check the evidence behind the numbers. The validator can detect stale or missing artifacts, repeated role identifiers, regressions, control hits and unsupported passes. It cannot prove that a worker was independent, a source was labeled correctly or a case actually executed an application. Confirm those from the recorded work and rerun a disputed case. A passing outcome requires an original positive hit and original control for **every claimed variant and channel** after exclusions. Check each variant and channel in `originalByClaim` first. Read `tested`, `hits`, `recovered`, `missed`, `controls`, `collisions`, `regressions` and `excluded` within each group. `original` is the only group that can establish a claim. `derived` records related examples, `simulation` records artificial originals and `unverifiedRuntime` records runtime originals without a built application. A control hit or regression in any group blocks a pass. An inconclusive result remains visible even if a different route succeeded.
+
+Record `decision` with an `outcome` of `ship`, `research` or `decline` and a `reason`. Include the next owner, experiment and condition for reopening a gap. A declined change to an existing entry must leave its original tree intact. A new research entry must stay out of production. Only supported entries with passing review and evaluation can ship. For another iteration archive the first record and its reports, retain the development freeze, clear stale handoffs and assign new independent cases if earlier results informed a change.
+
+After integration run the following checks. The first command rechecks the private evidence and compares each installed directory with the reviewed revision or preserved original. Run the [full development check](../evaluation.md#catalog-wide-development-check) after verification. Record the merged plan and scanner IDs and reconcile cross-product differences. A successful check alone cannot resolve coverage gaps.
+
+```sh
+vp exec node tools/catalog/cli.mts batch dist/research/batch.json --integrated > dist/research/decisions.json
+vp exec node tools/catalog/backlog.mts > docs/backlog.md
+vp run verify
+```
+
+Archive the receipt before starting another round. It includes the installed and reviewed revisions, evidence digests, verdicts and counts. It keeps claim names. Keep those names free of private details. The receipt omits the inputs, report paths and explanations. Keep the actual reviewer reports, evaluator data and rationale in the controlled workspace. The [December 28 pilot](detector-audit-resolution.md#live-handoff-trial) shows how a passing header and a missed page declaration produced an inconclusive assignment.
 
 ### December 26, 2026 pilot
 

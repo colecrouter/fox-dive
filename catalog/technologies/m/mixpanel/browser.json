@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Mixpanel browser client initialized with capture opted out",
+    "package": "mixpanel-browser",
+    "entry": "const options={api_host:location.origin,autocapture:false,track_pageview:false,batch_requests:false,disable_persistence:true,opt_out_tracking_by_default:true,loaded:client=>{if(client.has_opted_out_tracking())root.textContent='Opted out'}};window.mixpanel=Object.assign([],{__SV:1.2,people:[],_i:[['local_fixture',options,'mixpanel']]});require('mixpanel-browser/dist/mixpanel.globals')",
+    "html": "",
+    "ready": "#root:text-is(\"Opted out\")",
+    "expected": true
+  },
+  {
+    "pattern": "PostHog client aliased to the Mixpanel global",
+    "package": "posthog-js",
+    "entry": "require('posthog-js/dist/array.no-external');window.posthog.init('phc_local_fixture',{api_host:location.origin,autocapture:false,capture_pageview:false,advanced_disable_flags:true,disable_external_dependency_loading:true,disable_session_recording:true,persistence:'memory',opt_out_capturing_by_default:true,loaded:client=>{if(client.has_opted_out_capturing())root.textContent='Opted out'}});window.mixpanel=window.posthog",
+    "html": "",
+    "ready": "#root:text-is(\"Opted out\")",
+    "expected": false
+  }
+]

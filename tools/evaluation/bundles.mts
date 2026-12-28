@@ -31,17 +31,35 @@ export async function example(
 	row: import("./report.mts").Input,
 	target: string | undefined,
 	current: string,
+	developmentRecipe = false,
 ) {
-	const { entry, exports } = row.bundle!;
+	const { entry, exports, sideEffect, install, owner } = row.bundle!;
+	const packagePath = /^(@[\w.-]+\/)?[\w-][\w.-]*(\/[\w-][\w.-]*)*$/;
+	if (developmentRecipe) {
+		// Structural targets can be emitted by a compiler or a subdirectory
+		// of a larger package. Require the claimed owner to retain bytes.
+		if (target && owner && owner !== target) throw Error("Cannot override package ownership");
+		target ??= owner;
+		if (install !== undefined) {
+			if (install !== "rendered" && install !== "inputs" && install !== "development")
+				throw Error("Unknown install");
+		}
+	} else if (owner !== undefined || sideEffect !== undefined || install !== undefined) {
+		throw Error("Expected a development bundle recipe");
+	}
 	if (
 		!target ||
-		!/^(@[\w.-]+\/)?[\w-][\w.-]*(\/[\w-][\w.-]*)*$/.test(entry) ||
+		!packagePath.test(target) ||
+		!packagePath.test(entry) ||
 		!Array.isArray(exports) ||
-		!exports.length ||
+		(sideEffect === true ? exports.length !== 0 : !exports.length) ||
 		!exports.every((k) => /^[a-zA-Z_$][\w$]*( as [a-zA-Z_$][\w$]*)?$/.test(k))
 	)
 		throw Error("Invalid bundle recipe");
-	const source = "export { " + exports.join(", ") + ' } from "' + entry + '";';
+	const source =
+		sideEffect === true
+			? 'import "' + entry + '";'
+			: "export { " + exports.join(", ") + ' } from "' + entry + '";';
 	return bundle(source, entry, target, row.expected, row.pattern, current);
 }
 async function bundle(

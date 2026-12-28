@@ -29,3 +29,9 @@ The December 26, 2026 comparison against the 07:28 UTC freeze retained 6/6 posit
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 6/6 positives and 0/23 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `matomoTrackerApi`. The recorded plugin and 6.0.1 tracker replays expose the namespaced retry method even after script removal.
+
+## Isolated browser comparison, 28 December 2026
+
+At 05:39 UTC on `981d491`, the freeze matched 6/6 positives and 0/8 controls. All fixed outcomes held. An isolated Chromium replay added 2/2 matches and 0/1 control matches. The [6.0.1 archive](https://github.com/matomo-org/matomo/releases/tag/6.0.1) supplied `matomo.js` with SHA-256 `cf75a64173bf9134e5013b1d6c5e00a63c5d5239cc952e3a0a99529facd0b344`. A consent-gated tracker read its synthetic site ID. The API also loaded with zero async trackers. Both exposed the retry method and reached Confirmed without service requests. A real opted-out PostHog client identified PostHog alone.
+
+This experiment stays outside the regular browser recipes. The registry package named matomo is unrelated, and matomo-tracker wraps the HTTP API. Installing the full publisher archive in isolation added 24 packages and warned about its Node 24 engine constraint under Node 26. Its manifest reports 1.0.0, so the archive tag identifies the release. No application server or tracking endpoint was started.

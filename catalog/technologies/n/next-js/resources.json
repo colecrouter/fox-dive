@@ -2,7 +2,13 @@
   {
     "key": "nextAssets",
     "contains": "/_next/static/",
-    "reason": "Next.js static assets.",
+    "initiator": "script",
+    "timingSuffixes": [
+      "/_next/static/chunks/webpack-{hex16}.js",
+      "/_next/static/chunks/main-app-{hex16}.js",
+      "/_next/static/chunks/turbopack-{hash13}.js"
+    ],
+    "reason": "A declared asset or a fingerprinted script request uses the Next.js static path.",
     "specificity": "identifying"
   }
 ]

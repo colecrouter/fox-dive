@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Host-exposed Knockout observable updates bound text",
+    "package": "knockout",
+    "entry": "import ko from 'knockout';window.ko=ko;const status=ko.observable('Starting');ko.applyBindings({status},root);status('Ready')",
+    "html": "<output data-bind=\"text: status\"></output>",
+    "ready": "output:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "Private Knockout binding without a global",
+    "package": "knockout",
+    "entry": "import ko from 'knockout';ko.applyBindings({status:'Ready'},root)",
+    "html": "<output data-bind=\"text: status\"></output>",
+    "ready": "output:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "jQuery stores element data for a custom binding",
+    "package": "jquery",
+    "entry": "import $ from 'jquery';const output=$('[data-bind]');output.data('status','Ready').text(output.data('status'))",
+    "html": "<output data-bind=\"status\"></output>",
+    "ready": "output:text-is(\"Ready\")",
+    "expected": false
+  }
+]

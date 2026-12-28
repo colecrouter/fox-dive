@@ -10,5 +10,44 @@
         "initiatorType": "fetch"
       }
     ]
+  },
+  {
+    "pattern": "Legacy HTML response with no retained page data",
+    "source": "Local HTML response from @blitzjs/next 11.1.0-0.45.3 sendPayload, reduced to its declaration",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Blitz.js"
+    }
+  },
+  {
+    "pattern": "Fork with Next data after a shared script removes itself",
+    "source": "Chromium on a local @blitzjs/next 11.1.0-0.45.4 sendPayload response with original test markup and normalized timing origin",
+    "expected": true,
+    "html": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"page\":\"/books\",\"buildId\":\"shelf\"}</script>",
+    "requests": [
+      {
+        "name": "https://books.example/_next/static/chunks/pages/books.js",
+        "initiatorType": "script"
+      }
+    ],
+    "responseHeaders": {
+      "x-powered-by": "Blitz.js"
+    }
+  },
+  {
+    "pattern": "Stock Next.js with the same data and script request",
+    "source": "Chromium on a local next 11.1.0 sendPayload response with original test markup and normalized timing origin",
+    "expected": false,
+    "html": "<script id=\"__NEXT_DATA__\" type=\"application/json\">{\"page\":\"/books\",\"buildId\":\"shelf\"}</script>",
+    "requests": [
+      {
+        "name": "https://books.example/_next/static/chunks/pages/books.js",
+        "initiatorType": "script"
+      }
+    ],
+    "responseHeaders": {
+      "x-powered-by": "Next.js"
+    }
   }
 ]

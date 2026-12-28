@@ -13,7 +13,7 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Chromium retained script requests after removal. Path fragments only match declarations and host-specific rules cannot cover arbitrary sites."
+    "reason": "Chromium retained the hashed island loader and generated component module after removal. Parser module preloads can report other, while dynamic preloads can report script without execution. Rewritten paths, different component IDs or a cleared buffer can hide these signals."
   },
   "runtime": {
     "status": "investigated",

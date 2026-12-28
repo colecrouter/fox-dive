@@ -1,0 +1,709 @@
+[
+	{
+		"id": "angularjs",
+		"owner": "Browser evaluator",
+		"diagnosis": "Unavailable acquisition. The mounted private build leaves no decisive public state.",
+		"next": "Compare retained renderer code across releases with host-only and hidden-global controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Manual bootstrap after hiding the global",
+				"signature": "fe8d2bca41d401d46311b775d272fdea2a0c456f296e5eb8fb3a814106a5027d"
+			}
+		]
+	},
+	{
+		"id": "apple-pay",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution. A browser capability check may run without merchant integration.",
+		"next": "Compare availability-only branches against actual payment declarations.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "17dae8905b28ea62c70398a18638f0d66d678e3ac95ed8588b4a7d543bd6570e"
+			}
+		]
+	},
+	{
+		"id": "blitz",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution. The 0.43.0 state was serialized inside Next.js data. Separate Blitz configuration and response declarations can both be absent.",
+		"next": "Compare the SuperJSON wrapper with other Next.js serializers and stripped fork builds before proposing ownership.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "0.43.0 application state confined to Next data",
+				"signature": "b9ad465a42e5ffccc27ad513da697f7713051691c6409c96e8e732c7b1d62546"
+			}
+		]
+	},
+	{
+		"id": "classnames",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule for bound and deduplicating helpers.",
+		"next": "Verify more versions against copied helpers, neighboring packages and plugin-only builds before adding references.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "CSS module binding",
+				"signature": "446b62260474b8d10abf88f442147949a8576de5a599e991020b886d84d4ab64"
+			},
+			{
+				"pattern": "Duplicate class removal",
+				"signature": "11232432407c05eca5e114193dae96a851b17c7ff21cd11dcf717863c366f8d9"
+			}
+		]
+	},
+	{
+		"id": "clsx",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule for a string-only implementation.",
+		"next": "Verify more versions against copied helpers, neighboring packages and plugin-only builds before adding references.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "String-only implementation",
+				"signature": "c3d6a4050e8e727b4a81c498d9bf075017adca62cf84e2a969fc58e5f58c7a7e"
+			}
+		]
+	},
+	{
+		"id": "d3-ease",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. The retained linear implementation is numeric coercion.",
+		"next": "Compare additional easing functions against native arithmetic controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Linear timing in the modular build",
+				"signature": "b54258195307bc400031480ebe7f3c7283430aeabbd78ddf0ecd2013fd9a049d"
+			}
+		]
+	},
+	{
+		"id": "discourse",
+		"owner": "Collector reviewer",
+		"diagnosis": "Unsupported mechanism. A variable-host, fingerprinted filename is the only request.",
+		"next": "Verify release-specific names against other Ember builds before extending timing formats.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Only the start-discourse script timing remains",
+				"signature": "91a45961ed9d22b22dc7663316de078fb3bc78b8990737a03529a57f47adca45"
+			}
+		]
+	},
+	{
+		"id": "effect-ui",
+		"owner": "Framework researcher",
+		"diagnosis": "Removed code. The unmounted component lacks the renderer signature.",
+		"next": "Compare the same application before and after mounting on two versions.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Component declaration without mounting",
+				"signature": "6c6fbc97fe597989687ade27e119c15a053cb6ce818fbc62af404db7c88542f5"
+			}
+		]
+	},
+	{
+		"id": "elementor",
+		"owner": "Browser evaluator",
+		"diagnosis": "Unavailable acquisition in the regular renderer. A separate publisher replay activated the runtime.",
+		"next": "Reproduce WordPress frontend files in an isolated install per docs/research/runtime-coverage.md.",
+		"inactive": ["runtime"],
+		"cases": []
+	},
+	{
+		"id": "fast-deep-equal",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule for an ES6 React entry.",
+		"next": "Verify more versions against copied helpers, neighboring packages and plugin-only builds before adding references.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Map and Set support with React elements",
+				"signature": "06d16b83f84bd7e4758e35055270992ef2b18aaf4321e46c28bd84f86b6e28e1"
+			}
+		]
+	},
+	{
+		"id": "fast-xml-parser",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. The entry re-exports a separate builder implementation.",
+		"next": "Compare the builder alone against the parser and builder together.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Serialize XML only",
+				"signature": "4441da739d69e016ecdbe7df185f8903b2b82498b3f42301fd825a62c477dd9a"
+			}
+		]
+	},
+	{
+		"id": "fathom",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution from an inline handler alone.",
+		"next": "Compare active analytics and local callback stubs.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "80f19fcf03779bcb68ad6ed081dcde6b2a7f9119f28cf170f125cfbe3baecad9"
+			}
+		]
+	},
+	{
+		"id": "framer",
+		"owner": "Collector reviewer",
+		"diagnosis": "Unavailable acquisition. A site-specific URL lacks the module declaration in timing.",
+		"next": "Pair production module removal with ordinary static files from Framer hosting.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Only the published-site module timing entry remains",
+				"signature": "89d67401078834406b4009c0b3ec5c0b9777923ea208f45cf82ea9cbb065880d"
+			}
+		]
+	},
+	{
+		"id": "ghost",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Missing rule candidate. A separately embedded Portal is possible.",
+		"next": "Test an actual embedded Portal on an unrelated CMS, keeping the claim at component scope.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "f7801e98054605bb02526404d498065b31947db64378d89a6e60c7088c80838c"
+			}
+		]
+	},
+	{
+		"id": "gl-matrix",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. The small helpers also ship in zrender or PixiJS.",
+		"next": "Compare builds retaining an independent matrix function against both neighbors.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Only 2D matrix copy and identity shared with zrender",
+				"signature": "1d64e7c907e2bf4074b1ddb374befba2e908320e95882d7db3104adc0a8f0c81"
+			},
+			{
+				"pattern": "Only adjoint and multiplication shared with PixiJS",
+				"signature": "f3d556aad3616e157aaa78f6bd115ce91efe5470153e9205af8f34912142f696"
+			}
+		]
+	},
+	{
+		"id": "gsap",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule for the standalone ScrollTrigger plugin.",
+		"next": "Verify more versions against copied helpers, neighboring packages and plugin-only builds before adding references.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "ScrollTrigger plugin",
+				"signature": "d7ce9dab6d0ee63264b8198afd153f6e0e70e80abdb6eab9abeffc25eae62bc2"
+			}
+		]
+	},
+	{
+		"id": "hexo",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution from a footer credit alone.",
+		"next": "Check copied themes against generated output.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "9513cb9dafcb88601f9194f534981a079e60af84e907c1cc6215b24decaded43"
+			}
+		]
+	},
+	{
+		"id": "hotjar",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution from a single event call alone.",
+		"next": "Compare live SDK initialization with event shims.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "147e70aa8572f2d0901edc12a92b3ad971e1378d7010a3daa435dc68abb98341"
+			}
+		]
+	},
+	{
+		"id": "hubspot",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Unverified label. The simulated X-Powered-By value has no confirmed source response.",
+		"next": "Obtain an authentic selected response or send the label for independent adjudication.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "CMS powered-by header",
+				"signature": "495a75c4418a55b34664ec5af5f44fa7d3846328d103cd7016b1db2d5dad386d"
+			}
+		]
+	},
+	{
+		"id": "hugo",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution from a footer credit alone.",
+		"next": "Check copied themes against generated output.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "a538e8f8448c470283bcc6d2c5dc10bef1d6f5fe0a5d4b06c44da4234cf8e1cd"
+			}
+		]
+	},
+	{
+		"id": "hydrogen",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution. A working React Router action accepts the same CartForm payload. Hydrogen React can also supply the analytics fields.",
+		"next": "Compare retained client code from the 2025 and 2026 packages with compatible actions and Hydrogen React alone.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Remix CartForm 2025.1.1 single merchandise addition without analytics",
+				"signature": "bb19942da56f2e95b8e1bfc12388031233f7c118f944964765a87b3c00242f95"
+			},
+			{
+				"pattern": "React Router CartForm 2026.4.4 two merchandise additions at a custom route",
+				"signature": "d208448345606a2b35f7d51a31129198c2d0f59cea78038dcb1df2e3928f55a6"
+			}
+		]
+	},
+	{
+		"id": "inertia-js",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution. Custom JSON roots resemble pagination data.",
+		"next": "Compare activated adapters and unrelated pagination with identical root identifiers.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Rails custom script root",
+				"signature": "47a0378208b624010c47b654c651d79483c2a7bbc41c75560a14727110232b07"
+			},
+			{
+				"pattern": "Custom SSR script root",
+				"signature": "69807452a899dbed653f44a61dc81d5b43d0379abc74a0c98d5cf11cbb0a71ad"
+			}
+		]
+	},
+	{
+		"id": "inferno",
+		"owner": "Browser evaluator",
+		"diagnosis": "Unavailable acquisition. The mounted private build leaves no decisive public state.",
+		"next": "Compare retained renderer code across releases with host-only and hidden-global controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Private renderer",
+				"signature": "202d7ee7210705006ad659075eb0461df7edbcb24f03477276abb81953eeec80"
+			}
+		]
+	},
+	{
+		"id": "jotai",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. One direct source group survives in this build.",
+		"next": "Test for a second independent source group with shared-dependency controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Persistent and derived atoms",
+				"signature": "713e081fcdef5a0072205b699f7f0542a0a3133b45468c98aad1c8cbcad4c9cb"
+			}
+		]
+	},
+	{
+		"id": "ky",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. One direct source group survives in this build.",
+		"next": "Test for a second independent source group with shared-dependency controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Previous major HTTP error helper",
+				"signature": "34d03f2d3a381ec9bee4d2ddb0cb90dad73c023aa01ddee80887dc551a41e306"
+			}
+		]
+	},
+	{
+		"id": "lit",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. Lit and LitElement ship identical compatibility files.",
+		"next": "Keep component, product and facade evidence separate. Test alternate non-compatibility entries.",
+		"inactive": ["javascript"],
+		"cases": [
+			{
+				"pattern": "Lit polyfill support distribution",
+				"signature": "fbac138bd0be0ab2999b425ef0c4a93de13d5f5cb8d8b2ae8a8ea60217bd4041"
+			},
+			{
+				"pattern": "Lit 2 compatibility distribution",
+				"signature": "2ed24de19488be361a75e1cff3dacef0e9eda033c260bca2536805bf52e68ad8"
+			}
+		]
+	},
+	{
+		"id": "livewire",
+		"owner": "Collector reviewer",
+		"diagnosis": "Ambiguous attribution. An arbitrary host can serve a script at the same shallow path.",
+		"next": "Compare removed assets and lookalikes using independent request or document evidence.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "removed loader left only in timing",
+				"signature": "aaa2129773dc9a6246c838d72c956e999287595c7440512699a6a39559fe2d13"
+			}
+		]
+	},
+	{
+		"id": "lodash-es",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. The product family is observable across several packages.",
+		"next": "Compare authored distributions and identical standalone helpers at family scope.",
+		"inactive": ["javascript"],
+		"cases": [
+			{
+				"pattern": "Deep path reads and object merging",
+				"signature": "df8eeee0c88fa8162383bfd4f000a3ca7e8c9ee0f93379ab7c5da6cba0651c95"
+			},
+			{
+				"pattern": "Debounce subpath",
+				"signature": "625c14f54a6d44733f7ed91a8d0d805424f10f1f355e0cb441946df5f218d90a"
+			}
+		]
+	},
+	{
+		"id": "mathjax",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution from a local filename alone.",
+		"next": "Retain a loader configuration and compare unrelated local script names.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-2",
+				"signature": "a9c50338ea7cbdab9ee29a2a72323ee446428157598fa199255ccfd95311d0d3"
+			}
+		]
+	},
+	{
+		"id": "matomo",
+		"owner": "Browser evaluator",
+		"diagnosis": "Unavailable acquisition in the regular renderer. A separate publisher replay activated the runtime.",
+		"next": "Reproduce the tagged tracker distribution in an isolated install per docs/research/runtime-coverage.md.",
+		"inactive": ["runtime"],
+		"cases": []
+	},
+	{
+		"id": "mitt",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule for an older event bus.",
+		"next": "Verify more versions against copied helpers, neighboring packages and plugin-only builds before adding references.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Previous major event bus",
+				"signature": "985a26037b6e5d80b3f973a846150a78ba801bd7e753d385134e2c86444b054f"
+			}
+		]
+	},
+	{
+		"id": "mkdocs",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution from a search fragment alone.",
+		"next": "Check copied documentation themes against a built search index.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-2",
+				"signature": "522f15da0c6de796b7153b08ba298816f8923a756cb63d3a59e6e3f9cd0186cb"
+			}
+		]
+	},
+	{
+		"id": "motion",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution of a thin adapter. Motion runtimes can arrive via framer-motion.",
+		"next": "Retain the grouped result and compare standalone adapters.",
+		"inactive": ["javascript"],
+		"cases": [
+			{
+				"pattern": "React lazy motion elements",
+				"signature": "a1de75eb7073a51607a48dfb887879c9a7ff47de54c40c1e3d7672d78db53b1f"
+			}
+		]
+	},
+	{
+		"id": "motion",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule candidate. The Three.js adapter retains its own implementation.",
+		"next": "Compare Three.js alone, motion-dom and alternative adapter builds before adding a signature.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Three.js animation effect adapter",
+				"signature": "d03f4f824dd44c21c5342db131110ff0f24b40eb24a5a74f439ca797ec827fa9"
+			}
+		]
+	},
+	{
+		"id": "nanoid",
+		"owner": "Package reviewer",
+		"diagnosis": "Missing rule for a non-secure entry.",
+		"next": "Verify more versions against copied helpers, neighboring packages and plugin-only builds before adding references.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Non-secure ID generator",
+				"signature": "96353438471c0c28bd7392cd7e1531325172bda948bbf72e47113c827cd0ab21"
+			}
+		]
+	},
+	{
+		"id": "petite-vue",
+		"owner": "Browser evaluator",
+		"diagnosis": "Unavailable acquisition. The mounted private build leaves no decisive public state.",
+		"next": "Compare retained renderer code across releases with host-only and hidden-global controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Private petite-vue scope",
+				"signature": "13328d48814b37c7bbb1b9315e8dcd311374dca07479a1c6b9840e546b7e3016"
+			}
+		]
+	},
+	{
+		"id": "prestashop",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution. Theme classes and cart actions can survive in forks.",
+		"next": "Compare the same fragments with storefront configuration and thirty bees controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Classic theme cart preview",
+				"signature": "28b9c17c2b243616937f11c108bc77bf47e071a7dd4b6ac15970a470fd79dc5c"
+			},
+			{
+				"pattern": "Hummingbird cart preview without friendly URLs",
+				"signature": "f1af17765f812a479a5525231099d57763befab688dff4418cbc050f15397df3"
+			},
+			{
+				"pattern": "1.7+ body classes with custom theme",
+				"signature": "0f9cc4c0e3401424afcfde3538d76cc7de2a76a9144d34743bf402d1421cc197"
+			}
+		]
+	},
+	{
+		"id": "primereact",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. A rendered button can share markup with other Prime products.",
+		"next": "Isolate package-retaining component builds against PrimeVue and PrimeNG.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "minimal reconstruction of local PrimeReact render",
+				"signature": "331e24afd89d3614946621d196969f4afd1bd5d094ff1772b60b350689b7cc8c"
+			},
+			{
+				"pattern": "alternate release rendered button, minimal reconstruction",
+				"signature": "81c387e373d68eeec36324aff9062c12aae4c82c26d8f191e376bd37dc0a8b0e"
+			}
+		]
+	},
+	{
+		"id": "radix-ui",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. A viewport and wrapper alone can be copied or reimplemented.",
+		"next": "Compare rendered controls against retained Scroll Area code from two releases.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "React Scroll Area with presentation wrapper",
+				"signature": "2f1b3fc80ec7dec479b0a7a8f3e43433c533bc5d49ef60093b52f4295f7bc88d"
+			},
+			{
+				"pattern": "Older React Scroll Area with compact wrapper style",
+				"signature": "ce5ef6df38160ef60dce89cb1767482032bebfe8343d25404f926de2ddf3114e"
+			}
+		]
+	},
+	{
+		"id": "react",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution from a server-rendered data-reactroot attribute alone.",
+		"next": "Compare legacy hydration against copied static markup.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Legacy server render before any client assets",
+				"signature": "e7fd4ebedd09874747fa517d400f2abca8af02e5200b1fc621ebb1eac373d9d3"
+			}
+		]
+	},
+	{
+		"id": "redux-thunk",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. The research-only middleware supplies insufficient independent evidence.",
+		"next": "Keep below threshold until distinguishable from other small middleware.",
+		"inactive": ["javascript"],
+		"cases": [
+			{
+				"pattern": "Thunk middleware",
+				"signature": "a11f9ff46969476c68c4fb311871cd1b29a66b6fa1b7b9d77c3604cf562ef90b"
+			},
+			{
+				"pattern": "Previous major middleware",
+				"signature": "bc037787e65d272083d83d31f76308606181fbca7a8419a7b36a0c343cdfcec5"
+			}
+		]
+	},
+	{
+		"id": "sproutcore",
+		"owner": "Browser evaluator",
+		"diagnosis": "Unavailable acquisition in the regular renderer. A separate publisher replay activated the runtime.",
+		"next": "Reproduce publisher source assembly in an isolated install per docs/research/runtime-coverage.md.",
+		"inactive": ["runtime"],
+		"cases": []
+	},
+	{
+		"id": "squarespace",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution. A comment can survive a site migration.",
+		"next": "Test copied themes and a second independent declaration.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "head comment with stripped scripts",
+				"signature": "07435b24532665b1f54bb043872d531e853bddb922214ebd8450a7650d205b64"
+			}
+		]
+	},
+	{
+		"id": "svelte",
+		"owner": "Framework researcher",
+		"diagnosis": "Ambiguous attribution. An isolated scoped class reaches review only.",
+		"next": "Test renamed builds and copied component markup before requiring less corroboration.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "positive-0",
+				"signature": "a1e2fd7dc4c2d114498e70ce3ec70ec66e838ed3b206621395a6052cc8825715"
+			}
+		]
+	},
+	{
+		"id": "tailwindcss",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution from ordinary utility classes alone.",
+		"next": "Compare the generated stylesheet with hand-written utility controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-0",
+				"signature": "65eb9b2157f0ce0058bbec57aaf28052b5f72be4ed02b086537accd2e75450ce"
+			},
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "137e1be0b12a557952e76746a890ad1d3f9e989eca29c0ff177f8d72da24a466"
+			},
+			{
+				"pattern": "legacy-positive-2",
+				"signature": "1980072513195b89c713ec99aaedc7bbb4a77db44b789f9ed194be88352bbbc3"
+			}
+		]
+	},
+	{
+		"id": "tanstack-react-query",
+		"owner": "Package reviewer",
+		"diagnosis": "Ambiguous attribution. One direct source group survives in this build.",
+		"next": "Test for a second independent source group with shared-dependency controls.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Mutation hook",
+				"signature": "b5cafadb4de94d12b7bda2298296b9f88ad840f4cd9f5dbe13b63a810cdb3471"
+			}
+		]
+	},
+	{
+		"id": "typo3",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution. Individual extension, image, form and theme fragments need corroboration.",
+		"next": "Compare independent theme combinations and copied assets.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "extension stylesheet",
+				"signature": "c0bb666576e475f0525f440551cbc1a8f781b662bd5590c2f5cd3aa4ba213e3c"
+			},
+			{
+				"pattern": "compressed temporary asset",
+				"signature": "13277d21f056edfbbbd043bca111d27ff18322d935db57ad0c99441d3309a6c3"
+			},
+			{
+				"pattern": "Fluid Styled Content element",
+				"signature": "b445573b9e42befff6f811e2e3ccda285511e68b7d961ede15c8910277fbfcd1"
+			},
+			{
+				"pattern": "legacy css_styled_content header",
+				"signature": "aafdab0c7415ec797eb6b550cedfb439877dbee3f347b330006b001b8d15c4c6"
+			},
+			{
+				"pattern": "Extbase form referrer",
+				"signature": "174e4700307e426dbcdac3ae9d4ab99500ca48a0e5f3ec58028c68f20ff6897d"
+			},
+			{
+				"pattern": "processed image on a composer site",
+				"signature": "22e70a60b0802508151ef89a616308f309b68431d5b642ecf379e60cd970560c"
+			}
+		]
+	},
+	{
+		"id": "typo3",
+		"owner": "Collector reviewer",
+		"diagnosis": "Unsupported mechanism. The removed script has only a supporting path.",
+		"next": "Require independent corroboration before extending timing dispatch.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "removed loader left only in timing",
+				"signature": "3ef80ad322dd2b91239d971a39a29ef5a3416e3a8be63b74cd5327d989280573"
+			}
+		]
+	},
+	{
+		"id": "umami",
+		"owner": "Attribution reviewer",
+		"diagnosis": "Ambiguous attribution from a self-hosted path alone.",
+		"next": "Compare deployed tracker settings with ordinary script attributes.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "legacy-positive-1",
+				"signature": "050e3cd2844e84a6a07c822bce895b88f94cc0e65616a05d8148b68f800be10b"
+			}
+		]
+	},
+	{
+		"id": "woocommerce",
+		"owner": "Collector reviewer",
+		"diagnosis": "Ambiguous attribution. A page may call a Store API on an unrelated host.",
+		"next": "Compare custom storefront clients and embedded widgets using the same endpoint.",
+		"inactive": [],
+		"cases": [
+			{
+				"pattern": "Store API cart interaction on custom storefront host",
+				"signature": "34ba371114a745142d29c2c41b99ae2b1aea41404f4d7ecba00965ea6f47e41a"
+			}
+		]
+	}
+]

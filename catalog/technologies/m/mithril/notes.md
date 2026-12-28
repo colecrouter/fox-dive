@@ -23,3 +23,9 @@ Original rules and synthetic examples.
 ## Popup icon
 
 [Publisher artwork](https://github.com/MithrilJS/docs/blob/e766aa1732515d246f0e512fd9f11e5a9fa1883a/docs/favicon.png). Unchanged 32 × 32 publisher favicon. Copyright (c) 2024 Mithril Contributors. [MIT license](https://github.com/MithrilJS/docs/blob/e766aa1732515d246f0e512fd9f11e5a9fa1883a/LICENSE). The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the notice.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:37 UTC on `981d491`, the freeze matched 5/5 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the Mithril 2.3.3 browser build through its CommonJS export. A component mounts and redraws the incremented count after a click. The four runtime methods gave a Confirmed finding. A native element factory also called `m` performs the same interaction without any of the methods. A private render-only build remains outside this global check.

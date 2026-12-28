@@ -4,7 +4,9 @@
     "<script type=\"riot\" data-src=\"/card.riot\"></script>",
     "<script type=\"riot/tag\"><status-label>Ready</status-label></script>",
     "<script src=\"https://cdn.jsdelivr.net/npm/riot@3.13.2/riot+compiler.js\"></script>",
-    "<script src=\"https://cdn.jsdelivr.net/npm/riot@9.4.11/riot+compiler.min.js\"></script>"
+    "<script src=\"https://cdn.jsdelivr.net/npm/riot@9.4.11/riot+compiler.min.js\"></script>",
+    "<script type=\"riot\" src=\"/ui/player.riot?variant=wide\"></script>",
+    "<script type=\"riot/tag\" src=\"https://assets.example/tags/player.tag\"></script>"
   ],
   "negative": [
     "<status-label>OK</status-label>",

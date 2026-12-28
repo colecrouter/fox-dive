@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Host-exposed Backbone view reads its model",
+    "package": "backbone",
+    "entry": "import Backbone from 'backbone';window.Backbone=Backbone;const Status=Backbone.View.extend({render(){this.$el.text(this.model.get('name'))}});new Status({el:root,model:new Backbone.Model({name:'Ready'})}).render()",
+    "html": "",
+    "ready": "#root:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "Backbone dependencies render without a Backbone view",
+    "package": "jquery",
+    "entry": "import $ from 'jquery';import _ from 'underscore';window.jQuery=$;window._=_;$(root).text(_.property('name')({name:'Ready'}))",
+    "html": "",
+    "ready": "#root:text-is(\"Ready\")",
+    "expected": false
+  }
+]

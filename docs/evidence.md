@@ -18,7 +18,11 @@ For an external script, select the `script[src]` element itself. The collector s
 | `noscriptAll` | All literal fragments occur in the same raw fallback text node. Examine up to 32 noscript elements and skip blocks over 8,192 UTF-16 units. Parsed fallback elements use ordinary selectors. |
 | `inlineAll`, `inlineAny` | One collected executable inline script contains all or any of the strings, respectively |
 
-Inline checks compare source text, including comments. The collector skips external script bodies for these checks and does not execute the scripts. A 300-item script cap and an inline budget of 2,097,152 UTF-16 code units limit coverage.
+An inline check reads eligible source without executing it. It ignores external bodies. A lexical scan skips comments, quoted examples, template text and common regular expressions. Expressions inside templates remain eligible. A name or call must respect identifier boundaries. The collector permits underscore-ended bootstrap prefixes. For `inlineAll`, at least one fragment must occur in code or as an exact quoted object key. Exact bracket lookups and data fragments such as endpoint URLs can corroborate code. Strings containing unrelated API examples do not supply a call.
+
+This is a heuristic. It distinguishes control blocks from common division expressions, but can still mistake a regular expression following a function declaration for division. It cannot establish receiver ownership, reachability or successful execution. Preserve valid declarations before initialization. See the [inline controls](../tests/inline-precision.test.mts) and [catalogue replay](../tests/acquisition-gaps.test.mts).
+
+The 300-item queue limit and aggregate 2,097,152 UTF-16 unit inline limit are unchanged. `coverage.scripts` distinguishes queue overflow from oversized inline bodies. See the [budget experiment](research/script-budget-review.md).
 
 ## Stylesheets
 
@@ -36,19 +40,21 @@ A [CSS check](../catalog/schemas/css.schema.json) with customPropertyPrefix coun
 ]
 ```
 
-The collector walks readable document stylesheets and adopted stylesheets, including nested groups, for CSS fingerprints. A declaration in an inactive media query still counts. Repeated overrides of one name count once. Property values, references in values, inline style attributes, imported sub-sheets and shadow roots are outside this check.
+The collector checks readable regular and adopted stylesheets, nested groups and same-origin CSS imports. Direct sheets take priority. A declaration in an inactive media query still counts. Repeated overrides of one name count once. The custom-property check ignores values, references in values and inline style attributes.
+
+An open shadow root can supply an independent CSS fingerprint. Count distinct names and selectors separately in each tree. A partial component cannot complete a fingerprint in the document or in another component. Supporting keys and keys used in combinations stay document-only. A shadow import cannot publish a page URL signal. The collector makes no requests and does not extend ordinary DOM, script or runtime collection into components.
 
 Alternatively, a CSS fingerprint supplies `cssPatterns` and an explicit `minimum`. Each pattern contains a literal CSSOM selector, property and value. The same rule must supply all three. For example, the [Element Plus rating fingerprint](../catalog/technologies/e/element-plus/css.json) checks whether `.el-rate__decimal` declares `color: var(--el-rate-fill-color)`. It requires three distinct selectors from five candidates. No element needs to use the class.
 
 Choose 3–32 patterns with different selectors and a minimum of at least three. Simple classes, compound classes and their space-separated descendants are supported. Compare the serialized selector exactly and the property value after trimming. No selector lists, computed styles, arbitrary regexes or substring matches. Rules across readable sheets may contribute. Repetition, source order and additional matches beyond the threshold have no scoring effect. Use identifying when the complete signature identifies the product, including at the minimum number of selectors. Document competing implementations and retain distinctive for shared patterns. Use supporting when corroboration is needed. The collector returns only a boolean for the fingerprint. See the [training and control workflow](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/css/README.md).
 
-A depth limit of 32 and a combined budget of 100,000 sheets, rules, declarations and indexed pattern comparisons bound the walk. The collector reports unreadable sheets and truncation under `coverage.css`. The extension flags partial coverage. Cross-origin rules can be inaccessible, and detached documents in the playground may expose no CSSOM. Local HTML fixtures use jsdom with inline style blocks.
+The traversal allows depth 32, 256 queued imports per tree, up to 64 open roots and 8,192 visited nodes across the shadow search. Sheets, rules, declarations, indexed pattern comparisons and the search share a 100,000-step budget. `coverage.css` reports unreadable sheets, skipped cross-origin, unsupported or pending imports and truncation, including import URLs longer than 8,192 characters. A cyclic reference to an already inspected parent does not count as a pending sheet. Any of these triggers the partial stylesheet notice. Direct cross-origin sheets can be readable through CORS. Closed roots are inaccessible. A detached document may expose no CSSOM. See the [browser checks](../tests/browser/css-acquisition.test.mts).
 
 ## Resource references and requests
 
 `documentSubdomain` matches exactly one DNS label before the specified domain on an HTTP(S) document with a default port. Only the actual document location counts. A base URL, iframe, link or asset cannot establish the hosting provider. Static evaluation cases may specify `documentUrl` to set the inert document location without making a request.
 
-[Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A typed preload declares its `as="script"` or `as="style"` asset. Module preloads default to scripts. These hints alone do not queue a download. Top-level CSSOM `@import` URLs in readable sheets count as stylesheet declarations within the same CSS budget. Resolve relative URLs against the containing stylesheet or document base. The collector does not follow imports. A `contains` check looks for a path fragment followed by at least one further character.
+[Resource checks](../catalog/schemas/resources.schema.json) distinguish markup references from observed requests. For `script`, `stylesheet` and `resource`, the collector examines script sources, stylesheet links, preloads and module preloads as appropriate. A typed preload declares its `as="script"` or `as="style"` asset. Module preloads default to scripts. These hints alone do not queue a download. Top-level CSSOM `@import` URLs in readable sheets count as stylesheet declarations within the same CSS budget. Resolve relative URLs against the containing stylesheet or document base. Only top-level document sheets contribute import URL signals. The CSS fingerprint traversal can inspect the rules of same-origin imports that the browser has already loaded. A `contains` check looks for a path fragment followed by at least one further character.
 
 Script declarations use the same eligibility checks for host, package and local path rules. Classic scripts can declare a JavaScript MIME type or a legacy language. The collector skips inert data blocks, classic scripts with `nomodule` and legacy event handlers targeting another element. Module scripts ignore `nomodule`. A separate script-initiated request can still qualify. Markup and timing resource rules skip credentials and non-HTTP(S) URLs. Named hosts require the default port. Markup references and script acquisition are limited to 8,192 characters. A longer query in a timing entry can still provide a host and pathname for a request rule.
 
@@ -110,9 +116,32 @@ For a dynamic endpoint, add `scriptQuery` to the same check. For example, [Media
 
 This observation identifies a path convention. Mirrors, copied installations and unrelated URLs can reuse that convention. It cannot establish publisher, installed version, successful delivery or execution.
 
+### Fingerprinted script requests
+
+A `contains` check can also recognize removed scripts. Add both `"initiator": "script"` and `timingSuffixes` to opt in. For example, a CDN prefix can change while the [Next.js](../catalog/technologies/n/next-js/resources.json) webpack directory and filename format stay the same.
+
+```json
+[
+  {
+    "key": "exampleAssets",
+    "contains": "/_example/static/",
+    "initiator": "script",
+    "timingSuffixes": ["/_example/static/chunks/runtime-{hex16}.js"],
+    "specificity": "distinctive",
+    "reason": "An asset declaration or script request uses the Example static path."
+  }
+]
+```
+
+An eligible declaration still uses `contains`. Timing requires a complete, case-sensitive pathname ending. Each of up to eight distinct patterns starts with the declaration fragment, includes at least two directories and a literal filename stem, and ends in `-{hex16}.js`, `-{hash13}.js`, `-{hash8}.js` or `-{component}-{hash8}.js`. Use at most 512 characters per pattern. `{hex16}` accepts 16 lowercase hexadecimal digits. `{hash13}` accepts one digit followed by 12 lowercase ASCII letters, digits, underscores or hyphens. `{hash8}` accepts eight lowercase ASCII letters or digits. For [generated component modules](../catalog/technologies/m/mochi/resources.json), `{component}` requires an ASCII letter followed by up to 63 ASCII letters, digits or underscores, an underscore, then 10–13 lowercase ASCII letters or digits. Test with a real release and other products using the same bundler.
+
+Only absolute HTTP(S) timing URLs of at most 8,192 characters without credentials qualify. Any host and port can match. Queries and fragments cannot supply the path. The declaration and all matching requests set one boolean. This option cannot be combined with `sameOriginImages`. It adds no fetches or permissions.
+
+An observed request can outlive a tag, fail, or disappear from the timing buffer. A `link`, `other` or `fetch` initiator cannot qualify. In Chromium 161 a parser-created module preload reported `other`, while a dynamically appended one could report `script` even without execution. A copied directory and matching filename can reproduce the same evidence. A match describes a reference and cannot establish execution or publisher ownership.
+
 ## Runtime
 
-[Runtime checks](../catalog/schemas/runtime.schema.json) read own property descriptors on the window or look for exact names and prefixes on sampled elements. A global can require a data value of a given type. Element checks can require an own document property. The probe avoids calling application getters. Common mount points, the first 400 elements and up to 100 later elements form the sample. A runtime check may share a key with an inline probe in the same declaration, allowing either observation to raise one signal.
+[Runtime checks](../catalog/schemas/runtime.schema.json) read own property descriptors on the window or look for exact names and prefixes on sampled elements. A global can require a data value of a given type. Element checks can require an own document property. The probe avoids calling application getters. The probe inspects the first 2,048 elements, plus common mount points and up to 100 later samples. It keeps the original stride from the first 400 so previously covered later positions remain eligible. On larger documents `coverage.runtime.sampled` warns that unmarked mounts can fall between samples. This flag describes the sampling plan, independently of whether the page-world probe succeeded. A runtime check may share a key with an inline probe in the same declaration, allowing either observation to raise one signal.
 
 Runtime results come from the page world and are untrusted. The popup accepts only true booleans for declared runtime keys. A matching name can be imitated and an absent one can be hidden. Live probes run in the extension and in explicitly rendered development applications.
 
@@ -141,7 +170,7 @@ Use a package rule for jsDelivr npm and unpkg assets. It applies the same exact 
 - Match HTTP(S) under `cdn.jsdelivr.net/npm/` or `unpkg.com/`. Keep scopes intact. Versions may be absent, numeric (including partial releases and prereleases), caret-prefixed numeric ranges such as `^6.23.1` (literal or encoded caret), `latest`, or use trailing wildcards such as `3.x`, `3.x.x` and `3.1.x`. Aliases, arbitrary ranges and encoded separators are unsupported.
 - A script rule accepts a package entry point such as `https://unpkg.com/vue@3`. A trailing slash denotes a directory. jsDelivr also supports the `/+esm` form on a package or explicit script file. The collector checks the underlying file before accepting a transformed subpath. An unpkg metadata query (`?meta`) is excluded. Other queries and fragments do not identify packages.
 - Explicit script paths must end in `.js` or `.mjs` and stylesheet paths in `.css`. The optional `files` list restricts explicit paths including transformed scripts. Without it, even examples with matching extensions can qualify. Use exact filenames for packages with unrelated assets. Stylesheet rules never accept package roots. [MapLibre](../catalog/technologies/m/maplibre-gl-js/resources.json) accepts its distribution stylesheet as Likely evidence of presence. A map need never mount.
-- The collector requires an eligible script declaration or script initiator for scripts and a stylesheet reference or link initiator for styles. An observed link may include a preload. An import map probe checks the same script URL against its exact specifier without recording a load.
+- The collector requires an eligible script declaration or script initiator for scripts and a stylesheet reference or link initiator for styles. An observed link may include a preload. An import map probe checks the same script URL against its exact specifier without recording a load. Use `importScripts` to require named, exact versioned runtime paths in the same entry. With those paths, `importScopes` can opt in to bindings under HTTP(S) scopes in addition to global imports. This reports a declaration even when a module in that scope has not loaded. The scan examines at most eight maps of 65,536 code units each and 64 scope keys in total. It reports truncation when those limits are reached.
 
 ### Nested runtime checks
 
@@ -191,6 +220,8 @@ Use `"responseHeader": {"present":"x-vercel-id"}` for a presence-only signal. Th
 
 ## Additional DOM probes
 
-- **comment** checks a whitespace-normalized start and optional later marker. With paired enabled, the later marker must equal a subsequent comment. Only direct children of the document, html, head and body are examined, up to 512 child nodes per parent and 1,024 characters per comment. Nested examples and script strings do not count.
-- **importMap** checks a bare package specifier in the top-level imports object of inline import maps. The HTTPS destination must resolve to the same package and pass the existing CDN script file checks. The collector reads up to eight declarations of at most 65,536 characters each. It does not resolve scoped mappings, load modules or count a declaration as a script request.
+- **comment** checks a whitespace-normalized start and optional later marker. With `paired`, the later marker must equal a subsequent comment. By default only direct children of the document, html, head and body count. Inspect up to 512 child nodes per parent and 1,024 characters per comment.
+- **nestedSiblings** opts paired markers into a bounded body search of 4,096 descendants and 512 comments. Both must share a parent in document order. Ignore code, preformatted text, templates and fallbacks. For a bare HTML fragment, a leading comment before the implicit html element can pair with a body child if there is no doctype and the head is empty. The `name:index:key` payload requires a nonempty name, a decimal index and the separator before the optional key. [Fresh](../catalog/technologies/f/fresh/dom.json) uses this form.
+- **componentScript** recognizes an inert compiler input with a matching script type and a nonempty HTTP(S) source filename ending in the configured extension. A compiler can opt into `dataSrc` when the source is absent or empty, or `inlineTag` for an inline component opening tag. See [Riot](../catalog/technologies/r/riot/dom.json). These declarations never schedule JavaScript acquisition.
+- **importMap** checks a bare package specifier in the top-level imports object of inline import maps. The HTTPS destination must be an absolute or URL-like relative reference and pass the existing CDN package and script checks. Alternatively, `importScripts` names exact versioned unpkg or jsDelivr client paths declared by the same entry. This lets [Ripple](../catalog/technologies/r/ripple/dom.json) exclude a historical package at the same root. With those paths, `importScopes` also checks declarations under HTTP(S) scopes. Invalid object shapes in imports, scopes or integrity disqualify a map. The collector reads up to eight declarations of at most 65,536 characters each and 64 scope keys in total. It does not determine which mapping a module uses, load modules or count a declaration as a script request.
 - **postForm** requires an HTTPS POST target on the declared domain or a subdomain, an exact path and a named email input. Credentials and nonstandard ports are excluded. No form values are read or submitted.

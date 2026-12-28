@@ -3,12 +3,15 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import { checkScanner } from "../catalog/artifacts.mts";
+import { assemble } from "../catalog/entry.mts";
 import { catalogReader, readJson } from "../catalog/reader.mts";
 import { EvaluationError, failure } from "./browser.mts";
 import { freeze, compare, matrix } from "./research.mts";
 import { compile } from "../catalog/compile.mts";
 import { loadScanner } from "./scanner.mts";
 import { digest, score, signature, summary } from "./score.mts";
+import { checkCoverage, coverageReport, developmentBundles } from "./coverage.mts";
 
 export type Input = {
 	id: string;
@@ -18,16 +21,33 @@ export type Input = {
 	html?: string;
 	documentUrl?: string;
 	js?: string;
-	bundle?: { entry: string; exports: string[] };
+	bundle?: {
+		entry: string;
+		exports: string[];
+		install?: "development" | "inputs" | "rendered";
+		sideEffect?: boolean;
+		owner?: string;
+	};
 	requests?: { name: string; initiatorType: string }[];
 	responseHeaders?: object;
 	serverTiming?: string[];
 };
 
 type Fixtures = { positive: unknown[]; negative: unknown[] };
-type Options = { id: string; split: string; draft?: string };
+type Options = {
+	id: string;
+	split: string;
+	draft?: string;
+	draftDigest?: string;
+	bundles?: boolean;
+};
 
 export type Row = {
+	observations?: import("@fox-dive/engine/observations").Observation[];
+	contributors?: string[];
+	redundant?: string[];
+	requestCount?: number;
+	serverTimingCount?: number;
 	views?: ReturnType<typeof import("./observe.mts").renderedEvidence>["views"];
 	without?: ReturnType<typeof import("./score.mts").omissions>;
 	qualifications?: import("@fox-dive/engine").Qualification[];
@@ -40,6 +60,9 @@ export type Row = {
 	expected: boolean;
 	signature: string;
 	environment: string;
+	source?: string;
+	builtPackage?: string;
+	coverage?: ReturnType<typeof import("@fox-dive/browser/discover").discover>["coverage"];
 	issue?: string | null;
 	matched: boolean;
 	documentSignals?: string[];
@@ -54,8 +77,10 @@ export type Row = {
 type Channel = { positive: number; controls: number; status: string };
 type Report = {
 	split: string;
+	draftDigest?: string;
 	version: string;
 	assets?: string;
+	scannerSource?: string;
 	corpus: string;
 	summary: ReturnType<typeof summary>;
 	byId: Record<string, ReturnType<typeof summary>>;
@@ -63,6 +88,8 @@ type Report = {
 	rows: Row[];
 	matrix?: Record<string, Record<string, Channel>>;
 	unrendered?: string[];
+	coverage?: ReturnType<typeof coverageReport>;
+	audit?: ReturnType<typeof checkCoverage>;
 };
 
 /**
@@ -73,23 +100,30 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	id,
 	split,
 	draft,
+	draftDigest,
+	bundles: extraBundles,
 }: Options) {
 	const fs = yield* FileSystem.FileSystem;
 	const path = yield* Path.Path;
 	const { loadCatalog, loadEntry, entryDir } = yield* catalogReader;
-	const ids =
-		id === "trial"
+	const catalog = yield* loadCatalog();
+	const all = id === "all" && split === "development";
+	const ids = all
+		? catalog.entries.map((entry) => entry.id)
+		: id === "trial"
 			? yield* readJson<string[]>(path.join("tools", "evaluation", "fixtures", "cohort.json"))
 			: [id];
 
 	// Replace only the draft's entry so competing detectors and relationships
 	// are still checked against the rest of the catalogue.
-	const catalog = yield* loadCatalog();
 	if (draft) {
 		const entry = yield* loadEntry(path.resolve(draft));
 		if (entry.id !== id)
 			return yield* new EvaluationError({ message: "Draft ID must match " + id });
-		catalog.entries = catalog.entries.filter((x) => x.id !== id).concat(entry);
+		catalog.entries = yield* Effect.try({
+			try: () => assemble(catalog.entries.filter((x) => x.id !== id).concat(entry)).entries,
+			catch: failure("Replacing draft"),
+		});
 	}
 
 	const compiled = yield* Effect.try({
@@ -99,6 +133,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 
 	const keep = (r: { id: string }) => ids.includes(r.id);
 	const inputs: Input[] = [];
+	const extra = new Set<Input>();
+	const skippedBundles = new Set<string>();
+	const browserRecipes = new Set<string>();
 	const notes = new Map<string, import("./research.mts").Notes>();
 
 	if (split === "development") {
@@ -107,6 +144,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 				return yield* new EvaluationError({ message: "Unknown id " + key });
 			const dir = draft ?? entryDir(key);
 			const fixtures = path.join(dir, "fixtures.json");
+			if (yield* fs.exists(path.join(dir, "browser.json"))) browserRecipes.add(key);
 			const research = path.join(dir, "research.json");
 			if (yield* fs.exists(research))
 				notes.set(key, yield* readJson<import("./research.mts").Notes>(research));
@@ -132,9 +170,28 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		// Disclosed development observations keep their original labels and channels
 		// even when the detector deliberately abstains. They participate in snapshots.
 		const development = path.join("tools", "evaluation", "fixtures", "development");
-		for (const file of ["observations", "libraries", "services", "ui"]) {
+		for (const file of ["observations", "libraries", "services", "ui", "controls"]) {
 			const cases = yield* readJson<Input[]>(path.join(development, file + ".json"));
+			if (all && cases.some((row) => !keep(row)))
+				return yield* new EvaluationError({ message: "Unknown development target in " + file });
 			inputs.push(...cases.filter(keep));
+		}
+		// Keep the ordinary page-only CLI usable without the optional package installs.
+		// A focused JS-only target still gets its cases by default.
+		const existing = new Set(inputs.map((row) => row.id));
+		const recipes = yield* readJson<unknown>(path.join(development, "javascript.json"));
+		const cases = yield* Effect.try({
+			try: () => developmentBundles(recipes),
+			catch: failure("Reading development bundle recipes"),
+		});
+		if (all && cases.some((row) => !keep(row)))
+			return yield* new EvaluationError({ message: "Unknown development bundle target" });
+		for (const item of cases) {
+			if (!keep(item)) continue;
+			if (extraBundles || (!all && !existing.has(item.id))) {
+				extra.add(item);
+				inputs.push(item);
+			} else skippedBundles.add(item.id);
 		}
 	} else
 		inputs.push(
@@ -160,13 +217,19 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		yield* Effect.tryPromise({
 			try: async () => {
 				const { bundles, example } = await import("./bundles.mts");
+				const locations = {
+					inputs: path.resolve(current, "../inputs"),
+					development: path.resolve(current, "../development"),
+					rendered: path.resolve("tools/evaluation/rendered"),
+				};
 				if (split !== "development") inputs.push(...(await bundles(split, current)).filter(keep));
 				for (const input of inputs)
 					if (input.bundle)
 						input.js = await example(
 							input,
 							catalog.entries.find((d) => d.id === input.id)?.package,
-							current,
+							extra.has(input) && input.bundle.install ? locations[input.bundle.install] : current,
+							extra.has(input),
 						);
 			},
 			catch: failure("Bundling"),
@@ -177,8 +240,8 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 
 	// Development examples can overlap. Frozen trials require unique inputs
 	// so a repeated example cannot change the reported recall.
-	const staticRows = yield* Effect.try({
-		try: () => {
+	const staticRows = yield* Effect.tryPromise({
+		try: async () => {
 			const seen = new Map(),
 				staticRows: Row[] = [];
 			for (const input of inputs) {
@@ -191,6 +254,10 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 				}
 				seen.set(key, input.expected);
 				staticRows.push(score(input, compiled, scan));
+				// JSDOM retains documents until pending events run. Yield between
+				// groups so an all-catalog replay stays bounded on a normal Node heap.
+				if (staticRows.length % 20 === 0)
+					await new Promise<void>((resolve) => setImmediate(resolve));
 			}
 			return staticRows;
 		},
@@ -201,15 +268,20 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 
 	function finish(
 		rendered: Row[],
-		{ live, save, prior }: { live: boolean; save?: string; prior?: string },
+		{ live, save, prior, audit }: { live: boolean; save?: string; prior?: string; audit?: boolean },
 	) {
 		return Effect.gen(function* () {
 			const baseline = prior ? yield* readJson<ReturnType<typeof freeze>>(prior) : undefined;
+			const open = audit
+				? yield* readJson<unknown>(
+						path.join("tools", "evaluation", "fixtures", "development", "gaps.json"),
+					)
+				: undefined;
 			const report = yield* Effect.try({
 				try: () => {
 					const rows = [...staticRows, ...rendered];
 					for (const key of ids)
-						if (!rows.some((x) => x.id === key)) throw Error("No cases for " + key);
+						if (!all && !rows.some((x) => x.id === key)) throw Error("No cases for " + key);
 
 					const group = (field: "id" | "environment") =>
 						Object.fromEntries(
@@ -221,8 +293,11 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 
 					const report: Report = {
 						split,
+						draftDigest,
 						version: digest(compiled).slice(0, 16),
 						assets,
+						scannerSource:
+							assets && split === "development" ? checkScanner(assets, draft) : undefined,
 						corpus: digest(inputs),
 						summary: summary(rows),
 						byId: group("id"),
@@ -246,6 +321,14 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 							}),
 						);
 						report.corpus = digest(rows.map((r) => [r.signature, r.expected]));
+						report.coverage = coverageReport(
+							catalog.entries.filter(keep),
+							rows,
+							report.matrix,
+							skippedBundles,
+							browserRecipes,
+						);
+						if (audit) report.audit = checkCoverage(report.coverage, open);
 					}
 					if (live)
 						report.unrendered = ids.filter(
@@ -270,6 +353,17 @@ export const printSummary = Effect.fn("evaluate.summary")(function* (
 ) {
 	const { split, rows } = report;
 	yield* Console.log(split, report.version);
+	if (report.coverage) {
+		for (const [kind, ids] of Object.entries(report.coverage.gaps))
+			if (ids.length) yield* Console.log(kind, ids.length, ids.join(", "));
+	}
+	if (report.audit)
+		yield* Console.log(
+			"Open investigations",
+			report.audit.open.length,
+			"| audit errors",
+			report.audit.errors.length,
+		);
 	if (diff)
 		for (const row of rows) {
 			if (!row.runtimeDiff) continue;
@@ -311,8 +405,35 @@ export const printSummary = Effect.fn("evaluate.summary")(function* (
 				.join(" | "),
 		);
 	}
+	if (report.coverage?.groups.length === 1) {
+		const missing = report.coverage.groups[0].checks.flatMap(({ key, sources }) =>
+			sources.filter((s) => !s.positive).map((s) => key + " (" + s.channel + ")"),
+		);
+		if (missing.length) yield* Console.log("No positive activation for", missing.join(", "));
+	}
 	if (report.comparison) {
-		const { before, fixed, added, changes, newFailures } = report.comparison;
+		const {
+			before,
+			fixed,
+			added,
+			changes,
+			newFailures,
+			viewRegressions,
+			implementationRegressions,
+			initialChanges,
+			untestedViews,
+		} = report.comparison;
+		if (untestedViews.length)
+			yield* Console.log(
+				"Earlier snapshot lacks separate views for",
+				untestedViews.length,
+				"cases",
+			);
+		for (const c of initialChanges)
+			yield* Console.log("Initial markup changed", c.id, c.pattern, c.before, "→", c.after);
+		for (const c of viewRegressions) yield* Console.log("View regression", c.id, c.pattern, c.view);
+		for (const c of implementationRegressions)
+			yield* Console.log("Implementation regression", c.id, c.pattern);
 		yield* Console.log(
 			"Fixed positives",
 			before.hits,

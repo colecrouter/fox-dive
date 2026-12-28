@@ -23,3 +23,9 @@ Original rules and synthetic examples.
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/aurelia.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:37 UTC on `981d491`, the freeze matched 7/7 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The pinned aurelia 2.0.0-rc.2 app starts a custom element and interpolates its status. A browser-native element renders the same tag and output. Only the framework host acquired `$aurelia`, which gave a Probable finding without a package URL. The global diff was empty because this marker belongs to an element. The v1 framework writes `host.aurelia` instead, so this replay covers v2 startup only.

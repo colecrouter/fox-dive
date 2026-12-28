@@ -1,0 +1,19 @@
+[
+  {
+    "pattern": "Slick carousel advances to the second slide",
+    "package": "slick-carousel",
+    "entry": "import $ from 'jquery';window.jQuery=$;require('slick-carousel');$('.gallery').slick({speed:0,infinite:false})",
+    "html": "<div class=\"gallery\"><div>One</div><div>Two</div><div>Three</div></div>",
+    "click": ".slick-next",
+    "ready": ".slick-slide.slick-current[data-slick-index=\"1\"]",
+    "expected": true
+  },
+  {
+    "pattern": "jQuery gallery without the Slick plugin",
+    "package": "jquery",
+    "entry": "import $ from 'jquery';window.jQuery=$;$('.gallery').children().hide().eq(1).show().addClass('current')",
+    "html": "<div class=\"gallery\"><div>One</div><div>Two</div><div>Three</div></div>",
+    "ready": ".gallery .current:text-is(\"Two\")",
+    "expected": false
+  }
+]

@@ -115,7 +115,7 @@
 								"additionalProperties": false,
 								"properties": {
 									"inlineAll": {
-										"description": "Literal, case-sensitive fragments that must all occur in the same inline script. Separate scripts cannot satisfy the list together.",
+										"description": "Match all fragments in one eligible inline script. A code occurrence or exact quoted object key must anchor the match. The collector uses lexical heuristics.",
 										"type": "array",
 										"minItems": 1,
 										"uniqueItems": true,
@@ -149,7 +149,7 @@
 								"additionalProperties": false,
 								"properties": {
 									"inlineAny": {
-										"description": "Match if an inline script contains at least one of these literal, case-sensitive fragments.",
+										"description": "Look for a literal fragment in code in one eligible inline script. Lexical heuristics exclude comments, strings and common regular expressions.",
 										"type": "array",
 										"minItems": 1,
 										"uniqueItems": true,
@@ -186,6 +186,26 @@
 											"paired": {
 												"description": "Set true to require a later, separate comment whose entire text equals end.",
 												"type": "boolean"
+											},
+											"payload": {
+												"description": "An opening sibling marker has a nonempty name, nonnegative decimal index and optional key, separated by colons.",
+												"const": "name:index:key"
+											},
+											"nestedSiblings": {
+												"description": "Search bounded descendants for paired comments in the same parent. Requires text after start. Excludes code and fallback examples.",
+												"const": true
+											}
+										},
+										"dependencies": {
+											"payload": { "required": ["nestedSiblings"] },
+											"nestedSiblings": {
+												"required": ["paired", "end"],
+												"properties": {
+													"paired": {
+														"description": "Nested sibling searches require a matching closing marker.",
+														"const": true
+													}
+												}
 											}
 										}
 									}
@@ -200,9 +220,25 @@
 										"description": "Exact import specifier in an import map. Its target must resolve to a recognized HTTPS script for the same npm package.",
 										"type": "string",
 										"pattern": "^(@[a-z0-9_-]+/)?[a-z0-9_.-]+$"
+									},
+									"importScopes": {
+										"description": "Also check scoped mappings against the same exact runtime paths in importScripts. A declaration does not prove a request.",
+										"const": true
+									},
+									"importScripts": {
+										"description": "Require a versioned script path from these existing host check keys in this entry. Exact package specifier, unpkg or jsDelivr, no default package entry.",
+										"type": "array",
+										"minItems": 1,
+										"maxItems": 16,
+										"uniqueItems": true,
+										"items": {
+											"type": "string",
+											"pattern": "^[a-z][a-zA-Z0-9]*$"
+										}
 									}
 								},
-								"required": ["importMap"]
+								"required": ["importMap"],
+								"dependencies": { "importScopes": ["importScripts"] }
 							},
 							{
 								"type": "object",
@@ -233,6 +269,39 @@
 										}
 									}
 								}
+							},
+							{
+								"type": "object",
+								"additionalProperties": false,
+								"properties": {
+									"componentScript": {
+										"description": "An inert compiler declaration matching an HTML script type and HTTP(S) source file extension. Opt in to data-src fallback or inline component tags. Never schedules script acquisition.",
+										"type": "object",
+										"additionalProperties": false,
+										"required": ["type", "extension"],
+										"properties": {
+											"type": {
+												"description": "Non-executable component script type in lowercase. Matching ignores case.",
+												"type": "string",
+												"pattern": "^[a-z][a-z0-9-]{1,47}(/[a-z0-9-]{1,32})?$"
+											},
+											"dataSrc": {
+												"description": "Consult data-src when the declaration has no nonempty src.",
+												"type": "boolean"
+											},
+											"inlineTag": {
+												"description": "Also accept inline component markup when no source is declared.",
+												"type": "boolean"
+											},
+											"extension": {
+												"description": "Required suffix of the component source pathname, including the dot.",
+												"type": "string",
+												"pattern": "^\\.[a-z][a-z0-9-]{1,15}$"
+											}
+										}
+									}
+								},
+								"required": ["componentScript"]
 							}
 						]
 					}

@@ -14,7 +14,7 @@ Shared hashed application chunks are ambiguous. A simulated Vite request stayed 
 
 ## Development
 
-Started Mon Dec 28 00:23:57 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a5`. The new ID was unknown with zero existing cases. Empty sources fail compilation, so the seeded freeze used only the supporting `rendered` check. The 4 missing detections were missing rules or scoring combinations. One iteration recovered 4/4 fixed positives from 0/4. False positives stayed 0/6. Added 1 positives with 1 matches and zero added failures. No control activation for this target and no fixed regression. Focused inspection passed 4 positives and 4 negatives. Stop at development coverage. Proposed supported pending independent review.
+Started Mon Dec 28 00:23:57 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a5`. The new ID was unknown with zero existing cases. Empty sources fail compilation, so the seeded freeze used only the supporting `rendered` check. The 4 missing detections were missing rules or scoring combinations. One iteration recovered 4/4 fixed positives from 0/4. False positives stayed 0/6. Added 1 positives with 1 matches and zero added failures. No control activation for this target and no fixed regression. Focused inspection passed 4 positives and 4 negatives. Stop at development coverage.
 
 ## Sources
 
@@ -22,3 +22,7 @@ Started Mon Dec 28 00:23:57 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a
 - [vike-0.5.1.tgz](https://registry.npmjs.org/vike/-/vike-0.5.1.tgz)
 - [vite-plugin-ssr-0.4.142.tgz](https://registry.npmjs.org/vite-plugin-ssr/-/vite-plugin-ssr-0.4.142.tgz)
 - [Product site](https://vike.dev/)
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 1/2 positives and 0/1 control hits after 1 exclusion. The separate supplemental comparison recorded 1/2 positives and 0/2 control hits.

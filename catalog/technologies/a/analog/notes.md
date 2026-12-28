@@ -8,4 +8,8 @@ The 3.2.1 stream emitted div[data-analog-stream] before the root existed. In Chr
 
 [3.2.1 route code](https://unpkg.com/@analogjs/router@3.2.1/fesm2022/route-builder-x04m-sa5.mjs) also marks owned meta tags and indexed JSON-LD. Reduced declarations exercise these and deferred templates separately. A client-only route with no owned metadata can look like ordinary Angular. Static copies can retain context without a running server. No backend or active-use inference.
 
-Development started 2026-12-28 00:23:42 UTC at 3316a8d0fec99ea6aba97b0a06641df29c77e2a5. New entry, initially zero cases. Frozen with an inert selector because empty sources cannot compile. One iteration recovered all 7 missing-rule positives from 0/7. Four controls stayed clear. No added cases or regressions. Independent review pending.
+Development started 2026-12-28 00:23:42 UTC at 3316a8d0fec99ea6aba97b0a06641df29c77e2a5. New entry, initially zero cases. Frozen with an inert selector because empty sources cannot compile. One iteration recovered all 7 missing-rule positives from 0/7. Four controls stayed clear. No added cases or regressions.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 1/2 positives and 0/1 control hits. The separate supplemental comparison recorded 2/2 positives and 0/2 control hits.

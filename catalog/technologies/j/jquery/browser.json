@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Host-exposed jQuery updates text on click",
+    "package": "jquery",
+    "entry": "import $ from 'jquery';window.jQuery=$;$(root).on('click','button',function(){$(this).text('Ready')})",
+    "html": "<button>Start</button>",
+    "click": "button",
+    "ready": "button:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "Native selector helper also named $",
+    "html": "<button>Start</button><script>function $(selector){return document.querySelector(selector)}$('button').onclick=()=>$('button').textContent='Ready'</script>",
+    "click": "button",
+    "ready": "button:text-is(\"Ready\")",
+    "expected": false
+  }
+]

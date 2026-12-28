@@ -35,4 +35,8 @@ Plain Blade, including _token forms, and Inertia roots are ambiguous. Only the L
 
 Livewire on all four positives is supported by the same component attributes. These are correlated findings. The timing-only loader produced no target evidence. Retain the existing inference at Probable and add no new server rule.
 
-One development iteration retained 3/3 fixed positives with 0/3 fixed control activations. Added 1/1 positives and 0/4 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.
+One development iteration retained 3/3 fixed positives with 0/3 fixed control activations. Added 1/1 positives and 0/4 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/3 positives and no eligible controls after 2 exclusions. The separate supplemental comparison recorded 1/3 positives and 0/2 control hits.

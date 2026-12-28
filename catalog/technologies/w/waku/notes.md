@@ -10,4 +10,8 @@ The original fixtures and rules describe presence only. A typed global or an exe
 
 ## Development
 
-Started 2026-12-28 00:23 UTC at 3316a8d0fec99ea6aba97b0a06641df29c77e2a5. Initial evaluation returned unknown ID with no existing cases. Frozen host-only scaffold missed all 8 positives (missing rule) and cleared 6 controls. One revision recovered 8/8 with 5 document cases and 3 runtime cases. No added cases, regressions, control activations or remaining misses. Secondary control findings were React, React DOM. Independent evaluation is pending.
+Started 2026-12-28 00:23 UTC at 3316a8d0fec99ea6aba97b0a06641df29c77e2a5. Initial evaluation returned unknown ID with no existing cases. Frozen host-only scaffold missed all 8 positives (missing rule) and cleared 6 controls. One revision recovered 8/8 with 5 document cases and 3 runtime cases. No added cases, regressions, control activations or remaining misses. Secondary control findings were React, React DOM.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded no eligible positives and 0/1 control hits after 2 exclusions. The separate supplemental comparison recorded 1/1 positives and 0/2 control hits after 1 exclusion.

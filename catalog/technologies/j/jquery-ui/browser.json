@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Progress bar built by jQuery UI modules",
+    "package": "jquery-ui",
+    "entry": "import $ from 'jquery';window.jQuery=$;require('jquery-ui/ui/version');require('jquery-ui/ui/widget');require('jquery-ui/ui/widgets/progressbar');$(root).progressbar({value:40})",
+    "html": "",
+    "ready": "[role=progressbar][aria-valuenow=\"40\"]",
+    "expected": true
+  },
+  {
+    "pattern": "jQuery updates a native progress bar",
+    "package": "jquery",
+    "entry": "import $ from 'jquery';window.jQuery=$;$(root).find('progress').attr('value',40)",
+    "html": "<progress max=\"100\"></progress>",
+    "ready": "progress[value=\"40\"]",
+    "expected": false
+  }
+]

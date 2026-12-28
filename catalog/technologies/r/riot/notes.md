@@ -6,7 +6,7 @@ Modern browser compilation reads riot scripts with src or data-src. Legacy build
 
 ## Evidence and limits
 
-A riot data-src or inline riot/tag script declares a component. A custom element or data-is alone is ambiguous. External non-JavaScript script types with src are ineligible for selector acquisition. The src-only case remains a disclosed positive miss.
+The [dedicated declaration check](dom.json) recognizes external Riot component scripts and legacy inline tags. The original selector missed a component identified only by its type and `src`. The [acquisition follow-up](#acquisition-follow-up-on-28-december-2026) recovered that case. A custom element or `data-is` alone is ambiguous.
 
 9.4.11 exposed register, component and mount on riot for a registered component and one compiled from source. 3.13.2 exposed tag2, observable and mount for a legacy component. An unrelated game namespace exposed neither group. Rendered tags and legacy _tag metadata are too generic.
 
@@ -23,3 +23,19 @@ Original rules and synthetic examples.
 ## Popup icon
 
 [Publisher artwork](https://github.com/riot/riot.github.io/blob/7e5a4a61d4017d07da320c73aa73f125d1c26952/img/logo/square.svg). Unchanged publisher SVG. Copyright (c) 2020 Riot. [MIT license](https://github.com/riot/riot.github.io/blob/7e5a4a61d4017d07da320c73aa73f125d1c26952/LICENSE). The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the notice.
+
+## Acquisition follow-up on 28 December 2026
+
+Compare the compiler sources above. An external component with the reviewed type and file extension is a declaration even though it is inert as JavaScript. Retain data-src and inline legacy coverage separately. A custom element, filename or query string alone remains ambiguous. Other extensions, including rewritten URLs, are outside this rule.
+
+Started at 05:35 UTC on `981d491`. One declaration iteration recovered the missing src case at Probable. Fixed hits went from 6/7 to 7/7 with 0/3 control hits. Two added external declarations and the mounted application matched 3/3 with 0/1 new control hits. No compiler source entered the executable queue. The separate runtime experiment below predates the component check. No fixed regressions remained. Focused inspection passed. The jsDelivr findings on explicit asset URLs are expected.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:37 UTC on `981d491`, the freeze matched 6/7 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the unmodified Riot 9.4.6 CommonJS export, registers a component and mounts it without a compiler declaration. The three modern methods gave a Confirmed finding. A native custom element with the same tag and output produced no Riot evidence. The frozen external component declaration remained unmatched under the original selector. The runtime comparison predates the separate selector revision.
+
+## Declaration verification on 28 December 2026
+
+The [page comparison](../../../../docs/research/page-evidence-validation.md#what-the-pages-showed) found two more external component declarations. A `data-src` declaration now reports Probable, consistent with `src`. Empty `src` falls back to `data-src`. The type comparison ignores case. Both forms require the appropriate component extension. Legacy inline tags require nonempty markup. The evaluator could mount both modern external forms with 9.4.11, but the modern inline form did not mount. Its disputed label remains a miss. Neither a custom tag nor a component filename alone earns a finding.

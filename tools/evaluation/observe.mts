@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { snapshot, type State, type Changes } from "./runtime-diff.mts";
 import { discover } from "@fox-dive/browser/discover";
 import { runtime } from "@fox-dive/browser/runtime";
+import { channelEvidence } from "./research.mts";
 
 import { digest, finding, analyzeScript, omissions, outcome, replay, score } from "./score.mts";
 const origin = "https://fixture.invalid/";
@@ -122,13 +123,14 @@ export async function observe(
 		recipe.stylesheet?.remove,
 		...(recipe.serverTiming ? [recipe.serverTiming] : []),
 	]);
-	return finding(
+	const row = finding(
 		{
 			id,
 			pattern,
 			expected,
 			source,
 			environment: "chromium",
+			builtPackage: recipe.entry ? recipe.package : undefined,
 			views,
 			without,
 			...(script ? { qualifications: script.qualifications, targetName: name } : {}),
@@ -137,6 +139,8 @@ export async function observe(
 			markup: await page.locator("body").evaluate((el) => el.innerHTML.slice(0, 2048)),
 			signature,
 			timings: loaded,
+			requestCount: loaded.length,
+			serverTimingCount: recipe.serverTiming?.length ?? 0,
 			documentSignals: Object.keys(documentSignals),
 			timingSignals: Object.keys(timingSignals),
 			serverTimingSignals: Object.keys(serverTimingSignals),
@@ -148,6 +152,7 @@ export async function observe(
 		coverage,
 		null,
 	);
+	return { ...row, ...channelEvidence(row, technologies[name].observability.page) };
 }
 
 // Initial markup is a diagnostic baseline. Only final page signals and
@@ -159,12 +164,12 @@ export function renderedEvidence(
 	channels: Record<"document" | "timing" | "serverTiming" | "runtime", Record<string, unknown>>,
 	script: ReturnType<typeof analyzeScript> | null,
 ) {
-	const signals = {
+	const withoutRuntime = {
 		...channels.document,
 		...channels.timing,
 		...channels.serverTiming,
-		...channels.runtime,
 	};
+	const signals = { ...withoutRuntime, ...channels.runtime };
 	const { decision, matched, decisions, observations } = initial;
 	const page = (keys: Record<string, unknown>) => outcome(name, replay(keys, rules));
 	return {
@@ -177,6 +182,7 @@ export function renderedEvidence(
 			timing: page(channels.timing),
 			serverTiming: page(channels.serverTiming),
 			runtime: page(channels.runtime),
+			withoutRuntime: page(withoutRuntime),
 			page: page(signals),
 			javascript: script ? outcome(name, script.hits) : null,
 		},

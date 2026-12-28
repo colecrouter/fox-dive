@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Mounted Mithril counter with host-exposed browser build",
+    "package": "mithril",
+    "entry": "const m=window.m=require('mithril/mithril');let n=0;m.mount(root,{view:()=>m('button',{onclick:()=>n++},n)})",
+    "html": "",
+    "click": "button",
+    "ready": "button:text-is(\"1\")",
+    "expected": true
+  },
+  {
+    "pattern": "Native node factory also named m",
+    "html": "<script>function m(tag){return document.createElement(tag)}const button=m('button');button.textContent='0';button.onclick=()=>button.textContent='1';document.currentScript.after(button)</script>",
+    "click": "button",
+    "ready": "button:text-is(\"1\")",
+    "expected": false
+  }
+]

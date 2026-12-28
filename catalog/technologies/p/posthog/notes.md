@@ -35,3 +35,9 @@ At 03:25 UTC the `4990e1b` development freeze matched 13/13 positives and 0/23 c
 ## Popup icon
 
 The [publisher's four-color logomark](https://brand.posthog.com/logo/posthog-logomark-print.svg) is included unchanged. The [usage guidelines](https://brand.posthog.com/logo#using-the-logo) permit product references in icon sets. [Packaged credit](../../../../apps/extension/public/ICON-CREDITS.txt).
+
+## Chromium development comparison, 28 December 2026
+
+At 05:39 UTC on `981d491`, the freeze matched 13/13 positives and 0/6 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The installed posthog-js 1.467.13 `array.no-external` build creates the browser global. Its loaded callback verifies opt-out with page capture and remote flags disabled. All four runtime checks gave a Confirmed finding without service requests. An opted-out Mixpanel 2.88.0 client aliased as `posthog` activated only the shared loaded flag for this detector. It correctly identified Mixpanel alone. SDK initialization gives no evidence of collected events. Private or renamed exports can still escape this probe.

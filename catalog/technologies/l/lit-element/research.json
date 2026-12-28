@@ -1,6 +1,34 @@
 {
+  "javascript": {
+    "status": "investigated",
+    "reason": "LitElement 3.3.3 and 4.2.2 retain a marked rendering subclass passed as LitElement to a support call. Class lowering, separate scripts or removal of the calls can erase that relationship. Shared polyfill files cannot establish package ownership."
+  },
   "runtime": {
     "status": "investigated",
-    "reason": "The Lit 3.3.3 custom element supplied litElementVersions with a string first entry where one JavaScript group was insufficient. Template-only and native elements stayed clear. Do not promote the registry into a direct lit package hit."
+    "reason": "Loading the implementation adds litElementVersions even when the application only renders a template. ReactiveElement and lit-html together add their own registries without adding this one."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The price-card tag also occurs in the native markup control. Both template packages can render an output element."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "The tested applications require no dedicated stylesheet. ReactiveElement supplies shared styling support without LitElement."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "The browser recipes declare a neutral app.js URL. A CDN path for the main module remains untested and would miss bundled copies."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Positive and control pages both requested app.js as a script. Its timing entry cannot identify the bundled class."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "The browser class does not set document response headers."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Installing a browser class defines no server timing metric."
   }
 }

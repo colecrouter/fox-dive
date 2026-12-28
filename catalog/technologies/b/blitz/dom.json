@@ -1,0 +1,8 @@
+[
+  {
+    "key": "blitzData",
+    "selector": "script#__BLITZ_DATA__[type=\"application/json\" i]:not([src])",
+    "reason": "Legacy Blitz declares its page configuration in an inline JSON script.",
+    "specificity": "distinctive"
+  }
+]

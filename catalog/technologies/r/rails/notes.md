@@ -29,4 +29,8 @@ Tokenless remote forms, Turbo alone and custom submit buttons without the metada
 
 Hotwire Turbo is expected on the Turbo frame fixture and the Turbo-only control. Both browser recipes import Turbo 8.0.23 and call renderStreamMessage. Each runtime diff adds window.Turbo and shows 143 changes. The turboGlobal signal alone gave no secondary decision. Only the inserted Action View form activated railsSubmit. Stimulus markup is inert here. No UJS bundle was executed.
 
-One development iteration retained 3/3 fixed positives with 0/3 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.
+One development iteration retained 3/3 fixed positives with 0/3 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/2 positives and 0/1 control hits after 1 exclusion. The [follow-up public sample](../../../../docs/research/fullstack-validation.md#additional-public-application-audit) found two CSRF pairs in three pages with 0/4 control hits. The anonymous route without the pair missed.

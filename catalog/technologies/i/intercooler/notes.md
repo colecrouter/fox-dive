@@ -23,3 +23,9 @@ Original rules and synthetic examples.
 ## Popup icon
 
 [Publisher artwork](https://github.com/intercoolerjs/intercooler-js/blob/79579644892e4de70317c1b94ad9ed64d47c7620/www/images/Intercooler_CMYK_noType_square.png). Reduced the square publisher mark to 40 × 40 pixels in Chromium and re-encoded it as PNG. Copyright (c) 2010-2015 LeadDyno, Inc. http://intercoolerjs.org. [MIT license](https://github.com/intercoolerjs/intercooler-js/blob/79579644892e4de70317c1b94ad9ed64d47c7620/LICENSE). The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the notice.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:37 UTC on `981d491`, the freeze matched 9/9 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the Intercooler 1.2.4 package and jQuery 3.7.1. A click runs a local action after the library has expanded its trigger. Both Intercooler methods gave a Confirmed finding without a request macro, source URL or AJAX traffic. A jQuery-only handler applies the same class. Both pages independently identified jQuery. The action demonstrates local initialization only.

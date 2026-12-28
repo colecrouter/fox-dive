@@ -16,4 +16,8 @@ Four static positives exercise two non-Ajax forms, a PrimeFaces resource and a s
 
 In a separate Chromium check with outbound requests blocked, loading Mojarra 4.0.7 faces.js and MyFaces 2.3.10 jsf.js in fresh pages exposed the two expected functions on faces and jsf respectively. No postback was required. The catalog replays are original synthetic inputs. No Java container was available to generate forms or exercise a live PrimeFaces view. Exact names can miss portlet prefixes. A removed custom asset or an application without state, recognizable URLs or the standard Ajax API can escape detection.
 
-The development comparison includes rendered cases and simulated timing. Runtime differences compare click-driven initialization with controls. No live server traffic was captured. Further validation needs independent inputs. Proposed supported pending review. Artwork omitted.
+The development comparison includes rendered cases and simulated timing. Runtime differences compare click-driven initialization with controls. No live server traffic was captured. The original development recipes simulated initialization. Artwork omitted.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/1 positives and no eligible controls after 2 exclusions. The separate supplemental comparison recorded 3/3 positives and 0/3 control hits.

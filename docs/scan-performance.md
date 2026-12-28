@@ -91,3 +91,21 @@ Three fresh runs on December 26, 2026 used Chromium 161.0.8219.4, 214 DOM select
 The assets case adds 200 script declarations at distinct URLs. Discovery caps acquisition at 300 candidates and reports 400 more. The styled case adds 3,000 CSS rules, 40 comments and 40 inline scripts. All script tags are inert. The benchmark checks element counts, stylesheet coverage and candidate reconciliation. These documents produced no unrelated signals.
 
 Repeat a suspected overrun on an idle machine, comparing the same browser and hardware. Check the slower workload, its signals and the change in plan size before considering a new budget. Timing varies with hardware and background load, so ordinary CI tests the accounting only. These limits exclude browser startup, extension injection, script fetching, parsing, painting and navigation. Use the packaged replay above for end-to-end timing.
+
+### December 28 detector audit
+
+We compared production plan `fb933f457193507a` from `981d491` with `d9152efcf3889b96` in the [detector audit](research/detector-audit-resolution.md#collector-decisions). The runner was identical. Three pairs alternated the starting and integrated builds in fresh Chromium 161.0.8219.4 processes on the same machine. Both plans used 274 selectors.
+
+The serialized plan fell from **139,110 to 110,297 bytes**. The starting plan exceeded the 122,880-byte limit by 16,230 bytes. The integrated plan has 12,583 bytes left. All three integrated runs passed every existing limit. The main improvement was size. The styled workload took longer and stayed within budget.
+
+| Workload | Starting median (ms) | Integrated median (ms) | Starting p95 (ms) | Integrated p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Small | 1.7–2.2 | 1.9 | 2.9–3.5 | 2.4–3.2 |
+| Medium | 7.0–7.5 | 7.2–7.6 | 10.2–13.2 | 8.8–10.4 |
+| Large | 30.1–30.5 | 30.0–33.6 | 34.1–49.6 | 35.4–39.7 |
+| Assets | 13.1–14.1 | 13.4–15.3 | 16.0–22.8 | 16.8–19.9 |
+| Styled | 12.9–13.8 | 14.8–15.7 | 16.4–19.3 | 17.7–20.0 |
+
+An earlier starting-build run recorded a 59.6 ms large median. The three paired runs did not reproduce that overrun. The [compiler](../tools/catalog/plan.mts) shares CDN rules and stores the initiator for combined declaration and request checks on each registered host. The [collector](../packages/browser/discover.mts) also accepts the earlier standalone request records. Ship the compact plan with the corresponding collector. An older collector ignores initiators stored on host records.
+
+An isolated comparison on an intermediate plan measured 12,221 bytes saved from the host representation alone. It covered 119 combined checks expanded over 149 host registrations and 50 request-only records. All collected values agreed across 320 timing recipes, 87 HTML controls and 6,912 generated comparisons. One hypothetical combination of a script check and an unrestricted request changed key insertion order. Its score stayed the same. The production recipes retained key order.

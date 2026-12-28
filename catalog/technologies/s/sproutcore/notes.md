@@ -23,3 +23,9 @@ The first page sample missed both examples. After inspecting the rules, a separa
 ## Popup icon
 
 [Publisher artwork](https://github.com/sproutcore/sproutcore/blob/39709de8bf155ec4edf8e5a47746de82b3617636/frameworks/foundation/resources/images/favicon.ico). Original 16 px favicon converted to PNG without metadata. MIT, © 2008–2011 Apple Inc. and 2006–2011 Strobe Inc. and contributors. See the [packaged credit and license](../../../../apps/extension/public/ICON-CREDITS.txt).
+
+## Isolated browser comparison, 28 December 2026
+
+At 05:40 UTC on `981d491`, the freeze matched 1/1 positive and 0/2 controls. All fixed outcomes held. An isolated Chromium replay added 1/1 matches and 0/1 control matches. The [1.11.0 framework source](https://github.com/sproutcore/sproutcore/tree/416cf98c0ba9d6beca0e6b43f1dbdaf72380269c) supplied its own jQuery 1.11.1, bootstrap, runtime and core foundation. A local development build ordered the source by `sc_require` dependencies, expanded `sc_super()` calls and mounted an SC.MainPane on readiness. The pane rendered without the themed body selector. RootResponder and Pane together gave a Probable runtime finding. The global diff truncated, but both exact probes succeeded. The same jQuery alone identified only jQuery.
+
+This was a separate source assembly. The published sproutcore npm package contains build tools and the framework archive has no ready browser entry for the renderer. No generated framework code is retained in the catalog.

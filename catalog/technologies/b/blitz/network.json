@@ -1,0 +1,10 @@
+[
+  {
+    "key": "blitzPowered",
+    "reason": "Document response declares Blitz.js.",
+    "responseHeader": {
+      "name": "x-powered-by",
+      "equals": "blitz.js"
+    }
+  }
+]

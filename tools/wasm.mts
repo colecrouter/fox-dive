@@ -3,7 +3,23 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 // The production catalogue determines which structural detectors can ship.
 export const target = "wasm32-unknown-unknown";
-const args = ["build", "--locked", "--release", "--features", "native", "--target", target];
+// The generated registry imports structural detectors by absolute path. Rust
+// retains some source locations even in stripped builds. Remap the checkout
+// for this crate so an evaluator in another worktree can reproduce the bytes.
+const args = [
+	"rustc",
+	"--locked",
+	"--release",
+	"--features",
+	"native",
+	"--target",
+	target,
+	"--package",
+	"fingerprint",
+	"--lib",
+	"--",
+	"--remap-path-prefix=" + process.cwd() + "=fox-dive",
+];
 export const development = "dist/development";
 const { technologies } = await import("../packages/technologies/dist/production.mjs");
 

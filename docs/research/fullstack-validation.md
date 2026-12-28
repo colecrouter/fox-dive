@@ -143,3 +143,67 @@ Three separate bundles in the Meteor, Blitz and Expo Router samples triggered Fo
 ## Cross-product replay
 
 A separate replay of static HTML fixtures and entry evaluation examples covered 1,440 rows at baseline and 1,688 after integration. All 17 additional secondary findings among the reviewed products were the competing technologies represented by negative examples. For example, the Wicket control declared Jakarta Faces state, and the Mochi control referenced SvelteKit assets. Two Livewire examples repeat the same LiveView markup. These rows are development checks and are excluded from the independent counts.
+
+## Follow-up on the missing channels
+
+**All five products missed in both rounds matched at least one trusted local application.** The merged rules at `981d491` detected 1/11 local positives in HTML and 7/11 after initialization. An Expo single-page export and three Hydrogen configurations still missed. These 28 December 2026 observations are now disclosed.
+
+### Additional public application audit
+
+Before inspecting the rules, the evaluator froze 34 public documents from 30 deployments and their labels. Each row counts target–document pairs scored on inert HTML and selected response fields. No captured script ran in a browser.
+
+| Target | Page hits | Controls hit | Evidence or limit |
+|---|---|---|---|
+| TanStack Start | 0/3 | 0/2 | Shared Router bootstrap. No deployed Router-only SSR control. |
+| RedwoodJS Classic | 0/2 | 0/2 | Neither shell declared the prerender cache. |
+| Blitz | 0/4 | 0/2 | Legacy data and response declarations. Live hooks unavailable. |
+| Expo Router | 0/2 | 0/2 | Metro reached ExpoRoot. Expo core also read the hydration flag. |
+| Shopify Hydrogen | 0/4 | 0/4 | Both product pages had cart forms. No initial Perf Kit match. |
+| Rails | 2/3 | 0/4 | Two CSRF pairs. The anonymous RubyGems route omitted the pair. |
+| ASP.NET | 2/3 | 0/6 | Two Web Forms state pairs, one also with a version field. MVC and Kestrel remain unverified. |
+| React Router framework mode | 4/4 | 0/6 | Context and route modules on all four. Library and data-router controls stayed clear. |
+
+HTML accounted for **8/25** hits. No control fired a target key (**0/28**). Grouping repeated store and Blitz routes by deployment, accepting any hit per target, gives **7/21** and **0/25**. Overlap with earlier samples is unknown. Inactive rules provide little precision evidence.
+
+External scripts matched 4/22 positives and 3/28 controls, all through React Router package recognition. Only 38/171 queued references were sampled. All four hits depended on including module preloads. A separate inline replay rejected 46 classic scripts beginning with HTML comments. Of 212 secondary findings, review supported 180, left 28 unresolved and reproduced four development-only collisions involving Formik and DOMPurify.
+
+### Trusted Chromium comparisons
+
+The public misses were known. New applications used published packages and original code, independently of author fixtures. Each group’s labels, sources, locks, assets and interactions were hashed before scoring. Fresh Chromium pages loaded only local responses. The live score combined the [page collector](../../packages/browser/discover.mts) and [runtime checks](../../packages/browser/runtime.mts), excluding bundle fingerprints. Each original decision held after a quantity change or checkout navigation.
+
+| Original local applications | Initial → live | Control hits | Decisive comparison |
+|---|---|---|---|
+| TanStack Start 1.170.3 | 0 → 1/1 | 0/1 | Only Start exposed `__TSS_START_OPTIONS__.serializationAdapters` after hydration. Both the Vite build and standalone Router 1.172.1 SSR exposed `__TSR_ROUTER__` and inline `$_TSR`. |
+| RedwoodJS Classic 8.9.0 | 0 → 2/2 | 0/1 | The published web entry with a GraphQL Cell and a custom provider mount both exposed `__REDWOOD__APP_TITLE`. Apollo 3.13.9 alone used the same response and `#redwood-app` without it. |
+| Blitz 3.0.2 | 0 → 2/2 | 0/1 | Next.js 15.5.19 Pages exports using `setupBlitzClient` and `withBlitz` registered request and cleanup hooks with RPC alone and with Auth. Next plus React Query 5.51.1 exposed neither. No RPC ran. |
+| Expo Router 58.1.2 | 1 → 1/2 | 0/1 | Expo SDK 58.1.5 Metro static output declared hydration. Single-page output navigated successfully without a match. Expo core using `registerRootComponent` stayed clear. |
+| Shopify Hydrogen 2025.1.1 and 2026.4.4 | 0 → 1/4 | 0/2 | The older analytics provider inserted Perf Kit despite blocked external requests. The newer provider waited for privacy readiness. Both analytics-free `CartForm` builds missed. The corresponding Hydrogen React providers with ordinary cart forms stayed clear. |
+
+No control fired a target key. Secondary findings reflected React mounts, Next.js bootstraps, Shopify integrations and priority hints on module preloads. Generic app roots and cart forms activated supporting keys only. The [runtime walk](../evaluation.md#investigating-runtime-evidence) truncated on the Apollo 3.13.9 query apps. The direct title check still ran.
+
+### Separate diagnostics and next checks
+
+The historical rules detected 2/5 additional variants in HTML and 5/5 after interaction. All seven extra controls stayed clear. These targeted comparisons reuse earlier applications and remain outside the original counts.
+
+- A Start boundary matched in HTML. Hovering hydrated it, removing the strategy attribute and leaving the options check. Two excluded attempts had an unbound route variable in a split chunk, then a click that hydrated without incrementing. Passing a prop and waiting after hover resolved both.
+- Classic matched with the 8.9.0 Vite helper’s default title and on the 6.3.1 entry. Apollo 3.8.4 alone stayed clear. These esbuild tests used published entries and application aliases. A full Redwood CLI build remains untested.
+- An Expo static route consuming loader data activated both loader and hydration checks. An Expo app using React Navigation 7.5.5, native stack and a pressable reproduced `REACT_NAVIGATION_DEVTOOLS`, `__react_navigation__elements_contexts` and `__reactResponderSystemActive`. These shared globals cannot identify Expo Router.
+- A simulated `visitorConsentCollected` event let the 2026 provider insert the SPA Perf Kit script. No external privacy or analytics code ran.
+- Both Hydrogen versions emitted a hidden `cartFormInput` with `LinesAdd` and a Shopify product variant ID. Three other POST `/cart` forms using Theme Cart 4.1.1, Hydrogen React 2026.4.6 and Storefront API Client 2.0.1 lacked that field. A deliberately same-named field encoding Storefront cart input lacked the action. A deliberately compatible React Router action reproduced the identical hidden input without Hydrogen installed. All five completed against local API responses. The full shape establishes protocol compatibility only.
+- Hydrogen 2026.4.4 and standalone `@shopify/remix-oxygen` 3.0.0 both returned `powered-by: Shopify, Hydrogen`. Only Hydrogen emitted `_sfapi_proxy`. Bare React Router emitted neither. The field lies outside the [response allowlist](../network-evidence.md) and the metric alone lacks corroboration.
+
+Production `fb933f457193507a` and development `d5350ee552b99cd6` agreed on the assigned decisions. Replaying all 29 completed cases on Node 26.15.0 and Chromium 161.0.8219.4 reproduced the page signals and decisions. An earlier replay repeated one identical navigation icon request. The digests cover the public audit manifest and sorted lists of local manifest checksums. Correlated builds cannot estimate field accuracy.
+
+| Record | SHA-256 |
+|---|---|
+| Public audit | `5da6dfe0dce42fd6d97999bf6e8f30bdd14e5e35b0b7f5bc0602a3ddafe0412f` |
+| Original local groups | `feed2a0ab1a1fb6f7bb17db2a2b881a1e447afaa3d4b345ba5b37ab5358a47b9` |
+| Additional controls, variants, setup failures and handler diagnostics | `4b01084702ac824463c97d2acfebdbf6b757d84e450dc645e1e97b18c581b2f9` |
+
+### Integrated replay
+
+The public application audit was replayed after the results informed the Blitz investigation. The full catalog `770f75fcf7307e8b` and production `d9152efcf3889b96` both reproduced the same two page recoveries. BZ1 sent the Blitz response header and BZ3 contained the dedicated JSON declaration. BZ2 and BZ4 still missed. The [separate application trial](blitz-declaration-validation.md) tested those two signals with newly frozen releases.
+
+On these **disclosed** inputs the page result changed from 8/25 to 10/25 with 0/28 control hits. The same 34 documents were scored using the original sources, labels and selected fields. Their sampled external code still gave three React Router hits on controls for framework mode. With that code included, combined findings changed from 8/25 to 10/25 and retained 3/28 control hits. The package was present on those controls. These results cannot establish framework mode from the package alone. Across all 44 public and local cases neither catalog changed any other target decision, secondary decision or script rejection.
+
+The integrated collector also revisited the eleven original local applications and six controls using the sealed files. Both plans retained 1/11 initial hits, 7/11 after mounting and 7/11 after interaction, with 0/6 control hits. All 17 loads completed. Both Blitz apps and their stock Next.js control now also exposed `nextAssets` through timing. Their documents already identified Next.js. This supplied a second acquisition route without changing any combined decision or secondary finding. The output manifest starts with SHA-256 `7ec6f64ead6826c3`.

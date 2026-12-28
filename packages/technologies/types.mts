@@ -16,6 +16,7 @@ export type Check = {
 	serverTiming?: string[];
 	sameOriginImages?: boolean;
 	contains?: string;
+	timingSuffixes?: string[];
 	scriptSuffixes?: string[];
 	scriptQuery?: Record<string, string>;
 	tag?: string;
@@ -59,8 +60,17 @@ export type Entry = {
 };
 
 export type Probe = {
-	comment?: { start: string; end?: string; paired?: boolean };
+	comment?: {
+		start: string;
+		end?: string;
+		paired?: boolean;
+		nestedSiblings?: boolean;
+		payload?: "name:index:key";
+	};
+	componentScript?: { type: string; extension: string; dataSrc?: boolean; inlineTag?: boolean };
 	importMap?: string;
+	importScripts?: string[];
+	importScopes?: true;
 	attributePrefixes?: string[];
 	inlineAll?: string[];
 	noscriptAll?: string[];
@@ -82,25 +92,30 @@ export type Runtime = {
 	element?: string[];
 	elementPrefixes?: string[];
 };
-type Host = { key: string; tag?: string; path?: string; prefix?: string };
+type Host = { key: string; tag?: string; path?: string; prefix?: string; initiator?: string };
+type Packages = Record<string, Record<string, { key: string; files?: string[] }>>;
 export type Plan = {
 	selectors: Record<string, string>;
 	hosts: Record<string, Host[]>;
 	documentSubdomains?: Record<string, string>;
 	paths: { key: string; contains: string }[];
+	timingSuffixes?: {
+		key: string;
+		prefix: string;
+		format: "hex16" | "hash13" | "hash8" | "component";
+	}[];
 	scriptSuffixes?: Record<string, { key: string; suffix: string; query?: [string, string][] }[]>;
 	probes?: { key: string; probe: Probe }[];
 	runtime?: { key: string; runtime: Runtime }[];
 	responseHeaders?: ({ key: string } & NonNullable<Check["responseHeader"]>)[];
 	serverTiming?: { key: string; names: string[] }[];
 	css?: { key: string; customPropertyPrefix: string; minimum: number }[];
+	shadowCSS?: string[];
 	imagePaths?: { key: string; prefix: string }[];
-	requests?: (Host & { hosts: string[]; initiator?: string })[];
+	requests?: (Host & { hosts: string[] })[];
 	cssPatterns?: Record<string, { key: string; property: string; value: string; minimum: number }[]>;
-	cdns?: Record<
-		string,
-		{ root: string; packages: Record<string, Record<string, { key: string; files?: string[] }>> }
-	>;
+	cdns?: Record<string, { root: string; packages: Packages }>;
+	sharedPackages?: Packages;
 };
 export type Rule = Pick<
 	Entry,

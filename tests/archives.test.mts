@@ -11,6 +11,14 @@ import { technologies } from "../packages/technologies/dist/production.mjs";
 import { ZipEntry } from "node:zlib";
 
 const version = productVersion(".");
+test("scanner assets omit the checkout path from structural detector locations", () => {
+	for (const dir of ["assets", "development"]) {
+		const wasm = readFileSync(join("dist", dir, "engine.wasm"));
+		for (const local of ["crates/fingerprint", "catalog/technologies"])
+			assert.equal(wasm.includes(join(process.cwd(), local)), false, dir + " includes " + local);
+	}
+});
+
 test("release provenance identifies this product, parser, indexes and locks", () => {
 	const record = JSON.parse(readFileSync("dist/provenance.json", "utf8"));
 	assert.equal(record.product, version);

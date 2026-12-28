@@ -6,5 +6,21 @@
     "ready": "output[data-ready]",
     "html": "<article v-scope=\"{ready:true}\" @vue:mounted=\"ready=true\"><output :data-ready=\"ready\"></output></article>",
     "expected": true
+  },
+  {
+    "pattern": "Host-exposed petite-vue UMD build",
+    "package": "petite-vue",
+    "entry": "const PetiteVue=window.PetiteVue=require('petite-vue');PetiteVue.createApp({ready:true}).mount(root)",
+    "html": "<output :data-ready=\"ready\"></output>",
+    "ready": "output[data-ready=\"true\"]",
+    "expected": true
+  },
+  {
+    "pattern": "Vue binds the same output attribute",
+    "package": "vue",
+    "entry": "import {createApp} from 'vue/dist/vue.esm-browser.prod.js';createApp({data:()=>({ready:true})}).mount(root)",
+    "html": "<output :data-ready=\"ready\"></output>",
+    "ready": "output[data-ready=\"true\"]",
+    "expected": false
   }
 ]

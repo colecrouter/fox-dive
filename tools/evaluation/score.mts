@@ -1,15 +1,16 @@
 import { strong } from "@fox-dive/engine/decision";
-import type { Input, Row } from "./report.mts";
+import type { Input } from "./report.mts";
 export type Hit = import("../../packages/engine/types.mts").Evidence;
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
 import { mergePage } from "@fox-dive/engine/rules";
 import { inspect, type Qualification } from "@fox-dive/engine";
 
-export const digest = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex");
+import { digest } from "./summary.mts";
+import { channelEvidence } from "./research.mts";
+export { digest, summary } from "./summary.mts";
 
 /** Identify the observed input independently of its label. Changing a label must not silently create a fresh case. */
 export function signature({
@@ -152,13 +153,15 @@ export function score(
 
 	// Environment names one primary input. Keep separate signal lists because
 	// the same HTML case can also supply requests, headers and server timings.
-	return finding(
+	const row = finding(
 		{
 			id,
 			pattern,
 			expected,
 			source,
 			signature: signature(input),
+			requestCount: requests.length,
+			serverTimingCount: serverTiming?.length ?? 0,
 			qualifications,
 			targetName: js !== undefined ? name : undefined,
 			without: js === undefined ? omissions(name, signals, rules) : undefined,
@@ -187,6 +190,7 @@ export function score(
 		coverage,
 		ms,
 	);
+	return { ...row, ...channelEvidence(row, technologies[name].observability.page) };
 }
 
 export function outcome(name: string, hits: Hit[]) {
@@ -209,7 +213,7 @@ export function finding<T extends { expected: boolean }>(
 	name: string,
 	hits: Hit[],
 	signals: Record<string, unknown>,
-	coverage: { css?: { unreadable?: number; truncated?: boolean } },
+	coverage: ReturnType<typeof discover>["coverage"],
 	ms: number | null,
 ) {
 	const { expected } = input;
@@ -222,7 +226,7 @@ export function finding<T extends { expected: boolean }>(
 				? "collision"
 				: decision
 					? "weak evidence"
-					: coverage.css?.unreadable || coverage.css?.truncated
+					: coverage.css?.unreadable || coverage.css?.truncated || coverage.css?.skippedImports
 						? "partial collection"
 						: "unmatched";
 	return {
@@ -233,36 +237,5 @@ export function finding<T extends { expected: boolean }>(
 		signals: Object.keys(signals).filter((k) => signals[k]),
 		other: hits.filter((h) => h.name !== name).map((h) => h.name),
 		ms,
-	};
-}
-
-/**
- * Recall and false positives include Probable and Confirmed matches.
- * lower95 is the Wilson lower bound for precision among Confirmed matches
- * alone. With no confirmed cases there is no estimate.
- */
-export function summary(rows: Pick<Row, "matched" | "expected" | "decision">[]) {
-	const positives = rows.filter((x) => x.expected);
-	const hits = positives.filter((x) => x.matched).length;
-	const confirmed = rows.filter((row) => {
-		const d = row.decision;
-		return d?.scope === "technology" && d.confidence === "confirmed";
-	});
-	const n = confirmed.length;
-	const wrong = confirmed.filter((x) => !x.expected).length;
-	const p = n ? 1 - wrong / n : 0,
-		z = 1.96;
-	return {
-		hits,
-		positives: positives.length,
-		recall: positives.length ? hits / positives.length : null,
-		negatives: rows.length - positives.length,
-		falsePositives: rows.filter((x) => !x.expected && x.matched).length,
-		confirmed: n,
-		wrongConfirmed: wrong,
-		lower95: n
-			? (p + (z * z) / (2 * n) - z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) /
-				(1 + (z * z) / n)
-			: null,
 	};
 }

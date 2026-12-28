@@ -9,6 +9,7 @@
   ],
   "package": "lit-element",
   "componentOf": "lit",
+  "structuralReason": "A rendering subclass has the _$litElement$ marker and appears as LitElement in a call argument.",
   "status": "supported",
   "library": true,
   "website": "https://lit.dev/",

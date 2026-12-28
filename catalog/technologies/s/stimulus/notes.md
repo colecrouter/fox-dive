@@ -23,3 +23,9 @@ Original rules and synthetic examples.
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/stimulus.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:36 UTC on `981d491`, the freeze matched 7/7 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the Stimulus 3.2.2 UMD export and starts an application. A registered controller writes status text from its connect callback without an action declaration. The Application.start and Controller methods gave a Confirmed finding. A jQuery 3.7.1 control uses the same controller attribute and writes identical text. It identified jQuery alone. A generic controller attribute cannot establish Stimulus presence.

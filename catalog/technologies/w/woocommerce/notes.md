@@ -38,3 +38,9 @@ The remaining frozen miss is WooCommerce Store API cart traffic on an arbitrary 
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 9/10 positives and 0/18 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `wooFrontendAjax`. The two local storefront releases above exposed the plugin-specific AJAX configuration. Keep generic cart behavior separate.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:32 UTC on `981d491`, the freeze matched 9/10 positives and 0/6 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+An original inline fixture reproduces the localized frontend AJAX settings observed in WooCommerce 9.9.5 and 11.4.1 above. Chromium evaluates that declaration before the first global snapshot, so the diff is empty. The runtime collector identifies the configured endpoint as Confirmed. A generic WordPress AJAX URL alone stays clear. This checks a declaration only. No PHP plugin, checkout or transaction runs. WordPress secondary findings came from existing cases. The frozen custom-host Store API request remains ambiguous.

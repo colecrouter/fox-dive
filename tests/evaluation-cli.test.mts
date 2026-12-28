@@ -120,6 +120,8 @@ function cli(root: string, ...flags: string[]) {
 test("invalid options stay on stderr and cannot start a holdout render", () => {
 	for (const flags of [
 		["--split", "holdout", "--render"],
+		["--split", "holdout", "--bundles"],
+		["--check-coverage"],
 		["--render", "--jobs", "5"],
 		["--draft"],
 		["--typo"],
@@ -127,7 +129,7 @@ test("invalid options stay on stderr and cannot start a holdout render", () => {
 		const result = cli("missing-catalog", ...flags);
 		assert.equal(result.status, 1);
 		assert.equal(result.stdout, "");
-		assert.match(result.stderr, /Research flags|--jobs|--draft|--typo/);
+		assert.match(result.stderr, /Research flags|--jobs|--draft|--typo|--check-coverage/);
 		assert.doesNotMatch(result.stderr, /ENOENT/);
 	}
 });

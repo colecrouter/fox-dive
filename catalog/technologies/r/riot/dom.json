@@ -1,8 +1,26 @@
 [
   {
+    "key": "riotComponentSource",
+    "specificity": "distinctive",
+    "reason": "A riot component declaration names an external .riot source.",
+    "probe": {
+      "componentScript": {
+        "type": "riot",
+        "extension": ".riot",
+        "dataSrc": true
+      }
+    }
+  },
+  {
     "key": "riotTags",
     "specificity": "identifying",
-    "reason": "Riot component script declaration for the browser compiler.",
-    "selector": "script[type=\"riot\"][data-src],script[type=\"riot/tag\"]"
+    "reason": "A legacy Riot component script declares a tag or names a .tag source.",
+    "probe": {
+      "componentScript": {
+        "type": "riot/tag",
+        "extension": ".tag",
+        "inlineTag": true
+      }
+    }
   }
 ]

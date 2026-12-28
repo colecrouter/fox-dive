@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Host-exposed Stimulus controller connects",
+    "package": "@hotwired/stimulus",
+    "entry": "const Stimulus=window.Stimulus=require('@hotwired/stimulus/dist/stimulus.umd.js');class Status extends Stimulus.Controller{connect(){this.element.textContent='Ready'}}Stimulus.Application.start().register('status',Status)",
+    "html": "<output data-controller=\"status\"></output>",
+    "ready": "output:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "jQuery uses a generic controller attribute",
+    "package": "jquery",
+    "entry": "import $ from 'jquery';$('[data-controller=status]').text('Ready')",
+    "html": "<output data-controller=\"status\"></output>",
+    "ready": "output:text-is(\"Ready\")",
+    "expected": false
+  }
+]

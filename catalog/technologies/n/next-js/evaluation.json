@@ -28,5 +28,69 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Pages runtime after script removal at the site root",
+    "source": "Next.js 15.5.19 local webpack export, reduced to one Chromium script timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/_next/static/chunks/webpack-b66ed8ba6f029a99.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "App Router entry after removal with a preloaded webpack runtime",
+    "source": "Next.js 16.5.3 local webpack export with an asset prefix, two observed Chromium requests",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.fixture.test/shop/_next/static/chunks/webpack-6eb9c7257a9f9693.js",
+        "initiatorType": "link"
+      },
+      {
+        "name": "https://assets.fixture.test/shop/_next/static/chunks/main-app-c518ff48d1e250a6.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Standalone React runtime outside the Next.js directory",
+    "source": "React 19.2.7 with webpack 5.105.4 and a named runtime chunk in local Chromium",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/shop/static/chunks/webpack-b8da77d6acf47f6c.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Custom asset under a copied Next.js directory after removal",
+    "source": "Plain webpack 5.105.4 runtime served locally as custom.js under a synthetic mirrored path",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/shop/_next/static/chunks/custom.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Turbopack bootstrap after script removal",
+    "source": "Next.js 16.5.3 default local export, standalone emitted bootstrap file served to Chromium",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/shop/_next/static/chunks/turbopack-2gptgisz0st6n.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

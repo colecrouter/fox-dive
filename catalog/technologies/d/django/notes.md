@@ -36,4 +36,8 @@ A custom theme can preserve the sidebar while renaming CSS. Replacing both loses
 
 No secondary findings. A separate static copy of the complete hidden field inside a POST form activated djangoForm at Probable. This is an attribution collision if server ownership is the label. A field copied into a search form stayed clear. Keep the existing field rule under review.
 
-One development iteration retained 6/6 fixed positives with 0/0 fixed control activations. Added 2/2 positives and 0/4 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.
+One development iteration retained 6/6 fixed positives with 0/0 fixed control activations. Added 2/2 positives and 0/4 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/1 positives and no eligible controls after 2 exclusions. The separate supplemental comparison recorded 2/3 positives and 0/2 control hits.

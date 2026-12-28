@@ -1,8 +1,8 @@
 [
   {
     "key": "judgeWidget",
-    "selector": ".jdgm-widget",
-    "reason": "Judge.me widget markup.",
-    "specificity": "supporting"
+    "selector": ".jdgm-widget:is(.jdgm-preview-badge,.jdgm-review-widget)[data-id]:not([data-id=\"\"],[data-id*=\" \"],[data-id*=\"{\"],[data-id*=\"\\9\"],[data-id*=\"\\a\"],[data-id*=\"\\d\"],[data-id*=\"\\c\"])",
+    "reason": "A Judge.me rating badge or review widget declares a product ID.",
+    "specificity": "distinctive"
   }
 ]

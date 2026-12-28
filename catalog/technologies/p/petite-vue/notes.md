@@ -19,3 +19,9 @@ Original rules and reduced cases. No vendor source retained.
 ## Popup icon
 
 The [Vue artwork](https://github.com/vuejs/art) represents the larger framework. The petite-vue repository supplies no distinct licensed mark. The PV badge uses original path lettering under the project MIT license. It is an internal identifier, with no official brand artwork.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:32 UTC on `981d491`, the freeze matched 4/5 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the unmodified UMD export of petite-vue 0.4.1 and binds an output attribute. Its two runtime functions gave a Probable finding. Vue 3.5.48 compiles the same template and identified Vue alone. The first Vue control imported a re-export whose package contributed no bytes, so the retained control uses the full browser build. The frozen private petite-vue case remains unmatched after mounting consumes the initial directive. No public binding or JavaScript match survives.

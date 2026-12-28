@@ -68,8 +68,12 @@ test("CSS signatures count distinct declarations across nested rules, not values
 test("Extension stylesheet lists can expose indexed entries without an iterator", () => {
 	const result = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
 		const sheet = doc.styleSheets[0];
-		Object.defineProperty(doc, "styleSheets", { value: { 0: sheet, length: 1 } });
-		Object.defineProperty(doc, "adoptedStyleSheets", { value: { length: 0 } });
+		Object.defineProperty(Object.getPrototypeOf(doc), "styleSheets", {
+			value: { 0: sheet, length: 1 },
+		});
+		Object.defineProperty(Object.getPrototypeOf(doc), "adoptedStyleSheets", {
+			value: { length: 0 },
+		});
 	});
 	assert.equal(result.page.theme, true);
 });
@@ -83,12 +87,14 @@ test("Unreadable sheets and truncated walks report incomplete coverage without s
 	const cyclic: { cssRules: unknown[] } = { cssRules: [] };
 	cyclic.cssRules = [cyclic];
 	const r = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
-		Object.defineProperty(doc, "adoptedStyleSheets", { value: [blocked, cyclic] });
+		Object.defineProperty(Object.getPrototypeOf(doc), "adoptedStyleSheets", {
+			value: [blocked, cyclic],
+		});
 	});
 	assert.equal(r.page.theme, true);
 	assert.deepEqual(r.coverage.css, { unreadable: 1, truncated: true });
 	collect({}, "", [], (doc) =>
-		Object.defineProperty(doc, "styleSheets", {
+		Object.defineProperty(Object.getPrototypeOf(doc), "styleSheets", {
 			get() {
 				throw new Error("not requested");
 			},
@@ -387,7 +393,9 @@ test("CSS fingerprints require distinct exact selector and declaration pairs", (
 		const sheet = {
 			cssRules: [{ selectorText: ".demo-c", style: { getPropertyValue: () => "var(--demo-c)" } }],
 		};
-		Object.defineProperty(doc, "adoptedStyleSheets", { value: [blocked, sheet] });
+		Object.defineProperty(Object.getPrototypeOf(doc), "adoptedStyleSheets", {
+			value: [blocked, sheet],
+		});
 	});
 	assert.equal(split.coverage.css?.unreadable, 1);
 	assert.deepEqual(split.page, { theme: true });
@@ -448,6 +456,37 @@ test("numbered request hosts and paths require exact label and segment boundarie
 		{ initiator: ["fetch", "fetch"] },
 	])
 		assert.throws(() => build({ ...rule, ...change }));
+});
+
+test("only opted-in hosts join timing and still reserve their request signatures", () => {
+	const build = (...checks: Check[]) =>
+		compile([{ id: "demo", name: "Demo", layers: ["client"], functions: ["ui"], checks }]).plan;
+	const hosts = ["a.example.org", "b.example.org"];
+	const asset = { key: "asset", hosts, path: "/asset.js" };
+	const script = { ...asset, reason: "Example", specificity: "distinctive", tag: "script" };
+	const timed = { ...script, initiator: "script" };
+	const plan = build(timed);
+	const declared = build(script);
+	const legacy = { ...declared, requests: [{ ...asset, initiator: "script" }] };
+	assert.equal(plan.requests, undefined);
+	for (const host of hosts) {
+		assert.equal(plan.hosts[host][0].initiator, "script");
+		const name = "https://" + host + asset.path;
+		const timing = [{ name, initiatorType: "script" }];
+		assert.deepEqual(collect(declared, "", timing).page, {});
+		assert.deepEqual(collect(plan, "", timing).page, { asset: true });
+		assert.deepEqual(collect(plan, "", timing), collect(legacy, "", timing));
+		assert.deepEqual(collect(plan, "", [{ name, initiatorType: "link" }]).page, {});
+		const port = [{ name: "https://" + host + ":8443/asset.js", initiatorType: "script" }];
+		assert.deepEqual(collect(plan, "", port).page, {});
+	}
+	const request = { ...timed, key: "other", tag: "request", hosts: [hosts[1]] };
+	assert.throws(() => build(timed, request), /duplicates/);
+	assert.throws(() => build(request, timed), /duplicates/);
+	const mixed = build(timed, { ...request, initiator: ["fetch", "beacon"] });
+	const name = "https://b.example.org/asset.js";
+	const entries = ["script", "beacon"].map((initiatorType) => ({ name, initiatorType }));
+	assert.deepEqual(collect(mixed, "", entries).page, { asset: true, other: true });
 });
 
 test("a versioned or keyed script can be declared and observed under one signal", () => {

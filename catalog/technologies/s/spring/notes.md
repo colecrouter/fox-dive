@@ -35,4 +35,8 @@ Equivalent head tags can be hand-authored. JSP cookie defaults require all three
 
 No secondary findings. A separate unrelated static template with the complete default metadata pair activated springSecurityMeta at Probable. This is an attribution collision if server ownership is the label. The cookie variant requires a third parameter declaration.
 
-One development iteration retained 3/3 fixed positives with 0/4 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.
+One development iteration retained 3/3 fixed positives with 0/4 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded no eligible positives and no eligible controls after 3 exclusions. The separate supplemental comparison recorded 1/3 positives and 0/2 control hits.

@@ -9,7 +9,8 @@
     "<link rel=\"modulepreload\" href=\"/assets/fresh-island__Cart-B35.js\">",
     "<script type=\"application/json\" id=\"__FRSH_STATE_cart\">{\"islands\":[],\"props\":\"[]\"}</script>",
     "<link rel=\"modulepreload\" href=\"/_fresh/js/a2/fresh-runtime.js\">",
-    "<script id=\"__FRSH_PARTIAL_DATA_32aa\" type=\"application/json\">{}</script>"
+    "<script id=\"__FRSH_PARTIAL_DATA_32aa\" type=\"application/json\">{}</script>",
+    "<main><section><!--frsh:island:Store:2:--><div>Buy</div><!--/frsh:island--></section></main>"
   ],
   "negative": [
     "<astro-island component-url=\"/Cart.js\" renderer-url=\"/preact.js\"></astro-island>",

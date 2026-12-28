@@ -302,5 +302,33 @@
 				"initiatorType": "script"
 			}
 		]
+	},
+	{
+		"id": "react",
+		"pattern": "Legacy server render before any client assets",
+		"source": "Local React and React DOM 17.0.2 renderToString via pinned react17 and reactdom17 UMD builds",
+		"html": "<article data-reactroot=\"\">Ready</article>",
+		"expected": true
+	},
+	{
+		"id": "hydrogen",
+		"pattern": "Remix CartForm 2025.1.1 single merchandise addition without analytics",
+		"expected": true,
+		"html": "<form method=\"post\" action=\"/cart\"><input type=\"hidden\" name=\"cartFormInput\" value='{\"action\":\"LinesAdd\",\"inputs\":{\"lines\":[{\"merchandiseId\":\"gid://shopify/ProductVariant/12101\",\"quantity\":3}]}}'><button>Add</button></form>",
+		"source": "Disclosed reduction of a local @shopify/hydrogen CartForm render. See the application release in the case name."
+	},
+	{
+		"id": "hydrogen",
+		"pattern": "React Router CartForm 2026.4.4 two merchandise additions at a custom route",
+		"expected": true,
+		"html": "<form method=\"post\" action=\"/es/bag\" data-discover=\"true\"><input type=\"hidden\" name=\"cartFormInput\" value='{\"action\":\"LinesAdd\",\"inputs\":{\"lines\":[{\"quantity\":2,\"merchandiseId\":\"gid://shopify/ProductVariant/13246\"},{\"quantity\":1,\"merchandiseId\":\"gid://shopify/ProductVariant/13277\"}]}}'><button>Add</button></form>",
+		"source": "Disclosed reduction of a local @shopify/hydrogen CartForm render. See the application release in the case name."
+	},
+	{
+		"id": "blitz",
+		"pattern": "0.43.0 application state confined to Next data",
+		"expected": true,
+		"source": "Disclosed reduction of a locally rendered Blitz 0.43.0 calendar with SuperJSON data. Application values replaced.",
+		"html": "<script type=\"application/json\" id=\"__NEXT_DATA__\">{\"props\":{\"superjsonProps\":{\"json\":{\"days\":[{\"date\":\"2025-10-04T10:00:00.000Z\"}]},\"meta\":{\"values\":{\"days.0.date\":[\"Date\"]}}}},\"page\":\"/schedule\",\"query\":{},\"buildId\":\"replay\"}</script>"
 	}
 ]

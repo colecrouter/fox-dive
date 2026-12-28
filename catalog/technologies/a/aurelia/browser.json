@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "Aurelia 2 custom element application",
+    "package": "aurelia",
+    "entry": "import {Aurelia,CustomElement} from 'aurelia';const Status=CustomElement.define({name:'status-panel',template:'<output>${message}</output>'},class {message='Ready'});Aurelia.app({host:root.firstElementChild,component:Status}).start()",
+    "html": "<status-panel></status-panel>",
+    "ready": "status-panel output:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "Native custom element with the same host",
+    "html": "<status-panel></status-panel><script>customElements.define('status-panel',class extends HTMLElement{connectedCallback(){this.innerHTML='<output>Ready</output>'}})</script>",
+    "ready": "status-panel output:text-is(\"Ready\")",
+    "expected": false
+  }
+]

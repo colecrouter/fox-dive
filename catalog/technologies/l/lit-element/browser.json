@@ -20,5 +20,21 @@
     "html": "<price-card></price-card>",
     "ready": "price-card",
     "expected": false
+  },
+  {
+    "pattern": "Template via lit-element without registering a tag",
+    "package": "lit-element",
+    "entry": "import {html,render} from 'lit-element';render(html`<output>Ready</output>`,root)",
+    "ready": "output",
+    "html": "",
+    "expected": true
+  },
+  {
+    "pattern": "ReactiveElement and lit-html without LitElement",
+    "package": "@lit/reactive-element",
+    "entry": "import {ReactiveElement} from '@lit/reactive-element';import {html,render} from 'lit-html';class Status extends ReactiveElement{update(changed){super.update(changed);render(this.render(),this.renderRoot)}render(){return html`<output>Ready</output>`}}customElements.define('app-status',Status);root.append(new Status())",
+    "ready": "app-status output",
+    "html": "",
+    "expected": false
   }
 ]

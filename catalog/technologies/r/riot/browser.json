@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "Host-exposed Riot runtime registers and mounts a component",
+    "package": "riot",
+    "entry": "const riot=window.riot=require('riot');riot.register('status-panel',{template:t=>t('<output>Ready</output>',[])});riot.mount('status-panel')",
+    "html": "<status-panel></status-panel>",
+    "ready": "status-panel output:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "Native custom element with the same tag",
+    "html": "<status-panel></status-panel><script>customElements.define('status-panel',class extends HTMLElement{connectedCallback(){this.innerHTML='<output>Ready</output>'}})</script>",
+    "ready": "status-panel output:text-is(\"Ready\")",
+    "expected": false
+  }
+]

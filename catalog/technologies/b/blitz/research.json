@@ -1,15 +1,15 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Legacy BlitzScript inherits NextScript. The mount and page data remain shared."
+    "reason": "Blitz 0.34.1 and 0.35.2 declare a dedicated JSON script. The 0.43.0 calendar only supplied Next data with a SuperJSON wrapper of uncertain ownership. In 0.45.4 the empty subclass inherits Next data."
   },
   "resources": {
     "status": "investigated",
-    "reason": "Next assets can belong to a plain Next application."
+    "reason": "The later fork and regular Next.js both use /_next/ asset paths. A retained declaration cannot identify the fork."
   },
   "timing": {
     "status": "investigated",
-    "reason": "An API client can fetch /api/rpc without Blitz. Request body and custom hooks are absent from timing."
+    "reason": "A shared script request survived removal in Chromium with both senders. An /api/rpc request also lacks ownership."
   },
   "runtime": {
     "status": "investigated",
@@ -24,11 +24,11 @@
     "reason": "Application styles vary. No stylesheet comparison across themes was run."
   },
   "responseHeaders": {
-    "status": "unavailable",
-    "reason": "Local release fragments supply no deployed document headers to compare against proxies."
+    "status": "investigated",
+    "reason": "The 0.45.3 and 0.45.4 HTML senders declared Blitz.js on loopback. Next 11.1.0 declared Next.js. Opt-out and proxy suppression can remove the field."
   },
   "serverTiming": {
     "status": "unavailable",
-    "reason": "No deployment navigation metrics were captured to separate host from application."
+    "reason": "The isolated HTML senders supplied no deployment metrics to compare with hosting providers."
   }
 }

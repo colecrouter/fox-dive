@@ -1,4 +1,5 @@
 import { checkBundledModules, writeNotices } from "./notices.mts";
+import { scannerInputs, scannerReceipt } from "./catalog/artifacts.mts";
 import { build } from "vite-plus";
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, chmodSync, rmSync } from "node:fs";
@@ -11,8 +12,13 @@ const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 // Vite+ prepares the catalogue for both tasks and validates fingerprints for production.
 const dev = process.argv.includes("--dev");
 
+const inputs = scannerInputs();
 const { target, assets, development } = await import("./wasm.mts");
 run("node", ["tools/fingerprints/index.mts", "development", development]);
+writeFileSync(
+	join(development, "scanner.json"),
+	JSON.stringify(scannerReceipt(development, inputs)) + "\n",
+);
 run("node", ["tools/fingerprints/index.mts", "production", assets]);
 await import("./catalog/provenance.mts");
 copyFileSync("LICENSE", join(assets, "LICENSE.txt"));

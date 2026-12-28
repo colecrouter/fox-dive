@@ -1,5 +1,5 @@
 import { emptyScan } from "./fixtures.mts";
-import { technology } from "@fox-dive/engine/decision";
+import { observed, technology } from "@fox-dive/engine/decision";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { score, summary, signature } from "../tools/evaluation/score.mts";
@@ -60,18 +60,21 @@ import { globSync, readFileSync } from "node:fs";
 import { basename, dirname } from "node:path";
 import { plan, rules, technologies, layers, functions } from "@fox-dive/technologies/generated";
 
-test("catalog evaluation examples preserve labeled page behavior", () => {
+test("catalog evaluation examples preserve labeled page behavior", async () => {
+	let scored = 0;
 	for (const file of globSync("catalog/technologies/*/*/evaluation.json")) {
 		const id = basename(dirname(file));
 		for (const input of JSON.parse(readFileSync(file, "utf8"))) {
 			if (input.bundle) continue; // The optional trainer has its own dependency tree.
 			const row = score({ ...input, id }, { plan, rules, technologies, layers, functions });
 			assert.equal(row.matched, row.expected, id + " " + row.pattern);
+			// Let jsdom finish its queued lifecycle work and release old documents.
+			if (++scored % 20 === 0) await new Promise<void>((resolve) => setImmediate(resolve));
 		}
 	}
 });
 
-import { matrix, freeze, compare } from "../tools/evaluation/research.mts";
+import { matrix, freeze, compare, channelEvidence } from "../tools/evaluation/research.mts";
 
 test("a firing check can overlap controls without a target match", () => {
 	const a = score(row, config),
@@ -96,6 +99,42 @@ test("a firing check can overlap controls without a target match", () => {
 	assert.equal(m.resources.controls, 0);
 	assert.equal(m.css.status, "unavailable");
 	assert.equal(m.runtime.status, "untested");
+});
+
+test("only direct findings and satisfied strong combinations establish page channels", () => {
+	const html = '<script src="https://cdn.shopify.com/pkg.js"></script>';
+	const check = (markup: string) =>
+		score(
+			{ ...row, id: "shopify", html: html + markup },
+			{ plan, rules, technologies, layers, functions },
+		);
+	const incidental = check('<meta name="shopify-digital-wallet" content="abc">');
+	assert(incidental.documentSignals.includes("shopifyCDN"));
+	assert.deepEqual(incidental.contributors, ["dom"]);
+	assert.deepEqual(check('<div class="shopify-section"></div>').contributors, ["dom", "resources"]);
+	assert.deepEqual(check("").contributors, []);
+});
+
+test("an unchanged response cannot hide a lost static DOM finding", () => {
+	const sample = {
+		...row,
+		id: "next-js",
+		html: '<script id="__NEXT_DATA__" type="application/json">{}</script>',
+		responseHeaders: { "x-powered-by": "Next.js" },
+	};
+	const full = { plan, rules, technologies, layers, functions };
+	const before = score(sample, full);
+	const narrow = structuredClone(full);
+	narrow.plan.selectors.nextData += "[defer]";
+	const after = score(sample, narrow);
+	assert.deepEqual(before.contributors, ["dom", "responseHeaders"]);
+	assert.deepEqual(after.contributors, ["responseHeaders"]);
+	const ids = [sample.id];
+	const result = compare(ids, freeze(ids, { version: "original", rows: [before] }), [after]);
+	assert.equal(result.changes[0].outcome, "retained");
+	assert.deepEqual(result.viewRegressions, [
+		{ id: sample.id, pattern: row.pattern, view: "contributor.dom", before: true, after: false },
+	]);
 });
 
 test("fixed outcomes include control regressions and exclude added cases", () => {
@@ -150,6 +189,67 @@ test("bundle diagnostics distinguish an abstention from no votes without promoti
 import { analyzeScript, outcome } from "../tools/evaluation/score.mts";
 import { renderedEvidence } from "../tools/evaluation/observe.mts";
 
+test("a repeated Remix context cannot stand in for a working runtime pair", () => {
+	const initial = score(row, config);
+	function render(document: Record<string, boolean>, runtime: Record<string, boolean>) {
+		const { views, hits } = renderedEvidence(
+			"Remix",
+			rules,
+			initial,
+			{ document, timing: {}, serverTiming: {}, runtime },
+			null,
+		);
+		const rendered = {
+			...initial,
+			id: "remix",
+			...outcome("Remix", hits),
+			views,
+			environment: "chromium",
+			documentSignals: Object.keys(document),
+			runtimeSignals: Object.keys(runtime),
+		};
+		return { ...rendered, ...channelEvidence(rendered, technologies.Remix.observability.page) };
+	}
+	function check(document: Record<string, boolean>, runtime: Record<string, boolean>) {
+		const { contributors, views } = render(document, runtime);
+		return { contributors, alone: views.runtime.matched, without: views.withoutRuntime.matched };
+	}
+	const pair = { context: true, routes: true };
+	assert.deepEqual(check(pair, { context: true }), {
+		contributors: ["dom"],
+		alone: false,
+		without: true,
+	});
+	assert.deepEqual(check({}, pair), {
+		contributors: ["runtime"],
+		alone: true,
+		without: false,
+	});
+	assert.deepEqual(check(pair, pair), {
+		contributors: ["dom", "runtime"],
+		alone: true,
+		without: true,
+	});
+	assert.deepEqual(check({ context: true }, { routes: true }), {
+		contributors: ["dom", "runtime"],
+		alone: false,
+		without: false,
+	});
+	const ids = ["remix"];
+	const snapshot = freeze(ids, {
+		version: "original",
+		rows: [render({ context: true }, { routes: true })],
+	});
+	for (const next of [render(pair, { routes: true }), render({ context: true }, pair)]) {
+		assert.equal(next.redundant?.length, 1);
+		assert.deepEqual(compare(ids, snapshot, [next]).viewRegressions, []);
+	}
+	assert.equal(
+		compare(ids, snapshot, [render(pair, {})]).viewRegressions[0].view,
+		"contributor.runtime",
+	);
+});
+
 test("one rendered case can recover from JavaScript without leaking evidence into page views", () => {
 	const initial = score(row, config);
 	let scans = 0;
@@ -194,6 +294,29 @@ test("one rendered case can recover from JavaScript without leaking evidence int
 	assert.equal(matrix(entry, [evaluated]).javascript.positive, 1);
 	const pageOnly = { ...evaluated, views: { ...views, javascript: views.page } };
 	assert.equal(matrix(entry, [pageOnly]).javascript.positive, 0);
+	const earlier = { ...evaluated, views: { ...views, initial: views.javascript! } };
+	const diagnostic = compare(["example"], freeze(["example"], { version: "a", rows: [earlier] }), [
+		evaluated,
+	]);
+	assert.deepEqual(diagnostic.initialChanges, [
+		{ id: "example", pattern: row.pattern, before: true, after: false },
+	]);
+	assert.deepEqual(diagnostic.viewRegressions, []);
+	const snapshot = freeze(["example"], { version: "a", rows: [evaluated] });
+	const lost = compare(["example"], snapshot, [pageOnly]);
+	assert.deepEqual(lost.before, lost.fixed);
+	assert.deepEqual(lost.viewRegressions, [
+		{ id: "example", pattern: row.pattern, view: "javascript", before: true, after: false },
+	]);
+	const skipped = compare(["example"], snapshot, [
+		{ ...evaluated, views: { ...views, javascript: null } },
+	]);
+	assert.equal(skipped.viewRegressions[0].after, null);
+	const old = freeze(["example"], {
+		version: "before views",
+		rows: [{ ...evaluated, views: undefined }],
+	});
+	assert.equal(compare(["example"], old, [pageOnly]).untestedViews.length, 1);
 	assert.equal(
 		matrix(entry, [pageOnly], { javascript: { status: "untested" } }).javascript.status,
 		"scanned",
@@ -268,4 +391,21 @@ test("combined replay resolves page prerequisites against script findings and me
 			["binding", true, "confirmed"],
 		],
 	);
+});
+
+test("implementation regressions cannot be hidden by an unchanged technology score", () => {
+	const ids = ["example"];
+	const markup = { ...score(row, config), decision: observed };
+	const control = {
+		...score({ ...row, html: "<footer/>", expected: false }, config),
+		decision: null,
+	};
+	const snapshot = freeze(ids, { version: "example", rows: [markup, control] });
+	const delta = compare(ids, snapshot, [
+		{ ...markup, decision: null },
+		{ ...control, decision: observed },
+	]);
+	assert.deepEqual(delta.before, delta.fixed);
+	assert.equal(delta.implementationRegressions.length, 2);
+	assert.equal(delta.baselineDigest, snapshot.digest);
 });

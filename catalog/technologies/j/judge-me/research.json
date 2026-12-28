@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A review block or rating badge with the product identifier declares a widget. A surviving wrapper can contain a replacement reviews provider. Standalone counters and carousel markup need separate verification."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The existing cdn.judge.me script identifies a loader. The markup examples bypass it."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "No local publisher runtime bundled. Empty declarations can establish a widget without showing activation."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed script on a page without widget markup would require a verified path and initiator."
+  }
+}

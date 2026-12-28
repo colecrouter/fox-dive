@@ -8,4 +8,8 @@ Chromium snapshots before and after registering live via Stimulus 3.2.2 on fresh
 
 [3.9.1 server output builder](https://github.com/symfony/ux-live-component/blob/v3.9.1/src/Util/LiveAttributesCollection.php) retains the name and props pair. Attribute presence does not validate JSON. The optional asset allowlist schema rejects the underscore in live_controller.js. The exact package rule therefore accepts JS and CSS throughout that package, including any future companion files. It cannot establish component initialization.
 
-Started 2026-12-28 00:24:43 UTC at 3316a8d0fec99ea6aba97b0a06641df29c77e2a5. New ID, no prior cases. Development freeze with unchanged starter rule found 0/7 and activated 0/6 controls. One scored revision after correcting the allowlist schema error recovered 7/7 at Probable with 0/6 control activations. Livewire and jsDelivr appeared independently. No added cases or regressions. Original synthetic examples and rules. No third-party code or artwork included. Icon omitted pending approval. Independent review outstanding.
+Started 2026-12-28 00:24:43 UTC at 3316a8d0fec99ea6aba97b0a06641df29c77e2a5. New ID, no prior cases. Development freeze with unchanged starter rule found 0/7 and activated 0/6 controls. One scored revision after correcting the allowlist schema error recovered 7/7 at Probable with 0/6 control activations. Livewire and jsDelivr appeared independently. No added cases or regressions. Original synthetic examples and rules. No third-party code or artwork included. Icon omitted pending approval.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 2/2 positives and no eligible controls after 1 exclusion. The separate supplemental comparison recorded 2/2 positives and 0/2 control hits after 2 exclusions.

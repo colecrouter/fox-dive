@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "TinyMCE inline editor with bundled theme and icons",
+    "package": "tinymce",
+    "entry": "import 'tinymce';import 'tinymce/icons/default';import 'tinymce/themes/silver';import 'tinymce/models/dom';tinymce.init({target:root.querySelector('article'),inline:true,license_key:'gpl',skin:false,content_css:false,menubar:false,toolbar:false}).then(([editor])=>editor.setContent('<p>Edited</p>'))",
+    "html": "<article>Draft</article>",
+    "ready": "article[contenteditable=true] p:text-is(\"Edited\")",
+    "expected": true
+  },
+  {
+    "pattern": "Quill editing surface",
+    "package": "quill",
+    "entry": "import Quill from 'quill';new Quill(root).setText('Edited')",
+    "html": "",
+    "ready": "[contenteditable=true] p:text-is(\"Edited\")",
+    "expected": false
+  }
+]

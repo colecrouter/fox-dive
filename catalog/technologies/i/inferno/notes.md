@@ -19,3 +19,9 @@ Original rules and reduced cases. No vendor source retained.
 ## Popup icon
 
 [Publisher artwork](https://github.com/infernojs/inferno/blob/a7d867aba335e056f88b7fa1f31c3a6939c7c2d1/docs/animations-global-demo/inferno-logo.svg). Preserved paths and colors. Removed fixed dimensions and inlined fills where needed. MIT, © 2015–2022 Dominic Gannaway. See the [packaged credit and license](../../../../apps/extension/public/ICON-CREDITS.txt).
+
+## Chromium development comparison, 28 December 2026
+
+At 05:31 UTC on `981d491`, the freeze matched 3/4 positives and 0/2 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the unmodified CommonJS export of Inferno 10.0.1 and renders an article. The two runtime methods together gave a Probable finding. A Preact 11.3.0 render of the same article identified Preact alone. A prior direct ESM namespace wrapper missed because esbuild generated accessors. Copying the namespace into a plain object also worked, but the retained CommonJS case avoids rewriting the descriptors. The frozen private renderer still lacks both an observable binding and a JavaScript match.

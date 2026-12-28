@@ -47,28 +47,36 @@ export function runtime(checks: NonNullable<Plan["runtime"]> = []) {
 		} else elementChecks.push({ key, runtime });
 	}
 	if (!elementChecks.length) return result;
-	const nodes = document.getElementsByTagName("*");
-	// Include mount points below long navigation trees and sample late widgets.
-	const sample = new Set(
-		["#app", "#root", "#__next", "#__nuxt", "app-root"]
-			.map((s) => document.querySelector(s))
-			.filter(Boolean),
-	);
-	for (let i = 0; i < Math.min(nodes.length, 400); i++) sample.add(nodes[i]);
-	for (let i = nodes.length - 1; i >= 400; i -= Math.ceil((nodes.length - 400) / 100))
-		sample.add(nodes[i]);
-	for (const el of sample) {
-		let names: string[] | undefined;
-		for (const { key, runtime } of elementChecks) {
-			if (result[key]) continue;
-			if (runtime.element?.some((name) => owns(el, name))) result[key] = true;
-			if (runtime.elementPrefixes) {
-				names ??= Object.getOwnPropertyNames(el);
-				if (
-					names.some((name) => runtime.elementPrefixes!.some((prefix) => name.startsWith(prefix)))
-				)
-					result[key] = true;
-			}
+	// Index the reviewed property names once. Looking up the few own names
+	// a node exposes avoids testing every possible binding on every element.
+	const exact = new Map<string, string[]>();
+	const prefixes: [string, string][] = [];
+	for (const { key, runtime } of elementChecks) {
+		for (const name of runtime.element ?? []) {
+			if (!exact.has(name)) exact.set(name, []);
+			exact.get(name)!.push(key);
+		}
+		for (const prefix of runtime.elementPrefixes ?? []) prefixes.push([prefix, key]);
+	}
+	function inspect(el: Element) {
+		for (const name of Object.getOwnPropertyNames(el)) {
+			const keys = exact.get(name);
+			if (keys) for (const key of keys) result[key] = true;
+			for (const [prefix, key] of prefixes) if (name.startsWith(prefix)) result[key] = true;
+		}
+	}
+	const doc = Object.getPrototypeOf(document) as Document;
+	const nodes = doc.getElementsByTagName.call(document, "*");
+	const length = nodes.length;
+	const limit = Math.min(length, 2048);
+	for (let i = 0; i < limit; i++) inspect(nodes[i]);
+	if (length > limit) {
+		// Retain every former late sample and named mount beyond the new prefix.
+		const stride = Math.ceil((length - 400) / 100);
+		for (let i = length - 1; i >= limit; i -= stride) inspect(nodes[i]);
+		for (const selector of ["#app", "#root", "#__next", "#__nuxt", "app-root"]) {
+			const mount = doc.querySelector.call(document, selector);
+			if (mount) inspect(mount);
 		}
 	}
 	return result;

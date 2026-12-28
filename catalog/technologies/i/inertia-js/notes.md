@@ -12,9 +12,13 @@ An initial script can parse into head with its root in body. Require the default
 
 Head mutation after a click matched without client globals. A conditional development interceptor and generic navigation history are unsuitable production signals. A simulated unpkg v3 core request matched after script removal. Axios stayed clear.
 
-Rules and reduced examples are original. Browser recipes simulate visible states locally. They do not run full framework applications. No upstream implementation or artwork included. Use the fallback pending mark review. Probable presence only, subject to independent review and evaluation.
+Rules and reduced examples are original. Browser recipes simulate visible states locally. They do not run full framework applications. No upstream implementation or artwork included. Use the fallback pending mark review. Probable presence only.
 
 ## Review revision
 
 Review exposed pagination data beside a generic Vue SSR root. Script-only detection now requires the default app pair. Both custom script roots remain disclosed positive misses in the development observations.
 The revised comparison recovered 8/9 fixed positives with 0/6 false positives. Added cases matched 1/2 positives and 0/3 controls. Both custom script cases abstained. Focused inspection passed fourteen fixtures.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 2/2 positives and 0/1 control hits. The separate supplemental comparison recorded 2/4 positives and 0/2 control hits.

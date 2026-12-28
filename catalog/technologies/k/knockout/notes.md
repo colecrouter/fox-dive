@@ -23,3 +23,9 @@ Original rules and synthetic examples.
 ## Popup icon
 
 The [Knockout site artwork](https://github.com/knockout/knockout/blob/f3645c371f2896060f734e70e5e80c65463a824e/img/ko-logo.png) lives on a documentation branch without a distribution license for the logo. The contributor agreement grants rights to the project. No publisher artwork copied. The KO badge uses original path lettering under the project MIT license. It is an internal identifier, with no official brand artwork.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:36 UTC on `981d491`, the freeze matched 5/5 positives and 0/3 controls. All fixed outcomes held. The added cases matched 2/2 positives and 0/1 controls.
+
+With Knockout 3.5.1 exposed as `ko`, an observable change updates the output and the runtime APIs give a Confirmed finding. A second, private import produced no new global but the sampled element’s `__ko__` property still gave Probable evidence. jQuery 3.7.1 stores data and updates similar markup in the control. It identified jQuery alone. Generic binding attributes cannot establish ownership.

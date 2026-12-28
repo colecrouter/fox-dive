@@ -175,9 +175,10 @@ export async function scan(
 		}
 		const result = summarize(analysis, overflow, discovery, performance.now() - start);
 		if (deep) result.title += " · Document response headers checked";
-		if (coverage?.css?.unreadable || coverage?.css?.truncated)
+		if (coverage?.css?.unreadable || coverage?.css?.truncated || coverage?.css?.skippedImports)
 			result.title += " · Partial stylesheet coverage";
 		if (!probed) result.title += " · Runtime checks unavailable";
+		else if (coverage?.runtime?.sampled) result.title += " · Runtime checks sampled";
 		const report = { ...result, documentId };
 		// Closing a slow recovery scan must not consume the one-time retry hint.
 		const interrupted = !panel && !deep && !tab.incognito && takeInterruption(tab.id);

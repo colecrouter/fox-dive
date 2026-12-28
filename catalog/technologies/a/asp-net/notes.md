@@ -35,4 +35,8 @@ A plain Razor form with only the token is ambiguous. Header suppression removes 
 
 Microsoft IIS is supported by both IIS declarations including the static control. Caddy is supported by the forwarded response. No Blazor finding appeared on the standalone asset replay. Its script path did not identify the document server. No artwork added.
 
-One development iteration retained 7/7 fixed positives with 0/1 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.
+One development iteration retained 7/7 fixed positives with 0/1 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/1 positives and 0/1 control hits after 2 exclusions. The [follow-up public sample](../../../../docs/research/fullstack-validation.md#additional-public-application-audit) found Web Forms state on two of three pages with 0/6 control hits. MVC and Kestrel remain unverified.

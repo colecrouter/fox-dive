@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "A ripple class or data-ripple can describe button feedback. The original npm name also belonged to a branch manager in 0.1.2. Require a versioned runtime path. The package import-map probe cannot exclude that earlier package and is deferred."
+    "reason": "The exact ripple specifier must point to a versioned runtime file in the reviewed script list. This isolates the 0.6.1 client file and the 0.2.0 alternative from the historical CLI at the package root. Unversioned roots, aliases and private URLs stay outside this check. A map declares a target without establishing a request or execution. The 0.4.3 scoped-only binding is also a declaration when the scope resolves to an HTTP(S) URL. Material effects can bind the same specifier without using that client."
   },
   "javascript": {
     "status": "investigated",

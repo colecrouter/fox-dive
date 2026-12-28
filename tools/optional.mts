@@ -11,7 +11,12 @@ import { presenter } from "./cli-output.mts";
 
 // Only these isolated lockfiles own optional installs. Never take a directory from argv.
 const training = "tools/fingerprints/training";
-const fingerprints = [training, training + "/current", training + "/inputs"];
+const fingerprints = [
+	training,
+	training + "/current",
+	training + "/inputs",
+	training + "/development",
+];
 const rendered = ["tools/evaluation/rendered"];
 const validation = ["tests/validation/libraries", "tests/validation/ui"];
 const targets = {

@@ -36,3 +36,9 @@ Optimized assets with rewritten paths and standalone atomic markup stripped of m
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 9/9 positives and 0/17 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `elementorInitializedFrontend`. The two release replays above exposed the exact initialization API. The ordinary WordPress and WooCommerce controls did not.
+
+## Isolated browser comparison, 28 December 2026
+
+At 05:39 UTC on `981d491`, the freeze matched 9/9 positives and 0/2 controls. All fixed outcomes held. An isolated Chromium replay added 1/1 matches and 0/1 control matches. The [WordPress.org 4.4.4 release](https://downloads.wordpress.org/plugin/elementor.4.4.4.zip) supplied `assets/js/frontend-modules.js` and `assets/js/frontend.js`. Both passed the [publisher’s SHA-256 checks](https://downloads.wordpress.org/plugin-checksums/elementor/4.4.4.json). With jQuery 3.7.1 and minimal local frontend settings, the scripts fired `components:init` and exposed the own initialization method. It gave a Confirmed finding without a widget declaration or recognizable asset URL. jQuery alone stayed clear. The application also identified jQuery and the core-js code embedded in the frontend.
+
+The synthetic settings supplied configuration only. No WordPress server or saved Elementor page ran in this replay. The official npm frontend-handlers package registers handlers separately from the plugin runtime. The WordPress ZIP is outside the regular npm renderer install.

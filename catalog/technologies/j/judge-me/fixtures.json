@@ -1,6 +1,9 @@
 {
   "positive": [
-    "<script src=\"https://cdn.judge.me/a\"></script>"
+    "<script src=\"https://cdn.judge.me/a\"></script>",
+    "<div class=\"jdgm-review-widget jdgm-widget jdgm-outside-widget\" data-id=\"140\" data-product-title=\"Books\"></div>"
   ],
-  "negative": []
+  "negative": [
+    "<div class=\"jdgm-widget\"><div class=\"yotpo bottomLine\" data-product-id=\"140\"></div></div>"
+  ]
 }

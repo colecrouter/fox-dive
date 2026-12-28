@@ -6,5 +6,21 @@
     "ready": "article",
     "html": "",
     "expected": true
+  },
+  {
+    "pattern": "Host-exposed Inferno CommonJS renderer",
+    "package": "inferno",
+    "entry": "const Inferno=window.Inferno=require('inferno');Inferno.render(Inferno.createVNode(1,'article',null,'Ready',16),root)",
+    "html": "",
+    "ready": "article:text-is(\"Ready\")",
+    "expected": true
+  },
+  {
+    "pattern": "Preact renders the same article",
+    "package": "preact",
+    "entry": "import {h,render} from 'preact';render(h('article',null,'Ready'),root)",
+    "html": "",
+    "ready": "article:text-is(\"Ready\")",
+    "expected": false
   }
 ]

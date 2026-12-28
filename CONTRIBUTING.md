@@ -16,7 +16,7 @@ Changes to fingerprint normalization need a comparison between the trainer and t
 
 Use the [catalog reference](catalog/README.md) for file formats. Replace `ID` with the technology ID in the commands below.
 
-For an existing entry, the usual loop is to freeze, edit, compare, and check the fixtures. Choose a fresh snapshot path. Include `--render` in both evaluations for trusted browser cases.
+For an existing entry, the usual loop is to freeze, edit, compare, and check the fixtures. Choose a fresh snapshot path. Include `--bundles` on both runs for JavaScript targets and `--render` in both evaluations for trusted browser cases.
 
 ```sh
 vp run catalog evaluate ID --freeze /tmp/ID-before.json
@@ -55,6 +55,8 @@ Use this table to decide what to submit. Each row applies to the specific materi
 | Proprietary without permission, or [missing or unclear license](https://choosealicense.com/no-permission/) | Leave copied material out. Ask for review before proposing derived reference keys | A source link and an independently written detector with original fixtures where possible |
 
 Keep required notices with material retained in the repository. Review each release separately for notices covering what it distributes, including bundled dependencies and artwork. Record both decisions when they differ. A source URL helps attribution but does not establish permission. Discuss exceptions with maintainers before submitting the material.
+
+For a delegated batch, use [verifiable handoffs](docs/research/contribution-trial.md#batch-handoffs). Decide which distributions and evidence channels to evaluate before the author starts. Keep an independent original and close control for every claim. Record exclusions, simulations and derivative inputs separately. A click that assigns the expected global can test acquisition. A live application and comparison dependency are needed to establish the runtime claim.
 
 ### 2. Establish a baseline
 
@@ -145,6 +147,8 @@ Prefer the strongest available source for the profile. Generic utilities and sha
 - [ ] Run `vp run catalog inspect ID` or `vp run catalog inspect /tmp/ID` for a draft. Append an HTML path in a separate run to explain page findings. HTML inspection skips the fixture suite and cannot observe live globals, request history or executed scripts.
 - [ ] Repeat the [development comparison](docs/evaluation.md#comparing-development-cases) with `--compare /tmp/ID-before.json` in place of `--freeze`. Review misses, controls, secondary hits and new cases separately. Use `vp exec node tools/catalog/cli.mts evaluate ID --json` for individual reasons.
 - [ ] Run `vp run verify` once on the integrated repository. This checks formatting, types, catalogue compilation, reference integrity, builds, tests, fixtures and extension smoke tests. For parallel work the coordinator runs it after integration. Report uncovered cases and remaining risks. Keep holdout inputs, labels and thresholds separate from authoring.
+- [ ] For detector or collector work, run the [catalog-wide development check](docs/evaluation.md#catalog-wide-development-check) after the build. It uses `evaluate all --render --bundles --check-coverage`. Investigate new misses and stale dispositions. Regenerate `docs/backlog.md` with `vp exec node tools/catalog/backlog.mts > docs/backlog.md` after research or status changes.
+- [ ] In delegated work use `vp exec node tools/catalog/cli.mts batch FILE --integrated` to check that the coordinator installed the reviewed files and left deferred work out of production. For collector or batch changes, compare the [collector budget](docs/scan-performance.md#collector-budget) on an idle machine with `vp run benchmark:collector --check`.
 
 ## Who verifies what?
 
@@ -152,7 +156,7 @@ Prefer the strongest available source for the profile. Generic utilities and sha
 | --- | --- |
 | Contributor | Source links, rationale, behavior on examples, uncovered cases and changes to permissions or cost |
 | Local catalog tooling | Source format, relationships, page fixture presence and matches, reference snapshot consistency |
-| CI | [Verification workflow](.github/workflows/verify.yml) runs lint, formatting checks, Rust tests, validation, builds, engine tests and browser smoke tests |
+| CI | [Verification workflow](.github/workflows/verify.yml) runs lint, formatting checks, Rust tests, validation, builds, engine tests, browser smoke tests and the development coverage check |
 | Independent evaluator | Unseen examples and near neighbors collected without reading the author's rules or fixtures. Record the revision and corpus before scoring |
 | Reviewer | Evidence specificity, meaningful example diversity, false positives, attribution, confidence, licensing, privacy and benchmark interpretation |
 

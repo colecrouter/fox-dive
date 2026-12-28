@@ -14,7 +14,7 @@ Shared hashed application chunks are ambiguous. A simulated Vite request stayed 
 
 ## Development
 
-Started Mon Dec 28 00:23:49 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a5`. The new ID was unknown with zero existing cases. Empty sources fail compilation, so the seeded freeze used only the supporting `context` check. The 7 missing detections were missing rules or scoring combinations. One iteration recovered 7/7 fixed positives from 0/7. False positives stayed 0/7. Added 1 positives with 1 matches and zero added failures. No control activation for this target and no fixed regression. Focused inspection passed 6 positives and 4 negatives. Stop at development coverage. Proposed supported pending independent review.
+Started Mon Dec 28 00:23:49 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a5`. The new ID was unknown with zero existing cases. Empty sources fail compilation, so the seeded freeze used only the supporting `context` check. The 7 missing detections were missing rules or scoring combinations. One iteration recovered 7/7 fixed positives from 0/7. False positives stayed 0/7. Added 1 positives with 1 matches and zero added failures. No control activation for this target and no fixed regression. Focused inspection passed 6 positives and 4 negatives. Stop at development coverage.
 
 ## Sources
 
@@ -24,3 +24,7 @@ Started Mon Dec 28 00:23:49 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a
 - [react-2.17.5.tgz](https://registry.npmjs.org/@remix-run/react/-/react-2.17.5.tgz)
 - [Remix 3 component dependency](https://registry.npmjs.org/remix/3.5.0)
 - [Product site](https://remix.run/)
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 2/2 positives and 0/1 control hits. The separate supplemental comparison recorded 2/2 positives and 0/2 control hits.

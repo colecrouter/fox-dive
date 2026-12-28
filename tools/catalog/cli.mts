@@ -1,6 +1,8 @@
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
+import * as Console from "effect/Console";
+import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import { Argument, CliError, Command, Flag } from "effect/cli";
 import pkg from "../../package.json" with { type: "json" };
@@ -20,14 +22,18 @@ const inspect = Command.make(
 	"inspect",
 	{
 		target: Argument.String("id-or-draft-directory"),
+		json: Flag.Boolean("json").pipe(
+			Flag.withDefault(false),
+			Flag.withDescription("Return a fixture receipt bound to the draft and compiled plan"),
+		),
 		file: Argument.String("file.html").pipe(Argument.optional),
 	},
-	({ target, file }) =>
+	({ target, file, json }) =>
 		Effect.tryPromise({
 			try: async () => {
 				await build();
 				const { inspectEntry } = await import("./inspect.mts");
-				await inspectEntry(target, Option.getOrUndefined(file));
+				await inspectEntry(target, Option.getOrUndefined(file), json);
 			},
 			catch: userError,
 		}),
@@ -62,9 +68,47 @@ const create = Command.make(
 		}),
 ).pipe(Command.withDescription("Scaffold a detector entry with synthetic examples."));
 
+const digest = Command.make("digest", { path: Argument.String("path") }, ({ path }) =>
+	Effect.tryPromise({
+		try: async () => (await import("./handoff.mts")).artifactDigest(path),
+		catch: userError,
+	}).pipe(Effect.flatMap(Console.log)),
+).pipe(
+	Command.withDescription(
+		"Hash a frozen manifest or an entire draft entry including metadata and artwork.",
+	),
+);
+
+const batch = Command.make(
+	"batch",
+	{
+		file: Argument.String("file"),
+		integrated: Flag.Boolean("integrated").pipe(Flag.withDefault(false)),
+	},
+	({ file, integrated }) =>
+		Effect.gen(function* () {
+			const fs = yield* FileSystem.FileSystem;
+			const contents = yield* fs.readFileString(file).pipe(Effect.mapError(userError));
+			const data = yield* Effect.tryPromise({
+				try: async () => {
+					const { nextAssignments, integrationReceipt } = await import("./batch.mts");
+					const input = JSON.parse(contents);
+					if (!integrated) return nextAssignments(input);
+					return integrationReceipt(input, "catalog/technologies");
+				},
+				catch: userError,
+			});
+			yield* Console.log(JSON.stringify(data, null, 2));
+		}),
+).pipe(
+	Command.withDescription(
+		"Verify coordinator evidence and route assignments or check integrated entry digests.",
+	),
+);
+
 const catalog = Command.make("catalog").pipe(
 	Command.withDescription("Catalog contributor tools."),
-	Command.withSubcommands([create, inspect, evaluate(build)]),
+	Command.withSubcommands([create, inspect, evaluate(build), digest, batch]),
 );
 
 NodeRuntime.runMain(

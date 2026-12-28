@@ -17,6 +17,7 @@ const checkFields = new Set([
 	"serverTiming",
 	"sameOriginImages",
 	"contains",
+	"timingSuffixes",
 	"scriptSuffixes",
 	"scriptQuery",
 	"tag",
@@ -44,7 +45,7 @@ export function acquisitionPlan(entries: Entry[]): Plan {
 	const { window } = new JSDOM();
 
 	try {
-		for (const { id, checks } of entries) {
+		for (const { id, checks, combinations } of entries) {
 			const local = new Set<string>();
 			for (const check of checks) {
 				validateCheck(id, check, local);
@@ -52,6 +53,39 @@ export function acquisitionPlan(entries: Entry[]): Plan {
 				// A shared probe can feed several rules. Register the collection work
 				// once, and reject any second meaning for the same page key.
 				const { key, probe, runtime } = check;
+				if (probe?.importScopes)
+					assert(probe.importScripts, id + " scoped imports require reviewed script paths");
+				if (probe?.importScripts) {
+					// A bare import may point to an unrelated historical package.
+					// Restrict these maps to the entry's reviewed versioned client files.
+					assert(
+						probe.importMap &&
+							probe.importScripts.length &&
+							probe.importScripts.every((k) => {
+								const script = checks.find((c) => c.key === k);
+								if (!script?.hosts?.length || script.tag !== "script" || !script.path) return false;
+								const path = script.path;
+								return script.hosts.every((host) => {
+									const root =
+										host === "unpkg.com" ? "/" : host === "cdn.jsdelivr.net" ? "/npm/" : null;
+									if (!root) return false;
+									const prefix = root + probe.importMap + "@{version}/";
+									return (
+										path.startsWith(prefix) && /^[^{}]+\.m?js$/.test(path.slice(prefix.length))
+									);
+								});
+							}),
+						id + " import map requires exact versioned script paths from this entry",
+					);
+				}
+				if (probe?.comment?.payload)
+					assert(
+						probe.comment.nestedSiblings && probe.comment.payload === "name:index:key",
+						id + " invalid sibling payload",
+					);
+				if (probe?.comment?.nestedSiblings)
+					assert(probe.comment.paired && probe.comment.end, id + " nested comments require a pair");
+
 				const binding = JSON.stringify({ probe, runtime });
 				if (bindings.has(key)) {
 					assert(probe && bindings.get(key) === binding, id + " duplicate signal " + key);
@@ -64,6 +98,26 @@ export function acquisitionPlan(entries: Entry[]): Plan {
 				if (probe || runtime) continue;
 
 				indexCheck(plan, signatures, window.document, id, check);
+				// Page booleans have no root identity. A widget may supply an independent
+				// fingerprint, but must never complete a combination from another root.
+				if (
+					(check.customPropertyPrefix || check.cssPatterns) &&
+					check.specificity !== "supporting" &&
+					!combinations?.some(({ allOf }) => allOf.includes(key))
+				)
+					(plan.shadowCSS ??= []).push(key);
+			}
+		}
+		// A structured clone cannot preserve sharing after the catalog has been
+		// serialized as JSON. Send identical CDN allowlists only once. A package
+		// unique to one provider must remain local to that provider.
+		const providers = Object.values(plan.cdns ?? {});
+		if (providers.length > 1) {
+			for (const [name, assets] of Object.entries(providers[0].packages)) {
+				if (!providers.every((p) => JSON.stringify(p.packages[name]) === JSON.stringify(assets)))
+					continue;
+				(plan.sharedPackages ??= Object.create(null))[name] = assets;
+				for (const provider of providers) delete provider.packages[name];
 			}
 		}
 		return plan;
@@ -128,6 +182,15 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 	}
 
 	assert(!Object.hasOwn(check, "scriptQuery"), id + " script query requires suffixes");
+	if (Object.hasOwn(check, "timingSuffixes")) {
+		assert(
+			check.contains &&
+				check.initiator === "script" &&
+				Array.isArray(check.timingSuffixes) &&
+				!Object.hasOwn(check, "sameOriginImages"),
+			id + " timing suffixes require a script-initiated path check",
+		);
+	}
 	assert(
 		[
 			check.package,
@@ -155,6 +218,7 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 	);
 	assert(
 		!check.initiator ||
+			check.timingSuffixes ||
 			check.tag === "request" ||
 			(check.tag === "script" && check.initiator === "script") ||
 			(check.tag === "stylesheet" && check.initiator === "link"),
@@ -240,6 +304,7 @@ function indexCheck(
 	if (contains) {
 		assert(typeof contains === "string" && contains.startsWith("/") && contains.length > 1);
 		plan.paths.push({ key, contains });
+		if (check.timingSuffixes) indexTimingSuffixes(plan, id, key, contains, check.timingSuffixes);
 		if (sameOriginImages) (plan.imagePaths ??= []).push({ key, prefix: contains });
 	}
 
@@ -268,12 +333,14 @@ function indexCheck(
 				id + " invalid host",
 			);
 			if (tag !== "request") {
-				(plan.hosts[host] ??= []).push({ key, tag, path, prefix });
+				assert(!Array.isArray(initiator));
+				(plan.hosts[host] ??= []).push({ key, tag, path, prefix, initiator });
 				claim(signatures, id, [host, tag, path, prefix]);
 			}
 		}
 
-		// A validated declaration and its timing entry share one signal.
+		// A declaration still claims its timing signature, but only standalone
+		// requests need a second host list in the serialized plan.
 		if (tag === "request" || initiator) {
 			for (const kind of Array.isArray(initiator) ? initiator : [initiator]) {
 				assert(
@@ -281,7 +348,8 @@ function indexCheck(
 					id + " invalid initiator",
 				);
 				for (const host of hosts) claim(signatures, id, [host, "request", path, prefix, kind]);
-				(plan.requests ??= []).push({ key, hosts, path, prefix, initiator: kind });
+				if (tag === "request")
+					(plan.requests ??= []).push({ key, hosts, path, prefix, initiator: kind });
 			}
 		}
 		return;
@@ -292,9 +360,48 @@ function indexCheck(
 		tag,
 		path,
 		prefix,
-		initiator,
+		contains ? undefined : initiator,
 		minimum,
 	]);
+}
+
+/** A timing opt-in can only narrow an existing resource path. Keep the
+ * browser plan literal and never compile catalogue text into a regex. */
+function indexTimingSuffixes(
+	plan: Plan,
+	id: string,
+	key: string,
+	contains: string,
+	suffixes: string[],
+) {
+	assert(
+		suffixes.length > 0 && suffixes.length <= 8 && new Set(suffixes).size === suffixes.length,
+		id + " invalid timing suffix list",
+	);
+	for (const suffix of suffixes) {
+		assert(
+			typeof suffix === "string" &&
+				suffix.length <= 512 &&
+				/^(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]*){2,}\/[A-Za-z_][A-Za-z0-9_-]*-(?:\{hex16\}|\{hash13\}|(?:\{component\}-)?\{hash8\})\.js$/.test(
+					suffix,
+				),
+			id + " invalid timing suffix",
+		);
+		const prefix = suffix.slice(0, suffix.indexOf("{"));
+		assert(prefix.startsWith(contains), id + " timing suffix outside declared path");
+		const format = suffix.slice(prefix.length + 1, suffix.indexOf("}"));
+		assert(
+			format === "hex16" || format === "hash13" || format === "hash8" || format === "component",
+		);
+		const checks = (plan.timingSuffixes ??= []);
+		assert(
+			!checks.some(
+				(c) => c.key !== key && (c.prefix.endsWith(prefix) || prefix.endsWith(c.prefix)),
+			),
+			id + " overlapping timing suffix",
+		);
+		checks.push({ key, prefix, format });
+	}
 }
 
 function indexScriptSuffixes(

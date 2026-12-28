@@ -2,13 +2,21 @@
   {
     "key": "mochiLoader",
     "contains": "/_mochi/client/HydratableIsland-",
-    "reason": "Declared asset path contains /_mochi/client/HydratableIsland-.",
+    "initiator": "script",
+    "timingSuffixes": [
+      "/_mochi/client/HydratableIsland-{hash8}.js"
+    ],
+    "reason": "An asset declaration or script request uses the Mochi island loader path.",
     "specificity": "distinctive"
   },
   {
     "key": "mochiHydration",
     "contains": "/_mochi/client/_hydrate-",
-    "reason": "Declared asset path contains /_mochi/client/_hydrate-.",
+    "initiator": "script",
+    "timingSuffixes": [
+      "/_mochi/client/_hydrate-{component}-{hash8}.js"
+    ],
+    "reason": "An asset declaration or script request uses the Mochi component hydration path.",
     "specificity": "distinctive"
   }
 ]

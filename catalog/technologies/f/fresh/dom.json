@@ -11,11 +11,13 @@
       "comment": {
         "start": "frsh:island:",
         "end": "/frsh:island",
-        "paired": true
+        "paired": true,
+        "nestedSiblings": true,
+        "payload": "name:index:key"
       }
     },
     "specificity": "distinctive",
-    "reason": "Paired Fresh island comments surround a hydration boundary."
+    "reason": "Paired Fresh island comments mark a hydration boundary."
   },
   {
     "key": "freshBoot",

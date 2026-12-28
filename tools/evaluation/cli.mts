@@ -17,7 +17,14 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 	Command.make(
 		"evaluate",
 		{
-			id: Argument.String("id").pipe(Argument.withDescription("Technology ID or trial")),
+			id: Argument.String("id").pipe(
+				Argument.withDescription("Technology ID, trial or all (development only)"),
+			),
+			bundles: toggle("bundles", "Include additional pinned JavaScript development cases"),
+			checkCoverage: toggle(
+				"check-coverage",
+				"Check for missing cases, control hits, unclassified misses or stale dispositions",
+			),
 			split: Flag.Literals("split", ["development", "baseline", "holdout"]).pipe(
 				Flag.withDefault("development"),
 			),
@@ -41,9 +48,11 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 				const live = options.render || runtime;
 				const invalid = (message: string) => new EvaluationError({ message });
 				if (save && prior) return yield* invalid("Choose --freeze or --compare");
-				if (split !== "development" && (live || save || prior))
+				if (split !== "development" && (live || save || prior || options.bundles || id === "all"))
 					return yield* invalid("Research flags apply only to development cases");
-				if (draft && (split !== "development" || id === "trial"))
+				if (options.checkCoverage && (id !== "all" || !live || !options.bundles))
+					return yield* invalid("Use --check-coverage with all --render --bundles");
+				if (draft && (split !== "development" || id === "trial" || id === "all"))
 					return yield* invalid("Drafts require a development ID and a directory");
 				if ((watch || values) && !runtime)
 					return yield* invalid("--watch and --values require --runtime-diff");
@@ -57,7 +66,19 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 					},
 					catch: failure("Loading evaluator"),
 				});
-				const { ids, compiled, scanner, finish } = yield* prepareEvaluation({ id, split, draft });
+				const draftDigest = draft
+					? yield* Effect.tryPromise({
+							try: async () => (await import("../catalog/handoff.mts")).artifactDigest(draft),
+							catch: failure("Hashing draft"),
+						})
+					: undefined;
+				const { ids, compiled, scanner, finish } = yield* prepareEvaluation({
+					id,
+					split,
+					draft,
+					draftDigest,
+					bundles: options.bundles,
+				});
 				const rendered = live
 					? yield* Effect.gen(function* () {
 							const { renderEffect } = yield* Effect.tryPromise({
@@ -67,11 +88,16 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 							return yield* renderEffect(ids, compiled, draft, diff, jobs ?? 1, scanner);
 						})
 					: [];
-				const report = yield* finish(rendered, { live, save, prior });
+				const report = yield* finish(rendered, { live, save, prior, audit: options.checkCoverage });
 				if (jsonOutput) yield* Console.log(JSON.stringify(report, null, 2));
 				else yield* printSummary(report, Boolean(diff));
-				if (report.comparison?.changes.some((c) => c.outcome === "regression"))
+				if (
+					report.comparison?.viewRegressions.length ||
+					report.comparison?.implementationRegressions.length ||
+					report.comparison?.changes.some((c) => c.outcome === "regression")
+				)
 					return yield* invalid("Regression against saved snapshot");
+				if (report.audit?.errors.length) return yield* invalid(report.audit.errors.join("\n"));
 			}).pipe(
 				Effect.mapError((cause) => new CliError.UserError({ cause, userMessage: cause.message })),
 			),

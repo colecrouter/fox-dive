@@ -1,0 +1,205 @@
+[
+	{
+		"id": "affirm",
+		"pattern": "Klarna installment messaging on a product page",
+		"expected": false,
+		"source": "Synthetic placement from https://docs.klarna.com/acquirer/klarna/on-site-messaging/integrate-on-site-messaging/integrate-using-klarna-web-sdk/",
+		"html": "<script async src=\"https://js.klarna.com/web-sdk/v1/klarna.js\" data-client-id=\"example\"></script><klarna-placement data-key=\"credit-promotion-auto-size\" data-purchase-amount=\"12900\"></klarna-placement>"
+	},
+	{
+		"id": "caddy",
+		"pattern": "nginx serves an Express guide about setting up Caddy",
+		"expected": false,
+		"source": "Synthetic proxy response using the banner documented in catalog/technologies/n/nginx/notes.md",
+		"html": "<title>Setting up Caddy</title><h1>Reverse proxy configuration</h1>",
+		"responseHeaders": {
+			"server": "nginx/1.24.0 (Ubuntu)",
+			"x-powered-by": "Express"
+		}
+	},
+	{
+		"id": "cart-functionality",
+		"pattern": "WooCommerce classic cart shares the Shopify cart route",
+		"expected": false,
+		"source": "Synthetic cart at /cart/ using the form and table names from https://github.com/woocommerce/woocommerce/blob/9.9.5/plugins/woocommerce/templates/cart/cart.php",
+		"html": "<form class=\"woocommerce-cart-form\" action=\"/cart/\" method=\"post\"><table class=\"woocommerce-cart-form__contents\"><tr><td>Tea</td></tr></table><button name=\"update_cart\">Update cart</button></form>"
+	},
+	{
+		"id": "cart-functionality",
+		"pattern": "Shopify merchant contact page",
+		"expected": false,
+		"source": "Synthetic Shopify document with a contact form from https://shopify.dev/docs/api/liquid/tags/form",
+		"html": "<meta name=\"shopify-digital-wallet\" content=\"/123/digital_wallets/dialog\"><form action=\"/contact#contact_form\" method=\"post\"><input type=\"hidden\" name=\"form_type\" value=\"contact\"><textarea name=\"contact[body]\"></textarea><button>Send</button></form>"
+	},
+	{
+		"id": "cdnjs",
+		"pattern": "Cloudflare Turnstile uses a different Cloudflare service",
+		"expected": false,
+		"source": "Synthetic challenge from https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/",
+		"html": "<script defer src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script><div class=\"cf-turnstile\" data-sitekey=\"example\"></div>"
+	},
+	{
+		"id": "docusaurus",
+		"pattern": "VitePress migration guide names Docusaurus in the page title",
+		"expected": false,
+		"source": "Synthetic guide using catalog/technologies/v/vitepress/dom.json",
+		"html": "<title>Migrating from Docusaurus</title><meta name=\"generator\" content=\"VitePress v1.6.4\"><main id=\"app\">Moving your docs</main>"
+	},
+	{
+		"id": "google-font-api",
+		"pattern": "Bunny Fonts serves the same Inter family",
+		"expected": false,
+		"source": "Synthetic stylesheet and simulated link timing for https://fonts.bunny.net/family/inter",
+		"html": "<link rel=\"stylesheet\" href=\"https://fonts.bunny.net/css?family=inter:400,600&amp;display=swap\">",
+		"requests": [
+			{
+				"name": "https://fonts.bunny.net/css?family=inter:400,600&display=swap",
+				"initiatorType": "link"
+			}
+		]
+	},
+	{
+		"id": "intercom",
+		"pattern": "Crisp chat on a guide linking to Intercom documentation",
+		"expected": false,
+		"source": "Synthetic help link and simulated Crisp loader timing from https://docs.crisp.chat/guides/chatbox-sdks/web-sdk/npm/",
+		"html": "<a href=\"https://developers.intercom.com/installing-intercom/web/installation\">Intercom Messenger instructions</a>",
+		"requests": [
+			{
+				"name": "https://client.crisp.chat/l.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "judge-me",
+		"pattern": "Klaviyo Reviews renders a product rating widget",
+		"expected": false,
+		"source": "Synthetic storefront from https://developers.klaviyo.com/en/docs/klaviyo_reviews_css_class_reference and catalog/technologies/k/klaviyo-reviews/fixtures.json",
+		"html": "<script async src=\"https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=Example\"></script><div class=\"klaviyo-star-rating-widget\" data-id=\"8123\"></div>"
+	},
+	{
+		"id": "klaviyo",
+		"pattern": "Mailchimp storefront newsletter form with validation",
+		"expected": false,
+		"source": "Synthetic form from https://mailchimp.com/help/add-a-signup-form-to-your-website/ and catalog/technologies/m/mailchimp/fixtures.json",
+		"html": "<form method=\"post\" action=\"https://example.us10.list-manage.com/subscribe/post?u=a&amp;id=b\"><input type=\"email\" name=\"EMAIL\"><button>Subscribe</button></form><script src=\"https://s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js\"></script>"
+	},
+	{
+		"id": "microsoft-clarity",
+		"pattern": "Clarity Design System styles a dashboard",
+		"expected": false,
+		"source": "Synthetic page using https://cdn.jsdelivr.net/npm/@clr/ui@17.13.0/clr-ui.min.css",
+		"html": "<title>Clarity Design System dashboard</title><link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@clr/ui@17.13.0/clr-ui.min.css\"><button class=\"btn btn-primary\">Save</button>"
+	},
+	{
+		"id": "microsoft-clarity",
+		"pattern": "Hotjar session recording loader left in timing",
+		"expected": false,
+		"source": "Simulated request using @hotjar/browser 1.0.9 URL shape from catalog/technologies/h/hotjar/notes.md",
+		"html": "",
+		"requests": [
+			{
+				"name": "https://static.hotjar.com/c/hotjar-5127.js?sv=6",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "open-graph",
+		"pattern": "Twitter Card supplies a social preview title",
+		"expected": false,
+		"source": "Synthetic card from https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+		"html": "<meta name=\"twitter:card\" content=\"summary\"><meta name=\"twitter:title\" content=\"Trail report\">"
+	},
+	{
+		"id": "open-graph",
+		"pattern": "Dublin Core title uses the same RDFa property attribute",
+		"expected": false,
+		"source": "Synthetic RDFa metadata from https://www.w3.org/TR/rdfa-primer/",
+		"html": "<head prefix=\"dc: http://purl.org/dc/terms/\"><meta property=\"dc:title\" content=\"Field notes\"></head>"
+	},
+	{
+		"id": "paypal",
+		"pattern": "Direct Apple Pay wallet SDK on a checkout page",
+		"expected": false,
+		"source": "Synthetic Apple Pay integration from https://developer.apple.com/documentation/applepayontheweb/loading-the-latest-version-of-apple-pay-js",
+		"html": "<script src=\"https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js\"></script><apple-pay-button buttonstyle=\"black\" type=\"buy\"></apple-pay-button>"
+	},
+	{
+		"id": "paypal",
+		"pattern": "Stripe buy button with a script request after loader removal",
+		"expected": false,
+		"source": "Synthetic checkout and simulated timing from https://docs.stripe.com/payment-links/buy-button",
+		"html": "<stripe-buy-button buy-button-id=\"buy_btn_example\" publishable-key=\"pk_test_example\"></stripe-buy-button>",
+		"requests": [
+			{
+				"name": "https://js.stripe.com/v3/buy-button.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"id": "priority-hints",
+		"pattern": "Preloading an eagerly loaded hero image",
+		"expected": false,
+		"source": "Synthetic image preload from https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload",
+		"html": "<link rel=\"preload\" as=\"image\" href=\"/hero.webp\"><img src=\"/hero.webp\" loading=\"eager\" alt=\"Harbour\">"
+	},
+	{
+		"id": "qwik",
+		"pattern": "Astro server-rendered island with deferred hydration",
+		"expected": false,
+		"source": "Synthetic island using https://docs.astro.build/en/concepts/islands/ and catalog/technologies/a/astro/dom.json",
+		"html": "<astro-island ssr client=\"visible\" component-url=\"/_astro/Counter.a3.js\"><button>0</button></astro-island>"
+	},
+	{
+		"id": "qwik",
+		"pattern": "Quasar component markup uses a q prefix",
+		"expected": false,
+		"source": "Synthetic button from catalog/technologies/q/quasar/notes.md and https://quasar.dev/vue-components/button/",
+		"html": "<button class=\"q-btn q-btn--flat\"><span class=\"q-btn__content\">Continue</span></button>"
+	},
+	{
+		"id": "smile",
+		"pattern": "LoyaltyLion shows points on a product page",
+		"expected": false,
+		"source": "Synthetic storefront and loader from https://developers.loyaltylion.com/sdk/installation and https://developers.loyaltylion.com/docs/features/block-placement",
+		"html": "<script async src=\"https://sdk.loyaltylion.net/static/2/12345678/loader.js\"></script><div data-lion-points-for-product></div>"
+	},
+	{
+		"id": "vitepress",
+		"pattern": "Docusaurus comparison page names VitePress in the description",
+		"expected": false,
+		"source": "Synthetic guide using catalog/technologies/d/docusaurus/dom.json",
+		"html": "<meta name=\"generator\" content=\"Docusaurus v3.8.1\"><meta name=\"description\" content=\"VitePress features compared\"><div id=\"__docusaurus\">Documentation tools</div>"
+	},
+	{
+		"id": "hydrogen",
+		"pattern": "Independent React Router action compatible with two merchandise additions",
+		"expected": false,
+		"html": "<form method=\"post\" action=\"/es/bag\" data-discover=\"true\"><input name=\"cartFormInput\" type=\"hidden\" value='{\"action\":\"LinesAdd\",\"inputs\":{\"lines\":[{\"quantity\":2,\"merchandiseId\":\"gid://shopify/ProductVariant/13246\"},{\"quantity\":1,\"merchandiseId\":\"gid://shopify/ProductVariant/13277\"}]}}'><button>Add</button></form>",
+		"source": "Same custom route and request accepted by a React Router 7.16.0 action without Hydrogen."
+	},
+	{
+		"id": "hydrogen",
+		"pattern": "React Router action accepts the same single merchandise line",
+		"expected": false,
+		"source": "Compatible useFetcher form without Hydrogen, with a checked POST.",
+		"html": "<form method=\"post\" action=\"/cart\" data-discover=\"true\"><input name=\"cartFormInput\" type=\"hidden\" value='{\"action\":\"LinesAdd\",\"inputs\":{\"lines\":[{\"merchandiseId\":\"gid://shopify/ProductVariant/12101\",\"quantity\":3}]}}'><button>Add</button></form>"
+	},
+	{
+		"id": "hydrogen",
+		"pattern": "Shop analytics context alongside a compatible React Router action",
+		"expected": false,
+		"source": "Reduced local React Router 7.16.0 output with Hydrogen React 2026.4.3 only.",
+		"html": "<form method=\"post\" action=\"/cart\" data-discover=\"true\"><input name=\"cartFormInput\" type=\"hidden\" value='{\"action\":\"LinesAdd\",\"inputs\":{\"lines\":[{\"merchandiseId\":\"gid://shopify/ProductVariant/4005\",\"quantity\":1}]}}'><button>Add</button></form><script>window.__reactRouterContext.streamController.enqueue(\"P5:[{\\\"_7\\\":8,\\\"_9\\\":10,\\\"_11\\\":12,\\\"_13\\\":14},\\\"shopId\\\",\\\"gid://shopify/Shop/42\\\",\\\"acceptedLanguage\\\",\\\"ES\\\",\\\"currency\\\",\\\"EUR\\\",\\\"hydrogenSubchannelId\\\",\\\"903\\\"]\\n\")</script>"
+	},
+	{
+		"id": "blitz",
+		"pattern": "Next calendar with the SuperJSON Babel plugin",
+		"expected": false,
+		"source": "Disclosed reduction of a Next.js 10.2.3 calendar with SuperJSON 1.8.1. Application values replaced.",
+		"html": "<script type=\"application/json\" id=\"__NEXT_DATA__\">{\"props\":{\"pageProps\":{\"days\":[{\"date\":\"2025-10-04T10:00:00.000Z\"}],\"_superjson\":{\"values\":{\"days.0.date\":[\"Date\"]}}}},\"page\":\"/schedule\",\"query\":{},\"buildId\":\"replay\"}</script>"
+	}
+]

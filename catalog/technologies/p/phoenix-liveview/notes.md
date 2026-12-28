@@ -12,6 +12,10 @@ Tested pre-connection, embedded and nested roots and a simulated connected child
 
 Chromium replay of the classic files for both releases exposed LiveView.LiveSocket via a getter. Nested runtime checks cannot safely traverse it. An arbitrary liveSocket object stayed clear. Simulated ESM script timing matched after removal. Phoenix Channels timing stayed clear.
 
-Rules and reduced examples are original. Browser recipes simulate visible states locally. They do not run full framework applications. No upstream implementation or artwork included. Use the fallback pending mark review. Probable presence only, subject to independent review and evaluation.
+Rules and reduced examples are original. Browser recipes simulate visible states locally. They do not run full framework applications. No upstream implementation or artwork included. Use the fallback pending mark review. Probable presence only.
 
 The classic client files used for the runtime comparison were https://unpkg.com/phoenix_live_view@0.17.14/priv/static/phoenix_live_view.js and https://unpkg.com/phoenix_live_view@1.2.18/priv/static/phoenix_live_view.js. The same directory also served phoenix_live_view.min.js in 1.2.18.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 2/2 positives and 0/1 control hits.

@@ -19,3 +19,9 @@ The entry keeps original reduced markup, scoring fixtures, and synthetic timing 
 ## Confidence review, 27 December 2026
 
 At 03:25 UTC the `4990e1b` development freeze matched 5/5 positives and 0/11 controls. One iteration retained every outcome. Confirmed targets changed from 0 to 0. Identifying evidence now includes `slickCarouselMarkup + slickCarouselJQueryPlugin + slickCarouselElementBinding`. Chromium initialized Slick 1.8.1 over jQuery 3.7.1. Its markup and both bindings appeared together. jQuery alone stayed clear.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:37 UTC on `981d491`, the freeze matched 5/5 positives and 0/3 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The installed Slick 1.8.1 plugin registers on jQuery 3.7.1. The browser clicks Next and waits for the second slide to become current. Only this page combined the generated track, plugin function and sampled element binding for a Confirmed finding. A jQuery-only gallery shows the same slide, and both cases independently identified jQuery. The existing shared-markup control still activates one supporting DOM check. A hidden jQuery namespace can break the combination.

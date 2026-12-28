@@ -14,7 +14,7 @@ Shared hashed application chunks are ambiguous. A simulated Vite request stayed 
 
 ## Development
 
-Started Mon Dec 28 00:23:52 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a5`. The new ID was unknown with zero existing cases. Empty sources fail compilation, so the seeded freeze used only the supporting `options` check. The 4 missing detections were missing rules or scoring combinations. One iteration recovered 4/4 fixed positives from 0/4. False positives stayed 0/7. Added 0 positives with 0 matches and zero added failures. No control activation for this target and no fixed regression. Focused inspection passed 2 positives and 4 negatives. Stop at development coverage. Proposed supported pending independent review.
+Started Mon Dec 28 00:23:52 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a5`. The new ID was unknown with zero existing cases. Empty sources fail compilation, so the seeded freeze used only the supporting `options` check. The 4 missing detections were missing rules or scoring combinations. One iteration recovered 4/4 fixed positives from 0/4. False positives stayed 0/7. Added 0 positives with 0 matches and zero added failures. No control activation for this target and no fixed regression. Focused inspection passed 2 positives and 4 negatives. Stop at development coverage.
 
 ## Sources
 
@@ -27,3 +27,7 @@ Started Mon Dec 28 00:23:52 UTC 2026 at `3316a8d0fec99ea6aba97b0a06641df29c77e2a
 - [vue-start-client-1.167.48.tgz](https://registry.npmjs.org/@tanstack/vue-start-client/-/vue-start-client-1.167.48.tgz)
 - [Query control](https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.107.2.tgz)
 - [Product site](https://tanstack.com/start)
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/2 positives and 0/1 control hits. The separate supplemental comparison recorded 0/2 positives and 0/2 control hits. The [later application comparison](../../../../docs/research/fullstack-validation.md#trusted-chromium-comparisons) recovered the 1.170.3 example after hydration (1/1, 0/1 control hits). The router alone exposed the shared global, without the Start options.

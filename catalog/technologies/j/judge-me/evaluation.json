@@ -1,0 +1,8 @@
+[
+  {
+    "pattern": "Badge declaration without a loader",
+    "source": "Original storefront fragment based on https://judge.me/help/en/articles/8394958-platform-independent-widgets",
+    "html": "<article><h2>Tea</h2><div data-id=\"8123\" class=\"jdgm-widget jdgm-preview-badge\"></div></article>",
+    "expected": true
+  }
+]

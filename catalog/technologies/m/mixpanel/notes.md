@@ -59,3 +59,9 @@ The [browser SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascrip
 The qualified mixpanel.init call also covers named instances and bootstrap queues. Generic init and track calls are shared by unrelated analytics clients.
 
 At 19:19 UTC on `b183301`, froze 18/18 positive matches and 0/8 control hits. One iteration retained those results, matched the added fixture and recovered the [disclosed declaration](../../../../docs/research/independent-validation.md#declaration-regression-results).
+
+## Chromium development comparison, 28 December 2026
+
+At 05:39 UTC on `981d491`, the freeze matched 19/19 positives and 0/8 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+A minimal local queue supplies options and a synthetic token to the published mixpanel-browser 2.88.0 globals build. The SDK replaces the queue and its loaded callback verifies that tracking is opted out. The four own properties gave a Confirmed finding without service requests. A real opted-out PostHog 1.467.13 client aliased as `mixpanel` activated the loaded, persistence and people checks. It lacked the JSONP callback and correctly identified PostHog alone. The result establishes initialized client presence. Event collection and private imports remain separate questions.

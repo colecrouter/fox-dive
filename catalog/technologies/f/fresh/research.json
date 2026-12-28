@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Early and suffixed state, partial data and direct island boundaries, plus inline runtime and Vite imports."
+    "reason": "The existing 2.x navigation replay kept both markers under main. Require an island name, a decimal props index and the key separator in ordered sibling comments, including nested islands. A split pair in separate containers can occur in examples and cannot establish an island. Keep the 1.x and 2.x state and asset alternatives. Removing comments and state can still hide a static route."
   },
   "resources": {
     "status": "investigated",

@@ -12,8 +12,8 @@
     "reason": "The static namespace survives a CDN prefix on script and stylesheet declarations. Rewriting the namespace removes this signal."
   },
   "timing": {
-    "status": "unavailable",
-    "reason": "Chromium observed chunk requests. A removed hashed chunk on an arbitrary CDN missed because contains checks only declarations. Timing needs host-independent path fragment support."
+    "status": "investigated",
+    "reason": "Chromium retained webpack or main-app on webpack builds and the named Turbopack bootstrap on 16.5.3. Require a script initiator. Dynamic module preloads and copied full filenames can imitate requests. Rewritten paths, unnamed chunks and buffer eviction can hide them."
   },
   "responseHeaders": {
     "status": "investigated",

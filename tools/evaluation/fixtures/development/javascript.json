@@ -1,0 +1,3012 @@
+[
+	{
+		"id": "ajv",
+		"pattern": "JSON Schema validator",
+		"expected": true,
+		"bundle": {
+			"entry": "ajv",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/ajv/v/8.20.0"
+	},
+	{
+		"id": "ajv",
+		"pattern": "JSON Type Definition compiler",
+		"expected": true,
+		"bundle": {
+			"entry": "ajv/dist/jtd",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/ajv/v/8.20.0"
+	},
+	{
+		"id": "ajv",
+		"pattern": "Zod runtime schema validation",
+		"expected": false,
+		"bundle": {
+			"entry": "zod",
+			"exports": ["object", "string", "safeParse"]
+		},
+		"source": "https://www.npmjs.com/package/zod/v/4.6.7"
+	},
+	{
+		"id": "animejs",
+		"pattern": "Timeline sequencing",
+		"expected": true,
+		"bundle": {
+			"entry": "animejs/timeline",
+			"exports": ["createTimeline"]
+		},
+		"source": "https://www.npmjs.com/package/animejs/v/5.1.0"
+	},
+	{
+		"id": "animejs",
+		"pattern": "Draggable widget",
+		"expected": true,
+		"bundle": {
+			"entry": "animejs/draggable",
+			"exports": ["createDraggable"]
+		},
+		"source": "https://www.npmjs.com/package/animejs/v/5.1.0"
+	},
+	{
+		"id": "animejs",
+		"pattern": "GSAP animation timelines",
+		"expected": false,
+		"bundle": {
+			"entry": "gsap",
+			"exports": ["gsap"]
+		},
+		"source": "https://www.npmjs.com/package/gsap/v/3.15.1"
+	},
+	{
+		"id": "axios",
+		"pattern": "Browser request client",
+		"expected": true,
+		"bundle": {
+			"entry": "axios",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/axios/v/1.22.0"
+	},
+	{
+		"id": "axios",
+		"pattern": "Shared HTTP completion helper",
+		"expected": true,
+		"bundle": {
+			"entry": "axios/unsafe/core/settle.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/axios/v/1.22.0"
+	},
+	{
+		"id": "axios",
+		"pattern": "Ky fetch client",
+		"expected": false,
+		"bundle": {
+			"entry": "ky",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/ky/v/2.3.0"
+	},
+	{
+		"id": "big-js",
+		"pattern": "ES module precision arithmetic",
+		"expected": true,
+		"bundle": {
+			"entry": "big.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/big.js/v/7.0.1"
+	},
+	{
+		"id": "big-js",
+		"pattern": "CommonJS constructor",
+		"expected": true,
+		"bundle": {
+			"entry": "big.js/big.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/big.js/v/7.0.1"
+	},
+	{
+		"id": "big-js",
+		"pattern": "Decimal.js precision arithmetic",
+		"expected": false,
+		"bundle": {
+			"entry": "decimal.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/decimal.js/v/10.6.0"
+	},
+	{
+		"id": "bootstrap",
+		"pattern": "Dropdown module with Popper positioning",
+		"expected": true,
+		"bundle": {
+			"entry": "bootstrap/js/dist/dropdown",
+			"exports": ["default"],
+			"owner": "bootstrap",
+			"install": "rendered"
+		},
+		"source": "https://www.npmjs.com/package/bootstrap/v/5.3.9"
+	},
+	{
+		"id": "bootstrap",
+		"pattern": "Popper positioning without the widget",
+		"expected": false,
+		"bundle": {
+			"entry": "@popperjs/core",
+			"exports": ["createPopper"],
+			"owner": "bootstrap",
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@popperjs/core/v/2.11.8"
+	},
+	{
+		"id": "bugsnag-js",
+		"pattern": "Browser notifier wrapper",
+		"expected": true,
+		"bundle": {
+			"entry": "@bugsnag/js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/@bugsnag/js/v/9.1.0"
+	},
+	{
+		"id": "bugsnag-js",
+		"pattern": "Previous major browser notifier",
+		"expected": true,
+		"bundle": {
+			"entry": "@bugsnag/js",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@bugsnag/js/v/8.8.1"
+	},
+	{
+		"id": "bugsnag-js",
+		"pattern": "Serializer without the notifier",
+		"expected": false,
+		"bundle": {
+			"entry": "@bugsnag/safe-json-stringify",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@bugsnag/safe-json-stringify/v/6.1.0"
+	},
+	{
+		"id": "bugsnag-js",
+		"pattern": "Sentry browser error reporting",
+		"expected": false,
+		"bundle": {
+			"entry": "@sentry/browser",
+			"exports": ["init", "captureException"]
+		},
+		"source": "https://www.npmjs.com/package/@sentry/browser/v/11.28.0"
+	},
+	{
+		"id": "canvas-confetti",
+		"pattern": "ES module confetti launcher",
+		"expected": true,
+		"bundle": {
+			"entry": "canvas-confetti",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/canvas-confetti/v/1.9.4"
+	},
+	{
+		"id": "canvas-confetti",
+		"pattern": "Browser distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "canvas-confetti/dist/confetti.browser.js",
+			"exports": [],
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/canvas-confetti/v/1.9.4"
+	},
+	{
+		"id": "canvas-confetti",
+		"pattern": "Confetti.js canvas animation",
+		"expected": false,
+		"bundle": {
+			"entry": "confetti-js",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/confetti-js/v/0.0.18"
+	},
+	{
+		"id": "chroma-js",
+		"pattern": "Full color scale toolkit",
+		"expected": true,
+		"bundle": {
+			"entry": "chroma-js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/chroma-js/v/3.3.0"
+	},
+	{
+		"id": "chroma-js",
+		"pattern": "Light distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "chroma-js/light",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/chroma-js/v/3.3.0"
+	},
+	{
+		"id": "chroma-js",
+		"pattern": "Culori color scale interpolation",
+		"expected": false,
+		"bundle": {
+			"entry": "culori",
+			"exports": ["interpolate", "formatHex"]
+		},
+		"source": "https://www.npmjs.com/package/culori/v/4.0.2"
+	},
+	{
+		"id": "classnames",
+		"pattern": "Class concatenation",
+		"expected": true,
+		"bundle": {
+			"entry": "classnames",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/classnames/v/2.5.1"
+	},
+	{
+		"id": "classnames",
+		"pattern": "CSS module binding",
+		"expected": true,
+		"bundle": {
+			"entry": "classnames/bind",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/classnames/v/2.5.1"
+	},
+	{
+		"id": "classnames",
+		"pattern": "Duplicate class removal",
+		"expected": true,
+		"bundle": {
+			"entry": "classnames/dedupe",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/classnames/v/2.5.1"
+	},
+	{
+		"id": "classnames",
+		"pattern": "Conditional class composition with clsx",
+		"expected": false,
+		"bundle": {
+			"entry": "clsx",
+			"exports": ["clsx"]
+		},
+		"source": "https://www.npmjs.com/package/clsx/v/2.1.1"
+	},
+	{
+		"id": "clsx",
+		"pattern": "Conditional class composition",
+		"expected": true,
+		"bundle": {
+			"entry": "clsx",
+			"exports": ["clsx"]
+		},
+		"source": "https://www.npmjs.com/package/clsx/v/2.1.1"
+	},
+	{
+		"id": "clsx",
+		"pattern": "String-only implementation",
+		"expected": true,
+		"bundle": {
+			"entry": "clsx/lite",
+			"exports": ["clsx"]
+		},
+		"source": "https://www.npmjs.com/package/clsx/v/2.1.1"
+	},
+	{
+		"id": "clsx",
+		"pattern": "Classnames with duplicate removal",
+		"expected": false,
+		"bundle": {
+			"entry": "classnames/dedupe",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/classnames/v/2.5.1"
+	},
+	{
+		"id": "clsx",
+		"pattern": "Classnames without deduplication",
+		"expected": false,
+		"bundle": {
+			"entry": "classnames",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/classnames/v/2.5.1"
+	},
+	{
+		"id": "core-js",
+		"pattern": "Promise polyfill",
+		"expected": true,
+		"bundle": {
+			"entry": "core-js/es/promise",
+			"exports": [],
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/core-js/v/3.52.0"
+	},
+	{
+		"id": "core-js",
+		"pattern": "Iterator helpers",
+		"expected": true,
+		"bundle": {
+			"entry": "core-js/actual/iterator",
+			"exports": [],
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/core-js/v/3.52.0"
+	},
+	{
+		"id": "core-js",
+		"pattern": "Pure Promise helpers without global patching",
+		"expected": false,
+		"bundle": {
+			"entry": "core-js-pure/es/promise",
+			"exports": ["default"],
+			"install": "inputs"
+		},
+		"source": "https://www.npmjs.com/package/core-js-pure/v/3.52.0"
+	},
+	{
+		"id": "core-js",
+		"pattern": "Pure iterator helpers",
+		"expected": false,
+		"bundle": {
+			"entry": "core-js-pure/actual/iterator",
+			"exports": ["default"],
+			"install": "inputs"
+		},
+		"source": "https://www.npmjs.com/package/core-js-pure/v/3.52.0"
+	},
+	{
+		"id": "culori",
+		"pattern": "CSS color parsing and conversion",
+		"expected": true,
+		"bundle": {
+			"entry": "culori",
+			"exports": ["parse", "formatHex"]
+		},
+		"source": "https://www.npmjs.com/package/culori/v/4.0.2"
+	},
+	{
+		"id": "culori",
+		"pattern": "Interpolation without parsing helpers",
+		"expected": true,
+		"bundle": {
+			"entry": "culori/fn",
+			"exports": ["interpolate"]
+		},
+		"source": "https://www.npmjs.com/package/culori/v/4.0.2"
+	},
+	{
+		"id": "culori",
+		"pattern": "Chroma light color conversion",
+		"expected": false,
+		"bundle": {
+			"entry": "chroma-js/light",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/chroma-js/v/3.3.0"
+	},
+	{
+		"id": "d3-color",
+		"pattern": "Perceptual and cylindrical color spaces",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-color",
+			"exports": ["lab", "hcl"]
+		},
+		"source": "https://www.npmjs.com/package/d3-color/v/3.1.1"
+	},
+	{
+		"id": "d3-color",
+		"pattern": "HSL color parsing in the modular build",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-color",
+			"exports": ["hsl"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/d3-color/v/3.0.1"
+	},
+	{
+		"id": "d3-color",
+		"pattern": "Culori color conversion",
+		"expected": false,
+		"bundle": {
+			"entry": "culori",
+			"exports": ["converter", "formatRgb"]
+		},
+		"source": "https://www.npmjs.com/package/culori/v/4.0.2"
+	},
+	{
+		"id": "d3-ease",
+		"pattern": "Elastic easing",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-ease",
+			"exports": ["easeElasticOut"]
+		},
+		"source": "https://www.npmjs.com/package/d3-ease/v/3.0.2"
+	},
+	{
+		"id": "d3-ease",
+		"pattern": "Piecewise bounce easing",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-ease",
+			"exports": ["easeBounceInOut"]
+		},
+		"source": "https://www.npmjs.com/package/d3-ease/v/3.0.2"
+	},
+	{
+		"id": "d3-ease",
+		"pattern": "Linear timing in the modular build",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-ease",
+			"exports": ["easeLinear"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/d3-ease/v/3.0.1"
+	},
+	{
+		"id": "d3-ease",
+		"pattern": "Anime.js easing functions",
+		"expected": false,
+		"bundle": {
+			"entry": "animejs/easings",
+			"exports": ["eases"]
+		},
+		"source": "https://www.npmjs.com/package/animejs/v/5.1.0"
+	},
+	{
+		"id": "d3-format",
+		"pattern": "Locale-specific number formatting",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-format",
+			"exports": ["formatLocale"]
+		},
+		"source": "https://www.npmjs.com/package/d3-format/v/3.1.3"
+	},
+	{
+		"id": "d3-format",
+		"pattern": "Prefix precision for chart labels",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-format",
+			"exports": ["precisionPrefix", "precisionRound"]
+		},
+		"source": "https://www.npmjs.com/package/d3-format/v/3.1.3"
+	},
+	{
+		"id": "d3-format",
+		"pattern": "Numeral number formatting",
+		"expected": false,
+		"bundle": {
+			"entry": "numeral",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/numeral/v/2.0.6"
+	},
+	{
+		"id": "d3-interpolate",
+		"pattern": "Gradient interpolation",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-interpolate",
+			"exports": ["interpolateRgbBasis"]
+		},
+		"source": "https://www.npmjs.com/package/d3-interpolate/v/3.0.2"
+	},
+	{
+		"id": "d3-interpolate",
+		"pattern": "SVG transforms in the modular build",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-interpolate",
+			"exports": ["interpolateTransformSvg"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/d3-interpolate/v/3.0.1"
+	},
+	{
+		"id": "d3-interpolate",
+		"pattern": "D3 color parser without interpolation",
+		"expected": false,
+		"bundle": {
+			"entry": "d3-color",
+			"exports": ["color", "rgb"]
+		},
+		"source": "https://www.npmjs.com/package/d3-color/v/3.1.1"
+	},
+	{
+		"id": "d3-interpolate",
+		"pattern": "Culori gradients",
+		"expected": false,
+		"bundle": {
+			"entry": "culori",
+			"exports": ["interpolate"]
+		},
+		"source": "https://www.npmjs.com/package/culori/v/4.0.2"
+	},
+	{
+		"id": "d3-path",
+		"pattern": "Path builder",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-path",
+			"exports": ["path"]
+		},
+		"source": "https://www.npmjs.com/package/d3-path/v/3.1.1"
+	},
+	{
+		"id": "d3-path",
+		"pattern": "Rounded path serialization",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-path",
+			"exports": ["pathRound"]
+		},
+		"source": "https://www.npmjs.com/package/d3-path/v/3.1.1"
+	},
+	{
+		"id": "d3-path",
+		"pattern": "Three.js shape paths",
+		"expected": false,
+		"bundle": {
+			"entry": "three",
+			"exports": ["Path", "ShapePath"]
+		},
+		"source": "https://www.npmjs.com/package/three/v/0.187.0"
+	},
+	{
+		"id": "d3-path",
+		"pattern": "D3 spline without path serialization",
+		"expected": false,
+		"bundle": {
+			"entry": "d3-shape",
+			"exports": ["curveBasis"]
+		},
+		"source": "https://www.npmjs.com/package/d3-shape/v/3.2.1"
+	},
+	{
+		"id": "d3-scale",
+		"pattern": "Band and point layout",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-scale",
+			"exports": ["scaleBand", "scalePoint"]
+		},
+		"source": "https://www.npmjs.com/package/d3-scale/v/4.0.3"
+	},
+	{
+		"id": "d3-scale",
+		"pattern": "Continuous time scale",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-scale",
+			"exports": ["scaleUtc"]
+		},
+		"source": "https://www.npmjs.com/package/d3-scale/v/4.0.3"
+	},
+	{
+		"id": "d3-scale",
+		"pattern": "D3 interpolation without scales",
+		"expected": false,
+		"bundle": {
+			"entry": "d3-interpolate",
+			"exports": ["interpolateNumber", "interpolateRgb"]
+		},
+		"source": "https://www.npmjs.com/package/d3-interpolate/v/3.0.2"
+	},
+	{
+		"id": "d3-scale",
+		"pattern": "D3 tick generation alone",
+		"expected": false,
+		"bundle": {
+			"entry": "d3-array",
+			"exports": ["ticks", "tickStep"]
+		},
+		"source": "https://www.npmjs.com/package/d3-array/v/3.2.5"
+	},
+	{
+		"id": "d3-selection",
+		"pattern": "Create and select SVG nodes",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-selection",
+			"exports": ["create", "selectAll"]
+		},
+		"source": "https://www.npmjs.com/package/d3-selection/v/3.0.1"
+	},
+	{
+		"id": "d3-selection",
+		"pattern": "Pointer coordinates without selection construction",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-selection",
+			"exports": ["pointer", "pointers"]
+		},
+		"source": "https://www.npmjs.com/package/d3-selection/v/3.0.1"
+	},
+	{
+		"id": "d3-selection",
+		"pattern": "jQuery element selection",
+		"expected": false,
+		"bundle": {
+			"entry": "jquery",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/jquery/v/4.1.0"
+	},
+	{
+		"id": "d3-time",
+		"pattern": "UTC calendar intervals in the modular build",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-time",
+			"exports": ["utcMonth", "utcYear"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/d3-time/v/3.0.0"
+	},
+	{
+		"id": "d3-time",
+		"pattern": "Time axis ticks",
+		"expected": true,
+		"bundle": {
+			"entry": "d3-time",
+			"exports": ["timeTicks", "timeTickInterval"]
+		},
+		"source": "https://www.npmjs.com/package/d3-time/v/3.1.1"
+	},
+	{
+		"id": "d3-time",
+		"pattern": "Date-fns calendar intervals",
+		"expected": false,
+		"bundle": {
+			"entry": "date-fns",
+			"exports": ["eachMonthOfInterval", "startOfWeek"]
+		},
+		"source": "https://www.npmjs.com/package/date-fns/v/4.4.0"
+	},
+	{
+		"id": "date-fns",
+		"pattern": "ISO parsing and formatting",
+		"expected": true,
+		"bundle": {
+			"entry": "date-fns",
+			"exports": ["parseISO", "formatISO"]
+		},
+		"source": "https://www.npmjs.com/package/date-fns/v/4.4.0"
+	},
+	{
+		"id": "date-fns",
+		"pattern": "Calendar interval subpath",
+		"expected": true,
+		"bundle": {
+			"entry": "date-fns/eachDayOfInterval",
+			"exports": ["eachDayOfInterval"]
+		},
+		"source": "https://www.npmjs.com/package/date-fns/v/4.4.0"
+	},
+	{
+		"id": "date-fns",
+		"pattern": "Luxon calendar intervals",
+		"expected": false,
+		"bundle": {
+			"entry": "luxon",
+			"exports": ["DateTime", "Interval"]
+		},
+		"source": "https://www.npmjs.com/package/luxon/v/3.7.2"
+	},
+	{
+		"id": "dayjs",
+		"pattern": "Packaged Day.js constructor",
+		"expected": true,
+		"bundle": {
+			"entry": "dayjs",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dayjs/v/1.11.23"
+	},
+	{
+		"id": "dayjs",
+		"pattern": "Source ES module",
+		"expected": true,
+		"bundle": {
+			"entry": "dayjs/esm/index.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dayjs/v/1.11.23"
+	},
+	{
+		"id": "dayjs",
+		"pattern": "Moment date manipulation",
+		"expected": false,
+		"bundle": {
+			"entry": "moment",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/moment/v/2.31.0"
+	},
+	{
+		"id": "decimal-js",
+		"pattern": "Big.js precision arithmetic",
+		"expected": false,
+		"bundle": {
+			"entry": "big.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/big.js/v/7.0.1"
+	},
+	{
+		"id": "dexie",
+		"pattern": "IndexedDB database class",
+		"expected": true,
+		"bundle": {
+			"entry": "dexie",
+			"exports": ["Dexie"]
+		},
+		"source": "https://www.npmjs.com/package/dexie/v/4.4.7"
+	},
+	{
+		"id": "dexie",
+		"pattern": "Preminified browser distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "dexie/dist/dexie.min.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dexie/v/4.4.7"
+	},
+	{
+		"id": "dexie",
+		"pattern": "Thin IndexedDB wrapper",
+		"expected": false,
+		"bundle": {
+			"entry": "idb",
+			"exports": ["openDB", "deleteDB"]
+		},
+		"source": "https://www.npmjs.com/package/idb/v/8.0.4"
+	},
+	{
+		"id": "dexie",
+		"pattern": "LocalForage storage adapter",
+		"expected": false,
+		"bundle": {
+			"entry": "localforage",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/localforage/v/1.10.0"
+	},
+	{
+		"id": "dompurify",
+		"pattern": "ES module HTML sanitizer",
+		"expected": true,
+		"bundle": {
+			"entry": "dompurify",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dompurify/v/3.5.1"
+	},
+	{
+		"id": "dompurify",
+		"pattern": "Minified browser sanitizer",
+		"expected": true,
+		"bundle": {
+			"entry": "dompurify/purify.min.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dompurify/v/3.5.1"
+	},
+	{
+		"id": "dompurify",
+		"pattern": "Sanitize-html parser and allowlist",
+		"expected": false,
+		"bundle": {
+			"entry": "sanitize-html",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/sanitize-html/v/2.19.0"
+	},
+	{
+		"id": "effect-ui",
+		"pattern": "HTML host mount",
+		"expected": true,
+		"bundle": {
+			"entry": "effect/ui/html/BrowserHost",
+			"exports": ["mount"],
+			"owner": "effect/dist/ui"
+		},
+		"source": "https://www.npmjs.com/package/effect/v/4.2.1"
+	},
+	{
+		"id": "effect-ui",
+		"pattern": "Hydration without server rendering",
+		"expected": true,
+		"bundle": {
+			"entry": "effect/ui/html/HtmlHydrate",
+			"exports": ["hydrate"],
+			"owner": "effect/dist/ui"
+		},
+		"source": "https://www.npmjs.com/package/effect/v/4.2.1"
+	},
+	{
+		"id": "effect-ui",
+		"pattern": "Component declaration without mounting",
+		"expected": true,
+		"bundle": {
+			"entry": "effect/ui/html/Html",
+			"exports": ["component"],
+			"owner": "effect/dist/ui"
+		},
+		"source": "https://www.npmjs.com/package/effect/v/4.2.1"
+	},
+	{
+		"id": "effect-ui",
+		"pattern": "Plain Effect runtime",
+		"expected": false,
+		"bundle": {
+			"entry": "effect/Effect",
+			"exports": ["succeed", "runPromise"],
+			"owner": "effect/dist/ui"
+		},
+		"source": "https://www.npmjs.com/package/effect/v/4.2.1"
+	},
+	{
+		"id": "effect-ui",
+		"pattern": "Lit HTML rendering",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-html",
+			"exports": ["render", "html"],
+			"owner": "effect/dist/ui"
+		},
+		"source": "https://www.npmjs.com/package/lit-html/v/3.3.3"
+	},
+	{
+		"id": "elm",
+		"pattern": "Published Elm worker with Generate.init",
+		"expected": true,
+		"bundle": {
+			"entry": "elm-codegen/dist/gen-package.js",
+			"exports": [],
+			"owner": "elm-codegen",
+			"install": "development",
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/elm-codegen/v/0.6.3"
+	},
+	{
+		"id": "elm",
+		"pattern": "Redux update loop without Elm",
+		"expected": false,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["createStore", "applyMiddleware"],
+			"owner": "elm-codegen"
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "eventemitter3",
+		"pattern": "EventEmitter3 web emitter",
+		"expected": true,
+		"bundle": {
+			"entry": "eventemitter3",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/eventemitter3/v/5.0.4"
+	},
+	{
+		"id": "eventemitter3",
+		"pattern": "Previous major emitter",
+		"expected": true,
+		"bundle": {
+			"entry": "eventemitter3",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/eventemitter3/v/4.0.7"
+	},
+	{
+		"id": "eventemitter3",
+		"pattern": "Node-compatible EventEmitter",
+		"expected": false,
+		"bundle": {
+			"entry": "events",
+			"exports": ["EventEmitter"]
+		},
+		"source": "https://www.npmjs.com/package/events/v/3.3.0"
+	},
+	{
+		"id": "eventemitter3",
+		"pattern": "Mitt event bus",
+		"expected": false,
+		"bundle": {
+			"entry": "mitt",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/mitt/v/3.0.1"
+	},
+	{
+		"id": "events",
+		"pattern": "Node event shim",
+		"expected": true,
+		"bundle": {
+			"entry": "events",
+			"exports": ["EventEmitter"]
+		},
+		"source": "https://www.npmjs.com/package/events/v/3.3.0"
+	},
+	{
+		"id": "events",
+		"pattern": "Older shim",
+		"expected": true,
+		"bundle": {
+			"entry": "events",
+			"exports": ["EventEmitter"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/events/v/2.1.0"
+	},
+	{
+		"id": "events",
+		"pattern": "EventEmitter3 browser emitter",
+		"expected": false,
+		"bundle": {
+			"entry": "eventemitter3",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/eventemitter3/v/5.0.4"
+	},
+	{
+		"id": "fast-deep-equal",
+		"pattern": "Object and array equality",
+		"expected": true,
+		"bundle": {
+			"entry": "fast-deep-equal",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/fast-deep-equal/v/3.1.3"
+	},
+	{
+		"id": "fast-deep-equal",
+		"pattern": "Map and Set support with React elements",
+		"expected": true,
+		"bundle": {
+			"entry": "fast-deep-equal/es6/react",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/fast-deep-equal/v/3.1.3"
+	},
+	{
+		"id": "fast-deep-equal",
+		"pattern": "Lodash deep comparison",
+		"expected": false,
+		"bundle": {
+			"entry": "lodash-es/isEqual.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/lodash-es/v/4.18.1"
+	},
+	{
+		"id": "fast-deep-equal",
+		"pattern": "Dequal deep comparison",
+		"expected": false,
+		"bundle": {
+			"entry": "dequal",
+			"exports": ["dequal"],
+			"install": "inputs"
+		},
+		"source": "https://www.npmjs.com/package/dequal/v/2.0.3"
+	},
+	{
+		"id": "fast-xml-parser",
+		"pattern": "Parse and validate XML",
+		"expected": true,
+		"bundle": {
+			"entry": "fast-xml-parser",
+			"exports": ["XMLParser", "XMLValidator"]
+		},
+		"source": "https://www.npmjs.com/package/fast-xml-parser/v/5.12.1"
+	},
+	{
+		"id": "fast-xml-parser",
+		"pattern": "Serialize XML only",
+		"expected": true,
+		"bundle": {
+			"entry": "fast-xml-parser",
+			"exports": ["XMLBuilder"]
+		},
+		"source": "https://www.npmjs.com/package/fast-xml-parser/v/5.12.1"
+	},
+	{
+		"id": "fast-xml-parser",
+		"pattern": "HTML parser and sanitizer",
+		"expected": false,
+		"bundle": {
+			"entry": "sanitize-html",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/sanitize-html/v/2.19.0"
+	},
+	{
+		"id": "fflate",
+		"pattern": "Streaming ZIP reader",
+		"expected": true,
+		"bundle": {
+			"entry": "fflate",
+			"exports": ["Unzip", "UnzipInflate"]
+		},
+		"source": "https://www.npmjs.com/package/fflate/v/0.8.4"
+	},
+	{
+		"id": "fflate",
+		"pattern": "Browser gzip streaming",
+		"expected": true,
+		"bundle": {
+			"entry": "fflate/browser",
+			"exports": ["Gzip", "Gunzip"]
+		},
+		"source": "https://www.npmjs.com/package/fflate/v/0.8.4"
+	},
+	{
+		"id": "fflate",
+		"pattern": "Pako streaming compression",
+		"expected": false,
+		"bundle": {
+			"entry": "pako",
+			"exports": ["Deflate", "Inflate"]
+		},
+		"source": "https://www.npmjs.com/package/pako/v/3.0.3"
+	},
+	{
+		"id": "fflate",
+		"pattern": "JSZip archive management",
+		"expected": false,
+		"bundle": {
+			"entry": "jszip",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/jszip/v/3.10.2"
+	},
+	{
+		"id": "floating-ui-core",
+		"pattern": "Platform-neutral positioning engine",
+		"expected": true,
+		"bundle": {
+			"entry": "@floating-ui/core",
+			"exports": ["computePosition", "detectOverflow"]
+		},
+		"source": "https://www.npmjs.com/package/@floating-ui/core/v/1.8.1"
+	},
+	{
+		"id": "floating-ui-core",
+		"pattern": "Collision middleware without computePosition",
+		"expected": true,
+		"bundle": {
+			"entry": "@floating-ui/core",
+			"exports": ["shift", "flip", "offset"]
+		},
+		"source": "https://www.npmjs.com/package/@floating-ui/core/v/1.8.1"
+	},
+	{
+		"id": "floating-ui-core",
+		"pattern": "Popper placement engine",
+		"expected": false,
+		"bundle": {
+			"entry": "@popperjs/core",
+			"exports": ["createPopper"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@popperjs/core/v/2.11.8"
+	},
+	{
+		"id": "floating-ui-dom",
+		"pattern": "Browser positioning with automatic updates",
+		"expected": true,
+		"bundle": {
+			"entry": "@floating-ui/dom",
+			"exports": ["computePosition", "autoUpdate"]
+		},
+		"source": "https://www.npmjs.com/package/@floating-ui/dom/v/1.8.1"
+	},
+	{
+		"id": "floating-ui-dom",
+		"pattern": "DOM platform adapter",
+		"expected": true,
+		"bundle": {
+			"entry": "@floating-ui/dom",
+			"exports": ["platform"]
+		},
+		"source": "https://www.npmjs.com/package/@floating-ui/dom/v/1.8.1"
+	},
+	{
+		"id": "floating-ui-dom",
+		"pattern": "Platform-neutral Floating UI core only",
+		"expected": false,
+		"bundle": {
+			"entry": "@floating-ui/core",
+			"exports": ["computePosition", "shift"]
+		},
+		"source": "https://www.npmjs.com/package/@floating-ui/core/v/1.8.1"
+	},
+	{
+		"id": "floating-ui-dom",
+		"pattern": "Popper browser placement",
+		"expected": false,
+		"bundle": {
+			"entry": "@popperjs/core",
+			"exports": ["createPopper"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@popperjs/core/v/2.11.8"
+	},
+	{
+		"id": "formik",
+		"pattern": "Form context and fields",
+		"expected": true,
+		"bundle": {
+			"entry": "formik",
+			"exports": ["Formik", "Form", "Field"]
+		},
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9"
+	},
+	{
+		"id": "formik",
+		"pattern": "Form and field hooks",
+		"expected": true,
+		"bundle": {
+			"entry": "formik",
+			"exports": ["useFormik", "useField"]
+		},
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9"
+	},
+	{
+		"id": "formik",
+		"pattern": "React Hook Form context",
+		"expected": false,
+		"bundle": {
+			"entry": "react-hook-form",
+			"exports": ["FormProvider", "useForm"]
+		},
+		"source": "https://www.npmjs.com/package/react-hook-form/v/7.94.0"
+	},
+	{
+		"id": "gsap",
+		"pattern": "Timeline engine",
+		"expected": true,
+		"bundle": {
+			"entry": "gsap",
+			"exports": ["gsap"]
+		},
+		"source": "https://www.npmjs.com/package/gsap/v/3.15.1"
+	},
+	{
+		"id": "gsap",
+		"pattern": "ScrollTrigger plugin",
+		"expected": true,
+		"bundle": {
+			"entry": "gsap/ScrollTrigger",
+			"exports": ["ScrollTrigger"]
+		},
+		"source": "https://www.npmjs.com/package/gsap/v/3.15.1"
+	},
+	{
+		"id": "gsap",
+		"pattern": "Anime.js timeline",
+		"expected": false,
+		"bundle": {
+			"entry": "animejs",
+			"exports": ["createTimeline", "animate"]
+		},
+		"source": "https://www.npmjs.com/package/animejs/v/5.1.0"
+	},
+	{
+		"id": "highlight-js",
+		"pattern": "Common language bundle",
+		"expected": true,
+		"bundle": {
+			"entry": "highlight.js/lib/common",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/highlight.js/v/11.13.0"
+	},
+	{
+		"id": "highlight-js",
+		"pattern": "Core without language registration",
+		"expected": true,
+		"bundle": {
+			"entry": "highlight.js/lib/core",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/highlight.js/v/11.13.0"
+	},
+	{
+		"id": "highlight-js",
+		"pattern": "Prism syntax highlighting",
+		"expected": false,
+		"bundle": {
+			"entry": "prismjs",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/prismjs/v/1.30.0"
+	},
+	{
+		"id": "htm",
+		"pattern": "Template tag compiler",
+		"expected": true,
+		"bundle": {
+			"entry": "htm",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/htm/v/3.1.1"
+	},
+	{
+		"id": "htm",
+		"pattern": "Standalone Preact template distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "htm/preact/standalone",
+			"exports": ["html", "render"]
+		},
+		"source": "https://www.npmjs.com/package/htm/v/3.1.1"
+	},
+	{
+		"id": "htm",
+		"pattern": "Preact runtime without HTM",
+		"expected": false,
+		"bundle": {
+			"entry": "preact",
+			"exports": ["h", "render"]
+		},
+		"source": "https://www.npmjs.com/package/preact/v/11.3.0"
+	},
+	{
+		"id": "htm",
+		"pattern": "Lit template tag",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-html",
+			"exports": ["html", "render"]
+		},
+		"source": "https://www.npmjs.com/package/lit-html/v/3.3.3"
+	},
+	{
+		"id": "idb",
+		"pattern": "Database open and delete",
+		"expected": true,
+		"bundle": {
+			"entry": "idb",
+			"exports": ["openDB", "deleteDB"]
+		},
+		"source": "https://www.npmjs.com/package/idb/v/8.0.4"
+	},
+	{
+		"id": "idb",
+		"pattern": "IndexedDB object wrapping",
+		"expected": true,
+		"bundle": {
+			"entry": "idb",
+			"exports": ["wrap", "unwrap"]
+		},
+		"source": "https://www.npmjs.com/package/idb/v/8.0.4"
+	},
+	{
+		"id": "idb",
+		"pattern": "Dexie database class",
+		"expected": false,
+		"bundle": {
+			"entry": "dexie",
+			"exports": ["Dexie"]
+		},
+		"source": "https://www.npmjs.com/package/dexie/v/4.4.7"
+	},
+	{
+		"id": "immer",
+		"pattern": "Immutable updates and patch application",
+		"expected": true,
+		"bundle": {
+			"entry": "immer",
+			"exports": ["produceWithPatches", "applyPatches"]
+		},
+		"source": "https://www.npmjs.com/package/immer/v/11.2.15"
+	},
+	{
+		"id": "immer",
+		"pattern": "Draft lifecycle without produce",
+		"expected": true,
+		"bundle": {
+			"entry": "immer",
+			"exports": ["createDraft", "finishDraft"]
+		},
+		"source": "https://www.npmjs.com/package/immer/v/11.2.15"
+	},
+	{
+		"id": "immer",
+		"pattern": "Immutable Ramda updates",
+		"expected": false,
+		"bundle": {
+			"entry": "ramda",
+			"exports": ["assocPath", "dissocPath"]
+		},
+		"source": "https://www.npmjs.com/package/ramda/v/0.32.0"
+	},
+	{
+		"id": "joi",
+		"pattern": "Browser schema validator",
+		"expected": true,
+		"bundle": {
+			"entry": "joi",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/joi/v/18.3.2"
+	},
+	{
+		"id": "joi",
+		"pattern": "Previous major browser validator",
+		"expected": true,
+		"bundle": {
+			"entry": "joi",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/joi/v/17.13.3"
+	},
+	{
+		"id": "joi",
+		"pattern": "Yup runtime validation",
+		"expected": false,
+		"bundle": {
+			"entry": "yup",
+			"exports": ["object", "string", "number"]
+		},
+		"source": "https://www.npmjs.com/package/yup/v/1.7.1"
+	},
+	{
+		"id": "jotai",
+		"pattern": "Vanilla atom store",
+		"expected": true,
+		"bundle": {
+			"entry": "jotai/vanilla",
+			"exports": ["createStore", "atom"]
+		},
+		"source": "https://www.npmjs.com/package/jotai/v/3.1.0"
+	},
+	{
+		"id": "jotai",
+		"pattern": "Persistent and derived atoms",
+		"expected": true,
+		"bundle": {
+			"entry": "jotai/vanilla/utils",
+			"exports": ["atomWithStorage", "selectAtom"]
+		},
+		"source": "https://www.npmjs.com/package/jotai/v/3.1.0"
+	},
+	{
+		"id": "jotai",
+		"pattern": "Zustand vanilla store",
+		"expected": false,
+		"bundle": {
+			"entry": "zustand/vanilla",
+			"exports": ["createStore"]
+		},
+		"source": "https://www.npmjs.com/package/zustand/v/5.1.0"
+	},
+	{
+		"id": "jotai",
+		"pattern": "Preact reactive primitives",
+		"expected": false,
+		"bundle": {
+			"entry": "@preact/signals-core",
+			"exports": ["signal", "computed"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals-core/v/1.15.0"
+	},
+	{
+		"id": "jquery",
+		"pattern": "Full browser library",
+		"expected": true,
+		"bundle": {
+			"entry": "jquery",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/jquery/v/4.1.0"
+	},
+	{
+		"id": "jquery",
+		"pattern": "Slim build without AJAX or effects",
+		"expected": true,
+		"bundle": {
+			"entry": "jquery/slim",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/jquery/v/4.1.0"
+	},
+	{
+		"id": "jquery",
+		"pattern": "Cash DOM utility",
+		"expected": false,
+		"bundle": {
+			"entry": "cash-dom",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/cash-dom/v/8.1.5"
+	},
+	{
+		"id": "ky",
+		"pattern": "Fetch request client",
+		"expected": true,
+		"bundle": {
+			"entry": "ky",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/ky/v/2.3.0"
+	},
+	{
+		"id": "ky",
+		"pattern": "Previous major HTTP error helper",
+		"expected": true,
+		"bundle": {
+			"entry": "ky",
+			"exports": ["HTTPError"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/ky/v/1.11.0"
+	},
+	{
+		"id": "ky",
+		"pattern": "Axios request client",
+		"expected": false,
+		"bundle": {
+			"entry": "axios",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/axios/v/1.22.0"
+	},
+	{
+		"id": "lightning-web-components",
+		"pattern": "Register and create a component",
+		"expected": true,
+		"bundle": {
+			"entry": "@lwc/engine-dom",
+			"exports": ["registerComponent", "LightningElement", "createElement"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@lwc/engine-dom/v/9.7.2"
+	},
+	{
+		"id": "lightning-web-components",
+		"pattern": "Browser element superclass",
+		"expected": true,
+		"bundle": {
+			"entry": "@lwc/engine-dom",
+			"exports": ["LightningElement"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@lwc/engine-dom/v/9.7.2"
+	},
+	{
+		"id": "lightning-web-components",
+		"pattern": "LWC runtime flags without the engine",
+		"expected": false,
+		"bundle": {
+			"entry": "@lwc/features",
+			"exports": ["setFeatureFlag", "runtimeFlags"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@lwc/features/v/9.7.2"
+	},
+	{
+		"id": "lightning-web-components",
+		"pattern": "Lit custom elements",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-element",
+			"exports": ["LitElement"]
+		},
+		"source": "https://www.npmjs.com/package/lit-element/v/4.2.2"
+	},
+	{
+		"id": "lit",
+		"pattern": "Lit polyfill support distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "lit/polyfill-support.js",
+			"exports": [],
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/lit/v/3.3.3"
+	},
+	{
+		"id": "lit",
+		"pattern": "Lit 2 compatibility distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "lit/polyfill-support.js",
+			"exports": [],
+			"install": "development",
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/lit/v/2.8.0"
+	},
+	{
+		"id": "lit",
+		"pattern": "Lit HTML templates without the umbrella package",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-html",
+			"exports": ["html", "render"]
+		},
+		"source": "https://www.npmjs.com/package/lit-html/v/3.3.3"
+	},
+	{
+		"id": "lit",
+		"pattern": "LitElement without the umbrella package",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-element",
+			"exports": ["LitElement"]
+		},
+		"source": "https://www.npmjs.com/package/lit-element/v/4.2.2"
+	},
+	{
+		"id": "lit-element",
+		"pattern": "Reactive element subclass base",
+		"expected": true,
+		"bundle": {
+			"entry": "lit-element",
+			"exports": ["LitElement"]
+		},
+		"source": "https://www.npmjs.com/package/lit-element/v/4.2.2"
+	},
+	{
+		"id": "lit-element",
+		"pattern": "LitElement 3 distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "lit-element/lit-element.js",
+			"exports": ["LitElement"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/lit-element/v/3.3.3"
+	},
+	{
+		"id": "lit-element",
+		"pattern": "Templates without custom elements",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-html",
+			"exports": ["html", "render"]
+		},
+		"source": "https://www.npmjs.com/package/lit-html/v/3.3.3"
+	},
+	{
+		"id": "lit-html",
+		"pattern": "Server-safe static template tag",
+		"expected": true,
+		"bundle": {
+			"entry": "lit-html/static.js",
+			"exports": ["html", "unsafeStatic"]
+		},
+		"source": "https://www.npmjs.com/package/lit-html/v/3.3.3"
+	},
+	{
+		"id": "lit-html",
+		"pattern": "HTM standalone templates",
+		"expected": false,
+		"bundle": {
+			"entry": "htm",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/htm/v/3.1.1"
+	},
+	{
+		"id": "lodash-es",
+		"pattern": "Deep path reads and object merging",
+		"expected": true,
+		"bundle": {
+			"entry": "lodash-es",
+			"exports": ["get", "merge"]
+		},
+		"source": "https://www.npmjs.com/package/lodash-es/v/4.18.1"
+	},
+	{
+		"id": "lodash-es",
+		"pattern": "Debounce subpath",
+		"expected": true,
+		"bundle": {
+			"entry": "lodash-es/debounce.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/lodash-es/v/4.18.1"
+	},
+	{
+		"id": "lodash-es",
+		"pattern": "Ramda path reads and merging",
+		"expected": false,
+		"bundle": {
+			"entry": "ramda",
+			"exports": ["path", "mergeDeepRight"]
+		},
+		"source": "https://www.npmjs.com/package/ramda/v/0.32.0"
+	},
+	{
+		"id": "lodash-es",
+		"pattern": "Standalone Lodash debounce",
+		"expected": false,
+		"bundle": {
+			"entry": "lodash.debounce",
+			"exports": ["default"],
+			"install": "inputs"
+		},
+		"source": "https://www.npmjs.com/package/lodash.debounce/v/4.0.8"
+	},
+	{
+		"id": "luxon",
+		"pattern": "Intervals and durations",
+		"expected": true,
+		"bundle": {
+			"entry": "luxon",
+			"exports": ["Duration", "Interval"]
+		},
+		"source": "https://www.npmjs.com/package/luxon/v/3.7.2"
+	},
+	{
+		"id": "luxon",
+		"pattern": "Previous major time zone helpers",
+		"expected": true,
+		"bundle": {
+			"entry": "luxon",
+			"exports": ["IANAZone", "FixedOffsetZone"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/luxon/v/2.5.2"
+	},
+	{
+		"id": "luxon",
+		"pattern": "Date-fns durations",
+		"expected": false,
+		"bundle": {
+			"entry": "date-fns",
+			"exports": ["formatDuration", "intervalToDuration"]
+		},
+		"source": "https://www.npmjs.com/package/date-fns/v/4.4.0"
+	},
+	{
+		"id": "markdown-it",
+		"pattern": "Markdown parser",
+		"expected": true,
+		"bundle": {
+			"entry": "markdown-it",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/markdown-it/v/15.1.1"
+	},
+	{
+		"id": "markdown-it",
+		"pattern": "Browser distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "markdown-it/browser",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/markdown-it/v/15.1.1"
+	},
+	{
+		"id": "markdown-it",
+		"pattern": "Marked parser",
+		"expected": false,
+		"bundle": {
+			"entry": "marked",
+			"exports": ["marked"]
+		},
+		"source": "https://www.npmjs.com/package/marked/v/18.4.2"
+	},
+	{
+		"id": "marked",
+		"pattern": "Lexer and parser",
+		"expected": true,
+		"bundle": {
+			"entry": "marked",
+			"exports": ["Lexer", "Parser"]
+		},
+		"source": "https://www.npmjs.com/package/marked/v/18.4.2"
+	},
+	{
+		"id": "marked",
+		"pattern": "Earlier Markdown rendering and extensions",
+		"expected": true,
+		"bundle": {
+			"entry": "marked",
+			"exports": ["Marked", "Renderer"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/marked/v/15.0.12"
+	},
+	{
+		"id": "marked",
+		"pattern": "Markdown-it parser",
+		"expected": false,
+		"bundle": {
+			"entry": "markdown-it",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/markdown-it/v/15.1.1"
+	},
+	{
+		"id": "mitt",
+		"pattern": "Event bus",
+		"expected": true,
+		"bundle": {
+			"entry": "mitt",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/mitt/v/3.0.1"
+	},
+	{
+		"id": "mitt",
+		"pattern": "Previous major event bus",
+		"expected": true,
+		"bundle": {
+			"entry": "mitt",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/mitt/v/2.1.0"
+	},
+	{
+		"id": "mitt",
+		"pattern": "EventEmitter3 emitter",
+		"expected": false,
+		"bundle": {
+			"entry": "eventemitter3",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/eventemitter3/v/5.0.4"
+	},
+	{
+		"id": "mobx",
+		"pattern": "Observable state with reactions",
+		"expected": true,
+		"bundle": {
+			"entry": "mobx",
+			"exports": ["makeAutoObservable", "autorun"]
+		},
+		"source": "https://www.npmjs.com/package/mobx/v/7.1.8"
+	},
+	{
+		"id": "mobx",
+		"pattern": "Computations and state mutations",
+		"expected": true,
+		"bundle": {
+			"entry": "mobx",
+			"exports": ["computed", "runInAction"]
+		},
+		"source": "https://www.npmjs.com/package/mobx/v/7.1.8"
+	},
+	{
+		"id": "mobx",
+		"pattern": "Preact signals and effects",
+		"expected": false,
+		"bundle": {
+			"entry": "@preact/signals-core",
+			"exports": ["signal", "computed", "effect"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals-core/v/1.15.0"
+	},
+	{
+		"id": "moment",
+		"pattern": "Date and duration library",
+		"expected": true,
+		"bundle": {
+			"entry": "moment",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/moment/v/2.31.0"
+	},
+	{
+		"id": "moment",
+		"pattern": "ES module browser distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "moment/dist/moment.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/moment/v/2.31.0"
+	},
+	{
+		"id": "moment",
+		"pattern": "Day.js date manipulation",
+		"expected": false,
+		"bundle": {
+			"entry": "dayjs",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dayjs/v/1.11.23"
+	},
+	{
+		"id": "motion",
+		"pattern": "Three.js animation effect adapter",
+		"expected": true,
+		"bundle": {
+			"entry": "motion/three",
+			"exports": ["threeEffect"]
+		},
+		"source": "https://www.npmjs.com/package/motion/v/15.0.3"
+	},
+	{
+		"id": "motion",
+		"pattern": "React lazy motion elements",
+		"expected": true,
+		"bundle": {
+			"entry": "motion/react",
+			"exports": ["m", "LazyMotion"]
+		},
+		"source": "https://www.npmjs.com/package/motion/v/15.0.3"
+	},
+	{
+		"id": "motion",
+		"pattern": "GSAP animation engine",
+		"expected": false,
+		"bundle": {
+			"entry": "gsap",
+			"exports": ["gsap"]
+		},
+		"source": "https://www.npmjs.com/package/gsap/v/3.15.1"
+	},
+	{
+		"id": "msgpackr",
+		"pattern": "Encode and decode binary records",
+		"expected": true,
+		"bundle": {
+			"entry": "msgpackr",
+			"exports": ["Packr", "Unpackr"]
+		},
+		"source": "https://www.npmjs.com/package/msgpackr/v/2.1.4"
+	},
+	{
+		"id": "msgpackr",
+		"pattern": "Decode without evaluation",
+		"expected": true,
+		"bundle": {
+			"entry": "msgpackr/unpack-no-eval",
+			"exports": ["unpack"]
+		},
+		"source": "https://www.npmjs.com/package/msgpackr/v/2.1.4"
+	},
+	{
+		"id": "msgpackr",
+		"pattern": "SuperJSON structured data transport",
+		"expected": false,
+		"bundle": {
+			"entry": "superjson",
+			"exports": ["serialize", "deserialize"]
+		},
+		"source": "https://www.npmjs.com/package/superjson/v/2.2.7"
+	},
+	{
+		"id": "nanoid",
+		"pattern": "Cryptographic custom alphabet",
+		"expected": true,
+		"bundle": {
+			"entry": "nanoid",
+			"exports": ["customAlphabet"]
+		},
+		"source": "https://www.npmjs.com/package/nanoid/v/6.0.2"
+	},
+	{
+		"id": "nanoid",
+		"pattern": "Non-secure ID generator",
+		"expected": true,
+		"bundle": {
+			"entry": "nanoid/non-secure",
+			"exports": ["nanoid"]
+		},
+		"source": "https://www.npmjs.com/package/nanoid/v/6.0.2"
+	},
+	{
+		"id": "nanoid",
+		"pattern": "UUID random identifiers",
+		"expected": false,
+		"bundle": {
+			"entry": "uuid",
+			"exports": ["v4"]
+		},
+		"source": "https://www.npmjs.com/package/uuid/v/14.0.3"
+	},
+	{
+		"id": "numeral",
+		"pattern": "Number formatter",
+		"expected": true,
+		"bundle": {
+			"entry": "numeral",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/numeral/v/2.0.6"
+	},
+	{
+		"id": "numeral",
+		"pattern": "Numeral 1 formatter",
+		"expected": true,
+		"bundle": {
+			"entry": "numeral",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/numeral/v/1.5.6"
+	},
+	{
+		"id": "numeral",
+		"pattern": "D3 locale-aware formatting",
+		"expected": false,
+		"bundle": {
+			"entry": "d3-format",
+			"exports": ["format", "formatLocale"]
+		},
+		"source": "https://www.npmjs.com/package/d3-format/v/3.1.3"
+	},
+	{
+		"id": "pako",
+		"pattern": "Stream decompression",
+		"expected": true,
+		"bundle": {
+			"entry": "pako",
+			"exports": ["Inflate"]
+		},
+		"source": "https://www.npmjs.com/package/pako/v/3.0.3"
+	},
+	{
+		"id": "pako",
+		"pattern": "Browser deflate helpers",
+		"expected": true,
+		"bundle": {
+			"entry": "pako/browser/deflate",
+			"exports": ["gzip", "deflateRaw"]
+		},
+		"source": "https://www.npmjs.com/package/pako/v/3.0.3"
+	},
+	{
+		"id": "pako",
+		"pattern": "Fflate deflate helpers",
+		"expected": false,
+		"bundle": {
+			"entry": "fflate",
+			"exports": ["gzipSync", "deflateSync"]
+		},
+		"source": "https://www.npmjs.com/package/fflate/v/0.8.4"
+	},
+	{
+		"id": "papaparse",
+		"pattern": "Browser CSV parser and writer",
+		"expected": true,
+		"bundle": {
+			"entry": "papaparse",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/papaparse/v/5.7.2"
+	},
+	{
+		"id": "papaparse",
+		"pattern": "Older browser CSV distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "papaparse",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/papaparse/v/5.4.1"
+	},
+	{
+		"id": "papaparse",
+		"pattern": "D3 CSV parser",
+		"expected": false,
+		"bundle": {
+			"entry": "d3-dsv",
+			"exports": ["csvParse", "csvFormat"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/d3-dsv/v/3.0.1"
+	},
+	{
+		"id": "pinia",
+		"pattern": "Store definition and state refs",
+		"expected": true,
+		"bundle": {
+			"entry": "pinia",
+			"exports": ["defineStore", "storeToRefs"]
+		},
+		"source": "https://www.npmjs.com/package/pinia/v/4.1.1"
+	},
+	{
+		"id": "pinia",
+		"pattern": "Application store lifecycle",
+		"expected": true,
+		"bundle": {
+			"entry": "pinia",
+			"exports": ["createPinia", "disposePinia"]
+		},
+		"source": "https://www.npmjs.com/package/pinia/v/4.1.1"
+	},
+	{
+		"id": "pinia",
+		"pattern": "Vue reactive state without a Pinia store",
+		"expected": false,
+		"bundle": {
+			"entry": "@vue/reactivity",
+			"exports": ["reactive", "computed", "toRefs"]
+		},
+		"source": "https://www.npmjs.com/package/@vue/reactivity/v/3.5.48"
+	},
+	{
+		"id": "preact-signals",
+		"pattern": "Preact reactive hooks",
+		"expected": true,
+		"bundle": {
+			"entry": "@preact/signals",
+			"exports": ["useSignal", "useComputed"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals/v/2.12.0"
+	},
+	{
+		"id": "preact-signals",
+		"pattern": "Conditional rendering helpers",
+		"expected": true,
+		"bundle": {
+			"entry": "@preact/signals/utils",
+			"exports": ["Show", "For"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals/v/2.12.0"
+	},
+	{
+		"id": "preact-signals",
+		"pattern": "Standalone signals core",
+		"expected": false,
+		"bundle": {
+			"entry": "@preact/signals-core",
+			"exports": ["signal", "computed", "effect"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals-core/v/1.15.0"
+	},
+	{
+		"id": "preact-signals",
+		"pattern": "Preact hooks without signals",
+		"expected": false,
+		"bundle": {
+			"entry": "preact/hooks",
+			"exports": ["useState", "useMemo"]
+		},
+		"source": "https://www.npmjs.com/package/preact/v/11.3.0"
+	},
+	{
+		"id": "preact-signals-core",
+		"pattern": "Computed values and effects",
+		"expected": true,
+		"bundle": {
+			"entry": "@preact/signals-core",
+			"exports": ["computed", "effect"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals-core/v/1.15.0"
+	},
+	{
+		"id": "preact-signals-core",
+		"pattern": "Batched writes",
+		"expected": true,
+		"bundle": {
+			"entry": "@preact/signals-core",
+			"exports": ["signal", "batch"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals-core/v/1.15.0"
+	},
+	{
+		"id": "preact-signals-core",
+		"pattern": "MobX reactive state",
+		"expected": false,
+		"bundle": {
+			"entry": "mobx",
+			"exports": ["observable", "computed", "autorun"]
+		},
+		"source": "https://www.npmjs.com/package/mobx/v/7.1.8"
+	},
+	{
+		"id": "prismjs",
+		"pattern": "Default browser highlighter",
+		"expected": true,
+		"bundle": {
+			"entry": "prismjs",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/prismjs/v/1.30.0"
+	},
+	{
+		"id": "prismjs",
+		"pattern": "Core without bundled languages",
+		"expected": true,
+		"bundle": {
+			"entry": "prismjs/components/prism-core.min.js",
+			"exports": [],
+			"sideEffect": true
+		},
+		"source": "https://www.npmjs.com/package/prismjs/v/1.30.0"
+	},
+	{
+		"id": "prismjs",
+		"pattern": "Highlight.js common languages",
+		"expected": false,
+		"bundle": {
+			"entry": "highlight.js/lib/common",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/highlight.js/v/11.13.0"
+	},
+	{
+		"id": "qs",
+		"pattern": "Query string parser",
+		"expected": true,
+		"bundle": {
+			"entry": "qs",
+			"exports": ["parse"]
+		},
+		"source": "https://www.npmjs.com/package/qs/v/6.17.2"
+	},
+	{
+		"id": "qs",
+		"pattern": "Standalone serializer",
+		"expected": true,
+		"bundle": {
+			"entry": "qs/lib/stringify.js",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/qs/v/6.17.2"
+	},
+	{
+		"id": "qs",
+		"pattern": "Querystringify parser and serializer",
+		"expected": false,
+		"bundle": {
+			"entry": "querystringify",
+			"exports": ["parse", "stringify"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/querystringify/v/2.2.0"
+	},
+	{
+		"id": "ramda",
+		"pattern": "Function composition and data transforms",
+		"expected": true,
+		"bundle": {
+			"entry": "ramda",
+			"exports": ["compose", "map", "filter"]
+		},
+		"source": "https://www.npmjs.com/package/ramda/v/0.32.0"
+	},
+	{
+		"id": "ramda",
+		"pattern": "Nested path update submodule",
+		"expected": true,
+		"bundle": {
+			"entry": "ramda/es/assocPath",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/ramda/v/0.32.0"
+	},
+	{
+		"id": "ramda",
+		"pattern": "Lodash functional transforms",
+		"expected": false,
+		"bundle": {
+			"entry": "lodash-es",
+			"exports": ["flow", "map", "filter"]
+		},
+		"source": "https://www.npmjs.com/package/lodash-es/v/4.18.1"
+	},
+	{
+		"id": "react-hook-form",
+		"pattern": "Form state and controlled input",
+		"expected": true,
+		"bundle": {
+			"entry": "react-hook-form",
+			"exports": ["useForm", "Controller"]
+		},
+		"source": "https://www.npmjs.com/package/react-hook-form/v/7.94.0"
+	},
+	{
+		"id": "react-hook-form",
+		"pattern": "Standalone form control",
+		"expected": true,
+		"bundle": {
+			"entry": "react-hook-form",
+			"exports": ["createFormControl"]
+		},
+		"source": "https://www.npmjs.com/package/react-hook-form/v/7.94.0"
+	},
+	{
+		"id": "react-hook-form",
+		"pattern": "Formik form hooks",
+		"expected": false,
+		"bundle": {
+			"entry": "formik",
+			"exports": ["useFormik", "useField"]
+		},
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9"
+	},
+	{
+		"id": "react-redux",
+		"pattern": "Store context and selector hooks",
+		"expected": true,
+		"bundle": {
+			"entry": "react-redux",
+			"exports": ["Provider", "useSelector", "useDispatch"]
+		},
+		"source": "https://www.npmjs.com/package/react-redux/v/9.3.2"
+	},
+	{
+		"id": "react-redux",
+		"pattern": "Connected component adapter",
+		"expected": true,
+		"bundle": {
+			"entry": "react-redux",
+			"exports": ["connect"]
+		},
+		"source": "https://www.npmjs.com/package/react-redux/v/9.3.2"
+	},
+	{
+		"id": "react-redux",
+		"pattern": "Redux without the React adapter",
+		"expected": false,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["createStore", "combineReducers"]
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "react-redux",
+		"pattern": "React context without a store",
+		"expected": false,
+		"bundle": {
+			"entry": "react",
+			"exports": ["createContext", "useContext"]
+		},
+		"source": "https://www.npmjs.com/package/react/v/19.3.1"
+	},
+	{
+		"id": "react-router",
+		"pattern": "Declarative links and routes",
+		"expected": true,
+		"bundle": {
+			"entry": "react-router",
+			"exports": ["BrowserRouter", "Link", "Routes", "Route"]
+		},
+		"source": "https://www.npmjs.com/package/react-router/v/8.5.5"
+	},
+	{
+		"id": "react-router",
+		"pattern": "In-memory route matching",
+		"expected": true,
+		"bundle": {
+			"entry": "react-router",
+			"exports": ["createMemoryRouter"]
+		},
+		"source": "https://www.npmjs.com/package/react-router/v/8.5.5"
+	},
+	{
+		"id": "react-router",
+		"pattern": "History navigation without routing",
+		"expected": false,
+		"bundle": {
+			"entry": "history",
+			"exports": ["createBrowserHistory"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/history/v/5.3.0"
+	},
+	{
+		"id": "redux",
+		"pattern": "Store and reducer composition",
+		"expected": true,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["createStore", "combineReducers"]
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "redux",
+		"pattern": "Action and middleware binding",
+		"expected": true,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["bindActionCreators", "applyMiddleware"]
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "redux",
+		"pattern": "React Redux hooks without a store creator",
+		"expected": false,
+		"bundle": {
+			"entry": "react-redux",
+			"exports": ["useSelector", "useDispatch"]
+		},
+		"source": "https://www.npmjs.com/package/react-redux/v/9.3.2"
+	},
+	{
+		"id": "redux",
+		"pattern": "Zustand store creator",
+		"expected": false,
+		"bundle": {
+			"entry": "zustand/vanilla",
+			"exports": ["createStore"]
+		},
+		"source": "https://www.npmjs.com/package/zustand/v/5.1.0"
+	},
+	{
+		"id": "redux-thunk",
+		"pattern": "Thunk middleware",
+		"expected": true,
+		"bundle": {
+			"entry": "redux-thunk",
+			"exports": ["thunk"]
+		},
+		"source": "https://www.npmjs.com/package/redux-thunk/v/3.1.0"
+	},
+	{
+		"id": "redux-thunk",
+		"pattern": "Previous major middleware",
+		"expected": true,
+		"bundle": {
+			"entry": "redux-thunk",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/redux-thunk/v/2.4.2"
+	},
+	{
+		"id": "redux-thunk",
+		"pattern": "Promise-based Redux middleware",
+		"expected": false,
+		"bundle": {
+			"entry": "redux-promise",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/redux-promise/v/0.6.0"
+	},
+	{
+		"id": "redux-thunk",
+		"pattern": "Redux middleware pipeline alone",
+		"expected": false,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["applyMiddleware"]
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "redux-toolkit",
+		"pattern": "Store setup and slices",
+		"expected": true,
+		"bundle": {
+			"entry": "@reduxjs/toolkit",
+			"exports": ["configureStore", "createSlice"]
+		},
+		"source": "https://www.npmjs.com/package/@reduxjs/toolkit/v/2.16.0"
+	},
+	{
+		"id": "redux-toolkit",
+		"pattern": "RTK Query API and fetch adapter",
+		"expected": true,
+		"bundle": {
+			"entry": "@reduxjs/toolkit/query",
+			"exports": ["createApi", "fetchBaseQuery"]
+		},
+		"source": "https://www.npmjs.com/package/@reduxjs/toolkit/v/2.16.0"
+	},
+	{
+		"id": "redux-toolkit",
+		"pattern": "Redux store and middleware only",
+		"expected": false,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["createStore", "applyMiddleware"]
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "redux-toolkit",
+		"pattern": "Immer plus patch helpers",
+		"expected": false,
+		"bundle": {
+			"entry": "immer",
+			"exports": ["produce", "enablePatches"]
+		},
+		"source": "https://www.npmjs.com/package/immer/v/11.2.15"
+	},
+	{
+		"id": "reselect",
+		"pattern": "Memoized selector factories",
+		"expected": true,
+		"bundle": {
+			"entry": "reselect",
+			"exports": ["createSelector", "createStructuredSelector"]
+		},
+		"source": "https://www.npmjs.com/package/reselect/v/5.3.0"
+	},
+	{
+		"id": "reselect",
+		"pattern": "LRU memoizer",
+		"expected": true,
+		"bundle": {
+			"entry": "reselect",
+			"exports": ["lruMemoize"]
+		},
+		"source": "https://www.npmjs.com/package/reselect/v/5.3.0"
+	},
+	{
+		"id": "reselect",
+		"pattern": "Lodash memoizer",
+		"expected": false,
+		"bundle": {
+			"entry": "lodash-es",
+			"exports": ["memoize"]
+		},
+		"source": "https://www.npmjs.com/package/lodash-es/v/4.18.1"
+	},
+	{
+		"id": "ripple",
+		"pattern": "Client mount",
+		"expected": true,
+		"bundle": {
+			"entry": "ripple",
+			"exports": ["mount"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/ripple/v/0.6.1"
+	},
+	{
+		"id": "ripple",
+		"pattern": "Client hydration",
+		"expected": true,
+		"bundle": {
+			"entry": "ripple",
+			"exports": ["hydrate"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/ripple/v/0.6.1"
+	},
+	{
+		"id": "ripple",
+		"pattern": "Svelte mount and hydration",
+		"expected": false,
+		"bundle": {
+			"entry": "svelte",
+			"exports": ["mount", "hydrate"]
+		},
+		"source": "https://www.npmjs.com/package/svelte/v/5.62.0"
+	},
+	{
+		"id": "sanitize-html",
+		"pattern": "HTML parser with allowlist sanitizer",
+		"expected": true,
+		"bundle": {
+			"entry": "sanitize-html",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/sanitize-html/v/2.19.0"
+	},
+	{
+		"id": "sanitize-html",
+		"pattern": "Earlier sanitizer distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "sanitize-html",
+			"exports": ["default"],
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/sanitize-html/v/2.18.2"
+	},
+	{
+		"id": "sanitize-html",
+		"pattern": "DOMPurify HTML sanitizer",
+		"expected": false,
+		"bundle": {
+			"entry": "dompurify",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/dompurify/v/3.5.1"
+	},
+	{
+		"id": "solid",
+		"pattern": "Fine-grained browser reactivity",
+		"expected": true,
+		"bundle": {
+			"entry": "solid-js",
+			"exports": ["createSignal", "createEffect"]
+		},
+		"source": "https://www.npmjs.com/package/solid-js/v/2.0.5"
+	},
+	{
+		"id": "solid",
+		"pattern": "Preact signals",
+		"expected": false,
+		"bundle": {
+			"entry": "@preact/signals-core",
+			"exports": ["signal", "effect"]
+		},
+		"source": "https://www.npmjs.com/package/@preact/signals-core/v/1.15.0"
+	},
+	{
+		"id": "stencil",
+		"pattern": "Lazy custom element registration",
+		"expected": true,
+		"bundle": {
+			"entry": "@stencil/core/internal/client",
+			"exports": ["bootstrapLazy"],
+			"owner": "@stencil/core",
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@stencil/core/v/4.45.8"
+	},
+	{
+		"id": "stencil",
+		"pattern": "Standalone custom element runtime",
+		"expected": true,
+		"bundle": {
+			"entry": "@stencil/core/internal/client",
+			"exports": ["defineCustomElement", "proxyCustomElement"],
+			"owner": "@stencil/core",
+			"install": "development"
+		},
+		"source": "https://www.npmjs.com/package/@stencil/core/v/4.45.8"
+	},
+	{
+		"id": "stencil",
+		"pattern": "LitElement custom elements",
+		"expected": false,
+		"bundle": {
+			"entry": "lit-element",
+			"exports": ["LitElement"],
+			"owner": "@stencil/core"
+		},
+		"source": "https://www.npmjs.com/package/lit-element/v/4.2.2"
+	},
+	{
+		"id": "superjson",
+		"pattern": "Serialize and deserialize structured values",
+		"expected": true,
+		"bundle": {
+			"entry": "superjson",
+			"exports": ["serialize", "deserialize"]
+		},
+		"source": "https://www.npmjs.com/package/superjson/v/2.2.7"
+	},
+	{
+		"id": "superjson",
+		"pattern": "Default serializer class",
+		"expected": true,
+		"bundle": {
+			"entry": "superjson",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/superjson/v/2.2.7"
+	},
+	{
+		"id": "superjson",
+		"pattern": "MessagePack encoding and decoding",
+		"expected": false,
+		"bundle": {
+			"entry": "msgpackr",
+			"exports": ["pack", "unpack"]
+		},
+		"source": "https://www.npmjs.com/package/msgpackr/v/2.1.4"
+	},
+	{
+		"id": "svelte",
+		"pattern": "Browser component lifecycle",
+		"expected": true,
+		"bundle": {
+			"entry": "svelte",
+			"exports": ["mount", "hydrate", "unmount"]
+		},
+		"source": "https://www.npmjs.com/package/svelte/v/5.62.0"
+	},
+	{
+		"id": "svelte",
+		"pattern": "Store helpers",
+		"expected": true,
+		"bundle": {
+			"entry": "svelte/store",
+			"exports": ["writable", "derived"]
+		},
+		"source": "https://www.npmjs.com/package/svelte/v/5.62.0"
+	},
+	{
+		"id": "svelte",
+		"pattern": "Preact component rendering",
+		"expected": false,
+		"bundle": {
+			"entry": "preact",
+			"exports": ["render", "hydrate"]
+		},
+		"source": "https://www.npmjs.com/package/preact/v/11.3.0"
+	},
+	{
+		"id": "swr",
+		"pattern": "Fetch hook and cache mutation",
+		"expected": true,
+		"bundle": {
+			"entry": "swr",
+			"exports": ["default", "mutate"]
+		},
+		"source": "https://www.npmjs.com/package/swr/v/2.5.1"
+	},
+	{
+		"id": "swr",
+		"pattern": "Infinite pagination hook",
+		"expected": true,
+		"bundle": {
+			"entry": "swr/infinite",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/swr/v/2.5.1"
+	},
+	{
+		"id": "swr",
+		"pattern": "TanStack React Query hook",
+		"expected": false,
+		"bundle": {
+			"entry": "@tanstack/react-query",
+			"exports": ["useQuery"]
+		},
+		"source": "https://www.npmjs.com/package/@tanstack/react-query/v/5.108.9"
+	},
+	{
+		"id": "tailwind-merge",
+		"pattern": "Conditional utility merging",
+		"expected": true,
+		"bundle": {
+			"entry": "tailwind-merge",
+			"exports": ["twMerge", "twJoin"]
+		},
+		"source": "https://www.npmjs.com/package/tailwind-merge/v/3.7.3"
+	},
+	{
+		"id": "tailwind-merge",
+		"pattern": "Custom conflict table",
+		"expected": true,
+		"bundle": {
+			"entry": "tailwind-merge",
+			"exports": ["createTailwindMerge", "getDefaultConfig"]
+		},
+		"source": "https://www.npmjs.com/package/tailwind-merge/v/3.7.3"
+	},
+	{
+		"id": "tailwind-merge",
+		"pattern": "Conditional class composition",
+		"expected": false,
+		"bundle": {
+			"entry": "clsx",
+			"exports": ["clsx"]
+		},
+		"source": "https://www.npmjs.com/package/clsx/v/2.1.1"
+	},
+	{
+		"id": "tailwind-merge",
+		"pattern": "Classnames duplicate removal",
+		"expected": false,
+		"bundle": {
+			"entry": "classnames/dedupe",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/classnames/v/2.5.1"
+	},
+	{
+		"id": "tanstack-query",
+		"pattern": "Query observer with a cache",
+		"expected": true,
+		"bundle": {
+			"entry": "@tanstack/query-core",
+			"exports": ["QueryCache", "QueryObserver"]
+		},
+		"source": "https://www.npmjs.com/package/@tanstack/query-core/v/5.108.9"
+	},
+	{
+		"id": "tanstack-query",
+		"pattern": "Mutation observer",
+		"expected": true,
+		"bundle": {
+			"entry": "@tanstack/query-core",
+			"exports": ["MutationObserver"]
+		},
+		"source": "https://www.npmjs.com/package/@tanstack/query-core/v/5.108.9"
+	},
+	{
+		"id": "tanstack-query",
+		"pattern": "SWR fetch and cache hooks",
+		"expected": false,
+		"bundle": {
+			"entry": "swr",
+			"exports": ["default", "mutate"]
+		},
+		"source": "https://www.npmjs.com/package/swr/v/2.5.1"
+	},
+	{
+		"id": "tanstack-react-query",
+		"pattern": "Query provider and fetching hook",
+		"expected": true,
+		"bundle": {
+			"entry": "@tanstack/react-query",
+			"exports": ["QueryClientProvider", "useQuery"]
+		},
+		"source": "https://www.npmjs.com/package/@tanstack/react-query/v/5.108.9"
+	},
+	{
+		"id": "tanstack-react-query",
+		"pattern": "Mutation hook",
+		"expected": true,
+		"bundle": {
+			"entry": "@tanstack/react-query",
+			"exports": ["useMutation"]
+		},
+		"source": "https://www.npmjs.com/package/@tanstack/react-query/v/5.108.9"
+	},
+	{
+		"id": "tanstack-react-query",
+		"pattern": "Core client without React bindings",
+		"expected": false,
+		"bundle": {
+			"entry": "@tanstack/query-core",
+			"exports": ["QueryClient", "QueryObserver"]
+		},
+		"source": "https://www.npmjs.com/package/@tanstack/query-core/v/5.108.9"
+	},
+	{
+		"id": "tanstack-react-query",
+		"pattern": "SWR data fetching",
+		"expected": false,
+		"bundle": {
+			"entry": "swr",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/swr/v/2.5.1"
+	},
+	{
+		"id": "three",
+		"pattern": "Matrix and vector operations without a scene",
+		"expected": false,
+		"bundle": {
+			"entry": "gl-matrix",
+			"exports": ["mat4", "vec3"]
+		},
+		"source": "https://www.npmjs.com/package/gl-matrix/v/3.4.4"
+	},
+	{
+		"id": "uuid",
+		"pattern": "Time-ordered UUID generation",
+		"expected": true,
+		"bundle": {
+			"entry": "uuid",
+			"exports": ["v7"]
+		},
+		"source": "https://www.npmjs.com/package/uuid/v/14.0.3"
+	},
+	{
+		"id": "uuid",
+		"pattern": "UUID parsing and validation",
+		"expected": true,
+		"bundle": {
+			"entry": "uuid",
+			"exports": ["parse", "validate", "stringify"]
+		},
+		"source": "https://www.npmjs.com/package/uuid/v/14.0.3"
+	},
+	{
+		"id": "uuid",
+		"pattern": "Nano ID generator",
+		"expected": false,
+		"bundle": {
+			"entry": "nanoid",
+			"exports": ["nanoid"]
+		},
+		"source": "https://www.npmjs.com/package/nanoid/v/6.0.2"
+	},
+	{
+		"id": "valibot",
+		"pattern": "Schema parsing and validation",
+		"expected": true,
+		"bundle": {
+			"entry": "valibot",
+			"exports": ["object", "string", "safeParse"]
+		},
+		"source": "https://www.npmjs.com/package/valibot/v/1.6.0"
+	},
+	{
+		"id": "valibot",
+		"pattern": "Pipelined checks",
+		"expected": true,
+		"bundle": {
+			"entry": "valibot",
+			"exports": ["pipe", "email", "minLength"]
+		},
+		"source": "https://www.npmjs.com/package/valibot/v/1.6.0"
+	},
+	{
+		"id": "valibot",
+		"pattern": "Zod schema parsing",
+		"expected": false,
+		"bundle": {
+			"entry": "zod",
+			"exports": ["object", "string", "safeParse"]
+		},
+		"source": "https://www.npmjs.com/package/zod/v/4.6.7"
+	},
+	{
+		"id": "vueuse-core",
+		"pattern": "Browser storage and preferred theme",
+		"expected": true,
+		"bundle": {
+			"entry": "@vueuse/core",
+			"exports": ["useStorage", "usePreferredDark"]
+		},
+		"source": "https://www.npmjs.com/package/@vueuse/core/v/15.1.0"
+	},
+	{
+		"id": "vueuse-core",
+		"pattern": "Event listener and pointer tracking",
+		"expected": true,
+		"bundle": {
+			"entry": "@vueuse/core",
+			"exports": ["useEventListener", "usePointer"]
+		},
+		"source": "https://www.npmjs.com/package/@vueuse/core/v/15.1.0"
+	},
+	{
+		"id": "vueuse-core",
+		"pattern": "Vue reactivity and lifecycle only",
+		"expected": false,
+		"bundle": {
+			"entry": "@vue/runtime-core",
+			"exports": ["ref", "watch", "onMounted"]
+		},
+		"source": "https://www.npmjs.com/package/@vue/runtime-core/v/3.5.48"
+	},
+	{
+		"id": "xstate",
+		"pattern": "State machine with actors",
+		"expected": true,
+		"bundle": {
+			"entry": "xstate",
+			"exports": ["createMachine", "createActor"]
+		},
+		"source": "https://www.npmjs.com/package/xstate/v/5.33.5"
+	},
+	{
+		"id": "xstate",
+		"pattern": "Promise-based actor",
+		"expected": true,
+		"bundle": {
+			"entry": "xstate/actors",
+			"exports": ["fromPromise"]
+		},
+		"source": "https://www.npmjs.com/package/xstate/v/5.33.5"
+	},
+	{
+		"id": "xstate",
+		"pattern": "Redux state transitions",
+		"expected": false,
+		"bundle": {
+			"entry": "redux",
+			"exports": ["createStore", "combineReducers"]
+		},
+		"source": "https://www.npmjs.com/package/redux/v/5.0.1"
+	},
+	{
+		"id": "yaml",
+		"pattern": "Read and write YAML documents",
+		"expected": true,
+		"bundle": {
+			"entry": "yaml",
+			"exports": ["parseDocument", "stringify"]
+		},
+		"source": "https://www.npmjs.com/package/yaml/v/2.9.1"
+	},
+	{
+		"id": "yaml",
+		"pattern": "Low-level lexer and parser",
+		"expected": true,
+		"bundle": {
+			"entry": "yaml",
+			"exports": ["Lexer", "Parser"]
+		},
+		"source": "https://www.npmjs.com/package/yaml/v/2.9.1"
+	},
+	{
+		"id": "yaml",
+		"pattern": "XML parser",
+		"expected": false,
+		"bundle": {
+			"entry": "fast-xml-parser",
+			"exports": ["XMLParser"]
+		},
+		"source": "https://www.npmjs.com/package/fast-xml-parser/v/5.12.1"
+	},
+	{
+		"id": "yup",
+		"pattern": "Object validation and coercion",
+		"expected": true,
+		"bundle": {
+			"entry": "yup",
+			"exports": ["object", "string", "number"]
+		},
+		"source": "https://www.npmjs.com/package/yup/v/1.7.1"
+	},
+	{
+		"id": "yup",
+		"pattern": "Conditional array schema",
+		"expected": true,
+		"bundle": {
+			"entry": "yup",
+			"exports": ["array", "lazy"]
+		},
+		"source": "https://www.npmjs.com/package/yup/v/1.7.1"
+	},
+	{
+		"id": "yup",
+		"pattern": "Joi browser schema validation",
+		"expected": false,
+		"bundle": {
+			"entry": "joi",
+			"exports": ["default"]
+		},
+		"source": "https://www.npmjs.com/package/joi/v/18.3.2"
+	},
+	{
+		"id": "zod",
+		"pattern": "Object and string validation",
+		"expected": true,
+		"bundle": {
+			"entry": "zod",
+			"exports": ["object", "string", "safeParse"]
+		},
+		"source": "https://www.npmjs.com/package/zod/v/4.6.7"
+	},
+	{
+		"id": "zod",
+		"pattern": "Mini parser distribution",
+		"expected": true,
+		"bundle": {
+			"entry": "zod/mini",
+			"exports": ["object", "string", "parse"]
+		},
+		"source": "https://www.npmjs.com/package/zod/v/4.6.7"
+	},
+	{
+		"id": "zod",
+		"pattern": "Valibot schema parsing",
+		"expected": false,
+		"bundle": {
+			"entry": "valibot",
+			"exports": ["object", "string", "safeParse"]
+		},
+		"source": "https://www.npmjs.com/package/valibot/v/1.6.0"
+	}
+]

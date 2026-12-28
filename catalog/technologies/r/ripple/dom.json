@@ -1,0 +1,17 @@
+[
+  {
+    "key": "rippleRuntimeMap",
+    "specificity": "distinctive",
+    "reason": "An import map binds ripple to a versioned Ripple client runtime on unpkg or jsDelivr.",
+    "probe": {
+      "importMap": "ripple",
+      "importScripts": [
+        "rippleUnpkgClient",
+        "rippleUnpkgIndex",
+        "rippleJsdelivrClient",
+        "rippleJsdelivrIndex"
+      ],
+      "importScopes": true
+    }
+  }
+]

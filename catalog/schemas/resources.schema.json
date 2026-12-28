@@ -30,12 +30,34 @@
 						"type": "string",
 						"minLength": 1
 					},
+					"initiator": {
+						"description": "Require the script initiator for timingSuffixes. Ignore link, other and fetch timing entries.",
+						"const": "script"
+					},
+					"timingSuffixes": {
+						"description": "Also match these script timing pathname endings on any HTTP(S) host. Start each with the contains fragment and use two or more directories, a literal filename stem and a build hash. The declaration and request share one signal.",
+						"type": "array",
+						"minItems": 1,
+						"maxItems": 8,
+						"uniqueItems": true,
+						"items": {
+							"description": "Use {hex16} for sixteen lowercase hex digits, {hash13} for a digit and twelve lowercase base38 characters, or {hash8} for eight lowercase ASCII letters or digits. Optional {component}- before {hash8} names a component with a generated identifier.",
+							"type": "string",
+							"maxLength": 512,
+							"pattern": "^(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*){2,}/[A-Za-z_][A-Za-z0-9_-]*-(?:\\{hex16\\}|\\{hash13\\}|(?:\\{component\\}-)?\\{hash8\\})\\.js$"
+						}
+					},
 					"sameOriginImages": {
 						"description": "Set true to also check same-origin images. For images, contains must match the beginning of the pathname.",
 						"const": true
 					}
 				},
-				"required": ["key", "specificity", "reason", "contains"]
+				"required": ["key", "specificity", "reason", "contains"],
+				"dependencies": {
+					"initiator": ["timingSuffixes"],
+					"timingSuffixes": ["initiator"]
+				},
+				"not": { "required": ["timingSuffixes", "sameOriginImages"] }
 			},
 			{
 				"type": "object",

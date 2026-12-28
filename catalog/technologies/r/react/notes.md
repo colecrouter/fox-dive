@@ -27,3 +27,7 @@ Focused fixtures passed (7 positive, 10 control). Secondary findings were expect
 React 19.3.1 client rendering and hydration of a single button matched through both bindings and JavaScript. A retained createElement export matched before mounting. Preact 11.3.0 compatibility mode stayed clear. A React match alone cannot identify React DOM.
 
 One comparison. Fixed positives went from 11/11 to 11/11. Control hits went from 0/3 to 0/3. Added cases yielded 2/2 positives and 0/1 control hits. No fixed regressions. Browser examples use original application code. Counts exclude boolean fixtures.
+
+## Legacy server rendering on 28 December 2026
+
+At 05:58 UTC on `981d491`, the rendered development freeze matched 13/13 and 0/4 controls. The [locked React and React DOM 17.0.2 inputs](../../../../tools/fingerprints/training/inputs/package.json) expose the browser production UMD builds. Calling `ReactDOMServer.renderToString(React.createElement("article", null, "Ready"))` yielded a single `data-reactroot` attribute. Its supporting DOM key fired on the added HTML, with no strong React finding (0/1). The earlier outcomes held. The same attribute can remain in copied server markup. It supplies no additional renderer or package evidence. Keep the isolated case in development observations and retain the current strength. The mounted and hydrated React cases still matched via the runtime and JavaScript. React DOM and CDN secondary findings correspond to the chosen builds. Vue and Preact remain the controls.

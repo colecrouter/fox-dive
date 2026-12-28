@@ -19,3 +19,7 @@ All three assignment forms matched prior to execution. The added cases isolated 
 Focused inspection passed (positive 3 passed, negative 2 passed).
 
 The checks and small examples are original. Browser cases replay observable states after a click. Timing inputs are simulated. These tests do not measure deployment frequency, complete production builds, package installation or active use. No third-party implementation, logo or captured page ships in the draft. Artwork omitted for batch review. See the [independent evaluation](../../../../docs/research/fullstack-validation.md#independent-results). Neither round detected a positive for this product.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/2 positives and no eligible controls after 1 exclusion. The separate supplemental comparison recorded 0/3 positives and 0/3 control hits. The [later application comparison](../../../../docs/research/fullstack-validation.md#trusted-chromium-comparisons) detected the static export (1/2, 0/1 control hits). A working single-page export missed even after navigation.

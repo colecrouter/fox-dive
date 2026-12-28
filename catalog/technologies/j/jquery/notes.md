@@ -29,3 +29,9 @@ Started 2026-12-26 07:17:20 UTC at `fc173a1`. Added exact version-root script pa
 Chromium 161.0.8219.4 replayed published 1.12.4 minified core and 3.7.1 minified slim files offline. Markup and timing after script removal each reported Probable when tested in isolation. A replayed 404 retained the same URL and script initiator as a successful load. The finding describes a reference or request. Fetching the file as data gave a different initiator and stayed clear. Timing eviction can hide a removed script.
 
 The comparison retained 9/9 positives and 0/14 false positives. Added cases scored 6/6 positives and 0/5 false positives, with no new Confirmed matches. Focused fixtures passed 11 positive and 11 negative.
+
+## Chromium development comparison, 28 December 2026
+
+At 05:31 UTC on `981d491`, the freeze matched 15/15 positives and 0/5 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
+
+The host exposes the jQuery 3.7.1 package as `window.jQuery`. Its click handler updates button text. The page binding was Probable and the application bundle independently identified jQuery as Confirmed. A native selector helper named `$` updates the same button and remained clear. Private imports can lack the page binding. The CDN and jQuery UI secondary findings came from existing cases.

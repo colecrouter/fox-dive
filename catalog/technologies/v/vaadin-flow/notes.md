@@ -16,4 +16,8 @@ The inline bootstrap, two distinct released engine filenames, one simulated noca
 
 In separate network-blocked Chromium pages, a local probe substituted synthetic server values into the 2.9.0 bootstrap template and invoked the 24.4.0 FlowBootstrap module initializer with productionMode enabled. Both exposed initApplication and registerWidgetset and registered shop. Bundling [@vaadin/button 24.4.0](https://www.npmjs.com/package/@vaadin/button/v/24.4.0) with esbuild and mounting it produced a shadow root and Vaadin.registrations without Vaadin.Flow. Catalog inputs are original synthetic replays. No Java container, full production build, real Hilla route transition or server exchange was exercised. The nocache fallback is source-backed and absent from the two production jars. Removed hashed engines, renamed bundles without live bootstrap access and early router-only views can be missed. Inline comments or archived bootstrap copies can retain markers.
 
-The development comparison includes rendered cases and simulated timing. Runtime differences compare click-driven initialization with controls. No live server traffic was captured. Further validation needs independent inputs. Proposed supported pending review. Artwork omitted.
+The development comparison includes rendered cases and simulated timing. Runtime differences compare click-driven initialization with controls. No live server traffic was captured. The original development recipes simulated initialization. Artwork omitted.
+
+## Original fullstack review
+
+The [initial independent comparison](../../../../docs/research/fullstack-validation.md#independent-results) recorded 0/2 positives and no eligible controls after 1 exclusion. The separate supplemental comparison recorded 1/2 positives and 0/3 control hits.

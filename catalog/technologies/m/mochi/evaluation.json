@@ -14,5 +14,57 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Eager island loader after both markup and script removal",
+    "source": "mochi-framework 0.8.2 precompiled counter in Chromium, reduced to the single loader timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/_mochi/client/HydratableIsland-tbrazp51.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Visible island component import after preloading its loader",
+    "source": "mochi-framework 0.9.1 precompiled counter in Chromium, reduced to loader and dynamic import timings after removal",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/_mochi/client/HydratableIsland-45101jbb.js",
+        "initiatorType": "other"
+      },
+      {
+        "name": "https://fixture.invalid/_mochi/client/_hydrate-Counter_4fkbxto5vwlj-4n5kpwcx.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Plain Svelte loader on a custom client path",
+    "source": "Same Svelte 5.63.0 counter mounted without Mochi, using a similar loader name in Chromium",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/client/HydratableIsland-45101jbb.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Hand-named Svelte hydration script in a copied directory",
+    "source": "Plain Svelte 5.63.0 counter from Chromium with a synthetic asset path and no generated component ID",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://fixture.invalid/_mochi/client/_hydrate-Counter-4n5kpwcx.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]
