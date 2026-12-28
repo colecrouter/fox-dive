@@ -1,0 +1,28 @@
+[
+  {
+    "key": "extjsRegistry",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "Ext",
+      "path": [
+        "versions",
+        "extjs",
+        "version"
+      ],
+      "type": "string"
+    },
+    "reason": "Ext.versions.extjs.version is a string."
+  },
+  {
+    "key": "extjsCreate",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "Ext",
+      "path": [
+        "create"
+      ],
+      "type": "function"
+    },
+    "reason": "Ext.create is a function."
+  }
+]

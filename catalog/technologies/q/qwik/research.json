@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Qwik 1.20.5 client render exposed q:container=resumed and q:render=dom. Its core also writes ssr for server output and retains render mode on resume. Exercise nested paused, resumed client and resumed SSR declarations with version withheld. An isolated q:container is too weak. Custom render modes can escape this check."
+  }
+}

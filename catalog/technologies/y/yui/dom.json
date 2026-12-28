@@ -1,0 +1,8 @@
+[
+  {
+    "key": "yuiCssStamp",
+    "specificity": "distinctive",
+    "reason": "The YUI 3 CSS loader stamp ID is present.",
+    "selector": "#yui3-css-stamp"
+  }
+]

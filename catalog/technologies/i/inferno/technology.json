@@ -1,0 +1,14 @@
+{
+  "name": "Inferno",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://www.infernojs.org/",
+  "status": "supported",
+  "package": "inferno",
+  "icon": "icon.svg"
+}

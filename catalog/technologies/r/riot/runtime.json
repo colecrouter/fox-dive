@@ -1,0 +1,62 @@
+[
+  {
+    "key": "riotRegister",
+    "specificity": "supporting",
+    "reason": "riot.register function on the page.",
+    "runtime": {
+      "path": [
+        "register"
+      ],
+      "type": "function",
+      "global": "riot"
+    }
+  },
+  {
+    "key": "riotComponent",
+    "specificity": "supporting",
+    "reason": "riot.component function on the page.",
+    "runtime": {
+      "path": [
+        "component"
+      ],
+      "type": "function",
+      "global": "riot"
+    }
+  },
+  {
+    "key": "riotMount",
+    "specificity": "supporting",
+    "reason": "riot.mount function on the page.",
+    "runtime": {
+      "path": [
+        "mount"
+      ],
+      "type": "function",
+      "global": "riot"
+    }
+  },
+  {
+    "key": "riotTag2Legacy",
+    "specificity": "supporting",
+    "reason": "riot.tag2 function on the page.",
+    "runtime": {
+      "path": [
+        "tag2"
+      ],
+      "type": "function",
+      "global": "riot"
+    }
+  },
+  {
+    "key": "riotObservableLegacy",
+    "specificity": "supporting",
+    "reason": "riot.observable function on the page.",
+    "runtime": {
+      "path": [
+        "observable"
+      ],
+      "type": "function",
+      "global": "riot"
+    }
+  }
+]

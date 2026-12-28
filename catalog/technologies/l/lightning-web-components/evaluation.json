@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed Lightning Web Components loader",
+    "expected": true,
+    "html": "",
+    "source": "https://unpkg.com/@lwc/engine-dom@9.7.2/dist/index.js",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@lwc/engine-dom@9.7.2/dist/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

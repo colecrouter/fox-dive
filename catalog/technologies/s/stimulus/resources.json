@@ -1,0 +1,35 @@
+[
+  {
+    "key": "stimulusScript",
+    "reason": "Stimulus script from the @hotwired/stimulus npm package.",
+    "package": "@hotwired/stimulus",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/stimulus.umd.js",
+      "dist/stimulus.js"
+    ],
+    "specificity": "identifying"
+  },
+  {
+    "key": "stimulusLegacyScript",
+    "reason": "Stimulus script from the stimulus npm package.",
+    "package": "stimulus",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/stimulus.umd.js"
+    ],
+    "specificity": "identifying"
+  }
+]

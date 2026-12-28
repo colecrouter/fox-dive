@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Booting ember-source 7.5.0 Application.create with empty modules and visiting / in Chromium produced an ember-application root with neither CLI metadata nor generated view IDs. A Glimmer Component subclass with the same Ember support modules left no root marker. A copied dispatcher class can mimic this probable signal."
+  }
+}

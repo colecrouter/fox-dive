@@ -1,0 +1,40 @@
+[
+  {
+    "key": "dojotoolkitMajor",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "dojo",
+      "path": [
+        "version",
+        "major"
+      ],
+      "type": "number",
+      "equals": 1
+    },
+    "reason": "dojo.version.major equals 1."
+  },
+  {
+    "key": "dojotoolkitDeclare",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "dojo",
+      "path": [
+        "declare"
+      ],
+      "type": "function"
+    },
+    "reason": "dojo.declare is a function."
+  },
+  {
+    "key": "dojotoolkitById",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "dojo",
+      "path": [
+        "byId"
+      ],
+      "type": "function"
+    },
+    "reason": "dojo.byId is a function."
+  }
+]

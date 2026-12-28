@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The conventional Main initializer can appear inline. A container ID alone is ambiguous."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Generated filenames are author-selected. A path ending in elm.js could be an unrelated asset."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "No attributable script path survived the renamed bundle comparison."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "A Main module can be inspected before mounting. Arbitrarily named and closure-scoped modules need bundle evidence."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Rendered HTML uses application styles."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "The Elm export conditional survives optimized builds and module renaming. Alternative compiler output may change the export sequence."
+  }
+}

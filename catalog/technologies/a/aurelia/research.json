@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Aurelia-app and data-aurelia-app are explicit v1 bootstrap declarations. The v2 inline probe observes a named app call and start reference. Dotted attributes, arbitrary app hosts and names can occur outside the framework."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "After Aurelia.app(Widget).start() the v2 host acquired $aurelia and $au. A native element with the same tag did not. Prefer the named application property. Controller metadata can be hidden and $au is ambiguous. Stopping the app removes $aurelia. Host sampling can miss a widget."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked published Aurelia files on npm. Exact jsDelivr and unpkg declarations miss rewritten paths and private bundles."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A locally routed Chromium script remained in Resource Timing after script removal. Cleared or evicted history loses this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A private module before startup or after teardown lacks the application property. Bundle evidence could recover those states. Full v1 loader execution remains untested."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Application styling is optional and can be shared with unrelated views."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client rendering requires no named navigation metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No required document response header for client rendering."
+  }
+}

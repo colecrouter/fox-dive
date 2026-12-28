@@ -1,7 +1,7 @@
 {
   "runtime": {
     "status": "investigated",
-    "reason": "After initialization in browser.json, runtime changes by case were Vue 3 mount (10), Vue 2 mount (0), React mount (0). The Vue 3 changes also occur under Vuetify. Vue 2 needs separate evidence."
+    "reason": "A privately bundled Vue 2.7.16 mount matched through the node binding alone. Vue 3.5.48 createSSRApp hydration matched via runtime and JavaScript. A petite-vue 0.4.1 scope stayed clear. Scope markup alone cannot establish Vue."
   },
   "timing": {
     "status": "investigated",

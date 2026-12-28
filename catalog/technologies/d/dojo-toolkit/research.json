@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The parser accepts data-dojo-type and legacy dojoType before instantiation. Custom widgets need no dijit prefix."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Google-hosted Toolkit distributions retain the dojo/dojo.js suffix. No decision on a generic local dojo.js."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Dojo 1.10 and 1.14 expose a 1.x version, declare and byId in the default global configuration. AMD-only builds can hide them."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Theme classes and icons can survive without widget code."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script entries cover removed loaders. Cleared or evicted entries lose this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Private builds hiding the observed page evidence need a separately validated bundle signature."
+  }
+}

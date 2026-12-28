@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script type=\"application/json\" data-eui-late=\"widget\">[]</script>"
+  ],
+  "negative": [
+    "<head><meta data-eui name=\"theme-color\" content=\"#fff\"></head>",
+    "<div data-eui=\"toolbar\"></div>"
+  ]
+}

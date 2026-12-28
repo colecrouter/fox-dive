@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script type=\"importmap\">{\"imports\": {\"@lwc/engine-dom\": \"https://unpkg.com/@lwc/engine-dom@9.7.2/dist/index.js\"}}</script>",
+    "<script src=\"https://unpkg.com/@lwc/engine-dom@9.7.2/dist/index.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@lwc/engine-dom@8.28.2/dist/index.js\"></script>"
+  ],
+  "negative": [
+    "<lightning-card><slot></slot></lightning-card><script>window.lwcRuntimeFlags={}</script>"
+  ]
+}

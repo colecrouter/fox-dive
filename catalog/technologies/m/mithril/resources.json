@@ -1,0 +1,22 @@
+[
+  {
+    "key": "mithrilScript",
+    "reason": "Mithril.js script from the mithril npm package.",
+    "package": "mithril",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "mithril.min.js",
+      "mithril.js",
+      "render.js",
+      "mount.js",
+      "hyperscript.js"
+    ],
+    "specificity": "identifying"
+  }
+]

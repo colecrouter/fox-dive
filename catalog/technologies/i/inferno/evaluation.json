@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed Inferno loader",
+    "expected": true,
+    "html": "",
+    "source": "https://unpkg.com/inferno@10.0.1/dist/inferno.min.js",
+    "requests": [
+      {
+        "name": "https://unpkg.com/inferno@10.0.1/dist/inferno.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

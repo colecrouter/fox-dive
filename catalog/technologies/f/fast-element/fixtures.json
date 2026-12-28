@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/@microsoft/fast-element@1.14.0/dist/fast-element.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@microsoft/fast-element@3.1.4/dist/fast-element.js\"></script>"
+  ],
+  "negative": [
+    "<fast-button>Label</fast-button>",
+    "<script src=\"https://unpkg.com/@microsoft/fast-foundation@2.49.6/dist/fast-foundation.js\"></script>"
+  ]
+}

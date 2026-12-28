@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/dojo/1.14.1/dojo/dojo.js\"></script>",
+    "<script src=\"https://ajax.googleapis.com/ajax/libs/dojo/1.10.4/dojo/dojo.js\"></script>",
+    "<button data-dojo-type=\"dijit/form/Button\">Save</button>",
+    "<section dojoType=\"dijit.layout.ContentPane\"></section>",
+    "<div data-dojo-type=\"my/Editor\"></div>"
+  ],
+  "negative": [
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js\"></script>",
+    "<script data-main=\"app\" src=\"/require.js\"></script>",
+    "<div data-type=\"dojo\">Training</div>"
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "key": "knockoutApplybindings",
+    "specificity": "supporting",
+    "reason": "ko.applyBindings function on the page.",
+    "runtime": {
+      "path": [
+        "applyBindings"
+      ],
+      "type": "function",
+      "global": "ko"
+    }
+  },
+  {
+    "key": "knockoutObservable",
+    "specificity": "supporting",
+    "reason": "ko.observable function on the page.",
+    "runtime": {
+      "path": [
+        "observable"
+      ],
+      "type": "function",
+      "global": "ko"
+    }
+  },
+  {
+    "key": "knockoutComputed",
+    "specificity": "supporting",
+    "reason": "ko.computed function on the page.",
+    "runtime": {
+      "path": [
+        "computed"
+      ],
+      "type": "function",
+      "global": "ko"
+    }
+  },
+  {
+    "key": "knockoutBinding",
+    "specificity": "distinctive",
+    "reason": "Knockout-style __ko__ data property on a sampled element.",
+    "runtime": {
+      "elementPrefixes": [
+        "__ko__"
+      ]
+    }
+  }
+]

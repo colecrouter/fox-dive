@@ -39,3 +39,11 @@ At 03:24 UTC the `4990e1b` development freeze matched 12/12 positives and 0/17 c
 Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 12/12 positives and 0/4 control activations. Final coverage including additional cases was 12/12 with the same controls.
 
 The Alpine 3.x.x script and timing now use the same package check as numeric releases. Scoped plugins belong to different packages. The wildcard declaration and removed script yield the same key. An observed request alone cannot prove execution.
+
+## Frontend review, 27–28 December 2026
+
+[Source](https://alpinejs.dev/) · Started 23:57:09 UTC on `3316a8d`.
+
+Alpine 3.17.6 kept _x_dataStack after start and removal of x-data in the same task. The prefix variation also matched while Vue-like markup stayed clear. Later teardown can remove that binding. No broader directive rule was needed.
+
+One comparison. Fixed positives went from 12/12 to 12/12. Control hits went from 0/4 to 0/4. Added positives matched in 1/1 cases. No fixed regressions. Browser examples use original application code. Counts exclude boolean fixtures.

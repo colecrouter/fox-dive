@@ -1,0 +1,8 @@
+[
+  {
+    "key": "effectLateQuery",
+    "reason": "JSON data script with an Effect UI late query path.",
+    "selector": "script[type=\"application/json\"][data-eui-late]",
+    "specificity": "distinctive"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed Ripple loader",
+    "expected": true,
+    "html": "",
+    "source": "https://unpkg.com/ripple@0.6.1/src/runtime/index-client.js",
+    "requests": [
+      {
+        "name": "https://unpkg.com/ripple@0.6.1/src/runtime/index-client.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

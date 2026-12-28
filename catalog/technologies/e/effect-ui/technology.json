@@ -1,0 +1,14 @@
+{
+  "name": "Effect UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://effect.website/blog/effect-ui",
+  "status": "supported",
+  "structuralReason": "Effect UI HTML host and browser or server service keys in JavaScript.",
+  "icon": "icon.svg"
+}

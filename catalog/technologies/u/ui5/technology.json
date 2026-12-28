@@ -1,0 +1,14 @@
+{
+  "name": "UI5",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "UI framework shared by OpenUI5 and SAPUI5.",
+  "website": "https://ui5.sap.com/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

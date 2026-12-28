@@ -1,0 +1,26 @@
+[
+  {
+    "key": "ui5Core",
+    "hosts": [
+      "ui5.sap.com",
+      "sdk.openui5.org"
+    ],
+    "path": "/resources/sap-ui-core.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "UI5 core bootstrap on a SAP host script referenced or observed."
+  },
+  {
+    "key": "ui5CoreVersioned",
+    "hosts": [
+      "ui5.sap.com",
+      "sdk.openui5.org"
+    ],
+    "path": "/{version}/resources/sap-ui-core.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "UI5 core bootstrap on a SAP host script referenced or observed."
+  }
+]

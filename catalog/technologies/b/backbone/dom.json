@@ -1,0 +1,13 @@
+[
+  {
+    "key": "backboneModels",
+    "specificity": "distinctive",
+    "reason": "Inline script references Backbone model and collection extensions.",
+    "probe": {
+      "inlineAll": [
+        "Backbone.Model.extend(",
+        "Backbone.Collection.extend("
+      ]
+    }
+  }
+]

@@ -10,5 +10,11 @@
     "selector": "meta[name$=\"/config/environment\"][content*=\"%7B\" i]",
     "reason": "Encoded Ember CLI environment metadata.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "emberApplication",
+    "reason": "An element has the ember-application class used by the Ember event dispatcher.",
+    "selector": ".ember-application",
+    "specificity": "distinctive"
   }
 ]

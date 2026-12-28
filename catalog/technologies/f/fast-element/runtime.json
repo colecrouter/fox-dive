@@ -1,0 +1,12 @@
+[
+  {
+    "key": "fastController",
+    "reason": "A sampled element has its own $fastController binding.",
+    "runtime": {
+      "element": [
+        "$fastController"
+      ]
+    },
+    "specificity": "distinctive"
+  }
+]

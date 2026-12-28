@@ -1,0 +1,15 @@
+[
+  {
+    "key": "elmMain",
+    "runtime": {
+      "global": "Elm",
+      "path": [
+        "Main",
+        "init"
+      ],
+      "type": "function"
+    },
+    "specificity": "distinctive",
+    "reason": "Elm.Main exposes an init function."
+  }
+]

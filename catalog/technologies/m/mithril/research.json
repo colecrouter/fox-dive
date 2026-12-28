@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A recognized import map supplies the package name and script location. A generic hyperscript function, an m global or an inline substring like m.mount in form.mount is ambiguous."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The 2.2.2 minified browser render and 1.1.7 component mount both exposed m.mount, redraw, vnode and parseQueryString. A native node factory named m exposed none. Private render and hyperscript modules produced a button and a generic vnodes property, which could describe other virtual DOMs."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked published Mithril.js files on npm. Exact jsDelivr and unpkg declarations miss rewritten paths and private bundles."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A locally routed Chromium script remained in Resource Timing after script removal. Cleared or evicted history loses this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A minified render-only bundle remained unmatched due to ambiguous output. Investigate implementation-specific JavaScript before claiming private builds."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Application styling is optional and can be shared with unrelated views."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client rendering requires no named navigation metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No required document response header for client rendering."
+  }
+}

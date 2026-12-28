@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A fast-button tag can precede upgrade or be an ordinary custom element. A sibling package declaration cannot establish which renderer is present."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Private bundled definitions of different tags in 1.14.0 and 3.1.4 retain the controller on constructed instances. The latter waits for asynchronous definition. A JS-only fingerprint was unnecessary for these mounts."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "FASTElement.define followed by construction in Chromium installed an own $fastController on both tags. A Lit element lacked it. The FAST global was absent in the 3.x build. Sampling can miss distant elements."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  }
+}

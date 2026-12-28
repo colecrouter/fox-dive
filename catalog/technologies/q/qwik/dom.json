@@ -4,5 +4,11 @@
     "selector": "[q\\:container][q\\:version]",
     "reason": "Qwik container and version on the same element.",
     "specificity": "identifying"
+  },
+  {
+    "key": "qwikRender",
+    "reason": "A paused or resumed Qwik container declares its render mode.",
+    "selector": ":is([q\\:container=\"paused\"],[q\\:container=\"resumed\"]):is([q\\:render=\"ssr\"],[q\\:render=\"ssr-dev\"],[q\\:render=\"dom\"],[q\\:render=\"dom-dev\"])",
+    "specificity": "distinctive"
   }
 ]

@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "Angular 19.2.25 rendered a standalone, unscoped component in Chromium. Removing ng-version left __ngContext__ on the host and article. This now gives probable page evidence. The stronger scope pair remains. AngularJS bootstrap stayed clear. A copied context key could imitate this signal."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Ripple",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://www.ripple-ts.com/",
+  "status": "supported",
+  "package": "ripple",
+  "structuralReason": "Ripple element symbol key and server style selector in JavaScript.",
+  "icon": "icon.svg"
+}

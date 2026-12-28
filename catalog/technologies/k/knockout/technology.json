@@ -1,0 +1,14 @@
+{
+  "name": "Knockout",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Binds HTML views to observable JavaScript state.",
+  "website": "https://knockoutjs.com/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

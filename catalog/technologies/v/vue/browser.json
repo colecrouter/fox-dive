@@ -22,5 +22,21 @@
     "html": "",
     "pattern": "React mount",
     "expected": false
+  },
+  {
+    "pattern": "Vue 3 production hydration",
+    "package": "@vue/runtime-dom",
+    "entry": "import {createSSRApp,h} from 'vue';createSSRApp({render:()=>h('output','Ready'),mounted(){root.dataset.ready='yes'}}).mount(root)",
+    "ready": "#root[data-ready]",
+    "html": "<output>Ready</output>",
+    "expected": true
+  },
+  {
+    "pattern": "Private petite-vue scope",
+    "package": "petite-vue",
+    "entry": "import {createApp} from 'petite-vue';createApp().mount(root)",
+    "ready": "output[data-ready]",
+    "html": "<article v-scope=\"{ready:true}\" @vue:mounted=\"ready=true\"><output :data-ready=\"ready\"></output></article>",
+    "expected": false
   }
 ]

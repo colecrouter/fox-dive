@@ -1,0 +1,18 @@
+[
+  {
+    "key": "lightningwebcomponentsBrowserBuild",
+    "package": "@lwc/engine-dom",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/index.js"
+    ],
+    "reason": "Lightning Web Components browser script declared or observed on a package CDN.",
+    "specificity": "distinctive"
+  }
+]

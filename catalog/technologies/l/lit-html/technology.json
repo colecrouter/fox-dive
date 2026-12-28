@@ -11,5 +11,6 @@
   "componentOf": "lit",
   "status": "supported",
   "library": true,
-  "website": "https://lit.dev/"
+  "website": "https://lit.dev/",
+  "icon": "icon.svg"
 }

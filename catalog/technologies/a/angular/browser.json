@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Unscoped widget after version removal",
+    "package": "@angular/core",
+    "entry": "import '@angular/compiler';import {Component,ViewEncapsulation,provideExperimentalZonelessChangeDetection} from '@angular/core';import {bootstrapApplication} from '@angular/platform-browser';class Box{};Component({standalone:true,selector:'news-box',template:'<article>Hello</article>',encapsulation:ViewEncapsulation.None})(Box);bootstrapApplication(Box,{providers:[provideExperimentalZonelessChangeDetection()]}).then(()=>root.firstChild.removeAttribute('ng-version'))",
+    "ready": "news-box:not([ng-version]) article",
+    "html": "<news-box></news-box>",
+    "expected": true
+  },
+  {
+    "pattern": "manual AngularJS with debug DOM markers disabled",
+    "expected": false,
+    "html": "<output></output>",
+    "ready": "output[data-bootstrapped]",
+    "package": "angular",
+    "entry": "import 'angular/angular.js';const angular=window.angular;angular.module('manualExample',[]).config(['$compileProvider',function(provider){provider.debugInfoEnabled(false)}]).run([function(){root.querySelector('output').dataset.bootstrapped='yes'}]);angular.bootstrap(root,['manualExample'])"
+  }
+]

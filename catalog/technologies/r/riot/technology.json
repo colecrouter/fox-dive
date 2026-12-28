@@ -1,0 +1,14 @@
+{
+  "name": "Riot.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Compiles and mounts tag-based UI components.",
+  "website": "https://riot.js.org/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/ripple@0.6.1/src/runtime/index-client.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/ripple@0.2.0/src/runtime/index.js\"></script>"
+  ],
+  "negative": [
+    "<button class=\"ripple\" data-ripple>Open</button>",
+    "<script src=\"https://unpkg.com/ripple@0.1.2\"></script>"
+  ]
+}

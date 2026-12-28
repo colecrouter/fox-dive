@@ -9,5 +9,6 @@
   ],
   "description": "Legacy JavaScript framework for declarative templates.",
   "website": "https://angularjs.org/",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

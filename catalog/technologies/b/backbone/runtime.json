@@ -1,0 +1,38 @@
+[
+  {
+    "key": "backboneModel",
+    "specificity": "supporting",
+    "reason": "Backbone.Model function on the page.",
+    "runtime": {
+      "path": [
+        "Model"
+      ],
+      "type": "function",
+      "global": "Backbone"
+    }
+  },
+  {
+    "key": "backboneCollection",
+    "specificity": "supporting",
+    "reason": "Backbone.Collection function on the page.",
+    "runtime": {
+      "path": [
+        "Collection"
+      ],
+      "type": "function",
+      "global": "Backbone"
+    }
+  },
+  {
+    "key": "backboneView",
+    "specificity": "supporting",
+    "reason": "Backbone.View function on the page.",
+    "runtime": {
+      "path": [
+        "View"
+      ],
+      "type": "function",
+      "global": "Backbone"
+    }
+  }
+]

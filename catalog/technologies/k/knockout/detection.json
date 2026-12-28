@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "knockoutApplybindings",
+        "knockoutObservable",
+        "knockoutComputed"
+      ],
+      "specificity": "identifying"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed browser loader",
+    "expected": true,
+    "source": "Chromium Resource Timing with a locally routed npm release",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/mithril@2.2.2/mithril.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

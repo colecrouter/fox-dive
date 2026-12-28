@@ -1,0 +1,14 @@
+[
+  {
+    "key": "polymerImport",
+    "specificity": "distinctive",
+    "reason": "An HTML import points to the Polymer library.",
+    "selector": "link[rel~=\"import\"][href$=\"/polymer/polymer.html\"]"
+  },
+  {
+    "key": "polymerTemplate",
+    "specificity": "distinctive",
+    "reason": "A Polymer module template or template extension is declared.",
+    "selector": "dom-module[id] > template,template[is=\"dom-repeat\"],template[is=\"dom-if\"],template[is=\"dom-bind\"]"
+  }
+]

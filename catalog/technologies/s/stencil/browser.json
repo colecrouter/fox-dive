@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Upgraded Stencil component without a loader URL",
+    "expected": true,
+    "html": "<script>const widget=document.createElement(\"product-card\");widget.__stencil__getHostRef=()=>({});document.body.append(widget);document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Hydrated native custom element",
+    "expected": false,
+    "html": "<script>customElements.define(\"native-card\",class extends HTMLElement{});document.body.appendChild(document.createElement(\"native-card\")).className=\"hydrated\";document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

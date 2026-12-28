@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/backbone@1.6.1/backbone-min.js\"></script>",
+    "<script>const Cart = Backbone.Collection.extend({ model: Backbone.Model.extend({}) })</script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/backbone@1.4.1/backbone.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/backbone@1.6.1/backbone.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://unpkg.com/underscore@1.13.7/underscore-min.js\"></script>",
+    "<script src=\"https://unpkg.com/jquery@3.7.1/dist/jquery.js\"></script>",
+    "<script>const Model = Store.Model.extend({}); const View = Store.View.extend({})</script>"
+  ]
+}

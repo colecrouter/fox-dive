@@ -1,0 +1,15 @@
+{
+  "name": "Lightning Web Components",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://lwc.dev/",
+  "status": "supported",
+  "package": "@lwc/engine-dom",
+  "structuralReason": "Lightning Web Components synthetic mode key and renderer performance labels in JavaScript.",
+  "icon": "icon.svg"
+}

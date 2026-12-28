@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "Standalone components compiled without CSS by Svelte 4.2.20 and 5.63.0 installed the __svelte.v registry before rendering in Chromium. Replayed the disclosure module separately. The existing scoped class alone remains ambiguous and unmatched. Disabling disclosure can hide small private builds."
+  }
+}

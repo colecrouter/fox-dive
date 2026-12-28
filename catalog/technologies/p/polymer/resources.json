@@ -1,0 +1,19 @@
+[
+  {
+    "key": "polymerModule",
+    "specificity": "distinctive",
+    "reason": "Polymer package script referenced or observed on an npm CDN.",
+    "package": "@polymer/polymer",
+    "files": [
+      "polymer-element.js",
+      "polymer.js"
+    ],
+    "assets": [
+      "script"
+    ],
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ]
+  }
+]

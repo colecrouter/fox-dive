@@ -8,7 +8,11 @@
     "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
   },
   "runtime": {
-    "status": "untested",
-    "reason": "The merged handler check still needs a rendered DOM Expressions control."
+    "status": "investigated",
+    "reason": "Solid 1.9.20 and dom-expressions 0.40.15 both installed $$click and the document registry and dispatched a click. The latter bundled only the event exports with an inert rxcore adapter. The old boolean example therefore belongs among controls for standalone attribution. A private Solid widget retained JavaScript evidence. Page-only delegated events now abstain. Hydration checks are unchanged."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Hydration keys remain supporting evidence. A partial fragment without a bootstrap can remain invisible."
   }
 }

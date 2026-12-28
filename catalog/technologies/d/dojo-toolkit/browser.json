@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Dojo 1.x programmatic API without parser markup",
+    "expected": true,
+    "html": "<script>window.dojo={version:{major:1},declare(){},byId(){}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "AMD loader without the Dojo namespace",
+    "expected": false,
+    "html": "<script>window.define=()=>{};window.define.amd={} ;document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

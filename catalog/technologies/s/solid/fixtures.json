@@ -1,10 +1,11 @@
 {
   "positive": [
     "<html _hk=\"1\"><script>window._$HY={completed:[]}</script>",
-    "<main data-hk=\"0\"></main><script>self._$HY = {completed:[]}</script>",
+    "<main data-hk=\"0\"></main><script>self._$HY = {completed:[]}</script>"
+  ],
+  "negative": [
     {
       "solidHandler": true
     }
-  ],
-  "negative": []
+  ]
 }

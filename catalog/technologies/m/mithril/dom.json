@@ -1,0 +1,10 @@
+[
+  {
+    "key": "mithrilImport",
+    "specificity": "identifying",
+    "reason": "Import map declares mithril from its npm distribution.",
+    "probe": {
+      "importMap": "mithril"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<body class=\"sc-theme sc-focus\"><section class=\"sc-view sc-pane sc-main ace\"></section>",
+    {
+      "sproutcoreRootResponder": true,
+      "sproutcorePane": true
+    }
+  ],
+  "negative": [
+    "<div class=\"ember-view\" id=\"ember33\"></div>",
+    "<script>window.SC={initialize(){},stream(){}}</script><div class=\"sc-view\"></div>"
+  ]
+}

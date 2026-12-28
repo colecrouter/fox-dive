@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script src=\"https://ui5.sap.com/resources/sap-ui-core.js\"></script>",
+    "<script src=\"https://sdk.openui5.org/resources/sap-ui-core.js\"></script>",
+    "<script src=\"https://ui5.sap.com/1.120.30/resources/sap-ui-core.js\"></script>",
+    "<script id=\"sap-ui-bootstrap\" src=\"/local/core.js\"></script>",
+    "<script src=\"./resources/sap-ui-core.js\"></script>",
+    "<script data-sap-ui-libs=\"sap.m\" src=\"/assets/start.js\"></script>",
+    "<main data-sap-ui-component data-name=\"my.app\"></main>"
+  ],
+  "negative": [
+    "<ui5-button>Share</ui5-button><script src=\"https://cdn.jsdelivr.net/npm/@ui5/webcomponents@2.0.0/dist/Button.js\"></script>",
+    "<div class=\"sapUiBody sapUiSizeCompact\"></div>"
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "petiteVueScope",
+    "reason": "A v-scope declaration with a petite-vue lifecycle event.",
+    "selector": "[v-scope][\\@vue\\:mounted],[v-scope][\\@vue\\:unmounted],[v-scope][v-on\\:vue\\:mounted],[v-scope][v-on\\:vue\\:unmounted]",
+    "specificity": "distinctive"
+  }
+]

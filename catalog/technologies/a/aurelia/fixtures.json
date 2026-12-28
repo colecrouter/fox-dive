@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/aurelia@2.0.0-rc.2/dist/esm/index.mjs\"></script>",
+    "<body aurelia-app=\"main\"></body>",
+    "<section data-aurelia-app></section>",
+    "<script type=\"module\">import Aurelia from \"aurelia\"; Aurelia.app(MyApp).start()</script>",
+    "<script src=\"https://unpkg.com/aurelia-bootstrapper@2.4.1/dist/native-modules/aurelia-bootstrapper.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/aurelia@2.0.0-rc.2/dist/esm/index.dev.mjs\"></script>"
+  ],
+  "negative": [
+    "<my-app><input value.bind=\"record\"></my-app>",
+    "<div data-app=\"settings\" click.trigger=\"submit\"></div>",
+    "<article id=\"aurelia\">Aurelia</article>"
+  ]
+}

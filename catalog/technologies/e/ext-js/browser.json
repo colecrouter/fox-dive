@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Ext JS registry before constructing a panel",
+    "expected": true,
+    "html": "<script>window.Ext={versions:{extjs:{version:\"6.2.0.981\"}},create(){}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Sencha Touch also exposes Ext.create",
+    "expected": false,
+    "html": "<script>window.Ext={versions:{touch:{version:\"2.4.2.571\"}},create(){}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

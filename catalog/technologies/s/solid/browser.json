@@ -1,0 +1,10 @@
+[
+  {
+    "pattern": "Client widget with delegated click",
+    "package": "solid-js",
+    "entry": "import {createSignal} from 'solid-js';import {render,delegateEvents,addEventListener,insert} from 'solid-js/web';render(()=>{const [value,set]=createSignal('Initial');const b=document.createElement('button');insert(b,value);addEventListener(b,'click',()=>set('Ready'),true);delegateEvents(['click']);return b},root)",
+    "ready": "button",
+    "html": "",
+    "expected": true
+  }
+]

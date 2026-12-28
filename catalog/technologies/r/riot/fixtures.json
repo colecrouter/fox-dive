@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/riot@9.4.11/riot.min.js\"></script>",
+    "<script type=\"riot\" data-src=\"/card.riot\"></script>",
+    "<script type=\"riot/tag\"><status-label>Ready</status-label></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/riot@3.13.2/riot+compiler.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/riot@9.4.11/riot+compiler.min.js\"></script>"
+  ],
+  "negative": [
+    "<status-label>OK</status-label>",
+    "<div data-is=\"menu\"></div>",
+    "<script>window.riot={game:\"arena\"}</script>"
+  ]
+}

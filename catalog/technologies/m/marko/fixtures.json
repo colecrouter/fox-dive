@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<button data-marko-key=\"save s0\">Save</button>",
+    "<input data-marko='{\"onchange\":\"edit s1 false\"}'>",
+    "<script>$MC=(window.$MC||[]).concat({\"w\":[],\"t\":[]})</script>",
+    "<script>document.createTreeWalker(root,129);self.M||={};M._.r=[]</script>"
+  ],
+  "negative": [
+    "<script>window.M = {editor:true}</script>",
+    "<div data-name=\"Marko\">Contact</div>",
+    "<script>document.createTreeWalker(document.body,129)</script>"
+  ]
+}

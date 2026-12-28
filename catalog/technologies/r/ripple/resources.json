@@ -1,0 +1,46 @@
+[
+  {
+    "key": "rippleUnpkgClient",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/ripple@{version}/src/runtime/index-client.js",
+    "initiator": "script",
+    "reason": "Versioned Ripple runtime script declared or observed on unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "rippleUnpkgIndex",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/ripple@{version}/src/runtime/index.js",
+    "initiator": "script",
+    "reason": "Versioned Ripple runtime script declared or observed on unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "rippleJsdelivrClient",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/ripple@{version}/src/runtime/index-client.js",
+    "initiator": "script",
+    "reason": "Versioned Ripple runtime script declared or observed on cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "rippleJsdelivrIndex",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/ripple@{version}/src/runtime/index.js",
+    "initiator": "script",
+    "reason": "Versioned Ripple runtime script declared or observed on cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  }
+]

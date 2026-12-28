@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "extjsRegistry",
+        "extjsCreate"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

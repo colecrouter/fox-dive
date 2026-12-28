@@ -1,0 +1,19 @@
+[
+  {
+    "key": "aureliaBootstrap",
+    "specificity": "identifying",
+    "reason": "Aurelia application bootstrap attribute.",
+    "selector": "[aurelia-app],[data-aurelia-app]"
+  },
+  {
+    "key": "aureliaStart",
+    "specificity": "distinctive",
+    "reason": "Inline script references Aurelia.app and a start call.",
+    "probe": {
+      "inlineAll": [
+        "Aurelia.app(",
+        ".start("
+      ]
+    }
+  }
+]

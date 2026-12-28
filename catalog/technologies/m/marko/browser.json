@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Keyed component inserted after parsing",
+    "expected": true,
+    "html": "<script>const b=document.createElement(\"button\");b.dataset.markoKey=\"editor s1\";document.body.append(b);document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Plain server-rendered button lookalike",
+    "expected": false,
+    "html": "<script>document.body.append(document.createElement(\"button\"));document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

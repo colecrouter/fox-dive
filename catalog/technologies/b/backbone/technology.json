@@ -1,0 +1,14 @@
+{
+  "name": "Backbone.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Organizes interfaces around models, collections and views.",
+  "website": "https://backbonejs.org/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

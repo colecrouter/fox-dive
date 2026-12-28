@@ -1,0 +1,26 @@
+[
+  {
+    "key": "sproutcoreRootResponder",
+    "reason": "SC.RootResponder is a function.",
+    "runtime": {
+      "global": "SC",
+      "path": [
+        "RootResponder"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  },
+  {
+    "key": "sproutcorePane",
+    "reason": "SC.Pane is a function.",
+    "runtime": {
+      "global": "SC",
+      "path": [
+        "Pane"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/petite-vue@0.3.0/dist/petite-vue.es.js\"></script>",
+    {
+      "petitevuecreateApp": true,
+      "petitevuereactive": true
+    },
+    "<aside v-scope @vue:mounted=\"open()\"></aside>"
+  ],
+  "negative": [
+    "<div v-scope=\"inventory\"><span v-text=\"name\"></span></div>",
+    "<script src=\"https://unpkg.com/vue@3.5.48/dist/vue.global.js\"></script>",
+    "<div x-data=\"{}\" x-init=\"start()\"></div>"
+  ]
+}

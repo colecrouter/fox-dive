@@ -1,0 +1,26 @@
+[
+  {
+    "key": "infernocreateComponentVNode",
+    "reason": "Inferno.createComponentVNode is a function.",
+    "runtime": {
+      "global": "Inferno",
+      "path": [
+        "createComponentVNode"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  },
+  {
+    "key": "infernorender",
+    "reason": "Inferno.render is a function.",
+    "runtime": {
+      "global": "Inferno",
+      "path": [
+        "render"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  }
+]

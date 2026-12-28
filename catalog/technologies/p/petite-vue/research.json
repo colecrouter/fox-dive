@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Pair v-scope with a Vue lifecycle listener on the same element. A bare scope or v-text can appear in other templates."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "The 0.4.1 private ESM mount removes directive evidence and exposes no required global. This rendered miss needs a bundle signature. Treat full Vue and Alpine separately."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Both 0.3.0 and 0.4.1 IIFEs supplied PetiteVue.createApp and reactive before mounting. The ESM path can hide both."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  }
+}

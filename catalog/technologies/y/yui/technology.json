@@ -1,0 +1,14 @@
+{
+  "name": "YUI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Yahoo user interface library and module loader.",
+  "website": "https://yuilibrary.com/",
+  "status": "supported",
+  "icon": "icon.png"
+}

@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A ripple class or data-ripple can describe button feedback. The original npm name also belonged to a branch manager in 0.1.2. Require a versioned runtime path. The package import-map probe cannot exclude that earlier package and is deferred."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Compiled standalone article and aside components using 0.6.1 and 0.6.0 with their own compilers and esbuild production minification. The ripple.element key and server style selector survived both client builds. The 0.2.0 component mounted without this pair. Older private bundles need a different signature."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Chromium mounts exposed no stable own root properties or globals. Svelte version disclosure and Solid event delegation were separate observations."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed browser loader",
+    "expected": true,
+    "source": "Chromium Resource Timing with a locally routed npm release",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/intercooler@1.2.4/dist/intercooler.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

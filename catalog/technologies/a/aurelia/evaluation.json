@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Dynamic module request without a script element",
+    "expected": true,
+    "source": "Chromium Resource Timing with a locally routed npm release",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/aurelia@2.0.0-rc.2/dist/esm/index.mjs",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

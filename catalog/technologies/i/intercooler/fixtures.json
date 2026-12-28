@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/intercooler@1.2.4/dist/intercooler.js\"></script>",
+    "<a ic-get-from=\"/more\">More</a>",
+    "<form data-ic-post-to=\"/vote\"></form>",
+    "<button ic-delete-from=\"/row\" hx-get=\"/help\">Remove</button>",
+    "<article ic-src=\"/status\" ic-trigger-on=\"load\"></article>",
+    "<button data-ic-put-to=\"/photo\"></button>",
+    "<form ic-patch-to=\"/save\"></form>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/intercooler@1.2.4/src/intercooler.js\"></script>"
+  ],
+  "negative": [
+    "<button hx-post=\"/vote\" hx-target=\"#count\"></button>",
+    "<span ic-icon=\"star\" ic-size=\"tiny\"></span>",
+    "<script src=\"https://unpkg.com/jquery@3.7.1/dist/jquery.min.js\"></script>"
+  ]
+}

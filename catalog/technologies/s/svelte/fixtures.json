@@ -2,5 +2,7 @@
   "positive": [
     "<p class=\"svelte-123abc\">"
   ],
-  "negative": []
+  "negative": [
+    "<div class=\"svelte-course\">Learn Svelte</div>"
+  ]
 }

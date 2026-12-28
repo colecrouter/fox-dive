@@ -19,3 +19,11 @@ Started from `fc173a1dfd0428b7bd09b0d9ad0cc2575983982f`. The frozen set had 4/4 
 Require the exact UMD filename and host. The CJS namesake, ReactDOM, React Router, preloads, an unrelated host, and a fetch of the exact path are controls. The CDN paths say nothing about whether a component mounted. A bare global or React-like method alone is too weak where compatibility shims can exist. Different hosts, newer package delivery, renamed files and evicted timing entries remain outside these new checks. The existing mounted and bundled checks cover separate mechanisms.
 
 Focused fixtures passed (7 positive, 10 control). Secondary findings were expected CDN ownership and Vue on the Vue mount.
+
+## Frontend review, 27–28 December 2026
+
+[Source](https://react.dev/) · Started 23:56:43 UTC on `3316a8d`.
+
+React 19.3.1 client rendering and hydration of a single button matched through both bindings and JavaScript. A retained createElement export matched before mounting. Preact 11.3.0 compatibility mode stayed clear. A React match alone cannot identify React DOM.
+
+One comparison. Fixed positives went from 11/11 to 11/11. Control hits went from 0/3 to 0/3. Added cases yielded 2/2 positives and 0/1 control hits. No fixed regressions. Browser examples use original application code. Counts exclude boolean fixtures.

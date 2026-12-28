@@ -1,0 +1,26 @@
+[
+  {
+    "key": "intercoolerTriggerrequest",
+    "specificity": "supporting",
+    "reason": "Intercooler.triggerRequest function on the page.",
+    "runtime": {
+      "path": [
+        "triggerRequest"
+      ],
+      "type": "function",
+      "global": "Intercooler"
+    }
+  },
+  {
+    "key": "intercoolerProcessnodes",
+    "specificity": "supporting",
+    "reason": "Intercooler.processNodes function on the page.",
+    "runtime": {
+      "path": [
+        "processNodes"
+      ],
+      "type": "function",
+      "global": "Intercooler"
+    }
+  }
+]

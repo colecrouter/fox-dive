@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "polymerEffects",
+        "polymerStorage"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

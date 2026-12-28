@@ -1,0 +1,14 @@
+{
+  "name": "FAST Element",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://www.fast.design/",
+  "status": "supported",
+  "package": "@microsoft/fast-element",
+  "icon": "icon.svg"
+}

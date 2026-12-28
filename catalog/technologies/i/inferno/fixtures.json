@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/inferno@10.0.1/dist/inferno.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/inferno@8.2.3/dist/inferno.js\"></script>",
+    {
+      "infernocreateComponentVNode": true,
+      "infernorender": true
+    }
+  ],
+  "negative": [
+    "<script src=\"https://unpkg.com/preact@10.29.8/dist/preact.umd.js\"></script>",
+    "<div id=\"inferno\"></div><script>window.Inferno={render(){}}</script>"
+  ]
+}

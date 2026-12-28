@@ -1,0 +1,22 @@
+[
+  {
+    "key": "riotScript",
+    "reason": "Riot.js script from the riot npm package.",
+    "package": "riot",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "riot.min.js",
+      "riot+compiler.min.js",
+      "riot.js",
+      "riot+compiler.js",
+      "esm/riot.js"
+    ],
+    "specificity": "identifying"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.sencha.com/ext/gpl/4.2.1/ext-all.js\"></script>",
+    "<script src=\"https://cdn.sencha.com/ext/gpl/5.1.0/build/ext-all.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/extjs/6.2.0/ext-modern-all.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/extjs/6.2.0/ext-all.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.sencha.com/touch/sencha-touch-2.4.2/sencha-touch-all.js\"></script>",
+    "<div class=\"x-panel x-component\"></div>"
+  ]
+}

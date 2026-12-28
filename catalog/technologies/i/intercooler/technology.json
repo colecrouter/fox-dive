@@ -1,0 +1,14 @@
+{
+  "name": "Intercooler.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Declares AJAX requests and page updates with HTML attributes.",
+  "website": "https://intercoolerjs.org/",
+  "status": "supported",
+  "icon": "icon.png"
+}

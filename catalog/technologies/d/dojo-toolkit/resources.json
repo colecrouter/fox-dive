@@ -1,0 +1,13 @@
+[
+  {
+    "key": "dojotoolkitGoogle",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "path": "/ajax/libs/dojo/{version}/dojo/dojo.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Dojo Toolkit loader on Google Hosted Libraries script referenced or observed."
+  }
+]

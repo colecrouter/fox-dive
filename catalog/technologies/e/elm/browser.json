@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Elm Main export before initialization",
+    "expected": true,
+    "html": "<script>window.Elm={Main:{init(){}}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Tree inventory namespace",
+    "expected": false,
+    "html": "<script>window.Elm={species:\"Ulmus\"};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

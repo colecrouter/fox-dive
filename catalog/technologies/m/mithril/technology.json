@@ -1,0 +1,14 @@
+{
+  "name": "Mithril.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Renders views with a virtual DOM and provides client-side routing.",
+  "website": "https://mithril.js.org/",
+  "status": "supported",
+  "icon": "icon.png"
+}

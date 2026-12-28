@@ -1,0 +1,14 @@
+{
+  "name": "Ext JS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Sencha framework for desktop and mobile application interfaces.",
+  "website": "https://www.sencha.com/products/extjs/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Removed UI5 script from ui5.sap.com at /resources/sap-ui-core.js",
+    "source": "Simulated script timing based on https://ui5.sap.com/resources/sap-ui-core.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ui5.sap.com/resources/sap-ui-core.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed UI5 script from sdk.openui5.org at /resources/sap-ui-core.js",
+    "source": "Simulated script timing based on https://sdk.openui5.org/resources/sap-ui-core.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sdk.openui5.org/resources/sap-ui-core.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed UI5 script from ui5.sap.com at /1.120.30/resources/sap-ui-core.js",
+    "source": "Simulated script timing based on https://ui5.sap.com/1.120.30/resources/sap-ui-core.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ui5.sap.com/1.120.30/resources/sap-ui-core.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

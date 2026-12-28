@@ -20,7 +20,7 @@
     "reason": "No characteristic component stylesheet is required by the core builds exercised here."
   },
   "javascript": {
-    "status": "untested",
-    "reason": "A bundled build that hides both its global and its directive markup could require a separately investigated bundle signature."
+    "status": "investigated",
+    "reason": "AngularJS 1.8.3 manual bootstrap with debug markers disabled still matched via the global. Deleting window.angular after closure-local bootstrap left no match. This added miss requires bundle evidence. A generic module method is insufficient."
   }
 }

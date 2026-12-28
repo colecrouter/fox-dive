@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed Polymer module from cdn.jsdelivr.net",
+    "source": "Simulated timing based on https://cdn.jsdelivr.net/npm/@polymer/polymer@3.5.2/polymer-element.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@polymer/polymer@3.5.2/polymer-element.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed Polymer module from unpkg.com",
+    "source": "Simulated timing based on https://unpkg.com/@polymer/polymer@3.5.2/polymer-element.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@polymer/polymer@3.5.2/polymer-element.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

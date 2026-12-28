@@ -1,0 +1,20 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "riotRegister",
+        "riotComponent",
+        "riotMount"
+      ],
+      "specificity": "identifying"
+    },
+    {
+      "allOf": [
+        "riotTag2Legacy",
+        "riotMount",
+        "riotObservableLegacy"
+      ],
+      "specificity": "identifying"
+    }
+  ]
+}

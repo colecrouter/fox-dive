@@ -261,5 +261,19 @@
 				"initiatorType": "fetch"
 			}
 		]
+	},
+	{
+		"id": "riot",
+		"pattern": "External Riot component declaration with src",
+		"expected": true,
+		"source": "https://unpkg.com/riot@9.4.11/riot+compiler.js (original component declaration)",
+		"html": "<script type=\"riot\" src=\"/view.riot\"></script>"
+	},
+	{
+		"id": "ripple",
+		"pattern": "Ripple client runtime import map",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/ripple/v/0.6.1",
+		"html": "<script type=\"importmap\">{\"imports\": {\"ripple\": \"https://unpkg.com/ripple@0.6.1/src/runtime/index-client.js\"}}</script>"
 	}
 ]

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "aureliaHost",
+    "specificity": "distinctive",
+    "reason": "A sampled element has an own $aurelia application property.",
+    "runtime": {
+      "element": [
+        "$aurelia"
+      ]
+    }
+  }
+]

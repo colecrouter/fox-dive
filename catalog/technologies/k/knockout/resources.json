@@ -1,0 +1,19 @@
+[
+  {
+    "key": "knockoutScript",
+    "reason": "Knockout script from the knockout npm package.",
+    "package": "knockout",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "build/output/knockout-latest.js",
+      "build/output/knockout-latest.debug.js"
+    ],
+    "specificity": "identifying"
+  }
+]

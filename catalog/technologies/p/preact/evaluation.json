@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed Preact loader",
+    "expected": true,
+    "html": "",
+    "source": "https://unpkg.com/preact@11.3.0/dist/preact.mjs",
+    "requests": [
+      {
+        "name": "https://unpkg.com/preact@11.3.0/dist/preact.mjs",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

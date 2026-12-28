@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/knockout@3.5.1/build/output/knockout-latest.js\"></script>",
+    "<script>ko.applyBindings({ count: ko.observable(3) })</script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/knockout@3.4.2/build/output/knockout-latest.debug.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/knockout@3.5.1/build/output/knockout-latest.debug.js\"></script>"
+  ],
+  "negative": [
+    "<div data-bind=\"text: title\"></div>",
+    "<script>const ko = new Map(); ko.set(\"submit\",\"저장\")</script>",
+    "<div data-mage-init='{\"accordion\":{}}'></div>"
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "stencilHost",
+    "specificity": "distinctive",
+    "runtime": {
+      "element": [
+        "__stencil__getHostRef"
+      ]
+    },
+    "reason": "A sampled element owns __stencil__getHostRef."
+  }
+]

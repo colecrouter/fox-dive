@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Generic data-bind markup, commerce configuration and the ko name alone are ambiguous. Paired inline observable and binding calls are distinctive, though strings can quote them."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Both global builds exposed ko.applyBindings, observable and computed. The 3.5.1 release updated text and 3.4.2 debug rendered a virtual if. With an AMD factory shim, the global disappeared but the __ko__ timestamp expando survived. Bare binding markup lacked the prefix. This private prefix can change or escape bounded sampling."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked published Knockout files on npm. Exact jsDelivr and unpkg declarations miss rewritten paths and private bundles."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A locally routed Chromium script remained in Resource Timing after script removal. Cleared or evicted history loses this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A module without applied bindings, comments alone or binding state on unsampled nodes may need static bundle analysis."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Application styling is optional and can be shared with unrelated views."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client rendering requires no named navigation metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No required document response header for client rendering."
+  }
+}

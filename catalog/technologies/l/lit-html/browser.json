@@ -1,0 +1,24 @@
+[
+  {
+    "pattern": "Template only",
+    "package": "lit-html",
+    "entry": "import {html,render} from 'lit-html';render(html`<output>Hello</output>`,root)",
+    "ready": "output",
+    "html": "",
+    "expected": true
+  },
+  {
+    "pattern": "Custom element",
+    "package": "lit-element",
+    "entry": "import {LitElement} from 'lit';class Card extends LitElement{}; customElements.define('price-card',Card);root.append(new Card())",
+    "ready": "price-card",
+    "html": "",
+    "expected": true
+  },
+  {
+    "pattern": "Native custom element",
+    "html": "<price-card></price-card>",
+    "ready": "price-card",
+    "expected": false
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "UI5 loader before component creation",
+    "expected": true,
+    "html": "<script>window.sap={ui:{define(){},require(){},loader:{config(){}}}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Web Component without the UI5 loader",
+    "expected": false,
+    "html": "<script>document.body.append(document.createElement(\"ui5-card\"));document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

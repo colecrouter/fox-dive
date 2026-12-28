@@ -1,0 +1,10 @@
+[
+  {
+    "pattern": "Private petite-vue scope",
+    "package": "petite-vue",
+    "entry": "import {createApp} from 'petite-vue';createApp().mount(root)",
+    "ready": "output[data-ready]",
+    "html": "<article v-scope=\"{ready:true}\" @vue:mounted=\"ready=true\"><output :data-ready=\"ready\"></output></article>",
+    "expected": true
+  }
+]

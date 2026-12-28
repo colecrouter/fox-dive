@@ -1,0 +1,60 @@
+[
+  {
+    "key": "yuiSeed",
+    "hosts": [
+      "yui-s.yahooapis.com",
+      "yui.yahooapis.com"
+    ],
+    "path": "/{version}/build/yui/yui.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "YUI seed on Yahoo CDN script referenced or observed."
+  },
+  {
+    "key": "yuiSeedMin",
+    "hosts": [
+      "yui-s.yahooapis.com",
+      "yui.yahooapis.com"
+    ],
+    "path": "/{version}/build/yui/yui-min.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "YUI seed on Yahoo CDN script referenced or observed."
+  },
+  {
+    "key": "yuiCombo",
+    "hosts": [
+      "yui-s.yahooapis.com",
+      "yui.yahooapis.com"
+    ],
+    "path": "/{version}/build/yahoo-dom-event/yahoo-dom-event.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "YUI Yahoo DOM and Event bundle on Yahoo CDN script referenced or observed."
+  },
+  {
+    "key": "yuiCdnSeed",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "path": "/ajax/libs/yui/{version}/yui/yui-min.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "YUI minified seed on cdnjs script referenced or observed."
+  },
+  {
+    "key": "yuiCdnCombo",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "path": "/ajax/libs/yui/{version}/yahoo-dom-event/yahoo-dom-event.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "YUI Yahoo DOM and Event bundle on cdnjs script referenced or observed."
+  }
+]

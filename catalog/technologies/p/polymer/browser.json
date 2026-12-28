@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "PolymerElement property effects on a component",
+    "expected": true,
+    "html": "<script>const card=document.createElement(\"product-card\");Object.assign(card,{__isPropertyEffectsClient:true,__dataCompoundStorage:{}});document.body.append(card);document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Native custom element with open shadow root",
+    "expected": false,
+    "html": "<script>customElements.define(\"native-card\",class extends HTMLElement{});document.body.appendChild(document.createElement(\"native-card\")).attachShadow({mode:\"open\"});document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed FAST Element loader",
+    "expected": true,
+    "html": "",
+    "source": "https://unpkg.com/@microsoft/fast-element@1.14.0/dist/fast-element.min.js",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@microsoft/fast-element@1.14.0/dist/fast-element.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

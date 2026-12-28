@@ -1,0 +1,13 @@
+{
+  "name": "SproutCore",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://sproutcore.com/",
+  "status": "supported",
+  "icon": "icon.png"
+}

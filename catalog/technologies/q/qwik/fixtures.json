@@ -1,6 +1,9 @@
 {
   "positive": [
-    "<main q:container=\"paused\" q:version=\"1\">"
+    "<main q:container=\"paused\" q:version=\"1\">",
+    "<main><section q:container=\"paused\" q:render=\"ssr\" q:base=\"/widgets/\"></section></main>",
+    "<main q:container=\"resumed\" q:render=\"dom\"><aside q:container=\"paused\"></aside></main>",
+    "<section q:container=\"resumed\" q:render=\"ssr\"></section>"
   ],
   "negative": []
 }

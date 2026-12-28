@@ -13,5 +13,13 @@
     "expected": false,
     "html": "<section v-scope><output v-text=\"open\"></output></section>",
     "ready": "#root"
+  },
+  {
+    "pattern": "Stripped scope declaration after start",
+    "package": "alpinejs",
+    "entry": "import Alpine from 'alpinejs';Alpine.start();root.firstChild.removeAttribute('x-data');root.dataset.ready='yes'",
+    "ready": "#root[data-ready]",
+    "html": "<aside x-data=\"{count:1}\"></aside>",
+    "expected": true
   }
 ]

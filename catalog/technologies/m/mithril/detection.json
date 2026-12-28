@@ -1,0 +1,13 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "mithrilMount",
+        "mithrilRedraw",
+        "mithrilVnode",
+        "mithrilParsequerystring"
+      ],
+      "specificity": "identifying"
+    }
+  ]
+}

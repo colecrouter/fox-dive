@@ -1,0 +1,42 @@
+[
+  {
+    "key": "ui5Define",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "sap",
+      "path": [
+        "ui",
+        "define"
+      ],
+      "type": "function"
+    },
+    "reason": "sap.ui.define is a function."
+  },
+  {
+    "key": "ui5Require",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "sap",
+      "path": [
+        "ui",
+        "require"
+      ],
+      "type": "function"
+    },
+    "reason": "sap.ui.require is a function."
+  },
+  {
+    "key": "ui5Config",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "sap",
+      "path": [
+        "ui",
+        "loader",
+        "config"
+      ],
+      "type": "function"
+    },
+    "reason": "sap.ui.loader.config is a function."
+  }
+]

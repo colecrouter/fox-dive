@@ -1,0 +1,12 @@
+[
+  {
+    "key": "elmInit",
+    "specificity": "distinctive",
+    "reason": "An inline script contains an Elm.Main.init call pattern.",
+    "probe": {
+      "inlineAll": [
+        "Elm.Main.init("
+      ]
+    }
+  }
+]

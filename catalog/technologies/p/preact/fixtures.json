@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/preact@11.3.0/dist/preact.mjs\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/preact@10.29.8/dist/preact.umd.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://unpkg.com/@preact/signals-core@1.8.0/dist/signals-core.js\"></script>"
+  ]
+}

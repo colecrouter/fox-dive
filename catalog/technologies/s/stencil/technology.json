@@ -1,0 +1,15 @@
+{
+  "name": "Stencil",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Compiler and browser runtime for reusable web components.",
+  "website": "https://stenciljs.com/",
+  "status": "supported",
+  "structuralReason": "The bundle contains a Stencil host element property with its host lookup or internal component metadata.",
+  "icon": "icon.svg"
+}

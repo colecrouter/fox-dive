@@ -1,0 +1,19 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "yuiVersion",
+        "yuiAdd",
+        "yuiModules"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "yuiLegacy",
+        "yuiRegister"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

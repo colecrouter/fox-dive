@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "ui5Define",
+        "ui5Require",
+        "ui5Config"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

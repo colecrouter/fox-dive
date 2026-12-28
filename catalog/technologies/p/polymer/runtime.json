@@ -1,0 +1,22 @@
+[
+  {
+    "key": "polymerEffects",
+    "specificity": "supporting",
+    "runtime": {
+      "element": [
+        "__isPropertyEffectsClient"
+      ]
+    },
+    "reason": "A sampled element owns __isPropertyEffectsClient."
+  },
+  {
+    "key": "polymerStorage",
+    "specificity": "supporting",
+    "runtime": {
+      "element": [
+        "__dataCompoundStorage"
+      ]
+    },
+    "reason": "A sampled element owns __dataCompoundStorage."
+  }
+]

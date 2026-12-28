@@ -23,3 +23,11 @@ The existing jsDelivr and unpkg package rule now includes the Vue 3 full and run
 Replayed Vue 3.5.48 and 2.7.16 using the installed renderer packages, and Vue 3.2.47 using its npm archive. Chromium executed the isolated scripts and exports with unrelated network requests blocked. Removing global loaders left script timing entries. A static inline module import and dynamic imports without external script tags also produced script timing entries. A real fetch for inspection had a fetch initiator. The captured requests were saved as evaluation inputs. Existing rendered Vue 3 and Vue 2 recipes exercise app bindings after mount, with React as a control. The asset replay requires no mount. Timing eviction, unrecognized hosts or transformed names, and incomplete resource acquisition can hide asset evidence.
 
 One rule iteration retained all 13 frozen classifications and confidence levels. The draft matched 20/20 added positives and 0/10 added controls, for 26/26 positives and 0/17 false positives overall. New asset-only findings are Probable. The focused catalog check and all 22 inert Chromium markup fixtures passed. Live resource-only replay also passed. JSON review showed jsDelivr as a separate finding on assets and controls using that CDN. The React fixture retained its React finding.
+
+## Frontend review, 27–28 December 2026
+
+[Source](https://vuejs.org/) · Started 23:56:53 UTC on `3316a8d`.
+
+A privately bundled Vue 2.7.16 mount matched through the node binding alone. Vue 3.5.48 createSSRApp hydration matched via runtime and JavaScript. A petite-vue 0.4.1 scope stayed clear. Scope markup alone cannot establish Vue.
+
+One comparison. Fixed positives went from 26/26 to 26/26. Control hits went from 0/3 to 0/3. Added cases yielded 1/1 positives and 0/1 control hits. No fixed regressions. Browser examples use original application code. Counts exclude boolean fixtures.

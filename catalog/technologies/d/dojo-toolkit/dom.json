@@ -1,0 +1,8 @@
+[
+  {
+    "key": "dojotoolkitType",
+    "specificity": "distinctive",
+    "reason": "A declarative Dojo widget type is present.",
+    "selector": "[data-dojo-type],[dojotype]"
+  }
+]

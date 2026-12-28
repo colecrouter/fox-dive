@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Preact 10.29.8 and 11.3.0 ordinary and compatibility renders left only __k on their containers. Reject that short key. Added verified UMD and module distribution paths with simulated removed-script timing. Standalone Signals core and React are separate controls."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A simulated script request retained the versioned module URL after element removal. Private filenames need bundle evidence."
+  }
+}

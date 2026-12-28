@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed petite-vue loader",
+    "expected": true,
+    "html": "",
+    "source": "https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js",
+    "requests": [
+      {
+        "name": "https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

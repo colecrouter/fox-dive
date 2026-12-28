@@ -1,0 +1,8 @@
+[
+  {
+    "key": "sproutPane",
+    "reason": "A SproutCore theme contains a main pane with the view and pane classes.",
+    "selector": "body.sc-theme .sc-view.sc-pane.sc-main",
+    "specificity": "distinctive"
+  }
+]

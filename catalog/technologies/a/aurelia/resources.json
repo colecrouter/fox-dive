@@ -1,0 +1,37 @@
+[
+  {
+    "key": "aureliaScript",
+    "reason": "Aurelia script from the aurelia npm package.",
+    "package": "aurelia",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/esm/index.mjs",
+      "dist/esm/index.dev.mjs"
+    ],
+    "specificity": "identifying"
+  },
+  {
+    "key": "aureliaLegacyScript",
+    "reason": "Aurelia script from the aurelia-bootstrapper npm package.",
+    "package": "aurelia-bootstrapper",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/native-modules/aurelia-bootstrapper.js",
+      "dist/system/aurelia-bootstrapper.js",
+      "dist/amd/aurelia-bootstrapper.js"
+    ],
+    "specificity": "identifying"
+  }
+]

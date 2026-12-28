@@ -1,12 +1,12 @@
 [
   {
     "key": "angularContext",
-    "reason": "Angular context binding.",
+    "reason": "A sampled element has its own __ngContext__ binding.",
     "runtime": {
       "element": [
         "__ngContext__"
       ]
     },
-    "specificity": "supporting"
+    "specificity": "distinctive"
   }
 ]

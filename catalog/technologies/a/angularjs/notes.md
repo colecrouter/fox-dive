@@ -35,3 +35,15 @@ One iteration recovered 7/7 added positives with 0/12 added false positives, ret
 ## Confidence review, 27 December 2026
 
 At 03:24 UTC the `4990e1b` development freeze matched 23/23 positives and 0/34 controls. One iteration retained every outcome. Confirmed targets changed from 3 to 5. Identifying evidence now includes `angularjsCoreVersion + angularjsCoreBootstrap + angularjsCoreModule`. The [browser audit](../../../../docs/research/confidence-calibration.md#first-review-batch) exercised this evidence. Preserve the existing minimum requirements.
+
+## Frontend review, 27–28 December 2026
+
+[Source](https://angularjs.org/) · Started 23:57:03 UTC on `3316a8d`.
+
+AngularJS 1.8.3 manual bootstrap with debug markers disabled still matched via the global. Deleting window.angular after closure-local bootstrap left no match. This added miss requires bundle evidence. A generic module method is insufficient.
+
+One comparison. Fixed positives went from 23/23 to 23/23. Control hits went from 0/11 to 0/11. Added positives matched in 0/1 cases. No fixed regressions. Browser examples use original application code. Counts exclude boolean fixtures.
+
+## Popup icon
+
+The original two-tone red shield with gray edging identifies [AngularJS](https://angularjs.org/). The current Angular entry uses a different monochrome mark. [Devicon v2.17.0](https://github.com/devicons/devicon/blob/v2.17.0/icons/angularjs/angularjs-original.svg), unchanged, © 2015 konpa under [MIT](https://github.com/devicons/devicon/blob/v2.17.0/LICENSE). Used only to identify the project. Trademark rights remain with their owners. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the notice.

@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "dojotoolkitMajor",
+        "dojotoolkitDeclare",
+        "dojotoolkitById"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

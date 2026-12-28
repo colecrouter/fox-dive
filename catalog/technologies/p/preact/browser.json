@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Preact compatibility widget",
+    "package": "preact",
+    "entry": "import {createElement,render} from 'preact/compat';render(createElement('article',null,'Ready'),root)",
+    "ready": "article",
+    "html": "",
+    "expected": true
+  },
+  {
+    "pattern": "React client widget",
+    "package": "react-dom",
+    "entry": "import {createElement} from 'react';import {createRoot} from 'react-dom/client';createRoot(root).render(createElement('article',null,'Ready'))",
+    "ready": "article",
+    "html": "",
+    "expected": false
+  },
+  {
+    "pattern": "Standalone client render",
+    "package": "preact",
+    "entry": "import {h,render} from 'preact';render(h('section',null,'Ready'),root)",
+    "ready": "section",
+    "html": "",
+    "expected": true
+  }
+]

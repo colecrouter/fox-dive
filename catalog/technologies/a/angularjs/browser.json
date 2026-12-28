@@ -14,5 +14,13 @@
     "ready": "output[data-bootstrapped]",
     "package": "angular",
     "entry": "import 'angular/angular.js';const angular=window.angular;angular.module('manualExample',[]).config(['$compileProvider',function(provider){provider.debugInfoEnabled(false)}]).run([function(){root.querySelector('output').dataset.bootstrapped='yes'}]);angular.bootstrap(root,['manualExample'])"
+  },
+  {
+    "pattern": "Manual bootstrap after hiding the global",
+    "package": "angular",
+    "entry": "import 'angular/angular.js';const ng=window.angular;ng.module('privateApp',[]).config(['$compileProvider',p=>p.debugInfoEnabled(false)]);ng.bootstrap(root,['privateApp']);delete window.angular;root.dataset.ready='true'",
+    "ready": "#root[data-ready]",
+    "html": "",
+    "expected": true
   }
 ]

@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The YUI 3 seed inserts a CSS stamp. Generic grid and reset styles are separate."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The 2.x combined bundle and 3.x seed paths distinguish Yahoo library scripts from other hosted content."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "A YAHOO module registration or the YUI 3 seed API survives custom filenames. A Yahoo namespace alone proves nothing."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "YUI reset and grids can be loaded independently."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script entries cover removed loaders. Cleared or evicted entries lose this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Private builds hiding the observed page evidence need a separately validated bundle signature."
+  }
+}

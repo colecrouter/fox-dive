@@ -1,0 +1,6 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "React DOM 19.3.1 matched through JavaScript on both client rendering and hydrateRoot. A retained React factory before mounting and Preact compatibility mode stayed clear. No inference from a React binding. Inaccessible bundles can hide the exact renderer."
+  }
+}

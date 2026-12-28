@@ -1,0 +1,13 @@
+[
+  {
+    "key": "stencilHostCode",
+    "specificity": "distinctive",
+    "reason": "Inline code contains the Stencil host reference and render callback markers.",
+    "probe": {
+      "inlineAll": [
+        "__stencil__getHostRef",
+        "s-rc"
+      ]
+    }
+  }
+]

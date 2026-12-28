@@ -1,0 +1,19 @@
+[
+  {
+    "key": "backboneScript",
+    "reason": "Backbone.js script from the backbone npm package.",
+    "package": "backbone",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "backbone-min.js",
+      "backbone.js"
+    ],
+    "specificity": "identifying"
+  }
+]

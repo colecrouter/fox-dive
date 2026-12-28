@@ -1,0 +1,14 @@
+[
+  {
+    "key": "litElementVersionsRegistry",
+    "reason": "The litElementVersions registry has a string at index zero.",
+    "runtime": {
+      "global": "litElementVersions",
+      "path": [
+        "0"
+      ],
+      "type": "string"
+    },
+    "specificity": "distinctive"
+  }
+]

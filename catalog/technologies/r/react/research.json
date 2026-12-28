@@ -14,5 +14,9 @@
   "css": {
     "status": "not applicable",
     "reason": "Core React does not emit a characteristic shared component stylesheet in these cases."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "React 19.3.1 client rendering and hydration of a single button matched through both bindings and JavaScript. A retained createElement export matched before mounting. Preact 11.3.0 compatibility mode stayed clear. A React match alone cannot identify React DOM."
   }
 }

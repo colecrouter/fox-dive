@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Preserved keys, event data and default inline serialization can survive. Nondefault runtime IDs and plain HTML may lose these signals."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Compiler output uses application-owned bundle paths."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "An application chunk request does not identify the template compiler."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "A global M or a short queue name alone is ambiguous. Initialization can drain the queue."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Component styling is application-specific."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "An external-only client build needs separate runtime or structural investigation."
+  }
+}

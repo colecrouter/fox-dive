@@ -18,3 +18,15 @@ One iteration added six exact keys across three functions. The deferred computat
 - After selection, the same three distribution formats passed 12/12 on 1.6.9, 1.7.5, 1.8.15 and 1.9.14. These are additional release checks by the author. The releases share implementation history.
 - No Solid hits on 12 readable and minified browser bundles of @solidjs/signals, MobX, Vue, @preact/signals, RxJS and svelte/store. All 168 prior Phase 9.1 scripted decisions stayed unchanged, including the known misses on small Solid 2.x exports. Only the solid-js record changed in the full pack. The compact record remains separate pending consolidation.
 - Chromium's full popup reported Solid on both initial scan and rescan of the five Devtools chunks and of readable 1.9.14. It stayed clear on the Devtools index chunk alone. The loopback replay used UTF-8 inline scripts with execution blocked by CSP. All five chunks parsed. The Devtools page also reported @floating-ui/dom and superjson.
+
+## Frontend review, 27–28 December 2026
+
+[Source](https://github.com/ryansolid/dom-expressions) · Started 23:55:41 UTC on `3316a8d`.
+
+Solid 1.9.20 and dom-expressions 0.40.15 both installed $$click and the document registry and dispatched a click. The latter bundled only the event exports with an inert rxcore adapter. The old boolean example therefore belongs among controls for standalone attribution. A private Solid widget retained JavaScript evidence. Page-only delegated events now abstain. Hydration checks are unchanged.
+
+One comparison. Fixed positives went from 2/2 to 2/2. Added positives matched in 1/1 cases. No fixed regressions. Browser examples use original application code. Counts exclude boolean fixtures.
+
+## Popup icon
+
+The [official flat icon for light surfaces](https://github.com/solidjs/solid-site/blob/a52b601795a1739a73648ef4aa70cf617f24a186/public/img/logos/icon/solid-icon-flat-light.svg) matches the [publisher download](https://www.solidjs.com/media/). The [site manifest](https://github.com/solidjs/solid-site/blob/a52b601795a1739a73648ef4aa70cf617f24a186/package.json) declares MIT and the footer links the [license](https://github.com/solidjs/solid/blob/main/LICENSE). The original paths and colors are intact. The square viewBox adds transparent space and replaces fixed dimensions. The 20 px slot displays a mark 9.36 px tall, leaving at least a full mark height between the artwork and nearby content even in the compact 30 px row. © Solid Maintainers. The [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt) include the MIT notice.

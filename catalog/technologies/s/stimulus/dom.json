@@ -1,0 +1,16 @@
+[
+  {
+    "key": "stimulusAction",
+    "specificity": "distinctive",
+    "reason": "A data-controller scope contains a data-action with event arrow and method separator.",
+    "selector": "[data-controller][data-action*=\"->\"][data-action*=\"#\"],[data-controller] [data-action*=\"->\"][data-action*=\"#\"]"
+  },
+  {
+    "key": "stimulusImport",
+    "specificity": "identifying",
+    "reason": "Import map declares @hotwired/stimulus from its npm distribution.",
+    "probe": {
+      "importMap": "@hotwired/stimulus"
+    }
+  }
+]

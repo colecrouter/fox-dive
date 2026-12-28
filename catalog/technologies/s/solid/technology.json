@@ -9,5 +9,6 @@
   ],
   "website": "https://www.solidjs.com/",
   "package": "solid-js",
-  "status": "supported"
+  "status": "supported",
+  "icon": "icon.svg"
 }

@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Removed Ext JS script from cdn.sencha.com at /ext/gpl/4.2.1/ext-all.js",
+    "source": "Simulated script timing based on https://cdn.sencha.com/ext/gpl/4.2.1/ext-all.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.sencha.com/ext/gpl/4.2.1/ext-all.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed Ext JS script from cdn.sencha.com at /ext/gpl/5.1.0/build/ext-all.js",
+    "source": "Simulated script timing based on https://cdn.sencha.com/ext/gpl/5.1.0/build/ext-all.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.sencha.com/ext/gpl/5.1.0/build/ext-all.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed Ext JS script from cdnjs.cloudflare.com at /ajax/libs/extjs/6.2.0/ext-modern-all.js",
+    "source": "Simulated script timing based on https://cdnjs.cloudflare.com/ajax/libs/extjs/6.2.0/ext-modern-all.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/extjs/6.2.0/ext-modern-all.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed Ext JS script from cdnjs.cloudflare.com at /ajax/libs/extjs/6.2.0/ext-all.js",
+    "source": "Simulated script timing based on https://cdnjs.cloudflare.com/ajax/libs/extjs/6.2.0/ext-all.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdnjs.cloudflare.com/ajax/libs/extjs/6.2.0/ext-all.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

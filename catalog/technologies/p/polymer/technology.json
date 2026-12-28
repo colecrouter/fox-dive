@@ -1,0 +1,14 @@
+{
+  "name": "Polymer",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Web component library for declarative templates and property effects.",
+  "website": "https://polymer-library.polymer-project.org/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

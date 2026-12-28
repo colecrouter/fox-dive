@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "YUI 2 base module registry",
+    "expected": true,
+    "html": "<script>window.YAHOO={env:{modules:{yahoo:{version:\"2.9.0\"}}},register(){}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "YUI 3 seed without a stamp",
+    "expected": true,
+    "html": "<script>window.YUI={Env:{mods:{}},version:\"3.18.1\",add(){}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  },
+  {
+    "pattern": "Yahoo namespace used for advertising",
+    "expected": false,
+    "html": "<script>window.YAHOO={ads:{}};document.body.dataset.done=\"1\"</script>",
+    "ready": "body[data-done]"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "key": "yuiVersion",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "YUI",
+      "path": [
+        "version"
+      ],
+      "type": "string",
+      "startsWith": "3."
+    },
+    "reason": "YUI.version begins with 3.."
+  },
+  {
+    "key": "yuiAdd",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "YUI",
+      "path": [
+        "add"
+      ],
+      "type": "function"
+    },
+    "reason": "YUI.add is a function."
+  },
+  {
+    "key": "yuiModules",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "YUI",
+      "path": [
+        "Env",
+        "mods"
+      ],
+      "type": "object"
+    },
+    "reason": "YUI.Env.mods is an object."
+  },
+  {
+    "key": "yuiLegacy",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "YAHOO",
+      "path": [
+        "env",
+        "modules",
+        "yahoo",
+        "version"
+      ],
+      "type": "string",
+      "startsWith": "2."
+    },
+    "reason": "YAHOO.env.modules.yahoo.version begins with 2.."
+  },
+  {
+    "key": "yuiRegister",
+    "specificity": "supporting",
+    "runtime": {
+      "global": "YAHOO",
+      "path": [
+        "register"
+      ],
+      "type": "function"
+    },
+    "reason": "YAHOO.register is a function."
+  }
+]

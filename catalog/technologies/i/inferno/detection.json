@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "infernocreateComponentVNode",
+        "infernorender"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

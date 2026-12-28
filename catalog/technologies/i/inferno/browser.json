@@ -1,0 +1,10 @@
+[
+  {
+    "pattern": "Private renderer",
+    "package": "inferno",
+    "entry": "import {render,createVNode} from 'inferno';render(createVNode(1,'article',null,'Hi',16),root)",
+    "ready": "article",
+    "html": "",
+    "expected": true
+  }
+]

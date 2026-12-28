@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Bootstrap IDs, core filenames and component declarations precede mounting. Bare UI5 Web Component tags are ambiguous."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Both public hosts serve the core. A renamed private loader loses URL evidence."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The shared loader exposes define, require and loader.config even when initialization stalls. This cannot resolve the edition."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Theme classes can be reused without the loader."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script entries cover removed loaders. Cleared or evicted entries lose this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Private builds hiding the observed page evidence need a separately validated bundle signature."
+  }
+}

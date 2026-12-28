@@ -1,0 +1,26 @@
+[
+  {
+    "key": "petitevuecreateApp",
+    "reason": "PetiteVue.createApp is a function.",
+    "runtime": {
+      "global": "PetiteVue",
+      "path": [
+        "createApp"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  },
+  {
+    "key": "petitevuereactive",
+    "reason": "PetiteVue.reactive is a function.",
+    "runtime": {
+      "global": "PetiteVue",
+      "path": [
+        "reactive"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  }
+]

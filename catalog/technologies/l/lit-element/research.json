@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "The Lit 3.3.3 custom element supplied litElementVersions with a string first entry where one JavaScript group was insufficient. Template-only and native elements stayed clear. Do not promote the registry into a direct lit package hit."
+  }
+}

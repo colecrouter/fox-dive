@@ -1,0 +1,46 @@
+[
+  {
+    "key": "extjsClassic",
+    "hosts": [
+      "cdn.sencha.com"
+    ],
+    "path": "/ext/gpl/{version}/ext-all.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Ext JS classic distribution on Sencha CDN script referenced or observed."
+  },
+  {
+    "key": "extjsBuild",
+    "hosts": [
+      "cdn.sencha.com"
+    ],
+    "path": "/ext/gpl/{version}/build/ext-all.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Ext JS full build on Sencha CDN script referenced or observed."
+  },
+  {
+    "key": "extjsModern",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "path": "/ajax/libs/extjs/{version}/ext-modern-all.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Ext JS Modern build on cdnjs script referenced or observed."
+  },
+  {
+    "key": "extjsAll",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "path": "/ajax/libs/extjs/{version}/ext-all.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Ext JS full build on cdnjs script referenced or observed."
+  }
+]

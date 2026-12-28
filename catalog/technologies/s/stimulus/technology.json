@@ -1,0 +1,14 @@
+{
+  "name": "Stimulus",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Connects JavaScript controllers to HTML declarations.",
+  "website": "https://stimulus.hotwired.dev/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

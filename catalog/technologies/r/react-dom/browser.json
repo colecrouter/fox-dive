@@ -1,0 +1,34 @@
+[
+  {
+    "pattern": "Preact compatibility widget",
+    "package": "preact",
+    "entry": "import {createElement,render} from 'preact/compat';render(createElement('article',null,'Ready'),root)",
+    "ready": "article",
+    "html": "",
+    "expected": false
+  },
+  {
+    "pattern": "React client widget",
+    "package": "react-dom",
+    "entry": "import {createElement} from 'react';import {createRoot} from 'react-dom/client';createRoot(root).render(createElement('article',null,'Ready'))",
+    "ready": "article",
+    "html": "",
+    "expected": true
+  },
+  {
+    "pattern": "React 19 isolated hydration",
+    "package": "react-dom",
+    "entry": "import {createElement} from 'react';import {hydrateRoot} from 'react-dom/client';hydrateRoot(root,createElement('button',{ref:b=>{if(b)b.dataset.ready='true'}},'Hello'))",
+    "ready": "button[data-ready]",
+    "html": "<button>Hello</button>",
+    "expected": true
+  },
+  {
+    "pattern": "React JSX factory before mounting",
+    "package": "react",
+    "entry": "import {createElement} from 'react';window.makeWidget=createElement;root.dataset.ready='true'",
+    "ready": "#root[data-ready]",
+    "html": "",
+    "expected": false
+  }
+]

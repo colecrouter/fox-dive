@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed browser loader",
+    "expected": true,
+    "source": "Chromium Resource Timing with a locally routed npm release",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/backbone@1.6.1/backbone-min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A paired inline model and collection extension references the Backbone namespace. Generic store extensions and utility dependencies do not identify it. Literal fragments may also appear in example strings."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "1.6.1 rendered a View with jQuery 3.7.1 and Underscore 1.13.7. 1.4.1 constructed a Model without jQuery. Both exposed Backbone.Model, Collection and View. The dependencies alone produced no match."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked published Backbone.js files on npm. Exact jsDelivr and unpkg declarations miss rewritten paths and private bundles."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A locally routed Chromium script remained in Resource Timing after script removal. Cleared or evicted history loses this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "noConflict removed the global. A minified private model bundle rendered plain text. Both lacked attributable page evidence and would require bundle analysis."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Application styling is optional and can be shared with unrelated views."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client rendering requires no named navigation metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No required document response header for client rendering."
+  }
+}

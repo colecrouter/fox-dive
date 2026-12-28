@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A container ID or ordinary rendered article is ambiguous. React and Preact render the same markup."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Tested 8.2.3 readable and 10.0.1 minified browser distributions. The private 10.0.1 renderer remains unmatched. Compatibility builds can expose React names, which cannot establish either renderer."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Both UMD builds expose Inferno.createComponentVNode and render. Private render and inferno-compat produced only a short $V binding on their roots. Reject that alone."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "key": "markoKey",
+    "specificity": "distinctive",
+    "reason": "A Marko component key attribute is present.",
+    "selector": "[data-marko-key]"
+  },
+  {
+    "key": "markoEvent",
+    "specificity": "distinctive",
+    "reason": "A data-marko attribute starts with an object payload.",
+    "selector": "[data-marko^=\"{\"]"
+  },
+  {
+    "key": "markoQueue",
+    "specificity": "distinctive",
+    "reason": "An inline script appends component and type data to the Marko 5 queue.",
+    "probe": {
+      "inlineAll": [
+        "$MC=(window.$MC||[]).concat(",
+        "\"w\":",
+        "\"t\":"
+      ]
+    }
+  },
+  {
+    "key": "markoResume",
+    "specificity": "distinctive",
+    "reason": "An inline script contains the default Marko 6 tree walker and resume queue.",
+    "probe": {
+      "inlineAll": [
+        "createTreeWalker(",
+        "self.M||={}",
+        "M._.r="
+      ]
+    }
+  }
+]

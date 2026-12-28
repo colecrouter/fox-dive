@@ -1,0 +1,10 @@
+[
+  {
+    "key": "lwcEngineImport",
+    "reason": "Import map declares the @lwc/engine-dom package on a package CDN.",
+    "probe": {
+      "importMap": "@lwc/engine-dom"
+    },
+    "specificity": "distinctive"
+  }
+]

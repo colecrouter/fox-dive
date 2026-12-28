@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Ext JS and Touch share widget naming conventions. Reject x-panel and x-component."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact Sencha GPL and cdnjs distributions. Renamed bundles rely on the registry."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The extjs version string and Ext.create co-occur on Classic and Modern. Touch exposes create but registers touch."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Sibling products use the same x- prefix."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script entries cover removed loaders. Cleared or evicted entries lose this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Private builds hiding the observed page evidence need a separately validated bundle signature."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Aurelia",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Builds component views with declarative binding and application bootstrapping.",
+  "website": "https://aurelia.io/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

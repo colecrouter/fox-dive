@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Removed browser loader",
+    "expected": true,
+    "source": "Chromium Resource Timing with a locally routed npm release",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/riot@9.4.11/riot.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

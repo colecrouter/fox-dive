@@ -1,7 +1,10 @@
 {
   "positive": [
     "<a class=\"ember-view\" id=\"ember51\">",
-    "<meta name=\"my-app/config/environment\" content=\"%7B%22rootURL%22%3A%22%2F%22%7D\">"
+    "<meta name=\"my-app/config/environment\" content=\"%7B%22rootURL%22%3A%22%2F%22%7D\">",
+    "<main class=\"ember-application\"><!----></main>"
   ],
-  "negative": []
+  "negative": [
+    "<div class=\"glimmer-component\" id=\"ember-demo\"></div>"
+  ]
 }

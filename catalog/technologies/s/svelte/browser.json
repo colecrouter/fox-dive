@@ -1,0 +1,10 @@
+[
+  {
+    "pattern": "Version disclosure without scoped CSS",
+    "package": "svelte",
+    "entry": "import 'svelte/internal/disclose-version';root.dataset.ready='true'",
+    "ready": "#root[data-ready]",
+    "html": "",
+    "expected": true
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "Elm",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Elm compiler output and browser applications.",
+  "website": "https://elm-lang.org/",
+  "status": "supported",
+  "structuralReason": "The script merges or assigns the same exports through the Elm namespace.",
+  "icon": "icon.svg"
+}

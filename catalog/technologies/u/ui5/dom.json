@@ -1,0 +1,20 @@
+[
+  {
+    "key": "ui5Bootstrap",
+    "specificity": "distinctive",
+    "reason": "A script declares a UI5 bootstrap ID or configuration attribute.",
+    "selector": "script#sap-ui-bootstrap,script[data-sap-ui-libs],script[data-sap-ui-resourceroots],script[data-sap-ui-oninit]"
+  },
+  {
+    "key": "ui5LocalCore",
+    "specificity": "distinctive",
+    "reason": "A script source ends with the UI5 core filename.",
+    "selector": "script[src$=\"/sap-ui-core.js\"],script[src=\"sap-ui-core.js\"],script[src$=\"/sap-ui-core-dbg.js\"]"
+  },
+  {
+    "key": "ui5Component",
+    "specificity": "distinctive",
+    "reason": "A named UI5 component is declared.",
+    "selector": "[data-sap-ui-component][data-name]"
+  }
+]

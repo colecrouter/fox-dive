@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed Stencil module from cdn.jsdelivr.net",
+    "source": "Simulated timing based on https://cdn.jsdelivr.net/npm/@stencil/core@4.45.8/internal/client/index.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@stencil/core@4.45.8/internal/client/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed Stencil module from unpkg.com",
+    "source": "Simulated timing based on https://unpkg.com/@stencil/core@4.20.0/internal/client/index.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@stencil/core@4.20.0/internal/client/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

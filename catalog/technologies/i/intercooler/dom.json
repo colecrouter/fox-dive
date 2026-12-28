@@ -1,0 +1,14 @@
+[
+  {
+    "key": "intercoolerRequest",
+    "specificity": "identifying",
+    "reason": "Intercooler HTTP request macro declared in markup.",
+    "selector": "[ic-get-from],[ic-post-to],[ic-put-to],[ic-patch-to],[ic-delete-from],[data-ic-get-from],[data-ic-post-to],[data-ic-put-to],[data-ic-patch-to],[data-ic-delete-from]"
+  },
+  {
+    "key": "intercoolerSource",
+    "specificity": "distinctive",
+    "reason": "Intercooler source and trigger attributes on one element.",
+    "selector": "[ic-src][ic-trigger-on],[data-ic-src][data-ic-trigger-on]"
+  }
+]

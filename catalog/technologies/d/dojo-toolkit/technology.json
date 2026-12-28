@@ -1,0 +1,14 @@
+{
+  "name": "Dojo Toolkit",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Legacy JavaScript toolkit for modular applications and declarative widgets.",
+  "website": "https://dojotoolkit.org/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

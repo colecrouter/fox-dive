@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A package-backed engine import map declares the renderer. A Lightning tag, Salesforce brand, Aura container or native shadow root is ambiguous. Platform-hosted production assets were unavailable."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Bundled registerComponent, LightningElement and createElement in production mode on 8.28.2 and 9.7.2. Both mounted a custom element. Require the synthetic-mode constant with both render instrumentation labels. Stripping instrumentation can defeat this check."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Both builds installed lwcRuntimeFlags. The standalone @lwc/features 9.7.2 source installs it too, so reject it alone."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Compared explicit package CDN declarations with simulated script timing after element removal. Private URLs remain outside these checks."
+  }
+}

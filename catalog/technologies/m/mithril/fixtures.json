@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/mithril@2.2.2/mithril.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/mithril@1.1.7/mithril.js\"></script>",
+    "<script type=\"importmap\">{\"imports\":{\"mithril\":\"https://unpkg.com/mithril@2.2.2/mithril.js\"}}</script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/mithril@2.2.2/mithril.js\"></script>"
+  ],
+  "negative": [
+    "<script>window.m = node => document.createElement(node)</script>",
+    "<script>form.mount(root); form.redraw()</script>",
+    "<script src=\"https://unpkg.com/hyperscript@2.0.2/index.js\"></script>"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A JSON script carrying data-eui-late identifies the 4.2.2 streamed result convention. Version 4.2.0 lacks this marker. Ordinary data-eui metadata is ambiguous."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "The HTML host service key survived esbuild production bundles of BrowserHost.mount, HtmlHydrate.hydrate and HtmlServer.renderToHtml on effect 4.2.0 and 4.2.2. Require a companion browser controllables or server static service key. Plain Effect.succeed and DevTools.layer lacked both. The test exercised minified entries in isolation. A server renderer in a script establishes presence only."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "No unique window API required. A static response with only ordinary head tags can remain invisible."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "No reusable loader path verified. A renamed app bundle gives no reliable product attribution from timing."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "No reusable loader path verified. A renamed app bundle gives no reliable product attribution from timing."
+  }
+}

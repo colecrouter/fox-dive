@@ -1,0 +1,8 @@
+[
+  {
+    "key": "riotTags",
+    "specificity": "identifying",
+    "reason": "Riot component script declaration for the browser compiler.",
+    "selector": "script[type=\"riot\"][data-src],script[type=\"riot/tag\"]"
+  }
+]

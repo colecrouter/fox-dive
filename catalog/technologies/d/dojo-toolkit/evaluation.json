@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed Dojo Toolkit script from ajax.googleapis.com at /ajax/libs/dojo/1.14.1/dojo/dojo.js",
+    "source": "Simulated script timing based on https://ajax.googleapis.com/ajax/libs/dojo/1.14.1/dojo/dojo.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/dojo/1.14.1/dojo/dojo.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed Dojo Toolkit script from ajax.googleapis.com at /ajax/libs/dojo/1.10.4/dojo/dojo.js",
+    "source": "Simulated script timing based on https://ajax.googleapis.com/ajax/libs/dojo/1.10.4/dojo/dojo.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/dojo/1.10.4/dojo/dojo.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Require an event arrow and method separator in a data-action on or within a controller scope. A menu controller, fragment link or Turbo frame alone is ambiguous. Selectors cannot verify matching dynamic identifiers or target names. Shorthand and targets alone remain gaps."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Both UMD releases exposed Stimulus.Application.start and Stimulus.Controller and connected a registered widget. An ordinary controller attribute exposed neither. The minified module bundle connected the same widget without a global or distinctive element property."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked published Stimulus files on npm. Exact jsDelivr and unpkg declarations miss rewritten paths and private bundles."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A locally routed Chromium script remained in Resource Timing after script removal. Cleared or evicted history loses this evidence."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A private registration with only data-controller remained unmatched due to ambiguous markup. Static bundle analysis could recover registrations without visible actions."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "Application styling is optional and can be shared with unrelated views."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client rendering requires no named navigation metric."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "No required document response header for client rendering."
+  }
+}

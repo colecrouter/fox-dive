@@ -1,0 +1,13 @@
+[
+  {
+    "key": "knockoutSetup",
+    "specificity": "distinctive",
+    "reason": "Inline script references ko.observable and ko.applyBindings.",
+    "probe": {
+      "inlineAll": [
+        "ko.observable(",
+        "ko.applyBindings("
+      ]
+    }
+  }
+]

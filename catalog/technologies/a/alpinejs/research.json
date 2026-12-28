@@ -21,7 +21,7 @@
   },
   "runtime": {
     "status": "investigated",
-    "reason": "The v2 scope exposed own __x after startup and v3 exposes _x_dataStack. The short v2 key and the shared polyfills in the IE11 build were not chosen as evidence."
+    "reason": "Alpine 3.17.6 kept _x_dataStack after start and removal of x-data in the same task. The prefix variation also matched while Vue-like markup stayed clear. Later teardown can remove that binding. No broader directive rule was needed."
   },
   "serverTiming": {
     "status": "not applicable",

@@ -1,0 +1,18 @@
+[
+  {
+    "key": "stencilModule",
+    "specificity": "distinctive",
+    "reason": "Stencil package script referenced or observed on an npm CDN.",
+    "package": "@stencil/core",
+    "files": [
+      "internal/client/index.js"
+    ],
+    "assets": [
+      "script"
+    ],
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ]
+  }
+]

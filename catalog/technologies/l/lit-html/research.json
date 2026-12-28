@@ -1,0 +1,6 @@
+{
+  "runtime": {
+    "status": "investigated",
+    "reason": "Lit 3.3.3 template rendering exposed litHtmlVersions with a string first entry. A LitElement subclass also loaded the template runtime. Native elements alone did not. A template hit contributes to Lit product grouping without asserting lit-element."
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "key": "stimulusApplicationStart",
+    "specificity": "supporting",
+    "reason": "Stimulus.Application.start function on the page.",
+    "runtime": {
+      "path": [
+        "Application",
+        "start"
+      ],
+      "type": "function",
+      "global": "Stimulus"
+    }
+  },
+  {
+    "key": "stimulusController",
+    "specificity": "supporting",
+    "reason": "Stimulus.Controller function on the page.",
+    "runtime": {
+      "path": [
+        "Controller"
+      ],
+      "type": "function",
+      "global": "Stimulus"
+    }
+  }
+]

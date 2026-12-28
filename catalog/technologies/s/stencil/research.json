@@ -1,0 +1,26 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Inline host code can retain both Stencil keys. Common hydrated markup alone is ambiguous."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Direct npm client scripts are visible. Compiler output often ships under an application-specific path."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated timing covers explicit client module requests. Renamed component chunks lose this channel."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The own host hook appears on upgraded Ionic elements. Older Calcite output keeps internal state elsewhere."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Theme rules and hydration styles are application-specific."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "A joint property check covers unmangled Stencil host internals. Property mangling can erase them."
+  }
+}

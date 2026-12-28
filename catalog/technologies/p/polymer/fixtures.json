@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/@polymer/polymer@3.5.2/polymer-element.js\"></script>",
+    "<script src=\"https://unpkg.com/@polymer/polymer@3.5.2/polymer-element.js\"></script>",
+    "<link rel=\"import\" href=\"/bower_components/polymer/polymer.html\">",
+    "<dom-module id=\"product-card\"><template>Photo</template></dom-module>",
+    "<template is=\"dom-repeat\" items=\"[[rows]]\"></template>"
+  ],
+  "negative": [
+    "<custom-card></custom-card>",
+    "<script src=\"https://unpkg.com/@webcomponents/webcomponentsjs@2.8.0/webcomponents-bundle.js\"></script>",
+    "<script src=\"https://unpkg.com/lit@3.3.3/index.js\"></script>"
+  ]
+}

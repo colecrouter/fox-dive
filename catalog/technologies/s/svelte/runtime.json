@@ -1,0 +1,14 @@
+[
+  {
+    "key": "svelteVersions",
+    "reason": "The __svelte global has an own version registry object.",
+    "runtime": {
+      "global": "__svelte",
+      "path": [
+        "v"
+      ],
+      "type": "object"
+    },
+    "specificity": "distinctive"
+  }
+]

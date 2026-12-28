@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "backboneModel",
+        "backboneCollection",
+        "backboneView"
+      ],
+      "specificity": "identifying"
+    }
+  ]
+}

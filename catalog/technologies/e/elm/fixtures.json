@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script>Elm.Main.init({node: document.querySelector(\"main\")})</script>",
+    "<script>const application = Elm.Main.init()</script>"
+  ],
+  "negative": [
+    "<script>MapWidget.Main.init({node: document.body})</script>",
+    "<div id=\"elm\"></div>"
+  ]
+}

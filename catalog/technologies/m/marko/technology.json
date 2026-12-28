@@ -1,0 +1,14 @@
+{
+  "name": "Marko",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "ui"
+  ],
+  "description": "Template compiler and runtime for interactive and streamed interfaces.",
+  "website": "https://markojs.com/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

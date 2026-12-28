@@ -28,6 +28,8 @@ These files supply upstream notices where the installed packages or minimal tool
 
 ## Technology icons
 
+The [frontend framework artwork review](docs/research/frontend-detectors.md#artwork-and-cost) lists the new imports and original letter badges. The [packaged credits](apps/extension/public/ICON-CREDITS.txt) include MIT notices for AngularJS, Backbone.js, Inferno, Intercooler.js, Mithril, Riot, Ripple, Solid and SproutCore, the Yahoo BSD notice for YUI and the Simple Icons sources. The two Lit subpackages share the existing Lit mark. The original letter badges are covered by the project MIT license.
+
 The [Emotion favicon](catalog/technologies/e/emotion/notes.md#icon-source) has nonvisual metadata removed. The packaged [icon credits](apps/extension/public/ICON-CREDITS.txt) include the upstream MIT notice.
 
 [Icon credits](apps/extension/public/ICON-CREDITS.txt) identify each recolored [Font Awesome Free](https://fontawesome.com/license/free) SVG, its source and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). The unmodified Bootstrap favicon has its [own source and brand guidance](catalog/technologies/b/bootstrap/notes.md). The [Redux logo](catalog/technologies/r/redux/notes.md) is shared with Redux Toolkit. The [Popper icon](catalog/technologies/p/popper/notes.md) is a raster rendering of the website logo. The packaged credits include its source and the website repository’s MIT notice. Technology names and marks identify their respective products. No endorsement is implied.

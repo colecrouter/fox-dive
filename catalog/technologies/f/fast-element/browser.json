@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Custom element with asynchronous definition",
+    "package": "@microsoft/fast-element",
+    "entry": "import {FASTElement} from '@microsoft/fast-element';class Panel extends FASTElement{};FASTElement.define(Panel,'news-panel').then(()=>root.append(new Panel()))",
+    "ready": "news-panel",
+    "html": "",
+    "expected": true
+  },
+  {
+    "pattern": "Lit custom element",
+    "package": "lit-element",
+    "entry": "import {LitElement} from 'lit';class Panel extends LitElement{};customElements.define('news-panel',Panel);root.append(new Panel())",
+    "ready": "news-panel",
+    "html": "",
+    "expected": false
+  }
+]

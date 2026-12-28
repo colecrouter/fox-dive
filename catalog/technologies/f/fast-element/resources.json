@@ -1,0 +1,19 @@
+[
+  {
+    "key": "fastElementBrowserBuild",
+    "package": "@microsoft/fast-element",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/fast-element.min.js",
+      "dist/fast-element.js"
+    ],
+    "reason": "FAST Element browser script declared or observed on a package CDN.",
+    "specificity": "distinctive"
+  }
+]

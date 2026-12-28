@@ -1,0 +1,50 @@
+[
+  {
+    "key": "mithrilMount",
+    "specificity": "supporting",
+    "reason": "m.mount function on the page.",
+    "runtime": {
+      "path": [
+        "mount"
+      ],
+      "type": "function",
+      "global": "m"
+    }
+  },
+  {
+    "key": "mithrilRedraw",
+    "specificity": "supporting",
+    "reason": "m.redraw function on the page.",
+    "runtime": {
+      "path": [
+        "redraw"
+      ],
+      "type": "function",
+      "global": "m"
+    }
+  },
+  {
+    "key": "mithrilVnode",
+    "specificity": "supporting",
+    "reason": "m.vnode function on the page.",
+    "runtime": {
+      "path": [
+        "vnode"
+      ],
+      "type": "function",
+      "global": "m"
+    }
+  },
+  {
+    "key": "mithrilParsequerystring",
+    "specificity": "supporting",
+    "reason": "m.parseQueryString function on the page.",
+    "runtime": {
+      "path": [
+        "parseQueryString"
+      ],
+      "type": "function",
+      "global": "m"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "petite-vue",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "rendering"
+  ],
+  "website": "https://github.com/vuejs/petite-vue",
+  "status": "supported",
+  "package": "petite-vue",
+  "icon": "icon.svg"
+}
