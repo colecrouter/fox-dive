@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Generator-free route with data request",
+    "html": "<div id=\"___gatsby\"><div id=\"gatsby-focus-wrapper\">Page</div></div>",
+    "source": "Local request replay",
+    "requests": [
+      {
+        "name": "https://demo.test/page-data/blog/page-data.json",
+        "initiatorType": "xmlhttprequest"
+      }
+    ],
+    "expected": true
+  },
+  {
+    "pattern": "Unrelated page data store",
+    "html": "",
+    "source": "Local request replay",
+    "requests": [
+      {
+        "name": "https://demo.test/page-data/app-data.json",
+        "initiatorType": "xmlhttprequest"
+      }
+    ],
+    "expected": false
+  }
+]

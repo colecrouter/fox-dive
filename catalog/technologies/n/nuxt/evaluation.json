@@ -1,0 +1,23 @@
+[
+  {
+    "pattern": "Publisher document declaration",
+    "source": "https://nuxt.com/",
+    "html": "",
+    "responseHeaders": {
+      "x-powered-by": "Nuxt"
+    },
+    "expected": true
+  },
+  {
+    "pattern": "Custom shell with extracted data",
+    "html": "<div id=\"__nuxt\"></div><script>window.__NUXT__={config:{}}</script>",
+    "source": "Local request replay",
+    "requests": [
+      {
+        "name": "https://demo.test/_payload.json",
+        "initiatorType": "fetch"
+      }
+    ],
+    "expected": true
+  }
+]

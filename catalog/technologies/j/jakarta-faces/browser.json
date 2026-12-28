@@ -1,0 +1,30 @@
+[
+  {
+    "pattern": "faces API after script removal",
+    "expected": true,
+    "html": "<button onclick=\"window.faces={ajax:{request(){}},getViewState(){}};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "jsf API after script removal",
+    "expected": true,
+    "html": "<button onclick=\"window.jsf={ajax:{request(){}},getViewState(){}};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Generic faces API",
+    "expected": false,
+    "html": "<button onclick=\"window.faces={ajax:{request(){}}};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Form added after interaction",
+    "expected": true,
+    "html": "<button onclick=\"this.insertAdjacentHTML('afterend','<form><input type=hidden name=jakarta.faces.ViewState></form>');this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  }
+]

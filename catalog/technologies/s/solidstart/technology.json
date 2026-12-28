@@ -1,0 +1,12 @@
+{
+  "name": "SolidStart",
+  "layers": [
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Application framework for Solid.",
+  "website": "https://start.solidjs.com/",
+  "status": "supported"
+}

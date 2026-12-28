@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Standalone engine fallback",
+    "expected": true,
+    "source": "Synthetic Resource Timing replay",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/store/VAADIN/static/client/client.nocache.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "GWT application",
+    "expected": false,
+    "source": "Synthetic Resource Timing replay",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/store/client/client.nocache.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

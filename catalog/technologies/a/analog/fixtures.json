@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<fruit-root ng-server-context=\"ssr-analog\" ng-version=\"20.3.36\"></fruit-root>",
+    "<div data-analog-stream></div>",
+    "<template data-analog-defer=\"s0\"><p>Ready</p></template>",
+    "<meta name=\"description\" data-analog-route-meta=\"{}\" content=\"Market\">",
+    "<script type=\"application/ld+json\" data-analog-json-ld=\"true\" data-analog-json-ld-index=\"0\">{}</script>",
+    "<shop-card ng-server-context=\"analog-server-component\"></shop-card>"
+  ],
+  "negative": [
+    "<app-root ng-version=\"20.3.36\" ngh=\"0\" ng-server-context=\"ssr\"></app-root>",
+    "<template data-defer=\"s0\"></template><div data-stream></div>",
+    "<script type=\"application/ld+json\">{}</script>"
+  ]
+}

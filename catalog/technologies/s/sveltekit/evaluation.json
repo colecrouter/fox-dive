@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "After custom static navigation",
+    "html": "<script>__sveltekit_demo={base:\"\"};import(\"./mosaic/immutable/entry/start.demo.js\")</script>",
+    "source": "Local request replay",
+    "requests": [
+      {
+        "name": "https://demo.test/mosaic/immutable/nodes/3.CmQbjfU3.js",
+        "initiatorType": "script"
+      }
+    ],
+    "expected": true
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "pageContext",
+    "specificity": "distinctive",
+    "reason": "Vike or vite-plugin-ssr JSON page context script.",
+    "selector": "script#vike_pageContext[type=\"application/json\" i],script#vite-plugin-ssr_pageContext[type=\"application/json\" i]"
+  },
+  {
+    "key": "globalContext",
+    "reason": "Vike JSON global context script.",
+    "selector": "script#vike_globalContext[type=\"application/json\" i]",
+    "specificity": "distinctive"
+  }
+]

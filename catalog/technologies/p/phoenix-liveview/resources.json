@@ -1,0 +1,12 @@
+[
+  {
+    "key": "phoenixLiveViewClient",
+    "scriptSuffixes": [
+      "/priv/static/phoenix_live_view.js",
+      "/priv/static/phoenix_live_view.min.js",
+      "/priv/static/phoenix_live_view.esm.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script declaration or request uses a Phoenix LiveView browser distribution path."
+  }
+]

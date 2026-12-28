@@ -1,0 +1,13 @@
+{
+  "name": "Vaadin Flow",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Java framework for server-driven web interfaces.",
+  "website": "https://vaadin.com/docs/latest/flow/what-is-flow",
+  "status": "supported"
+}

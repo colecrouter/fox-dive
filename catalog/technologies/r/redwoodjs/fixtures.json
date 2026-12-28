@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script>globalThis.__REDWOOD__APOLLO_STATE = {\"ROOT_QUERY\":{}}</script><div id=\"redwood-app\"></div>",
+    "<script>globalThis.__REDWOOD__APOLLO_STATE={}</script>"
+  ],
+  "negative": [
+    "<script>globalThis.__RWSDK_CONTEXT = {\"rw\":{\"ssr\":true}}</script>",
+    "<script>window.__APOLLO_STATE__={};fetch(\"/graphql\")</script>",
+    "<div id=\"redwood-app\"></div><script src=\"/assets/index.js\"></script>"
+  ]
+}

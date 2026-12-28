@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<mochi-hydratable-island component-name=\"Basket\" component-url=\"/custom/b.js\"></mochi-hydratable-island>",
+    "<mochi-server-island component-name=\"Offer\" signed-props=\"sample\"></mochi-server-island>",
+    "<script type=\"module\" src=\"/_mochi/client/HydratableIsland-sample.js\"></script>",
+    "<link rel=\"modulepreload\" href=\"https://assets.example/shop/_mochi/client/_hydrate-Basket-a.js\">"
+  ],
+  "negative": [
+    "<script type=\"module\" src=\"/_app/immutable/entry/start.a.js\"></script>",
+    "<shop-island component-name=\"Fruit\" component-url=\"/client/_hydrate-Fruit.js\"></shop-island>",
+    "<link rel=\"stylesheet\" href=\"/_mochi/css/menu.css\"><script src=\"/menu.js?ref=/_mochi/client/_hydrate-B.js\"></script>"
+  ]
+}

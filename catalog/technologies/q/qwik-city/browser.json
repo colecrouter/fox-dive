@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "After client setup",
+    "expected": true,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{window._qCitySPA=true;document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "After lookalike setup",
+    "expected": false,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{window.qwikEvents=[];document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  }
+]

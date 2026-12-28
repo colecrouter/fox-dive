@@ -1,0 +1,15 @@
+[
+  {
+    "key": "meteorInlineConfig",
+    "probe": {
+      "inlineAny": [
+        "__meteor_runtime_config__ = JSON.parse(",
+        "__meteor_runtime_config__=JSON.parse(",
+        "__meteor_runtime_config__ = {",
+        "__meteor_runtime_config__={"
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "An inline script contains a Meteor runtime configuration assignment."
+  }
+]

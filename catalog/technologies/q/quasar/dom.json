@@ -4,5 +4,11 @@
     "selector": ".q-layout.q-layout--standard,.q-layout .q-layout__section--marginal,.q-btn .q-btn__content,.q-field .q-field__control",
     "reason": "Quasar component class combination.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "quasarCard",
+    "reason": "Quasar card with a vertical or horizontal card section.",
+    "specificity": "distinctive",
+    "selector": ".q-card .q-card__section.q-card__section--vert,.q-card .q-card__section.q-card__section--horiz"
   }
 ]

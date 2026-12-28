@@ -4,5 +4,11 @@
     "selector": "head:has(meta[name=\"csrf-param\"][content=\"authenticity_token\"]) meta[name=\"csrf-token\"][content]",
     "reason": "Rails authenticity parameter and CSRF token metadata.",
     "specificity": "distinctive"
+  },
+  {
+    "key": "railsSubmit",
+    "selector": "form[method=post i]:has(input[type=hidden][name=authenticity_token]) input[type=submit][name=commit][data-disable-with]",
+    "reason": "A POST form pairs an authenticity_token field with a Rails-style commit submit control and data-disable-with.",
+    "specificity": "distinctive"
   }
 ]

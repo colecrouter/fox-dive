@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "Synthetic head manager after navigation",
+    "expected": true,
+    "html": "<button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{document.head.innerHTML='<title data-inertia=\"\">Orders</title>';document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Ordinary dynamic title",
+    "expected": false,
+    "html": "<button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{document.title='Orders';document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  }
+]

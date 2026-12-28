@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "React hydration with simulated Gatsby navigation and loader",
+    "expected": true,
+    "html": "<article>Ready</article>",
+    "ready": "article[data-ready]",
+    "package": "react-dom",
+    "entry": "import React from 'react';import {hydrateRoot} from 'react-dom/client';hydrateRoot(root,React.createElement('article',{ref:n=>{if(n)n.dataset.ready='yes'}},'Ready'));window.___loader={loadPageSync(){}};window.___navigate=()=>{}"
+  },
+  {
+    "pattern": "React hydration with a navigation helper only",
+    "expected": false,
+    "html": "<article>Ready</article>",
+    "ready": "article[data-ready]",
+    "package": "react-dom",
+    "entry": "import React from 'react';import {hydrateRoot} from 'react-dom/client';hydrateRoot(root,React.createElement('article',{ref:n=>{if(n)n.dataset.ready='yes'}},'Ready'));window.___navigate=()=>{}"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "uxLiveProps",
+    "specificity": "distinctive",
+    "reason": "A live controller declares component name and props attributes.",
+    "selector": "[data-controller~=\"live\"][data-live-name-value][data-live-props-value]"
+  },
+  {
+    "key": "uxLiveData",
+    "specificity": "distinctive",
+    "reason": "A live controller declares URL and component data attributes.",
+    "selector": "[data-controller~=\"live\"][data-live-url-value][data-live-data-value]"
+  }
+]

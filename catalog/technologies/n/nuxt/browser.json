@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Vue mount with simulated retained Nuxt config",
+    "expected": true,
+    "html": "",
+    "ready": "article",
+    "package": "@vue/runtime-dom",
+    "entry": "import {createApp,h} from 'vue';createApp({render:()=>h('article','Ready')}).mount(root);window.__NUXT__={config:{public:{}}}"
+  },
+  {
+    "pattern": "Plain Vue mount",
+    "expected": false,
+    "html": "",
+    "ready": "article",
+    "package": "@vue/runtime-dom",
+    "entry": "import {createApp,h} from 'vue';createApp({render:()=>h('article','Ready')}).mount(root);"
+  }
+]

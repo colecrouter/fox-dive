@@ -1,0 +1,10 @@
+[
+  {
+    "key": "nuxtPowered",
+    "reason": "Document x-powered-by field declares Nuxt.",
+    "responseHeader": {
+      "name": "x-powered-by",
+      "equals": "nuxt"
+    }
+  }
+]

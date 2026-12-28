@@ -1,0 +1,32 @@
+[
+  {
+    "key": "inertiaPage",
+    "selector": "[id][data-page*='\"component\"'][data-page*='\"props\"'][data-page*='\"url\"'][data-page*='\"version\"']",
+    "specificity": "distinctive",
+    "reason": "A root data-page attribute contains Inertia component, props, URL and version keys."
+  },
+  {
+    "key": "inertiaScript",
+    "selector": "script[type=\"application/json\"][data-page=\"app\"] + div#app",
+    "specificity": "distinctive",
+    "reason": "A JSON script with data-page=\"app\" immediately precedes div#app."
+  },
+  {
+    "key": "inertiaHead",
+    "selector": "head > :is(title,meta,link,style):is([inertia],[data-inertia])",
+    "specificity": "distinctive",
+    "reason": "A title, meta, link or style element carries an Inertia head management attribute."
+  },
+  {
+    "key": "inertiaHeadPayload",
+    "selector": "head > script[type=\"application/json\"][data-page=\"app\"]:last-child",
+    "specificity": "supporting",
+    "reason": "A JSON script at the end of the head declares data-page app."
+  },
+  {
+    "key": "inertiaBodyRoot",
+    "selector": "body > div#app:first-child",
+    "specificity": "supporting",
+    "reason": "The body starts with an app root."
+  }
+]

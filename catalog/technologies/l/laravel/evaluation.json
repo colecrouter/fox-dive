@@ -22,5 +22,29 @@
     "expected": false,
     "html": "<title>Laravel</title><a href=\"https://laravel.com/docs\">Docs</a><a href=\"https://laracasts.com\">Tutorials</a><a href=\"https://cloud.laravel.com\">Deploy</a>",
     "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "standalone Livewire asset replay",
+    "html": "",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md",
+    "requests": [
+      {
+        "name": "https://app.example/livewire/livewire.js?id=ab",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "portable Inertia boot data",
+    "html": "<meta name=\"csrf-token\" content=\"a\"><script type=\"application/json\" data-page=\"app\">{\"component\":\"Profile\",\"props\":{},\"url\":\"/\",\"version\":\"2\"}</script><main id=\"app\"></main>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "Symfony live component",
+    "html": "<section data-controller=\"live\" data-live-props-value=\"{}\" data-live-url-value=\"/_components/card\"></section>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
   }
 ]

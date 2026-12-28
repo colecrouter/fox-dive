@@ -1,0 +1,22 @@
+[
+  {
+    "key": "quasarDistribution",
+    "package": "quasar",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/quasar.umd.js",
+      "dist/quasar.umd.prod.js",
+      "dist/quasar.css",
+      "dist/quasar.prod.css"
+    ],
+    "reason": "Quasar distribution file referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
+  }
+]

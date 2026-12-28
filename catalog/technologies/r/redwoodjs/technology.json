@@ -1,0 +1,13 @@
+{
+  "name": "RedwoodJS Classic",
+  "status": "supported",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://docs.redwoodjs.com/docs/introduction/",
+  "description": "Full-stack React framework with a GraphQL API."
+}

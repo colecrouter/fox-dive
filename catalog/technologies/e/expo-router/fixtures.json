@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script type=\"module\">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script>",
+    "<script>globalThis.__EXPO_ROUTER_LOADER_DATA__ = JSON.parse('{}')</script>",
+    "<script>globalThis.__EXPO_ROUTER_PREFETCH__ = (path) => { console.log(path) }</script>"
+  ],
+  "negative": [
+    "<div id=\"root\"><a href=\"/settings\">Settings</a></div><script src=\"/_expo/static/js/web/main.js\"></script>",
+    "<script>const opts={hydrate:globalThis.__EXPO_ROUTER_HYDRATE__}</script>"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<solid-island data-id=\"counter#Counter\" data-css=\"[]\" data-when=\"idle\"></solid-island>",
+    "<main data-hk=\"0\"></main><script async type=\"module\" data-start-url=\"/search?q=tea\" src=\"/assets/start.js\"></script>"
+  ],
+  "negative": [
+    "<main data-hk=\"0\"></main><script>window._$HY={completed:[]}</script><script type=\"module\" src=\"/_build/assets/main.js\"></script>",
+    "<form action=\"/_server?id=save\"><input name=\"__START__\"></form>",
+    "<script type=\"module\" async data-start-url=\"/dashboard\" src=\"/launcher.js\"></script>"
+  ]
+}

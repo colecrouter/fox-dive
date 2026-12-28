@@ -1,0 +1,13 @@
+{
+  "name": "Blitz",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Full-stack toolkit for Next.js applications.",
+  "website": "https://blitzjs.com/",
+  "status": "supported"
+}

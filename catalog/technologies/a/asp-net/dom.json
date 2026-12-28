@@ -4,5 +4,11 @@
     "reason": "A POST form pairs ASP.NET Web Forms state and validation or generator fields.",
     "selector": "form[method=post i]:has(input[type=hidden][name=__VIEWSTATE]):has(input[type=hidden][name=__EVENTVALIDATION], input[type=hidden][name=__VIEWSTATEGENERATOR])",
     "specificity": "distinctive"
+  },
+  {
+    "key": "aspNetValidation",
+    "selector": "form[method=post i]:has(input[type=hidden][name=__RequestVerificationToken]) [data-valmsg-for][data-valmsg-replace]",
+    "reason": "A POST form pairs the ASP.NET antiforgery field with unobtrusive validation message attributes.",
+    "specificity": "distinctive"
   }
 ]

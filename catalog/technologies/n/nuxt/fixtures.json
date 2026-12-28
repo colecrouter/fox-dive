@@ -2,7 +2,12 @@
   "positive": [
     "<script data-nuxt-data></script>",
     "<script id=\"__NUXT_DATA__\" type=\"application/json\">[]</script>",
-    "<div id=\"__nuxt\"></div><script src=\"/_nuxt/app.js\"></script>"
+    "<div id=\"__nuxt\"></div><script src=\"/_nuxt/app.js\"></script>",
+    "<div id=\"__nuxt\"></div><script>window.__NUXT__={config:{}}</script><script src=\"/custom/client.js\"></script>",
+    "<script type=\"application/json\" data-nuxt-data=\"shop\" data-src=\"/store/_payload.json\">[]</script>"
   ],
-  "negative": []
+  "negative": [
+    "<div id=\"__nuxt\" data-v-app></div>",
+    "<script>window.__NUXT__={}</script>"
+  ]
 }

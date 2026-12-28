@@ -1,0 +1,47 @@
+[
+  {
+    "key": "meteorConfig",
+    "runtime": {
+      "global": "__meteor_runtime_config__",
+      "type": "object"
+    },
+    "specificity": "distinctive",
+    "reason": "The Meteor runtime configuration object is present."
+  },
+  {
+    "key": "meteorClient",
+    "runtime": {
+      "global": "Meteor",
+      "path": [
+        "isClient"
+      ],
+      "equals": true
+    },
+    "specificity": "supporting",
+    "reason": "Meteor.isClient is true."
+  },
+  {
+    "key": "meteorServer",
+    "runtime": {
+      "global": "Meteor",
+      "path": [
+        "isServer"
+      ],
+      "equals": false
+    },
+    "specificity": "supporting",
+    "reason": "Meteor.isServer is false."
+  },
+  {
+    "key": "meteorCordova",
+    "runtime": {
+      "global": "Meteor",
+      "path": [
+        "isCordova"
+      ],
+      "equals": false
+    },
+    "specificity": "supporting",
+    "reason": "Meteor.isCordova is false."
+  }
+]

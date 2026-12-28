@@ -1,0 +1,31 @@
+[
+  {
+    "pattern": "CSR web configuration without Apollo",
+    "expected": true,
+    "html": "<button onclick=\"globalThis.__REDWOOD__APP_TITLE='Recipes';globalThis.RWJS_API_URL='/api';this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Prerender state after script removal",
+    "expected": true,
+    "html": "<button onclick=\"globalThis.__REDWOOD__APOLLO_STATE={};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Apollo cache without Redwood",
+    "expected": false,
+    "html": "<button onclick=\"window.__APOLLO_STATE__={};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "package": "react-dom",
+    "entry": "import React from 'react';import {createRoot} from 'react-dom/client';createRoot(root).render(React.createElement('main',null,'Home'))",
+    "ready": "main",
+    "html": "",
+    "pattern": "Plain React root",
+    "expected": false
+  }
+]

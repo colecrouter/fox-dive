@@ -1,0 +1,14 @@
+[
+  {
+    "key": "rendered",
+    "specificity": "distinctive",
+    "reason": "Vike client routing URL string on window._vike.",
+    "runtime": {
+      "global": "_vike",
+      "type": "string",
+      "path": [
+        "fullyRenderedUrl"
+      ]
+    }
+  }
+]

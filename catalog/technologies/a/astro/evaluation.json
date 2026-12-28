@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Deferred module removed after replacement",
+    "html": "<script>function replaceServerIsland(){return \"[if astro]>server-island-start\"}</script>",
+    "source": "Local request replay",
+    "requests": [
+      {
+        "name": "https://demo.test/_server-islands/Hero",
+        "initiatorType": "fetch"
+      }
+    ],
+    "expected": true
+  }
+]

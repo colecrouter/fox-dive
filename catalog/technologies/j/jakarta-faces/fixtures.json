@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<form method=\"post\"><input type=\"hidden\" name=\"jakarta.faces.ViewState\" value=\"1:2\"></form>",
+    "<form><input type=\"hidden\" name=\"javax.faces.ViewState\" autocomplete=\"off\"></form>",
+    "<script src=\"/portal/javax.faces.resource/core.js.xhtml?ln=primefaces\"></script>",
+    "<link rel=\"stylesheet\" href=\"/jakarta.faces.resource/site.css?ln=shop\">"
+  ],
+  "negative": [
+    "<form><input type=\"hidden\" name=\"__VIEWSTATE\"></form>",
+    "<input type=\"hidden\" name=\"javax.faces.ViewState\">",
+    "<form><input name=\"jakarta.faces.ViewState\"></form>",
+    "<button class=\"ui-button\">Save</button><script src=\"/assets/primefaces.js\"></script>"
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "key": "uxLiveAsset",
+    "specificity": "distinctive",
+    "reason": "A CDN asset references the Symfony UX Live Component package.",
+    "package": "@symfony/ux-live-component",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ]
+  }
+]

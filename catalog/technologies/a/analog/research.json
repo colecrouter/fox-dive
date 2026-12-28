@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Router SSR context across three releases, stream markup and route metadata. Generic Angular hydration is shared."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Angular scopes belong to application components. No characteristic router styles in the static renders."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Static router renders supplied no named browser resources. Application bundles can be renamed."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The local Angular root and inline stream made no router-specific requests. Client route fetches remain untested."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Stream reconciliation left __analogFinalize and __analogPaint on window. Buffered and plain Angular controls lacked them. The root already identifies the settled stream."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Angular bootstrap code is shared. Client-only router fingerprints need separate validation."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "In-process renders have no navigation timing metrics."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "In-process renders have no document response headers."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Legacy JSON keys, default script and app root, and both generations of managed head tags. Custom script IDs can resemble pagination even beside server-rendered content."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Core dist/index.js on jsDelivr."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A simulated unpkg v3 core request matched after script removal. Axios stayed clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Head mutation after a click matched without client globals. A conditional development interceptor and generic navigation history are unsuitable production signals."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stable, unique stylesheet established. Application styles vary."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No production bundle fingerprints trained. Renamed self-hosted builds may lose all other signals."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No product-specific navigation metric verified."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No supported document response field established."
+  }
+}

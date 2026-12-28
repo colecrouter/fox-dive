@@ -1,0 +1,13 @@
+{
+  "name": "Vike",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Vite-based web framework formerly called vite-plugin-ssr.",
+  "website": "https://vike.dev/",
+  "status": "supported"
+}

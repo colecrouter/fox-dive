@@ -1,0 +1,47 @@
+[
+  {
+    "key": "expoRouterHydrate",
+    "runtime": {
+      "type": "boolean",
+      "global": "__EXPO_ROUTER_HYDRATE__"
+    },
+    "reason": "Expo Router hydration flag in the page bootstrap or runtime.",
+    "specificity": "identifying",
+    "probe": {
+      "inlineAny": [
+        "globalThis.__EXPO_ROUTER_HYDRATE__=true",
+        "globalThis.__EXPO_ROUTER_HYDRATE__ = true"
+      ]
+    }
+  },
+  {
+    "key": "expoRouterLoader",
+    "runtime": {
+      "type": "object",
+      "global": "__EXPO_ROUTER_LOADER_DATA__"
+    },
+    "reason": "Expo Router loader data declaration or runtime object.",
+    "specificity": "identifying",
+    "probe": {
+      "inlineAny": [
+        "globalThis.__EXPO_ROUTER_LOADER_DATA__ = JSON.parse(",
+        "globalThis.__EXPO_ROUTER_LOADER_DATA__=JSON.parse("
+      ]
+    }
+  },
+  {
+    "key": "expoRouterPrefetch",
+    "runtime": {
+      "type": "function",
+      "global": "__EXPO_ROUTER_PREFETCH__"
+    },
+    "reason": "Expo Router prefetch function declaration or runtime binding.",
+    "specificity": "identifying",
+    "probe": {
+      "inlineAny": [
+        "globalThis.__EXPO_ROUTER_PREFETCH__ = (path) =>",
+        "globalThis.__EXPO_ROUTER_PREFETCH__=path=>"
+      ]
+    }
+  }
+]

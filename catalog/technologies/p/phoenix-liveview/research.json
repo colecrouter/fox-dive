@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Session with main, static or parent attributes across both release lines."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Classic and minified unpkg assets plus a self-hosted ESM declaration under priv/static."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated ESM script timing matched after removal. Phoenix Channels timing stayed clear."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Chromium replay of the classic files for both releases exposed LiveView.LiveSocket via a getter. Nested runtime checks cannot safely traverse it. An arbitrary liveSocket object stayed clear."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stable, unique stylesheet established. Application styles vary."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No production bundle fingerprints trained. Renamed self-hosted builds may lose all other signals."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No product-specific navigation metric verified."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No supported document response field established."
+  }
+}

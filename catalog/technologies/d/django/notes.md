@@ -17,3 +17,23 @@ One development pass retained 3/3 positives with 0/5 control activations. Added 
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/django.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Browser coverage review
+
+Started 2026-12-28T00:23:37Z. django 6/6 positives, 0/0 false positives
+
+Reviewed release sources
+
+- https://raw.githubusercontent.com/django/django/5.2/django/contrib/admin/templates/admin/base.html
+- https://raw.githubusercontent.com/django/django/5.2/django/contrib/admin/templates/admin/nav_sidebar.html
+- https://raw.githubusercontent.com/django/django/5.2/django/contrib/staticfiles/storage.py
+
+Compare CSRF forms and stock admin layouts with manifest-hashed CSS or custom themes. Sidebar controls can survive a theme replacement. A copied field name or one asset path has weaker attribution.
+
+[CSRF configuration](https://docs.djangoproject.com/en/5.2/howto/csrf/) and the 5.2 admin source. The browser case preserves the stock sidebar without a stylesheet.
+
+A custom theme can preserve the sidebar while renaming CSS. Replacing both loses this evidence. A copied hidden POST field remains indistinguishable. Cookie-only APIs expose neither form nor navigation.
+
+No secondary findings. A separate static copy of the complete hidden field inside a POST form activated djangoForm at Probable. This is an attribution collision if server ownership is the label. A field copied into a search form stayed clear. Keep the existing field rule under review.
+
+One development iteration retained 6/6 fixed positives with 0/0 fixed control activations. Added 2/2 positives and 0/4 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.

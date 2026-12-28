@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "After client setup",
+    "expected": true,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{document.body.insertAdjacentHTML('beforeend','<solid-island data-id=\"nav#Menu\" data-css=\"[]\" data-when=\"load\"></solid-island>');document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "After lookalike setup",
+    "expected": false,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{window.manifest={};window._$HY={completed:[]};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  }
+]

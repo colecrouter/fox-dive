@@ -16,5 +16,17 @@
     "responseHeaders": {
       "x-powered-by": " next.JS "
     }
+  },
+  {
+    "html": "<script defer src=\"/_next/static/chunks/webpack-70c336f9a46f13b1.js\"></script>",
+    "pattern": "Pages export with a retained script and its observed request",
+    "expected": true,
+    "source": "Next.js 16.5.3 Pages export in local Chromium, reduced to one script and timing entry",
+    "requests": [
+      {
+        "name": "http://local.test/_next/static/chunks/webpack-70c336f9a46f13b1.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

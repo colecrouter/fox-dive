@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed wicket-ajax-jquery.min.js",
+    "expected": true,
+    "source": "Original simulated timing from release asset layout",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed wicket-ajax.js",
+    "expected": true,
+    "source": "Original simulated timing from release asset layout",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

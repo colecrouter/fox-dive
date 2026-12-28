@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Islands carry export and style metadata. Version 2 SSR pairs an initial URL module with a hydration key."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Vinxi build paths and module names vary by build."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Shared build requests cannot establish SolidStart after script removal."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Solid hydration state and global manifests are shared. Client mount reads the initial URL from the document."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Examined both server reference helpers. The endpoint differs in parameters and lacks a unique origin."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Application styles vary. No stylesheet comparison across themes was run."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "Local release fragments supply no deployed document headers to compare against proxies."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No deployment navigation metrics were captured to separate host from application."
+  }
+}

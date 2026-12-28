@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Vue SPA horizontal card",
+    "expected": true,
+    "html": "",
+    "ready": ".q-card__section--horiz",
+    "package": "quasar",
+    "entry": "import {createApp,h} from 'vue';import {Quasar,QCard,QCardSection} from 'quasar';createApp({render:()=>h(QCard,()=>h(QCardSection,{horizontal:true},()=>'Story'))}).use(Quasar).mount(root)"
+  },
+  {
+    "pattern": "Vue without Quasar",
+    "expected": false,
+    "html": "",
+    "ready": "article",
+    "package": "@vue/runtime-dom",
+    "entry": "import {createApp,h} from 'vue';createApp({render:()=>h('article','Ready')}).mount(root);"
+  },
+  {
+    "pattern": "Removed CDN production sheet",
+    "expected": true,
+    "html": "",
+    "ready": "#root",
+    "package": "quasar",
+    "stylesheet": {
+      "file": "dist/quasar.prod.css",
+      "cdn": true,
+      "remove": true
+    }
+  },
+  {
+    "pattern": "Standalone Quasar badge in Vue",
+    "expected": true,
+    "html": "",
+    "ready": ".q-badge",
+    "package": "quasar",
+    "entry": "import {createApp,h} from 'vue';import {Quasar,QBadge} from 'quasar';createApp({render:()=>h(QBadge,{label:'New'})}).use(Quasar).mount(root)"
+  }
+]

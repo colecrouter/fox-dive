@@ -1,0 +1,14 @@
+{
+  "name": "Qwik City",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "routing"
+  ],
+  "description": "Routing and server rendering for Qwik.",
+  "website": "https://qwik.dev/docs/qwikcity/",
+  "status": "supported"
+}

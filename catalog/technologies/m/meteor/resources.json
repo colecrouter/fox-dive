@@ -1,0 +1,8 @@
+[
+  {
+    "key": "meteorExternalConfig",
+    "contains": "/meteor_runtime_config.",
+    "specificity": "distinctive",
+    "reason": "A declared asset path contains the Meteor runtime configuration filename stem."
+  }
+]

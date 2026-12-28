@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Thymeleaf-style head and form",
+    "html": "<script>document.head.insertAdjacentHTML('beforeend','<meta name=\"_csrf_header\" content=\"X-CSRF-TOKEN\"><meta name=\"_csrf\" content=\"a\">')</script><form method=\"post\"><input type=\"hidden\" name=\"_csrf\"></form>",
+    "ready": "form input",
+    "expected": true
+  },
+  {
+    "pattern": "unrelated CSRF form and token",
+    "html": "<script>document.head.insertAdjacentHTML('beforeend','<meta name=\"_csrf\" content=\"a\">')</script><form method=\"post\"><input type=\"hidden\" name=\"_csrf\"></form>",
+    "ready": "form input",
+    "expected": false
+  }
+]

@@ -11,3 +11,22 @@ One iteration on fixed development inputs recovered 3/3 missing-rule cases from 
 ## Popup icon
 
 [Source artwork](https://github.com/rails/website/blob/288c1df571cb63ad83fa26cdb82ae9ea573005be/assets/images/favicon.png) from the Rails website. [Referential logo use](https://rubyonrails.org/trademarks). The original favicon identifies Ruby on Rails in the results list. No changes. See the [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt).
+
+## Browser coverage review
+
+Started 2026-12-28T00:23:33Z. rails 3/3 positives, 0/3 false positives
+
+Reviewed release sources
+
+- https://raw.githubusercontent.com/rails/rails/v7.1.5/actionview/lib/action_view/helpers/form_tag_helper.rb
+- https://raw.githubusercontent.com/rails/rails/v7.1.5/actionview/lib/action_view/helpers/form_helper.rb
+
+Compare paired Action View metadata and token-bearing submit helpers with remote UJS forms and Turbo streams. Client controllers, remote flags and disabled buttons are portable.
+
+[Turbo stream actions](https://turbo.hotwired.dev/handbook/streams) and Action View 7.1.5 submit_tag. Browser streams bypass head metadata.
+
+Tokenless remote forms, Turbo alone and custom submit buttons without the metadata remain ambiguous. The extra selector requires the default commit input plus a hidden authenticity field.
+
+Hotwire Turbo is expected on the Turbo frame fixture and the Turbo-only control. Both browser recipes import Turbo 8.0.23 and call renderStreamMessage. Each runtime diff adds window.Turbo and shows 143 changes. The turboGlobal signal alone gave no secondary decision. Only the inserted Action View form activated railsSubmit. Stimulus markup is inert here. No UJS bundle was executed.
+
+One development iteration retained 3/3 fixed positives with 0/3 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Post-consumption hydration without router prefetch",
+    "expected": true,
+    "html": "<button onclick=\"globalThis.__WAKU_HYDRATE__ = true;globalThis.__WAKU_INITIAL_RSC__=undefined;this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Router callback retained after navigation",
+    "expected": true,
+    "html": "<button onclick=\"globalThis.__WAKU_ROUTER_PREFETCH__=(p,cb)=>{};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Legacy dynamic client loader",
+    "expected": true,
+    "html": "<button onclick=\"globalThis.__WAKU_CLIENT_IMPORT__=id=>import(id);this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Generic Flight data",
+    "expected": false,
+    "html": "<button onclick=\"window.__FLIGHT_DATA=[];window.__vite_plugin_react_preamble_installed__=true;this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "package": "react-dom",
+    "entry": "import React from 'react';import {createRoot} from 'react-dom/client';createRoot(root).render(React.createElement('main',null,'Home'))",
+    "ready": "main",
+    "html": "",
+    "pattern": "Plain React root",
+    "expected": false
+  }
+]

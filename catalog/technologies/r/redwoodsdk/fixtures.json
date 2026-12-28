@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script>globalThis.__RWSDK_CONTEXT = {\"rw\":{\"ssr\":true}}</script><div id=\"hydrate-root\"></div>",
+    "<script nonce=\"demo\">globalThis.__RWSDK_CONTEXT={\"rw\":{\"ssr\":false}}</script>"
+  ],
+  "negative": [
+    "<script>globalThis.__REDWOOD__APOLLO_STATE = {\"ROOT_QUERY\":{}}</script>",
+    "<script>window.__FLIGHT_DATA=[];window.__vite_plugin_react_preamble_installed__=true</script>",
+    "<script>self.__next_f=self.__next_f||[];self.__next_f.push([0])</script>",
+    "<div id=\"hydrate-root\"></div><script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script>"
+  ]
+}

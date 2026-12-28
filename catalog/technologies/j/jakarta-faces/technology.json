@@ -1,0 +1,13 @@
+{
+  "name": "Jakarta Faces",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Server-side component framework formerly known as JavaServer Faces.",
+  "website": "https://jakarta.ee/specifications/faces/",
+  "status": "supported"
+}

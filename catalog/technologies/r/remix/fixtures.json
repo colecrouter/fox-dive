@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script>window.__remixContext = {state:{loaderData:{}}}</script><script type=\"module\">window.__remixRouteModules = {root:{}}</script>",
+    "<script>window.__remixContext={future:{}}</script><script type=\"module\">window.__remixManifest={routes:{}}</script>",
+    "<a href=\"/inbox\" data-rmx-target=\"panel\" data-rmx-src=\"/panel/inbox\">Mail</a>",
+    "<form action=\"/save\" data-rmx-target=\"editor\"></form>",
+    "<script type=\"application/json\" id=\"rmx-data\">{\"f\":{\"a\":{\"name\":\"side\"}}}</script>",
+    "<script type=\"importmap\" data-rmx-import-map>{\"imports\":{}}</script>"
+  ],
+  "negative": [
+    "<script>window.__reactRouterContext = {state:{}}</script><script type=\"module\">window.__reactRouterRouteModules = {root:{}}</script>",
+    "<script>self.$_TSR={buffer:[]};self.__TSR_ROUTER__={}</script>",
+    "<turbo-frame id=\"panel\" src=\"/inbox\"></turbo-frame><a data-turbo-frame=\"panel\" href=\"/inbox\">Mail</a>",
+    "<main id=\"root\"></main><script src=\"/react.js\"></script>",
+    "<script>if(window.__remixContext === undefined && window.__remixManifest === undefined) console.log(\"other\")</script>"
+  ]
+}

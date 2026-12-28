@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Ajax constructor after asset removal",
+    "expected": true,
+    "html": "<script>window.Wicket={Ajax:{Call:function(){}}}</script><main id=\"cart\"></main>",
+    "ready": "#cart"
+  },
+  {
+    "pattern": "Wicket geometry namespace",
+    "expected": false,
+    "html": "<script>window.Wicket={Wkt:function(){}}</script><main id=\"map\"></main>",
+    "ready": "#map"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "Fresh",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering"
+  ],
+  "description": "Web framework for server rendering and interactive islands with Deno and Preact.",
+  "website": "https://usefresh.dev/",
+  "status": "supported"
+}

@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<script src=\"/store/wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery-ver-1234567890ABCDEF1234567890ABCDEF.js\"></script>",
+    "<script src=\"./wicket/resource/org.apache.wicket.examples.Shop/theme.js\"></script>",
+    "<script src=\"/wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax.js\"></script>",
+    "<script>Wicket.Ajax.get({u:\"./items\"})</script>",
+    "<script>Wicket.Ajax.ajax({\"u\":\"./?3-1.0-save\"})</script>",
+    "<script id=\"wicket-ajax-base-url\">Wicket.Ajax.baseUrl=\"?4\";</script>",
+    "<form action=\"./?3-1.IFormSubmitListener-order\"><div><input type=\"hidden\" name=\"order_hf_0\" id=\"order_hf_0\"></div></form>",
+    "<form method=\"post\" action=\"./?2-1.-order\"><div hidden class=\"hidden-fields\" id=\"order_hf_0\"></div></form>"
+  ],
+  "negative": [
+    "<form action=\"/checkout;jsessionid=ABC\"><input type=\"hidden\" name=\"jakarta.faces.ViewState\"></form>",
+    "<script src=\"/webjars/jquery/jquery.min.js\"></script><script>fetch(\"./items\")</script>",
+    "<form><div hidden class=\"hidden-fields\" id=\"csrf\"></div></form>",
+    "<script>window.Wicket={Wkt:function(){}}</script>"
+  ]
+}

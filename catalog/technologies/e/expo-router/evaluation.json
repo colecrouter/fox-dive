@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Metro export without routing",
+    "source": "https://docs.expo.dev/router/introduction/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.example/_expo/static/js/web/app.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Hydrated export",
+    "source": "https://docs.expo.dev/router/introduction/",
+    "expected": true,
+    "html": "<script type=\"module\">globalThis.__EXPO_ROUTER_HYDRATE__=true;</script>",
+    "requests": [
+      {
+        "name": "https://demo.example/_expo/static/js/web/app.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

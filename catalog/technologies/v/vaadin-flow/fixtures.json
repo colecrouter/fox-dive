@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script>window.Vaadin.Flow.registerWidgetset = register; window.Vaadin.Flow.initApplication(\"shop\", options)</script>",
+    "<script src=\"/app/VAADIN/static/client/client-7411BA7112A12159D80F3BB11AD68707.cache.js\"></script>",
+    "<script src=\"/VAADIN/static/client/client-BF24ABCE6D5CD8551E3AF6413CBB492B.cache.js\"></script>"
+  ],
+  "negative": [
+    "<vaadin-grid><vaadin-button>Go</vaadin-button></vaadin-grid>",
+    "<script src=\"/VAADIN/vaadinBootstrap.js\"></script><script>vaadin.initApplication(\"old\", {})</script><script src=\"/VAADIN/widgetsets/shop/shop.nocache.js\"></script>",
+    "<div id=\"outlet\"></div><script type=\"module\" src=\"/VAADIN/build/index-a.js\"></script>"
+  ]
+}

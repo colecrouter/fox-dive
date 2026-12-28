@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Inline configuration assignments and the external script element before execution."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Parsed path fragment covers root and prefixed configuration scripts without matching loader queries. The extension and file contents are not checked."
+  },
+  "timing": {
+    "status": "unavailable",
+    "reason": "Unavailable for timing alone. The unscoped filename is too short for a suffix and the generated hash cannot be compared to a constant."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Chromium replay of both client_environment.js files with a minimal production config produced true, false, false for Meteor.isClient, isServer and isCordova. Blank controls had none. Separate click recipes isolate the config object and the three flags from an unrelated Meteor namespace."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stable, unique stylesheet established. Application styles vary."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No production bundle fingerprints trained. Renamed self-hosted builds may lose all other signals."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No product-specific navigation metric verified."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No supported document response field established."
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed v3 core module",
+    "source": "https://unpkg.com/@inertiajs/core@3.12.0/dist/index.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@inertiajs/core@3.12.0/dist/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Sibling HTTP library",
+    "source": "https://unpkg.com/axios@1.7.9/dist/axios.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/axios@1.7.9/dist/axios.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

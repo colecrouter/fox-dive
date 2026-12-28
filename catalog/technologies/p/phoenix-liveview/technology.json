@@ -1,0 +1,14 @@
+{
+  "name": "Phoenix LiveView",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering"
+  ],
+  "description": "Framework for server-rendered interactive views with real-time updates.",
+  "website": "https://phoenix-live-view.hexdocs.pm/",
+  "status": "supported"
+}

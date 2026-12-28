@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Inserted multi-controller component",
+    "expected": true,
+    "html": "<main></main><script>document.querySelector(\"main\").innerHTML='<section data-controller=\"cart live\" data-live-name-value=\"Total\" data-live-props-value=\"{}\"></section>'</script>",
+    "ready": "section"
+  },
+  {
+    "pattern": "Plain Stimulus feed",
+    "expected": false,
+    "html": "<div data-controller=\"live\" data-live-name-value=\"News\" data-live-url-value=\"/feed\"></div>",
+    "ready": "[data-controller]"
+  }
+]

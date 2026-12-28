@@ -1,0 +1,20 @@
+[
+  {
+    "key": "freshLegacyAssets",
+    "contains": "/_frsh/js/",
+    "specificity": "distinctive",
+    "reason": "An asset path contains the Fresh 1 build directory /_frsh/js/."
+  },
+  {
+    "key": "freshAssets",
+    "contains": "/_fresh/js/",
+    "specificity": "distinctive",
+    "reason": "An asset path contains the Fresh build directory /_fresh/js/."
+  },
+  {
+    "key": "freshIslandAsset",
+    "contains": "/fresh-island__",
+    "specificity": "distinctive",
+    "reason": "An asset path contains the Fresh island chunk prefix."
+  }
+]

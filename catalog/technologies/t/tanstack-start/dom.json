@@ -1,0 +1,8 @@
+[
+  {
+    "key": "boundary",
+    "specificity": "distinctive",
+    "reason": "TanStack Start hydration ID and strategy on a boundary.",
+    "selector": "div[data-ts-hydrate-id][data-ts-hydrate-when]"
+  }
+]

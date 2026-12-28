@@ -4,8 +4,8 @@
     "reason": "Tested presence of x-aspnet-version in controlled responses. System.Web can disable this field. ASP.NET Core uses different conventions. Reject IIS default X-Powered-By alone."
   },
   "timing": {
-    "status": "not applicable",
-    "reason": "Asset delivery cannot identify the server for this document."
+    "status": "investigated",
+    "reason": "Synthetic request replay. Blazor WebAssembly delivery can be independent of the document server."
   },
   "serverTiming": {
     "status": "untested",
@@ -13,6 +13,22 @@
   },
   "dom": {
     "status": "investigated",
-    "reason": "Test paired state fields within one form. Copied markup can persist."
+    "reason": "Test paired state fields within one form. Copied markup can persist. A plain Razor form with only the token is ambiguous. Header suppression removes delivery evidence. Web Forms, MVC-style validation and Kestrel establish no Blazor relationship."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "No general asset rule. Blazor WebAssembly delivery can be independent of the document server."
+  },
+  "runtime": {
+    "status": "not applicable",
+    "reason": "The declarations precede client initialization. No trusted local server application was mounted. Client bindings alone cannot attribute the server."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Blazor WebAssembly distribution or bundling cannot establish server ownership. No server-specific browser package verified."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Themes can replace or copy presentation independently. No required server-specific CSS declarations verified."
   }
 }

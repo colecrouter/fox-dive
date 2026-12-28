@@ -1,6 +1,34 @@
 {
+  "dom": {
+    "status": "investigated",
+    "reason": "Generator-free nested roots and the existing loader pair survive on different surfaces. A React root alone is ambiguous."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Page data is XHR, outside script and stylesheet declarations. No distinctive general chunk path established."
+  },
   "timing": {
+    "status": "investigated",
+    "reason": "Local XHR replays include route and app data. No common fixed host and unrelated data stores can use similar paths."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Simulated loader method and navigation function on React hydration. Navigation alone activates on a control."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "React bundles cannot identify Gatsby. No Gatsby release fingerprint trained."
+  },
+  "css": {
     "status": "untested",
-    "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
+    "reason": "Application themes vary. No release-stable stylesheet signature tested."
+  },
+  "serverTiming": {
+    "status": "investigated",
+    "reason": "Publisher homepage supplied no characteristic navigation metric. Other deployments could add one."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Publisher homepage yielded no product-specific selected field. Other hosts can change headers."
   }
 }

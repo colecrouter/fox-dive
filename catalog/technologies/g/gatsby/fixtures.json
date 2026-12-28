@@ -2,7 +2,11 @@
   "positive": [
     "<meta name=\"generator\" content=\"Gatsby 4.24.6\">",
     "<div id=\"___gatsby\"><div id=\"gatsby-focus-wrapper\" tabindex=\"-1\"></div></div>",
-    "<script id=\"gatsby-script-loader\">window.pagePath=\"/docs\"; window.___webpackCompilationHash=\"example\"</script>"
+    "<script id=\"gatsby-script-loader\">window.pagePath=\"/docs\"; window.___webpackCompilationHash=\"example\"</script>",
+    "<div id=\"___gatsby\"><div id=\"gatsby-focus-wrapper\">Page</div></div>"
   ],
-  "negative": []
+  "negative": [
+    "<div id=\"___gatsby\"><div id=\"app\"></div></div>",
+    "<div id=\"root\"><main id=\"gatsby-focus-wrapper\"></main></div>"
+  ]
 }

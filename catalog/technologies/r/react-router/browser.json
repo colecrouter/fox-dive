@@ -1,0 +1,23 @@
+[
+  {
+    "pattern": "SPA manifest after module load replay",
+    "html": "<button onclick=\"window.__reactRouterManifest={routes:{root:{id:'root'}}};this.id='ready'\">Navigate</button>",
+    "click": "button",
+    "ready": "#ready",
+    "expected": true
+  },
+  {
+    "pattern": "Framework context after hydration replay",
+    "html": "<button onclick=\"window.__reactRouterContext={isSpaMode:false,state:{}};this.id='ready'\">Navigate</button>",
+    "click": "button",
+    "ready": "#ready",
+    "expected": true
+  },
+  {
+    "pattern": "Remix browser context",
+    "html": "<button onclick=\"window.__remixManifest={routes:{}};window.__remixContext={state:{}};this.id='ready'\">Navigate</button>",
+    "click": "button",
+    "ready": "#ready",
+    "expected": false
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "key": "blitzRequestHook",
+    "runtime": {
+      "type": "function",
+      "global": "__BLITZ_MIDDLEWARE_HOOKS",
+      "path": [
+        "beforeHttpRequest"
+      ]
+    },
+    "reason": "Blitz middleware exposes its HTTP request hook.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "blitzCleanup",
+    "runtime": {
+      "type": "function",
+      "global": "__BLITZ_CLEAN_UP_LISTENERS"
+    },
+    "reason": "Blitz client event cleanup function on window.",
+    "specificity": "identifying"
+  }
+]

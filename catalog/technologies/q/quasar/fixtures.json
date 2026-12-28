@@ -1,7 +1,13 @@
 {
   "positive": [
     "<div class=\"q-layout q-layout--standard\">",
-    "<button class=\"q-btn\"><span class=\"q-btn__content\">"
+    "<button class=\"q-btn\"><span class=\"q-btn__content\">",
+    "<div class=\"q-card\"><div class=\"q-card__section q-card__section--vert\">Summary</div></div>",
+    "<script src=\"https://unpkg.com/quasar@2.36.0/dist/quasar.umd.prod.js\"></script>"
   ],
-  "negative": []
+  "negative": [
+    "<button class=\"q-btn\"><span class=\"button-content\">Save</span></button>",
+    "<section class=\"q-card\"><div class=\"q-card__section\">Quote</div></section>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/vue@3.5.48/dist/vue.global.prod.js\"></script>"
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "context",
+        "manifest"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "context",
+        "routes"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "facesState",
+    "selector": "form input[type=\"hidden\"][name=\"jakarta.faces.ViewState\"], form input[type=\"hidden\"][name=\"javax.faces.ViewState\"]",
+    "specificity": "distinctive",
+    "reason": "A form contains a hidden input named jakarta.faces.ViewState or javax.faces.ViewState."
+  }
+]

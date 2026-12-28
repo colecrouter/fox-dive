@@ -1,18 +1,34 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Rails Action View 6.1.7.3 csrf_meta_tags rendered the paired head declarations with a stub token and the standard parameter name."
+    "reason": "Rails Action View 6.1.7.3 csrf_meta_tags rendered the paired head declarations with a stub token and the standard parameter name. Tokenless remote forms, Turbo alone and custom submit buttons without the metadata remain ambiguous. The extra selector requires the default commit input plus a hidden authenticity field."
   },
   "runtime": {
-    "status": "not applicable",
-    "reason": "The tested server output requires no client initialization. A client helper alone cannot establish the server framework."
+    "status": "investigated",
+    "reason": "Turbo starts on both stream pages. The form markup distinguishes the integrations."
   },
   "timing": {
-    "status": "untested",
-    "reason": "Asset requests can originate from separately hosted pages. No stable framework-specific request required by these examples."
+    "status": "investigated",
+    "reason": "Synthetic request replay. Turbo and UJS delivery can be independent of the document server."
   },
   "responseHeaders": {
     "status": "untested",
     "reason": "The application server or proxy can supply unrelated declarations. Application-specific session names offer no fixed attribution. Only the helper was executed, without a full application."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "No general asset rule. Turbo and UJS delivery can be independent of the document server."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Turbo and UJS distribution or bundling cannot establish server ownership. No server-specific browser package verified."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Themes can replace or copy presentation independently. No required server-specific CSS declarations verified."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No default navigation metric verified across the reviewed distributions. Custom metric names can be copied."
   }
 }

@@ -1,0 +1,16 @@
+[
+  {
+    "key": "flowClientAsset",
+    "contains": "/VAADIN/static/client/client-",
+    "specificity": "distinctive",
+    "reason": "An asset declaration contains /VAADIN/static/client/client- in its path."
+  },
+  {
+    "key": "flowClientLoader",
+    "scriptSuffixes": [
+      "/VAADIN/static/client/client.nocache.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A declared or observed script path ends in /VAADIN/static/client/client.nocache.js."
+  }
+]

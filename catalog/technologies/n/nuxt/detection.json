@@ -9,6 +9,13 @@
         "nuxtAssets"
       ],
       "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "nuxtRoot",
+        "nuxtAssignment"
+      ],
+      "specificity": "distinctive"
     }
   ]
 }

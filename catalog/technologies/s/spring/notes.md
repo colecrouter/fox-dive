@@ -17,3 +17,22 @@ One development pass retained 3/3 positives with 0/5 control activations. The ad
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/spring.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Browser coverage review
+
+Started 2026-12-28T00:23:44Z. spring 3/3 positives, 0/4 false positives
+
+Reviewed release sources
+
+- https://raw.githubusercontent.com/spring-projects/spring-security/6.5.5/web/src/main/java/org/springframework/security/web/csrf/CookieCsrfTokenRepository.java
+- https://raw.githubusercontent.com/spring-projects/spring-security/6.5.5/taglibs/src/main/java/org/springframework/security/taglibs/csrf/CsrfMetaTagsTag.java
+
+Compare JSP tag output for session and cookie repositories with Thymeleaf templates. A single hidden field or an Angular-compatible header is shared. A copied complete pair remains indistinguishable.
+
+[JSP and Thymeleaf integrations](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html). Inline setup inserts head tags before inspection. The browser recipe simulates output without executing a Java template engine.
+
+Equivalent head tags can be hand-authored. JSP cookie defaults require all three tags because X-XSRF-TOKEN is shared. Thymeleaf hidden fields alone and customized headers are ambiguous.
+
+No secondary findings. A separate unrelated static template with the complete default metadata pair activated springSecurityMeta at Probable. This is an attribution collision if server ownership is the label. The cookie variant requires a third parameter declaration.
+
+One development iteration retained 3/3 fixed positives with 0/4 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.

@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "Vike client routing after context script removal",
+    "expected": true,
+    "html": "<button onclick=\"window._vike={fullyRenderedUrl:'/catalog'};location.hash='catalog';this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "Vite SSR with application state",
+    "expected": false,
+    "html": "<button onclick=\"window.__INITIAL_STATE__={pageContext:{url:'/catalog'}};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "key": "inertiaCore",
+    "package": "@inertiajs/core",
+    "files": [
+      "dist/index.js"
+    ],
+    "assets": [
+      "script"
+    ],
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script declaration or request uses the @inertiajs/core package on a public CDN."
+  }
+]

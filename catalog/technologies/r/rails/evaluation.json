@@ -10,5 +10,29 @@
     "html": "<turbo-frame id=\"inbox\"></turbo-frame>",
     "expected": false,
     "source": "Controlled variation of https://api.rubyonrails.org/v8.0.1/classes/ActionView/Helpers/CsrfHelper.html"
+  },
+  {
+    "pattern": "UJS remote form without head helpers",
+    "html": "<form data-remote=\"true\" method=\"post\"><input type=\"hidden\" name=\"authenticity_token\" value=\"a\"><input type=\"submit\" name=\"commit\" data-disable-with=\"Saving\" value=\"Save\"></form>",
+    "expected": true,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "portable UJS remote submit",
+    "html": "<form method=\"post\" data-remote=\"true\"><input type=\"submit\" name=\"commit\" data-disable-with=\"Saving\"></form>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md",
+    "requests": [
+      {
+        "name": "https://app.example/assets/rails-ujs.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "custom authenticity field",
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"authenticity_token\" value=\"a\"><button>Send</button></form>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
   }
 ]

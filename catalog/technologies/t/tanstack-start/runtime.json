@@ -1,0 +1,14 @@
+[
+  {
+    "key": "options",
+    "specificity": "distinctive",
+    "reason": "TanStack Start serialization adapters on the client options object.",
+    "runtime": {
+      "global": "__TSS_START_OPTIONS__",
+      "type": "object",
+      "path": [
+        "serializationAdapters"
+      ]
+    }
+  }
+]

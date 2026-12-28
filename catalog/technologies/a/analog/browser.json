@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Reconciled streamed body",
+    "expected": true,
+    "html": "<fruit-root ng-server-context=\"ssr-analog\"><p>Orchard</p></fruit-root>",
+    "ready": "fruit-root p"
+  },
+  {
+    "pattern": "Plain Angular render",
+    "expected": false,
+    "html": "<fruit-root ng-server-context=\"other\"><p>Orchard</p></fruit-root>",
+    "ready": "fruit-root p"
+  }
+]

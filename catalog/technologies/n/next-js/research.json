@@ -1,10 +1,34 @@
 {
-  "responseHeaders": {
+  "dom": {
     "status": "investigated",
-    "reason": "The bare mount ID activated below threshold on one control. React was the expected secondary implication. The local reload test uses a synthetic document header. No version or active server claim."
+    "reason": "Pages declares a JSON data script. App emits a Flight queue independently of the Pages mount. Static copies retain these declarations."
   },
   "runtime": {
+    "status": "investigated",
+    "reason": "After Link navigation, Pages retained a build ID and App an own queue push function. Neither relies on a generic next object."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The static namespace survives a CDN prefix on script and stylesheet declarations. Rewriting the namespace removes this signal."
+  },
+  "timing": {
+    "status": "unavailable",
+    "reason": "Chromium observed chunk requests. A removed hashed chunk on an arbitrary CDN missed because contains checks only declarations. Timing needs host-independent path fragment support."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Synthetic X-Powered-By declarations still match. Static exports work without this optional header."
+  },
+  "css": {
     "status": "untested",
-    "reason": "Hydration markers could cover builds with the response declaration disabled. Compare static copies and client navigation."
+    "reason": "App styles are user-defined. No stable selector namespace was established for unstyled exports."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "Static exports supply no framework server metrics. Hosting-specific metrics could differ."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundle references added. Opaque chunk names with stripped markup and unavailable runtime remain a gap."
   }
 }
