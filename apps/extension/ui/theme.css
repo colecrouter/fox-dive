@@ -1,5 +1,5 @@
 /*
- * Colour system. Only this block may contain literal colours.
+ * Design system. Only this block may contain literal colours, text sizes, weights or corners.
  *
  * Ramps: each family has one hue and each step has one lightness, so contrast depends on the
  * steps and not the hue. Text at 600 or darker is readable on white, 100 and 200. Step 500 is
@@ -66,6 +66,24 @@
 	--brand: #07347a;
 	--on-brand: #ffffff;
 	--shadow: #172f4314;
+
+	/* Text. Small is for badges and supporting detail, and row is for technology names. */
+	--text-small: 11px;
+	--text-body: 12px;
+	--text-row: 13px;
+	--text-title: 15px;
+	--weight-regular: 400;
+	--weight-strong: 600;
+
+	/* Product name in the header, and its smaller side panel size. */
+	--text-brand: 26px;
+	--text-brand-compact: 21px;
+	--weight-brand: 800;
+
+	/* Corners. Small is for badges, control for buttons and inset panels. */
+	--corner-small: 5px;
+	--corner-control: 8px;
+	--corner-card: 15px;
 }
 * {
 	box-sizing: border-box;
@@ -79,7 +97,7 @@ body {
 	background: var(--panel);
 	color: var(--ink);
 	font:
-		13px/1.45 system-ui,
+		var(--text-row)/1.45 system-ui,
 		sans-serif;
 }
 header {
@@ -87,8 +105,8 @@ header {
 	aspect-ratio: 3 / 1;
 	background: var(--brand) url(../hero.svg) right center / cover no-repeat;
 	color: var(--on-brand);
-	font-weight: 800;
-	font-size: 26px;
+	font-weight: var(--weight-brand);
+	font-size: var(--text-brand);
 	letter-spacing: -1px;
 	padding: 30px 25px;
 }
@@ -97,11 +115,16 @@ main {
 	flex-direction: column;
 	min-height: 0;
 	background: var(--surface);
-	border-radius: 15px;
+	border-radius: var(--corner-card);
 	margin: -20px 12px 0;
 	box-shadow:
 		0 3px 12px var(--shadow),
 		0 1px 2px var(--shadow);
+}
+strong,
+b,
+h3 {
+	font-weight: var(--weight-strong);
 }
 summary {
 	display: flex;
@@ -111,7 +134,7 @@ summary {
 .skipped-link {
 	display: inline;
 	font: inherit;
-	font-weight: 600;
+	font-weight: var(--weight-strong);
 	height: auto;
 	border: none;
 	background: transparent;
@@ -119,12 +142,12 @@ summary {
 	text-decoration: underline;
 	text-underline-offset: 2px;
 	padding: 2px 0;
-	border-radius: 2px;
+	border-radius: var(--corner-small);
 }
 .guidance {
 	margin: 0 14px 12px;
 	padding: 10px 12px;
-	border-radius: 8px;
+	border-radius: var(--corner-control);
 	background: var(--panel);
 }
 .guidance p {
@@ -144,11 +167,11 @@ button {
 	flex: none;
 	height: 32px;
 	border: 1px solid var(--primary);
-	border-radius: 8px;
+	border-radius: var(--corner-control);
 	color: var(--on-primary);
 	background: var(--primary);
 	font:
-		600 12px system-ui,
+		var(--weight-strong) var(--text-body) system-ui,
 		sans-serif;
 	cursor: pointer;
 }
@@ -166,9 +189,9 @@ button:disabled {
 h1,
 footer,
 p {
-	font-size: 12px;
+	font-size: var(--text-body);
 	color: var(--muted-ink);
-	font-weight: 400;
+	font-weight: var(--weight-regular);
 }
 h1 {
 	margin: 5px 14px 12px;
@@ -178,7 +201,7 @@ h1 {
 	scrollbar-width: thin;
 	scroll-padding-top: 30px;
 	overscroll-behavior: contain;
-	border-radius: 0 0 15px 15px;
+	border-radius: 0 0 var(--corner-card) var(--corner-card);
 }
 details {
 	border-top: 1px solid var(--line);
@@ -186,7 +209,7 @@ details {
 summary {
 	min-height: 38px;
 	padding: 7px 14px;
-	font-weight: 600;
+	font-weight: var(--weight-strong);
 	cursor: pointer;
 	overflow-wrap: anywhere;
 	list-style: none;
@@ -213,27 +236,25 @@ p {
 	min-height: 0;
 	overflow: clip;
 }
-.diagnostic .badge {
+/* Every badge, tag, count and script number. Variants change colour, never shape. */
+.badge {
+	display: block;
+	flex: none;
 	color: var(--neutral-ink);
 	background: var(--neutral-surface);
-	border-radius: 5px;
+	border-radius: var(--corner-small);
 	padding: 2px 7px;
 	font:
-		600 11px/16px system-ui,
+		var(--weight-strong) var(--text-small)/16px system-ui,
 		sans-serif;
 }
 .index {
-	flex: none;
-	background: var(--neutral-surface);
 	color: var(--muted-ink);
-	border-radius: 4px;
-	padding: 1px 5px;
-	font:
-		600 10px/15px ui-monospace,
-		monospace;
+	padding-inline: 5px;
+	font-family: ui-monospace, monospace;
 }
 .diagnostic > summary {
-	font-size: 12px;
+	font-size: var(--text-body);
 	color: var(--muted-ink);
 	background: var(--panel);
 }
@@ -245,14 +266,14 @@ p {
 	margin-left: 4px;
 }
 .duration,
-.diagnostic .badge {
+.diagnostic > summary > .badge {
 	margin-left: auto;
-	font-size: 11px;
+	font-size: var(--text-small);
 	font-variant-numeric: tabular-nums;
 }
 .duration {
 	color: var(--muted-ink);
-	font-weight: 500;
+	font-weight: var(--weight-regular);
 }
 .error {
 	color: var(--error-ink);
@@ -267,7 +288,7 @@ a {
 footer {
 	padding: 10px 5px;
 	text-align: center;
-	font-size: 11px;
+	font-size: var(--text-small);
 }
 #status[data-busy="true"]::before {
 	content: "";
@@ -337,7 +358,7 @@ body.sidebar {
 .sidebar header {
 	aspect-ratio: auto;
 	padding: 14px 20px 30px;
-	font-size: 21px;
+	font-size: var(--text-brand-compact);
 	background-position: center bottom;
 }
 .sidebar main {
@@ -349,7 +370,7 @@ body.sidebar {
 }
 .snapshot {
 	color: var(--muted-ink);
-	font-size: 11px;
+	font-size: var(--text-small);
 }
 #open-panel {
 	margin-left: auto;
@@ -369,8 +390,8 @@ body.sidebar {
 	background: var(--panel);
 	padding: 9px 12px;
 	margin: 0 12px 10px;
-	border-radius: 8px;
-	font-size: 12px;
+	border-radius: var(--corner-control);
+	font-size: var(--text-body);
 	cursor: pointer;
 }
 .auto-rescan input {
@@ -381,7 +402,7 @@ body.sidebar {
 	display: block;
 	margin-top: 2px;
 	color: var(--muted-ink);
-	font-size: 11px;
+	font-size: var(--text-small);
 }
 .missing-report {
 	padding: 8px 14px 12px;
@@ -392,8 +413,8 @@ a.correction {
 	width: fit-content;
 	margin: 4px 0 0;
 	gap: 3px;
-	font-size: 12px;
-	font-weight: 600;
+	font-size: var(--text-body);
+	font-weight: var(--weight-strong);
 	text-decoration: none;
 	min-height: 24px;
 }
@@ -403,6 +424,6 @@ a.correction {
 .sharing {
 	display: block;
 	color: var(--muted-ink);
-	font-size: 11px;
+	font-size: var(--text-small);
 	margin-bottom: 4px;
 }

@@ -97,7 +97,7 @@
 		flex: 1;
 		min-width: 0;
 		position: relative;
-		font-size: 15px;
+		font-size: var(--text-title);
 		letter-spacing: -0.3px;
 		white-space: nowrap;
 		overflow: clip;
@@ -118,8 +118,8 @@
 		background: transparent;
 		color: inherit;
 		font: inherit;
-		font-weight: bold;
-		font-size: 13px;
+		font-weight: var(--weight-strong);
+		font-size: var(--text-row);
 		line-height: 16px;
 		letter-spacing: inherit;
 		border: none;
@@ -139,7 +139,7 @@
 	#full-host {
 		margin: 6px 14px 0;
 		padding: 6px 9px;
-		border-radius: 6px;
+		border-radius: var(--corner-control);
 		background: var(--panel);
 		color: var(--ink);
 		user-select: all;

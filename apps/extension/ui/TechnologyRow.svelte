@@ -35,7 +35,7 @@
 					{#if row.finding.functions.length}
 						<ul class="tags" aria-label="Functions">
 							{#each row.finding.functions as tag (tag)}
-								<li>{tagLabel(tag)}</li>
+								<li class="badge">{tagLabel(tag)}</li>
 							{/each}
 						</ul>
 					{/if}
@@ -71,7 +71,7 @@
 			{/if}
 			{#each row.finding.files as index (index)}
 				<div class="source">
-					<span class="index">#{index + 1}</span><bdi>{scripts[index].label}</bdi>
+					<span class="badge index">#{index + 1}</span><bdi>{scripts[index].label}</bdi>
 				</div>
 			{/each}
 			{#if correctionUrl}
@@ -95,14 +95,14 @@
 		flex: none;
 	}
 	.source {
-		font-size: 12px;
+		font-size: var(--text-body);
 		color: var(--muted-ink);
-		font-weight: 400;
+		font-weight: var(--weight-regular);
 	}
 	.profile {
 		padding: 0 14px 12px 42px;
 		color: var(--ink);
-		font-size: 12px;
+		font-size: var(--text-body);
 		overflow-wrap: anywhere;
 	}
 	.identity,
@@ -127,18 +127,9 @@
 		gap: 4px;
 		flex-wrap: wrap;
 	}
-	.tags li {
-		color: var(--neutral-ink);
-		background: var(--neutral-surface);
-		border-radius: 5px;
-		padding: 2px 7px;
-		font:
-			600 11px/16px system-ui,
-			sans-serif;
-	}
 	.profile a {
-		font-size: 11px;
-		font-weight: 650;
+		font-size: var(--text-small);
+		font-weight: var(--weight-strong);
 		text-decoration: none;
 		margin-left: auto;
 		gap: 2px;
@@ -163,7 +154,7 @@
 	}
 	.profile h3 {
 		gap: 5px;
-		font-size: 11px;
+		font-size: var(--text-small);
 		letter-spacing: 0.01em;
 		margin: 0 0 3px;
 		color: var(--neutral-ink);
@@ -188,7 +179,7 @@
 	.source {
 		gap: 6px;
 		align-items: baseline;
-		font-size: 11px;
+		font-size: var(--text-small);
 		overflow-wrap: anywhere;
 	}
 	.source {

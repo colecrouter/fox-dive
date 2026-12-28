@@ -37,13 +37,13 @@
 		color: var(--muted-ink);
 		background: var(--panel);
 		font:
-			700 11px/18px system-ui,
+			var(--weight-strong) var(--text-small)/18px system-ui,
 			sans-serif;
 		letter-spacing: 0.07em;
 		text-transform: uppercase;
 	}
 	h2 span {
-		font-weight: 500;
+		font-weight: var(--weight-regular);
 		letter-spacing: normal;
 		font-variant-numeric: tabular-nums;
 	}

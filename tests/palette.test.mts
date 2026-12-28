@@ -79,9 +79,9 @@ test("extension ramp colours fit in sRGB", () => {
 			);
 });
 
-test("extension styles take every colour from a role", () => {
+test("extension styles take colours, text and corners from the design system", () => {
 	const literal =
-		/#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(|:[^;]*\b(?:white|black)\b/i;
+		/#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(|\b(?:white|black)\b/i;
 	const ramp = /var\(--(?:l|[a-z]+)-\d+\)/;
 	for (const file of readdirSync(ui)) {
 		const source = readFileSync(new URL(file, ui), "utf8");
@@ -90,11 +90,23 @@ test("extension styles take every colour from a role", () => {
 			: file.endsWith(".svelte")
 				? (/<style>([\s\S]*)<\/style>/.exec(source)?.[1] ?? "")
 				: "";
-		for (const line of css.replace(/\/\*[\s\S]*?\*\//g, "").split("\n")) {
-			// Selectors such as #deep can look like hex colours.
-			if (!/^\s*[\w-]+:.*;|^\s+[^{]*;$/.test(line)) continue;
-			assert.doesNotMatch(line, literal, file + " has a literal colour");
-			assert.doesNotMatch(line, ramp, file + " uses a ramp step instead of a role");
+		for (const [declaration, property, value] of css
+			.replace(/\/\*[\s\S]*?\*\//g, "")
+			.matchAll(/([\w-]+):\s*([^;{}]+);/g)) {
+			const at = `${file}: ${declaration}`;
+			assert.doesNotMatch(value, literal, at + " has a literal colour");
+			assert.doesNotMatch(value, ramp, at + " uses a ramp step instead of a role");
+			// Line height follows a slash and stays local. A 50% corner draws a circle.
+			if (property === "font" || property === "font-size")
+				assert.doesNotMatch(value.replace(/\/\S+/, ""), /\d/, at + " has a literal text size");
+			if (property === "font-weight")
+				assert.match(value, /^var\(--weight-/, at + " has a literal weight");
+			if (/^border-.*radius$/.test(property))
+				assert.match(
+					value,
+					/^(?:50%|(?:(?:0|var\(--corner-\w+\)) ?)+)$/,
+					at + " has a literal corner",
+				);
 		}
 		for (const [, name] of css.matchAll(/var\(--([\w-]+)\)/g))
 			assert.ok(tokens.has(name) || name === "order", `${file} uses unknown --${name}`);
