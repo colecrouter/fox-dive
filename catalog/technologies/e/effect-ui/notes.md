@@ -21,3 +21,11 @@ The independent bundle replay detected a mounted 4.2.2 app and missed an exporte
 ## Popup icon
 
 The [Effect mark](https://effect.website/) also represents the core package. The UI detector has a separate scope. The EU badge uses original path lettering under the project MIT license. It is an internal identifier, with no official brand artwork.
+
+## DOM development round
+
+Started 2026-12-28 16:07:34 UTC on `76b5875343e789fb21be8e1be3edcf3d8378985f`. Original development set had 3/4 positives and 0/4 control hits.
+
+[Effect 4.2.2 HtmlServer](https://unpkg.com/effect@4.2.2/src/ui/html/HtmlServer.ts) emits one application/json script per late settlement with a root path and a query/tuple pair. Exercise a keyed path, repeated results and an arrival after the initial state. A state block, async module and data-eui metadata can occur without the late script and do not establish ownership. A response before settlement needs recapture after a pending query completes. A static response with no late query remains ambiguous. No resource URL is part of this inline transport.
+
+The CLI rejected --render on the original because it had no browser recipes. The untouched freeze used --bundles with zero skipped browser or bundle cases. The comparison added --render. One coverage iteration, unchanged selector. Fixed results stayed at 3/4 and 0/4 control hits. Added results were 2/2 and 0/2 control hits. No regressions. Effect and lit-html occurred on their respective bundles. The unchanged unmounted component miss lacks a target vote (missing rule). Compare retained declaration code against plain Effect in a separate scanner study. Original examples simulate late insertion and do not exercise a live application or network stream.

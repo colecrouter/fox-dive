@@ -39,3 +39,13 @@ The host exposes the unmodified Riot 9.4.6 CommonJS export, registers a componen
 ## Declaration verification on 28 December 2026
 
 The [page comparison](../../../../docs/research/page-evidence-validation.md#what-the-pages-showed) found two more external component declarations. A `data-src` declaration now reports Probable, consistent with `src`. Empty `src` falls back to `data-src`. The type comparison ignores case. Both forms require the appropriate component extension. Legacy inline tags require nonempty markup. The evaluator could mount both modern external forms with 9.4.11, but the modern inline form did not mount. Its disputed label remains a miss. Neither a custom tag nor a component filename alone earns a finding.
+
+## Riot 3.13.2 browser compiler (dom)
+
+Started 2026-12-28 16:07 UTC on `76b5875343e789fb21be8e1be3edcf3d8378985f`. The rendered development freeze with bundles matched 10/10 positives and 0/4 controls.
+
+The [3.13.2 browser compiler](https://unpkg.com/riot@3.13.2/riot+compiler.js) selects riot/tag scripts and falls back to data-src when src is absent or empty. Keep the .tag requirement because unrelated template loaders also use data-src. Extensionless endpoints remain outside coverage.
+
+Enabled dataSrc on the existing legacy component probe. Two static forms and a dynamically inserted declaration went from 0/3 to 3/3 after fixing this missing rule. The text/x-template control shares the filename and custom element. No compilation or mount is inferred. jsDelivr remains expected on the CDN cases.
+
+One iteration retained the fixed outcomes and matched 3/3 added positives with 0/1 new control hits. The original examples here are reduced declarations and browser simulations. No upstream code or artwork was added.

@@ -1,3 +1,4 @@
+import { displayName } from "./display-name.mts";
 import { explain } from "@fox-dive/engine/observations";
 import type { Finding } from "../../packages/engine/types.mts";
 import { technologies } from "@fox-dive/technologies";
@@ -23,11 +24,10 @@ export function popupRows(findings: Finding[]) {
 			.filter((f) => f.decision.scope !== "family" || !confirmed.has(f.id.slice(7)))
 			.map((finding) => {
 				const info = byId.get(finding.id);
-				let name =
-					finding.decision.scope === "family" ? finding.id.slice(7) : (info?.label ?? finding.name);
-				// A product label like "D3 modules" would hide which core package matched.
-				if (parents.has(finding.id) && info?.package && name.toLowerCase() !== info.package)
-					name = info.package;
+				const name =
+					finding.decision.scope === "family"
+						? finding.id.slice(7)
+						: displayName(finding.name, info, parents.has(finding.id));
 				const level = finding.decision.confidence;
 				const confidence =
 					level === "confirmed"

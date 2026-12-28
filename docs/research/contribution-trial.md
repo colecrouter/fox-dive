@@ -85,6 +85,8 @@ A runtime claim normally requires a hit from runtime alone. To allow a combinati
 
 #### Freeze and resolve artwork
 
+The [seven-product trial](seven-product-trial.md) lost five denominators to semantic overlap. Where possible, freeze multiple independently sourced positives and close controls per claim. Prefer different applications or publisher examples. A renamed store, nonce, query parameter or wrapper can still leave the same declaration. Record when only one example exists. Keep the inputs private and reconcile the actual development overlap after review. Separate evidence for the new behavior from unchanged hits in the same release.
+
 The evaluator first freezes the examples, their provenance and labels without seeing author outputs, plans or predictions. The private manifest must have exactly these fields.
 
 | Field | Contents |
@@ -95,7 +97,7 @@ The evaluator first freezes the examples, their provenance and labels without se
 
 Each case has `signature` (64 lowercase SHA-256 digits), `expected` (boolean), `variant` and `channel` from a claim, `source` (reproducible attribution), `origin` and `kind`. Origins are `application`, `capture`, `distribution` or `simulation`. Use `kind: "original"` or `kind: "derived"`. A derived case also needs `parent`, the signature of an original in this manifest. Preserve the transformation and input hashes privately. Use the [same input identity](../../tools/evaluation/score.mts) as the developer run for comparable inputs. Reconcile equivalent content with different encoding, delivery, hosts or interactions manually. Exclude overlaps explicitly in the final replay.
 
-The coordinator records `holdout` with `manifest` (a file path), `digest` (the output of `catalog digest FILE`) and `baselineRevision`. The artwork owner supplies `artwork` with a `disposition` of `include`, `retain` or `omit` and an `evidence` string covering source, terms and credit or the reason for retaining or omitting artwork. Finish artwork before sealing the draft. Rerun `catalog batch FILE` at every step. If a claim lacks an eligible original positive or control, the command returns `freeze-holdout` to the evaluator with a `missing` list. For runtime both must be applications. Fill the missing cases and record a new digest before authoring, or narrow or defer the assignment. The author assignment excludes independent data. The evaluator checks eligibility again after excluding overlaps.
+The coordinator records `holdout` with `manifest` (a file path), `digest` (the output of `catalog digest FILE`) and `baselineRevision`. The artwork owner supplies `artwork` with a `disposition` of `include`, `retain` or `omit` and an `evidence` string covering source, terms and credit or the reason for retaining or omitting artwork. Finish artwork before sealing the draft. Rerun `catalog batch FILE` at every step. If a claim lacks an eligible original positive or control, the command returns `freeze-holdout` to the evaluator with a `missing` list. For runtime both must be applications. Fill the missing cases and record a new digest before authoring, or narrow or defer the assignment. A draft submitted with an incomplete freeze is rejected, even when supplied directly in the record. An early decline without a draft remains possible. The author assignment excludes independent data. The evaluator checks eligibility again after excluding overlaps.
 
 #### Author and inspect
 
@@ -109,6 +111,8 @@ vp exec node tools/catalog/cli.mts inspect "$draft" --json > "$work/fixtures.jso
 vp exec node tools/catalog/cli.mts digest "$draft"
 vp exec node tools/catalog/cli.mts digest "$work/comparison.json"
 ```
+
+Wait for the author to return the completed comparison and fixture receipts. Redirection creates an empty file before the command writes its result. When adding the first browser recipe, use `--render` on both snapshot runs. With no existing browser file the snapshot reports the unrendered ID and saves the available inputs. Standalone rendering and runtime investigations still require recipes.
 
 Set `draft` to the `directory`, its `revision` digest, and the three paths `developmentFreeze`, `comparison` and `fixtures`. `inspect --json` checks the entire page fixture suite and records counts and the compiled plan. A JavaScript-only entry has zero page fixtures. Copy the approved JavaScript sources to the corresponding entry in the isolated build checkout and rebuild there before any replay. The [scanner receipt](../../tools/catalog/artifacts.mts) checks both installed inputs and actual outputs. Use `vp run fingerprints inspect ID` for reference work. End the author turn only when the comparison, inventory and focused tests are available.
 

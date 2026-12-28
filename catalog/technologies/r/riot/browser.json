@@ -12,5 +12,11 @@
     "html": "<status-panel></status-panel><script>customElements.define('status-panel',class extends HTMLElement{connectedCallback(){this.innerHTML='<output>Ready</output>'}})</script>",
     "ready": "status-panel output:text-is(\"Ready\")",
     "expected": false
+  },
+  {
+    "pattern": "Legacy compiler input added before compilation",
+    "expected": true,
+    "html": "<script>const input=document.createElement(\"script\");input.type=\"riot/tag\";input.dataset.src=\"/tiles/sale.tag\";document.body.append(input)</script>",
+    "ready": "script[data-src]"
   }
 ]

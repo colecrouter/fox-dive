@@ -72,22 +72,26 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 							catch: failure("Hashing draft"),
 						})
 					: undefined;
-				const { ids, compiled, scanner, finish } = yield* prepareEvaluation({
+				const { ids, compiled, scanner, finish, hasBrowserRecipes } = yield* prepareEvaluation({
 					id,
 					split,
 					draft,
 					draftDigest,
 					bundles: options.bundles,
 				});
-				const rendered = live
-					? yield* Effect.gen(function* () {
-							const { renderEffect } = yield* Effect.tryPromise({
-								try: () => import("./render.mts"),
-								catch: failure("Loading renderer"),
-							});
-							return yield* renderEffect(ids, compiled, draft, diff, jobs ?? 1, scanner);
-						})
-					: [];
+				// A draft can add its first browser case after the original freeze.
+				// Still fail an explicit runtime investigation with no recipes.
+				const staticSnapshot = (save || prior) && !runtime && !hasBrowserRecipes;
+				const rendered =
+					live && !staticSnapshot
+						? yield* Effect.gen(function* () {
+								const { renderEffect } = yield* Effect.tryPromise({
+									try: () => import("./render.mts"),
+									catch: failure("Loading renderer"),
+								});
+								return yield* renderEffect(ids, compiled, draft, diff, jobs ?? 1, scanner);
+							})
+						: [];
 				const report = yield* finish(rendered, { live, save, prior, audit: options.checkCoverage });
 				if (jsonOutput) yield* Console.log(JSON.stringify(report, null, 2));
 				else yield* printSummary(report, Boolean(diff));

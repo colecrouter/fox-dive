@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ui5",
+    "claims": [
+      {
+        "variant": "OpenUI5 1.154.1 debug bootstrap",
+        "channel": "resources"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "6e584b487d48109e2c1ea6980f8ca67b6f5aed5dd80d690ed2072328f844e0e7",
+    "draftRevision": "fac98ed8b5686021cac3063e0dec05f5e8009628e0ff1f933b19aec8ddf093af",
+    "comparisonDigest": "62e8a11fedf3152f0c3a6797c73c9e4d72bf3939719b16f76c412e668b6cf9f0",
+    "review": "pass",
+    "reviewDigest": "51ba2a6d0bdd006edf21740ecf34a993eda03a32ae9a439e8cc048ad215c676c",
+    "manifestDigest": "0683939cd91ac3a01845493c54e077747c1b43a4351e76dc7fcac0744e7d50ad",
+    "evaluation": "revise",
+    "evaluationDigest": "e185a7439bd6b44b602e99fbb0090dc3ce34b3d8bb8d23c87aa35ebe45606e79",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "OpenUI5 1.154.1 debug bootstrap",
+          "channel": "resources",
+          "tested": 1,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 1,
+          "controls": 2,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 3
+        }
+      ],
+      "original": {
+        "tested": 1,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 1,
+        "controls": 2,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 3
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "resources / OpenUI5 1.154.1 debug bootstrap"
+      ],
+      "missingControls": []
+    }
+  }
+]

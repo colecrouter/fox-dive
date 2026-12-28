@@ -28,6 +28,7 @@ export type Scan = {
 	names: string[];
 	partialCSS: boolean;
 	runtimeUnavailable: boolean;
+	runtimeSampled: boolean;
 };
 
 /** Serialized into the extension popup. Keep only file indexes and reasons,
@@ -74,6 +75,7 @@ export function readScan(deep: boolean): Scan {
 		names,
 		partialCSS: status.includes("Partial stylesheet coverage"),
 		runtimeUnavailable: status.includes("Runtime checks unavailable"),
+		runtimeSampled: status.includes("Runtime checks sampled"),
 	};
 }
 

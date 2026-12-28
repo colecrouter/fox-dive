@@ -6,11 +6,14 @@
     "<script src=\"https://cdn.jsdelivr.net/npm/riot@3.13.2/riot+compiler.js\"></script>",
     "<script src=\"https://cdn.jsdelivr.net/npm/riot@9.4.11/riot+compiler.min.js\"></script>",
     "<script type=\"riot\" src=\"/ui/player.riot?variant=wide\"></script>",
-    "<script type=\"riot/tag\" src=\"https://assets.example/tags/player.tag\"></script>"
+    "<script type=\"riot/tag\" src=\"https://assets.example/tags/player.tag\"></script>",
+    "<script type=\"riot/tag\" data-src=\"/components/stock-card.tag?rev=7\"></script>",
+    "<script type=\"riot/tag\" src=\"\" data-src=\"./badge.tag\"></script>"
   ],
   "negative": [
     "<status-label>OK</status-label>",
     "<div data-is=\"menu\"></div>",
-    "<script>window.riot={game:\"arena\"}</script>"
+    "<script>window.riot={game:\"arena\"}</script>",
+    "<script type=\"text/x-template\" data-src=\"/components/stock-card.tag\"><stock-card></stock-card></script>"
   ]
 }

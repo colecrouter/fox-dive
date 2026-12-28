@@ -7,7 +7,11 @@ import { createServer } from "node:https";
 import { digest } from "../../tools/evaluation/deployments/cohort.mts";
 
 /** Replay the captured bytes under their original origins in a disposable profile. */
-export async function replay(dir: string, prefix: "fox" | "wappalyzer" | "benchmark") {
+export async function replay(
+	dir: string,
+	prefix: "fox" | "wappalyzer" | "benchmark",
+	allowed?: ReadonlySet<string>,
+) {
 	const cache: Record<string, { sha256: string; type: string; cors: string | null } | null> =
 		JSON.parse(readFileSync(join(dir, "cache.json"), "utf8"));
 	const hosts = new Set(Object.keys(cache).map((u) => new URL(u).hostname));
@@ -43,7 +47,8 @@ export async function replay(dir: string, prefix: "fox" | "wappalyzer" | "benchm
 		.digest("base64");
 	const served = new Set<string>();
 	const server = createServer({ key: readFileSync(key), cert: readFileSync(cert) }, (req, res) => {
-		const asset = cache["https://" + req.headers.host + req.url];
+		const url = "https://" + req.headers.host + req.url;
+		const asset = (!allowed || allowed.has(url)) && cache[url];
 		if (!asset || req.method !== "GET") {
 			res.writeHead(404).end();
 			return;
@@ -53,7 +58,7 @@ export async function replay(dir: string, prefix: "fox" | "wappalyzer" | "benchm
 		assert.equal(digest(bytes), asset.sha256);
 		if (asset.cors) res.setHeader("Access-Control-Allow-Origin", asset.cors);
 		res.setHeader("Content-Type", asset.type);
-		served.add("https://" + req.headers.host + req.url);
+		served.add(url);
 		res.end(bytes);
 	});
 	await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));

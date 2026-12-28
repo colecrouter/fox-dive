@@ -28,6 +28,7 @@ function sample() {
 			names: [],
 			partialCSS: false,
 			runtimeUnavailable: false,
+			runtimeSampled: false,
 			ms: [1, 0, 1],
 		} as Scan,
 	}));

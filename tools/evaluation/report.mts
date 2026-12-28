@@ -264,7 +264,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 		catch: failure("Scoring " + id),
 	});
 
-	return { ids, compiled, scanner, finish };
+	return { ids, compiled, scanner, finish, hasBrowserRecipes: browserRecipes.size > 0 };
 
 	function finish(
 		rendered: Row[],

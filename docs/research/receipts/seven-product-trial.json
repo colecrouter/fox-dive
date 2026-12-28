@@ -1,0 +1,544 @@
+[
+  {
+    "id": "prestashop",
+    "claims": [
+      {
+        "variant": "PrestaShop 1.6.1.24 default theme",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "49f27943bcaac1b9dfc60e8e52a72abffe1c192f29a1a03c31db50fcf6b4078b",
+    "draftRevision": "da8acb82ebf24461607d0e2865ff90c38f40cc062ce631dcbdaae87edda9bba2",
+    "comparisonDigest": "21bd4304a18cbfdc75c41eb4ba8e051a24cdb83e997135b4ec5a96f2b0c87082",
+    "review": "pass",
+    "reviewDigest": "ff5c815d593e25e5caf6366f3c6f2b1b86e1210f81e6d173dd3701eff4837071",
+    "manifestDigest": "ed24ea4ce70ee67ecbc45c8c961f5d0272d999f93ca57f3bf2d8477c14c41b12",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "d874a95e9b162c89585504563db4bd99e3b354085f1622c51f71bb1a54f70270",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "PrestaShop 1.6.1.24 default theme",
+          "channel": "dom",
+          "tested": 0,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 1,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 1
+        }
+      ],
+      "original": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 1,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 1
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "dom / PrestaShop 1.6.1.24 default theme"
+      ],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "riot",
+    "claims": [
+      {
+        "variant": "Riot 3.13.2 browser compiler",
+        "channel": "dom"
+      }
+    ],
+    "decision": "ship",
+    "installedRevision": "71bb929fc02301d25717155bed74956f4da817db2051ddbef39c4e2025f255d4",
+    "draftRevision": "71bb929fc02301d25717155bed74956f4da817db2051ddbef39c4e2025f255d4",
+    "comparisonDigest": "30fb27041718686e19b227450f732f2a5bd147b98c39d48c7c9a64b5e58ba1af",
+    "review": "pass",
+    "reviewDigest": "11c58339445d0f4c66a991c8ed5ebb77b4859a6e7317b01278bfb2b58028f6cf",
+    "manifestDigest": "c401874c31b0f6890b46038377e4c2f64e99577c9482df0519987141fba37051",
+    "evaluation": "pass",
+    "evaluationDigest": "fa5cd80d52eb15e3de4a815cae582e1662c5f56ad51ff4acf6d02e0be9bd70e0",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "Riot 3.13.2 browser compiler",
+          "channel": "dom",
+          "tested": 2,
+          "hits": 2,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 1,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 0
+        }
+      ],
+      "original": {
+        "tested": 2,
+        "hits": 2,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 1,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "ui5",
+    "claims": [
+      {
+        "variant": "OpenUI5 1.154.1 bootstrap",
+        "channel": "resources"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "6e584b487d48109e2c1ea6980f8ca67b6f5aed5dd80d690ed2072328f844e0e7",
+    "draftRevision": "3a66d120e64062b129bdebf1acb10d10aaca57a794eda243ad85309b6d9eb221",
+    "comparisonDigest": "2d88e64132750b0aa374d33f63fca03f54953485daab3a09cdd7dcb2554551c7",
+    "review": "pass",
+    "reviewDigest": "9c250182ee647a3de9253ff08b0131de8af07be5bea6abe7070e18880564fb4a",
+    "manifestDigest": "15e44c1e7f511ffe542e8e64b46648a4eb74f803515be0cd9b638e9a0344586f",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "88428d5e2f92c215ece51ed4aca5b1c87216b0151b2625bbf3da048209fb7a40",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "OpenUI5 1.154.1 bootstrap",
+          "channel": "resources",
+          "tested": 1,
+          "hits": 1,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 0,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 1
+        }
+      ],
+      "original": {
+        "tested": 1,
+        "hits": 1,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 1
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [],
+      "missingControls": [
+        "resources / OpenUI5 1.154.1 bootstrap"
+      ]
+    }
+  },
+  {
+    "id": "blitz",
+    "claims": [
+      {
+        "variant": "Blitz 0.35.0 state",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "3d22584c959050bb7ffa95fa322e6f835a93e79076d4f629d49b7669d22ebad1",
+    "draftRevision": "06e624372b04a8c5cfc507a5a7e2b9d7379cf8e67f591a5a8cb300e8904c527c",
+    "comparisonDigest": "81abdc9aa8a5c75e02aad20d1d1f101ed93efc2f33f9aee2c8ee47b5600ef4b8",
+    "review": "pass",
+    "reviewDigest": "245524d5734dfabede80d8e1205c36c4a54e015ebdd7ff953348c12ef535e940",
+    "manifestDigest": "b624f1e152dfb7f9b827b2a5c18c83f497ade35e86e87cfed0cfe973d5a36f55",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "731af8d5fbdf3c9319ca19414945a00c971893b84ae9a3cb95d0bdc5efb601c8",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "Blitz 0.35.0 state",
+          "channel": "dom",
+          "tested": 0,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 1,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 1
+        }
+      ],
+      "original": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 1,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 1
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "dom / Blitz 0.35.0 state"
+      ],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "expo-router",
+    "claims": [
+      {
+        "variant": "Expo Router server 58.0.28 hydration",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "7208e6f575a75b5ebc33d404f9823a037e63d9559050504db40d22a398b5a852",
+    "draftRevision": "f5e67e16de59a9ad9d2f25d685df2b0d8dfa9653b3faba471f56618d6b1f0532",
+    "comparisonDigest": "fc8cf050dfdf1117bb5654d340f35f33f99af552a0afef4dd59b23bb6bef0ed9",
+    "review": "pass",
+    "reviewDigest": "10fbc6e7685e446d0729b51001d6e0b80e7e65aad09c3ea430006d68ca4a3522",
+    "manifestDigest": "4d4abafee99fdfb6e69f0d3ec0f381ada154812efcb55f75788325c8d684763b",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "cdb6c42d2c178e03f9eb1c476192eba12da52cd95b126aad1b2ff05d7aa0502d",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "Expo Router server 58.0.28 hydration",
+          "channel": "dom",
+          "tested": 0,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 1,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 1
+        }
+      ],
+      "original": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 1,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 1
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "dom / Expo Router server 58.0.28 hydration"
+      ],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "hydrogen",
+    "claims": [
+      {
+        "variant": "Hydrogen 2026.10.5 Perf Kit",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "d196e2c7e57176e6235f8b7a0e2361c6f52fe9ecc47bd67d93a9253a6b3455be",
+    "draftRevision": "af8e113fed27b20c82168b540b9f6442fe16795dcdd3e45678948ce96f1deed4",
+    "comparisonDigest": "88785611ad66f1d7139bc61c4a227cff3ac8c25b6d666fb85f487acd23a69fca",
+    "review": "pass",
+    "reviewDigest": "c1a9518102cb79c3c5228f8aa4229ee485b1d67a84480bd0d4a69b88e0247d9b",
+    "manifestDigest": "6b509088a6e9ec765566654366673975049ecbcae2b413e7edc762299746d56a",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "35ffd562287223d25055629d155c88520860b919d67ddd4d746629520ff45e25",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "Hydrogen 2026.10.5 Perf Kit",
+          "channel": "dom",
+          "tested": 0,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 1,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 1
+        }
+      ],
+      "original": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 1,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 1
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "dom / Hydrogen 2026.10.5 Perf Kit"
+      ],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "effect-ui",
+    "claims": [
+      {
+        "variant": "Effect UI 4.2.2 streamed HTML",
+        "channel": "dom"
+      }
+    ],
+    "decision": "ship",
+    "installedRevision": "f8a184dabdedc528715f97c656dc90bf87d29c8108d7d4c0995b2225e269c53b",
+    "draftRevision": "f8a184dabdedc528715f97c656dc90bf87d29c8108d7d4c0995b2225e269c53b",
+    "comparisonDigest": "40377caf94f9f9cb2c89dd66981d459319a8564ae3a839c999c72ff5b6da6e6b",
+    "review": "pass",
+    "reviewDigest": "5928b2e5586512e99cb84302369b01eb46b6ce7fa030b02f118ff7b37f406db3",
+    "manifestDigest": "a63ceb3318e306e6014d10e967b69c1568a026b0607c74a4cd696c62941c225f",
+    "evaluation": "pass",
+    "evaluationDigest": "8a8ea3081bd32b69a26e3b67686e56b7acb2dcbe843ac8ea0dab1b5a5aa77962",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "Effect UI 4.2.2 streamed HTML",
+          "channel": "dom",
+          "tested": 1,
+          "hits": 1,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 1,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 0
+        }
+      ],
+      "original": {
+        "tested": 1,
+        "hits": 1,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 1,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [],
+      "missingControls": []
+    }
+  }
+]

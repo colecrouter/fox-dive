@@ -147,8 +147,12 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 		save("dom", [{ key: "demo", selector, reason: "Demo marker.", specificity: "identifying" }]);
 	rule(".demo");
 	const file = join(root, "snapshot.json");
-	const before = cli(root, "--freeze", file);
+	const before = cli(root, "--render", "--freeze", file);
 	assert.equal(before.status, 0, before.stderr);
+	assert.deepEqual(JSON.parse(before.stdout).unrendered, ["demo"]);
+	const diff = cli(root, "--runtime-diff", "--freeze", file + ".runtime");
+	assert.equal(diff.status, 1);
+	assert.match(diff.stderr, /No browser.json recipes/);
 	assert.equal(JSON.parse(before.stdout).summary.hits, 1);
 	const saved = readFileSync(file, "utf8");
 	const snapshot = JSON.parse(saved);
@@ -160,7 +164,7 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 	assert.equal(overwrite.status, 1);
 	assert.match(overwrite.stderr, /AlreadyExists/);
 	assert.equal(readFileSync(file, "utf8"), saved);
-	const after = cli(root, "--compare", file);
+	const after = cli(root, "--render", "--compare", file);
 	assert.equal(after.status, 1);
 	assert.match(after.stderr, /Regression/);
 	assert.equal(JSON.parse(after.stdout).comparison.changes[0].outcome, "regression");

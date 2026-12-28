@@ -1,0 +1,16 @@
+{
+	"name": "benchmark-platform",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@blitzjs/next": "11.1.0-0.45.4",
+		"@expo/router-server": "58.0.28",
+		"@shopify/hydrogen": "2026.10.5",
+		"@shopify/shopify-app-react-router": "4.0.8",
+		"expo-server": "58.1.2",
+		"next": "11.1.0",
+		"react": "18.3.1",
+		"react-dom": "18.3.1",
+		"react-router": "7.9.6"
+	}
+}

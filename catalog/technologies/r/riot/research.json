@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Compare the compiler sources above. An external component with the reviewed type and file extension is a declaration even though it is inert as JavaScript. Retain data-src and inline legacy coverage separately. A custom element, filename or query string alone remains ambiguous. Other extensions, including rewritten URLs, are outside this rule."
+    "reason": "Compare the compiler sources above. An external component with the reviewed type and file extension is a declaration even though it is inert as JavaScript. Retain data-src and inline legacy coverage separately. A custom element, filename or query string alone remains ambiguous. Other extensions, including rewritten URLs, are outside this rule. Keep the .tag requirement because unrelated template loaders also use data-src. Extensionless endpoints remain outside coverage."
   },
   "runtime": {
     "status": "investigated",

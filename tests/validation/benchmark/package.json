@@ -1,0 +1,15 @@
+{
+	"name": "fox-local-benchmark",
+	"private": true,
+	"dependencies": {
+		"@babel/runtime": "8.1.8",
+		"dompurify": "3.5.2",
+		"effect": "4.2.2",
+		"formik": "2.4.9",
+		"helpers-old": "npm:@babel/runtime@7.12.5",
+		"react": "18.3.1",
+		"react-dom": "18.3.1",
+		"riot": "9.4.11",
+		"riot-legacy": "npm:riot@3.13.2"
+	}
+}

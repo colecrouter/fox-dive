@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "Late query after initial state",
+    "expected": true,
+    "html": "<meta data-eui name=\"description\" content=\"Area\"><script type=\"application/json\" id=\"state\">{}</script><button onclick=\"this.after(document.querySelector('template').content)\">Update</button><template><script type=\"application/json\" data-eui-late=\"/Area\">[\"price\",[\"[]\",0,15]]</script></template>",
+    "click": "button",
+    "ready": "button + script"
+  },
+  {
+    "pattern": "Ordinary JSON update after initial state",
+    "expected": false,
+    "html": "<meta data-eui name=\"description\" content=\"Area\"><script type=\"application/json\" id=\"state\">{}</script><button onclick=\"this.after(document.querySelector('template').content)\">Update</button><template><script type=\"application/json\" data-query=\"/Area\">[\"price\",[\"[]\",0,15]]</script></template>",
+    "click": "button",
+    "ready": "button + script"
+  }
+]

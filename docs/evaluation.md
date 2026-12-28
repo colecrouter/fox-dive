@@ -31,6 +31,8 @@ The offline `ms` field times detection on supplied inputs. HTML timing excludes 
 
 ## Checks and benchmarks
 
+The [opt-in local benchmark](research/local-benchmark.md) replays pinned releases in the packaged extension and scores every displayed finding. It has separate installs, labels and results. The [historical secondary replay](research/secondary-inventory.md) requires retained inputs and does not execute their scripts.
+
 The [independent validation follow-up](research/independent-validation.md) covers fresh application interactions, publisher CDN declarations and mapped D3 modules in chart bundles.
 
 The [December catalog validation](research/catalog-validation.md) compares static captures, activated local applications, service declarations, published bundles and publisher-attributed homepages. It includes the [collector budget](scan-performance.md#collector-budget) and setup for replay.

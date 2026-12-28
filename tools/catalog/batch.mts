@@ -103,8 +103,10 @@ export function validateBatch(input: unknown, integratedRoot?: string) {
 			4, "author, reviewer, evaluator and coordinator must differ");
 		if (holdout) {
 			const manifest = checkManifest(entry, holdout);
-			if (!draft && !decision) {
+			if (draft || !decision) {
 				const missing = missingOriginals(manifest);
+				require(!draft || !missing.length, "incomplete independent freeze: " +
+					JSON.stringify(missing));
 				if (missing.length) pending.set(id, missing);
 			}
 		}

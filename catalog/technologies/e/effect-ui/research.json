@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "A JSON script carrying data-eui-late identifies the 4.2.2 streamed result convention. Version 4.2.0 lacks this marker. Ordinary data-eui metadata is ambiguous."
+    "reason": "The 4.2.2 late JSON script persists across multiple results. Without a late settlement the state block and head metadata alone remain ambiguous. 4.2.0 lacks this marker."
   },
   "javascript": {
     "status": "investigated",

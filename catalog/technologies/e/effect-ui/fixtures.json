@@ -1,9 +1,11 @@
 {
   "positive": [
-    "<script type=\"application/json\" data-eui-late=\"widget\">[]</script>"
+    "<script type=\"application/json\" data-eui-late=\"widget\">[]</script>",
+    "<meta data-eui name=\"description\" content=\"Area\"><script type=\"application/json\" id=\"state\">{}</script><script type=\"application/json\" data-eui-late=\"/Area[west]\">[\"price\",[\"[]\",0,15]]</script><script type=\"application/json\" data-eui-late=\"/Area[west]\">[\"stock\",[\"[]\",0,15]]</script>"
   ],
   "negative": [
     "<head><meta data-eui name=\"theme-color\" content=\"#fff\"></head>",
-    "<div data-eui=\"toolbar\"></div>"
+    "<div data-eui=\"toolbar\"></div>",
+    "<meta data-eui name=\"description\" content=\"Area\"><script type=\"application/json\" id=\"state\">{}</script><script type=\"application/json\" id=\"price\">[\"price\",[\"[]\",0,15]]</script>"
   ]
 }

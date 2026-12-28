@@ -19,7 +19,8 @@
       "componentScript": {
         "type": "riot/tag",
         "extension": ".tag",
-        "inlineTag": true
+        "inlineTag": true,
+        "dataSrc": true
       }
     }
   }

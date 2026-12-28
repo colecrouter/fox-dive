@@ -241,6 +241,10 @@ test("an incomplete freeze returns to the evaluator before authoring", (t) => {
 	]);
 	assert(!JSON.stringify(pending).includes("private.json"));
 	assert(!JSON.stringify(pending).includes(positive.signature));
+	const premature = { ...entry, claims: declared, artwork, holdout, draft: ready.draft };
+	assert.throws(() => validateBatch(batch(premature)), /incomplete independent freeze/);
+	const defer = { outcome: "decline", reason: "Control unavailable" };
+	assert.deepEqual(nextAssignments(batch({ ...premature, draft: undefined, decision: defer })), []);
 	assert.equal(route([...cases, ...runtimeCases])[0].task, "author");
 });
 
@@ -340,7 +344,14 @@ test("evidence must come from a real alternative, with a control, on each channe
 			})),
 		});
 		assert.throws(
-			() => validateBatch(batch({ ...ready, decision, holdout, claims: declared })),
+			() =>
+				checkEvaluation(
+					{ ...ready, claims: declared },
+					holdout,
+					ready.draft,
+					checkDraft(ready.id, ready.draft),
+					ready.evaluation,
+				),
 			reason,
 		);
 	};
