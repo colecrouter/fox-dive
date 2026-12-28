@@ -1,7 +1,7 @@
 import { Schema } from "effect";
 import { existsSync } from "node:fs";
 import { loadEntry } from "./source.mts";
-import { basename, join } from "node:path";
+import { basename, join, resolve } from "node:path";
 import {
 	artifactDigest,
 	claimKey,
@@ -64,7 +64,17 @@ const Batch = Schema.Struct({
 				}),
 			),
 			decision: Schema.optional(
-				Schema.Struct({ outcome: Schema.Literals(["ship", "research", "decline"]), reason: Text }),
+				Schema.Union([
+					Schema.Struct({
+						outcome: Schema.Literals(["ship", "research", "decline"]),
+						reason: Text,
+					}),
+					Schema.Struct({
+						outcome: Schema.Literal("experimental"),
+						reason: Text,
+						baselineRoot: Text,
+					}),
+				]),
 			),
 		}),
 	).check(Schema.isMinLength(1)),
@@ -127,6 +137,41 @@ export function validateBatch(input: unknown, integratedRoot?: string) {
 			require(review?.outcome === "pass", "complete independent review before scoring");
 			metrics.set(id, checkEvaluation(entry, holdout!, draft!, evidence!, evaluation));
 		}
+		if (decision?.outcome === "experimental") {
+			require(entry.kind === "coverage" &&
+				evidence?.target.status ===
+					"experimental", "experimental revision requires an existing experimental target");
+			require(review?.outcome === "pass" &&
+				(evaluation?.outcome === "pass" ||
+					evaluation?.outcome ===
+						"inconclusive"), "experimental revision needs review and independent evaluation");
+			const results = metrics.get(id)!;
+			require([
+				results.original,
+				results.derived,
+				results.simulation,
+				results.unverifiedRuntime,
+			].every((g) => !g.collisions && !g.regressions), "experimental collision or regression");
+			const prior = join(decision.baselineRoot, "catalog/technologies", id[0], id);
+			require(artifactDigest(prior) === entry.original &&
+				loadEntry(prior).status === "experimental", "original must be experimental");
+			if (integratedRoot) {
+				const current = resolve(integratedRoot, "../..");
+				require(resolve(decision.baselineRoot) !== current, "use an independent baseline checkout");
+				require(artifactDigest(join(integratedRoot, id[0], id)) ===
+					draft!.revision, "installed experimental entry differs from review");
+				for (const file of [
+					"packages/technologies/dist/production.mjs",
+					"dist/assets/engine.wasm",
+					"dist/assets/catalog.bin",
+					"dist/assets/signals.json",
+				]) {
+					require(artifactDigest(join(current, file)) ===
+						artifactDigest(join(decision.baselineRoot, file)), "production artifact changed: " +
+						file);
+				}
+			}
+		}
 		if (decision?.outcome === "ship") {
 			require(evaluation?.outcome === "pass", "shipping requires a passing independent evaluation");
 			require(evidence?.target.status === "supported", "shipping requires supported status");
@@ -137,7 +182,11 @@ export function validateBatch(input: unknown, integratedRoot?: string) {
 		if (integratedRoot) {
 			require(decision, "missing disposition");
 			const actual = join(integratedRoot, id[0], id);
-			if (entry.kind === "coverage" && decision?.outcome !== "ship")
+			if (
+				entry.kind === "coverage" &&
+				decision?.outcome !== "ship" &&
+				decision?.outcome !== "experimental"
+			)
 				require(artifactDigest(actual) ===
 					entry.original, "deferred coverage changed in production");
 			if (entry.kind === "new" && decision?.outcome !== "ship" && existsSync(actual))

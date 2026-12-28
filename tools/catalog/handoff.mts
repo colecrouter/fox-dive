@@ -45,6 +45,7 @@ const Manifest = Schema.Struct({
 			variant: text,
 			source: text,
 			mechanism: Schema.optional(text),
+			applicationId: Schema.optional(text),
 			knownOverlap: Schema.optional(text),
 			kind: Schema.Literals(["original", "derived"]),
 			origin: Schema.Literals(["application", "capture", "distribution", "simulation"]),
@@ -423,6 +424,7 @@ export function checkEvaluation(
 		missed: 0,
 		controls: 0,
 		collisions: 0,
+		clearedCollisions: 0,
 		regressions: 0,
 		excluded: 0,
 	});
@@ -432,6 +434,12 @@ export function checkEvaluation(
 		simulation: counts(),
 		unverifiedRuntime: counts(),
 	};
+	const diversity = new Map(
+		entry.claims.map((c) => [
+			claimKey(c),
+			{ applications: new Set<string>(), mechanisms: new Set<string>() },
+		]),
+	);
 	const originals = new Map(entry.claims.map((c) => [claimKey(c), counts()]));
 	for (const c of manifest.cases) {
 		const r = results.get(c.signature);
@@ -508,8 +516,14 @@ export function checkEvaluation(
 		if (!c.expected) {
 			group.controls++;
 			if (r.after) group.collisions++;
+			else if (r.before) group.clearedCollisions++;
 			if (group === direct) needControls.delete(claimKey(c));
 			continue;
+		}
+		if (group === direct) {
+			const sample = diversity.get(claimKey(c))!;
+			if (c.applicationId) sample.applications.add(c.applicationId.trim());
+			if (c.mechanism) sample.mechanisms.add(c.mechanism.trim().toLowerCase().replace(/\s+/g, " "));
 		}
 		group.tested++;
 		if (!r.after || !contributed) {
@@ -544,6 +558,10 @@ export function checkEvaluation(
 	}
 	assert(!undisposed.length, "Independent misses need next steps");
 	return {
+		positiveDiversity: entry.claims.map((c) => {
+			const sample = diversity.get(claimKey(c))!;
+			return { ...c, applications: sample.applications.size, mechanisms: sample.mechanisms.size };
+		}),
 		originalByClaim: entry.claims.map((c) => ({ ...c, ...originals.get(claimKey(c))! })),
 		...groups,
 		unexercised: [...required],

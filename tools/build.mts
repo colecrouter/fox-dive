@@ -1,5 +1,11 @@
 import { checkBundledModules, writeNotices } from "./notices.mts";
 import { scannerInputs, scannerReceipt } from "./catalog/artifacts.mts";
+import {
+	forgetScannerStage,
+	recordScannerStage,
+	scannerStageCurrent,
+	scannerStageKey,
+} from "./reuse.mts";
 import { build } from "vite-plus";
 import { execFileSync, type ExecFileSyncOptions } from "node:child_process";
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, chmodSync, rmSync } from "node:fs";
@@ -12,14 +18,47 @@ const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 // Vite+ prepares the catalogue for both tasks and validates fingerprints for production.
 const dev = process.argv.includes("--dev");
 
+// Reuse is opt-in. CI and release builds regenerate the scanner from source.
+const reuse = process.argv.includes("--reuse-scanner") && !process.env.CI;
+
 const inputs = scannerInputs();
-const { target, assets, development } = await import("./wasm.mts");
-run("node", ["tools/fingerprints/index.mts", "development", development]);
+// These match tools/wasm.mts, which builds as soon as it is imported.
+const target = "wasm32-unknown-unknown";
+const assets = "dist/assets";
+const development = "dist/development";
+
+const version = (cmd: string, args: string[]) => execFileSync(cmd, args, { encoding: "utf8" });
+const stageKey = async () => {
+	const { technologies } = await import("../packages/technologies/dist/production.mjs");
+	return scannerStageKey(".", {
+		inputs,
+		// Production selection is the only catalogue fact outside the JavaScript entries.
+		structural: Object.values(technologies)
+			.filter((d) => (d.observability.javascript as readonly string[]).includes("structural"))
+			.map((d) => d.id),
+		node: [process.version, process.platform, process.arch],
+		rust: [version("rustc", ["-vV"]), version("cargo", ["-V"])],
+		environment: Object.entries(process.env)
+			.filter(([name]) => /^(CARGO|RUST)/.test(name))
+			.sort(),
+	});
+};
+
+const key = await stageKey();
+if (reuse && scannerStageCurrent(".", key)) console.log("Reusing verified scanner assets");
+else {
+	forgetScannerStage(".");
+	await import("./wasm.mts");
+	run("node", ["tools/fingerprints/index.mts", "development", development]);
+	run("node", ["tools/fingerprints/index.mts", "production", assets]);
+	// Leave no receipt if any input moved while the stages ran.
+	if ((await stageKey()) === key) recordScannerStage(".", key);
+}
+// Also rejects scanner sources that changed since this build started.
 writeFileSync(
 	join(development, "scanner.json"),
 	JSON.stringify(scannerReceipt(development, inputs)) + "\n",
 );
-run("node", ["tools/fingerprints/index.mts", "production", assets]);
 await import("./catalog/provenance.mts");
 copyFileSync("LICENSE", join(assets, "LICENSE.txt"));
 writeNotices(assets, target);

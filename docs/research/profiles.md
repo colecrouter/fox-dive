@@ -1,7 +1,5 @@
 # Investigation profiles
 
-Use the rows that fit the technology. Record inaccessible or inapplicable sources. Start with publisher documentation and distribution files, then check ordinary applications and near neighbors. A project homepage can use a different stack from its product.
-
 | Family | Primary observations | Variation and controls |
 | --- | --- | --- |
 | Frontend framework | Runtime bindings, scoped markup, asset paths | Programmatic mounts, SSR, older releases, static HTML copies |
@@ -13,6 +11,12 @@ Use the rows that fit the technology. Record inaccessible or inapplicable source
 | Infrastructure | Distinctive HTTP evidence where available | Shared CDN, missing headers, reverse proxy. Navigation Server-Timing names are available. Selected response fields require a reload or local input |
 | Standards | Explicit attributes or metadata | Empty values, unrelated markup, no assumption of compliance |
 
+## Channel choice and complexity budgets
+
+Choose from available evidence even when the existing detector uses another channel. Try declarations, constrained paths and distinctive bindings first. For valuable gaps test a small reference selection on real shipped bundles against near neighbors. Escalate custom Rust analyzers and new collection capabilities separately.
+
+Stop at coverage, a capability limit or two iterations without reliable gains. Explain abstentions and the next experiment.
+
 ## Independent channel coverage
 
-Check both markup references and observed requests. CDNs often serve script and stylesheet paths for multiple versions. A removed loader can leave only a timing entry. An HTML fixture alone cannot exercise this case. Validate hostname boundaries, package names, misleading query strings and other products on the same CDN. Resource Timing initiators describe how the request began. A stylesheet may have initiator link. Include a nondefault rendered component without resource evidence. Explain remaining acquisition gaps. Use evaluation.json for passive observations.
+Isolate each claimed channel. Test requests separately from markup and confirm which check fired.

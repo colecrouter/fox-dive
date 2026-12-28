@@ -34,7 +34,7 @@ const batch = (...entries: unknown[]) => ({ version: 2, entries });
 const decision = { outcome: "ship", reason: "Reviewed the direct application and neighbor" };
 const artwork = { disposition: "omit", evidence: "Publisher terms unavailable" };
 
-function setup(t: TestContext) {
+function setup(t: TestContext, experimental = false) {
 	const root = mkdtempSync(join(tmpdir(), "fox-batch-"));
 	t.after(() => rmSync(root, { recursive: true, force: true }));
 	const save = (name: string, value: unknown) => {
@@ -46,7 +46,8 @@ function setup(t: TestContext) {
 	mkdirSync(directory);
 	save(entry.id + "/technology.json", {
 		name: entry.product,
-		status: "supported",
+		status: experimental ? "experimental" : "supported",
+		...(experimental && { statusReason: "Trial only" }),
 		layers: ["client"],
 		functions: ["ui"],
 	});
@@ -926,4 +927,100 @@ test("a new channel can contribute to an existing page hit", (t) => {
 	assert.equal(row.channelRecovered, 1);
 	assert.equal(row.recovered, 0);
 	assert.equal(compare(["resources", "dom"]).channelRecovered, 0);
+});
+
+import { completeFreeze, handoff } from "../tools/catalog/submission.mts";
+
+test("author baselines reject partial coverage before releasing the snapshot", (t) => {
+	const { snapshot, ready } = setup(t);
+	completeFreeze(snapshot, ready.draft.revision);
+	for (const key of ["skippedBrowser", "skippedBundles"]) {
+		assert.throws(
+			() => completeFreeze({ ...snapshot, [key]: [entry.id] }, ready.draft.revision),
+			/Incomplete baseline/,
+		);
+	}
+	assert.throws(() => completeFreeze(snapshot, "wrong"), /original draft/);
+});
+
+test("eligible applications can share one mechanism and clear a former collision", (t) => {
+	const { ready, save, replay, cases, results } = setup(t);
+	const { holdout } = ready;
+	const initial = JSON.parse(readFileSync(holdout.manifest, "utf8"));
+	const extra = "7".repeat(64);
+	save("private.json", {
+		...initial,
+		cases: [
+			{ ...cases[0], mechanism: "same", applicationId: "a" },
+			cases[1],
+			{ ...cases[0], mechanism: "same", applicationId: "b", signature: extra },
+		],
+	});
+	holdout.digest = artifactDigest(holdout.manifest);
+	save("evaluation.json", {
+		...replay,
+		manifestDigest: holdout.digest,
+		results: [results[0], { ...results[1], before: true }, { ...results[0], signature: extra }],
+	});
+	const metrics = validateBatch(batch(ready)).metrics.get(entry.id)!;
+	assert.equal(metrics.original.clearedCollisions, 1);
+	assert.deepEqual(metrics.positiveDiversity, [{ ...claims[0], applications: 2, mechanisms: 1 }]);
+});
+
+test("experimental revisions preserve inconclusive verdicts and require unchanged production artifacts", (t) => {
+	const { root, ready, save, replay } = setup(t, true);
+	const baselineRoot = join(root, "prior"),
+		current = join(root, "current");
+	const catalog = join(current, "catalog/technologies");
+	for (const tree of [baselineRoot, current]) {
+		cpSync(ready.draft.directory, join(tree, "catalog/technologies/e", entry.id), {
+			recursive: true,
+		});
+		for (const file of [
+			"packages/technologies/dist/production.mjs",
+			"dist/assets/engine.wasm",
+			"dist/assets/catalog.bin",
+			"dist/assets/signals.json",
+		]) {
+			const dest = join(tree, file);
+			mkdirSync(join(dest, ".."), { recursive: true });
+			writeFileSync(dest, "unchanged");
+		}
+	}
+	save("evaluation.json", { ...replay, outcome: "inconclusive" });
+	const trial = {
+		...ready,
+		kind: "coverage",
+		original: ready.draft.revision,
+		evaluation: { ...ready.evaluation, outcome: "inconclusive" },
+		decision: { outcome: "experimental", baselineRoot, reason: "More cases needed" },
+	};
+	assert.equal(integrationReceipt(batch(trial), catalog)[0].evaluation, "inconclusive");
+	assert.throws(() => validateBatch(batch({ ...trial, decision })), /passing independent/);
+	assert.throws(
+		() => validateBatch(batch({ ...trial, evaluation: undefined })),
+		/independent evaluation/,
+	);
+	writeFileSync(join(current, "dist/assets/catalog.bin"), "changed");
+	assert.throws(() => integrationReceipt(batch(trial), catalog), /production artifact changed/);
+	writeFileSync(join(catalog, "e", entry.id, "notes.md"), "changed");
+	assert.throws(() => integrationReceipt(batch(trial), catalog), /installed experimental/);
+});
+
+test("trusted author handoffs publish complete receipts and protect earlier runs", (t) => {
+	const { root, ready } = setup(t);
+	const draft = ready.draft.directory,
+		work = join(root, "receipts");
+	assert.throws(() => handoff("prepare", draft, join(draft, "receipts")), /outside/);
+	const baseline = handoff("prepare", draft, work);
+	assert("cases" in baseline);
+	assert.equal(baseline.cases, 2);
+	assert.throws(() => handoff("prepare", draft, work), /already exists/);
+	writeFileSync(join(draft, "notes.md"), "Investigated the closest control.");
+	const packet = handoff("submit", draft, work);
+	assert("draft" in packet);
+	assert.equal(packet.original, ready.draft.revision);
+	assert.equal(packet.draft.revision, artifactDigest(draft));
+	assert.equal(packet.comparisonDigest, artifactDigest(packet.draft.comparison));
+	assert.throws(() => handoff("submit", draft, work), /already exists/);
 });

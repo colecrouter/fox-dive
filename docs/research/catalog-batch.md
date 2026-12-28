@@ -2,7 +2,7 @@
 
 The [follow-up validation](catalog-validation.md) reports the independent application checks, publisher sample, attribution issues and collector budgets.
 
-The [two-entry pilot](contribution-trial.md#december-26-2026-pilot) was followed by three groups of twenty. The groups added 47 supported technologies and extended 13 existing entries. That brought the supported catalog to 225. Including the pilot, the change covers 48 additions and 14 extensions.
+The [two-entry pilot](contribution-history.md#december-26-2026-pilot) was followed by three groups of twenty. The groups added 47 supported technologies and extended 13 existing entries. That brought the supported catalog to 225. Including the pilot, the change covers 48 additions and 14 extensions.
 
 ## How the list was chosen
 

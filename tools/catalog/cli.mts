@@ -106,9 +106,37 @@ const batch = Command.make(
 	),
 );
 
+const handoff = (action: "prepare" | "submit") =>
+	Command.make(
+		action,
+		{
+			draft: Argument.String("draft-directory"),
+			work: Argument.String("work-directory"),
+		},
+		({ draft, work }) =>
+			Effect.tryPromise({
+				try: async () => (await import("./submission.mts")).handoff(action, draft, work),
+				catch: userError,
+			}).pipe(Effect.flatMap((result) => Console.log(JSON.stringify(result, null, 2)))),
+	).pipe(
+		Command.withDescription(
+			action === "prepare"
+				? "Freeze a trusted isolated draft with browser and bundle cases."
+				: "Compare a trusted draft, check fixtures and publish a review packet.",
+		),
+	);
+
 const catalog = Command.make("catalog").pipe(
 	Command.withDescription("Catalog contributor tools."),
-	Command.withSubcommands([create, inspect, evaluate(build), digest, batch]),
+	Command.withSubcommands([
+		create,
+		inspect,
+		evaluate(build),
+		digest,
+		batch,
+		handoff("prepare"),
+		handoff("submit"),
+	]),
 );
 
 NodeRuntime.runMain(
