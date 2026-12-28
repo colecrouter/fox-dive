@@ -2,6 +2,8 @@
 
 The [fullstack application audit](fullstack-validation.md#additional-public-application-audit) recorded **212 non-target findings**, with 180 supported, 28 unresolved and four reproduced development-only collisions. The 28 unresolved findings include 22 visible in production and six development-only Formik findings. The four collisions are additional to those 28. All 32 findings requiring attribution review came from the JavaScript view.
 
+The [follow-up attribution review](secondary-attribution.md) traced the 22 production findings to bundled implementations or library families. It also traced the six development-only Formik matches to shared helpers in other modules. The table preserves the original assessment.
+
 | Historical catalog scope | Supported page | Supported JavaScript | Unresolved JavaScript | Reproduced collisions |
 |---|---:|---:|---:|---:|
 | Both catalogs | 89 | 91 | 22 | 0 |

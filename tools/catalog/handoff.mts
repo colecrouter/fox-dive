@@ -21,6 +21,7 @@ const strict = { onExcessProperty: "error" } as const;
 // Runtime normally has to identify the product on its own. A reviewer can
 // also test an explicitly scoped combination such as Shopify + a theme section.
 const Claim = Schema.Struct({
+	diversity: Schema.optional(Schema.Literals(["positive", "control", "both"])),
 	variant: text,
 	channel,
 	runtimePartner: Schema.optional(
@@ -43,6 +44,8 @@ const Manifest = Schema.Struct({
 			channel,
 			variant: text,
 			source: text,
+			mechanism: Schema.optional(text),
+			knownOverlap: Schema.optional(text),
 			kind: Schema.Literals(["original", "derived"]),
 			origin: Schema.Literals(["application", "capture", "distribution", "simulation"]),
 			parent: Schema.optional(Digest),
@@ -154,12 +157,22 @@ function population(c: FrozenCase) {
 // Spot impossible assignments before the author starts. Recheck on the
 // surviving inputs during evaluation, after overlaps have been excluded.
 export function missingOriginals(manifest: typeof Manifest.Type) {
-	const originals = manifest.cases.filter((c) => population(c) === "original");
+	const originals = manifest.cases.filter((c) => !c.knownOverlap && population(c) === "original");
 	return manifest.claims.flatMap((claim) => {
 		const cases = originals.filter((c) => claimKey(c) === claimKey(claim));
 		const missing = [];
-		if (!cases.some((c) => c.expected)) missing.push("positive");
-		if (!cases.some((c) => !c.expected)) missing.push("control");
+		for (const role of ["positive", "control"] as const) {
+			const rows = cases.filter((c) => c.expected === (role === "positive"));
+			if (!rows.length) missing.push(role);
+			else if (claim.diversity === "both" || claim.diversity === role) {
+				const mechanisms = new Set(
+					rows.flatMap((c) =>
+						c.mechanism ? [c.mechanism.trim().toLowerCase().replace(/\s+/g, " ")] : [],
+					),
+				);
+				if (mechanisms.size < 2) missing.push("distinct " + role);
+			}
+		}
 		return missing.length ? [{ ...claim, missing }] : [];
 	});
 }
@@ -406,6 +419,7 @@ export function checkEvaluation(
 		tested: 0,
 		hits: 0,
 		recovered: 0,
+		channelRecovered: 0,
 		missed: 0,
 		controls: 0,
 		collisions: 0,
@@ -429,9 +443,13 @@ export function checkEvaluation(
 			group.excluded++;
 			continue;
 		}
+		assert(!c.knownOverlap, "Known overlap needs an explicit exclusion");
 		assert(!evidence.seen.has(c.signature), "Development overlap needs an explicit exclusion");
 		if (c.expected && r.before)
-			assert(r.beforeObserved, "A baseline positive hit must report its contributing channels");
+			assert(
+				r.beforeObserved?.length,
+				"A baseline positive hit must report its contributing channels",
+			);
 		if (r.redundant?.length)
 			assert(
 				r.after && r.observed.length && !r.redundant.some((ch) => r.observed.includes(ch)),
@@ -439,6 +457,7 @@ export function checkEvaluation(
 			);
 		const repeated = r.redundant?.includes(c.channel);
 		let contributed = r.observed.includes(c.channel);
+		let priorContribution = r.before && !!r.beforeObserved?.includes(c.channel);
 		let lostChannel =
 			c.expected &&
 			r.before &&
@@ -473,14 +492,14 @@ export function checkEvaluation(
 				);
 				// The same joint hit on both revisions can miss an isolated
 				// assignment twice. Compare like for like before reporting loss.
-				const supported = runtimeSupports(
+				priorContribution = runtimeSupports(
 					claim.runtimePartner,
 					r.beforeObserved,
 					r.beforeRuntimeOnly,
 					r.beforeWithoutRuntime,
 				);
 				lostChannel ||=
-					(supported && !contributed && !repeated) ||
+					(priorContribution && !contributed && !repeated) ||
 					(r.beforeRuntimeOnly && !r.runtimeOnly) ||
 					(r.beforeWithoutRuntime && !r.withoutRuntime);
 			}
@@ -501,6 +520,7 @@ export function checkEvaluation(
 		group.hits++;
 		if (group === direct) required.delete(claimKey(c));
 		if (!r.before) group.recovered++;
+		if (!priorContribution) group.channelRecovered++;
 	}
 	for (const row of originals.values())
 		for (const key of Object.keys(row) as (keyof typeof row)[]) groups.original[key] += row[key];

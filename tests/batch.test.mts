@@ -460,6 +460,8 @@ test("decision counts never pool direct recoveries or controls with replays", (t
 		assert.equal(group.controls, 1);
 	}
 	assert.equal(evidence.original.recovered, 0);
+	assert.equal(evidence.original.channelRecovered, 0);
+	assert.equal(evidence.derived.channelRecovered, 1);
 	assert.equal(evidence.derived.recovered, 1);
 	assert.equal(evidence.simulation.recovered, 1);
 	assert.deepEqual(evidence.originalByClaim, [{ ...claims[0], ...evidence.original }]);
@@ -841,4 +843,87 @@ test("existing browser and JS cases must be frozen before authoring", (t) => {
 		});
 		assert.throws(() => validateBatch(batch(coverageEntry)), /Baseline omitted/);
 	}
+});
+test("diversity is checked per claim and role before releasing a draft", (t) => {
+	const { ready, save, cases } = setup(t);
+	const { holdout } = ready;
+	const manifest = JSON.parse(readFileSync(holdout.manifest, "utf8"));
+	const declared = [{ ...claims[0], diversity: "both" }];
+	const assignment = { ...entry, claims: declared, artwork, holdout };
+	const route = (rows: unknown[]) => {
+		save("private.json", { ...manifest, claims: declared, cases: rows });
+		holdout.digest = artifactDigest(holdout.manifest);
+		return nextAssignments(batch(assignment));
+	};
+	const [hit, control] = cases.map((row) => ({ ...row, mechanism: "private path" }));
+	const alternate = { ...hit, signature: "2".repeat(64), mechanism: "alternate" };
+	const competitor = { ...control, signature: "3".repeat(64), mechanism: "competitor" };
+	const pending = route([
+		hit,
+		control,
+		{ ...alternate, mechanism: " Private PATH " },
+		{ ...competitor, origin: "simulation" },
+	]);
+	assert.equal(pending[0].task, "freeze-holdout");
+	assert.deepEqual(pending[0].missing, [
+		{ ...declared[0], missing: ["distinct positive", "distinct control"] },
+	]);
+	assert.throws(
+		() => validateBatch(batch({ ...assignment, draft: ready.draft })),
+		/incomplete independent freeze/,
+	);
+	const [overlap] = route([
+		hit,
+		control,
+		{ ...alternate, knownOverlap: "same as development" },
+		competitor,
+	]);
+	assert.equal(overlap.task, "freeze-holdout");
+	assert.deepEqual(overlap.missing, [{ ...declared[0], missing: ["distinct positive"] }]);
+	const author = route([hit, control, alternate, competitor]);
+	assert.equal(author[0].task, "author");
+	assert(!JSON.stringify(author).includes("private path"));
+});
+
+test("known overlaps cannot supply an original or be silently scored", (t) => {
+	const { ready, save, cases, replay } = setup(t);
+	const { holdout } = ready;
+	const manifest = JSON.parse(readFileSync(holdout.manifest, "utf8"));
+	const overlap = { ...cases[0], knownOverlap: "prior developer example" };
+	save("private.json", { ...manifest, cases: [overlap, cases[1]] });
+	holdout.digest = artifactDigest(holdout.manifest);
+	assert.throws(() => validateBatch(batch(ready)), /incomplete independent freeze/);
+	const extra = { ...cases[0], signature: "2".repeat(64) };
+	save("private.json", { ...manifest, cases: [overlap, cases[1], extra] });
+	holdout.digest = artifactDigest(holdout.manifest);
+	const results = [...replay.results, { ...replay.results[0], signature: extra.signature }];
+	save("evaluation.json", { ...replay, manifestDigest: holdout.digest, results });
+	assert.throws(() => validateBatch(batch(ready)), /Known overlap/);
+	save("evaluation.json", {
+		...replay,
+		manifestDigest: holdout.digest,
+		results: [
+			{ signature: overlap.signature, excluded: overlap.knownOverlap },
+			...results.slice(1),
+		],
+	});
+	validateBatch(batch(ready));
+});
+
+test("a new channel can contribute to an existing page hit", (t) => {
+	const { ready, save, replay, results } = setup(t);
+	const compare = (beforeObserved: string[]) => {
+		save("evaluation.json", {
+			...replay,
+			results: [{ ...results[0], before: true, beforeObserved }, results[1]],
+		});
+		const [assignment] = nextAssignments(batch(ready));
+		assert.equal(assignment.task, "decide");
+		return assignment.evidence!.originalByClaim[0];
+	};
+	assert.throws(() => compare([]), /baseline positive hit/);
+	const row = compare(["resources"]);
+	assert.equal(row.channelRecovered, 1);
+	assert.equal(row.recovered, 0);
+	assert.equal(compare(["resources", "dom"]).channelRecovered, 0);
 });

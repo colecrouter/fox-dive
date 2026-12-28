@@ -1,0 +1,25 @@
+{
+	"name": "fox-dive-attribution-stores",
+	"private": true,
+	"dependencies": {
+		"@apollo/client": "3.8.4",
+		"@tanstack/query-core": "4.35.3",
+		"@tanstack/react-query": "4.35.3",
+		"@visx/responsive": "4.0.1-alpha.0",
+		"acorn": "8.15.0",
+		"es-toolkit": "1.52.0",
+		"esbuild": "0.27.2",
+		"graphql": "16.8.1",
+		"lodash": "4.18.1",
+		"lodash.debounce": "4.0.8",
+		"react": "18.2.0",
+		"react-dom": "18.2.0",
+		"redux": "5.0.1",
+		"reforest": "0.13.0",
+		"terser": "5.31.6",
+		"usehooks-ts": "3.1.1",
+		"zustand": "4.5.2",
+		"zustand-five": "npm:zustand@5.0.10",
+		"zustand-latest-four": "npm:zustand@4.5.7"
+	}
+}

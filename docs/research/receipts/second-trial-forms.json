@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hydrogen",
+    "claims": [
+      {
+        "variant": "Hydrogen CartForm without analytics",
+        "channel": "dom"
+      },
+      {
+        "variant": "Hydrogen OptimisticInput without analytics",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "d196e2c7e57176e6235f8b7a0e2361c6f52fe9ecc47bd67d93a9253a6b3455be",
+    "draftRevision": "def6560f1fdb6f6fd985268195e1939c2939dc88f96727bf986191dff1a7132a",
+    "comparisonDigest": "ba0d207911efe135278c2cde17abae8ac7934a00149ca1c389dfed68f315e28e",
+    "review": "revise",
+    "reviewDigest": "1c3813b8d01ddd0453ac9adab5dcb157dd13557a4395539ee05deb570b01ccf1",
+    "manifestDigest": "79e885047635e3503ca1e9a4664c65f4e64fd43c20793093da9656c15642fe1c"
+  }
+]

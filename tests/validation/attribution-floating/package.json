@@ -1,0 +1,17 @@
+{
+	"name": "fox-dive-attribution-floating",
+	"private": true,
+	"dependencies": {
+		"@base-ui/react": "1.8.0",
+		"@floating-ui/core": "1.8.0",
+		"@floating-ui/dom": "1.8.0",
+		"@floating-ui/react-dom": "2.1.9",
+		"@floating-ui/utils": "0.2.12",
+		"@popperjs/core": "2.11.8",
+		"acorn": "8.16.0",
+		"base-ui-19": "npm:@base-ui/react@1.9.0",
+		"esbuild": "0.27.0",
+		"react": "19.2.3",
+		"react-dom": "19.2.3"
+	}
+}

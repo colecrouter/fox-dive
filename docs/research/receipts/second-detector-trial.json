@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ui5",
+    "claims": [
+      {
+        "variant": "OpenUI5 async bootstrap",
+        "channel": "resources"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "6e584b487d48109e2c1ea6980f8ca67b6f5aed5dd80d690ed2072328f844e0e7",
+    "draftRevision": "2f0e932cef25ca0ceb6a168281481cc989e998c32ba174d0fbd095d7f50eb094",
+    "comparisonDigest": "4271d6747e553944c4cd9c4b531b2a1ebf3fa683cc78fb84fa3ef7212fb5a6e6",
+    "review": "pass",
+    "reviewDigest": "146bf56031c4f367d5cba7d372894b265fd4d94aa54f1dd45ab271e99539556f",
+    "manifestDigest": "0e9f29a4b211596f1e9d19744072fafba0f8e807952f16d07de9696344fc3b28",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "335afc87ff040b4f0dab7525e085acfbfb9eb84fa4314a267ad35f0fd53c907b",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "OpenUI5 async bootstrap",
+          "channel": "resources",
+          "tested": 0,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 3,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 5
+        }
+      ],
+      "original": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 3,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 5
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "resources / OpenUI5 async bootstrap"
+      ],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "prestashop",
+    "claims": [
+      {
+        "variant": "PrestaShop storefront module assets",
+        "channel": "resources"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "49f27943bcaac1b9dfc60e8e52a72abffe1c192f29a1a03c31db50fcf6b4078b",
+    "draftRevision": "945f608c4131a966b43ac9387c06278c048a63c4917025cdf8272828d727bb22",
+    "comparisonDigest": "50c00b61ad344be33da94c0b1fcbb6720c28461e293c63aad0453e6cebadbc51",
+    "review": "pass",
+    "reviewDigest": "ea6040a262c050d77831c876b323edddade768a8fd3c03d2905da72f35ce9d8d",
+    "manifestDigest": "91f657eeba5901c87cbb23831eb01c9da1ed97344cf27acb3ac872a17789c897",
+    "evaluation": "revise",
+    "evaluationDigest": "a2e82eb427a9f25677535e19d525e5e261262a8fcc691cec2c63990bbf6dcae4",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "PrestaShop storefront module assets",
+          "channel": "resources",
+          "tested": 2,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 2,
+          "controls": 2,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 4
+        }
+      ],
+      "original": {
+        "tested": 2,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 2,
+        "controls": 2,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 4
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "resources / PrestaShop storefront module assets"
+      ],
+      "missingControls": []
+    }
+  },
+  {
+    "id": "blitz",
+    "claims": [
+      {
+        "variant": "Blitz 0.43 serialized Next state",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "3d22584c959050bb7ffa95fa322e6f835a93e79076d4f629d49b7669d22ebad1",
+    "draftRevision": "69b8ce55b40a64917c47f4a0d996c1e31234c061b71110ee5f97e75d04188c7b",
+    "comparisonDigest": "3c2eadcabe2794356280b4f6c6334beed1e90f478b054f2efad7b7ddb69988e2",
+    "review": "revise",
+    "reviewDigest": "7cbd6639b6e6efe7baec0f00bf69534ecdc21cf134ca46ac0481d157e44af652",
+    "manifestDigest": "87fab2c87585c4ea4ab68bc307cf49798671b60884c217156171985876cf19b7"
+  },
+  {
+    "id": "expo-router",
+    "claims": [
+      {
+        "variant": "Expo Router static web export",
+        "channel": "dom"
+      },
+      {
+        "variant": "Expo Router single-page web export",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "7208e6f575a75b5ebc33d404f9823a037e63d9559050504db40d22a398b5a852",
+    "draftRevision": "cf58ad24d5bc5524e8b45f77bf1540a2a84798ca9d0981513f2285c43a3d9d11",
+    "comparisonDigest": "9177b65adb4100ac00e3b4de10ef90fbd352b3b7fd090dbefc45851e84131a46",
+    "review": "revise",
+    "reviewDigest": "f9484e31b8cd78ea22161eccf7542019d16430d72218442bd59630772a90dca8",
+    "manifestDigest": "af251bb44443827475a42085eb85f9b3d67ef62a7289e0a5e90e34e20d7a51db"
+  },
+  {
+    "id": "hydrogen",
+    "claims": [
+      {
+        "variant": "Hydrogen 2026.10 storefront script bootstrap without Perf Kit",
+        "channel": "dom"
+      }
+    ],
+    "decision": "decline",
+    "installedRevision": "d196e2c7e57176e6235f8b7a0e2361c6f52fe9ecc47bd67d93a9253a6b3455be",
+    "draftRevision": "def6560f1fdb6f6fd985268195e1939c2939dc88f96727bf986191dff1a7132a",
+    "comparisonDigest": "ba0d207911efe135278c2cde17abae8ac7934a00149ca1c389dfed68f315e28e",
+    "review": "pass",
+    "reviewDigest": "2ba8d4438b9c4d5d969c934c4edd4b3b85cec4e1b61b909e536a7e44d26bccf6",
+    "manifestDigest": "97b0b53c44b531f467a89dd4a2ba63384f38bc1c68faed0121d15aff2e4e1382",
+    "evaluation": "inconclusive",
+    "evaluationDigest": "d8fe91e7f65ac5bb09bdbbf731fe76e428037e397dad9b51e929fb5fe0e484bb",
+    "evidence": {
+      "originalByClaim": [
+        {
+          "variant": "Hydrogen 2026.10 storefront script bootstrap without Perf Kit",
+          "channel": "dom",
+          "tested": 0,
+          "hits": 0,
+          "recovered": 0,
+          "missed": 0,
+          "controls": 2,
+          "collisions": 0,
+          "regressions": 0,
+          "excluded": 2
+        }
+      ],
+      "original": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 2,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 2
+      },
+      "derived": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "simulation": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 1
+      },
+      "unverifiedRuntime": {
+        "tested": 0,
+        "hits": 0,
+        "recovered": 0,
+        "missed": 0,
+        "controls": 0,
+        "collisions": 0,
+        "regressions": 0,
+        "excluded": 0
+      },
+      "unexercised": [
+        "dom / Hydrogen 2026.10 storefront script bootstrap without Perf Kit"
+      ],
+      "missingControls": []
+    }
+  }
+]
