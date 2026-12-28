@@ -1,0 +1,621 @@
+{
+  "ui5": {
+    "digest": "d9981bc3388791ea13e4769d6e4b7cc5af0a71f60ca65cabfa4861acce9327e1",
+    "revision": "4a5b54c68f465421239b9412706b8ac7ced37fb06f29fb25b3bbcfca4efaea2d",
+    "runs": [
+      {
+        "case": "legacy-button",
+        "core": true,
+        "rendererMarkers": 1,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require"
+          ]
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": "probable",
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore",
+            "ui5RenderedElement"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require"
+          ]
+        }
+      },
+      {
+        "case": "modern-button",
+        "core": true,
+        "rendererMarkers": 1,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": "probable",
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore",
+            "ui5RenderedElement"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        }
+      },
+      {
+        "case": "modern-custom",
+        "core": true,
+        "rendererMarkers": 2,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": "probable",
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore",
+            "ui5RenderedElement"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        }
+      },
+      {
+        "case": "loader",
+        "core": false,
+        "rendererMarkers": 0,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        }
+      },
+      {
+        "case": "loader-bootstrap-id",
+        "core": false,
+        "rendererMarkers": 0,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5Bootstrap"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5Bootstrap"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        }
+      },
+      {
+        "case": "unmounted-core",
+        "core": true,
+        "rendererMarkers": 0,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5CoreVersioned",
+            "ui5Bootstrap",
+            "ui5LocalCore"
+          ],
+          "runtime": [
+            "ui5Define",
+            "ui5Require",
+            "ui5Config"
+          ]
+        }
+      },
+      {
+        "case": "unrelated-bootstrap-id",
+        "core": false,
+        "rendererMarkers": 0,
+        "errors": 0,
+        "before": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5Bootstrap"
+          ],
+          "runtime": []
+        },
+        "after": {
+          "hits": "probable",
+          "surfaceHits": null,
+          "dom": [
+            "ui5Bootstrap"
+          ],
+          "runtime": []
+        }
+      },
+      {
+        "case": "web-component",
+        "core": false,
+        "rendererMarkers": 0,
+        "errors": 0,
+        "before": {
+          "hits": null,
+          "surfaceHits": null,
+          "dom": [],
+          "runtime": []
+        },
+        "after": {
+          "hits": null,
+          "surfaceHits": null,
+          "dom": [],
+          "runtime": []
+        }
+      },
+      {
+        "case": "theme-markup",
+        "core": false,
+        "rendererMarkers": 0,
+        "errors": 0,
+        "before": {
+          "hits": null,
+          "surfaceHits": null,
+          "dom": [],
+          "runtime": []
+        },
+        "after": {
+          "hits": null,
+          "surfaceHits": null,
+          "dom": [],
+          "runtime": []
+        }
+      }
+    ]
+  },
+  "blitz": {
+    "digest": "dcdb52242d39a5b43d1eedec27023ae05439d363edb04d29a3a341c419af2693",
+    "runs": [
+      {
+        "route": "date",
+        "nextVersion": "11.1.0-0.43.0",
+        "stateDigest": "0db0c84593a4f38ea4241bd5ded0d8e64af372e0b669146b790b6b166f561261",
+        "rootDigest": "5b6136d94265faa09e491f15ae7b9d1544584a4b47cd0645caf94d65ccb17937",
+        "documentClass": "blitz-first-render-complete",
+        "requests": 8,
+        "httpErrors": 0,
+        "failures": 0,
+        "exceptions": 0,
+        "consoleMessages": 0
+      },
+      {
+        "route": "date",
+        "nextVersion": "11.1.0",
+        "stateDigest": "0db0c84593a4f38ea4241bd5ded0d8e64af372e0b669146b790b6b166f561261",
+        "rootDigest": "5b6136d94265faa09e491f15ae7b9d1544584a4b47cd0645caf94d65ccb17937",
+        "documentClass": "",
+        "requests": 8,
+        "httpErrors": 0,
+        "failures": 0,
+        "exceptions": 0,
+        "consoleMessages": 0
+      },
+      {
+        "route": "plain",
+        "nextVersion": "11.1.0-0.43.0",
+        "stateDigest": "81c31728250b2255052f933e8a02414c15922adad5b495f04126ea7ae1dc169b",
+        "rootDigest": "691d5521faac4f73102b5cfbbe7016ed4b922f378e148f6d94dca0f96553ca8e",
+        "documentClass": "blitz-first-render-complete",
+        "requests": 8,
+        "httpErrors": 0,
+        "failures": 0,
+        "exceptions": 0,
+        "consoleMessages": 0
+      },
+      {
+        "route": "plain",
+        "nextVersion": "11.1.0",
+        "stateDigest": "81c31728250b2255052f933e8a02414c15922adad5b495f04126ea7ae1dc169b",
+        "rootDigest": "691d5521faac4f73102b5cfbbe7016ed4b922f378e148f6d94dca0f96553ca8e",
+        "documentClass": "",
+        "requests": 8,
+        "httpErrors": 0,
+        "failures": 0,
+        "exceptions": 0,
+        "consoleMessages": 0
+      }
+    ]
+  },
+  "expoRouter": {
+    "revision": "1b1755bdb64d82488aaf65d8d56144bf94560b24509268e79bab6965b6aba723",
+    "exports": [
+      {
+        "name": "sdk58-plain",
+        "digest": "b40df57c010be7afe81c7b9e797aa4d7f8caa0a93c2c425f0b79632d435469fc",
+        "errors": 0,
+        "states": [
+          {
+            "stage": "home",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [],
+              "live": [],
+              "result": null
+            }
+          },
+          {
+            "stage": "unmatched",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [],
+              "live": [],
+              "result": null
+            }
+          },
+          {
+            "stage": "sitemap",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [],
+              "live": [],
+              "result": null
+            }
+          },
+          {
+            "stage": "hydratedHome",
+            "before": {
+              "dom": [
+                "expoRouterHydrate"
+              ],
+              "live": [
+                "expoRouterHydrate"
+              ],
+              "result": "confirmed"
+            },
+            "after": {
+              "dom": [
+                "expoRouterHydrate"
+              ],
+              "live": [
+                "expoRouterHydrate"
+              ],
+              "result": "confirmed"
+            }
+          },
+          {
+            "stage": "hydratedUnmatched",
+            "before": {
+              "dom": [
+                "expoRouterHydrate"
+              ],
+              "live": [
+                "expoRouterHydrate"
+              ],
+              "result": "confirmed"
+            },
+            "after": {
+              "dom": [
+                "expoRouterHydrate"
+              ],
+              "live": [
+                "expoRouterHydrate"
+              ],
+              "result": "confirmed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "sdk53-dist",
+        "digest": "b99dd6239b9289ced38ef21b3c67823f02292cddf444be3eaa54c513ada68ec6",
+        "errors": 0,
+        "states": [
+          {
+            "stage": "home",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [],
+              "live": [],
+              "result": null
+            }
+          },
+          {
+            "stage": "unmatched",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [
+                "expoRouterLegacyUnmatchedRoute"
+              ],
+              "live": [],
+              "result": "confirmed"
+            }
+          },
+          {
+            "stage": "sitemap",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [
+                "expoRouterRouteSitemap"
+              ],
+              "live": [],
+              "result": "confirmed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "sdk58-dist",
+        "digest": "9627deee8b1f085bce5388ba586e74df99d5372a929764e8438d306743a78783",
+        "errors": 0,
+        "states": [
+          {
+            "stage": "home",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [],
+              "live": [],
+              "result": null
+            }
+          },
+          {
+            "stage": "unmatched",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [
+                "expoRouterUnmatchedRoute",
+                "expoRouterLegacyUnmatchedRoute"
+              ],
+              "live": [],
+              "result": "confirmed"
+            }
+          },
+          {
+            "stage": "sitemap",
+            "before": {
+              "dom": [],
+              "live": [],
+              "result": null
+            },
+            "after": {
+              "dom": [
+                "expoRouterRouteSitemap"
+              ],
+              "live": [],
+              "result": "confirmed"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prestashop": {
+    "first": "25bb83c36c60fbaafdc8b3c68a3f2ba94f6ea2f9933da9432bd52dcfbe538d4c",
+    "revised": "e9743155eb48e84c0f09fae5278d55522f5cad88a09fd3335fe43c9f16fdfab2",
+    "digest": "603178092bd7fab15146c93031a13d15d93df9e190d282913731eb44ccc1e48b",
+    "controls": [
+      {
+        "pattern": "Remote slider image preload beside local banner",
+        "first": {
+          "signals": [
+            "prestashopSliderImages",
+            "prestashopBannerImages"
+          ],
+          "target": {
+            "scope": "technology",
+            "confidence": "probable",
+            "disposition": "reported"
+          }
+        },
+        "revised": {
+          "signals": [
+            "prestashopBannerImages"
+          ],
+          "target": null
+        }
+      },
+      {
+        "pattern": "Two remote image preloads",
+        "first": {
+          "signals": [
+            "prestashopSliderImages",
+            "prestashopBannerImages"
+          ],
+          "target": {
+            "scope": "technology",
+            "confidence": "probable",
+            "disposition": "reported"
+          }
+        },
+        "revised": {
+          "signals": [],
+          "target": null
+        }
+      },
+      {
+        "pattern": "Publisher script path shaped like a faceted stylesheet",
+        "first": {
+          "signals": [
+            "prestashopFacetedFrontend"
+          ],
+          "target": {
+            "scope": "technology",
+            "confidence": "probable",
+            "disposition": "reported"
+          }
+        },
+        "revised": {
+          "signals": [],
+          "target": null
+        }
+      },
+      {
+        "pattern": "Document base redirects nominally root-relative module images",
+        "first": {
+          "signals": [],
+          "target": null
+        },
+        "revised": {
+          "signals": [],
+          "target": null
+        }
+      },
+      {
+        "pattern": "Publisher script preloaded as style",
+        "first": {
+          "signals": [
+            "prestashopFacetedFrontend"
+          ],
+          "target": {
+            "scope": "technology",
+            "confidence": "probable",
+            "disposition": "reported"
+          }
+        },
+        "revised": {
+          "signals": [],
+          "target": null
+        }
+      },
+      {
+        "pattern": "Valid root-relative publisher image combination",
+        "first": {
+          "signals": [
+            "prestashopSliderImages",
+            "prestashopBannerImages"
+          ],
+          "target": {
+            "scope": "technology",
+            "confidence": "probable",
+            "disposition": "reported"
+          }
+        },
+        "revised": {
+          "signals": [
+            "prestashopSliderImages",
+            "prestashopBannerImages"
+          ],
+          "target": {
+            "scope": "technology",
+            "confidence": "probable",
+            "disposition": "reported"
+          }
+        }
+      }
+    ]
+  }
+}

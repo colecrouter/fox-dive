@@ -1,0 +1,874 @@
+{
+  "base": "2b045bbaa8a171489e37a9ec118adf1fee6cd5d1",
+  "node": "v26.15.0",
+  "assignments": [
+    {
+      "assignment": "main",
+      "id": "ui5",
+      "evaluator": "surface",
+      "beforeDraft": [
+        {
+          "variant": "OpenUI5 async bootstrap",
+          "channel": "resources",
+          "positive": {
+            "inputs": 5,
+            "eligible": 2,
+            "distinct": 2
+          },
+          "control": {
+            "inputs": 4,
+            "eligible": 2,
+            "distinct": 2
+          }
+        }
+      ],
+      "author": "dev-ui5",
+      "fixtures": {
+        "id": "ui5",
+        "revision": "a46f8f4a485ff94b247f75bece0ffdeb4c453fcb9151258c7b071b2b2c9163cb",
+        "plan": "4417c0b42fc08f26",
+        "positive": 13,
+        "negative": 3
+      },
+      "freezeDigest": "9de77198ea41eafc34dba82bd2a7bf5b525d567fba571e49980e31cf088bd6ab",
+      "fixed": {
+        "positives": 11,
+        "hits": 11,
+        "controls": 3,
+        "collisions": 0
+      },
+      "added": {
+        "positives": 10,
+        "hits": 10,
+        "controls": 1,
+        "collisions": 0
+      },
+      "removed": 0,
+      "changes": {
+        "expected": 0,
+        "matched": 0,
+        "decision": 0,
+        "other": 0
+      },
+      "reviewer": "technical",
+      "scorer": "surface",
+      "afterDraft": {
+        "distinctPositive": 1,
+        "distinctControl": 2
+      },
+      "raw": {
+        "before": {
+          "positives": 5,
+          "hits": 5,
+          "controls": 4,
+          "collisions": 2,
+          "channelHits": 2
+        },
+        "after": {
+          "positives": 5,
+          "hits": 5,
+          "controls": 4,
+          "collisions": 2,
+          "channelHits": 3
+        }
+      },
+      "eligible": {
+        "before": {
+          "positives": 1,
+          "hits": 1,
+          "controls": 2,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 1,
+          "hits": 1,
+          "controls": 2,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      }
+    },
+    {
+      "assignment": "main",
+      "id": "prestashop",
+      "evaluator": "surface",
+      "beforeDraft": [
+        {
+          "variant": "PrestaShop storefront module assets",
+          "channel": "resources",
+          "positive": {
+            "inputs": 5,
+            "eligible": 3,
+            "distinct": 3
+          },
+          "control": {
+            "inputs": 4,
+            "eligible": 3,
+            "distinct": 3
+          }
+        }
+      ],
+      "author": "dev-prestashop",
+      "fixtures": {
+        "id": "prestashop",
+        "revision": "e9743155eb48e84c0f09fae5278d55522f5cad88a09fd3335fe43c9f16fdfab2",
+        "plan": "d41be558e269d302",
+        "positive": 19,
+        "negative": 14
+      },
+      "freezeDigest": "bba9d834e134929ac33b070bad379ab5a4361bf8aa80acbdbc272dca501cfd35",
+      "fixed": {
+        "positives": 22,
+        "hits": 19,
+        "controls": 8,
+        "collisions": 0
+      },
+      "added": {
+        "positives": 12,
+        "hits": 12,
+        "controls": 9,
+        "collisions": 0
+      },
+      "removed": 0,
+      "changes": {
+        "expected": 0,
+        "matched": 0,
+        "decision": 0,
+        "other": 0
+      },
+      "reviewer": "technical",
+      "scorer": "surface",
+      "afterDraft": {
+        "distinctPositive": 3,
+        "distinctControl": 3
+      },
+      "raw": {
+        "before": {
+          "positives": 5,
+          "hits": 5,
+          "controls": 4,
+          "collisions": 0,
+          "channelHits": 1
+        },
+        "after": {
+          "positives": 5,
+          "hits": 5,
+          "controls": 4,
+          "collisions": 0,
+          "channelHits": 1
+        }
+      },
+      "eligible": {
+        "before": {
+          "positives": 3,
+          "hits": 3,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 3,
+          "hits": 3,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      }
+    },
+    {
+      "assignment": "main",
+      "id": "blitz",
+      "evaluator": "stack",
+      "beforeDraft": [
+        {
+          "variant": "Blitz 0.43 serialized Next state",
+          "channel": "dom",
+          "positive": {
+            "inputs": 2,
+            "eligible": 0,
+            "distinct": 0
+          },
+          "control": {
+            "inputs": 3,
+            "eligible": 1,
+            "distinct": 1
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "main",
+      "id": "expo-router",
+      "evaluator": "mobile",
+      "beforeDraft": [
+        {
+          "variant": "Expo Router static web export",
+          "channel": "dom",
+          "positive": {
+            "inputs": 3,
+            "eligible": 0,
+            "distinct": 0
+          },
+          "control": {
+            "inputs": 2,
+            "eligible": 1,
+            "distinct": 1
+          }
+        },
+        {
+          "variant": "Expo Router single-page web export",
+          "channel": "dom",
+          "positive": {
+            "inputs": 3,
+            "eligible": 0,
+            "distinct": 0
+          },
+          "control": {
+            "inputs": 2,
+            "eligible": 1,
+            "distinct": 1
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "main",
+      "id": "hydrogen",
+      "evaluator": "stack",
+      "beforeDraft": [
+        {
+          "variant": "Hydrogen 2026.10 storefront script bootstrap without Perf Kit",
+          "channel": "dom",
+          "positive": {
+            "inputs": 4,
+            "eligible": 1,
+            "distinct": 1
+          },
+          "control": {
+            "inputs": 3,
+            "eligible": 2,
+            "distinct": 2
+          }
+        }
+      ],
+      "author": "dev-hydrogen",
+      "fixtures": {
+        "id": "hydrogen",
+        "revision": "5d1ffa4bdbc69042315d575372c9f0ed710593b4944b969cf770fef3177427c4",
+        "plan": "2be21787bf7bc878",
+        "positive": 4,
+        "negative": 4
+      },
+      "freezeDigest": "72db37514b2dd319d88ef5c3e3f4c91bb958bd74da28dfd10a1d54cb7dcebd8f",
+      "fixed": {
+        "positives": 5,
+        "hits": 3,
+        "controls": 10,
+        "collisions": 0
+      },
+      "added": {
+        "positives": 3,
+        "hits": 3,
+        "controls": 2,
+        "collisions": 0
+      },
+      "removed": 0,
+      "changes": {
+        "expected": 0,
+        "matched": 0,
+        "decision": 0,
+        "other": 0
+      },
+      "reviewer": "technical",
+      "scorer": "stack",
+      "afterDraft": {
+        "distinctPositive": 0,
+        "distinctControl": 2
+      },
+      "raw": {
+        "before": {
+          "positives": 4,
+          "hits": 0,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 4,
+          "hits": 4,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 4
+        }
+      },
+      "eligible": {
+        "before": {
+          "positives": 0,
+          "hits": 0,
+          "controls": 2,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 0,
+          "hits": 0,
+          "controls": 2,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      }
+    },
+    {
+      "assignment": "forms",
+      "id": "hydrogen",
+      "evaluator": "stack",
+      "beforeDraft": [
+        {
+          "variant": "Hydrogen CartForm without analytics",
+          "channel": "dom",
+          "positive": {
+            "inputs": 3,
+            "eligible": 0,
+            "distinct": 0
+          },
+          "control": {
+            "inputs": 2,
+            "eligible": 1,
+            "distinct": 1
+          }
+        },
+        {
+          "variant": "Hydrogen OptimisticInput without analytics",
+          "channel": "dom",
+          "positive": {
+            "inputs": 3,
+            "eligible": 0,
+            "distinct": 0
+          },
+          "control": {
+            "inputs": 2,
+            "eligible": 2,
+            "distinct": 2
+          }
+        }
+      ]
+    },
+    {
+      "assignment": "rendered",
+      "id": "ui5",
+      "evaluator": "display",
+      "beforeDraft": [
+        {
+          "variant": "OpenUI5 1.x rendered controls",
+          "channel": "dom",
+          "positive": {
+            "inputs": 4,
+            "eligible": 2,
+            "distinct": 2
+          },
+          "control": {
+            "inputs": 3,
+            "eligible": 2,
+            "distinct": 2
+          }
+        }
+      ],
+      "author": "dev-ui5",
+      "fixtures": {
+        "id": "ui5",
+        "revision": "4a5b54c68f465421239b9412706b8ac7ced37fb06f29fb25b3bbcfca4efaea2d",
+        "plan": "b3f7692bbea024ad",
+        "positive": 8,
+        "negative": 2
+      },
+      "freezeDigest": "9de77198ea41eafc34dba82bd2a7bf5b525d567fba571e49980e31cf088bd6ab",
+      "fixed": {
+        "positives": 11,
+        "hits": 11,
+        "controls": 3,
+        "collisions": 0
+      },
+      "added": {
+        "positives": 2,
+        "hits": 2,
+        "controls": 0,
+        "collisions": 0
+      },
+      "removed": 0,
+      "changes": {
+        "expected": 0,
+        "matched": 0,
+        "decision": 0,
+        "other": 0
+      },
+      "reviewer": "technical",
+      "scorer": "display",
+      "afterDraft": {
+        "distinctPositive": 0,
+        "distinctControl": 1
+      },
+      "raw": {
+        "before": {
+          "positives": 4,
+          "hits": 2,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 2
+        },
+        "after": {
+          "positives": 4,
+          "hits": 4,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 4
+        }
+      },
+      "eligible": {
+        "before": {
+          "positives": 0,
+          "hits": 0,
+          "controls": 1,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 0,
+          "hits": 0,
+          "controls": 1,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      }
+    },
+    {
+      "assignment": "client",
+      "id": "blitz",
+      "evaluator": "fork",
+      "beforeDraft": [
+        {
+          "variant": "Blitz fork 0.4x optimized browser client",
+          "channel": "runtime",
+          "positive": {
+            "inputs": 2,
+            "eligible": 1,
+            "distinct": 1
+          },
+          "control": {
+            "inputs": 4,
+            "eligible": 3,
+            "distinct": 2
+          }
+        }
+      ],
+      "author": "dev-blitz",
+      "fixtures": {
+        "id": "blitz",
+        "revision": "c9b4a44d485b72e577196495997aa53158062e76b8f89002783b78b4e2d6c3b1",
+        "plan": "6a11928339a02ec1",
+        "positive": 5,
+        "negative": 2
+      },
+      "freezeDigest": "96101d6f7e4754d7c343f3fb4ad9bf6e3f31d3a0634cca6a2aa5128db6c2c0e0",
+      "fixed": {
+        "positives": 7,
+        "hits": 6,
+        "controls": 7,
+        "collisions": 0
+      },
+      "added": {
+        "positives": 2,
+        "hits": 2,
+        "controls": 1,
+        "collisions": 0
+      },
+      "removed": 0,
+      "changes": {
+        "expected": 0,
+        "matched": 0,
+        "decision": 0,
+        "other": 0
+      },
+      "reviewer": "technical",
+      "scorer": "fork_score",
+      "afterDraft": {
+        "distinctPositive": 1,
+        "distinctControl": 2
+      },
+      "raw": {
+        "before": {
+          "positives": 2,
+          "hits": 0,
+          "controls": 4,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 2,
+          "hits": 0,
+          "controls": 4,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      },
+      "eligible": {
+        "before": {
+          "positives": 1,
+          "hits": 0,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 1,
+          "hits": 0,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      }
+    },
+    {
+      "assignment": "screens",
+      "id": "expo-router",
+      "evaluator": "mobile",
+      "beforeDraft": [
+        {
+          "variant": "Expo Router rendered built-in route screens",
+          "channel": "dom",
+          "positive": {
+            "inputs": 5,
+            "eligible": 2,
+            "distinct": 2
+          },
+          "control": {
+            "inputs": 3,
+            "eligible": 3,
+            "distinct": 3
+          }
+        }
+      ],
+      "author": "dev-expo-router",
+      "fixtures": {
+        "id": "expo-router",
+        "revision": "1b1755bdb64d82488aaf65d8d56144bf94560b24509268e79bab6965b6aba723",
+        "plan": "589cbf53746291f3",
+        "positive": 7,
+        "negative": 4
+      },
+      "freezeDigest": "d5dc57bf7e620d029096be427501c1d2d70b1bf93d59e0a98b4b65172e45a843",
+      "fixed": {
+        "positives": 7,
+        "hits": 7,
+        "controls": 4,
+        "collisions": 0
+      },
+      "added": {
+        "positives": 4,
+        "hits": 4,
+        "controls": 2,
+        "collisions": 0
+      },
+      "removed": 0,
+      "changes": {
+        "expected": 0,
+        "matched": 0,
+        "decision": 0,
+        "other": 0
+      },
+      "reviewer": "technical",
+      "scorer": "mobile_score",
+      "afterDraft": {
+        "distinctPositive": 0,
+        "distinctControl": 3
+      },
+      "raw": {
+        "before": {
+          "positives": 5,
+          "hits": 3,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 3
+        },
+        "after": {
+          "positives": 5,
+          "hits": 5,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 5
+        }
+      },
+      "eligible": {
+        "before": {
+          "positives": 0,
+          "hits": 0,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        },
+        "after": {
+          "positives": 0,
+          "hits": 0,
+          "controls": 3,
+          "collisions": 0,
+          "channelHits": 0
+        }
+      }
+    }
+  ],
+  "development": {
+    "ui5": {
+      "freezeDigest": "1bc8b5e1012c9f345683d4eae9d592b2e6210112f31e2276cbf9393ce5dac623",
+      "positives": 11,
+      "hits": 11,
+      "controls": 3,
+      "collisions": 0
+    },
+    "prestashop": {
+      "freezeDigest": "08c44239308fe6df77533dab4ac143a9493a425cb39d42d30e0d9816e0119a2c",
+      "positives": 22,
+      "hits": 19,
+      "controls": 8,
+      "collisions": 0
+    },
+    "hydrogen": {
+      "freezeDigest": "9f0caa9b2bca7e2c802848f91b9807ffe168af4dc19169cc69e0f64e66afaa62",
+      "positives": 5,
+      "hits": 3,
+      "controls": 10,
+      "collisions": 0
+    },
+    "blitz": {
+      "freezeDigest": "fa29555ab3e6be770b0b01d1209aa2a69d5933fa10bc29df0395bf9c12b80c1e",
+      "positives": 7,
+      "hits": 6,
+      "controls": 7,
+      "collisions": 0
+    },
+    "expo-router": {
+      "freezeDigest": "d254beab9a4e8bf05f13e2d975b0b0dafbf58e0ed7a8089d542bf7f37300fa41",
+      "positives": 7,
+      "hits": 7,
+      "controls": 4,
+      "collisions": 0
+    }
+  },
+  "firstPrestaShopReview": {
+    "outcome": "revise",
+    "reviewDigest": "07973e3692333f371fe745433ea2293d96e9e910871dc61b77ee01bdf4140616",
+    "fixtures": {
+      "id": "prestashop",
+      "revision": "25bb83c36c60fbaafdc8b3c68a3f2ba94f6ea2f9933da9432bd52dcfbe538d4c",
+      "plan": "ff2f562cb44d3fdb",
+      "positive": 19,
+      "negative": 10
+    },
+    "comparisonDigest": "a992ebfdf6712d6b884d511d949678616907bc5588ff8022c5cb44563bb12fe4"
+  },
+  "firstExpoScreenEvaluation": {
+    "outcome": "pass",
+    "digest": "c4caebcf8f0ac8f2a254224c37be9df928a3f6d03e0d0ce95b3dc3ecfee9ea54",
+    "tested": 1,
+    "hits": 1,
+    "recovered": 0,
+    "channelRecovered": 0,
+    "adjudicated": "inconclusive"
+  },
+  "verification": {
+    "tasks": 19,
+    "native": 12,
+    "node": 352,
+    "browser": 1239,
+    "toolbar": true,
+    "sidebar": true,
+    "backlogChanged": false
+  },
+  "replay": {
+    "before": "d7b8a83607ed348d",
+    "after": "d7b8a83607ed348d",
+    "beforeAssets": "1a03b510affebacb1f8bad5df50bf2c500f9f9e6ef843c11966d7d3d294496e8",
+    "afterAssets": "1a03b510affebacb1f8bad5df50bf2c500f9f9e6ef843c11966d7d3d294496e8",
+    "production": "f72f87d786d3dbac",
+    "scannerReceipt": "304be45b0f4fc8750d8a2043e76631f18c10a282daee801d9043d8a2d1389e52",
+    "beforeSummary": {
+      "hits": 1802,
+      "positives": 1870,
+      "recall": 0.9636363636363636,
+      "negatives": 918,
+      "falsePositives": 0,
+      "confirmed": 592,
+      "wrongConfirmed": 0,
+      "lower95": 0.9935526488919203
+    },
+    "afterSummary": {
+      "hits": 1802,
+      "positives": 1870,
+      "recall": 0.9636363636363636,
+      "negatives": 918,
+      "falsePositives": 0,
+      "confirmed": 592,
+      "wrongConfirmed": 0,
+      "lower95": 0.9935526488919203
+    },
+    "fixed": {
+      "positives": 1870,
+      "hits": 1802,
+      "controls": 918,
+      "collisions": 0
+    },
+    "added": {
+      "positives": 0,
+      "hits": 0,
+      "controls": 0,
+      "collisions": 0
+    },
+    "removed": 0,
+    "changes": {
+      "expected": 0,
+      "matched": 0,
+      "decision": 0,
+      "other": 0
+    },
+    "decisionListsChanged": 0
+  },
+  "collector": [
+    {
+      "plan": "f72f87d786d3dbac",
+      "bytes": 110312,
+      "budget": 122880,
+      "selectors": 274,
+      "over": [
+        "large median"
+      ],
+      "workloads": [
+        {
+          "name": "small",
+          "samples": 31,
+          "medianMs": 5,
+          "median": 4,
+          "p95": 6.699999928474426
+        },
+        {
+          "name": "medium",
+          "samples": 31,
+          "medianMs": 15,
+          "median": 13.899999976158142,
+          "p95": 16.899999976158142
+        },
+        {
+          "name": "large",
+          "samples": 31,
+          "medianMs": 50,
+          "median": 60.799999952316284,
+          "p95": 70.5
+        },
+        {
+          "name": "assets",
+          "samples": 31,
+          "medianMs": 25,
+          "median": 24.40000009536743,
+          "p95": 30.199999928474426
+        },
+        {
+          "name": "styled",
+          "samples": 31,
+          "medianMs": 30,
+          "median": 27.399999976158142,
+          "p95": 42.5
+        }
+      ]
+    },
+    {
+      "plan": "f72f87d786d3dbac",
+      "bytes": 110312,
+      "budget": 122880,
+      "selectors": 274,
+      "over": [
+        "small p95",
+        "large median"
+      ],
+      "workloads": [
+        {
+          "name": "small",
+          "samples": 31,
+          "medianMs": 5,
+          "median": 4.5,
+          "p95": 12.100000023841858
+        },
+        {
+          "name": "medium",
+          "samples": 31,
+          "medianMs": 15,
+          "median": 13.399999976158142,
+          "p95": 17.100000023841858
+        },
+        {
+          "name": "large",
+          "samples": 31,
+          "medianMs": 50,
+          "median": 55.10000002384186,
+          "p95": 62.09999990463257
+        },
+        {
+          "name": "assets",
+          "samples": 31,
+          "medianMs": 25,
+          "median": 22.600000023841858,
+          "p95": 28.399999976158142
+        },
+        {
+          "name": "styled",
+          "samples": 31,
+          "medianMs": 30,
+          "median": 22.5,
+          "p95": 27.300000071525574
+        }
+      ]
+    },
+    {
+      "plan": "f72f87d786d3dbac",
+      "bytes": 110312,
+      "budget": 122880,
+      "selectors": 274,
+      "over": [],
+      "workloads": [
+        {
+          "name": "small",
+          "samples": 31,
+          "medianMs": 5,
+          "median": 2.299999952316284,
+          "p95": 3.899999976158142
+        },
+        {
+          "name": "medium",
+          "samples": 31,
+          "medianMs": 15,
+          "median": 9.100000023841858,
+          "p95": 14.199999928474426
+        },
+        {
+          "name": "large",
+          "samples": 31,
+          "medianMs": 50,
+          "median": 37.300000071525574,
+          "p95": 54.299999952316284
+        },
+        {
+          "name": "assets",
+          "samples": 31,
+          "medianMs": 25,
+          "median": 17.09999990463257,
+          "p95": 24.5
+        },
+        {
+          "name": "styled",
+          "samples": 31,
+          "medianMs": 30,
+          "median": 19.09999990463257,
+          "p95": 23.899999976158142
+        }
+      ]
+    }
+  ],
+  "reviewedDraftArchiveDigest": "8971797e06e57795b0772e510406adafcc3c080c9d5a8ec0510f0ba9334abf25"
+}
