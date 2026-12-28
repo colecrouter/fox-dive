@@ -20,5 +20,22 @@
       ]
     },
     "specificity": "supporting"
+  },
+  {
+    "key": "astroDeferred",
+    "reason": "Module script with Astro rerun and island ID attributes.",
+    "specificity": "distinctive",
+    "selector": "script[type=\"module\"][data-astro-rerun][data-island-id]"
+  },
+  {
+    "key": "astroReplacer",
+    "reason": "Inline script contains the server island replacement name and Astro boundary marker.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "replaceServerIsland",
+        "[if astro]>server-island-start"
+      ]
+    }
   }
 ]

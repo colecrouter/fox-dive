@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<div data-ts-hydrate-id=\":R4:\" data-ts-hydrate-when=\"dynamic\">Reviews</div>",
+    "<div data-ts-hydrate-id=\"shop-2\" data-ts-hydrate-when=\"interaction\" data-ts-hydrate-interaction-events=\"click\"><button>Buy</button></div>"
+  ],
+  "negative": [
+    "<script>self.$_TSR={buffer:[]};self.__TSR_ROUTER__={}</script>",
+    "<script>window.__reactRouterContext = {state:{}}</script><script type=\"module\">window.__reactRouterRouteModules = {root:{}}</script>",
+    "<script>window.__remixContext = {state:{loaderData:{}}}</script><script type=\"module\">window.__remixRouteModules = {root:{}}</script>",
+    "<astro-island client=\"visible\" opts=\"{}\"></astro-island>"
+  ]
+}

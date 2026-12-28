@@ -1,0 +1,14 @@
+[
+  {
+    "key": "nuxtConfig",
+    "runtime": {
+      "type": "object",
+      "path": [
+        "config"
+      ],
+      "global": "__NUXT__"
+    },
+    "reason": "The __NUXT__ global has a configuration object.",
+    "specificity": "distinctive"
+  }
+]

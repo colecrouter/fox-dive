@@ -1,0 +1,23 @@
+[
+  {
+    "pattern": "Synthetic client navigation inserts an island fragment",
+    "expected": true,
+    "html": "<main></main><button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{document.querySelector('main').innerHTML='<!--frsh:island:Poll:0:--><p>Vote</p><!--/frsh:island-->';document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Standalone widget updates without Fresh",
+    "expected": false,
+    "html": "<main></main><button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{document.querySelector('main').textContent='Voted';document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Synthetic navigation with island boundaries directly under body",
+    "expected": true,
+    "html": "<main></main><button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{document.body.insertAdjacentHTML('beforeend','<!--frsh:island:Poll:0:--><p>Vote</p><!--/frsh:island-->');document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  }
+]

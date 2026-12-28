@@ -1,0 +1,20 @@
+[
+  {
+    "key": "frames",
+    "specificity": "distinctive",
+    "reason": "Remix frame navigation target on a link or form.",
+    "selector": "a[href][data-rmx-target],form[data-rmx-target]"
+  },
+  {
+    "key": "stream",
+    "specificity": "distinctive",
+    "reason": "Remix component JSON data script.",
+    "selector": "script#rmx-data[type=\"application/json\" i]"
+  },
+  {
+    "key": "importMap",
+    "reason": "Remix managed component import map.",
+    "selector": "script[data-rmx-import-map][type=\"importmap\" i]",
+    "specificity": "distinctive"
+  }
+]

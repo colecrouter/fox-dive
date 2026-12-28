@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Client navigation",
+    "source": "https://qwik.dev/docs/qwikcity/",
+    "expected": true,
+    "html": "<div q:container=\"resumed\" q:route=\"blog/\"></div>",
+    "requests": [
+      {
+        "name": "https://demo.example/blog/q-data.json",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Ordinary JSON fetch",
+    "source": "https://qwik.dev/docs/qwikcity/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.example/reports/q-data.json",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

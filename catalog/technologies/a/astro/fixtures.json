@@ -2,7 +2,12 @@
   "positive": [
     "<astro-island component-url=\"a\">",
     "<meta name=\"generator\" content=\"Astro v4.16.0\">",
-    "<astro-island client=\"load\" component-url=\"/_astro/Card.js\"></astro-island>"
+    "<astro-island client=\"load\" component-url=\"/_astro/Card.js\"></astro-island>",
+    "<script type=\"module\" data-astro-rerun data-island-id=\"hero\"></script>",
+    "<main data-astro-cid-ab12></main><link rel=\"stylesheet\" href=\"/_astro/main.css\">"
   ],
-  "negative": []
+  "negative": [
+    "<script type=\"module\" data-island-id=\"hero\"></script><div data-island=\"card\"></div>",
+    "<link rel=\"stylesheet\" href=\"/_astro/theme.css\">"
+  ]
 }

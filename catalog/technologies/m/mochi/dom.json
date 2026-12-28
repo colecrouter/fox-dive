@@ -1,0 +1,8 @@
+[
+  {
+    "key": "mochiIsland",
+    "selector": "mochi-hydratable-island[component-name][component-url],mochi-server-island[component-name][signed-props]",
+    "reason": "Mochi island element with component attributes.",
+    "specificity": "identifying"
+  }
+]

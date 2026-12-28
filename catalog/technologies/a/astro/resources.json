@@ -1,0 +1,8 @@
+[
+  {
+    "key": "astroAssets",
+    "contains": "/_astro/",
+    "specificity": "supporting",
+    "reason": "Asset path includes /_astro/."
+  }
+]

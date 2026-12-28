@@ -1,0 +1,38 @@
+[
+  {
+    "key": "reactRouterContext",
+    "reason": "React Router framework context stream or SPA mode flag.",
+    "runtime": {
+      "path": [
+        "isSpaMode"
+      ],
+      "type": "boolean",
+      "global": "__reactRouterContext"
+    },
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAny": [
+        "window.__reactRouterContext.stream = new ReadableStream(",
+        "window.__reactRouterContext.stream=new ReadableStream("
+      ]
+    }
+  },
+  {
+    "key": "reactRouterManifest",
+    "reason": "React Router framework manifest declaration or route table.",
+    "runtime": {
+      "path": [
+        "routes"
+      ],
+      "type": "object",
+      "global": "__reactRouterManifest"
+    },
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAny": [
+        "window.__reactRouterManifest = {",
+        "window.__reactRouterManifest={"
+      ]
+    }
+  }
+]

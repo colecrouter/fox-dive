@@ -1,0 +1,42 @@
+[
+  {
+    "key": "freshState",
+    "selector": "script[type=\"application/json\"]:is([id=\"__FRSH_STATE\"], [id^=\"__FRSH_STATE_\"], [id^=\"__FRSH_PARTIAL_DATA_\"])",
+    "specificity": "distinctive",
+    "reason": "A JSON script carries a Fresh render state ID."
+  },
+  {
+    "key": "freshIsland",
+    "probe": {
+      "comment": {
+        "start": "frsh:island:",
+        "end": "/frsh:island",
+        "paired": true
+      }
+    },
+    "specificity": "distinctive",
+    "reason": "Paired Fresh island comments surround a hydration boundary."
+  },
+  {
+    "key": "freshBoot",
+    "probe": {
+      "inlineAll": [
+        "import { boot }",
+        "/fresh-runtime.js"
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "An inline script imports boot and references the Fresh runtime filename."
+  },
+  {
+    "key": "freshViteBoot",
+    "probe": {
+      "inlineAll": [
+        "import { boot }",
+        "/fresh-island__"
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "An inline boot import accompanies a Fresh island chunk name."
+  }
+]

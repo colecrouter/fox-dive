@@ -1,6 +1,34 @@
 {
+  "dom": {
+    "status": "investigated",
+    "reason": "Payload metadata or default mount plus assignment or asset. Root and script fragment each activate separately on controls."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Custom assets bypass /_nuxt/. Keep the default directory supporting."
+  },
   "timing": {
+    "status": "investigated",
+    "reason": "Local fetch of /_payload.json lacks a product-specific host. Generic payload filenames can collide."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Vue mount with a simulated __NUXT__.config object differs from plain Vue. Multi-app nesting can hide it."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Vue bundles do not establish Nuxt. No release fingerprint trained."
+  },
+  "css": {
     "status": "untested",
-    "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
+    "reason": "Application themes vary. No release-stable stylesheet signature tested."
+  },
+  "serverTiming": {
+    "status": "investigated",
+    "reason": "Publisher homepage supplied no characteristic navigation metric. Other deployments could add one."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Publisher homepage declares Nuxt in x-powered-by. Static hosts can omit it."
   }
 }

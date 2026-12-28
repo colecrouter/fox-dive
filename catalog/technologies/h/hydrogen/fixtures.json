@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script id=\"perfkit\" src=\"https://cdn.shopify.com/shopifycloud/perf-kit/shopify-perf-kit-1.0.0.min.js\" data-shop-id=\"12\" data-application=\"hydrogen\" data-spa-mode=\"true\"></script>",
+    "<script id=\"shopify-perfkit\" src=\"https://cdn.shopify.com/shopifycloud/perf-kit/shopify-perf-kit-spa.min.js?v2\" data-shop-id=\"13\" data-application=\"hydrogen\" data-spa-mode=\"true\"></script>"
+  ],
+  "negative": [
+    "<script id=\"perfkit\" data-application=\"storefront\" src=\"https://cdn.shopify.com/shopifycloud/perf-kit/shopify-perf-kit-1.0.0.min.js\"></script>",
+    "<hydrogen-shop-pay-button></hydrogen-shop-pay-button><script>window.Shopify={customerPrivacy:{}}</script>",
+    "<meta data-flight=\"booking\"><div id=\"root\"></div>"
+  ]
+}

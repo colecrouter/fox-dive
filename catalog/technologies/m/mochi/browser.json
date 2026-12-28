@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Settled deferred island",
+    "expected": true,
+    "html": "<mochi-server-island component-name=\"Fruit\" signed-props=\"example\"><button>Pears 0</button></mochi-server-island>",
+    "ready": "mochi-server-island button"
+  },
+  {
+    "pattern": "Plain Svelte counter",
+    "expected": false,
+    "html": "<button class=\"svelte-4hu7xq\">Pears 1</button>",
+    "ready": "button"
+  }
+]

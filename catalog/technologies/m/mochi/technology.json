@@ -1,0 +1,13 @@
+{
+  "name": "Mochi",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Server rendering and selective hydration framework for Svelte.",
+  "website": "https://mochi.fast/",
+  "status": "supported"
+}

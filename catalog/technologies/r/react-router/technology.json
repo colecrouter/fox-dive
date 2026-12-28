@@ -4,7 +4,8 @@
     "client"
   ],
   "functions": [
-    "routing"
+    "routing",
+    "framework"
   ],
   "package": "react-router",
   "label": "React Router",

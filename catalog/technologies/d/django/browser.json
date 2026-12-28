@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "custom admin theme with stock navigation",
+    "html": "<div id=\"container\"><button id=\"toggle-nav-sidebar\"></button><nav id=\"nav-sidebar\"><input type=\"search\" id=\"nav-filter\"></nav></div>",
+    "ready": "#nav-filter",
+    "expected": true
+  },
+  {
+    "pattern": "other dashboard filter",
+    "html": "<div id=\"container\"><button id=\"sidebar-button\"></button><nav id=\"nav-sidebar\"><input type=\"search\" id=\"nav-filter\"></nav></div>",
+    "ready": "#nav-filter",
+    "expected": false
+  }
+]

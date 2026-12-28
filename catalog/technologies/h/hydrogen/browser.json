@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "After client setup",
+    "expected": true,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{let s=document.createElement('script');s.id='perfkit';s.src='https://cdn.shopify.com/shopifycloud/perf-kit/shopify-perf-kit-1.0.0.min.js';Object.assign(s.dataset,{shopId:'16',application:'hydrogen',spaMode:'true'});document.head.append(s);document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "After lookalike setup",
+    "expected": false,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{window.Shopify={customerPrivacy:{}};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "facesRequest",
+        "facesStateApi"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "jsfRequest",
+        "jsfStateApi"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

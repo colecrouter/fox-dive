@@ -275,5 +275,32 @@
 		"expected": true,
 		"source": "https://www.npmjs.com/package/ripple/v/0.6.1",
 		"html": "<script type=\"importmap\">{\"imports\": {\"ripple\": \"https://unpkg.com/ripple@0.6.1/src/runtime/index-client.js\"}}</script>"
+	},
+	{
+		"id": "inertia-js",
+		"pattern": "Rails custom script root",
+		"expected": true,
+		"source": "Original reduction of https://github.com/inertiajs/inertia-rails/blob/master/lib/inertia_rails/helper.rb",
+		"html": "<script nonce=\"n\" data-page=\"rails\" type=\"application/json\">{\"component\":\"List\",\"props\":{},\"url\":\"/\",\"version\":null}</script><div id=\"rails\"></div>"
+	},
+	{
+		"id": "inertia-js",
+		"pattern": "Custom SSR script root",
+		"expected": true,
+		"source": "Original reduction of https://github.com/inertiajs/inertia-rails/blob/master/lib/inertia_rails/helper.rb",
+		"html": "<body><script data-page=\"shop\" type=\"application/json\">{\"component\":\"Checkout\",\"props\":{},\"url\":\"/\",\"version\":null}</script><div id=\"shop\" data-server-rendered=\"true\">Checkout</div>"
+	},
+	{
+		"id": "next-js",
+		"html": "",
+		"pattern": "Removed Pages chunk on CDN",
+		"expected": true,
+		"source": "Timing replay using a Next.js 16.5.3 export path with a synthetic CDN prefix",
+		"requests": [
+			{
+				"name": "https://cdn.example.org/shop/_next/static/chunks/webpack-70c336f9a46f13b1.js",
+				"initiatorType": "script"
+			}
+		]
 	}
 ]

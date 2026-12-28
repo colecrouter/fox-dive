@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed ESM client",
+    "source": "https://cdn.jsdelivr.net/npm/phoenix_live_view@1.2.18/priv/static/phoenix_live_view.esm.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/phoenix_live_view@1.2.18/priv/static/phoenix_live_view.esm.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Phoenix Channels client",
+    "source": "https://unpkg.com/phoenix@1.7.14/priv/static/phoenix.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/phoenix@1.7.14/priv/static/phoenix.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

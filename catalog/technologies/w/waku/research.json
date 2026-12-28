@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Legacy import injection, router prefetch and modern SSR bootstrap use Waku-specific assignments."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "The initial RSC object is transient. Hydration flag, import and router functions can survive consumption."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "App-local hashed client scripts are shared with ordinary Vite deployments."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated client requests add no attribution after a loader disappears."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "A fallback without prefetch or bootstrap state may expose only bundled code. No signature tested."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Themes are app-defined. No default stylesheet was established for stripped pages."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "Hosting-specific navigation metrics could vary across deployments."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "A framework-specific header could help on static copies. No stable field verified."
+  }
+}

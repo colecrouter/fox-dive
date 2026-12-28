@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mochiLoader",
+    "contains": "/_mochi/client/HydratableIsland-",
+    "reason": "Declared asset path contains /_mochi/client/HydratableIsland-.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "mochiHydration",
+    "contains": "/_mochi/client/_hydrate-",
+    "reason": "Declared asset path contains /_mochi/client/_hydrate-.",
+    "specificity": "distinctive"
+  }
+]

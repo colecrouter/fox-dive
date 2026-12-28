@@ -1,0 +1,32 @@
+[
+  {
+    "key": "wicketAjaxBase",
+    "specificity": "distinctive",
+    "reason": "A script declares the Wicket Ajax base URL marker.",
+    "selector": "script#wicket-ajax-base-url"
+  },
+  {
+    "key": "wicketAjaxCall",
+    "specificity": "distinctive",
+    "reason": "Inline script contains a Wicket Ajax call.",
+    "probe": {
+      "inlineAny": [
+        "Wicket.Ajax.ajax(",
+        "Wicket.Ajax.get(",
+        "Wicket.Ajax.post("
+      ]
+    }
+  },
+  {
+    "key": "wicketFormListener",
+    "specificity": "distinctive",
+    "reason": "A form combines an IFormSubmitListener action with a Wicket-style hidden input.",
+    "selector": "form[action*=\".IFormSubmitListener-\"] input[type=\"hidden\"][name$=\"_hf_0\"][id$=\"_hf_0\"]"
+  },
+  {
+    "key": "wicketHiddenFields",
+    "specificity": "distinctive",
+    "reason": "A hidden form field container has the Wicket class and generated ID pattern.",
+    "selector": "form > div.hidden-fields[hidden][id$=\"_hf_0\"]"
+  }
+]

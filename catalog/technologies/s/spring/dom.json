@@ -2,7 +2,13 @@
   {
     "key": "springSecurityMeta",
     "selector": "head:has(meta[name=\"_csrf_header\"][content=\"X-CSRF-TOKEN\" i]) meta[name=\"_csrf\"][content]",
-    "reason": "Spring Security CSRF header and token metadata.",
+    "reason": "CSRF metadata pairs _csrf with the Spring Security default X-CSRF-TOKEN header name.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "springCookieMeta",
+    "selector": "head:has(meta[name=\"_csrf_parameter\"][content=\"_csrf\"]):has(meta[name=\"_csrf_header\"][content=\"X-XSRF-TOKEN\" i]) meta[name=\"_csrf\"][content]",
+    "reason": "The CSRF metadata declares _csrf as parameter and X-XSRF-TOKEN as header, consistent with Spring Security cookie defaults.",
     "specificity": "distinctive"
   }
 ]

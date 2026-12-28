@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Faces 4 extension mapping",
+    "expected": true,
+    "source": "Synthetic Resource Timing replay",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/store/jakarta.faces.resource/faces.js.xhtml?ln=jakarta.faces",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "JSF servlet path mapping",
+    "expected": true,
+    "source": "Synthetic Resource Timing replay",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/store/javax.faces.resource/jsf.js?ln=javax.faces",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated face detection library",
+    "expected": false,
+    "source": "Synthetic Resource Timing replay",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/store/assets/faces.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

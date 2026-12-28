@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Turbo stream with Action View submit",
+    "html": "<div id=\"slot\"></div>",
+    "ready": "#slot form",
+    "expected": true,
+    "package": "@hotwired/turbo",
+    "entry": "import {renderStreamMessage} from '@hotwired/turbo';renderStreamMessage('<turbo-stream action=\"update\" target=\"slot\"><template><form method=\"post\"><input type=\"hidden\" name=\"authenticity_token\" value=\"a\"><input type=\"submit\" name=\"commit\" data-disable-with=\"Saving\" value=\"Save\"></form></template></turbo-stream>')"
+  },
+  {
+    "pattern": "Turbo stream with portable controller markup",
+    "html": "<div id=\"slot\"></div>",
+    "ready": "#slot form",
+    "expected": false,
+    "package": "@hotwired/turbo",
+    "entry": "import {renderStreamMessage} from '@hotwired/turbo';renderStreamMessage('<turbo-stream action=\"update\" target=\"slot\"><template><form data-controller=\"search\" method=\"post\"><input name=\"q\"></form></template></turbo-stream>')"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Removed Perf Kit on other storefront",
+    "source": "https://shopify.dev/docs/api/hydrogen/latest",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.example/shopifycloud/perf-kit/shopify-perf-kit-spa.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Storefront GraphQL only",
+    "source": "https://shopify.dev/docs/api/hydrogen/latest",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.example/api/2026-01/graphql.json",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Shared Perf Kit request without declaration",
+    "source": "https://shopify.dev/docs/api/hydrogen/latest",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.shopify.com/shopifycloud/perf-kit/shopify-perf-kit-spa.min.js?v2",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

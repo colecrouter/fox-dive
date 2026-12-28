@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Legacy BlitzScript inherits NextScript. The mount and page data remain shared."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Next assets can belong to a plain Next application."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "An API client can fetch /api/rpc without Blitz. Request body and custom hooks are absent from timing."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Client plugin reduction assigns typed HTTP and event cleanup functions in two toolkit versions."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Checked both browser reducer chunks and RPC consumers. Server logging settings are excluded."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Application styles vary. No stylesheet comparison across themes was run."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "Local release fragments supply no deployed document headers to compare against proxies."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No deployment navigation metrics were captured to separate host from application."
+  }
+}

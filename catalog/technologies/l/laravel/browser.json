@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Livewire 4 counter declaration",
+    "html": "<article wire:id=\"c\" wire:snapshot=\"{}\" wire:effects=\"[]\"><button wire:click=\"inc\">Add</button></article>",
+    "ready": "article button",
+    "expected": true
+  },
+  {
+    "pattern": "Inertia root on a non-Laravel adapter",
+    "html": "<div id=\"app\" data-page='{\"component\":\"Home\",\"props\":{},\"url\":\"/\",\"version\":\"1\"}'></div>",
+    "ready": "#app",
+    "expected": false
+  }
+]

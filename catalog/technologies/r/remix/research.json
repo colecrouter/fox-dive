@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The context assignment needs either a route-module or a manifest assignment, including separate scripts. Frame links and forms can omit the source override. Managed import maps and JSON data identify component output independently."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "After a click the context and either companion object survive without inline bootstraps. React Router framework and data-router controls expose different globals."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Application chunk names and entry paths vary by build and overlap unrelated Vite sites."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A simulated entry-client script request stayed clear. Without a stable product path a removed loader cannot identify this framework."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No bundle fingerprints tested. An isolated framework bootstrap could help when markup and runtime are hidden, but shared dependencies risk misattribution."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "App styling varies. A unique optional theme could survive script removal, but no required stylesheet was established."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No deployment response capture. An explicit framework header could identify server-only pages."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No deployment timing capture. Namespaced render metrics could survive missing client markup."
+  }
+}

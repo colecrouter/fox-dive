@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<div id=\"phx-A\" data-phx-main data-phx-session=\"a\"></div>",
+    "<section id=\"embedded\" data-phx-session=\"b\" data-phx-static=\"c\"></section>",
+    "<aside id=\"child\" data-phx-parent-id=\"parent\" data-phx-session=\"\"></aside>",
+    "<script src=\"https://unpkg.com/phoenix_live_view@0.17.14/priv/static/phoenix_live_view.js\"></script>",
+    "<script src=\"https://unpkg.com/phoenix_live_view@1.2.18/priv/static/phoenix_live_view.min.js\"></script>",
+    "<script type=\"module\" src=\"/vendor/priv/static/phoenix_live_view.esm.js\"></script>"
+  ],
+  "negative": [
+    "<meta name=\"csrf-token\" content=\"x\"><script src=\"/assets/app.js\"></script>",
+    "<script src=\"/phoenix.js\"></script><script>new Phoenix.Socket(\"/socket\")</script>",
+    "<div data-phx-session=\"demo\">Session reference</div>",
+    "<div wire:id=\"child\" wire:snapshot=\"{}\"></div>"
+  ]
+}

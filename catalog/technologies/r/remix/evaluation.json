@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Plain Vite client request",
+    "expected": false,
+    "source": "Synthetic timing control for a shared Vite build layout",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.example/assets/entry-client-B17.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

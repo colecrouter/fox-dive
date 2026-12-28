@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Custom directory bootstrap after link removal replay",
+    "expected": true,
+    "html": "<article>Second</article><script>__sveltekit_example={base:''};const loadStart=()=>import('/custom/immutable/entry/start.example.js')</script>",
+    "ready": "article"
+  },
+  {
+    "pattern": "Sapper style mount and startup",
+    "expected": false,
+    "html": "<main id='sapper'>Second</main><script>window.__SAPPER__={base:''}</script>",
+    "ready": "#sapper"
+  }
+]

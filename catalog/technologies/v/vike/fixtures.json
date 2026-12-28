@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script type=\"application/json\" id=\"vike_pageContext\">{\"_pageId\":\"/pages/shop\"}</script>",
+    "<script type=\"application/json\" id=\"vite-plugin-ssr_pageContext\">{\"_pageId\":\"/pages/blog\"}</script>",
+    "<main data-v-app></main><script type=\"application/json\" id=\"vike_pageContext\">[{\"_pageId\":\"/pages/feed\"}]</script>",
+    "<script id=\"vike_globalContext\" type=\"application/json\">{\"site\":\"store\"}</script>"
+  ],
+  "negative": [
+    "<div id=\"app\" data-server-rendered=\"true\"></div><script type=\"module\" src=\"/assets/entry-client-3de2.js\"></script>",
+    "<script type=\"application/json\" id=\"pageContext\">{\"_pageId\":\"/pages/shop\"}</script>",
+    "<script>window.__reactRouterContext = {state:{}}</script><script type=\"module\">window.__reactRouterRouteModules = {root:{}}</script>",
+    "<script>window.__remixContext = {state:{loaderData:{}}}</script><script type=\"module\">window.__remixRouteModules = {root:{}}</script>"
+  ]
+}

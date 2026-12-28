@@ -1,0 +1,23 @@
+[
+  {
+    "pattern": "Synthetic retained config after removal of bootstrap tag",
+    "expected": true,
+    "html": "<button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{window['__meteor_runtime_config__']={ROOT_URL:'/'};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Synthetic Meteor client environment without retained config",
+    "expected": true,
+    "html": "<button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{window.Meteor={isClient:true,isServer:false,isCordova:false};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Weather widget with Meteor namespace",
+    "expected": false,
+    "html": "<button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{window.Meteor={forecast:[]};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  }
+]

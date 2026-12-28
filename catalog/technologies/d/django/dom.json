@@ -10,5 +10,11 @@
     "reason": "Django admin stylesheet and matching admin structure.",
     "selector": "html:has(head link[rel=stylesheet][href$=\"/admin/css/base.css\"]:not([href*=\"?\"]):not([href*=\"#\"])) body #container :is(form#login-form[method=post i], #nav-sidebar #nav-filter)",
     "specificity": "distinctive"
+  },
+  {
+    "key": "djangoAdminSidebar",
+    "selector": "#container button#toggle-nav-sidebar + nav#nav-sidebar input#nav-filter[type=search]",
+    "reason": "The Django admin sidebar toggle precedes a navigation panel containing its search filter.",
+    "specificity": "distinctive"
   }
 ]

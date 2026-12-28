@@ -1,0 +1,14 @@
+{
+  "name": "Inertia.js",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering"
+  ],
+  "description": "Framework for rendering server-driven single-page applications with client-side adapters.",
+  "website": "https://laravel.com/inertia",
+  "status": "supported"
+}

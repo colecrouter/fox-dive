@@ -1,0 +1,34 @@
+{
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No server trace acquired. A custom metric would depend on deployment instrumentation."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No server capture. Container headers alone could belong to other Java applications."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The two hidden field names occur in server forms without Ajax. Detached fields are ambiguous."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Component themes can ship independently and do not establish Faces."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Both resource handler namespaces can serve third-party libraries."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Standard script suffixes with matching library names survive removal. Arbitrary component filenames lack a stable ending."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Mojarra and MyFaces expose request and state methods after their scripts load."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No structural signature tested. Rebundling can hide the original URL."
+  }
+}

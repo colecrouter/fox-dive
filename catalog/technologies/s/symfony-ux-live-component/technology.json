@@ -1,0 +1,15 @@
+{
+  "name": "Symfony UX Live Components",
+  "status": "supported",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering",
+    "reactivity"
+  ],
+  "description": "Server-rendered reactive components for Symfony UX.",
+  "website": "https://ux.symfony.com/live-component"
+}

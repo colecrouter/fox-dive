@@ -1,0 +1,20 @@
+[
+  {
+    "key": "solidStartIsland",
+    "selector": "solid-island[data-id*=\"#\"][data-when][data-css]",
+    "reason": "SolidStart island with an export reference, loading strategy and stylesheet list.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "solidStartModule",
+    "selector": "script[type=\"module\"][async][src][data-start-url^=\"/\"]",
+    "reason": "Async module declares its initial path with data-start-url.",
+    "specificity": "supporting"
+  },
+  {
+    "key": "solidStartHydration",
+    "selector": "[data-hk]",
+    "reason": "Hydration key on a rendered element.",
+    "specificity": "supporting"
+  }
+]

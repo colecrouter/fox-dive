@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Generic RPC endpoint",
+    "source": "https://blitzjs.com/",
+    "expected": false,
+    "html": "<div id=\"__next\"></div>",
+    "requests": [
+      {
+        "name": "https://demo.example/api/rpc/getUser",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "pattern": "Synthetic connected nested view",
+    "expected": true,
+    "html": "<main id=\"outer\"></main><button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{document.querySelector('main').innerHTML='<div id=\"inner\" class=\"phx-connected\" data-phx-session=\"a\" data-phx-parent-id=\"outer\" data-phx-static=\"\"></div>';document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Ordinary socket object",
+    "expected": false,
+    "html": "<button id=\"go\">Start</button><script>document.querySelector(\"#go\").onclick=()=>{window.liveSocket={connect(){}};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#go",
+    "ready": "body[data-ready]"
+  }
+]

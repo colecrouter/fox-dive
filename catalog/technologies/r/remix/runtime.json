@@ -1,0 +1,47 @@
+[
+  {
+    "key": "context",
+    "specificity": "supporting",
+    "reason": "Remix context assignment or window object.",
+    "runtime": {
+      "global": "__remixContext",
+      "type": "object"
+    },
+    "probe": {
+      "inlineAny": [
+        "window.__remixContext = {",
+        "window.__remixContext={"
+      ]
+    }
+  },
+  {
+    "key": "manifest",
+    "specificity": "supporting",
+    "reason": "Remix manifest assignment or window object.",
+    "runtime": {
+      "global": "__remixManifest",
+      "type": "object"
+    },
+    "probe": {
+      "inlineAny": [
+        "window.__remixManifest = {",
+        "window.__remixManifest={"
+      ]
+    }
+  },
+  {
+    "key": "routes",
+    "specificity": "supporting",
+    "reason": "Remix route modules assignment or window object.",
+    "runtime": {
+      "global": "__remixRouteModules",
+      "type": "object"
+    },
+    "probe": {
+      "inlineAny": [
+        "window.__remixRouteModules = {",
+        "window.__remixRouteModules={"
+      ]
+    }
+  }
+]

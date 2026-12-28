@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Both framework versions serialize a context stream and route modules. SSR prerenders also inline a manifest. Inline comments or copies can preserve these names."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "After navigation, framework builds retained context.isSpaMode and manifest.routes. Both library modes also expose the version, so it cannot identify framework mode."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Manifest and entry.client filenames are generic Vite output. SPA mode imports a manifest but its filename alone is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A manifest preload appeared with initiator other. Its generic path can occur outside the framework. Lazy discovery requests vary by route and configuration."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Existing library references remain independent. Production builds were used for browser evidence without rescoring bundle fingerprints."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Unstyled route output offered no framework CSS namespace. User styles cannot identify the router."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "Static outputs do not establish a server declaration. Custom deployments may add headers."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No stable framework metric established from local static files. Server instrumentation could vary."
+  }
+}

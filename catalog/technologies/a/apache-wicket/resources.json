@@ -1,0 +1,21 @@
+[
+  {
+    "key": "wicketResource",
+    "specificity": "distinctive",
+    "reason": "An asset uses the Wicket resource route and Apache Wicket namespace.",
+    "contains": "/wicket/resource/org.apache.wicket."
+  },
+  {
+    "key": "wicketAjaxAsset",
+    "specificity": "distinctive",
+    "reason": "A script path ends in a Wicket Ajax resource reference.",
+    "scriptSuffixes": [
+      "/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax.js",
+      "/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax.min.js",
+      "/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery.js",
+      "/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery.min.js",
+      "/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-event-jquery.js",
+      "/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-event-jquery.min.js"
+    ]
+  }
+]

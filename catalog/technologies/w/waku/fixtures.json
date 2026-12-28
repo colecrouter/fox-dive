@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script>globalThis.__WAKU_HYDRATE__ = true;</script>",
+    "<script>globalThis.__WAKU_INITIAL_RSC__ = (() => ({response:Promise.resolve()}))()</script>",
+    "<script>globalThis.__WAKU_ROUTER_PREFETCH__ = (path, callback) => {}</script>",
+    "<script type=\"module\">globalThis.__WAKU_CLIENT_IMPORT__ = (id) => import(id)</script>"
+  ],
+  "negative": [
+    "<script>self.__next_f=self.__next_f||[];self.__next_f.push([0])</script>",
+    "<script>window.__FLIGHT_DATA=[];window.__vite_plugin_react_preamble_installed__=true</script>",
+    "<script>globalThis.__RWSDK_CONTEXT = {\"rw\":{\"ssr\":true}}</script>"
+  ]
+}

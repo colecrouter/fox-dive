@@ -1,0 +1,11 @@
+[
+  {
+    "key": "citySpa",
+    "runtime": {
+      "type": "boolean",
+      "global": "_qCitySPA"
+    },
+    "reason": "Qwik City navigation flag on window.",
+    "specificity": "identifying"
+  }
+]

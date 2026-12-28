@@ -17,3 +17,22 @@ The frozen counts include the suppressed response in [the infrastructure replay]
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 4/4 positives and 0/7 controls. [Reference](https://learn.microsoft.com/en-us/dotnet/api/system.web.configuration.httpruntimesection.enableversionheader). System.Web can disable this field. ASP.NET Core uses different conventions. Reject IIS default X-Powered-By alone. Compare normal, forwarded and absent declarations. Shared proxies can strip or forge headers. No independent deployment validation.
 
 One development pass retained 4/4 positives with 0/7 control activations. Added cases matched 3/3 positives and 0/3 controls. Secondary findings across the set included Caddy, Microsoft IIS.
+
+## Browser coverage review
+
+Started 2026-12-28T00:23:40Z. asp-net 7/7 positives, 0/1 false positives
+
+Reviewed release sources
+
+- https://raw.githubusercontent.com/dotnet/aspnetcore/v9.0.0/src/Antiforgery/src/AntiforgeryOptions.cs
+- https://raw.githubusercontent.com/dotnet/aspnetcore/v9.0.0/src/Mvc/Mvc.TagHelpers/src/ValidationMessageTagHelper.cs
+
+Compare Web Forms and Kestrel with headerless MVC and Razor validation. Standalone Blazor and jQuery validation assets do not establish the document server. No approved icon was supplied. Keep the fallback.
+
+[MVC generator](https://raw.githubusercontent.com/dotnet/aspnetcore/v9.0.0/src/Mvc/Mvc.ViewFeatures/src/DefaultHtmlGenerator.cs) and [Razor validation](https://learn.microsoft.com/en-us/aspnet/core/mvc/models/validation). The browser handler is a reduced form without delivery headers.
+
+A plain Razor form with only the token is ambiguous. Header suppression removes delivery evidence. Web Forms, MVC-style validation and Kestrel establish no Blazor relationship.
+
+Microsoft IIS is supported by both IIS declarations including the static control. Caddy is supported by the forwarded response. No Blazor finding appeared on the standalone asset replay. Its script path did not identify the document server. No artwork added.
+
+One development iteration retained 7/7 fixed positives with 0/1 fixed control activations. Added 2/2 positives and 0/3 control activations. No fixed regressions, recoveries or new failures. Focused fixtures passed. Independent evaluation remains pending.

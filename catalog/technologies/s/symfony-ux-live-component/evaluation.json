@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Removed live_controller.js",
+    "expected": true,
+    "source": "Original simulated timing from release asset layout",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@symfony/ux-live-component@3.9.1/dist/live_controller.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Removed live.min.css",
+    "expected": true,
+    "source": "Original simulated timing from release asset layout",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@symfony/ux-live-component@3.9.1/dist/live.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

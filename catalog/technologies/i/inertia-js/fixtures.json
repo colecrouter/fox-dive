@@ -1,0 +1,21 @@
+{
+  "positive": [
+    "<div id=\"app\" data-page='{\"component\":\"Posts\",\"props\":{},\"url\":\"/\",\"version\":null}'></div>",
+    "<div id=\"feed\" data-page=\"{&quot;props&quot;:{},&quot;url&quot;:&quot;/&quot;,&quot;component&quot;:&quot;Feed&quot;,&quot;version&quot;:null}\"><main>Feed</main></div>",
+    "<script data-page=\"app\" type=\"application/json\">{\"component\":\"Shop\",\"props\":{},\"url\":\"/\",\"version\":\"a\"}</script><div data-server-rendered=\"true\" id=\"app\">Shop</div>",
+    "<head><title inertia=\"\">Inbox</title></head>",
+    "<head><meta name=\"description\" content=\"Cart\" data-inertia=\"server-head-1\"></head>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/@inertiajs/core@2.0.0/dist/index.js\"></script>",
+    "<body><script data-page=\"app\" type=\"application/json\">{\"component\":\"Menu\",\"props\":{},\"url\":\"/\",\"version\":null}</script><div id=\"app\"></div>"
+  ],
+  "negative": [
+    "<a id=\"next\" data-page=\"2\">Next</a>",
+    "<div id=\"article\" data-page='{\"url\":\"/\",\"title\":\"News\",\"version\":1}'></div>",
+    "<script type=\"application/json\" data-page=\"2\">{\"page\":2}</script><nav id=\"pages\"></nav>",
+    "<div data-inertia=\"0.9\" id=\"slider\"></div>",
+    "<body><script type=\"application/json\" data-page=\"2\">{\"page\":2}</script><div id=\"results\"></div>",
+    "<body><script type=\"application/json\" data-page=\"products\">{\"next\":3}</script><div id=\"products\"></div>",
+    "<body><script type=\"application/json\" data-page=\"2\">{\"next\":3}</script><div id=\"products\" data-server-rendered=\"true\"></div>",
+    "<head><script src=\"/slider.js\" data-inertia=\"0.9\"></script></head>"
+  ]
+}

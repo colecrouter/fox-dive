@@ -1,0 +1,13 @@
+{
+  "name": "RedwoodSDK",
+  "status": "supported",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "website": "https://rwsdk.com/",
+  "description": "React framework for Cloudflare Workers."
+}

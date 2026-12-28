@@ -1,0 +1,13 @@
+[
+  {
+    "key": "flowInline",
+    "specificity": "distinctive",
+    "reason": "One inline script contains “Vaadin.Flow.registerWidgetset” and “Vaadin.Flow.initApplication(”.",
+    "probe": {
+      "inlineAll": [
+        "Vaadin.Flow.registerWidgetset",
+        "Vaadin.Flow.initApplication("
+      ]
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "cityRoute",
+    "selector": "[q\\:container][q\\:route]",
+    "reason": "Qwik container declares a Qwik City route.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "cityLink",
+    "selector": "[q\\:container] a[q\\:link][href]",
+    "reason": "Qwik container includes a link marked for client navigation.",
+    "specificity": "identifying"
+  }
+]

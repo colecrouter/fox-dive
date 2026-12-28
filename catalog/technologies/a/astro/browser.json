@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Simulated server replacement leaves helper",
+    "expected": true,
+    "html": "<script>function replaceServerIsland(){return \"[if astro]>server-island-start\"}</script><article>Ready</article>",
+    "ready": "article"
+  },
+  {
+    "pattern": "Generic island placeholder",
+    "expected": false,
+    "html": "<div data-island=\"card\"></div>",
+    "ready": "[data-island]"
+  }
+]

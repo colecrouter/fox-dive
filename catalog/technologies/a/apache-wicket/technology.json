@@ -1,0 +1,14 @@
+{
+  "name": "Apache Wicket",
+  "status": "supported",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering"
+  ],
+  "description": "Component-based Java web framework.",
+  "website": "https://wicket.apache.org/"
+}

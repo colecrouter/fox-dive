@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Production eager, visible and deferred elements retain component attributes."
+  },
+  "css": {
+    "status": "unavailable",
+    "reason": "Server-only inline styles use custom element selectors outside the class fingerprint grammar."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Declared default island loader and hydration module paths. Rewritten prefixes can hide both."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained script requests after removal. Path fragments only match declarations and host-specific rules cannot cover arbitrary sites."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "After hydration the Mochi visibility pool and CSS set differed from Svelte and Kit. Island markup already covered those cases."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Bundled Svelte helpers may also occur in plain components. No independent bundle fingerprint evaluated."
+  },
+  "serverTiming": {
+    "status": "investigated",
+    "reason": "No Server-Timing on the local production routes."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Production HTML responses supplied generic content headers."
+  }
+}

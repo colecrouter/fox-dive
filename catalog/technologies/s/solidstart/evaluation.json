@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Vinxi asset alone",
+    "source": "https://start.solidjs.com/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.example/_build/assets/main.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "SSR with custom asset base",
+    "source": "https://start.solidjs.com/",
+    "expected": true,
+    "html": "<div data-hk=\"1\"></div><script type=\"module\" async data-start-url=\"/\" src=\"/custom/app.js\"></script>",
+    "requests": [
+      {
+        "name": "https://demo.example/custom/app.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

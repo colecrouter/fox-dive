@@ -1,0 +1,26 @@
+[
+  {
+    "key": "analogContext",
+    "selector": "[ng-server-context=\"ssr-analog\"],[ng-server-context=\"analog-server-component\"]",
+    "reason": "Angular server context names Analog.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "analogStream",
+    "selector": "div[data-analog-stream],template[data-analog-defer],template[data-analog-authoritative]",
+    "reason": "Analog stream container or render template.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "analogRouteMeta",
+    "selector": "meta[data-analog-route-meta]",
+    "reason": "Meta tag carries data-analog-route-meta.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "analogJsonLd",
+    "selector": "script[type=\"application/ld+json\"][data-analog-json-ld=\"true\"][data-analog-json-ld-index]",
+    "reason": "Indexed Analog JSON-LD script.",
+    "specificity": "distinctive"
+  }
+]

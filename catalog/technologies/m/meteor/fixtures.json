@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script>__meteor_runtime_config__ = JSON.parse(decodeURIComponent(\"%7B%7D\"))</script>",
+    "<script>window.__meteor_runtime_config__={ROOT_URL:\"/\"}</script>",
+    "<script src=\"/meteor_runtime_config.js?hash=ab\"></script>",
+    "<script src=\"/portal/meteor_runtime_config.js?hash=c1\"></script>"
+  ],
+  "negative": [
+    "<script>const Meteor={name:\"Rain\"};new WebSocket(\"wss://chat.example/sockjs\")</script>",
+    "<script>window.runtime_config={ROOT_URL:\"/\"}</script>",
+    "<script src=\"/meteor.js\"></script>",
+    "<script src=\"/loader.js?next=/meteor_runtime_config.js\"></script>",
+    "<script src=\"/loader.js?next=https://example.org/meteor_runtime_config.js?hash=a\"></script>",
+    "<script src=\"/loader.js?next=portal/meteor_runtime_config.js?hash=a\"></script>",
+    "<script>if (window.__meteor_runtime_config__ === undefined) installFallback()</script>"
+  ]
+}

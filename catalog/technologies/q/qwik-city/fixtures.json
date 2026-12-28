@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<div q:container=\"paused\" q:route=\"products/[id]/\"></div>",
+    "<div q:container=\"paused\"><a q:link href=\"/news/\">News</a></div>"
+  ],
+  "negative": [
+    "<div q:container=\"paused\" q:version=\"1.20.5\"><a href=\"/news/\">News</a></div>",
+    "<a q:link href=\"/help\">Help</a>",
+    "<div q:container=\"paused\" q:version=\"1.20.5\"></div><a q:link href=\"/external\">Other widget</a>"
+  ]
+}

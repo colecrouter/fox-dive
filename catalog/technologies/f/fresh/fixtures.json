@@ -1,0 +1,19 @@
+{
+  "positive": [
+    "<script id=\"__FRSH_STATE\" type=\"application/json\">[[{}],[]]</script>",
+    "<script type=\"application/json\" id=\"__FRSH_STATE_ab12\">{\"v\":[[{}],[]]}</script>",
+    "<link rel=\"modulepreload\" href=\"/shop/_frsh/js/b012/main.js\">",
+    "<!--frsh:island:Cart:0:--><button>Buy</button><!--/frsh:island-->",
+    "<script type=\"module\">import { boot } from \"/news/_fresh/js/b7/fresh-runtime.js\";boot({},\"[]\")</script>",
+    "<script type=\"module\">import { boot } from \"/assets/client-entry-a.js\";import Menu from \"/assets/fresh-island__Menu-b.js\";boot({Menu},\"[]\")</script>",
+    "<link rel=\"modulepreload\" href=\"/assets/fresh-island__Cart-B35.js\">",
+    "<script type=\"application/json\" id=\"__FRSH_STATE_cart\">{\"islands\":[],\"props\":\"[]\"}</script>",
+    "<link rel=\"modulepreload\" href=\"/_fresh/js/a2/fresh-runtime.js\">",
+    "<script id=\"__FRSH_PARTIAL_DATA_32aa\" type=\"application/json\">{}</script>"
+  ],
+  "negative": [
+    "<astro-island component-url=\"/Cart.js\" renderer-url=\"/preact.js\"></astro-island>",
+    "<script type=\"module\" src=\"/preact.js\"></script><!--island:Cart--><div id=\"cart\"></div><!--/island-->",
+    "<script type=\"module\">import { boot } from \"/assets/client-entry-a.js\";boot({})</script>"
+  ]
+}

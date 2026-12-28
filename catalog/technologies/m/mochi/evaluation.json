@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "Removed module loader after visible hydration",
+    "expected": true,
+    "source": "Reduced Chromium capture from local mochi-framework 0.9.1 visibility island",
+    "html": "<mochi-hydratable-island component-name=\"Fruit\" component-url=\"/_mochi/client/_hydrate-Fruit-a.js\" hydrate-on=\"visible\"><button>Pears 1</button></mochi-hydratable-island>",
+    "requests": [
+      {
+        "name": "https://shop.example/_mochi/client/HydratableIsland-a.js",
+        "initiatorType": "script"
+      },
+      {
+        "name": "https://shop.example/_mochi/client/_hydrate-Fruit-a.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script>window.__reactRouterContext = {\"isSpaMode\":true,\"ssr\":false};window.__reactRouterContext.stream = new ReadableStream()</script>",
+    "<script type=\"module\">import * as root from \"/assets/root.js\"; window.__reactRouterRouteModules = {\"root\":root}</script>",
+    "<script type=\"module\">window.__reactRouterManifest = {\"routes\":{\"root\":{}}}</script>"
+  ],
+  "negative": [
+    "<script>window.__remixContext={};window.__remixManifest={routes:{}}</script>",
+    "<link rel=\"modulepreload\" href=\"/assets/manifest-123.js\"><script type=\"module\" src=\"/assets/entry.client-456.js\"></script>",
+    "<script>if(window.__reactRouterContext && window.__reactRouterContext.stream) enableTrace()</script>"
+  ]
+}

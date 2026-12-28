@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Razor Pages handler with validation",
+    "html": "<form method=\"post\" action=\"?handler=Save\"><input type=\"hidden\" name=\"__RequestVerificationToken\" value=\"a\"><label>Email<input name=\"Email\"></label><span data-valmsg-for=\"Email\" data-valmsg-replace=\"true\"></span></form>",
+    "ready": "form span",
+    "expected": true
+  },
+  {
+    "pattern": "unobtrusive validation on standalone form",
+    "html": "<form method=\"post\"><span data-valmsg-for=\"Email\" data-valmsg-replace=\"true\"></span></form>",
+    "ready": "form span",
+    "expected": false
+  }
+]

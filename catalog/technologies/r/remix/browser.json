@@ -1,0 +1,30 @@
+[
+  {
+    "pattern": "Remix 1 route objects after script removal",
+    "expected": true,
+    "html": "<button onclick=\"window.__remixContext={state:{}};window.__remixRouteModules={root:{}};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "Remix 2 manifest and context after navigation",
+    "expected": true,
+    "html": "<button onclick=\"window.__remixManifest={routes:{}};window.__remixContext={future:{}};location.hash='next';this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "React Router framework",
+    "expected": false,
+    "html": "<button onclick=\"window.__reactRouterContext={};window.__reactRouterManifest={};window.__reactRouterRouteModules={};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "React Router data router",
+    "expected": false,
+    "html": "<button onclick=\"window.__staticRouterHydrationData={loaderData:{}};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  }
+]

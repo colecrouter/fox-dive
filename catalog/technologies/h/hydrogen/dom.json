@@ -1,0 +1,8 @@
+[
+  {
+    "key": "hydrogenPerfKit",
+    "selector": "script[src^=\"https://cdn.shopify.com/shopifycloud/perf-kit/shopify-perf-kit-\"][data-application=\"hydrogen\"][data-shop-id][data-spa-mode=\"true\"]",
+    "reason": "Shopify Perf Kit script identifies the storefront application as Hydrogen.",
+    "specificity": "identifying"
+  }
+]

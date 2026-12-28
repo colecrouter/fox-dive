@@ -1,0 +1,15 @@
+[
+  {
+    "key": "wicketAjaxConstructor",
+    "specificity": "distinctive",
+    "reason": "Wicket.Ajax.Call is exposed as a function.",
+    "runtime": {
+      "global": "Wicket",
+      "path": [
+        "Ajax",
+        "Call"
+      ],
+      "type": "function"
+    }
+  }
+]

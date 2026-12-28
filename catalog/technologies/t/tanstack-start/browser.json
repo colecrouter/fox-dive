@@ -1,0 +1,30 @@
+[
+  {
+    "pattern": "Default Start client after Router bootstrap cleanup",
+    "expected": true,
+    "html": "<button onclick=\"window.__TSS_START_OPTIONS__={serializationAdapters:[{key:'$TSS/serverfn'}]};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "Configured Start data-only route with client navigation",
+    "expected": true,
+    "html": "<button onclick=\"window.__TSS_START_OPTIONS__={defaultSsr:'data-only',serializationAdapters:[]};window.__TSR_ROUTER__={};location.hash='cart';this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "TanStack Router SSR without Start",
+    "expected": false,
+    "html": "<button onclick=\"window.$_TSR={buffer:[]};window.__TSR_ROUTER__={options:{serializationAdapters:[]}};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "TanStack Query devtools alone",
+    "expected": false,
+    "html": "<button onclick=\"window.__REACT_QUERY_DEVTOOLS_GLOBAL_HOOK__={};this.dataset.done=1\">Open</button>",
+    "click": "button",
+    "ready": "button[data-done]"
+  }
+]

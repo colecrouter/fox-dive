@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "astroScope",
+        "astroAssets"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

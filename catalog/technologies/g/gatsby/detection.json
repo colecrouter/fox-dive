@@ -9,6 +9,13 @@
         "gatsbyCompilation"
       ],
       "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "gatsbyLoadPage",
+        "gatsbyNavigate"
+      ],
+      "specificity": "distinctive"
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "SSR vertical section and client horizontal section share the card structure. A q-card class alone is ambiguous."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact package and distribution files cover UMD and CSS declarations. Renamed local assets lack this identity."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Chromium retained the jsDelivr CSS link request after removal. Local bundles lack that coordinate."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Direct client build adds boolean client and PWA flags absent on plain Vue. Build plugins can replace them. False values still indicate the runtime defaults and cannot establish SSR or PWA use."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Vue and Quasar application bundles were scanned. Component markup carries the card finding."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Theme-only local CSS could add coverage. No stable selector threshold verified across releases."
+  },
+  "serverTiming": {
+    "status": "investigated",
+    "reason": "Publisher homepage supplied no characteristic navigation metric. Other deployments could add one."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Publisher homepage yielded no product-specific selected field. Other hosts can change headers."
+  }
+}

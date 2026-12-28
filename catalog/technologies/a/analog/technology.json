@@ -1,0 +1,13 @@
+{
+  "name": "Analog",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Full-stack web framework for Angular.",
+  "website": "https://analogjs.org/",
+  "status": "supported"
+}

@@ -1,18 +1,34 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Spring Security 6.5.5 CsrfMetaTagsTag.handleToken emitted the three metadata fields with a synthetic DefaultCsrfToken."
+    "reason": "Spring Security 6.5.5 CsrfMetaTagsTag.handleToken emitted the three metadata fields with a synthetic DefaultCsrfToken. Equivalent head tags can be hand-authored. JSP cookie defaults require all three tags because X-XSRF-TOKEN is shared. Thymeleaf hidden fields alone and customized headers are ambiguous."
   },
   "runtime": {
     "status": "not applicable",
-    "reason": "The tested server output requires no client initialization. A client helper alone cannot establish the server framework."
+    "reason": "The declarations precede client initialization. No trusted local server application was mounted. Client bindings alone cannot attribute the server."
   },
   "timing": {
-    "status": "untested",
-    "reason": "Asset requests can originate from separately hosted pages. No stable framework-specific request required by these examples."
+    "status": "investigated",
+    "reason": "Synthetic request replay. WebJars delivery can be independent of the document server."
   },
   "responseHeaders": {
     "status": "untested",
     "reason": "The application server or proxy can supply unrelated declarations. JSESSIONID can originate from a servlet container. No independent session evidence was tested."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "No general asset rule. WebJars delivery can be independent of the document server."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "WebJars distribution or bundling cannot establish server ownership. No server-specific browser package verified."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Themes can replace or copy presentation independently. No required server-specific CSS declarations verified."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No default navigation metric verified across the reviewed distributions. Custom metric names can be copied."
   }
 }

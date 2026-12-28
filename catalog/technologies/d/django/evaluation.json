@@ -22,5 +22,35 @@
     "expected": true,
     "html": "<link rel=\"stylesheet\" href=\"https://static.example.org/assets/admin/css/base.css\"><div id=\"container\"><nav id=\"nav-sidebar\"><input id=\"nav-filter\"></nav></div>",
     "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "manifest static files",
+    "html": "<link rel=\"stylesheet\" href=\"/assets/admin/css/base.0123456789ab.css\"><div id=\"container\"><button id=\"toggle-nav-sidebar\"></button><nav id=\"nav-sidebar\"><input type=\"search\" id=\"nav-filter\"></nav></div>",
+    "expected": true,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "admin stylesheet replay",
+    "html": "",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md",
+    "requests": [
+      {
+        "name": "https://app.example/static/admin/css/base.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "search for copied field name",
+    "html": "<form method=\"get\"><input name=\"csrfmiddlewaretoken\"></form>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "other CSRF middleware",
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"csrf_token\"></form>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
   }
 ]

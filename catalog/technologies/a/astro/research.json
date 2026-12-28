@@ -1,6 +1,34 @@
 {
+  "dom": {
+    "status": "investigated",
+    "reason": "Server module attributes precede replacement. The inline helper can persist. Scope plus asset covers styled static markup."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "/_astro/ alone activates on a theme control. Require scoped markup too."
+  },
   "timing": {
+    "status": "investigated",
+    "reason": "Local server island fetch replay has a deployment-specific origin. No arbitrary-host fetch rule."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Replacement replay leaves a generic function name. Avoid inferring Astro from it alone."
+  },
+  "javascript": {
     "status": "untested",
-    "reason": "A removed asset could survive in Resource Timing. No isolated loader replay in this pass."
+    "reason": "No renderer-specific signature tested. Renderers also ship independently."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Application themes vary. No release-stable stylesheet signature tested."
+  },
+  "serverTiming": {
+    "status": "investigated",
+    "reason": "Publisher homepage supplied no characteristic navigation metric. Other deployments could add one."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Publisher homepage yielded no product-specific selected field. Other hosts can change headers."
   }
 }

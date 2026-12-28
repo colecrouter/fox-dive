@@ -10,5 +10,15 @@
     "selector": "#__nuxt",
     "reason": "Nuxt mount element.",
     "specificity": "supporting"
+  },
+  {
+    "key": "nuxtAssignment",
+    "reason": "Inline script contains a window.__NUXT__ assignment marker.",
+    "specificity": "supporting",
+    "probe": {
+      "inlineAll": [
+        "window.__NUXT__="
+      ]
+    }
   }
 ]

@@ -1,0 +1,52 @@
+[
+  {
+    "key": "facesRequest",
+    "runtime": {
+      "global": "faces",
+      "path": [
+        "ajax",
+        "request"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Window exposes faces.ajax.request as a function."
+  },
+  {
+    "key": "facesStateApi",
+    "runtime": {
+      "global": "faces",
+      "path": [
+        "getViewState"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Window exposes faces.getViewState as a function."
+  },
+  {
+    "key": "jsfRequest",
+    "runtime": {
+      "global": "jsf",
+      "path": [
+        "ajax",
+        "request"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Window exposes jsf.ajax.request as a function."
+  },
+  {
+    "key": "jsfStateApi",
+    "runtime": {
+      "global": "jsf",
+      "path": [
+        "getViewState"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Window exposes jsf.getViewState as a function."
+  }
+]

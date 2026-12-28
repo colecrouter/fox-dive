@@ -16,5 +16,29 @@
     "expected": false,
     "html": "<article><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p></article>",
     "source": "Controlled declaration and lookalike replay"
+  },
+  {
+    "pattern": "JSP cookie repository",
+    "html": "<meta name=\"_csrf\" content=\"a\"><meta name=\"_csrf_header\" content=\"X-XSRF-TOKEN\"><meta name=\"_csrf_parameter\" content=\"_csrf\">",
+    "expected": true,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "unrelated XSRF client with shared names",
+    "html": "<meta name=\"_csrf\" content=\"a\"><meta name=\"_csrf_header\" content=\"X-XSRF-TOKEN\">",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "custom client header",
+    "html": "<meta name=\"_csrf\" content=\"a\"><meta name=\"_csrf_header\" content=\"X-APP-CSRF\">",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md",
+    "requests": [
+      {
+        "name": "https://app.example/webjars/jquery/3.7.1/jquery.min.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

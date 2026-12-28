@@ -1,0 +1,23 @@
+[
+  {
+    "pattern": "App Router queue after bootstrap replay",
+    "html": "<button onclick=\"self.__next_f=[];self.__next_f.push=function(){};this.id='ready'\">Navigate</button>",
+    "click": "button",
+    "ready": "#ready",
+    "expected": true
+  },
+  {
+    "pattern": "Pages Router runtime after data script removal",
+    "html": "<button onclick=\"window.__NEXT_DATA__={buildId:'build',page:'/start'};this.id='ready'\">Navigate</button>",
+    "click": "button",
+    "ready": "#ready",
+    "expected": true
+  },
+  {
+    "pattern": "Pagination helper and React stream",
+    "html": "<button onclick=\"window.next={version:'2'};self.__flight=[];this.id='ready'\">Navigate</button>",
+    "click": "button",
+    "ready": "#ready",
+    "expected": false
+  }
+]

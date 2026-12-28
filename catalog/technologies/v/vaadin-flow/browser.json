@@ -1,0 +1,23 @@
+[
+  {
+    "pattern": "Module bootstrap with a server view",
+    "expected": true,
+    "html": "<flow-container-shop id=\"shop\"><vaadin-grid></vaadin-grid></flow-container-shop><button onclick=\"window.Vaadin={Flow:{clients:{},initApplication(){},registerWidgetset(){}}};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Client router before a Flow view",
+    "expected": false,
+    "html": "<vaadin-connection-indicator></vaadin-connection-indicator><button onclick=\"window.Vaadin={Flow:{clients:{TypeScript:{isActive(){}}}}};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  },
+  {
+    "pattern": "Standalone button registration",
+    "expected": false,
+    "html": "<vaadin-button>OK</vaadin-button><button onclick=\"window.Vaadin={registrations:[]};this.id='done'\">Start</button>",
+    "click": "button",
+    "ready": "#done"
+  }
+]

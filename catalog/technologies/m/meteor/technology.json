@@ -1,0 +1,14 @@
+{
+  "name": "Meteor",
+  "layers": [
+    "server",
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "rendering"
+  ],
+  "description": "Full-stack JavaScript framework for reactive web applications.",
+  "website": "https://www.meteor.com/",
+  "status": "supported"
+}

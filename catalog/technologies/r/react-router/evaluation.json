@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Vite application manifest preload",
+    "html": "",
+    "source": "Generic asset path replay with the observed modulepreload initiator",
+    "expected": false,
+    "requests": [
+      {
+        "name": "https://app.example.org/assets/manifest-123.js",
+        "initiatorType": "other"
+      }
+    ]
+  }
+]

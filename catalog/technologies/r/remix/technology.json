@@ -1,0 +1,13 @@
+{
+  "name": "Remix",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework"
+  ],
+  "description": "Web framework with server rendering and frame navigation.",
+  "website": "https://remix.run/",
+  "status": "supported"
+}

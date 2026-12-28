@@ -1,0 +1,23 @@
+[
+  {
+    "key": "gatsbyLoadPage",
+    "runtime": {
+      "type": "function",
+      "path": [
+        "loadPageSync"
+      ],
+      "global": "___loader"
+    },
+    "reason": "The ___loader global exposes loadPageSync.",
+    "specificity": "supporting"
+  },
+  {
+    "key": "gatsbyNavigate",
+    "runtime": {
+      "type": "function",
+      "global": "___navigate"
+    },
+    "reason": "The window.___navigate function is present.",
+    "specificity": "supporting"
+  }
+]

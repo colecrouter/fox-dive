@@ -1,0 +1,8 @@
+[
+  {
+    "key": "phoenixLiveViewRoot",
+    "selector": "[data-phx-session]:is([data-phx-main], [data-phx-static], [data-phx-parent-id])",
+    "specificity": "distinctive",
+    "reason": "A LiveView session attribute appears alongside a main, static or parent view attribute."
+  }
+]

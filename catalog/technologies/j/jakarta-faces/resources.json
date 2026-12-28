@@ -1,0 +1,42 @@
+[
+  {
+    "key": "facesResource",
+    "contains": "/jakarta.faces.resource/",
+    "specificity": "distinctive",
+    "reason": "An asset declaration has /jakarta.faces.resource/ in its path."
+  },
+  {
+    "key": "facesLibrary",
+    "scriptSuffixes": [
+      "/jakarta.faces.resource/faces.js",
+      "/jakarta.faces.resource/faces.js.xhtml",
+      "/jakarta.faces.resource/faces.js.jsf",
+      "/jakarta.faces.resource/faces.js.faces"
+    ],
+    "scriptQuery": {
+      "ln": "jakarta.faces"
+    },
+    "specificity": "distinctive",
+    "reason": "A declared or observed script ends in /jakarta.faces.resource/faces.js with an optional servlet suffix and ln=jakarta.faces."
+  },
+  {
+    "key": "jsfResource",
+    "contains": "/javax.faces.resource/",
+    "specificity": "distinctive",
+    "reason": "An asset declaration has /javax.faces.resource/ in its path."
+  },
+  {
+    "key": "jsfLibrary",
+    "scriptSuffixes": [
+      "/javax.faces.resource/jsf.js",
+      "/javax.faces.resource/jsf.js.xhtml",
+      "/javax.faces.resource/jsf.js.jsf",
+      "/javax.faces.resource/jsf.js.faces"
+    ],
+    "scriptQuery": {
+      "ln": "javax.faces"
+    },
+    "specificity": "distinctive",
+    "reason": "A declared or observed script ends in /javax.faces.resource/jsf.js with an optional servlet suffix and ln=javax.faces."
+  }
+]

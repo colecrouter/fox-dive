@@ -62,5 +62,29 @@
       "x-aspnet-version": "example-3",
       "x-cache": "HIT"
     }
+  },
+  {
+    "pattern": "MVC validation without server headers",
+    "html": "<form method=\"post\"><input name=\"Email\" data-val=\"true\"><span data-valmsg-for=\"Email\" data-valmsg-replace=\"true\"></span><input type=\"hidden\" name=\"__RequestVerificationToken\" value=\"a\"></form>",
+    "expected": true,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "copied antiforgery field",
+    "html": "<form method=\"post\"><input type=\"hidden\" name=\"__RequestVerificationToken\" value=\"a\"></form>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md"
+  },
+  {
+    "pattern": "standalone Blazor WebAssembly",
+    "html": "<div id=\"app\"></div><script src=\"/_framework/blazor.webassembly.js\"></script>",
+    "expected": false,
+    "source": "Original controlled example based on the release sources and integration notes in notes.md",
+    "requests": [
+      {
+        "name": "https://app.example/_framework/blazor.webassembly.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

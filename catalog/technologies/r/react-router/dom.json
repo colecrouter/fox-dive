@@ -1,0 +1,13 @@
+[
+  {
+    "key": "reactRouterModules",
+    "reason": "React Router framework route module declaration.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAny": [
+        "window.__reactRouterRouteModules = {",
+        "window.__reactRouterRouteModules={"
+      ]
+    }
+  }
+]

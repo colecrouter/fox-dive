@@ -1,0 +1,30 @@
+[
+  {
+    "pattern": "After client setup",
+    "expected": true,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{globalThis.__BLITZ_MIDDLEWARE_HOOKS={beforeHttpRequest:x=>x,beforeHttpResponse:x=>x};globalThis.__BLITZ_CLEAN_UP_LISTENERS=()=>{};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "After lookalike setup",
+    "expected": false,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{globalThis.queryClient={};globalThis.__NEXT_DATA__={};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "RPC middleware without listeners",
+    "expected": true,
+    "html": "<button id=\"boot\" onclick=\"window.__BLITZ_MIDDLEWARE_HOOKS={beforeHttpRequest:opts=>opts};this.dataset.done=1\">Run</button>",
+    "click": "#boot",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "Server logging configuration only",
+    "expected": false,
+    "html": "<button id=\"boot\" onclick=\"window.blitzRpcRpcLoggerOptions={};this.dataset.done=1\">Run</button>",
+    "click": "#boot",
+    "ready": "button[data-done]"
+  }
+]

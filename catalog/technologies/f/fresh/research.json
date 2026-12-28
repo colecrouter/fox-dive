@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Early and suffixed state, partial data and direct island boundaries, plus inline runtime and Vite imports."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Both reserved build directories and hashed Vite island names via modulepreload."
+  },
+  "timing": {
+    "status": "unavailable",
+    "reason": "Unavailable for timing alone. Hashed paths need a variable segment or an unknown origin, and path fragments only cover declarations."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Module boot and fragment revival do not establish a durable public window object. No Preact attribution."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stable, unique stylesheet established. Application styles vary."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "No production bundle fingerprints trained. Renamed self-hosted builds may lose all other signals."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No product-specific navigation metric verified."
+  },
+  "responseHeaders": {
+    "status": "untested",
+    "reason": "No supported document response field established."
+  }
+}

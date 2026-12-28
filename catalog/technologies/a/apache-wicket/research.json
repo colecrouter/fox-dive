@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Ajax calls, base marker and legacy and modern non-Ajax forms."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Apache package resource path and unversioned Ajax references."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Unversioned script suffixes tested. Hashes in removed filenames defeat exact matching."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Ajax.Call appeared across native and jQuery releases, absent from jQuery alone."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Renamed bundles without page signals would require separate fingerprint research."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stable product-specific style declaration established. Rewritten themes can hide stylesheet paths."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No controlled document response capture across deployments. A proxy may strip application headers."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No controlled application timing capture. Deployment metrics could vary across hosts."
+  }
+}

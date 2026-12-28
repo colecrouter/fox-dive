@@ -1,0 +1,20 @@
+[
+  {
+    "key": "quasarClientFlag",
+    "runtime": {
+      "global": "__QUASAR_SSR_CLIENT__",
+      "type": "boolean"
+    },
+    "reason": "The __QUASAR_SSR_CLIENT__ global is boolean.",
+    "specificity": "supporting"
+  },
+  {
+    "key": "quasarPwaFlag",
+    "runtime": {
+      "global": "__QUASAR_SSR_PWA__",
+      "type": "boolean"
+    },
+    "reason": "The __QUASAR_SSR_PWA__ global is boolean.",
+    "specificity": "supporting"
+  }
+]

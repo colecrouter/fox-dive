@@ -10,5 +10,16 @@
     "selector": "body[data-sveltekit-preload-data],a[data-sveltekit-preload-data]",
     "reason": "SvelteKit preload attribute.",
     "specificity": "supporting"
+  },
+  {
+    "key": "kitBootstrap",
+    "reason": "Inline script contains a SvelteKit global prefix and immutable start entry path.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "__sveltekit_",
+        "/immutable/entry/start."
+      ]
+    }
   }
 ]

@@ -1,0 +1,14 @@
+{
+  "name": "Shopify Hydrogen",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "framework",
+    "e-commerce"
+  ],
+  "description": "Shopify storefront development framework.",
+  "website": "https://shopify.dev/docs/api/hydrogen/latest",
+  "status": "supported"
+}

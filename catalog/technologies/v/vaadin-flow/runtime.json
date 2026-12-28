@@ -1,0 +1,28 @@
+[
+  {
+    "key": "flowInit",
+    "runtime": {
+      "global": "Vaadin",
+      "path": [
+        "Flow",
+        "initApplication"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Window exposes Vaadin.Flow.initApplication as a function."
+  },
+  {
+    "key": "flowRegister",
+    "runtime": {
+      "global": "Vaadin",
+      "path": [
+        "Flow",
+        "registerWidgetset"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting",
+    "reason": "Window exposes Vaadin.Flow.registerWidgetset as a function."
+  }
+]

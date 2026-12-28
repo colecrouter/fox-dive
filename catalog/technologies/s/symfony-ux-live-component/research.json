@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Tested modern name and props plus legacy URL and data on live controller roots."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact scoped package on jsDelivr and unpkg. Custom AssetMapper and bundled names may conceal the package."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Simulated removed controller and stylesheet from package CDNs."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "No unique window binding after connection. Generic __component absent in 2.4."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Renamed bundles without page signals would require separate fingerprint research."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "No stable product-specific style declaration established. Rewritten themes can hide stylesheet paths."
+  },
+  "responseHeaders": {
+    "status": "unavailable",
+    "reason": "No controlled document response capture across deployments. A proxy may strip application headers."
+  },
+  "serverTiming": {
+    "status": "unavailable",
+    "reason": "No controlled application timing capture. Deployment metrics could vary across hosts."
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "pattern": "After client setup",
+    "expected": true,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{globalThis.__EXPO_ROUTER_PREFETCH__=()=>{};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "After lookalike setup",
+    "expected": false,
+    "html": "<button id=\"run\">Load</button><script>document.querySelector(\"#run\").onclick=()=>{globalThis.expo={};document.body.dataset.ready=\"yes\"}</script>",
+    "click": "#run",
+    "ready": "body[data-ready]"
+  },
+  {
+    "pattern": "Loader state after bootstrap removal",
+    "expected": true,
+    "html": "<button id=\"boot\" onclick=\"window.__EXPO_ROUTER_LOADER_DATA__={home:1};this.dataset.done=1\">Run</button>",
+    "click": "#boot",
+    "ready": "button[data-done]"
+  },
+  {
+    "pattern": "Expo hydration flag after module removal",
+    "expected": true,
+    "html": "<button id=\"boot\" onclick=\"window.__EXPO_ROUTER_HYDRATE__=true;this.dataset.done=1\">Run</button>",
+    "click": "#boot",
+    "ready": "button[data-done]"
+  }
+]

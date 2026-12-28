@@ -1,18 +1,34 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "Local Laravel 10.50.5 with Livewire 3.8.15 mounted a sample component and produced three attributes on its root."
+    "reason": "Local Laravel 10.50.5 with Livewire 3.8.15 mounted a sample component and produced three attributes on its root. Plain Blade, including _token forms, and Inertia roots are ambiguous. Only the Livewire component declaration is used. Livewire and Laravel findings share a single observation."
   },
   "runtime": {
     "status": "not applicable",
-    "reason": "The tested server output requires no client initialization. A client helper alone cannot establish the server framework."
+    "reason": "The declarations precede client initialization. No trusted local server application was mounted. Client bindings alone cannot attribute the server."
   },
   "timing": {
-    "status": "untested",
-    "reason": "Asset requests can originate from separately hosted pages. No stable framework-specific request required by these examples."
+    "status": "investigated",
+    "reason": "Synthetic request replay. Livewire delivery can be independent of the document server."
   },
   "responseHeaders": {
     "status": "untested",
     "reason": "The application server or proxy can supply unrelated declarations. The session name can be customized. A generic XSRF-TOKEN alone is ambiguous."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "No general asset rule. Livewire delivery can be independent of the document server."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Livewire distribution or bundling cannot establish server ownership. No server-specific browser package verified."
+  },
+  "css": {
+    "status": "untested",
+    "reason": "Themes can replace or copy presentation independently. No required server-specific CSS declarations verified."
+  },
+  "serverTiming": {
+    "status": "untested",
+    "reason": "No default navigation metric verified across the reviewed distributions. Custom metric names can be copied."
   }
 }

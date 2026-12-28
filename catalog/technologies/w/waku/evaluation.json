@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Shared hashed client request after loader removal",
+    "source": "Synthetic timing for an unrelated Vite app using a generic client entry",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://store.example/assets/client-A41hJs05.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Declared bootstrap with self-hosted client request",
+    "source": "Original reduced startup and simulated script timing",
+    "expected": true,
+    "html": "<script>globalThis.__WAKU_HYDRATE__ = true;</script>",
+    "requests": [
+      {
+        "name": "https://app.example/assets/client-C-fc_wEd.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

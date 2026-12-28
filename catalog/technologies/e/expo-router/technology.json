@@ -1,0 +1,14 @@
+{
+  "name": "Expo Router",
+  "layers": [
+    "client",
+    "server"
+  ],
+  "functions": [
+    "routing",
+    "framework"
+  ],
+  "description": "File-based routing for Expo applications.",
+  "website": "https://docs.expo.dev/router/introduction/",
+  "status": "supported"
+}

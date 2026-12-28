@@ -1,0 +1,26 @@
+[
+  {
+    "key": "prerenderCache",
+    "runtime": {
+      "global": "__REDWOOD__APOLLO_STATE",
+      "type": "object"
+    },
+    "specificity": "distinctive",
+    "reason": "RedwoodJS prerender cache declaration or global.",
+    "probe": {
+      "inlineAny": [
+        "globalThis.__REDWOOD__APOLLO_STATE = {",
+        "globalThis.__REDWOOD__APOLLO_STATE={"
+      ]
+    }
+  },
+  {
+    "key": "webTitle",
+    "runtime": {
+      "global": "__REDWOOD__APP_TITLE",
+      "type": "string"
+    },
+    "specificity": "distinctive",
+    "reason": "RedwoodJS web configuration title global."
+  }
+]

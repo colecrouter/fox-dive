@@ -1,0 +1,32 @@
+[
+  {
+    "key": "nextFlight",
+    "reason": "Next.js Flight queue bootstrap or push handler.",
+    "runtime": {
+      "path": [
+        "push"
+      ],
+      "type": "function",
+      "global": "__next_f"
+    },
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAny": [
+        "self.__next_f.push(",
+        "self.__next_f=self.__next_f||[]"
+      ]
+    }
+  },
+  {
+    "key": "nextBuildId",
+    "reason": "Next.js page data has a build ID.",
+    "runtime": {
+      "path": [
+        "buildId"
+      ],
+      "type": "string",
+      "global": "__NEXT_DATA__"
+    },
+    "specificity": "distinctive"
+  }
+]
