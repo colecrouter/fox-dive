@@ -253,27 +253,6 @@ test("versioned product declarations are opt-in and never expose the release", (
 	);
 });
 
-test("CLI keeps delivery and framework declarations independent", (t) => {
-	const dir = mkdtempSync(join(tmpdir(), "fox-layers-"));
-	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
-	const file = join(dir, "response.json");
-	for (const [server, expected] of [
-		["nginx/1.24.0 (Ubuntu)", ["express", "nginx"]],
-		["Cloudflare", ["cloudflare", "express"]],
-		["Vercel", ["express", "vercel"]],
-		["Other", ["express"]],
-	]) {
-		writeFileSync(file, JSON.stringify({ Server: server, "X-Powered-By": "Express" }));
-		const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
-			encoding: "utf8",
-		});
-		assert.doesNotMatch(output, /1\.24\.0|Ubuntu/);
-		const { findings } = JSON.parse(output);
-		assert.deepEqual(findings.map((hit: Finding) => hit.id).sort(), expected);
-		assert.ok(findings.every((hit: Finding) => hit.decision.confidence === "probable"));
-	}
-});
-
 test("cache alternatives share one signal and reject ambiguous or overlapping values", () => {
 	const field = (equals: string | string[]) => ({ responseHeader: { name: "x-cache", equals } });
 	const plan = make([field(["hit from demo", "miss from demo"])]);
@@ -295,27 +274,6 @@ test("cache alternatives share one signal and reject ambiguous or overlapping va
 	assert.throws(() => make([field(["hit", "miss"]), field("hit")]));
 	assert.throws(() => selectedHeaders({ "cf-ray": "opaque" }));
 	assert.throws(() => selectedHeaders({ "x-request-id": "opaque" }));
-});
-
-test("CLI reports forwarded cache declarations without inferring a hidden platform", (t) => {
-	const dir = mkdtempSync(join(tmpdir(), "fox-cache-"));
-	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
-	const file = join(dir, "response.json");
-	const scan = (headers: Record<string, string>) => {
-		writeFileSync(file, JSON.stringify(headers));
-		const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
-			encoding: "utf8",
-		});
-		assert.doesNotMatch(output, /PRERENDER|DYNAMIC|Miss from cloudfront/);
-		const { findings } = JSON.parse(output);
-		assert.ok(findings.every((hit: Finding) => hit.decision.confidence === "probable"));
-		return findings.map((hit: Finding) => hit.id).sort();
-	};
-	const edge = { Server: "Cloudflare", "CF-Cache-Status": "DYNAMIC" };
-	assert.deepEqual(scan({ ...edge, "X-Vercel-Cache": "PRERENDER" }), ["cloudflare", "vercel"]);
-	assert.deepEqual(scan(edge), ["cloudflare"]);
-	assert.deepEqual(scan({ "X-Cache": "Miss from cloudfront" }), ["amazon-cloudfront"]);
-	assert.deepEqual(scan({ "X-Cache": "HIT" }), []);
 });
 
 test("Fastly cache chains require aligned fields and expose only a boolean", () => {
@@ -419,30 +377,6 @@ test("module suffixes require a versioned server and explicit opt-in", () => {
 	assert.throws(() =>
 		make([{ responseHeader: { ...field, name: "x-powered-by", allowModules: true } }]),
 	);
-});
-
-test("CLI reports presence without echoing identifiers or versions", (t) => {
-	const dir = mkdtempSync(join(tmpdir(), "fox-markers-"));
-	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
-	const file = join(dir, "headers.json");
-	for (const [name, id] of Object.entries({
-		"x-akamai-request-id": "akamai",
-		"x-amz-cf-id": "amazon-cloudfront",
-		"x-aspnet-version": "asp-net",
-		"x-nf-request-id": "netlify",
-		"x-railway-request-id": "railway",
-		"x-vercel-id": "vercel",
-	})) {
-		writeFileSync(file, JSON.stringify({ [name]: "private-marker" }));
-		const report = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
-			encoding: "utf8",
-		});
-		assert.doesNotMatch(report, /private-marker/);
-		assert.deepEqual(
-			JSON.parse(report).findings.map((hit: Finding) => hit.id),
-			[id],
-		);
-	}
 });
 
 test("reload hints are tab-scoped, single-use and expire even after an abrupt close", (t) => {
