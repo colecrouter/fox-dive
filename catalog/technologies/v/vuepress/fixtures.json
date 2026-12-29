@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"VuePress 1.9.10\">",
+    "<meta name=\"generator\" content=\"VuePress 2.0.0-rc.33\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"VitePress v2.0.0-alpha.21\">",
+    "<meta name=\"generator\" content=\"VuePressKit 2.0.0\">",
+    "<div id=\"app\"></div><script type=\"module\" src=\"/assets/app.js\"></script>"
+  ]
+}

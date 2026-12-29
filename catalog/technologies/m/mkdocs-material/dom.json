@@ -1,0 +1,8 @@
+[
+  {
+    "key": "mkdocsMaterialGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"mkdocs-\" i][content*=\", mkdocs-material-9.\" i]:not([content$=\", mkdocs-material-9.\" i])",
+    "reason": "The generator metadata names MkDocs and the Material theme.",
+    "specificity": "identifying"
+  }
+]

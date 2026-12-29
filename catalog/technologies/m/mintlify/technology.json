@@ -1,0 +1,14 @@
+{
+  "name": "Mintlify",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "documentation"
+  ],
+  "description": "Hosted documentation platform for Markdown, MDX and API references.",
+  "website": "https://www.mintlify.com/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

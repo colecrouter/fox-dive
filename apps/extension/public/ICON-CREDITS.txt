@@ -1032,6 +1032,7 @@ Simple Icons 16.41.0 (https://simpleicons.org/), CC0 1.0.
 https://creativecommons.org/publicdomain/zero/1.0/
 Brand names and trademarks belong to their respective owners.
 Simple Icons paths optimized with SVGO.
+mkdocs-material = materialformkdocs.svg
 lit-element = lit.svg
 lit-html = lit.svg
 stencil = stencil.svg
@@ -1388,3 +1389,165 @@ https://nextjs.org/favicon.ico
 48 px frame repackaged as PNG without changing pixels.
 https://vercel.com/geist/brands#usage
 Vercel, the Vercel design, Next.js and related marks, designs and logos are trademarks or registered trademarks of Vercel, Inc. or its affiliates in the US and other countries.
+
+Fern (fern.png)
+Unchanged 32 px Fern docs favicon from fern-api/fern, Apache License 2.0. The published Fern docs serve the same green sprig. The Apache 2.0 text is included in these credits.
+https://github.com/fern-api/fern/blob/bc479a4ddee3ef2e273d32c2d16633a9fa8dc16b/fern/images/favicon_32.png
+https://github.com/fern-api/fern/blob/bc479a4ddee3ef2e273d32c2d16633a9fa8dc16b/LICENSE
+https://www.apache.org/licenses/LICENSE-2.0
+
+GitBook (gitbook.svg)
+Unchanged standalone dark GitBook mark from the publisher’s brand kit. The kit supplies this version for light backgrounds and permits use in apps subject to its color, sizing and legibility guidance.
+https://gitbook.gitbook.io/brand-Assets/logos
+https://framerusercontent.com/images/hwz9nZ4nXolN7ygWyBO2KYAG24.svg
+
+HonKit (honkit.png)
+Unchanged 32 px favicon from the HonKit default theme. The theme is under Apache License 2.0 (HonKit contributors and FriendCode Inc.). The open-book artwork matches Twitter, Inc. and other contributors’ Twemoji U+1F4D6, CC BY 4.0. HonKit distributes a raster rendition. The Apache 2.0 text is included in these credits.
+https://github.com/honkit/honkit/blob/874cc5c18dfc584f59940dc9039b565d789f69df/packages/@honkit/theme-default/logo/favicon-32x32.png
+https://github.com/honkit/honkit/blob/874cc5c18dfc584f59940dc9039b565d789f69df/LICENSE
+https://github.com/honkit/honkit/blob/874cc5c18dfc584f59940dc9039b565d789f69df/packages/@honkit/theme-default/LICENSE
+https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4d6.svg
+https://github.com/twitter/twemoji/blob/v14.0.2/LICENSE-GRAPHICS
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright 2020-present azu.
+Copyright 2014 FriendCode Inc.
+
+mdBook (mdbook.png)
+The mdBook HTML theme’s black book favicon uses a separate CC BY 4.0 artwork license. The book design is attributed to Dave Gandy. Fox Dive resized the upstream PNG to 40 px.
+https://github.com/rust-lang/mdBook/blob/fa459cce6a11308d9e8e522ea98e7e194dc8ce65/crates/mdbook-html/front-end/images/favicon.png
+https://github.com/rust-lang/mdBook/blob/fa459cce6a11308d9e8e522ea98e7e194dc8ce65/crates/mdbook-html/front-end/images/LICENSE-CC-BY-4.0
+https://github.com/localizethedocs/static
+https://creativecommons.org/licenses/by/4.0/
+
+Mintlify (mintlify.svg)
+Two-tone Mintlify mark from its MIT-licensed documentation repository. Normalized opening-tag whitespace for archive compatibility. Copyright (c) 2023 Mintlify. The mark identifies the documentation platform.
+https://github.com/mintlify/docs/blob/f5b4446ca73ed79027dfbd88dcb169f9e2604385/images/home/mintlify-mark.svg
+https://github.com/mintlify/docs/blob/f5b4446ca73ed79027dfbd88dcb169f9e2604385/LICENSE
+
+MIT License
+
+Copyright (c) 2023 Mintlify
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Material for MkDocs (mkdocs-material.svg)
+The imported monochrome mark represents Material for MkDocs. The upstream artwork is from the Material theme’s MIT-licensed template assets. The original copyright and license ship alongside the Simple Icons credit.
+https://github.com/squidfunk/mkdocs-material/blob/9ff75d11838cc01615697884c0eb9eb55f4652ad/src/templates/.icons/logo-monochrome.svg
+https://github.com/squidfunk/mkdocs-material/blob/9ff75d11838cc01615697884c0eb9eb55f4652ad/LICENSE
+
+Copyright (c) 2016-2023 Martin Donath <martin.donath@squidfunk.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+ReadMe (readme.png)
+White book mark on blue from ReadMe’s markdown repository, resized to 40 px. The book shape also appears in the publisher’s current favicon. The asset is distributed under the repository’s ISC license, Copyright (c) 2020, ReadMe.
+https://github.com/readmeio/markdown/blob/a97a15a54f47a2143eb8d94f674a4a784aeffa95/example/img/readme-logo-white-on-blue.png
+https://github.com/readmeio/markdown/blob/a97a15a54f47a2143eb8d94f674a4a784aeffa95/LICENSE
+https://readme.com/favicons/favicon-213aff.ico
+
+Copyright (c) 2020, ReadMe
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+Starlight (starlight.png)
+The official Starlight docs favicon from the MIT-licensed Starlight repository, rendered to PNG at 40 px with its original gold gradient and transparent background. Copyright (c) 2023 Astro contributors.
+https://github.com/withastro/starlight/blob/ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b/docs/public/favicon.svg
+https://github.com/withastro/starlight/blob/ea2fd28b3ee3bba3ae4b55409af02d993ab7be8b/LICENSE
+
+MIT License
+
+Copyright (c) 2023 [Astro contributors](https://github.com/withastro/starlight/graphs/contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+VuePress (vuepress.png)
+VuePress docs artwork showing a book with a Vue mark and Markdown badge, resized to 40 px. The VuePress Community distributes the source artwork under the docs repository’s MIT license.
+https://github.com/vuepress/docs/blob/b856ea36363aa051a22840bfecf4da757eb58d30/docs/.vuepress/public/images/hero.png
+https://github.com/vuepress/docs/blob/b856ea36363aa051a22840bfecf4da757eb58d30/LICENSE
+https://vuepress.vuejs.org/guide/assets.html
+
+The MIT License (MIT)
+
+Copyright (c) 2018-present, VuePress Community
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Zensical (zensical.png)
+Black symbol-only mark (Zensical-Black-Logomark.svg) from Zensical LLC’s official press kit, rendered to PNG at 40 px. Canvas proportions and supplied clear space are preserved. The brand guidelines allow software directory use and require the logo to retain its original appearance.
+https://zensical.org/about/press-kit/
+https://zensical.org/zensical-press-kit.zip

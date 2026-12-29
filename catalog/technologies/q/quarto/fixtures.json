@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"quarto-1.12.4\">",
+    "<meta name=\"generator\" content=\"quarto-1.9.18\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"pandoc\">",
+    "<meta name=\"generator\" content=\"bookdown 0.45\">",
+    "<meta name=\"generator\" content=\"quarto-\">",
+    "<link rel=\"stylesheet\" href=\"site_libs/bootstrap/bootstrap.min.css\"><main>Field guide</main>"
+  ]
+}

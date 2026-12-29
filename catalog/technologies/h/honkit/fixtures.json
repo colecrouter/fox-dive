@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"HonKit 8.1.0\">",
+    "<head><meta name=\"generator\" content=\"HonKit 6.0.0\"></head><body><main>Field guide</main></body>"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"GitBook 3.2.3\"><div class=\"book\"></div>",
+    "<meta name=\"generator\" content=\"GitBook (a1b2c3d)\">",
+    "<link rel=\"stylesheet\" href=\"gitbook/style.css\"><div class=\"book\"></div>"
+  ]
+}

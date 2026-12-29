@@ -1,0 +1,8 @@
+[
+  {
+    "key": "mintlifyGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"Mintlify\" i]",
+    "reason": "The document declares Mintlify as its generator.",
+    "specificity": "identifying"
+  }
+]

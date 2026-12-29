@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.8.3\">",
+    "<meta name=\"generator\" content=\"mkdocs-1.5.3, mkdocs-material-9.5.3\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"mkdocs-1.6.1\">",
+    "<meta name=\"generator\" content=\"mkdocs-material-fork-9.6.0\">",
+    "<meta name=\"generator\" content=\"zensical-0.0.67\"><script id=\"__config\" type=\"application/json\">{}</script>",
+    "<meta name=\"description\" content=\"mkdocs-1.6.1, mkdocs-material-9.8.3\">",
+    "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-fork-9.6.0\">"
+  ]
+}

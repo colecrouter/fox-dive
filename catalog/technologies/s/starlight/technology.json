@@ -1,0 +1,14 @@
+{
+  "name": "Starlight",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Documentation site framework built on Astro.",
+  "website": "https://starlight.astro.build/",
+  "status": "supported",
+  "icon": "icon.png"
+}

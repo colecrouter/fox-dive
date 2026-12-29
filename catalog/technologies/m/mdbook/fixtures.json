@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<nav id=\"mdbook-sidebar\"><mdbook-sidebar-scrollbox></mdbook-sidebar-scrollbox></nav><div id=\"mdbook-page-wrapper\"><main>Field guide</main></div>",
+    "<nav class=\"sidebar\" id=\"mdbook-sidebar\"><mdbook-sidebar-scrollbox class=\"sidebar-scrollbox\"></mdbook-sidebar-scrollbox></nav><div id=\"mdbook-page-wrapper\" class=\"page-wrapper\"><main>Equipment</main></div>"
+  ],
+  "negative": [
+    "<nav class=\"sidebar\" id=\"sidebar\"></nav><div class=\"page-wrapper\" id=\"page-wrapper\"></div>",
+    "<nav id=\"mdbook-sidebar\"><mdbook-sidebar-scrollbox></mdbook-sidebar-scrollbox></nav>",
+    "<nav id=\"mdbook-sidebar\"></nav><div id=\"mdbook-page-wrapper\"></div>",
+    "<template><nav id=\"mdbook-sidebar\"><mdbook-sidebar-scrollbox></mdbook-sidebar-scrollbox></nav><div id=\"mdbook-page-wrapper\"></div></template>"
+  ]
+}

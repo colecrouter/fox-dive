@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"GitBook (a1b2c3d)\">",
+    "<meta name=\"generator\" content=\"GitBook 3.2.3\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"HonKit 6.0.0\">",
+    "<meta name=\"generator\" content=\"GitBookPress 3.2.3\">",
+    "<meta name=\"generator\" content=\"GitBook ()\">",
+    "<meta name=\"description\" content=\"GitBook (a1b2c3d)\"><iframe src=\"https://handbook.gitbook.io/docs\"></iframe>",
+    "<img src=\"https://handbook-files.gitbook.io/field-guide.png\">"
+  ]
+}

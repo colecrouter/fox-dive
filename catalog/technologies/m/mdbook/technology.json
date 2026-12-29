@@ -1,0 +1,14 @@
+{
+  "name": "mdBook",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Static generator for books and documentation written in Markdown.",
+  "website": "https://rust-lang.github.io/mdBook/",
+  "status": "supported",
+  "icon": "icon.png"
+}

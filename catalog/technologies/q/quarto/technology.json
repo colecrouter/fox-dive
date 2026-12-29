@@ -1,0 +1,13 @@
+{
+  "name": "Quarto",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Scientific and technical publishing system for websites, books, articles and presentations.",
+  "website": "https://quarto.org/",
+  "status": "supported"
+}

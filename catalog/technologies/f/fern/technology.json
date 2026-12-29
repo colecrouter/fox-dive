@@ -1,0 +1,14 @@
+{
+  "name": "Fern",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "documentation"
+  ],
+  "description": "Platform that generates and publishes developer documentation and API references.",
+  "website": "https://buildwithfern.com/",
+  "status": "supported",
+  "icon": "icon.png"
+}

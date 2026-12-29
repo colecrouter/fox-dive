@@ -83,7 +83,7 @@ The [development replay](evaluation.md#catalog-wide-development-check) checks th
 | [redux-thunk](../catalog/technologies/r/redux-thunk/) | 2 | javascript | Ambiguous attribution. The research-only middleware supplies insufficient independent evidence. | Keep below threshold until distinguishable from other small middleware. |
 | [tanstack-react-query](../catalog/technologies/t/tanstack-react-query/) | 1 | — | Ambiguous attribution. One direct source group survives in this build. | Test for a second independent source group with shared-dependency controls. |
 
-## supported (268)
+## supported (280)
 
 ### Recorded gaps (131)
 
@@ -223,36 +223,36 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [wpforms](../catalog/technologies/w/wpforms/) | runtime, javascript, css, responseHeaders, serverTiming | — |
 | [yui](../catalog/technologies/y/yui/) | javascript | — |
 
-### No research record (84)
+### No research record (96)
 
 Check existing tests, notes and independent reports before assigning new research.
 
-- **A** [affirm](../catalog/technologies/a/affirm/), [ajv](../catalog/technologies/a/ajv/), [animejs](../catalog/technologies/a/animejs/), [apple-pay](../catalog/technologies/a/apple-pay/), [axios](../catalog/technologies/a/axios/)
+- **A** [affirm](../catalog/technologies/a/affirm/), [ajv](../catalog/technologies/a/ajv/), [animejs](../catalog/technologies/a/animejs/), [antora](../catalog/technologies/a/antora/), [apple-pay](../catalog/technologies/a/apple-pay/), [axios](../catalog/technologies/a/axios/)
 - **B** [big-js](../catalog/technologies/b/big-js/)
 - **C** [canvas-confetti](../catalog/technologies/c/canvas-confetti/), [cart-functionality](../catalog/technologies/c/cart-functionality/), [cdnjs](../catalog/technologies/c/cdnjs/), [chakra-ui](../catalog/technologies/c/chakra-ui/), [chroma-js](../catalog/technologies/c/chroma-js/), [cloudflare-web-analytics](../catalog/technologies/c/cloudflare-web-analytics/), [culori](../catalog/technologies/c/culori/)
 - **D** [d3-color](../catalog/technologies/d/d3-color/), [d3-ease](../catalog/technologies/d/d3-ease/), [d3-format](../catalog/technologies/d/d3-format/), [d3-interpolate](../catalog/technologies/d/d3-interpolate/), [d3-path](../catalog/technologies/d/d3-path/), [d3-scale](../catalog/technologies/d/d3-scale/), [d3-selection](../catalog/technologies/d/d3-selection/), [d3-time](../catalog/technologies/d/d3-time/), [date-fns](../catalog/technologies/d/date-fns/), [dayjs](../catalog/technologies/d/dayjs/), [dexie](../catalog/technologies/d/dexie/), [docusaurus](../catalog/technologies/d/docusaurus/)
 - **E** [effect](../catalog/technologies/e/effect/)
-- **F** [fast-xml-parser](../catalog/technologies/f/fast-xml-parser/), [floating-ui-core](../catalog/technologies/f/floating-ui-core/), [floating-ui-dom](../catalog/technologies/f/floating-ui-dom/)
-- **G** [ghost](../catalog/technologies/g/ghost/), [google-analytics](../catalog/technologies/g/google-analytics/), [gsap](../catalog/technologies/g/gsap/)
-- **H** [hexo](../catalog/technologies/h/hexo/), [highlight-js](../catalog/technologies/h/highlight-js/), [hotjar](../catalog/technologies/h/hotjar/), [htm](../catalog/technologies/h/htm/), [hugo](../catalog/technologies/h/hugo/)
+- **F** [fast-xml-parser](../catalog/technologies/f/fast-xml-parser/), [fern](../catalog/technologies/f/fern/), [floating-ui-core](../catalog/technologies/f/floating-ui-core/), [floating-ui-dom](../catalog/technologies/f/floating-ui-dom/)
+- **G** [ghost](../catalog/technologies/g/ghost/), [gitbook](../catalog/technologies/g/gitbook/), [google-analytics](../catalog/technologies/g/google-analytics/), [gsap](../catalog/technologies/g/gsap/)
+- **H** [hexo](../catalog/technologies/h/hexo/), [highlight-js](../catalog/technologies/h/highlight-js/), [honkit](../catalog/technologies/h/honkit/), [hotjar](../catalog/technologies/h/hotjar/), [htm](../catalog/technologies/h/htm/), [hugo](../catalog/technologies/h/hugo/)
 - **I** [idb](../catalog/technologies/i/idb/), [immer](../catalog/technologies/i/immer/)
 - **J** [jotai](../catalog/technologies/j/jotai/)
 - **K** [klaviyo](../catalog/technologies/k/klaviyo/), [klaviyo-reviews](../catalog/technologies/k/klaviyo-reviews/), [ky](../catalog/technologies/k/ky/)
 - **L** [lit](../catalog/technologies/l/lit/), [lodash-es](../catalog/technologies/l/lodash-es/), [luxon](../catalog/technologies/l/luxon/)
-- **M** [mobx](../catalog/technologies/m/mobx/), [moment](../catalog/technologies/m/moment/), [motion](../catalog/technologies/m/motion/), [msgpackr](../catalog/technologies/m/msgpackr/)
+- **M** [mdbook](../catalog/technologies/m/mdbook/), [mintlify](../catalog/technologies/m/mintlify/), [mkdocs-material](../catalog/technologies/m/mkdocs-material/), [mobx](../catalog/technologies/m/mobx/), [moment](../catalog/technologies/m/moment/), [motion](../catalog/technologies/m/motion/), [msgpackr](../catalog/technologies/m/msgpackr/)
 - **N** [numeral](../catalog/technologies/n/numeral/)
 - **O** [open-graph](../catalog/technologies/o/open-graph/)
 - **P** [pako](../catalog/technologies/p/pako/), [papaparse](../catalog/technologies/p/papaparse/), [pinia](../catalog/technologies/p/pinia/), [plausible](../catalog/technologies/p/plausible/), [preact-signals](../catalog/technologies/p/preact-signals/), [preact-signals-core](../catalog/technologies/p/preact-signals-core/), [priority-hints](../catalog/technologies/p/priority-hints/), [prismjs](../catalog/technologies/p/prismjs/)
-- **Q** [qs](../catalog/technologies/q/qs/)
-- **R** [ramda](../catalog/technologies/r/ramda/), [react-hook-form](../catalog/technologies/r/react-hook-form/), [react-redux](../catalog/technologies/r/react-redux/), [redux](../catalog/technologies/r/redux/), [redux-toolkit](../catalog/technologies/r/redux-toolkit/), [reselect](../catalog/technologies/r/reselect/), [rxjs](../catalog/technologies/r/rxjs/)
-- **S** [sanitize-html](../catalog/technologies/s/sanitize-html/), [smile](../catalog/technologies/s/smile/), [superjson](../catalog/technologies/s/superjson/), [swr](../catalog/technologies/s/swr/)
+- **Q** [qs](../catalog/technologies/q/qs/), [quarto](../catalog/technologies/q/quarto/)
+- **R** [ramda](../catalog/technologies/r/ramda/), [react-hook-form](../catalog/technologies/r/react-hook-form/), [react-redux](../catalog/technologies/r/react-redux/), [readme](../catalog/technologies/r/readme/), [redux](../catalog/technologies/r/redux/), [redux-toolkit](../catalog/technologies/r/redux-toolkit/), [reselect](../catalog/technologies/r/reselect/), [rxjs](../catalog/technologies/r/rxjs/)
+- **S** [sanitize-html](../catalog/technologies/s/sanitize-html/), [smile](../catalog/technologies/s/smile/), [starlight](../catalog/technologies/s/starlight/), [superjson](../catalog/technologies/s/superjson/), [swr](../catalog/technologies/s/swr/)
 - **T** [tailwind-merge](../catalog/technologies/t/tailwind-merge/), [tanstack-query](../catalog/technologies/t/tanstack-query/), [tanstack-react-query](../catalog/technologies/t/tanstack-react-query/)
 - **U** [uuid](../catalog/technologies/u/uuid/)
-- **V** [valibot](../catalog/technologies/v/valibot/), [vitepress](../catalog/technologies/v/vitepress/), [vueuse-core](../catalog/technologies/v/vueuse-core/)
+- **V** [valibot](../catalog/technologies/v/valibot/), [vitepress](../catalog/technologies/v/vitepress/), [vuepress](../catalog/technologies/v/vuepress/), [vueuse-core](../catalog/technologies/v/vueuse-core/)
 - **W** [wordpress](../catalog/technologies/w/wordpress/)
 - **X** [xstate](../catalog/technologies/x/xstate/)
 - **Y** [yaml](../catalog/technologies/y/yaml/), [yup](../catalog/technologies/y/yup/)
-- **Z** [zod](../catalog/technologies/z/zod/)
+- **Z** [zensical](../catalog/technologies/z/zensical/), [zod](../catalog/technologies/z/zod/)
 
 ## experimental (5)
 

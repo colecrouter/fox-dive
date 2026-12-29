@@ -1,0 +1,8 @@
+[
+  {
+    "key": "antoraGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"Antora \" i]:not([content=\"Antora \" i])",
+    "reason": "The document declares Antora as its generator.",
+    "specificity": "identifying"
+  }
+]

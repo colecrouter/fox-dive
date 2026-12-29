@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Astro v7.5.3\"><meta name=\"generator\" content=\"Starlight v0.43.4\">",
+    "<meta name=\"generator\" content=\"Astro v5.17.1\"><meta name=\"generator\" content=\"Starlight v0.32.6\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Astro v7.5.3\"><astro-island component-url=\"/_astro/ui.js\"></astro-island>",
+    "<meta name=\"generator\" content=\"StarlightKit v0.43.4\">",
+    "<meta name=\"generator\" content=\"Starlight v\">",
+    "<link rel=\"stylesheet\" href=\"/_astro/common.css\"><html data-has-sidebar></html>"
+  ]
+}

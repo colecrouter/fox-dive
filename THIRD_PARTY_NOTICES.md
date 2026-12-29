@@ -38,6 +38,8 @@ The [Emotion favicon](catalog/technologies/e/emotion/notes.md#icon-source) has n
 
 The [packaged credits](apps/extension/public/ICON-CREDITS.txt) include the sources and MIT notices for [Livewire](catalog/technologies/l/livewire/notes.md#popup-icon), [Mantine](catalog/technologies/m/mantine/notes.md#popup-icon), [ProseMirror](catalog/technologies/p/prosemirror/notes.md#popup-icon) and [styled-components](catalog/technologies/s/styled-components/notes.md#popup-icon). [Read the Docs](catalog/technologies/r/read-the-docs/notes.md#popup-icon) supplies its dark logo under CC BY 4.0 with brand guidelines. The [Video.js](catalog/technologies/v/video-js/notes.md#popup-icon) avatar ships unchanged with the Apache 2.0 license and upstream notice. The credits also identify the [Simple Icons](https://github.com/simple-icons/simple-icons/tree/16.41.0) paths and their CC0 terms.
 
+The [packaged icon credits](apps/extension/public/ICON-CREDITS.txt) include the sources, artwork licenses and publisher guidelines for the documentation tools. They retain the repository license notices for Fern, HonKit, Material for MkDocs, Mintlify, ReadMe, Starlight and VuePress, along with the separate Twemoji and mdBook artwork credits.
+
 ## Fingerprint inputs
 
 The [reference workflow](docs/fingerprints.md) records package names, releases, source URLs, integrity values and upstream license labels in catalogue locks. The generated notice lists direct production references and comparison packages separately from bundled software. Some inputs only inform collision checks.

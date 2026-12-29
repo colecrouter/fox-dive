@@ -1,0 +1,14 @@
+{
+  "name": "HonKit",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Static generator for Markdown books and documentation, forked from GitBook.",
+  "website": "https://honkit.netlify.app/",
+  "status": "supported",
+  "icon": "icon.png"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Material for MkDocs",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "styling",
+    "documentation"
+  ],
+  "description": "Documentation theme and extensions for the MkDocs static site generator.",
+  "website": "https://squidfunk.github.io/mkdocs-material/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

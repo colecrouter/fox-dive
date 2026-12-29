@@ -1,0 +1,8 @@
+[
+  {
+    "key": "mdbookLayout",
+    "selector": "body:has(nav#mdbook-sidebar > mdbook-sidebar-scrollbox) div#mdbook-page-wrapper",
+    "reason": "The document contains the mdBook sidebar component and page wrapper.",
+    "specificity": "distinctive"
+  }
+]

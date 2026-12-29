@@ -1,0 +1,8 @@
+[
+  {
+    "key": "quartoGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"quarto-\" i]:not([content=\"quarto-\" i])",
+    "reason": "The document declares Quarto as its generator.",
+    "specificity": "identifying"
+  }
+]

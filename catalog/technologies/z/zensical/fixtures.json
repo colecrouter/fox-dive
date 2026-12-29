@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"zensical-0.1.7\">",
+    "<meta name=\"generator\" content=\"zensical-0.0.67\"><script id=\"__config\" type=\"application/json\">{}</script>"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"mkdocs-1.6.1, mkdocs-material-9.8.3\"><script id=\"__config\" type=\"application/json\">{}</script>",
+    "<meta name=\"generator\" content=\"zensical-\">",
+    "<meta name=\"description\" content=\"zensical-0.1.7\">"
+  ]
+}

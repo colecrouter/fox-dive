@@ -1,0 +1,14 @@
+{
+  "name": "Zensical",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Static documentation generator with support for many MkDocs configurations.",
+  "website": "https://zensical.org/",
+  "status": "supported",
+  "icon": "icon.png"
+}

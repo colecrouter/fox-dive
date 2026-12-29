@@ -1,0 +1,8 @@
+[
+  {
+    "key": "readmeHub",
+    "selector": "head:has(> meta[name=\"readme-deploy\"][content]:not([content=\"\"])) > meta[name=\"readme-subdomain\"][content]:not([content=\"\"])",
+    "reason": "The document head declares a ReadMe deployment version and project subdomain.",
+    "specificity": "distinctive"
+  }
+]

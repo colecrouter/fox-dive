@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<head><meta name=\"fern-docs-build\" content='{\"renderer\":\"static\",\"version\":\"1.1.32\"}'></head><body id=\"fern-docs\"><main>Field guide</main></body>",
+    "<head><meta name=\"fern-docs-build\" content='{\"renderer\":\"static\",\"version\":\"1.2.0\"}'></head><body id=\"fern-docs\" data-theme=\"default\"></body>"
+  ],
+  "negative": [
+    "<body id=\"fern-docs\"><main>Fern field guide</main></body>",
+    "<head><meta name=\"fern-docs-build\" content='{\"renderer\":\"static\"}'></head><body></body>",
+    "<head><meta name=\"fern-docs-build\" content=\"static\"></head><body id=\"fern-docs\"></body>",
+    "<meta name=\"generator\" content=\"Astro v7.5.2\"><astro-island component-url=\"/_astro/ui.js\"></astro-island>"
+  ]
+}

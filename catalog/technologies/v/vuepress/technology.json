@@ -1,0 +1,14 @@
+{
+  "name": "VuePress",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Vue-powered static site generator for Markdown documentation.",
+  "website": "https://vuepress.vuejs.org/",
+  "status": "supported",
+  "icon": "icon.png"
+}

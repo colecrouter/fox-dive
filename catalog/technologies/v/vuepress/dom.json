@@ -1,0 +1,8 @@
+[
+  {
+    "key": "vuepressGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"VuePress \" i]:not([content=\"VuePress \" i])",
+    "reason": "The document declares VuePress as its generator.",
+    "specificity": "identifying"
+  }
+]

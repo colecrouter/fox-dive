@@ -1,0 +1,13 @@
+{
+  "name": "Antora",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "ssg",
+    "documentation"
+  ],
+  "description": "Static documentation generator for versioned AsciiDoc projects.",
+  "website": "https://antora.org/",
+  "status": "supported"
+}

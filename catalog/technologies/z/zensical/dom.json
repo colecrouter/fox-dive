@@ -1,0 +1,8 @@
+[
+  {
+    "key": "zensicalGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"zensical-\" i]:not([content=\"zensical-\" i])",
+    "reason": "The document declares Zensical as its generator.",
+    "specificity": "identifying"
+  }
+]

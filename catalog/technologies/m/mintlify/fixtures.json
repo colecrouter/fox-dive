@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Mintlify\">",
+    "<meta data-mint-head name=\"generator\" content=\"Mintlify\"><main>Field guide</main>"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Mintlify SDK\">",
+    "<meta name=\"generator\" content=\"Next.js\"><div id=\"mintlify-documentation\"></div>",
+    "<meta name=\"description\" content=\"Mintlify\"><a href=\"https://www.mintlify.com/docs\">Manual</a>"
+  ]
+}

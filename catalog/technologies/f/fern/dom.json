@@ -1,0 +1,8 @@
+[
+  {
+    "key": "fernBuild",
+    "selector": "html:has(> body#fern-docs) > head > meta[name=\"fern-docs-build\"][content^='{\"renderer\":\"']",
+    "reason": "Fern declares its renderer and uses its documentation body ID.",
+    "specificity": "distinctive"
+  }
+]

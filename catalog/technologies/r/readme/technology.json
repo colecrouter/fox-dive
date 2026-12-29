@@ -1,0 +1,14 @@
+{
+  "name": "ReadMe",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "documentation"
+  ],
+  "description": "Hosted developer hubs and interactive API documentation.",
+  "website": "https://readme.com/",
+  "status": "supported",
+  "icon": "icon.png"
+}

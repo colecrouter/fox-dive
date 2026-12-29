@@ -1,0 +1,8 @@
+[
+  {
+    "key": "starlightGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"Starlight v\" i]:not([content=\"Starlight v\" i])",
+    "reason": "The document declares Starlight as its generator.",
+    "specificity": "identifying"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "honkitGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"HonKit \" i]:not([content=\"HonKit \" i])",
+    "reason": "The document declares HonKit as its generator.",
+    "specificity": "identifying"
+  }
+]

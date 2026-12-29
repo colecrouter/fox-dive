@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Antora 3.2.0\">",
+    "<meta name=\"generator\" content=\"Antora 3.1.12-rc.1\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+    "<meta name=\"generator\" content=\"AntoraUI 3.2.0\">",
+    "<head><meta name=\"description\" content=\"Antora 3.2.0\"></head><link rel=\"stylesheet\" href=\"../../_/css/site.css\">"
+  ]
+}

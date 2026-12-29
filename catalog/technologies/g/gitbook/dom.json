@@ -1,0 +1,14 @@
+[
+  {
+    "key": "gitbookGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"GitBook (\" i][content$=\")\"]:not([content=\"GitBook ()\" i])",
+    "reason": "The document declares a GitBook build revision as its generator.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "gitbookLegacyGenerator",
+    "selector": "head > meta[name=\"generator\" i][content^=\"GitBook 3.\" i]",
+    "reason": "The document declares the classic GitBook generator.",
+    "specificity": "identifying"
+  }
+]

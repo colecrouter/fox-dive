@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<meta name=\"readme-deploy\" content=\"5.1016.0\"><meta name=\"readme-subdomain\" content=\"example\">",
+    "<head><meta name=\"readme-subdomain\" content=\"manual\"><meta name=\"readme-deploy\" content=\"5.1016.0\"></head><body id=\"enterprise\"></body>"
+  ],
+  "negative": [
+    "<meta name=\"readme-deploy\" content=\"5.1016.0\">",
+    "<meta name=\"readme-subdomain\" content=\"manual\">",
+    "<meta name=\"readme-deploy\" content=\"\"><meta name=\"readme-subdomain\" content=\"manual\">",
+    "<title>README</title><article class=\"markdown-body\">API examples</article>",
+    "<iframe src=\"https://example.readme.io/docs\"></iframe>"
+  ]
+}

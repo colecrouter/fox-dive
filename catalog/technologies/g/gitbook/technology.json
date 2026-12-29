@@ -1,0 +1,14 @@
+{
+  "name": "GitBook",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "documentation"
+  ],
+  "description": "Platform and legacy toolchain for publishing books and documentation.",
+  "website": "https://www.gitbook.com/",
+  "status": "supported",
+  "icon": "icon.svg"
+}
