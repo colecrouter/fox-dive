@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { JSDOM } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
-import { analyze } from "../apps/extension/worker.mts";
-import type { ScanRequest, WorkerReply } from "../apps/extension/messages.mts";
+import { analyze } from "../apps/extension/scan/worker.mts";
+import type { ScanRequest, WorkerReply } from "../apps/extension/scan/messages.mts";
 
 test("scan requests omit credentials and referrers and keep script data out of replies", async (t) => {
 	const { window } = new JSDOM(

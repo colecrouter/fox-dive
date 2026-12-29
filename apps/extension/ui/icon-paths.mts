@@ -16,21 +16,7 @@ type IconRow = {
 	finding: { layers?: string[] };
 };
 
-export function technologyIcon(row: IconRow, src?: string): SVGSVGElement | HTMLImageElement {
-	if (src) {
-		const image = document.createElement("img");
-		image.alt = "";
-		image.onerror = () => image.replaceWith(technologyIcon(row));
-		image.src = src;
-		return image;
-	}
+export function fallbackIconPath(row: IconRow) {
 	const layer = row.info?.layers[0] ?? row.finding.layers?.[0] ?? "library";
-	const ns = "http://www.w3.org/2000/svg";
-	const svg = document.createElementNS(ns, "svg");
-	svg.setAttribute("viewBox", "0 0 20 20");
-	svg.setAttribute("aria-hidden", "true");
-	const path = document.createElementNS(ns, "path");
-	path.setAttribute("d", row.library ? paths.library : (paths[layer] ?? paths.library));
-	svg.append(path);
-	return svg;
+	return row.library ? paths.library : (paths[layer] ?? paths.library);
 }

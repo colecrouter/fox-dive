@@ -307,6 +307,7 @@ try {
             sections.every(section => {
               const heading = section.querySelector("h2");
               return getComputedStyle(heading).position === "sticky" &&
+                getComputedStyle(heading).backgroundColor === getComputedStyle(sections[0].querySelector("h2")).backgroundColor &&
                 Number(heading.querySelector("span").textContent) === section.querySelectorAll("details").length;
             });
         })()`),
@@ -324,7 +325,9 @@ try {
           await frame();
           const article = row.querySelector("article");
           const visible = article.querySelector(".source").getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom;
-          const correct = article.querySelector(".tags li")?.textContent === "State management" &&
+          const tag = article.querySelector(".tags li");
+          const correct = tag?.textContent === "State management" &&
+            getComputedStyle(tag).backgroundColor === getComputedStyle(article.querySelector(".source .index")).backgroundColor &&
             article.querySelector("a")?.hostname === "redux-toolkit.js.org" &&
             article.querySelector(".source .index")?.textContent === "#1";
           summary.click();
@@ -363,7 +366,7 @@ try {
 		await checkForm(toolkitRow + " .correction", "incorrect-detection.yml", {
 			technology: "Redux Toolkit",
 			confidence: await popup.evaluate<string>(
-				`document.querySelector('${toolkitRow}').closest("details").querySelector(".tag").textContent`,
+				`document.querySelector('${toolkitRow}').closest("details").querySelector("[data-confidence]").textContent`,
 			),
 		});
 		await checkForm("#extension-bug", "extension-bug.yml");

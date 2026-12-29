@@ -1,0 +1,444 @@
+/*
+ * Design system. Only this block may contain literal colours, text sizes,
+ * weights, corners or spacing.
+ *
+ * Ramps: each family has one hue and each step has one lightness, so contrast depends on the
+ * steps and not the hue. Text at 600 or darker is readable on white, 100 and 200. Step 500 is
+ * for marks only.
+ *
+ * Roles: what a colour is for. Components use roles and never ramp steps. When no role fits,
+ * that is a design decision for the maintainer.
+ */
+:root {
+	--l-100: 0.96;
+	--l-200: 0.92;
+	--l-500: 0.655;
+	--l-600: 0.49;
+	--l-700: 0.43;
+	--l-900: 0.295;
+
+	--teal-100: oklch(var(--l-100) 0.016 205);
+	--teal-200: oklch(var(--l-200) 0.028 205);
+	--navy-600: oklch(var(--l-600) 0.041 247);
+	--navy-700: oklch(var(--l-700) 0.041 247);
+	--navy-900: oklch(var(--l-900) 0.045 247);
+	--denim-100: oklch(var(--l-100) 0.018 256);
+	--denim-700: oklch(var(--l-700) 0.099 256);
+	--blue-600: oklch(var(--l-600) 0.15 253.5);
+	--blue-700: oklch(var(--l-700) 0.133 253.5);
+	--orange-500: oklch(var(--l-500) 0.196 42);
+	--crimson-700: oklch(var(--l-700) 0.171 18);
+	--yellow-100: oklch(var(--l-100) 0.062 95);
+	--yellow-700: oklch(var(--l-700) 0.087 85);
+	--green-100: oklch(var(--l-100) 0.022 157);
+	--green-700: oklch(var(--l-700) 0.075 157);
+
+	/* Surfaces. White holds results. The panel is the only tinted ground. */
+	--surface: #ffffff;
+	--panel: var(--teal-100);
+	--line: var(--teal-200);
+
+	/* Text. */
+	--ink: var(--navy-900);
+	--muted-ink: var(--navy-600);
+
+	/* Primary: things people can act on, keyboard focus and progress. Never plain text. */
+	--primary: var(--blue-600);
+	--primary-hover: var(--blue-700);
+	--on-primary: #ffffff;
+
+	/* Accent: marks the open row, and nothing else. */
+	--accent: var(--orange-500);
+
+	/* Status. Pair a failure message with an icon. */
+	--error-ink: var(--crimson-700);
+	--warning-ink: var(--yellow-700);
+	--warning-surface: var(--yellow-100);
+	--confirmed-ink: var(--green-700);
+	--confirmed-surface: var(--green-100);
+	--likely-ink: var(--denim-700);
+	--likely-surface: var(--denim-100);
+
+	/* Badges and tags without a status. */
+	--neutral-ink: var(--navy-700);
+	--neutral-surface: var(--teal-200);
+
+	/* Header artwork, and the shadow under the results. */
+	--brand: #07347a;
+	--on-brand: #ffffff;
+	--shadow: #172f4314;
+
+	/* Text. Small is for badges and supporting detail, and row is for technology names. */
+	--text-small: 11px;
+	--text-body: 12px;
+	--text-row: 13px;
+	--text-title: 15px;
+	--weight-regular: 400;
+	--weight-strong: 600;
+
+	/* Product name in the header, and its smaller side panel size. */
+	--text-brand: 26px;
+	--text-brand-compact: 21px;
+	--weight-brand: 800;
+
+	/* Corners. Small is for badges, control for buttons and inset panels. */
+	--corner-small: 5px;
+	--corner-control: 8px;
+	--corner-card: 15px;
+
+	/* Space, for every margin, padding and gap. Indents add a step to an icon size. */
+	--space-2: 2px;
+	--space-4: 4px;
+	--space-6: 6px;
+	--space-8: 8px;
+	--space-10: 10px;
+	--space-14: 14px;
+	--icon: 20px;
+	--glyph: 16px;
+
+	/* Header spacing fits the artwork, so it stays off the scale. */
+	--header-padding: 30px 25px;
+	--header-padding-compact: 14px 20px 30px;
+	--header-overlap: -20px;
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	width: 396px;
+	max-height: 590px;
+	display: flex;
+	flex-direction: column;
+	background: var(--panel);
+	color: var(--ink);
+	font:
+		var(--text-row)/1.45 system-ui,
+		sans-serif;
+}
+header {
+	flex: none;
+	aspect-ratio: 3 / 1;
+	background: var(--brand) url(../hero.svg) right center / cover no-repeat;
+	color: var(--on-brand);
+	font-weight: var(--weight-brand);
+	font-size: var(--text-brand);
+	letter-spacing: -1px;
+	padding: var(--header-padding);
+}
+main {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	background: var(--surface);
+	border-radius: var(--corner-card);
+	margin: var(--header-overlap) var(--space-10) 0;
+	box-shadow:
+		0 3px 12px var(--shadow),
+		0 1px 2px var(--shadow);
+}
+strong,
+b,
+h3 {
+	font-weight: var(--weight-strong);
+}
+summary {
+	display: flex;
+	align-items: center;
+	gap: var(--space-8);
+}
+.skipped-link {
+	display: inline;
+	font: inherit;
+	font-weight: var(--weight-strong);
+	height: auto;
+	border: none;
+	background: transparent;
+	color: var(--warning-ink);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	padding: var(--space-2) 0;
+	border-radius: var(--corner-small);
+}
+.guidance {
+	margin: 0 var(--space-14) var(--space-10);
+	padding: var(--space-10) var(--space-10);
+	border-radius: var(--corner-control);
+	background: var(--panel);
+}
+.guidance p {
+	padding: 0;
+	line-height: 1.5;
+}
+.guidance p + p {
+	margin-top: var(--space-6);
+}
+.guidance strong {
+	color: var(--ink);
+}
+button {
+	display: grid;
+	place-items: center;
+	padding: 0 var(--space-10);
+	flex: none;
+	height: 32px;
+	border: 1px solid var(--primary);
+	border-radius: var(--corner-control);
+	color: var(--on-primary);
+	background: var(--primary);
+	font:
+		var(--weight-strong) var(--text-body) system-ui,
+		sans-serif;
+	cursor: pointer;
+}
+summary:hover {
+	background: var(--panel);
+}
+button:disabled {
+	opacity: 0.55;
+	cursor: wait;
+}
+:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: -2px;
+}
+h1,
+footer,
+p {
+	font-size: var(--text-body);
+	color: var(--muted-ink);
+	font-weight: var(--weight-regular);
+}
+h1 {
+	margin: var(--space-6) var(--space-14) var(--space-10);
+}
+#content {
+	overflow: auto;
+	scrollbar-width: thin;
+	scroll-padding-top: 32px;
+	overscroll-behavior: contain;
+	border-radius: 0 0 var(--corner-card) var(--corner-card);
+}
+details {
+	border-top: 1px solid var(--line);
+}
+summary {
+	min-height: 38px;
+	padding: var(--space-8) var(--space-14);
+	font-weight: var(--weight-strong);
+	cursor: pointer;
+	overflow-wrap: anywhere;
+	list-style: none;
+}
+summary::after {
+	content: "";
+	width: 5px;
+	height: 5px;
+	flex: none;
+	border: solid var(--muted-ink);
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(-45deg);
+	margin: 0 var(--space-4);
+}
+details[open] > summary::after {
+	transform: rotate(45deg);
+}
+p {
+	margin: 0;
+	padding: 0 var(--space-14) var(--space-10);
+	overflow-wrap: anywhere;
+}
+.fold {
+	min-height: 0;
+	overflow: clip;
+}
+/* Every badge, tag, count and script number. Variants change colour, never shape. */
+.badge {
+	display: block;
+	flex: none;
+	color: var(--neutral-ink);
+	background: var(--neutral-surface);
+	border-radius: var(--corner-small);
+	padding: var(--space-2) var(--space-6);
+	font:
+		var(--weight-strong) var(--text-small)/16px system-ui,
+		sans-serif;
+}
+.index {
+	color: var(--muted-ink);
+	font-family: ui-monospace, monospace;
+}
+.diagnostic > summary {
+	font-size: var(--text-body);
+	color: var(--muted-ink);
+	background: var(--panel);
+}
+.diagnostic > summary:hover,
+.diagnostic[open] > summary {
+	background: var(--panel);
+}
+.diagnostic > summary::after {
+	margin-left: var(--space-4);
+}
+.duration,
+.diagnostic > summary > .badge {
+	margin-left: auto;
+	font-size: var(--text-small);
+	font-variant-numeric: tabular-nums;
+}
+.duration {
+	color: var(--muted-ink);
+	font-weight: var(--weight-regular);
+}
+.error {
+	color: var(--error-ink);
+}
+#status .glyph {
+	vertical-align: -3px;
+	margin-right: var(--space-4);
+}
+a {
+	color: var(--primary);
+}
+footer {
+	padding: var(--space-10) var(--space-6);
+	text-align: center;
+	font-size: var(--text-small);
+}
+#status[data-busy="true"]::before {
+	content: "";
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	vertical-align: -2px;
+	margin-right: var(--space-6);
+	border: 2px solid var(--line);
+	border-top-color: var(--primary);
+	border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+	main {
+		#status[data-busy="true"]::before {
+			animation: spin 850ms linear infinite;
+		}
+		button,
+		summary {
+			transition:
+				background-color 130ms,
+				color 130ms;
+		}
+		button:enabled:active {
+			transform: translateY(1px);
+		}
+		summary::after {
+			transition: transform 150ms ease;
+		}
+		@supports selector(details::details-content) {
+			details::details-content {
+				display: grid;
+				grid-template-rows: 0fr;
+				transition:
+					grid-template-rows 180ms ease,
+					content-visibility 180ms allow-discrete;
+			}
+			details[open]::details-content {
+				grid-template-rows: 1fr;
+			}
+		}
+	}
+}
+@keyframes spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
+.summary-line {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: var(--space-4) var(--space-14) var(--space-8);
+	gap: var(--space-8);
+}
+.summary-line h1 {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* The Chromium side panel uses the full-height rows. */
+body.sidebar {
+	width: 100%;
+	height: 100dvh;
+	max-height: none;
+}
+.sidebar header {
+	aspect-ratio: auto;
+	padding: var(--header-padding-compact);
+	font-size: var(--text-brand-compact);
+	background-position: center bottom;
+}
+.sidebar main {
+	flex: 1;
+	margin-inline: var(--space-6);
+}
+.sidebar #content {
+	flex: 1;
+}
+.snapshot {
+	color: var(--muted-ink);
+	font-size: var(--text-small);
+}
+#open-panel {
+	margin-left: auto;
+	height: 28px;
+	padding: 0 var(--space-8);
+	color: var(--primary);
+	background: var(--panel);
+	border: none;
+}
+#open-panel:hover {
+	background: var(--panel);
+}
+.auto-rescan {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-8);
+	background: var(--panel);
+	padding: var(--space-8) var(--space-10);
+	margin: 0 var(--space-14) var(--space-10);
+	border-radius: var(--corner-control);
+	font-size: var(--text-body);
+	cursor: pointer;
+}
+.auto-rescan input {
+	accent-color: var(--primary);
+	margin: 0;
+}
+.auto-rescan small {
+	display: block;
+	margin-top: var(--space-2);
+	color: var(--muted-ink);
+	font-size: var(--text-small);
+}
+.missing-report {
+	padding: var(--space-8) var(--space-14) var(--space-10);
+}
+a.correction {
+	display: flex;
+	align-items: center;
+	width: fit-content;
+	margin: var(--space-4) 0 0;
+	gap: var(--space-4);
+	font-size: var(--text-body);
+	font-weight: var(--weight-strong);
+	text-decoration: none;
+	min-height: 24px;
+}
+.correction:hover {
+	text-decoration: underline;
+}
+.sharing {
+	display: block;
+	color: var(--muted-ink);
+	font-size: var(--text-small);
+	margin-bottom: var(--space-4);
+}

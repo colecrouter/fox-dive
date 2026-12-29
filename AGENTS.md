@@ -10,3 +10,7 @@ Follow the [author path](CONTRIBUTING.md#catalog-changes), [profiles](docs/resea
 - Respect signing instructions and commit only on request.
 
 Use [category expansion](.agents/skills/fox-dive-batch/SKILL.md) for ordinary batches. For [independent audits](.agents/skills/fox-dive-audit/SKILL.md), protect private inputs and scoring. Never tune labels or thresholds to pass or count disclosed failures as fresh evidence.
+
+# Extension UI
+
+[theme.css](apps/extension/ui/theme.css) defines the colours, text sizes, corners and spacing, with a note on what each is for. Use those values and the shared `.badge`. Do not add new tones, colours or sizes. If nothing fits, stop and show options before choosing one. Mention any visual change in the handoff.

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { setImmediate as settle } from "node:timers/promises";
-import { installCleanup, sitePattern } from "../apps/extension/firefox-cleanup.mts";
+import {
+	installCleanup,
+	sitePattern,
+} from "../apps/extension/browser/firefox/permission-cleanup.mts";
 
 const origin = "https://example.org/*";
 const key = "reload:" + origin;

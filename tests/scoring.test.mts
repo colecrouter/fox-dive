@@ -1,6 +1,6 @@
 import { technology, review, observed } from "@fox-dive/engine/decision";
 import { emptyScan, type Scanner, hit } from "./fixtures.mts";
-import { popupRows } from "../apps/extension/results.mts";
+import { popupRows } from "../apps/extension/ui/results.mts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
