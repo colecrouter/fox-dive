@@ -18,6 +18,8 @@ After `npm ci` succeeds, [the installer](../tools/optional.mts) records a receip
 
 ## Scanner assets
 
+The verification workflow caches Cargo dependencies. For WASM builds, Cargo tracks the Rust sources and the driver supplies the sorted list of structural detector paths. Adding, removing or renaming a detector updates the registry. Editing a fixture or icon alone leaves the compiled WASM reusable. Direct Cargo commands still watch the full catalog for new detectors.
+
 A normal build compiles WASM first, then verifies all reference sources against the review receipt. Both packs share that build’s ownership checks. Production includes only supported records and their provenance, plus the shared comparison sources. Run `vp run validate` for standalone verification without packaging.
 
 ```sh

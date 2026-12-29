@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, globSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 // The production catalogue determines which structural detectors can ship.
 export const target = "wasm32-unknown-unknown";
@@ -30,10 +30,19 @@ const structural = Object.values(technologies)
 	.filter(hasStructure)
 	.map((d) => d.id);
 
+// Cargo tracks the imported Rust sources. Give build.rs the sorted membership
+// separately so adding or removing a detector invalidates the generated registry.
+const env = {
+	...process.env,
+	FOX_STRUCTURAL_FILES: JSON.stringify(
+		globSync("catalog/technologies/*/*/javascript/structural.rs").sort(),
+	),
+};
+
 // Build every Rust detector for evaluation first, even if the shell has a filter set.
 execFileSync("cargo", args, {
 	stdio: "inherit",
-	env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: undefined },
+	env: { ...env, FOX_SUPPORTED_STRUCTURAL: undefined },
 });
 const { target_directory } = JSON.parse(
 	execFileSync("cargo", ["metadata", "--format-version=1", "--no-deps", "--locked"], {
@@ -55,6 +64,6 @@ const { technologies: full } = await import("@fox-dive/technologies/generated");
 if (Object.values(full).some((d) => hasStructure(d) && !structural.includes(d.id)))
 	execFileSync("cargo", args, {
 		stdio: "inherit",
-		env: { ...process.env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") },
+		env: { ...env, FOX_SUPPORTED_STRUCTURAL: structural.join(",") },
 	});
 copyFileSync(wasm, assets + "/engine.wasm");
