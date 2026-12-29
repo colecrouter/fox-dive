@@ -97,20 +97,16 @@ export const renderEffect = Effect.fn("evaluate.render")(function* (
 		}
 	}
 	const scan = recipes.some((r) => r.entry) ? yield* scanner ?? defaultScanner : undefined;
-	let baselines: ReturnType<typeof markupEvidence> | undefined;
 	return yield* renderBatch(
 		recipes,
-		(browser, page, recipe) =>
+		(browser, page, recipe, baseline) =>
 			Effect.gen(function* () {
 				const prepared = yield* prepareRecipe(recipe);
-				const rows = yield* Effect.tryPromise(
-					() => (baselines ??= markupEvidence(browser, compiled.plan, recipes.map(initialHtml))),
-				);
-				const baseline = rows[recipes.indexOf(recipe)];
 				return yield* Effect.tryPromise(() =>
 					observe(browser, page, recipe, compiled, diff, prepared, scan, baseline),
 				);
 			}),
 		jobs,
+		(browser) => markupEvidence(browser, compiled.plan, recipes.map(initialHtml)),
 	);
 });

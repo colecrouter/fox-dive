@@ -8,6 +8,7 @@ export function checksFor(paths: readonly string[]) {
 	if (!paths.length) return all;
 	const checks = { production: false, catalog: false, references: false, native: false };
 	for (const path of paths) {
+		if (path === "docs/backlog.md") checks.production = true;
 		if (/^(?:docs\/.*\.md|README\.md|CONTRIBUTING\.md|AGENTS\.md)$/.test(path)) continue;
 		if (path.startsWith("apps/extension/ui/")) {
 			checks.production = true;
@@ -20,12 +21,12 @@ export function checksFor(paths: readonly string[]) {
 			checks.production = true;
 			continue;
 		}
-		if (/^(browser|evaluation)\.json$/.test(file)) {
+		if (file === "browser.json") {
 			checks.catalog = true;
 			continue;
 		}
 		if (
-			/^(dom|resources|runtime|detection|network|css|fixtures)\.json$/.test(file) ||
+			/^(dom|resources|runtime|detection|network|css|evaluation|fixtures)\.json$/.test(file) ||
 			file === "javascript/references.js"
 		) {
 			checks.catalog = checks.production = true;

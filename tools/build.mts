@@ -42,7 +42,7 @@ const stageKey = async () => {
 
 // CI receives both WASM files from the same workflow run.
 const packsOnly = process.argv.includes("--packs-only");
-const key = packsOnly ? undefined : await stageKey();
+const key = packsOnly || dev ? undefined : await stageKey();
 if (key && reuse && scannerStageCurrent(".", key)) console.log("Reusing verified scanner assets");
 else {
 	forgetScannerStage(".");

@@ -47,9 +47,9 @@ function batch(observe: Observe, jobs = 2) {
 	};
 	const program = renderBatch(
 		recipes,
-		(...args) =>
+		(browser, page, recipe) =>
 			Effect.tryPromise({
-				try: () => observe(...args),
+				try: () => observe(browser, page, recipe),
 				catch: (error) =>
 					new EvaluationError({
 						message: error instanceof Error ? error.message : String(error),

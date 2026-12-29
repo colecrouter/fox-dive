@@ -63,6 +63,7 @@ function release() {
 	}
 	assert(!args.length, "Expected no arguments or --check");
 	run("verify");
+	run("verify:catalog");
 	const verified = artifacts();
 
 	// Force a fresh parser compilation and remove the first WXT outputs so a

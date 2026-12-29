@@ -1,3 +1,4 @@
+import type { MarkupEvidence } from "./markup.mts";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -39,8 +40,14 @@ type Row = { signature: string; pattern: string };
 
 export function renderBatch<A extends Recipe, B extends Row, E, R>(
 	recipes: A[],
-	observe: (browser: Browser, page: Page, recipe: A) => Effect.Effect<B, E, R>,
+	observe: (
+		browser: Browser,
+		page: Page,
+		recipe: A,
+		baseline: MarkupEvidence | undefined,
+	) => Effect.Effect<B, E, R>,
 	jobs: number,
+	prepare?: (browser: Browser) => Promise<MarkupEvidence[]>,
 ) {
 	return Effect.gen(function* () {
 		if (!recipes.length)
@@ -49,21 +56,30 @@ export function renderBatch<A extends Recipe, B extends Row, E, R>(
 		const rows = yield* Effect.acquireUseRelease(
 			Effect.tryPromise({ try: launcher.launch, catch: failure("Launching Chromium") }),
 			(browser) =>
-				Effect.forEach(
-					recipes,
-					(recipe) => {
-						const context = failure(recipe.id + " / " + recipe.pattern);
-						return Effect.acquireUseRelease(
-							Effect.tryPromise({
-								try: () => browser.newPage({ serviceWorkers: "block" }),
-								catch: context,
-							}),
-							(page) => observe(browser, page, recipe).pipe(Effect.mapError(context)),
-							close("Closing page"),
-						);
-					},
-					{ concurrency: jobs },
-				),
+				Effect.gen(function* () {
+					const baselines =
+						prepare &&
+						(yield* Effect.tryPromise({
+							try: () => prepare(browser),
+							catch: failure("Preparing browser baselines"),
+						}));
+					return yield* Effect.forEach(
+						recipes,
+						(recipe, index) => {
+							const context = failure(recipe.id + " / " + recipe.pattern);
+							return Effect.acquireUseRelease(
+								Effect.tryPromise({
+									try: () => browser.newPage({ serviceWorkers: "block" }),
+									catch: context,
+								}),
+								(page) =>
+									observe(browser, page, recipe, baselines?.[index]).pipe(Effect.mapError(context)),
+								close("Closing page"),
+							);
+						},
+						{ concurrency: jobs },
+					);
+				}),
 			close("Closing Chromium"),
 		);
 		// forEach preserves recipe order even when pages finish out of order.
