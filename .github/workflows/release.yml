@@ -20,6 +20,8 @@ jobs:
       - uses: ./.github/actions/setup
       - run: vp run release
       - run: vp run release:browser
+      - name: Validate Firefox package
+        run: npm exec --yes --package=addons-linter@10.18.0 -- addons-linter dist/fox-dive-firefox.zip
       - name: Reproduce source observations from pinned packages
         run: |
           vp run optional install fingerprints
@@ -108,3 +110,56 @@ jobs:
           CHROME_TOKEN: ${{ steps.auth.outputs.access_token }}
           CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
           CHROME_ITEM_ID: ${{ vars.CHROME_ITEM_ID }}
+
+  firefox:
+    name: Submit update to Mozilla Add-ons
+    if: ${{ !github.event.release.prerelease && vars.FIREFOX_SUBMISSION_ENABLED == 'true' }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: firefox-add-ons
+    concurrency: firefox-add-ons
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: dist/release
+      - run: sha256sum --check SHA256SUMS
+        working-directory: dist/release
+      - name: Prepare existing desktop listing update
+        working-directory: dist/release
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=${RELEASE_TAG#v}
+          unzip -q "fox-dive-${version}-firefox.zip" -d firefox
+          id=$(jq -er '.browser_specific_settings.gecko.id' firefox/manifest.json)
+          encoded_id=$(jq -nr --arg id "$id" '$id | @uri')
+          curl --fail --silent --show-error --max-time 30 \
+            "https://addons.mozilla.org/api/v5/addons/addon/${encoded_id}/" |
+            jq --exit-status --arg id "$id" '.guid == $id' >/dev/null
+      - name: Install Mozilla submission tool
+        run: npm install --prefix "$RUNNER_TEMP/firefox-publisher" --no-audit --no-fund web-ext@10.10.0
+      - name: Submit Firefox update for review
+        working-directory: dist/release
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+        run: |
+          version=${RELEASE_TAG#v}
+          "$RUNNER_TEMP/firefox-publisher/node_modules/.bin/web-ext" sign \
+            --channel=listed --source-dir=firefox --no-config-discovery --no-input \
+            --approval-timeout=0 --timeout=180000 \
+            --upload-source-code="fox-dive-${version}-firefox-source.zip"

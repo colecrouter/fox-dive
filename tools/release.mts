@@ -22,6 +22,11 @@ function artifacts() {
 	const files = new Map<string, Buffer>();
 	const prefix = "fox-dive-" + version;
 	files.set(extensionArchive(version), readFileSync("dist/fox-dive.zip"));
+	files.set(prefix + "-firefox.zip", readFileSync("dist/fox-dive-firefox.zip"));
+	files.set(
+		prefix + "-firefox-source.zip",
+		execFileSync("git", ["archive", "--format=zip", "HEAD"], { maxBuffer: 128 * 1024 * 1024 }),
+	);
 	for (const [name, source] of [
 		["playground.html", "playground/index.html"],
 		["provenance.json", "provenance.json"],
@@ -69,7 +74,12 @@ function release() {
 	// missing second archive cannot pass as a reproducible build.
 	const target = mkdtempSync(join(tmpdir(), "fox-dive-release-"));
 	try {
-		for (const file of ["fox-dive.zip", "provenance.json", "playground/index.html"])
+		for (const file of [
+			"fox-dive.zip",
+			"fox-dive-firefox.zip",
+			"provenance.json",
+			"playground/index.html",
+		])
 			rmSync(join("dist", file));
 		run("build", { ...process.env, CARGO_TARGET_DIR: target });
 		compareArtifacts(verified, artifacts());

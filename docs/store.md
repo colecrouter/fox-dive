@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Draft for the Chromium build. Nothing here submits or publishes an extension.
+Fox Dive is available in the [Chrome Web Store](https://chromewebstore.google.com/detail/aooeabbiijnheebpekhfbnmelhdggddl). Use these fields and artwork instructions when preparing a listing update.
 
 ## Dashboard fields
 

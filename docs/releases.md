@@ -10,16 +10,18 @@ The command checks the current versions first, then updates the root, CLI and ex
 
 ## Build and check
 
-Run `vp run release` to execute the full verification suite, rebuild with a fresh Cargo target directory and compare the extension ZIP, the playground and provenance byte for byte. The second build reuses the checkout and installed packages. The comparison checks reproducibility within the same toolchain and environment. Different compiler versions and platforms can change the output.
+Run `vp run release` to execute the full verification suite, rebuild with a fresh Cargo target directory and compare the extension ZIPs, source archive, playground and provenance byte for byte. The second build reuses the checkout and installed packages. The comparison checks reproducibility within the same toolchain and environment. Different compiler versions and platforms can change the output.
 
 After success, `dist/release/` contains the following files. The next successful run replaces this generated directory.
 
 | File | Contents |
 | --- | --- |
 | `fox-dive-VERSION.zip` | Expanded index from `catalog.bin` |
+| `fox-dive-VERSION-firefox.zip` | Unsigned desktop Firefox extension |
+| `fox-dive-VERSION-firefox-source.zip` | Source from the release commit for Mozilla review |
 | `fox-dive-VERSION-playground.html` | Standalone markup playground |
 | `fox-dive-VERSION-provenance.json` | Product and catalogue versions, toolchain, lock and asset digests, reference inputs |
-| `SHA256SUMS` | SHA-256 digests of those three files |
+| `SHA256SUMS` | SHA-256 digests of all five files |
 
 The CLI remains a workspace tool. GitHub and Chrome receive the same extension ZIP. Keep the existing store item so updates reach current users.
 
@@ -56,12 +58,13 @@ Before distribution, complete the [attribution review](../THIRD_PARTY_NOTICES.md
 
 1. Commit the version change, push the branch and check verification.
 2. Publish a GitHub Release with a tag matching the product version, such as `v0.2.0`. Saving a draft does nothing. Publishing a prerelease runs the GitHub path only.
-3. [Release Fox Dive](../.github/workflows/release.yml) checks out the release commit, reproduces the candidate, runs the browser rehearsal and checks the fingerprint observations. It hands one candidate artifact to two independent jobs by artifact ID.
+3. [Release Fox Dive](../.github/workflows/release.yml) checks out the release commit, reproduces the candidate, runs the browser rehearsal and checks the fingerprint observations. It validates the Firefox ZIP with Mozilla’s linter and hands the candidate artifact to the distribution jobs by artifact ID.
 
 | Job | What happens on a retry |
 | --- | --- |
-| Attach GitHub release files | Attaches the extension ZIP, the playground, provenance and checksums. Skips existing files with matching SHA-256 digests. Stops on conflicts. The release must allow asset uploads after publication. |
+| Attach GitHub release files | Attaches both browser ZIPs, the Firefox source, playground, provenance and checksums. Skips existing files with matching SHA-256 digests. Stops on conflicts. The release must allow asset uploads after publication. |
 | Submit ZIP to Chrome Web Store | Checks the store before uploading. Accepts the same version already published or pending review. Stops on a newer version, conflicting submission or unfinished upload. Requests publication upon approval using the existing listing's distribution settings. |
+| Submit update to Mozilla Add-ons | Disabled by default. Before retrying after an error, check whether the version already appears in the Developer Hub. |
 
 In the Actions run, [rerun the failed job](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) to reuse the verified candidate without repeating a successful destination. If the artifact has expired, rebuild from the release commit and check the digests before retrying. Chrome acceptance for review does not guarantee approval. Check the Developer Dashboard for the final result. Record the submitted digest and verify signed installation and updates.
 
@@ -81,3 +84,12 @@ Set these GitHub environment **variables** in `chrome-web-store`. The job obtain
 | `CHROME_ITEM_ID` | 32-letter extension ID of the existing listing |
 
 Until this is configured, the Chrome job will fail independently on a stable release. The GitHub assets job can still succeed.
+
+### Firefox setup
+
+The first desktop listing was submitted through the Mozilla Developer Hub. Wait for that version to clear review and verify signed installation before enabling automated updates. The job checks that the Gecko ID in the candidate resolves to a live listing. It sends the extension files and the matching source archive to Mozilla using the [listed submission command](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign).
+
+1. Sign in as a publisher for Fox Dive and generate credentials on the [Mozilla Add-ons API credentials page](https://addons.mozilla.org/en-US/developers/addon/api/key/).
+2. In GitHub, create the `firefox-add-ons` environment under **Settings → Environments**. Restrict it to release tags and configure required reviewers if available. Add the Mozilla **JWT issuer** as the environment secret `WEB_EXT_API_KEY` and the **JWT secret** as `WEB_EXT_API_SECRET`.
+3. Under **Settings → Secrets and variables → Actions → Variables**, create the repository variable `FIREFOX_SUBMISSION_ENABLED` with the value `true` when ready. Leave it unset to skip the job. The next stable GitHub Release triggers the Firefox job, subject to the environment’s protection rules.
+4. Check the version in the Mozilla Developer Hub after the run. The job waits for upload validation and submission, while approval happens separately. If a run fails after upload, check the version status before rerunning it.

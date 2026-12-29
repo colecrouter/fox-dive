@@ -2,19 +2,23 @@
 
 Fox Dive is a browser extension that identifies the frameworks, libraries and services behind a web page. It can recognize libraries inside bundled JavaScript even when the only filename you see is `app.js`. Expand a match to see the clues behind it.
 
-[Download for Chromium](https://github.com/colecrouter/fox-dive/releases/download/v0.1.0/fox-dive-0.1.0-full.zip) · [Installation](#try-the-chromium-extension) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md)
+[Chrome Web Store](https://chromewebstore.google.com/detail/aooeabbiijnheebpekhfbnmelhdggddl) · [Firefox preview](docs/firefox.md) · [Manual installation](#try-the-chromium-extension) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md)
 
 ![Fox Dive development build showing technologies grouped by category in the toolbar popup and an expanded SvelteKit match with Auto-rescan enabled in the side panel](docs/images/overview.png)
 
 *Development build on a demo page. The published 0.1.0 release has the toolbar popup. The updated design, side panel and reporting links are available in the [source build](#build).*
 
-## Try the Chromium extension
+## Install Fox Dive
+
+- **Chrome** — Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/aooeabbiijnheebpekhfbnmelhdggddl).
+- **Firefox desktop** — Try the [temporary-install preview](docs/firefox.md) while the Mozilla Add-ons release is prepared.
+- **Microsoft Edge** — Open the same Chrome Web Store listing in Edge. If prompted, allow extensions from other stores. [Microsoft’s installation guide](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)
+
+### Try the Chromium extension
 
 1. Download and extract the [0.1.0 full ZIP](https://github.com/colecrouter/fox-dive/releases/download/v0.1.0/fox-dive-0.1.0-full.zip). It includes the larger library fingerprint index. The [release page](https://github.com/colecrouter/fox-dive/releases/tag/v0.1.0) also offers a compact alternative and checksums. Choose one ZIP.
 2. Open `chrome://extensions`, enable **Developer mode** and click **Load unpacked**. Select the extracted folder containing `manifest.json`. Keep that folder in place. If you [built from source](#build), select `dist/extension/` instead.
 3. Open a regular web page and select **Fox Dive** from the Extensions menu. Keep the popup open while it scans.
-
-Firefox users can try the [unsigned desktop preview](docs/firefox.md) from a local build.
 
 ### Read your first scan
 

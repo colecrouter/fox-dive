@@ -2,7 +2,7 @@
 
 ## Phase 9.4 — Desktop compatibility
 
-Run `vp run build`, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `dist/extension-firefox/manifest.json`. The build also writes an unsigned `dist/fox-dive-firefox.zip`. The release jobs still publish only Chromium.
+Run `vp run build`, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `dist/extension-firefox/manifest.json`. The build also writes an unsigned `dist/fox-dive-firefox.zip`. The release workflow attaches the Firefox ZIP and matching source to GitHub Releases. [Mozilla submission](releases.md#firefox-setup) is disabled by default.
 
 ### Site access in the preview
 
@@ -36,11 +36,14 @@ In a separate scratch manifest, declare that exact loopback pattern under `optio
 
 Two loopback TLS servers on different ports shared a hostname. A disposable profile trusted the test CA. The page set a secure cookie and inserted inert script elements so only Fox Dive requested those files. The script server returned identical Redux Toolkit code with an allowed CORS response, without a CORS grant, and behind a redirect. The worker analyzed only the allowed script, reported two skips and never requested the redirect destination. The server received the synthetic query string without the fragment. It received neither the cookie nor a referrer. All three requests included an Origin header containing the profile's `moz-extension://` identifier. Even unreadable responses can expose request metadata to the host.
 
-### Remaining release work
+## First Mozilla Add-ons release
 
-1. Confirm the provisional Gecko ID and review the `browsingActivity` declaration against [Mozilla’s built-in consent rules](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/), including script URLs, query strings and Origin headers. Provide reproducible source for review.
-2. Test the provisional Firefox 153 minimum, ESR, private windows, signed installation and updates. The restart trial reloaded the extension in a running browser. A full browser crash with a signed install remains untested. Android is outside this desktop trial.
-3. Before publishing, retest with the loopback fixture below in fresh profiles. Check the document GET count, Express, refusal, pre-existing access and interruption. Inspect permissions and extension storage after each run.
+Use the [listed submission flow](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/) for desktop Firefox. The Firefox build packages the toolbar popup and full fingerprint index. Describe those features in the listing and use screenshots from the Firefox popup.
+
+1. Keep the Gecko ID in [the manifest config](../apps/extension/wxt.config.ts) stable once the first version is submitted. Check Firefox 153 (the declared minimum), current desktop Firefox and any ESR version supported by that minimum. Test ordinary scans and the reload flow in fresh profiles using the fixture below. Cover approval, refusal, existing access, popup interruption and private windows.
+2. Review the [privacy policy](../PRIVACY.md) against [Mozilla’s consent rules](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/). The manifest declares required browsing activity because refetching a script can send its URL, including the query string, to the original host. Review the actual install prompt and the Firefox Origin header behavior before submission.
+3. From the exact release commit, follow the [build instructions](../README.md#build). Upload `dist/fox-dive-firefox.zip` and provide a source ZIP from the same commit, for example `git archive --format=zip --output=dist/fox-dive-firefox-source.zip HEAD`. The root README documents the build commands. Include the exact toolchain versions used and the loopback test steps in the reviewer notes. [Mozilla source submission requirements](https://extensionworkshop.com/documentation/publish/source-code-submission/)
+4. After Mozilla approves the release, verify the signed install, the permission prompt and the live listing. Add the listing URL to the root README’s install links. Reuse the same listing for updates and verify the first signed upgrade when a second version is available.
 
 ## Historical Phase 8.4 trial
 
