@@ -120,7 +120,7 @@ jobs:
           name: scanner
           path: dist
       - run: vp run catalog:build
-      - run: cargo fetch --locked --target wasm32-unknown-unknown
+      - run: cargo fetch --locked
       - run: vp exec node tools/package.mts
       - run: vp run verify:integration
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
