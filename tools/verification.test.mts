@@ -22,7 +22,7 @@ test("combine known push requirements without dropping earlier changes", () => {
 	expect(checksFor([entry + "browser.json"])).toEqual({ ...docs, catalog: true });
 	for (const file of ["docs/backlog.md", entry + "icon.svg", "apps/extension/ui/theme.css"]) {
 		expect(checksFor([file])).toEqual({ ...docs, production: true });
-		expect(checksFor([file, entry + "evaluation.json"])).toEqual({
+		expect(checksFor([file, entry + "browser.json"])).toEqual({
 			...docs,
 			production: true,
 			catalog: true,
