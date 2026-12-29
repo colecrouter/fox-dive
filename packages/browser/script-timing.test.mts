@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { JSDOM } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
-import type { Check, Entry } from "../packages/technologies/types.mts";
-import { validator } from "../tools/catalog/entry.mts";
-import { compile } from "../tools/catalog/compile.mts";
-import { score } from "../tools/evaluation/score.mts";
-import schema from "../catalog/schemas/resources.schema.json" with { type: "json" };
+import type { Check, Entry } from "../technologies/types.mts";
+import { validator } from "../../tools/catalog/entry.mts";
+import { compile } from "../../tools/catalog/compile.mts";
+import { score } from "../../tools/evaluation/score.mts";
+import schema from "../../catalog/schemas/resources.schema.json" with { type: "json" };
 
 const check = {
 	key: "exampleAsset",

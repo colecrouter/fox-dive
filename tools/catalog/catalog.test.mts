@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { compile } from "./compile.mts";
@@ -25,7 +25,7 @@ import { checked, entryDir, loadCatalog, loadEntry } from "./source.mts";
 
 test("page fixtures require a positive but allow an empty control set", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-fixtures-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "fixtures.json");
 	writeFileSync(file, JSON.stringify({ positive: ["<main></main>"], negative: [] }));
 	checked("fixtures", file);
@@ -119,7 +119,7 @@ test("packed index agrees with every original record, including shared hashes", 
 
 test("scaffold installed and isolated page rules, including passive requests", (t) => {
 	const cwd = mkdtempSync(join(tmpdir(), "fox-dive-"));
-	t.after(() => rmSync(cwd, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(cwd, { recursive: true, force: true }));
 	const args = [resolve("tools/catalog/cli.mts"), "new", "sample", "Sample", "cdn.example.org"];
 	const run = (...extra: string[]) =>
 		execFileSync(process.execPath, [...args, ...extra], { cwd, stdio: "pipe" });
@@ -179,7 +179,7 @@ test("scaffold installed and isolated page rules, including passive requests", (
 
 test("layer and function validation, nested sources and ambiguous layouts", (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-catalog-"));
-	t.after(() => rmSync(root, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	const dir = entryDir("widget", root);
 	mkdirSync(join(dir, "dom"), { recursive: true });
 	const save = (file: string, v: unknown) => writeFileSync(file, JSON.stringify(v));
@@ -240,7 +240,7 @@ test("layer and function validation, nested sources and ambiguous layouts", (t) 
 
 test("reference scaffold reads a pinned dependency and protects existing entries", (t) => {
 	const cwd = mkdtempSync(join(tmpdir(), "fox-ref-"));
-	t.after(() => rmSync(cwd, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(cwd, { recursive: true, force: true }));
 	const args = [
 		resolve("tools/fingerprints/cli.mts"),
 		"new",

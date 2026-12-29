@@ -1,8 +1,9 @@
+import { vi } from "vitest";
 import assert from "node:assert/strict";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { test, type TestContext } from "node:test";
+import { test, type TestContext } from "vitest";
 import {
 	forgetScannerStage,
 	installed,
@@ -13,11 +14,11 @@ import {
 	scannerOutputs,
 	scannerStageCurrent,
 	scannerStageKey,
-} from "../tools/reuse.mts";
+} from "./reuse.mts";
 
 function directory(t: TestContext, files: string[]) {
 	const root = mkdtempSync(join(tmpdir(), "fox-dive-reuse-"));
-	t.after(() => rmSync(root, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	for (const file of files) put(root, file);
 	return root;
 }
@@ -78,7 +79,7 @@ test("a dependency linked outside the tree is never vouched for", (t) => {
 	const root = directory(t, tree);
 	symlinkSync(join(root, "package.json"), join(root, "node_modules/outside"));
 	const key = installKey(root, "npm 1");
-	t.mock.method(console, "warn", () => {});
+	vi.spyOn(console, "warn").mockImplementation(() => {});
 	recordInstall(root, key);
 	assert(!installed(root, key));
 });

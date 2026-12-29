@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync as read } from "node:fs";
-import test from "node:test";
+import { test } from "vitest";
 import { inspect, products } from "@fox-dive/engine";
 import { engine } from "@fox-dive/parser";
 

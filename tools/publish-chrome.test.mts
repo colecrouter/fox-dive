@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { submitChrome } from "../tools/publish-chrome.mts";
+import { test } from "vitest";
+import { submitChrome } from "./publish-chrome.mts";
 
 const env = { CHROME_TOKEN: "test", CHROME_PUBLISHER_ID: "sample", CHROME_ITEM_ID: "a".repeat(32) };
 const zip = Buffer.from("extension candidate");

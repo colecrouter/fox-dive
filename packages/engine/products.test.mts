@@ -5,11 +5,11 @@ const sharedRuntime = {
 	disposition: "reported",
 } as const;
 import { explain } from "@fox-dive/engine/observations";
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { products } from "@fox-dive/engine";
-import { compile } from "../tools/catalog/compile.mts";
-import { hit } from "./fixtures.mts";
+import { compile } from "../../tools/catalog/compile.mts";
+import { hit } from "../../tests/fixtures.mts";
 
 test("adapters and cores share a product without inventing package evidence", () => {
 	const adapter = hit("tanstack-react-query", "@tanstack/react-query", technology("probable"), 1);
@@ -131,7 +131,7 @@ test("every catalog relationship points to a known ID and every page signal has 
 	assert.deepEqual(technologies.Toolkit.relationships.componentOf, ["redux"]);
 });
 
-import { popupRows, popupSections } from "../apps/extension/ui/results.mts";
+import { popupRows, popupSections } from "../../apps/extension/ui/results.mts";
 
 test("popup keeps separate package identities and sorts libraries after the main results", () => {
 	const findings = [

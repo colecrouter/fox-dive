@@ -1,12 +1,12 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { readFileSync as read } from "node:fs";
 import { lookup } from "@fox-dive/fingerprints";
 import { engine } from "@fox-dive/parser";
 import { technologies } from "@fox-dive/technologies";
 import { inspect, products } from "@fox-dive/engine";
-import { encode } from "../tools/fingerprints/grouped.mts";
-import { hashes, wasm } from "../tools/fingerprints/hashes.mts";
+import { encode } from "./grouped.mts";
+import { hashes, wasm } from "./hashes.mts";
 
 function record(votes: Map<string, string>, name = "redux") {
 	const { width, bytes } = encode(votes);

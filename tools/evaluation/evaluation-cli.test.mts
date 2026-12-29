@@ -4,20 +4,20 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import { test } from "vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
-import { validator } from "../tools/catalog/entry.mts";
-import { catalogReader } from "../tools/catalog/reader.mts";
-import { entryDir, loadCatalog } from "../tools/catalog/source.mts";
-import { BrowserLauncher, EvaluationError, renderBatch } from "../tools/evaluation/browser.mts";
-import { prepareEvaluation, printSummary, type Input } from "../tools/evaluation/report.mts";
-import { signature } from "../tools/evaluation/score.mts";
-import { prepareRecipe } from "../tools/evaluation/render.mts";
-import evaluationSchema from "../catalog/schemas/evaluation.schema.json" with { type: "json" };
+import { validator } from "../catalog/entry.mts";
+import { catalogReader } from "../catalog/reader.mts";
+import { entryDir, loadCatalog } from "../catalog/source.mts";
+import { BrowserLauncher, EvaluationError, renderBatch } from "./browser.mts";
+import { prepareEvaluation, printSummary, type Input } from "./report.mts";
+import { signature } from "./score.mts";
+import { prepareRecipe } from "./render.mts";
+import evaluationSchema from "../../catalog/schemas/evaluation.schema.json" with { type: "json" };
 
 const recipes = ["one", "two", "three"].map((pattern) => ({ id: "example", pattern }));
 
@@ -136,7 +136,7 @@ test("invalid options stay on stderr and cannot start a holdout render", () => {
 
 test("freeze never overwrites, and regression returns both JSON and failure status", (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-eval-"));
-	t.after(() => rmSync(root, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	const dir = join(root, "technologies/d/demo");
 	mkdirSync(dir, { recursive: true });
 	const save = (name: string, value: unknown) =>

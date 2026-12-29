@@ -6,6 +6,14 @@ Submit original code and catalogue contributions under the project's [MIT licens
 
 Follow [setup](README.md#build) and [architecture](docs/architecture.md). Test new primitives separately across schema, compiler, collection and scoring. Compare trainer and scanner on normalization changes.
 
+### Running focused tests
+
+Use `vp test run --project engine` or a file path such as `vp test run packages/browser/inline-precision.browser.test.mts`. Run `vp run build` first for generated catalogs, scanner assets and packaged CLI tests.
+
+Colocate tests with the owning project. Use Vitest Node for pure logic and tooling. Use `*.browser.test.mts` under `packages/browser` for native DOM tests in headless Chromium (`vp exec playwright install chromium`). Keep fixtures inert and avoid network access. The `collector` project covers Node-dependent discovery tests.
+
+Use standalone Playwright for controlled navigation, network interception and packaged extension behavior. Archive tests also run independently during release. The integrated verification task includes all three environments.
+
 ## Catalog changes
 
 ### Short author path

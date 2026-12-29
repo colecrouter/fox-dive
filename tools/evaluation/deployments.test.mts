@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { digest, draw, routes, type Judgment } from "../tools/evaluation/deployments/cohort.mts";
-import sample from "../tools/evaluation/deployments/sample.json" with { type: "json" };
-import development from "../tools/evaluation/deployments/development.json" with { type: "json" };
-import blind from "../tools/evaluation/deployments/blind.json" with { type: "json" };
-import receipt from "../tools/evaluation/deployments/freeze.json" with { type: "json" };
-import pool from "../tools/evaluation/deployments/pool.json" with { type: "json" };
+import { test } from "vitest";
+import { digest, draw, routes, type Judgment } from "./deployments/cohort.mts";
+import sample from "./deployments/sample.json" with { type: "json" };
+import development from "./deployments/development.json" with { type: "json" };
+import blind from "./deployments/blind.json" with { type: "json" };
+import receipt from "./deployments/freeze.json" with { type: "json" };
+import pool from "./deployments/pool.json" with { type: "json" };
 
 test("deployment draw retains failures in their original splits", () => {
 	const rows = Object.entries(sample);

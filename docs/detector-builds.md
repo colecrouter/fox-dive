@@ -49,4 +49,4 @@ The receipt does not inspect installed package contents, a Cargo configuration o
 
 Verification hashes the installed tree, so its cost grows with the tree. Rebuilt and reused scanner assets matched the initial baseline byte for byte.
 
-Run the invalidation tests with `node --test tests/reuse.test.mts`.
+Run the invalidation tests with `vp test run tools/reuse.test.mts`.

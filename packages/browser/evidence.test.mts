@@ -1,14 +1,14 @@
-import type { Plan, Check, Entry } from "../packages/technologies/types.mts";
-import { test } from "node:test";
+import type { Plan, Check, Entry } from "../technologies/types.mts";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { runtime } from "@fox-dive/browser/runtime";
 import { discover } from "@fox-dive/browser/discover";
-import { compile } from "../tools/catalog/compile.mts";
-import { validator } from "../tools/catalog/entry.mts";
-import { replay } from "../tools/evaluation/score.mts";
-import cssSchema from "../catalog/schemas/css.schema.json" with { type: "json" };
-import resourceSchema from "../catalog/schemas/resources.schema.json" with { type: "json" };
+import { compile } from "../../tools/catalog/compile.mts";
+import { validator } from "../../tools/catalog/entry.mts";
+import { replay } from "../../tools/evaluation/score.mts";
+import cssSchema from "../../catalog/schemas/css.schema.json" with { type: "json" };
+import resourceSchema from "../../catalog/schemas/resources.schema.json" with { type: "json" };
 
 const empty = { selectors: {}, hosts: {}, paths: [] };
 const css = [{ key: "theme", customPropertyPrefix: "--fox-", minimum: 2 }];

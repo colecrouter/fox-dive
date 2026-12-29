@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { displayName } from "../apps/extension/display-name.mts";
 import { completeScan, scoreFullResults } from "./validation/full-result.mts";

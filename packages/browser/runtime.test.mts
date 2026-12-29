@@ -1,7 +1,7 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { runtime } from "@fox-dive/browser/runtime";
-import { snapshot } from "../tools/evaluation/runtime-diff.mts";
+import { snapshot } from "../../tools/evaluation/runtime-diff.mts";
 import { readFileSync } from "node:fs";
 import { Ajv } from "ajv";
 
@@ -28,7 +28,7 @@ test("runtime paths resolve own sibling keys, compare strictly and fail locally"
 		},
 	});
 	Object.assign(globalThis, { window: { root } });
-	t.after(() => {
+	t.onTestFinished(() => {
 		Reflect.deleteProperty(globalThis, "window");
 	});
 	const dynamic = { keyFrom: "version" };
@@ -68,7 +68,7 @@ test("development diff finds additions, mutations and removals without serializi
 	const obj = { n: 1, old: true };
 	const scope: { obj: typeof obj; added?: Record<string, unknown> } = { obj };
 	Object.assign(globalThis, { window: scope });
-	t.after(() => {
+	t.onTestFinished(() => {
 		Reflect.deleteProperty(globalThis, "window");
 	});
 	const watch = ["obj"];

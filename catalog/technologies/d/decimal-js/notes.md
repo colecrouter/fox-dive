@@ -8,7 +8,7 @@ At 19:12 UTC on `f577846` there were no focused cases. Before changing reference
 
 The [MIT-licensed decimal.js 10.6.0 module](https://unpkg.com/decimal.js@10.6.0/decimal.mjs) shares toSD (line 2409), digitsToString (2515) and the division helpers multiplyInteger, compare and subtract (2676–2709) with the light build. Removed their reference variants and the enclosing divide wrappers at 2673 because those wrappers also emit the nested keys. The wrappers also contain full-package code. The 10.6.0 readable build loses six groups in total. A fragment containing only those operations can no longer identify the full package.
 
-One iteration reduced the selected keys from 182 to 166. The [comparison lock](javascript/comparisons.lock) covers readable, esbuild and SWC variants of decimal.js-light 2.5.1. The inspector found 12 distinct selected overlaps before removal and none afterward. The [group regression](../../../../tests/grouped.test.mts) checks both runtime indexes and pins the keys from the disclosed bundle and its mapped source across future comparison refreshes.
+One iteration reduced the selected keys from 182 to 166. The [comparison lock](javascript/comparisons.lock) covers readable, esbuild and SWC variants of decimal.js-light 2.5.1. The inspector found 12 distinct selected overlaps before removal and none afterward. The [group regression](../../../../tools/fingerprints/grouped.test.mts) checks both runtime indexes and pins the keys from the disclosed bundle and its mapped source across future comparison refreshes.
 
 ### Regression replay
 

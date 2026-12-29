@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
-import { checkTag, compareArtifacts } from "../tools/release.mts";
-import { nextVersion, productVersion } from "../tools/version.mts";
+import { test } from "vitest";
+import { checkTag, compareArtifacts } from "./release.mts";
+import { nextVersion, productVersion } from "./version.mts";
 
 test("release versions increase within the Chrome and npm formats", () => {
 	assert.equal(nextVersion("1.2.3", "major"), "2.0.0");
@@ -29,7 +29,7 @@ test("release versions increase within the Chrome and npm formats", () => {
 
 test("version bump synchronizes product manifests and lock entries only", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-versions-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	for (const part of ["", "apps/extension", "apps/cli"]) {
 		mkdirSync(join(dir, part), { recursive: true });
 		copyFileSync(join(part, "package.json"), join(dir, part, "package.json"));

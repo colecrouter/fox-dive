@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { subset, type policies } from "../tools/fingerprints/subset.mts";
+import { test } from "vitest";
+import { subset, type policies } from "./subset.mts";
 
 test("fingerprint experiments preserve record order, local aliases and original votes", () => {
 	const rows = [

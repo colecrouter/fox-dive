@@ -1,9 +1,9 @@
-import type { Check } from "../packages/technologies/types.mts";
-import type { Finding } from "../packages/engine/types.mts";
-import test from "node:test";
+import type { Check } from "../technologies/types.mts";
+import type { Finding } from "../engine/types.mts";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
-import { compile } from "../tools/catalog/compile.mts";
+import { compile } from "../../tools/catalog/compile.mts";
 import { snapshot } from "@fox-dive/testing";
 import { JSDOM } from "jsdom";
 
@@ -76,7 +76,11 @@ test("comments require real nodes and import maps require an exact CDN package m
 	assert.deepEqual(collect('<script type="importmap">{</script>').page, {});
 });
 
-import { beginReload, takeInterruption, reloadSignals } from "../apps/extension/browser/reload.mts";
+import {
+	beginReload,
+	takeInterruption,
+	reloadSignals,
+} from "../../apps/extension/browser/reload.mts";
 
 test("reload matches one request, returns only booleans and detaches on success or redirect", async () => {
 	function event() {
@@ -211,7 +215,7 @@ import { join } from "node:path";
 
 test("CLI matches selected response JSON without reporting raw fields", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-header-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "selected.json");
 	writeFileSync(file, JSON.stringify({ "X-Powered-By": "Next.js", Server: "private-value" }));
 	const output = execFileSync(process.execPath, ["dist/cli/index.mjs", "--headers", file], {
@@ -251,7 +255,7 @@ test("versioned product declarations are opt-in and never expose the release", (
 
 test("CLI keeps delivery and framework declarations independent", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-layers-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "response.json");
 	for (const [server, expected] of [
 		["nginx/1.24.0 (Ubuntu)", ["express", "nginx"]],
@@ -295,7 +299,7 @@ test("cache alternatives share one signal and reject ambiguous or overlapping va
 
 test("CLI reports forwarded cache declarations without inferring a hidden platform", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-cache-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "response.json");
 	const scan = (headers: Record<string, string>) => {
 		writeFileSync(file, JSON.stringify(headers));
@@ -339,7 +343,7 @@ test("Fastly cache chains require aligned fields and expose only a boolean", () 
 
 test("CLI identifies shielded delivery without emitting cache identifiers", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-shield-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "response.json");
 	writeFileSync(
 		file,
@@ -364,7 +368,7 @@ test("CLI identifies shielded delivery without emitting cache identifiers", (t) 
 
 test("CLI distinguishes static IIS headers from Web Forms markup", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-iis-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "headers.json");
 	const page = join(dir, "form.html");
 	writeFileSync(file, JSON.stringify({ Server: "Microsoft-IIS/10.0", "X-Powered-By": "ASP.NET" }));
@@ -419,7 +423,7 @@ test("module suffixes require a versioned server and explicit opt-in", () => {
 
 test("CLI reports presence without echoing identifiers or versions", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-markers-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "headers.json");
 	for (const [name, id] of Object.entries({
 		"x-akamai-request-id": "akamai",
@@ -444,7 +448,7 @@ test("CLI reports presence without echoing identifiers or versions", (t) => {
 test("reload hints are tab-scoped, single-use and expire even after an abrupt close", (t) => {
 	const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
 	const dom = new JSDOM("", { url: "https://example.invalid" });
-	t.after(() => {
+	t.onTestFinished(() => {
 		dom.window.close();
 		if (original) Object.defineProperty(globalThis, "localStorage", original);
 		else Reflect.deleteProperty(globalThis, "localStorage");

@@ -1,13 +1,13 @@
 import { technology, review, observed } from "@fox-dive/engine/decision";
-import { emptyScan, type Scanner, hit } from "./fixtures.mts";
-import { popupRows } from "../apps/extension/ui/results.mts";
-import test from "node:test";
+import { emptyScan, type Scanner, hit } from "../../tests/fixtures.mts";
+import { popupRows } from "../../apps/extension/ui/results.mts";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { snapshot } from "@fox-dive/testing";
 import { inspect } from "@fox-dive/engine";
 import { mergePage } from "@fox-dive/engine/rules";
-import { compile } from "../tools/catalog/compile.mts";
+import { compile } from "../../tools/catalog/compile.mts";
 
 function matches(page: Record<string, boolean>, rules?: Parameters<typeof mergePage>[2]) {
 	const hits: Parameters<typeof mergePage>[0] = [];

@@ -2,12 +2,32 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vite-plus";
 
 const nodeProject = (name: string, ...include: string[]) => ({
-	test: { name, include, environment: "node" as const },
+	test: {
+		name,
+		include,
+		environment: "node" as const,
+		exclude: [
+			"**/*.browser.test.mts",
+			"tests/archives.test.mts",
+			"apps/extension/browser-types.test.mts",
+		],
+		restoreMocks: true,
+		unstubGlobals: true,
+		testTimeout: 120_000,
+	},
 });
 
 export default defineConfig({
 	test: {
 		projects: [
+			nodeProject("catalog", "tools/catalog/*.test.mts"),
+			nodeProject("evaluation", "tools/evaluation/*.test.mts"),
+			nodeProject("fingerprints", "tools/fingerprints/*.test.mts"),
+			nodeProject("tooling", "tools/*.test.mts"),
+			nodeProject("extension", "apps/extension/*.test.mts"),
+			nodeProject("parser", "packages/parser/*.test.mts"),
+			nodeProject("collector", "packages/browser/*.test.mts"),
+			nodeProject("integration", "tests/*.test.mts"),
 			nodeProject("engine", "packages/engine/*.test.mts"),
 			{
 				test: {
@@ -66,10 +86,7 @@ export default defineConfig({
 			],
 			test: {
 				dependsOn: ["build"],
-				command: [
-					"vp test run",
-					"node --test tools/catalog/catalog.test.mts tools/fingerprints/index.test.mts tests/*.test.mts",
-				],
+				command: ["vp test run", "node --test tests/archives.test.mts"],
 			},
 			"test:fixtures": {
 				dependsOn: ["catalog:build"],
@@ -117,7 +134,7 @@ export default defineConfig({
 		overrides: [
 			{
 				files: [
-					"tools/evaluation/**/*.mts",
+					"tools/evaluation/**/!(*.test).mts",
 					"apps/cli/**/*.mts",
 					"tools/cli-output.mts",
 					"tools/catalog/reader.mts",

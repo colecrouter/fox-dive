@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test } from "vitest";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,7 +15,7 @@ function run(...args: string[]) {
 
 test("generated indexes support inspection and report per-record drift", (t) => {
 	const tmp = mkdtempSync(join(tmpdir(), "fox-dive-index-"));
-	t.after(() => rmSync(tmp, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(tmp, { recursive: true, force: true }));
 	const target = join(tmp, "output");
 	run("generate", target);
 	assert.match(run("diff", target), /, 0 asset differences/);
@@ -41,7 +41,7 @@ import { checkLock, refreshLocks } from "./locks.mts";
 import { checked } from "../catalog/source.mts";
 test("provenance is regenerated from npm locks and deduplicates subpaths", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-lock-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const draft = {
 		dir,
 		package: "react-dom",
@@ -65,7 +65,7 @@ test("provenance is regenerated from npm locks and deduplicates subpaths", (t) =
 });
 test("reference configuration rejects generated fields and invalid exports", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-manifest-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "references.json");
 	for (const invalid of [
 		{ exports: [] },
@@ -217,7 +217,7 @@ test("reference blocks share attribution and never run pasted code", () => {
 
 test("authored variants require a matching release and unique upstream ownership", async (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-dive-author-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const d = { id: "rxjs", package: "rxjs", exports: ["of"], dir };
 	refreshLocks([d]);
 	const version = checkLock(d)[0].version;
@@ -409,7 +409,7 @@ import { proposal } from "./shortlist.mts";
 import { digest } from "./hashes.mts";
 test("replay measures the saved selection without fitting held-out labels", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-replay-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const sample = (pattern: string, expected: boolean) => {
 		const file = join(dir, pattern + ".js");
 		const code = "function example(x){return x.a+x.b+x.c+x.d+x.e+x.f+x.g+x.h+" + pattern + "}";

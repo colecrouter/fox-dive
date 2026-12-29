@@ -1,6 +1,6 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
-import { fallbackIconPath } from "../apps/extension/ui/icon-paths.mts";
+import { fallbackIconPath } from "./ui/icon-paths.mts";
 
 test("all layers have distinct placeholders and libraries override layers", () => {
 	const row = (layer: string, library = false) => ({

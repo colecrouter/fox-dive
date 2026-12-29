@@ -1,18 +1,14 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { observed, technology } from "@fox-dive/engine/decision";
-import {
-	checkCoverage,
-	coverageReport,
-	developmentBundles,
-} from "../tools/evaluation/coverage.mts";
-import { matrix } from "../tools/evaluation/research.mts";
-import type { Row } from "../tools/evaluation/report.mts";
-import type { Entry } from "../packages/technologies/types.mts";
-import { coverageSummary } from "../tools/catalog/coverage-summary.mts";
-import { readBacklog, backlogMarkdown } from "../tools/catalog/backlog.mts";
-import { loadCatalog } from "../tools/catalog/source.mts";
+import { checkCoverage, coverageReport, developmentBundles } from "./coverage.mts";
+import { matrix } from "./research.mts";
+import type { Row } from "./report.mts";
+import type { Entry } from "../../packages/technologies/types.mts";
+import { coverageSummary } from "../catalog/coverage-summary.mts";
+import { readBacklog, backlogMarkdown } from "../catalog/backlog.mts";
+import { loadCatalog } from "../catalog/source.mts";
 
 const demo: Entry = {
 	id: "demo",

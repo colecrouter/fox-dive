@@ -1,21 +1,16 @@
 import assert from "node:assert/strict";
-import { test, type TestContext } from "node:test";
+import { test, type TestContext } from "vitest";
 import { mkdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { integrationReceipt, nextAssignments, validateBatch } from "../tools/catalog/batch.mts";
-import {
-	artifactDigest,
-	checkDraft,
-	checkEvaluation,
-	checkReview,
-} from "../tools/catalog/handoff.mts";
-import { renderedEvidence } from "../tools/evaluation/observe.mts";
-import { score } from "../tools/evaluation/score.mts";
+import { integrationReceipt, nextAssignments, validateBatch } from "./batch.mts";
+import { artifactDigest, checkDraft, checkEvaluation, checkReview } from "./handoff.mts";
+import { renderedEvidence } from "../evaluation/observe.mts";
+import { score } from "../evaluation/score.mts";
 import * as catalog from "@fox-dive/technologies/generated";
-import { checkScanner, scannerSource } from "../tools/catalog/artifacts.mts";
+import { checkScanner, scannerSource } from "./artifacts.mts";
 import { technology } from "@fox-dive/engine/decision";
-import { compare, freeze } from "../tools/evaluation/research.mts";
+import { compare, freeze } from "../evaluation/research.mts";
 
 const claims = [{ variant: "v3 mount", channel: "dom" }];
 const entry = {
@@ -36,7 +31,7 @@ const artwork = { disposition: "omit", evidence: "Publisher terms unavailable" }
 
 function setup(t: TestContext, experimental = false) {
 	const root = mkdtempSync(join(tmpdir(), "fox-batch-"));
-	t.after(() => rmSync(root, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	const save = (name: string, value: unknown) => {
 		const path = join(root, name);
 		writeFileSync(path, JSON.stringify(value));
@@ -929,7 +924,7 @@ test("a new channel can contribute to an existing page hit", (t) => {
 	assert.equal(compare(["resources", "dom"]).channelRecovered, 0);
 });
 
-import { completeFreeze, handoff } from "../tools/catalog/submission.mts";
+import { completeFreeze, handoff } from "./submission.mts";
 
 test("author baselines reject partial coverage before releasing the snapshot", (t) => {
 	const { snapshot, ready } = setup(t);

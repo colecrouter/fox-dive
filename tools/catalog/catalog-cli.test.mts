@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import { test } from "vitest";
 
 const catalog = "tools/catalog/cli.mts";
 
@@ -39,7 +39,7 @@ test("catalog help lists contributor commands and exposes command-specific optio
 
 test("catalog scaffolds and inspects drafts through explicit subcommands", (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-catalog-cli-"));
-	t.after(() => rmSync(root, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	const id = "test-catalog-cli";
 	const draft = join(root, "current example", id);
 	const args = [

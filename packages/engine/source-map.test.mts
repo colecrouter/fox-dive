@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
@@ -75,7 +75,7 @@ test("declarations cannot promote or duplicate an existing finding", () => {
 
 test("CLI only reports supported packages, grouped without source content or file paths", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-map-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const path = join(dir, "private.map");
 	writeFileSync(
 		path,

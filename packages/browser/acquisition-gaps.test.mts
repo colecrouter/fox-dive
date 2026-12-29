@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { Script } from "node:vm";
 import { discover } from "@fox-dive/browser/discover";
 import { runtime } from "@fox-dive/browser/runtime";
-import { acquisitionPlan } from "../tools/catalog/plan.mts";
-import { loadCatalog, entryDir } from "../tools/catalog/source.mts";
-import type { Plan, Check } from "../packages/technologies/types.mts";
+import { acquisitionPlan } from "../../tools/catalog/plan.mts";
+import { loadCatalog, entryDir } from "../../tools/catalog/source.mts";
+import type { Plan, Check } from "../technologies/types.mts";
 
 const empty = { selectors: {}, hosts: {}, paths: [] };
 function collect(input: Partial<Plan>, html: string) {
