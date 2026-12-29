@@ -86,36 +86,6 @@ function emptyPlan(plan: Plan, doc: Document): Plan {
 	return { ...plan, selectors };
 }
 
-// JSDOM caches parsed selectors per document. The whole catalog evicts
-// itself on each pass, so query small groups on identical inert copies.
-// Only discard definite misses. Discovery checks every candidate again
-// against the fresh fixture, including its script eligibility rules.
-export class ReplayDocument {
-	#copies: JSDOM[] = [];
-	candidates(plan: Plan, html: string): Plan {
-		const entries = Object.entries(plan.selectors);
-		const matches: typeof entries = [];
-		const size = 96;
-		for (let i = 0; i < entries.length; i += size) {
-			const { window } = (this.#copies[i / size] ??= new JSDOM("", {
-				url: "https://fixture.invalid/",
-				virtualConsole: new VirtualConsole(),
-			}));
-			const doc = window.document;
-			const proto = window.Document.prototype;
-			Reflect.apply(proto.open, doc, []);
-			proto.write.call(doc, html);
-			proto.close.call(doc);
-			for (const entry of entries.slice(i, i + size))
-				if (proto.querySelector.call(doc, entry[1])) matches.push(entry);
-		}
-		return { ...plan, selectors: Object.fromEntries(matches) };
-	}
-	[Symbol.dispose]() {
-		for (const copy of this.#copies) copy.window.close();
-	}
-}
-
 /**
  * Replay one labeled input. A bundle goes through the parser and engine.
  * HTML uses an inert document with only the observations supplied by the case.
@@ -125,7 +95,6 @@ export function score(
 	input: Input,
 	compiled: ReturnType<typeof import("../catalog/compile.mts").compile>,
 	scan?: Scanner,
-	batch?: ReplayDocument,
 	evidence?: import("./markup.mts").MarkupEvidence,
 ) {
 	const { id, pattern, expected, source, html, js, serverTiming, requests = [] } = input;
@@ -168,7 +137,8 @@ export function score(
 		const start = performance.now();
 		signals = evidence.page;
 		coverage = evidence.coverage;
-		documentSignals = Object.keys(signals);
+		documentSignals = evidence.documentSignals;
+		timingSignals = evidence.timingSignals;
 		if (input.responseHeaders)
 			Object.assign(signals, responseSignals(plan, selectedHeaders(input.responseHeaders)));
 		mergePage(hits, signals, rules);
@@ -183,11 +153,7 @@ export function score(
 			const start = performance.now();
 			// Custom URLs can change selector results (for example :target).
 			const pagePlan =
-				input.documentUrl !== undefined
-					? plan
-					: html === ""
-						? emptyPlan(plan, window.document)
-						: (batch?.candidates(plan, html!) ?? plan);
+				html === "" && input.documentUrl === undefined ? emptyPlan(plan, window.document) : plan;
 			({ page: signals, coverage } = discover(pagePlan, window.document, window.location, {
 				getEntriesByType: (type) =>
 					type === "resource"

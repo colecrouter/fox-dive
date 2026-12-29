@@ -9,16 +9,7 @@ import { discover } from "@fox-dive/browser/discover";
 import { runtime } from "@fox-dive/browser/runtime";
 import { channelEvidence } from "./research.mts";
 
-import {
-	type ReplayDocument,
-	digest,
-	finding,
-	analyzeScript,
-	omissions,
-	outcome,
-	replay,
-	score,
-} from "./score.mts";
+import { digest, finding, analyzeScript, omissions, outcome, replay, score } from "./score.mts";
 const origin = "https://fixture.invalid/";
 /** Render one trusted recipe. Abort every request outside its supplied assets and record live document and timing evidence separately. */
 export async function observe(
@@ -29,7 +20,7 @@ export async function observe(
 	diff: Diff | undefined,
 	prepared: Effect.Success<ReturnType<typeof prepareRecipe>>,
 	scan?: Parameters<typeof analyzeScript>[1],
-	baseline?: ReplayDocument,
+	baseline?: import("./markup.mts").MarkupEvidence,
 ) {
 	const { plan, rules, technologies } = compiled;
 	const { assets, css, js, source } = prepared;

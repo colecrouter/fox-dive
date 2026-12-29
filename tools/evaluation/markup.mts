@@ -3,50 +3,89 @@ import type { Browser } from "playwright";
 import type { Input } from "./report.mts";
 
 declare const collectEvidence: typeof discover;
+type Fixture = Pick<Input, "requests" | "serverTiming" | "documentUrl"> & { html: string };
 
-// Detached documents inherit the parser's URL and lack active stylesheets.
-// Keep URL-sensitive, CSS and multi-channel fixtures on the document path.
-export function plainMarkup(input: Input): input is Input & { html: string } {
-	return (
-		typeof input.html === "string" &&
-		input.documentUrl === undefined &&
-		!input.requests?.length &&
-		!input.serverTiming &&
-		!/<(?:style|link)\b/i.test(input.html)
-	);
+// Serialized into a clean realm. Never use real navigation or resource timings.
+function collect(inputs: (Fixture & { active: boolean })[]) {
+	const parser = new DOMParser();
+	return inputs.map(({ html, active, requests = [], serverTiming }) => {
+		const doc = active ? document : parser.parseFromString(html, "text/html");
+		const start = performance.now();
+		const { page, coverage } = collectEvidence(fixturePlan, doc, location, {
+			getEntriesByType: (type) =>
+				type === "resource"
+					? requests
+					: type === "navigation" && serverTiming
+						? [{ serverTiming: serverTiming.map((name) => ({ name })) }]
+						: [],
+		});
+		const ms = performance.now() - start;
+		const documentSignals = Object.keys(
+			requests.length || serverTiming
+				? collectEvidence(fixturePlan, doc, location, { getEntriesByType: () => [] }).page
+				: page,
+		);
+		const timingSignals = requests.length
+			? Object.keys(
+					collectEvidence(fixturePlan, document.implementation.createHTMLDocument(), location, {
+						getEntriesByType: (type) => (type === "resource" ? requests : []),
+					}).page,
+				)
+			: [];
+		return { page, coverage, ms, documentSignals, timingSignals };
+	});
 }
+declare const fixturePlan: Parameters<typeof discover>[0];
+export type MarkupEvidence = ReturnType<typeof collect>[number];
 
 export async function markupEvidence(
 	browser: Browser,
-	plan: Parameters<typeof discover>[0],
-	html: string[],
+	plan: typeof fixturePlan,
+	inputs: (string | Fixture)[],
 	origin = "https://fixture.invalid/",
 ) {
-	const page = await browser.newPage({ serviceWorkers: "block" });
+	const page = await browser.newPage({ serviceWorkers: "block", javaScriptEnabled: false });
 	try {
+		let body = "<!doctype html>";
 		await page.route("**/*", (route) =>
-			route.request().isNavigationRequest() && route.request().url() === origin
-				? route.fulfill({ contentType: "text/html", body: "<!doctype html>" })
+			route.request().isNavigationRequest() && route.request().frame() === page.mainFrame()
+				? route.fulfill({
+						contentType: "text/html",
+						body,
+						headers: { "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'" },
+					})
 				: route.abort(),
 		);
-		await page.goto(origin);
-		await page.addScriptTag({ content: "globalThis.collectEvidence=" + discover.toString() });
-		return await page.evaluate(
-			({ html, plan }) => {
-				const parser = new DOMParser();
-				return html.map((source) => {
-					const doc = parser.parseFromString(source, "text/html");
-					const start = performance.now();
-					const { page, coverage } = collectEvidence(plan, doc, location, {
-						getEntriesByType: () => [],
-					});
-					return { page, coverage, ms: performance.now() - start };
-				});
-			},
-			{ html, plan },
-		);
+		const load = async (url: string, html: string) => {
+			body = html;
+			await page.goto(url);
+			await page.evaluate("globalThis.collectEvidence=" + discover.toString() + ";void 0");
+			await page.evaluate((value) => {
+				Object.assign(globalThis, { fixturePlan: value });
+			}, plan);
+		};
+		const fixtures = inputs.map((input) => (typeof input === "string" ? { html: input } : input));
+		const results: MarkupEvidence[] = [];
+		const detached: number[] = [];
+		for (const [i, f] of fixtures.entries()) {
+			// Detached documents inherit the parser URL and lack active stylesheets.
+			if (f.documentUrl === undefined && !/<(?:style|link)\b/i.test(f.html)) {
+				detached.push(i);
+				continue;
+			}
+			await load(f.documentUrl ?? origin, f.html);
+			[results[i]] = await page.evaluate(collect, [{ ...f, html: "", active: true }]);
+		}
+		if (detached.length) {
+			await load(origin, "<!doctype html>");
+			const rows = await page.evaluate(
+				collect,
+				detached.map((i) => ({ ...fixtures[i], active: false })),
+			);
+			detached.forEach((index, i) => (results[index] = rows[i]));
+		}
+		return results;
 	} finally {
 		await page.close();
 	}
 }
-export type MarkupEvidence = Awaited<ReturnType<typeof markupEvidence>>[number];

@@ -2,7 +2,7 @@ import { emptyScan } from "../../tests/fixtures.mts";
 import { observed, technology } from "@fox-dive/engine/decision";
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { ReplayDocument, score, summary, signature } from "./score.mts";
+import { score, summary, signature } from "./score.mts";
 import { compile } from "../catalog/compile.mts";
 const config = compile([
 	{
@@ -60,37 +60,6 @@ test("empty fixtures retain skeleton selectors without leaking timing or pruning
 	assert.deepEqual(score(blank, compiled).documentSignals, ["skeleton"]);
 	assert.deepEqual(score(row, compiled).documentSignals, ["appRoot"]);
 	assert.deepEqual(score(blank, config).documentSignals, []);
-});
-
-test("batched discovery agrees with fresh documents across fixture boundaries", () => {
-	using batch = new ReplayDocument();
-	const compiled = {
-		...config,
-		plan: {
-			...config.plan,
-			selectors: {
-				...config.plan.selectors,
-				...Object.fromEntries(Array.from({ length: 200 }, (_, i) => ["probe" + i, ".probe" + i])),
-				targeted: ":target",
-				blank: "body:empty",
-				late: "#app",
-			},
-		},
-	};
-	for (const input of [
-		{
-			...row,
-			html: '<base href="https://example.org/"><main id="app"><style>.demo{color:red}</style>',
-			requests,
-		},
-		{ ...row, html: "" },
-		{ ...row, html: '<main id="app">', documentUrl: "https://example.org/#app" },
-		{ ...row, html: '<!doctype html><div id="app" class="probe99"></div>' },
-		row,
-	]) {
-		const fresh = score(input, compiled);
-		assert.deepEqual({ ...score(input, compiled, undefined, batch), ms: fresh.ms }, fresh);
-	}
 });
 
 test("a renamed pattern does not change the example identity", () => {

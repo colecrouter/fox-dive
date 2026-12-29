@@ -1,4 +1,4 @@
-import { ReplayDocument } from "./score.mts";
+import { markupEvidence } from "./markup.mts";
 import { loadScanner } from "./scanner.mts";
 import { createRequire } from "node:module";
 import * as Effect from "effect/Effect";
@@ -24,6 +24,7 @@ export type Recipe = {
 };
 export type Diff = { watch: string[]; values: boolean };
 const origin = "https://fixture.invalid/";
+const initialHtml = (recipe: Recipe) => '<!doctype html><div id="root">' + recipe.html + "</div>";
 export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (recipe: Recipe) {
 	const fs = yield* FileSystem.FileSystem;
 	const path = yield* Path.Path;
@@ -34,7 +35,7 @@ export const prepareRecipe = Effect.fn("evaluate.prepareRecipe")(function* (reci
 		? (yield* readJson<{ version: string }>(dependency("package.json"))).version
 		: undefined;
 	const assets = new Map<string, [string, string]>();
-	assets.set(origin, ["text/html", '<!doctype html><div id="root">' + recipe.html + "</div>"]);
+	assets.set(origin, ["text/html", initialHtml(recipe)]);
 	const js = origin + "app.js";
 	if (entry) {
 		const result = yield* Effect.tryPromise(async () => {
@@ -96,14 +97,16 @@ export const renderEffect = Effect.fn("evaluate.render")(function* (
 		}
 	}
 	const scan = recipes.some((r) => r.entry) ? yield* scanner ?? defaultScanner : undefined;
-	// Only the synchronous, inert baseline shares a parser. Each live recipe
-	// still gets its own isolated browser context.
-	using baseline = new ReplayDocument();
+	let baselines: ReturnType<typeof markupEvidence> | undefined;
 	return yield* renderBatch(
 		recipes,
 		(browser, page, recipe) =>
 			Effect.gen(function* () {
 				const prepared = yield* prepareRecipe(recipe);
+				const rows = yield* Effect.tryPromise(
+					() => (baselines ??= markupEvidence(browser, compiled.plan, recipes.map(initialHtml))),
+				);
+				const baseline = rows[recipes.indexOf(recipe)];
 				return yield* Effect.tryPromise(() =>
 					observe(browser, page, recipe, compiled, diff, prepared, scan, baseline),
 				);
