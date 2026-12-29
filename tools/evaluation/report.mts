@@ -33,6 +33,21 @@ export type Input = {
 	serverTiming?: string[];
 };
 
+// Unlike disclosed observations, catalog regression cases must always match.
+// Compare by signature because a fixture may already have supplied the same input.
+export function regressionErrors(cases: Input[], rows: Row[]) {
+	const results = new Map(rows.map((row) => [row.signature, row]));
+	const errors: string[] = [];
+	for (const input of cases) {
+		const result = results.get(signature(input));
+		if (!result || result.matched !== input.expected)
+			errors.push(
+				(result ? "Catalog regression " : "Missing catalog case ") + input.id + " " + input.pattern,
+			);
+	}
+	return errors;
+}
+
 type Fixtures = { positive: unknown[]; negative: unknown[] };
 type Options = {
 	id: string;
@@ -133,6 +148,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 
 	const keep = (r: { id: string }) => ids.includes(r.id);
 	const inputs: Input[] = [];
+	const regressions: Input[] = [];
 	const extra = new Set<Input>();
 	const skippedBundles = new Set<string>();
 	const browserRecipes = new Set<string>();
@@ -164,7 +180,11 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			}
 			const evaluation = path.join(dir, "evaluation.json");
 			if (yield* fs.exists(evaluation))
-				for (const row of yield* readJson<Input[]>(evaluation)) inputs.push({ ...row, id: key });
+				for (const row of yield* readJson<Input[]>(evaluation)) {
+					const input = { ...row, id: key };
+					inputs.push(input);
+					if (!input.bundle) regressions.push(input);
+				}
 		}
 
 		// Disclosed development observations keep their original labels and channels
@@ -328,7 +348,10 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 							skippedBundles,
 							browserRecipes,
 						);
-						if (audit) report.audit = checkCoverage(report.coverage, open);
+						if (audit) {
+							report.audit = checkCoverage(report.coverage, open);
+							report.audit.errors.push(...regressionErrors(regressions, staticRows));
+						}
 					}
 					if (live)
 						report.unrendered = ids.filter(

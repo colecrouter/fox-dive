@@ -20,6 +20,8 @@ See [local benchmarks](research/local-benchmark.md), [deployment sampling](deplo
 
 ## Catalog-wide development check
 
+The CI replay with `--check-coverage` enforces non-bundle `evaluation.json` labels by input signature, including cases shared with fixtures. Run this step after `vp run verify` to check catalog regressions. Disclosed observations retain their separate gap policy.
+
 ```sh
 vp install --frozen-lockfile
 vp run build
