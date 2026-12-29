@@ -126,6 +126,7 @@ export function score(
 	compiled: ReturnType<typeof import("../catalog/compile.mts").compile>,
 	scan?: Scanner,
 	batch?: ReplayDocument,
+	evidence?: import("./markup.mts").MarkupEvidence,
 ) {
 	const { id, pattern, expected, source, html, js, serverTiming, requests = [] } = input;
 	assert(
@@ -163,6 +164,15 @@ export function score(
 		const start = performance.now();
 		({ hits, qualifications } = analyzeScript(js, scan));
 		ms = performance.now() - start;
+	} else if (evidence) {
+		const start = performance.now();
+		signals = evidence.page;
+		coverage = evidence.coverage;
+		documentSignals = Object.keys(signals);
+		if (input.responseHeaders)
+			Object.assign(signals, responseSignals(plan, selectedHeaders(input.responseHeaders)));
+		mergePage(hits, signals, rules);
+		ms = evidence.ms + performance.now() - start;
 	} else {
 		// The markup cohort never executes or downloads scripts. Timing entries are supplied data.
 		const { window } = new JSDOM(html, {

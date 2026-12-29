@@ -1,3 +1,4 @@
+import { markupEvidence, plainMarkup } from "./markup.mts";
 import type { Decision } from "@fox-dive/engine/decision";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
@@ -55,6 +56,7 @@ type Options = {
 	draft?: string;
 	draftDigest?: string;
 	bundles?: boolean;
+	browserMarkup?: () => Promise<import("playwright").Browser>;
 };
 
 export type Row = {
@@ -117,6 +119,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	draft,
 	draftDigest,
 	bundles: extraBundles,
+	browserMarkup,
 }: Options) {
 	const fs = yield* FileSystem.FileSystem;
 	const path = yield* Path.Path;
@@ -262,6 +265,21 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	// so a repeated example cannot change the reported recall.
 	const staticRows = yield* Effect.tryPromise({
 		try: async () => {
+			const evidence = new Map<Input, import("./markup.mts").MarkupEvidence>();
+			if (browserMarkup && split === "development") {
+				const markup = inputs.filter(plainMarkup);
+				const browser = await browserMarkup();
+				try {
+					const rows = await markupEvidence(
+						browser,
+						compiled.plan,
+						markup.map((x) => x.html),
+					);
+					markup.forEach((x, i) => evidence.set(x, rows[i]));
+				} finally {
+					await browser.close();
+				}
+			}
 			using batch = split === "development" ? new ReplayDocument() : undefined;
 			const seen = new Map(),
 				staticRows: Row[] = [];
@@ -274,7 +292,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 					continue;
 				}
 				seen.set(key, input.expected);
-				staticRows.push(score(input, compiled, scan, batch));
+				staticRows.push(score(input, compiled, scan, batch, evidence.get(input)));
 				// JSDOM retains documents until pending events run. Yield between
 				// groups so an all-catalog replay stays bounded on a normal Node heap.
 				if (staticRows.length % 20 === 0)

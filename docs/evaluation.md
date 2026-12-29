@@ -20,6 +20,8 @@ See [local benchmarks](research/local-benchmark.md), [deployment sampling](deplo
 
 ## Catalog-wide development check
 
+`evaluate all --render` batches ordinary HTML in Chromium, using a fresh inert document per case. Custom URLs, style or link markup, and synthetic timing cases still use JSDOM. Focused and frozen evaluations retain their existing document path.
+
 The CI replay with `--check-coverage` enforces non-bundle `evaluation.json` labels by input signature, including cases shared with fixtures. Run this step after `vp run verify` to check catalog regressions. Disclosed observations retain their separate gap policy.
 
 ```sh

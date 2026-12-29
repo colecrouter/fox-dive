@@ -2,7 +2,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { Argument, Command, Flag, CliError } from "effect/cli";
-import { EvaluationError, failure } from "./browser.mts";
+import { BrowserLauncher, EvaluationError, failure } from "./browser.mts";
 
 const optional = (name: string, description: string) =>
 	Flag.String(name).pipe(
@@ -78,6 +78,7 @@ export const evaluate = (prepare: () => Promise<unknown>) =>
 					draft,
 					draftDigest,
 					bundles: options.bundles,
+					browserMarkup: live && id === "all" ? (yield* BrowserLauncher).launch : undefined,
 				});
 				// A draft can add its first browser case after the original freeze.
 				// Still fail an explicit runtime investigation with no recipes.
