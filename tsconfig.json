@@ -38,7 +38,7 @@
 							"apps/cli/index.mts",
 							"tools/catalog/cli.mts",
 							"tools/fingerprints/cli.mts",
-							"tests/evaluation-cli.test.mts",
+							"tools/evaluation/evaluation-cli.test.mts",
 							"tools/optional.mts",
 							"tools/evaluation/render.node.mts"
 						],

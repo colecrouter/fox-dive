@@ -1,3 +1,4 @@
+import { markupEvidence } from "./markup.mts";
 import type { Decision } from "@fox-dive/engine/decision";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
@@ -33,6 +34,21 @@ export type Input = {
 	serverTiming?: string[];
 };
 
+// Unlike disclosed observations, catalog regression cases must always match.
+// Compare by signature because a fixture may already have supplied the same input.
+export function regressionErrors(cases: Input[], rows: Row[]) {
+	const results = new Map(rows.map((row) => [row.signature, row]));
+	const errors: string[] = [];
+	for (const input of cases) {
+		const result = results.get(signature(input));
+		if (!result || result.matched !== input.expected)
+			errors.push(
+				(result ? "Catalog regression " : "Missing catalog case ") + input.id + " " + input.pattern,
+			);
+	}
+	return errors;
+}
+
 type Fixtures = { positive: unknown[]; negative: unknown[] };
 type Options = {
 	id: string;
@@ -40,6 +56,7 @@ type Options = {
 	draft?: string;
 	draftDigest?: string;
 	bundles?: boolean;
+	browserMarkup?: () => Promise<import("playwright").Browser>;
 };
 
 export type Row = {
@@ -102,6 +119,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	draft,
 	draftDigest,
 	bundles: extraBundles,
+	browserMarkup,
 }: Options) {
 	const fs = yield* FileSystem.FileSystem;
 	const path = yield* Path.Path;
@@ -133,6 +151,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 
 	const keep = (r: { id: string }) => ids.includes(r.id);
 	const inputs: Input[] = [];
+	const regressions: Input[] = [];
 	const extra = new Set<Input>();
 	const skippedBundles = new Set<string>();
 	const browserRecipes = new Set<string>();
@@ -164,7 +183,11 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 			}
 			const evaluation = path.join(dir, "evaluation.json");
 			if (yield* fs.exists(evaluation))
-				for (const row of yield* readJson<Input[]>(evaluation)) inputs.push({ ...row, id: key });
+				for (const row of yield* readJson<Input[]>(evaluation)) {
+					const input = { ...row, id: key };
+					inputs.push(input);
+					if (!input.bundle) regressions.push(input);
+				}
 		}
 
 		// Disclosed development observations keep their original labels and channels
@@ -242,6 +265,27 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	// so a repeated example cannot change the reported recall.
 	const staticRows = yield* Effect.tryPromise({
 		try: async () => {
+			const evidence = new Map<Input, import("./markup.mts").MarkupEvidence>();
+			if (browserMarkup && split === "development") {
+				const markup = inputs.filter((x) => typeof x.html === "string");
+				const browser = await browserMarkup();
+				try {
+					const rows = await markupEvidence(
+						browser,
+						compiled.plan,
+						markup.map(({ html, requests, serverTiming, documentUrl }) => ({
+							html: html!,
+							requests,
+							serverTiming,
+							documentUrl,
+						})),
+					);
+					markup.forEach((x, i) => evidence.set(x, rows[i]));
+				} finally {
+					await browser.close();
+				}
+			}
+
 			const seen = new Map(),
 				staticRows: Row[] = [];
 			for (const input of inputs) {
@@ -253,7 +297,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 					continue;
 				}
 				seen.set(key, input.expected);
-				staticRows.push(score(input, compiled, scan));
+				staticRows.push(score(input, compiled, scan, evidence.get(input)));
 				// JSDOM retains documents until pending events run. Yield between
 				// groups so an all-catalog replay stays bounded on a normal Node heap.
 				if (staticRows.length % 20 === 0)
@@ -328,7 +372,10 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 							skippedBundles,
 							browserRecipes,
 						);
-						if (audit) report.audit = checkCoverage(report.coverage, open);
+						if (audit) {
+							report.audit = checkCoverage(report.coverage, open);
+							report.audit.errors.push(...regressionErrors(regressions, staticRows));
+						}
 					}
 					if (live)
 						report.unrendered = ids.filter(

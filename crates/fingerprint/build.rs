@@ -14,7 +14,12 @@ fn directories(root: &Path) -> impl Iterator<Item = PathBuf> {
 
 fn main() {
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../catalog/technologies");
-	println!("cargo:rerun-if-changed={}", root.display());
+	// The WASM driver supplies a change token for registry membership.
+	// Direct Cargo invocations still need to discover newly added files.
+	println!("cargo:rerun-if-env-changed=FOX_STRUCTURAL_FILES");
+	if env::var_os("FOX_STRUCTURAL_FILES").is_none() {
+		println!("cargo:rerun-if-changed={}", root.display());
+	}
 	if env::var_os("CARGO_FEATURE_NATIVE").is_none() {
 		return;
 	}

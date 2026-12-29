@@ -139,8 +139,9 @@ const catalog = Command.make("catalog").pipe(
 	]),
 );
 
-NodeRuntime.runMain(
-	Command.run(catalog, { version: pkg.version }).pipe(
-		Effect.provide([NodeServices.layer, chromiumLayer, presenter]),
-	),
-);
+const options = { version: pkg.version };
+const provideServices = Effect.provide([NodeServices.layer, chromiumLayer, presenter]);
+export const runCommand = (args: string[]) =>
+	Command.runWith(catalog, options)(args).pipe(provideServices);
+
+if (import.meta.main) NodeRuntime.runMain(Command.run(catalog, options).pipe(provideServices));

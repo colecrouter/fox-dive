@@ -1,6 +1,7 @@
+import { vi } from "vitest";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import test from "node:test";
+import { test } from "vitest";
 import { JSDOM } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
 import { analyze } from "../apps/extension/scan/worker.mts";
@@ -15,7 +16,7 @@ test("scan requests omit credentials and referrers and keep script data out of r
   `,
 		{ url: "https://page.example/?secret" },
 	);
-	t.after(() => window.close());
+	t.onTestFinished(() => window.close());
 	const { scripts, page } = discover(
 		{ selectors: {}, hosts: {}, paths: [] },
 		window.document,
@@ -25,7 +26,7 @@ test("scan requests omit credentials and referrers and keep script data out of r
 
 	const replies: WorkerReply[] = [];
 	const original = Object.getOwnPropertyDescriptor(globalThis, "self");
-	t.after(() => {
+	t.onTestFinished(() => {
 		if (original) Object.defineProperty(globalThis, "self", original);
 		else Reflect.deleteProperty(globalThis, "self");
 	});
@@ -37,7 +38,7 @@ test("scan requests omit credentials and referrers and keep script data out of r
 		},
 	});
 	const requests: [string, RequestInit | undefined][] = [];
-	t.mock.method(globalThis, "fetch", async (input: string | URL, options?: RequestInit) => {
+	vi.stubGlobal("fetch", async (input: string | URL, options?: RequestInit) => {
 		const url = new URL(input);
 		if (url.protocol === "chrome-extension:")
 			return new Response(readFileSync("dist/extension" + url.pathname));

@@ -20,6 +20,10 @@ See [local benchmarks](research/local-benchmark.md), [deployment sampling](deplo
 
 ## Catalog-wide development check
 
+`evaluate all --render` uses Chromium for static markup and recipe baselines. Fixture scripts and external requests are disabled. Timing evidence comes only from supplied observations. Offline and frozen evaluations retain JSDOM.
+
+The CI replay with `--check-coverage` enforces non-bundle `evaluation.json` labels by input signature, including cases shared with fixtures. Run this step after `vp run verify` to check catalog regressions. Disclosed observations retain their separate gap policy.
+
 ```sh
 vp install --frozen-lockfile
 vp run build

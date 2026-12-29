@@ -31,7 +31,7 @@ Each judgment lists explicit boolean labels, a rationale and the script evidence
 Run these commands from the repository root.
 
 ```sh
-node --test tests/deployments.test.mts
+vp test run tools/evaluation/deployments.test.mts
 node tests/recheck-deployments.mts development
 node tests/recheck-deployments.mts blind
 ```

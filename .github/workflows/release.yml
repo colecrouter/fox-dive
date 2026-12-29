@@ -22,7 +22,6 @@ jobs:
       - run: vp run release:browser
       - name: Reproduce source observations from pinned packages
         run: |
-          vp run optional install fingerprints
           vp exec tsrs --noEmit -p tools/fingerprints/training
           vp run fingerprints collect --check
       - id: candidate

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { technology } from "@fox-dive/engine/decision";
-import test from "node:test";
+import { test } from "vitest";
 import type { Scan } from "./comparison/measure.mts";
 import { report } from "./validation/report.mts";
 import { mappedSegments } from "./validation/mappings.mts";

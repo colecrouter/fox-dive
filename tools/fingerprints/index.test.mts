@@ -1,24 +1,33 @@
-import { test } from "node:test";
-import { spawnSync } from "node:child_process";
+import { test } from "vitest";
+import { vi } from "vitest";
+import { referenceSession } from "./index.mts";
+import { format } from "node:util";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-function run(...args: string[]) {
-	const result = spawnSync(process.execPath, ["tools/fingerprints/cli.mts", ...args], {
-		encoding: "utf8",
+let session: ReturnType<typeof referenceSession> | undefined;
+async function run(...args: Parameters<Awaited<ReturnType<typeof referenceSession>>>) {
+	const execute = await (session ??= referenceSession());
+	const lines: string[] = [];
+	const log = vi.spyOn(console, "log").mockImplementation((...args) => {
+		lines.push(format(...args));
 	});
-	assert.equal(result.status, 0, result.stderr);
-	return result.stdout;
+	try {
+		await execute(...args);
+		return lines.join("\n");
+	} finally {
+		log.mockRestore();
+	}
 }
 
-test("generated indexes support inspection and report per-record drift", (t) => {
+test("generated indexes support inspection and report per-record drift", async (t) => {
 	const tmp = mkdtempSync(join(tmpdir(), "fox-dive-index-"));
-	t.after(() => rmSync(tmp, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(tmp, { recursive: true, force: true }));
 	const target = join(tmp, "output");
-	run("generate", target);
-	assert.match(run("diff", target), /, 0 asset differences/);
+	await run("generate", target);
+	assert.match(await run("diff", target), /, 0 asset differences/);
 	const path = join(target, "catalog.bin");
 	const bytes = readFileSync(path);
 	const end = bytes.indexOf(0);
@@ -28,20 +37,20 @@ test("generated indexes support inspection and report per-record drift", (t) => 
 	assert(bytes.readUInt32LE(end + 5) > 0);
 	const key = bytes.subarray(end + 9, end + 21);
 	const matches: { group: string; index: string }[] = JSON.parse(
-		run("explain", key.toString("hex")),
+		await run("explain", key.toString("hex")),
 	);
 	assert(matches.some((m) => m.group === name && m.index === "catalog"));
-	assert.equal(JSON.parse(run("inspect", name)).package, name);
+	assert.equal(JSON.parse(await run("inspect", name)).package, name);
 	key[0] ^= 1;
 	writeFileSync(path, bytes);
-	assert(run("diff", target).includes(name + " +1 -1"));
+	assert((await run("diff", target)).includes(name + " +1 -1"));
 });
 
 import { checkLock, refreshLocks } from "./locks.mts";
 import { checked } from "../catalog/source.mts";
 test("provenance is regenerated from npm locks and deduplicates subpaths", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-lock-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const draft = {
 		dir,
 		package: "react-dom",
@@ -65,7 +74,7 @@ test("provenance is regenerated from npm locks and deduplicates subpaths", (t) =
 });
 test("reference configuration rejects generated fields and invalid exports", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-manifest-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const file = join(dir, "references.json");
 	for (const invalid of [
 		{ exports: [] },
@@ -100,9 +109,9 @@ test("source selections reject unknown modules and require exclusion reasons", (
 	assert.throws(() => selection({ include: [] }, "pkg"), /module paths/);
 	assert.throws(() => selection(JSON.parse('{"other":[]}'), "pkg"), /Unknown/);
 });
-test("explain retains rejected observations with both original owners", () => {
+test("explain retains rejected observations with both original owners", async () => {
 	const rows: { technology: string; index: string; paths: string[] }[] = JSON.parse(
-		run("explain", "52946eccc7e01e0ef02d12fc"),
+		await run("explain", "52946eccc7e01e0ef02d12fc"),
 	);
 	assert.deepEqual([...new Set(rows.map((r) => r.technology))].sort(), ["angular", "svelte"]);
 	assert(rows.every((r) => r.index === "observations" && r.paths.length));
@@ -217,7 +226,7 @@ test("reference blocks share attribution and never run pasted code", () => {
 
 test("authored variants require a matching release and unique upstream ownership", async (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-dive-author-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const d = { id: "rxjs", package: "rxjs", exports: ["of"], dir };
 	refreshLocks([d]);
 	const version = checkLock(d)[0].version;
@@ -409,7 +418,7 @@ import { proposal } from "./shortlist.mts";
 import { digest } from "./hashes.mts";
 test("replay measures the saved selection without fitting held-out labels", (t) => {
 	const dir = mkdtempSync(join(tmpdir(), "fox-replay-"));
-	t.after(() => rmSync(dir, { recursive: true, force: true }));
+	t.onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
 	const sample = (pattern: string, expected: boolean) => {
 		const file = join(dir, pattern + ".js");
 		const code = "function example(x){return x.a+x.b+x.c+x.d+x.e+x.f+x.g+x.h+" + pattern + "}";

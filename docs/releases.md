@@ -50,7 +50,7 @@ A separate headed Chromium run used the compact build on a local HTTPS page with
 
 ## CI and publication
 
-[Verify Fox Dive](../.github/workflows/verify.yml) runs on branch pushes and pull requests. It verifies the workspace, reproduces the pinned fingerprint observations and saves test artifacts. Pushing a tag alone does not trigger publication.
+[Verify Fox Dive](../.github/workflows/verify.yml) runs on repository branch pushes. It [selects checks](detector-builds.md#push-verification) by changed path. Fork pull requests and simulated merges do not trigger it. Pushing a tag alone does not trigger publication.
 
 Before distribution, complete the [attribution review](../THIRD_PARTY_NOTICES.md), [privacy disclosures](store-privacy.md) and [listing](store.md). Check that the tagged commit includes the release workflow. Use a new version for each distinct package.
 

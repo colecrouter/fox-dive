@@ -20,7 +20,7 @@ For an external script, select the `script[src]` element itself. The collector s
 
 An inline check reads eligible source without executing it. It ignores external bodies. A lexical scan skips comments, quoted examples, template text and common regular expressions. Expressions inside templates remain eligible. A name or call must respect identifier boundaries. The collector permits underscore-ended bootstrap prefixes. For `inlineAll`, at least one fragment must occur in code or as an exact quoted object key. Exact bracket lookups and data fragments such as endpoint URLs can corroborate code. Strings containing unrelated API examples do not supply a call.
 
-This is a heuristic. It distinguishes control blocks from common division expressions, but can still mistake a regular expression following a function declaration for division. It cannot establish receiver ownership, reachability or successful execution. Preserve valid declarations before initialization. See the [inline controls](../tests/inline-precision.test.mts) and [catalogue replay](../tests/acquisition-gaps.test.mts).
+This is a heuristic. It distinguishes control blocks from common division expressions, but can still mistake a regular expression following a function declaration for division. It cannot establish receiver ownership, reachability or successful execution. Preserve valid declarations before initialization. See the [inline controls](../packages/browser/inline-precision.browser.test.mts) and [catalogue replay](../packages/browser/acquisition-gaps.test.mts).
 
 The 300-item queue limit and aggregate 2,097,152 UTF-16 unit inline limit are unchanged. `coverage.scripts` distinguishes queue overflow from oversized inline bodies. See the [budget experiment](research/script-budget-review.md).
 
@@ -145,7 +145,7 @@ An observed request can outlive a tag, fail, or disappear from the timing buffer
 
 Runtime results come from the page world and are untrusted. The popup accepts only true booleans for declared runtime keys. A matching name can be imitated and an absent one can be hidden. Live probes run in the extension and in explicitly rendered development applications.
 
-[Collector tests](../tests/evidence.test.mts) exercise these boundaries with synthetic signals and controls.
+[Collector tests](../packages/browser/evidence.test.mts) exercise these boundaries with synthetic signals and controls.
 
 ## Package CDN evidence
 

@@ -18,6 +18,10 @@ After `npm ci` succeeds, [the installer](../tools/optional.mts) records a receip
 
 ## Scanner assets
 
+The verification workflow caches Cargo dependencies. For WASM builds, Cargo tracks the Rust sources and the driver supplies the sorted list of structural detector paths. Adding, removing or renaming a detector updates the registry. Editing a fixture or icon alone leaves the compiled WASM reusable. Direct Cargo commands still watch the full catalog for new detectors.
+
+A normal build compiles WASM first, then verifies all reference sources against the review receipt. Both packs share that build’s ownership checks. Production includes only supported records and their provenance, plus the shared comparison sources. Run `vp run validate` for standalone verification without packaging.
+
 ```sh
 vp run catalog:build
 vp exec node tools/build.mts --reuse-scanner
@@ -49,4 +53,12 @@ The receipt does not inspect installed package contents, a Cargo configuration o
 
 Verification hashes the installed tree, so its cost grows with the tree. Rebuilt and reused scanner assets matched the initial baseline byte for byte.
 
-Run the invalidation tests with `node --test tests/reuse.test.mts`.
+Run the invalidation tests with `vp test run tools/reuse.test.mts`.
+
+## Push verification
+
+A newer push cancels the previous run on that branch. [The selector](../tools/verification.mts) checks the cumulative diff since the last successful push on the same branch. If that commit is missing from the 50-commit checkout, ancestry is uncertain, or a path is unknown, all checks run.
+
+Fast checks always run. Ordinary documentation stops there. The generated backlog, extension UI and icon edits add packaging and integration tests. Browser recipes add catalog replay. Evaluation examples, detector rules, authored reference functions and detector fixtures add both. Shared inputs, including Rust, reference recipes, locks and tooling, trigger the full workflow.
+
+Native tests can start independently. The WASM job feeds both reference reproduction and fingerprint packing. Once the scanner is ready, packaging and catalog replay can proceed independently. Release verification always includes strict catalog replay.

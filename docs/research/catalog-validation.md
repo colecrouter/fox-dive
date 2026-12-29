@@ -56,7 +56,7 @@ The production fingerprint index changed from SHA-256 prefix `d084830dfc479bf0` 
 | Published file and package pairs | 17/18 | 17/18 |
 | Supported pairs in the fixed export replay | 212 | 212 |
 
-The only changed popup findings were the three extra names. Both pages still showed Apache ECharts, React and React DOM. The [regression test](../../tests/validation/attribution.test.mts) checks both original bundles for stray votes, then adds genuine libraries in separate scripts. The [group tests](../../tests/grouped.test.mts) also check the scoped comparisons and older variants without installing optional packages.
+The only changed popup findings were the three extra names. Both pages still showed Apache ECharts, React and React DOM. The [regression test](../../tests/validation/attribution.test.mts) checks both original bundles for stray votes, then adds genuine libraries in separate scripts. The [group tests](../../tools/fingerprints/grouped.test.mts) also check the scoped comparisons and older variants without installing optional packages.
 
 An independent author froze 24 additional bundles with one label per package per bundle before scoring. Retained esbuild inputs supplied inclusion labels. Both indexes matched 12/12 gl-matrix and 10/12 d3-shape positives, including all eight positive labels alongside a chart or renderer. Six control activations fell to zero across 24 negative labels. Both indexes missed the same two d3-shape 2.1.0 symbol examples, each with just one vote. A second 12-bundle graphics sample retained 7/7 gl-matrix positives and 0/5 control activations. These static samples establish code inclusion only. They are separate from the 48 browser trials and the targeted stress tests.
 

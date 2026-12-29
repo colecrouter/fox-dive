@@ -48,7 +48,7 @@ With either kind of padding at the start, the same 74 examples across 37 product
 
 The queue admits 300 candidates, including nonblank eligible inline scripts and distinct external URLs from markup or timing. The collector increments `coverage.scripts.overflow` for every further candidate. A block that does not fit the remaining text allowance increments `coverage.scripts.oversizedInline` and leaves that allowance for later scripts. A single block can increment both counters. A missing `coverage.scripts` means both counters were zero.
 
-The text budget is 2,097,152 UTF-16 code units across eligible inline scripts. External response sizes have [separate limits](../../apps/extension/README.md). The diagnostic checks this boundary with two-unit characters in a script comment. A larger JSON data block leaves the following script available. A [URL rule](../../tests/evidence.test.mts) can also match an asset beyond the acquisition cap.
+The text budget is 2,097,152 UTF-16 code units across eligible inline scripts. External response sizes have [separate limits](../../apps/extension/README.md). The diagnostic checks this boundary with two-unit characters in a script comment. A larger JSON data block leaves the following script available. A [URL rule](../../packages/browser/evidence.test.mts) can also match an asset beyond the acquisition cap.
 
 Revisit the limits if a representative capture shows repeated losses. Compare the same page with only the affected block's position changed, check whether other evidence already identifies the product and measure acquisition and parsing cost before changing either cap.
 

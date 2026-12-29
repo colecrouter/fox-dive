@@ -1,5 +1,9 @@
 name: Set up Fox Dive
 description: Install the locked workspace, Rust targets and Chromium
+inputs:
+  chromium:
+    description: Install Chromium for browser checks
+    default: "true"
 runs:
   using: composite
   steps:
@@ -13,4 +17,6 @@ runs:
         rustup target add wasm32-unknown-unknown
         rustup component add rustfmt
         vp install --frozen-lockfile
-        vp exec playwright install --with-deps chromium
+    - if: inputs.chromium == 'true'
+      shell: bash
+      run: vp exec playwright install --with-deps chromium

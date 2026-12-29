@@ -20,6 +20,7 @@ export async function observe(
 	diff: Diff | undefined,
 	prepared: Effect.Success<ReturnType<typeof prepareRecipe>>,
 	scan?: Parameters<typeof analyzeScript>[1],
+	baseline?: import("./markup.mts").MarkupEvidence,
 ) {
 	const { plan, rules, technologies } = compiled;
 	const { assets, css, js, source } = prepared;
@@ -97,7 +98,12 @@ export async function observe(
 	const name = Object.keys(technologies).find((k) => technologies[k].id === recipe.id);
 	assert(name);
 	const { pattern, expected, id } = recipe;
-	const initial = score({ id, pattern, expected, source, html: assets.get(origin)![1] }, compiled);
+	const initial = score(
+		{ id, pattern, expected, source, html: assets.get(origin)![1] },
+		compiled,
+		undefined,
+		baseline,
+	);
 	const script = js ? analyzeScript(assets.get(js)![1], scan) : null;
 	const { hits, views, without, signals } = renderedEvidence(
 		name,

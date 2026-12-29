@@ -6,6 +6,14 @@ Submit original code and catalogue contributions under the project's [MIT licens
 
 Follow [setup](README.md#build) and [architecture](docs/architecture.md). Test new primitives separately across schema, compiler, collection and scoring. Compare trainer and scanner on normalization changes.
 
+### Running focused tests
+
+Use `vp test run --project engine` or a file path such as `vp test run packages/browser/inline-precision.browser.test.mts`. Run `vp run build` first for generated catalogs, scanner assets and packaged CLI tests.
+
+Colocate tests with the owning project. Use Vitest Node for pure logic and tooling. Use `*.browser.test.mts` under `packages/browser` for native DOM tests in headless Chromium (`vp exec playwright install chromium`). Keep fixtures inert and avoid network access. The `collector` project covers Node-dependent discovery tests.
+
+Use standalone Playwright for controlled navigation, network interception and packaged extension behavior. Archive tests also run independently during release. The integrated verification task includes all three environments.
+
 ## Catalog changes
 
 ### Short author path
@@ -65,4 +73,6 @@ Run `vp run catalog inspect ID` or inspect the draft path. Check what changed wi
 
 ## Who verifies what?
 
-Contributors run focused checks. Review the combined changes for attribution and regressions. Solo contributors or coordinators run `vp run verify` and the [catalog replay](docs/evaluation.md#catalog-wide-development-check) once per integrated detector or collector batch. [Independent trials](docs/research/contribution-trial.md#batch-handoffs) additionally require frozen evidence and separate reviewers and evaluators.
+Run focused checks while editing. `vp run verify:fast` checks formatting, lint, types and source tests without packaging. `vp run verify:build` builds and checks native code, scanner integration, archives and packaged browsers. After building, `vp run verify:catalog` writes the strict replay to `dist/development-coverage.json` and `vp run verify:references` reproduces pinned observations. These last two commands install optional dependencies.
+
+Review the combined changes for attribution and regressions. Solo contributors or coordinators run `vp run verify` and the [catalog replay](docs/evaluation.md#catalog-wide-development-check) once per integrated detector or collector batch. [Independent trials](docs/research/contribution-trial.md#batch-handoffs) additionally require frozen evidence and separate reviewers and evaluators.
