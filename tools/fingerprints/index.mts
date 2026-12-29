@@ -14,6 +14,20 @@ import { plan, research, encode } from "./grouped.mts";
 
 // Bulk training stays optional. Builds compile attributed functions against local observations.
 export async function runFingerprints(args: string[]) {
+	const execute = await prepare(args);
+	if (execute) await execute(args);
+}
+
+// A read-only session shares the ungrouped inventory for a fixed checkout.
+// Builds, training, verification and review always prepare their own inputs.
+export async function referenceSession() {
+	const execute = await prepare(["generate"]);
+	assert(execute);
+	return (action: "generate" | "diff" | "inspect" | "explain", arg: string) =>
+		execute([action, arg]);
+}
+
+async function prepare(args: string[]) {
 	const [action, arg, ...options] = args;
 	const receipt = "tools/fingerprints/review.json";
 	const groups: Groups = Object.create(null);
@@ -159,7 +173,9 @@ export async function runFingerprints(args: string[]) {
 		for (const path of [
 			"dist/assets/engine.wasm",
 			"package-lock.json",
-			...globSync("tools/fingerprints/*.mts").sort(),
+			...globSync("tools/fingerprints/*.mts")
+				.filter((file) => !file.endsWith(".test.mts"))
+				.sort(),
 			"tools/fingerprints/training/extract.mts",
 			"tools/fingerprints/observations/inputs.sha256",
 		])
@@ -303,195 +319,198 @@ export async function runFingerprints(args: string[]) {
 				console.log(name, "+" + added.size, "-" + removed.size);
 		}
 	}
-	switch (action) {
-		case "shortlist": {
-			const d = definitions.find((d) => d.id === arg);
-			assert(
-				d && (options.length === 1 || (options.length === 3 && options[1] === "--replay")),
-				"Use shortlist ID manifest.json [--replay saved.json]",
-			);
-			const { proposal } = await import("./shortlist.mts");
-			const votes = plan(groups).get(d.package)!.votes;
-			assert(votes.size, "No primary votes");
-			console.log(JSON.stringify(proposal(d.id, votes, options[0], options[2]), null, 2));
-			break;
-		}
-		case "scoring": {
-			const inventory = research();
-			const { scoreCatalogue } = await import("./scoring.mts");
-			await scoreCatalogue(plan(groups, inventory), inventory, arg);
-			break;
-		}
-		case "utility": {
-			// Resolve every owner and rejection before simulating smaller runtime packs.
-			// The audit has no path to promote its subsets or update the receipt.
-			const records = plan(groups);
-			const ordered = order(snapshot.order, Object.keys(groups)).map((name) => ({
-				name,
-				votes: records.get(name)!.votes,
-			}));
-			const { audit } = await import("./utility.mts");
-			await audit(
-				ordered,
-				(rows) => pack(rows.map((row) => ({ ...row, base: [...row.votes.keys()] }))),
-				arg,
-			);
-			break;
-		}
-		case "review":
-		case "verify": {
-			assert(!arg, action + " takes no arguments");
-			for (const d of definitions) comparisons(d);
-			plan(groups);
-			const packed = assets(groups);
-			const checksums = Object.fromEntries(
-				Object.entries(packed).map(([name, bytes]) => [name, digest(bytes)]),
-			);
-			if (action === "review") writeFileSync(receipt, JSON.stringify(checksums, null, "\t") + "\n");
-			else
-				assert.deepEqual(
-					checksums,
-					json(receipt),
-					"Reference drift. Inspect with fingerprints diff before updating review.json.",
+	return async ([action, arg, ...options]: string[]) => {
+		switch (action) {
+			case "shortlist": {
+				const d = definitions.find((d) => d.id === arg);
+				assert(
+					d && (options.length === 1 || (options.length === 3 && options[1] === "--replay")),
+					"Use shortlist ID manifest.json [--replay saved.json]",
 				);
-			// Only materialize the historical ungrouped format after checking the receipt.
-			mkdirSync("dist/reference", { recursive: true });
-			for (const [name, bytes] of Object.entries(packed))
-				writeFileSync(resolve("dist/reference", name), bytes);
-			writeFileSync(stampFile, JSON.stringify(stamps));
-			console.log(
-				definitions.length,
-				"reference packages,",
-				Object.keys(checksums).length,
-				"verified assets",
-			);
-			break;
-		}
-		case "diff": {
-			const target = arg;
-			assert(target, "Specify a comparison directory");
-			let changed = 0;
-			for (const [name, bytes] of Object.entries(assets(groups))) {
-				const other = readFileSync(resolve(target, name));
-				if (!bytes.equals(other)) {
-					changed++;
-					console.log(name, digest(bytes), "->", digest(other));
-					if (name.endsWith(".bin")) diff(bytes, other);
-				}
+				const { proposal } = await import("./shortlist.mts");
+				const votes = plan(groups).get(d.package)!.votes;
+				assert(votes.size, "No primary votes");
+				console.log(JSON.stringify(proposal(d.id, votes, options[0], options[2]), null, 2));
+				break;
 			}
-			console.log(definitions.length, "reference packages,", changed, "asset differences");
-
-			break;
-		}
-		case "development":
-		case "production": {
-			assert(arg, "Supply the production asset directory");
-			write(arg, groups);
-			break;
-		}
-		case "generate":
-		case "train": {
-			assert(arg && !existsSync(arg), "Supply a new output directory");
-			const values =
-				action === "generate" ? groups : await (await import(trainingModule)).train(arg);
-			write(arg, values);
-			break;
-		}
-		case "sources": {
-			const d = definitions.find((d) => d.id === arg || d.package === arg);
-			assert(d, "Unknown technology");
-			const records = plan(groups);
-			for (const name of names(d)) {
-				const { votes } = records.get(name)!;
-				const counts = Object.create(null);
-				for (const fn of votes.values()) counts[fn] = (counts[fn] ?? 0) + 1;
-				console.log(JSON.stringify({ name, keys: votes.size, functions: counts }, null, 2));
+			case "scoring": {
+				const inventory = research();
+				const { scoreCatalogue } = await import("./scoring.mts");
+				await scoreCatalogue(plan(groups, inventory), inventory, arg);
+				break;
 			}
-			break;
-		}
-		case "inspect": {
-			const d = definitions.find((d) => d.id === arg || d.package === arg);
-			assert(d, "Unknown technology");
-			const controls = comparisons(d);
-			const records = controls.size ? plan(groups) : undefined;
-			const overlaps = [];
-			if (records)
-				for (const build of load(d).builds)
-					for (const row of build.rows) {
-						const matches = controls.get(row.key);
-						if (!matches || row.reason === "extractor only") continue;
-						const selected = names(d).flatMap((name) => {
-							const group = records.get(name)!.votes.get(row.key);
-							return group ? [{ name, group }] : [];
-						});
-						overlaps.push({
-							key: row.key,
-							entry: build.entry,
-							variant: build.variant,
-							source: row.name,
-							selected,
-							matches,
-						});
+			case "utility": {
+				// Resolve every owner and rejection before simulating smaller runtime packs.
+				// The audit has no path to promote its subsets or update the receipt.
+				const records = plan(groups);
+				const ordered = order(snapshot.order, Object.keys(groups)).map((name) => ({
+					name,
+					votes: records.get(name)!.votes,
+				}));
+				const { audit } = await import("./utility.mts");
+				await audit(
+					ordered,
+					(rows) => pack(rows.map((row) => ({ ...row, base: [...row.votes.keys()] }))),
+					arg,
+				);
+				break;
+			}
+			case "review":
+			case "verify": {
+				assert(!arg, action + " takes no arguments");
+				for (const d of definitions) comparisons(d);
+				plan(groups);
+				const packed = assets(groups);
+				const checksums = Object.fromEntries(
+					Object.entries(packed).map(([name, bytes]) => [name, digest(bytes)]),
+				);
+				if (action === "review")
+					writeFileSync(receipt, JSON.stringify(checksums, null, "\t") + "\n");
+				else
+					assert.deepEqual(
+						checksums,
+						json(receipt),
+						"Reference drift. Inspect with fingerprints diff before updating review.json.",
+					);
+				// Only materialize the historical ungrouped format after checking the receipt.
+				mkdirSync("dist/reference", { recursive: true });
+				for (const [name, bytes] of Object.entries(packed))
+					writeFileSync(resolve("dist/reference", name), bytes);
+				writeFileSync(stampFile, JSON.stringify(stamps));
+				console.log(
+					definitions.length,
+					"reference packages,",
+					Object.keys(checksums).length,
+					"verified assets",
+				);
+				break;
+			}
+			case "diff": {
+				const target = arg;
+				assert(target, "Specify a comparison directory");
+				let changed = 0;
+				for (const [name, bytes] of Object.entries(assets(groups))) {
+					const other = readFileSync(resolve(target, name));
+					if (!bytes.equals(other)) {
+						changed++;
+						console.log(name, digest(bytes), "->", digest(other));
+						if (name.endsWith(".bin")) diff(bytes, other);
 					}
-			console.log(
-				JSON.stringify(
-					{
-						...d,
-						...(controls.size ? { overlaps } : {}),
-						sources: checkLock(d),
-						groups: names(d).map((name) => ({
-							name,
-							count: groups[name].length,
-							sha256: digest(groups[name].join("")),
-						})),
-					},
-					null,
-					2,
-				),
-			);
-			break;
-		}
-		case "explain": {
-			assert(hash.test(arg), "Expected a 24-character lowercase hex fingerprint");
-			const matches = [];
-			const records = plan(groups);
-			for (const d of definitions) {
-				const matchesForKey = comparisons(d).get(arg);
-				if (matchesForKey)
-					matches.push({ technology: d.id, index: "comparisons", matches: matchesForKey });
-				for (const name of names(d))
-					if (groups[name].includes(arg))
-						matches.push({
-							technology: d.id,
-							group: name,
-							index: "catalog",
-							source: records.get(name)!.votes.get(arg),
-							rejected: records.get(name)!.rejected.get(arg),
-						});
-				if (existsSync(d.dir + "/signals.js") && signals?.includes(arg))
-					matches.push({ technology: d.id, index: "signals" });
+				}
+				console.log(definitions.length, "reference packages,", changed, "asset differences");
+
+				break;
 			}
-			for (const d of recipes) {
-				for (const b of load(d).builds)
-					for (const row of b.rows)
-						if (row.key === arg)
+			case "development":
+			case "production": {
+				assert(arg, "Supply the production asset directory");
+				write(arg, groups);
+				break;
+			}
+			case "generate":
+			case "train": {
+				assert(arg && !existsSync(arg), "Supply a new output directory");
+				const values =
+					action === "generate" ? groups : await (await import(trainingModule)).train(arg);
+				write(arg, values);
+				break;
+			}
+			case "sources": {
+				const d = definitions.find((d) => d.id === arg || d.package === arg);
+				assert(d, "Unknown technology");
+				const records = plan(groups);
+				for (const name of names(d)) {
+					const { votes } = records.get(name)!;
+					const counts = Object.create(null);
+					for (const fn of votes.values()) counts[fn] = (counts[fn] ?? 0) + 1;
+					console.log(JSON.stringify({ name, keys: votes.size, functions: counts }, null, 2));
+				}
+				break;
+			}
+			case "inspect": {
+				const d = definitions.find((d) => d.id === arg || d.package === arg);
+				assert(d, "Unknown technology");
+				const controls = comparisons(d);
+				const records = controls.size ? plan(groups) : undefined;
+				const overlaps = [];
+				if (records)
+					for (const build of load(d).builds)
+						for (const row of build.rows) {
+							const matches = controls.get(row.key);
+							if (!matches || row.reason === "extractor only") continue;
+							const selected = names(d).flatMap((name) => {
+								const group = records.get(name)!.votes.get(row.key);
+								return group ? [{ name, group }] : [];
+							});
+							overlaps.push({
+								key: row.key,
+								entry: build.entry,
+								variant: build.variant,
+								source: row.name,
+								selected,
+								matches,
+							});
+						}
+				console.log(
+					JSON.stringify(
+						{
+							...d,
+							...(controls.size ? { overlaps } : {}),
+							sources: checkLock(d),
+							groups: names(d).map((name) => ({
+								name,
+								count: groups[name].length,
+								sha256: digest(groups[name].join("")),
+							})),
+						},
+						null,
+						2,
+					),
+				);
+				break;
+			}
+			case "explain": {
+				assert(hash.test(arg), "Expected a 24-character lowercase hex fingerprint");
+				const matches = [];
+				const records = plan(groups);
+				for (const d of definitions) {
+					const matchesForKey = comparisons(d).get(arg);
+					if (matchesForKey)
+						matches.push({ technology: d.id, index: "comparisons", matches: matchesForKey });
+					for (const name of names(d))
+						if (groups[name].includes(arg))
 							matches.push({
 								technology: d.id,
-								index: "observations",
-								entry: b.entry,
-								role: b.role,
-								variant: b.variant,
-								...row,
+								group: name,
+								index: "catalog",
+								source: records.get(name)!.votes.get(arg),
+								rejected: records.get(name)!.rejected.get(arg),
 							});
+					if (existsSync(d.dir + "/signals.js") && signals?.includes(arg))
+						matches.push({ technology: d.id, index: "signals" });
+				}
+				for (const d of recipes) {
+					for (const b of load(d).builds)
+						for (const row of b.rows)
+							if (row.key === arg)
+								matches.push({
+									technology: d.id,
+									index: "observations",
+									entry: b.entry,
+									role: b.role,
+									variant: b.variant,
+									...row,
+								});
+				}
+				console.log(JSON.stringify(matches, null, 2));
+				break;
 			}
-			console.log(JSON.stringify(matches, null, 2));
-			break;
+			default:
+				throw Error(
+					"Use shortlist ID manifest, comparisons ID, scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
+				);
 		}
-		default:
-			throw Error(
-				"Use shortlist ID manifest, comparisons ID, scoring [manifest], utility [module-cache], collect [id|--check], lock, verify, review, sources <id>, inspect <id> [--file PATH] [--watch], explain <hash>, generate <new-dir>, train <new-dir>, diff <dir>",
-			);
-	}
+	};
 }
 
 // The build isolates each pack in its own process. Contributor commands use cli.mts.
