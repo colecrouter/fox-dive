@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for arktype",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/arktype@2.1.20",
+    "requests": [
+      {
+        "name": "https://esm.sh/arktype@2.1.20",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/arktype@2.1.20",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "ArkType structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from arktype/javascript/structural.rs",
+    "js": "api.assertRangeUnset; api.reduceLeftBound; api.parseUntilFinalizer; api.constrainRoot;"
+  },
+  {
+    "pattern": "ArkType partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from arktype/javascript/structural.rs",
+    "js": "api.assertRangeUnset; api.reduceLeftBound; api.parseUntilFinalizer;"
+  }
+]

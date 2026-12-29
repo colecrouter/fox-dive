@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<body id=\"yDmH0d\"><script id=\"base-js\" src=\"https://www.gstatic.com/_/atari/_/js/k=atari.vw.fr.abc/d=1/m=view\"></script></body>",
+    "<link rel=\"stylesheet\" href=\"https://www.gstatic.com/_/atari/_/ss/k=atari.vw.example\"><body id=\"yDmH0d\"><main>Club</main><script id=\"base-js\" nonce=\"example\" src=\"https://www.gstatic.com/_/atari/_/js/k=atari.vw.en_US.example/am=abc/d=1/rs=xyz/m=view\"></script></body>"
+  ],
+  "negative": [
+    "<iframe src=\"https://sites.google.com/view/example\"></iframe><img src=\"https://sites.google.com/sitesv-images-rt/example\">",
+    "<body id=\"yDmH0d\"><script id=\"base-js\" src=\"https://www.gstatic.com/_/docs/_/js/k=docs.vw.en/m=view\"></script></body>",
+    "<script id=\"base-js\" src=\"https://www.gstatic.com/_/atari/_/js/k=atari.vw.en/m=view\"></script>"
+  ]
+}

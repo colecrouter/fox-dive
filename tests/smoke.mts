@@ -511,10 +511,14 @@ try {
 		const empty = await popup.report();
 		assert.match(empty, /0 technologies/);
 		assert.match(empty, /page markup/);
+		assert.match(
+			await popup.evaluate<string>('document.querySelector("#observations")?.textContent ?? ""'),
+			/HTTP\/1\.1/,
+		);
 		assert.match(empty, /Save your work first/);
 		await checkForm("#missing", "missing-technology.yml");
 		await page.evaluate(() => {
-			document.body.innerHTML = '<meta property="og:title"><script>void 0</script>';
+			document.body.innerHTML = '<meta property="og:title" content="Trail"><script>void 0</script>';
 		});
 		await popup.evaluate('document.querySelector("#again").click()');
 		const observation = await popup.report();

@@ -1,0 +1,13 @@
+{
+  "name": "Vest",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "vest",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/vest",
+  "icon": "icon.png"
+}

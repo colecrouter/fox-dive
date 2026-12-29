@@ -1,0 +1,24 @@
+[
+  {
+    "key": "modularFormsSolidModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@modular-forms/solid@{version}",
+    "initiator": "script",
+    "reason": "Modular Forms for Solid module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "modularFormsSolidModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@modular-forms/solid@{version}/es2022/solid.mjs",
+    "initiator": "script",
+    "reason": "Modular Forms for Solid module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

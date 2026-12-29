@@ -1,0 +1,15 @@
+{
+  "name": "Vue Router",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "vue-router",
+  "structuralReason": "A router object combining route registration, current state and resolution guards.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/vuejs/router",
+  "icon": "icon.svg"
+}

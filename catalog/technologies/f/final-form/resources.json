@@ -1,0 +1,24 @@
+[
+  {
+    "key": "finalFormModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/final-form@{version}",
+    "initiator": "script",
+    "reason": "Final Form module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "finalFormModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/final-form@{version}/es2022/final-form.mjs",
+    "initiator": "script",
+    "reason": "Final Form module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

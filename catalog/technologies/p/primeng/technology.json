@@ -1,0 +1,15 @@
+{
+  "name": "PrimeNG",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Angular components from PrimeTek.",
+  "website": "https://primeng.dev/",
+  "package": "primeng",
+  "library": true,
+  "status": "supported"
+}

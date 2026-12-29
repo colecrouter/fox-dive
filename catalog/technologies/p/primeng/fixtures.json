@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<style data-primeng-style-id=\"button\">.p-button{display:inline-flex}</style>",
+    "<div class=\"p-dialog\" role=\"dialog\" aria-labelledby=\"pn_id_4_header\"><span class=\"p-dialog-title\" id=\"pn_id_4_header\">Details</span></div>"
+  ],
+  "negative": [
+    "<style data-primevue-style-id=\"button\">.p-button{display:inline-flex}</style>",
+    "<style data-primereact-style-id=\"button\">.p-button{display:inline-flex}</style>",
+    "<button class=\"p-button p-component\" data-pc-name=\"button\"><span class=\"p-button-label\">Add</span></button>",
+    "<div class=\"p-dialog\" role=\"dialog\" aria-labelledby=\"pr_id_4_header\"><span class=\"p-dialog-title\" id=\"pr_id_4_header\">Details</span></div>",
+    "<div class=\"p-dialog\" role=\"dialog\" aria-labelledby=\"pv_id_4_header\"><span class=\"p-dialog-title\" id=\"pv_id_4_header\">Details</span></div>"
+  ]
+}

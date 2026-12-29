@@ -1,0 +1,8 @@
+[
+  {
+    "key": "ionicAppPage",
+    "selector": "ion-app.ion-page :is(ion-router-outlet,ion-content,ion-nav)",
+    "reason": "Ionic app page contains a navigation or content component.",
+    "specificity": "distinctive"
+  }
+]

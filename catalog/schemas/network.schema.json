@@ -27,14 +27,18 @@
 				"type": "string",
 				"minLength": 1
 			},
+			"navigationProtocol": {
+				"description": "Exact nextHopProtocol of the main navigation.",
+				"enum": ["http/1.0", "http/1.1", "h2", "h3"]
+			},
 			"serverTiming": {
-				"description": "Require all 2 to 16 distinct metric names among the first 128 navigation metrics. Names are case-sensitive. This supporting check needs corroboration.",
+				"description": "Require all listed names among the first 128 navigation metrics. Only cfWorker can stand alone. Groups are supporting.",
 				"type": "array",
 				"items": {
 					"type": "string",
 					"pattern": "^[A-Za-z0-9_.-]{1,64}$"
 				},
-				"minItems": 2,
+				"anyOf": [{ "minItems": 2 }, { "const": ["cfWorker"] }],
 				"maxItems": 16,
 				"uniqueItems": true
 			},
@@ -87,8 +91,10 @@
 							"server",
 							"x-powered-by",
 							"x-nextjs-cache",
+							"x-sveltekit-page",
 							"cf-cache-status",
 							"x-vercel-cache",
+							"content-encoding",
 							"x-cache"
 						]
 					},
@@ -122,9 +128,8 @@
 		},
 		"required": ["key", "reason"],
 		"oneOf": [
-			{
-				"required": ["serverTiming"]
-			},
+			{ "required": ["navigationProtocol"] },
+			{ "required": ["serverTiming"] },
 			{
 				"required": ["responseHeader"]
 			}

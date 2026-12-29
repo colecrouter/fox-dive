@@ -1,0 +1,14 @@
+[
+  {
+    "key": "primengComponentStyle",
+    "selector": "style[data-primeng-style-id]:not([data-primeng-style-id=\"\"]):not(:empty)",
+    "reason": "PrimeNG marks its injected stylesheet with a named style ID.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "primengDialogTitle",
+    "selector": ".p-dialog[role=\"dialog\"][aria-labelledby^=\"pn_id_\"][aria-labelledby$=\"_header\"] .p-dialog-title[id^=\"pn_id_\"][id$=\"_header\"]",
+    "reason": "PrimeNG dialog and title use its generated header ID convention.",
+    "specificity": "distinctive"
+  }
+]

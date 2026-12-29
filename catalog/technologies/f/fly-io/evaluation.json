@@ -1,0 +1,33 @@
+[
+  {
+    "pattern": "example-app.fly.dev",
+    "expected": true,
+    "source": "Synthetic document location based on https://fly.io/docs/networking/app-services/",
+    "documentUrl": "https://example-app.fly.dev/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding example-app.fly.dev",
+    "expected": false,
+    "source": "Synthetic document location based on https://fly.io/docs/networking/app-services/",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://example-app.fly.dev/\"><script src=\"app.js\"></script><img src=\"https://example-app.fly.dev/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "example-app.fly.dev.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://fly.io/docs/networking/app-services/",
+    "documentUrl": "https://example-app.fly.dev.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "api.fly.io",
+    "expected": false,
+    "source": "Synthetic document location based on https://fly.io/docs/networking/app-services/",
+    "documentUrl": "https://api.fly.io/guide/",
+    "html": ""
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@primer/css@22.3.5/dist/primer.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/@primer/css@22.3.5/dist/primer.css\">",
+    "<style>.TableObject-item--primary{width:99%}.BtnGroup-parent{float:left}.branch-name{display:inline-block}.Box-overlay--narrow{width:320px}</style>"
+  ],
+  "negative": [
+    "<style>.TableObject-item--primary{width:99%}.BtnGroup-parent{float:left}</style>",
+    "<style>.octicon{display:inline-block}.markdown-body{line-height:1.5}.btn{position:relative}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@primer/css-theme@1/dist/primer.css\">"
+  ]
+}

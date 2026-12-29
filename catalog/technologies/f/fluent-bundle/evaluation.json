@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Fluent Bundle structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from fluent-bundle/javascript/structural.rs",
+    "js": "class A {hasMessage(){}getMessage(){}addResource(){}formatPattern(){}} class B {}"
+  },
+  {
+    "pattern": "Fluent Bundle partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from fluent-bundle/javascript/structural.rs",
+    "js": "class A {hasMessage(){}getMessage(){}addResource(){}} class B {formatPattern(){}}"
+  }
+]

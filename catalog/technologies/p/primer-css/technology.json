@@ -1,0 +1,15 @@
+{
+  "name": "Primer CSS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "GitHub\u2019s CSS framework for layouts and interface components.",
+  "website": "https://primer.style/css/",
+  "package": "@primer/css",
+  "status": "supported"
+}

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/arktype@2.1.20\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/arktype@2.1.20/es2022/arktype.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/arktype@2.1.20\"></script>",
+    "<script src=\"https://esm.sh/@ark/schema@2.1.20\"></script>",
+    "<script src=\"https://esm.sh/arktype-compat@2.1.20\"></script>",
+    "<script src=\"https://esm.sh/arktype@2.1.20/es2022/arktype.mjs.map\"></script>"
+  ]
+}

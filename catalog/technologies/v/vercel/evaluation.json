@@ -161,5 +161,36 @@
       "x-vercel-id": "example-3",
       "x-cache": "HIT"
     }
+  },
+  {
+    "pattern": "demo-git-main-team.vercel.app",
+    "expected": true,
+    "source": "Synthetic document location based on https://vercel.com/docs/deployments/generated-urls",
+    "documentUrl": "https://demo-git-main-team.vercel.app/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding demo-git-main-team.vercel.app",
+    "expected": false,
+    "source": "Synthetic document location based on https://vercel.com/docs/deployments/generated-urls",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://demo-git-main-team.vercel.app/\"><script src=\"app.js\"></script><img src=\"https://demo-git-main-team.vercel.app/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "demo-git-main-team.vercel.app.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://vercel.com/docs/deployments/generated-urls",
+    "documentUrl": "https://demo-git-main-team.vercel.app.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "api.vercel.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://vercel.com/docs/deployments/generated-urls",
+    "documentUrl": "https://api.vercel.com/guide/",
+    "html": ""
   }
 ]

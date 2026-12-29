@@ -1,0 +1,14 @@
+{
+  "name": "SvelteKit Superforms",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "sveltekit-superforms",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/sveltekit-superforms",
+  "structuralReason": "SvelteKit Superforms JavaScript contains __superform_json, __superform_id, __superform_file_ and related transport fields.",
+  "icon": "icon.svg"
+}

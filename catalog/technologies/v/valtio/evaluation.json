@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Valtio structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from valtio/javascript/structural.rs",
+    "js": "function traps(send, other) {\n\t\treturn {\n\t\t\tdeleteProperty(obj, k) { send([\"delete\", [k], obj[k]]) },\n\t\t\tset(obj, k, v) { send([\"set\", [k], v, obj[k]]) }\n\t\t};\n\t}"
+  },
+  {
+    "pattern": "Valtio partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from valtio/javascript/structural.rs",
+    "js": "function traps(send, other) {\n\t\treturn {\n\t\t\tdeleteProperty(obj, k) { send([\"delete\", [k], obj[k]]) },\n\t\t\tset(obj, k, v) { other([\"set\", [k], v, obj[k]]) }\n\t\t};\n\t}"
+  }
+]

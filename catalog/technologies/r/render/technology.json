@@ -1,0 +1,12 @@
+{
+  "name": "Render",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://render.com/docs/web-services",
+  "status": "supported",
+  "icon": "icon.svg"
+}

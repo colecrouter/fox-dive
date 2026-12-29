@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Transloco structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from transloco/javascript/structural.rs",
+    "js": "class A {selectTranslateObject(){}selectTranslate(){}getActiveLang(){}setAvailableLangs(){}setTranslationKey(){}} class B {}"
+  },
+  {
+    "pattern": "Transloco partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from transloco/javascript/structural.rs",
+    "js": "class A {selectTranslateObject(){}selectTranslate(){}getActiveLang(){}setAvailableLangs(){}} class B {setTranslationKey(){}}"
+  }
+]

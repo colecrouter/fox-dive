@@ -1,0 +1,15 @@
+{
+  "name": "Svelte SPA Router",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "svelte-spa-router",
+  "structuralReason": "The wrapped Svelte SPA route marker and both router scroll-state coordinates.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/ItalyPaleAle/svelte-spa-router",
+  "icon": "icon.svg"
+}

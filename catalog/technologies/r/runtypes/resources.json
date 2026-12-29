@@ -1,0 +1,24 @@
+[
+  {
+    "key": "runtypesModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/runtypes@{version}",
+    "initiator": "script",
+    "reason": "Runtypes module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "runtypesModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/runtypes@{version}/es2022/runtypes.mjs",
+    "initiator": "script",
+    "reason": "Runtypes module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

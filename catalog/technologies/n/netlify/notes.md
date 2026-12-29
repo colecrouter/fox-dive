@@ -17,3 +17,9 @@ One development pass retained 3/3 positives with 0/5 control activations. Added 
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/netlify.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Deployment address
+
+The [provider documentation](https://docs.netlify.com/manage/domains/domains-fundamentals/understand-domains/) describes the default addresses under netlify.app. Match one label on the document itself. An embedded asset, base URL or shared edge header cannot establish this address. The address identifies delivery even if the application forwards requests elsewhere. Custom domains are outside this check.
+
+Branch and deploy aliases retain one label, including the double hyphen.

@@ -1,0 +1,13 @@
+{
+  "name": "Odoo",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "cms"
+  ],
+  "description": "Website publishing and editing tools in the Odoo business suite.",
+  "website": "https://www.odoo.com/",
+  "status": "supported"
+}

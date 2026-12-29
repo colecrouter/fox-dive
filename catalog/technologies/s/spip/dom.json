@@ -1,0 +1,8 @@
+[
+  {
+    "key": "spipGenerator",
+    "selector": "head > meta[name=\"generator\" i]:is([content=\"SPIP\" i],[content^=\"SPIP 4.\" i],[content^=\"SPIP 3.\" i])",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names SPIP."
+  }
+]

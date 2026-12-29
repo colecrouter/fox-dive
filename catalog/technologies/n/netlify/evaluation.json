@@ -66,5 +66,36 @@
       "x-nf-request-id": "example-3",
       "x-cache": "HIT"
     }
+  },
+  {
+    "pattern": "staging--demo-site.netlify.app",
+    "expected": true,
+    "source": "Synthetic document location based on https://docs.netlify.com/manage/domains/domains-fundamentals/understand-domains/",
+    "documentUrl": "https://staging--demo-site.netlify.app/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding staging--demo-site.netlify.app",
+    "expected": false,
+    "source": "Synthetic document location based on https://docs.netlify.com/manage/domains/domains-fundamentals/understand-domains/",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://staging--demo-site.netlify.app/\"><script src=\"app.js\"></script><img src=\"https://staging--demo-site.netlify.app/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "staging--demo-site.netlify.app.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://docs.netlify.com/manage/domains/domains-fundamentals/understand-domains/",
+    "documentUrl": "https://staging--demo-site.netlify.app.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "app.netlify.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://docs.netlify.com/manage/domains/domains-fundamentals/understand-domains/",
+    "documentUrl": "https://app.netlify.com/guide/",
+    "html": ""
   }
 ]

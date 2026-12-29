@@ -1,0 +1,16 @@
+{
+  "name": "Bits UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Headless UI primitives for Svelte.",
+  "website": "https://bits-ui.com/",
+  "package": "bits-ui",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg"
+}

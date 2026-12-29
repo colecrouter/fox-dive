@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Navigo declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/navigo@8.11.1/lib/navigo.min.js",
+    "js": "function Router(){ this.navigateByName=go; this.updatePageLinks=refresh; this.lastResolved=()=>current; this.matchLocation=match; }"
+  },
+  {
+    "pattern": "Application refreshing Navigo links",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "document.querySelectorAll('[data-navigo]'); router.updatePageLinks(); router.navigateByName('shop');"
+  }
+]

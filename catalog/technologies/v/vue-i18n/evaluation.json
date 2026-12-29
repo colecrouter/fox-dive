@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Vue I18n structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from vue-i18n/javascript/structural.rs",
+    "js": "const options={__instances:registry,__getInstance:get,__setInstance:set,__deleteInstance:remove,install(app){}}, other={};"
+  },
+  {
+    "pattern": "Vue I18n partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from vue-i18n/javascript/structural.rs",
+    "js": "const options={__instances:true,__getInstance:true,__setInstance:true,__deleteInstance:true}, other={install(app){}};"
+  }
+]

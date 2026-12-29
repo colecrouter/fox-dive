@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @vee-validate/zod",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@vee-validate/zod@4.15.1",
+    "requests": [
+      {
+        "name": "https://esm.sh/@vee-validate/zod@4.15.1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@vee-validate/zod@4.15.1",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

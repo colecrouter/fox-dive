@@ -1,0 +1,8 @@
+[
+  {
+    "key": "renderDeploymentHost",
+    "documentSubdomain": "onrender.com",
+    "reason": "The document uses a Render deployment address under onrender.com.",
+    "specificity": "distinctive"
+  }
+]

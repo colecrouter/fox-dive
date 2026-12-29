@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Effector structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from effector/javascript/structural.rs",
+    "js": "function route(unit, scope) {\n\t\tif (unit.graphite.meta.needFxCounter) scope.storeChange(scope.sidIdMap);\n\t\telse scope.warnSerializeNode(unit);\n\t}"
+  },
+  {
+    "pattern": "Effector partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from effector/javascript/structural.rs",
+    "js": "function inspect(unit) {\n\t\treturn [unit.graphite, unit.compositeName, unit.defaultState, unit.storeChange];\n\t}"
+  }
+]

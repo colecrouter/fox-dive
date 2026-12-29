@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "NgRx Data structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from ngrx-data/javascript/structural.rs",
+    "js": "class C {loadWithQuery(){}addAllToCache(){}removeManyFromCache(){}upsertManyInCache(){}setFilter(){}}"
+  },
+  {
+    "pattern": "NgRx Data partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from ngrx-data/javascript/structural.rs",
+    "js": "class C {addAllToCache(){}removeManyFromCache(){}upsertManyInCache(){}setFilter(){}} class D {loadWithQuery(){}}"
+  }
+]

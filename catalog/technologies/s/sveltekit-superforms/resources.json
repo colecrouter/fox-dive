@@ -1,0 +1,24 @@
+[
+  {
+    "key": "sveltekitSuperformsModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/sveltekit-superforms@{version}",
+    "initiator": "script",
+    "reason": "SvelteKit Superforms module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "sveltekitSuperformsModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/sveltekit-superforms@{version}/es2022/sveltekit-superforms.mjs",
+    "initiator": "script",
+    "reason": "SvelteKit Superforms module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

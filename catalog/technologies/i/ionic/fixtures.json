@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<ion-app class=\"md ion-page hydrated\"><ion-content>Home</ion-content></ion-app>",
+    "<script type=\"module\" src=\"https://unpkg.com/@ionic/core/dist/ionic/ionic.esm.js\"></script>"
+  ],
+  "negative": [
+    "<ion-icon class=\"hydrated\" name=\"home\"></ion-icon>",
+    "<script src=\"https://unpkg.com/ionicons/dist/ionicons/ionicons.esm.js\"></script>"
+  ]
+}

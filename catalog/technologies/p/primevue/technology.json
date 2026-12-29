@@ -1,0 +1,15 @@
+{
+  "name": "PrimeVue",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Vue components from PrimeTek.",
+  "website": "https://primevue.org/",
+  "package": "primevue",
+  "library": true,
+  "status": "supported"
+}

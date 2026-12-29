@@ -1,0 +1,11 @@
+{
+  "name": "Cloudflare Workers",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+  "status": "supported"
+}

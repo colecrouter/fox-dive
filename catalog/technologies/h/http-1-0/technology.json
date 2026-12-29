@@ -1,0 +1,11 @@
+{
+  "name": "HTTP/1.0",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "http"
+  ],
+  "website": "https://www.rfc-editor.org/rfc/rfc1945.html",
+  "status": "supported"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "VeeValidate Zod",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "@vee-validate/zod",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@vee-validate/zod",
+  "icon": "icon.svg"
+}

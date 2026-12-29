@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<meta content=\"Publii Open-Source CMS for Static Site\" name=\"generator\">",
+    "<head><meta name=\"generator\" content=\"Publii Open-Source CMS for Static Site\"><link rel=\"icon\" href=\"./media/plugins/faviconStudio/favicon.svg\"></head><body><article>Offline archive</article></body>"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Publii Theme Preview\">",
+    "<link rel=\"icon\" href=\"/media/plugins/faviconStudio/favicon.png\">"
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "pattern": "Module request for typebox",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/typebox@1.0.0",
+    "requests": [
+      {
+        "name": "https://esm.sh/typebox@1.0.0",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Module request for @sinclair/typebox",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@sinclair/typebox@0.34.41",
+    "requests": [
+      {
+        "name": "https://esm.sh/@sinclair/typebox@0.34.41",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/typebox@1.0.0",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "TypeBox structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from typebox/javascript/structural.rs",
+    "js": "register('TypeBox.Kind','TypeBox.Optional','TypeBox.Readonly','TypeBox.Transform','TypeBox.Hint')"
+  },
+  {
+    "pattern": "TypeBox partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from typebox/javascript/structural.rs",
+    "js": "register('TypeBox.Kind','TypeBox.Optional','TypeBox.Readonly','TypeBox.Transform')"
+  },
+  {
+    "pattern": "TypeBox structural example 3",
+    "expected": true,
+    "source": "Synthetic JavaScript from typebox/javascript/structural.rs",
+    "js": "dispatch('ExtendsFalse','ExtendsUnion','OptionalAddAction','OptionalRemoveAction','ReadonlyAddAction','ReadonlyRemoveAction')"
+  },
+  {
+    "pattern": "TypeBox structural example 4",
+    "expected": true,
+    "source": "Synthetic JavaScript from typebox/javascript/structural.rs",
+    "js": "dispatch('ExtendsFalse','ExtendsUnion','AddImmutable','RemoveImmutable','RemoveOptional','RemoveReadonly')"
+  },
+  {
+    "pattern": "TypeBox partial or unrelated structure 5",
+    "expected": false,
+    "source": "Synthetic JavaScript from typebox/javascript/structural.rs",
+    "js": "dispatch('AddImmutable','RemoveImmutable','RemoveOptional','RemoveReadonly')"
+  }
+]

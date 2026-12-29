@@ -1,0 +1,13 @@
+{
+  "name": "Joomla!",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Open-source content management system.",
+  "website": "https://www.joomla.org/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "UI-Router for AngularJS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "@uirouter/angularjs",
+  "structuralReason": "The AngularJS UI-Router module family including its initialization and state modules.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/angular-ui/ui-router",
+  "icon": "icon.svg"
+}

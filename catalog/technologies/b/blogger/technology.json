@@ -1,0 +1,12 @@
+{
+  "name": "Blogger",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Hosted blog publishing platform.",
+  "website": "https://www.blogger.com/",
+  "status": "supported"
+}

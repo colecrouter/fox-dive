@@ -1,0 +1,8 @@
+[
+  {
+    "key": "netlifyDeploymentHost",
+    "documentSubdomain": "netlify.app",
+    "reason": "The document uses a Netlify deployment address under netlify.app.",
+    "specificity": "distinctive"
+  }
+]

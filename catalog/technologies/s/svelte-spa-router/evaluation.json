@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Svelte SPA Router declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/svelte-spa-router@5.1.1/dist/Router.svelte",
+    "js": "function restore(route,state){ if(route._sveltesparouter){ history.scrollRestoration=\"manual\"; scrollTo(state.__svelte_spa_router_scrollX, state.__svelte_spa_router_scrollY); }}"
+  },
+  {
+    "pattern": "Scroll restoration without wrapped routes",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "history.scrollRestoration='manual'; state.__svelte_spa_router_scrollX; state.__svelte_spa_router_scrollY;"
+  }
+]

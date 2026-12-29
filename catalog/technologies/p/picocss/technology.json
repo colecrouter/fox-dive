@@ -1,0 +1,15 @@
+{
+  "name": "Pico CSS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "Minimal styles for semantic HTML, including classless layouts.",
+  "website": "https://picocss.com/",
+  "package": "@picocss/pico",
+  "status": "supported"
+}

@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta content=\"Odoo\" name=\"generator\">",
+    "<html data-website-id=\"8\" data-main-object=\"website.page(42,)\"></html>"
+  ],
+  "negative": [
+    "<html data-website-id=\"1\"><script src=\"https://odoocdn.com/web/assets/1/a/web.assets_frontend_minimal.min.js\"></script></html>",
+    "<iframe src=\"https://example.odoo.com/contactus\"></iframe>",
+    "<html data-main-object=\"website.page(1,)\"></html>"
+  ]
+}

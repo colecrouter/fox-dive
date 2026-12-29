@@ -1,0 +1,14 @@
+{
+  "name": "VeeValidate",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "vee-validate",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/vee-validate",
+  "structuralReason": "VeeValidate JavaScript contains createPathState, getPathState, destroyPath and related implementation markers.",
+  "icon": "icon.svg"
+}

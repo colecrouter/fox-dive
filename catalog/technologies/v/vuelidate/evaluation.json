@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for @vuelidate/core",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@vuelidate/core@2.0.3",
+    "requests": [
+      {
+        "name": "https://esm.sh/@vuelidate/core@2.0.3",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@vuelidate/core@2.0.3",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Vuelidate structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from vuelidate/javascript/structural.rs",
+    "js": "api.$rewardEarly; api.$silentErrors; api.$externalResults; api.$watchTargets; api.$autoDirty;"
+  },
+  {
+    "pattern": "Vuelidate partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from vuelidate/javascript/structural.rs",
+    "js": "api.$rewardEarly; api.$silentErrors; api.$externalResults; api.$watchTargets;"
+  }
+]

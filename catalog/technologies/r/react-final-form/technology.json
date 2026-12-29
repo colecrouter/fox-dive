@@ -1,0 +1,13 @@
+{
+  "name": "React Final Form",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "react-final-form",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/react-final-form",
+  "icon": "icon.png"
+}

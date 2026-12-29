@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Nano Stores structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from nanostores/javascript/structural.rs",
+    "js": "function atom(value) {\n\t\treturn { value, lc: 0, listen(fn) { this.lc++ }, notify() {}, off() {},\n\t\t\tget() { return this.value }, set(x) { this.value = x }, subscribe(fn) { this.listen(fn) } };\n\t}"
+  },
+  {
+    "pattern": "Nano Stores partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from nanostores/javascript/structural.rs",
+    "js": "const store = { value: 0, get() {}, set() {}, listen() {}, notify() {}, off() {}, subscribe() {} };\n\tconst stats = { lc: 0 };"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "hookformResolversModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@hookform/resolvers@{version}/zod",
+    "initiator": "script",
+    "reason": "React Hook Form Resolvers module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "hookformResolversModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@hookform/resolvers@{version}/es2022/zod.mjs",
+    "initiator": "script",
+    "reason": "React Hook Form Resolvers module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

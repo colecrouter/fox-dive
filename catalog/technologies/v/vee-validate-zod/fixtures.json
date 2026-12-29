@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/@vee-validate/zod@4.15.1\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@vee-validate/zod@4.15.1/es2022/zod.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/@vee-validate/zod@4.15.1\"></script>",
+    "<script src=\"https://esm.sh/vee-validate@4.15.1\"></script>",
+    "<script src=\"https://esm.sh/@vee-validate/zod-compat@4.15.1\"></script>",
+    "<script src=\"https://esm.sh/@vee-validate/zod@4.15.1/es2022/zod.mjs.map\"></script>"
+  ]
+}

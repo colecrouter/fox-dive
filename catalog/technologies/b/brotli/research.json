@@ -1,0 +1,14 @@
+{
+  "timing": {
+    "status": "not applicable",
+    "reason": "Transfer size cannot identify the coding."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Synthetic document responses exercise exact single coding declarations."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Application metric names do not establish the transport or encoding."
+  }
+}

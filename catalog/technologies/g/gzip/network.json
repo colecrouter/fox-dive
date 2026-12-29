@@ -1,0 +1,10 @@
+[
+  {
+    "key": "documentGzip",
+    "reason": "The document response declares Content-Encoding: gzip.",
+    "responseHeader": {
+      "name": "content-encoding",
+      "equals": "gzip"
+    }
+  }
+]

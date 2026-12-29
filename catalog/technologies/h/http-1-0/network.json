@@ -1,0 +1,7 @@
+[
+  {
+    "key": "documentHttp10",
+    "reason": "Navigation Timing reports HTTP/1.0 for the document.",
+    "navigationProtocol": "http/1.0"
+  }
+]

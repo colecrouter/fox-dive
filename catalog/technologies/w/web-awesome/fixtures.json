@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<wa-select><wa-option value=\"a\">A</wa-option></wa-select>",
+    "<script type=\"module\" src=\"https://unpkg.com/@awesome.me/webawesome/dist/webawesome.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/@awesome.me/webawesome/dist/webawesome.loader.js\"></script>"
+  ],
+  "negative": [
+    "<sl-select><sl-option value=\"a\">A</sl-option></sl-select>",
+    "<wa-button>Save</wa-button>",
+    "<script src=\"https://unpkg.com/lit/index.js\"></script>"
+  ]
+}

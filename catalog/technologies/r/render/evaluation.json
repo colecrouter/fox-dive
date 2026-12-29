@@ -1,0 +1,33 @@
+[
+  {
+    "pattern": "demo-service.onrender.com",
+    "expected": true,
+    "source": "Synthetic document location based on https://render.com/docs/web-services",
+    "documentUrl": "https://demo-service.onrender.com/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding demo-service.onrender.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://render.com/docs/web-services",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://demo-service.onrender.com/\"><script src=\"app.js\"></script><img src=\"https://demo-service.onrender.com/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "demo-service.onrender.com.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://render.com/docs/web-services",
+    "documentUrl": "https://demo-service.onrender.com.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "dashboard.render.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://render.com/docs/web-services",
+    "documentUrl": "https://dashboard.render.com/guide/",
+    "html": ""
+  }
+]

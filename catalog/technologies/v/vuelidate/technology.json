@@ -1,0 +1,14 @@
+{
+  "name": "Vuelidate",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "@vuelidate/core",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@vuelidate/core",
+  "structuralReason": "Vuelidate JavaScript contains $rewardEarly, $silentErrors, $externalResults and related implementation markers.",
+  "icon": "icon.png"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "tanstackFormModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@tanstack/form-core@{version}",
+    "initiator": "script",
+    "reason": "TanStack Form module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "tanstackFormModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@tanstack/form-core@{version}/es2022/form-core.mjs",
+    "initiator": "script",
+    "reason": "TanStack Form module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

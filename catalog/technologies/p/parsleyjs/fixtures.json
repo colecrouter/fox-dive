@@ -1,0 +1,20 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/parsleyjs@2.9.2\"></script>",
+    "<script type=\"module\" src=\"https://unpkg.com/parsleyjs@2.9.2/dist/parsley.min.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/parsleyjs@2.9.2/dist/parsley.min.js\"></script>",
+    "<script type=\"module\" src=\"https://unpkg.com/parsleyjs@2.9.2/dist/parsley.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/parsleyjs@2.9.2/dist/parsley.js\"></script>",
+    "<form data-parsley-validate><input required></form>",
+    "<script type=\"importmap\">{\"imports\": {\"parsleyjs\": \"https://unpkg.com/parsleyjs@2.9.2/dist/parsley.min.js\"}}</script>",
+    "<script type=\"module\" src=\"https://esm.sh/parsleyjs@2.9.2/es2022/parsleyjs.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/parsleyjs@2.9.2\"></script>",
+    "<script src=\"https://esm.sh/jquery@2.9.2\"></script>",
+    "<script src=\"https://esm.sh/parsleyjs-compat@2.9.2\"></script>",
+    "<form><input required><ul class=\"parsley-errors-list\"></ul></form>",
+    "<script type=\"importmap\">{\"imports\": {\"parsleyjs\": \"https://unpkg.com/parsleyjs@1.2.3/styles.css\"}}</script>",
+    "<script src=\"https://esm.sh/parsleyjs@2.9.2/es2022/parsleyjs.mjs.map\"></script>"
+  ]
+}

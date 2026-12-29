@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Redux-Saga structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from redux-saga/javascript/structural.rs",
+    "js": "function run(env, task) {\n\t\tconst tag = \"@@redux-saga/\" + task;\n\t\tenv.sagaMonitor.rootSagaStarted(tag);\n\t\treturn env.finalizeRunEffect(env.sagaMonitor.effectCancelled);\n\t}"
+  },
+  {
+    "pattern": "Redux-Saga partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from redux-saga/javascript/structural.rs",
+    "js": "const prefix = \"@@redux-saga/\";\n\tconst sagaMonitor = { rootSagaStarted() {}, effectCancelled() {}, effectTriggered() {} };"
+  }
+]

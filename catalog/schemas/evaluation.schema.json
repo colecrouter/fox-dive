@@ -50,6 +50,10 @@
 						},
 						"uniqueItems": true
 					},
+					"navigationProtocol": {
+						"description": "Exact nextHopProtocol of the main navigation.",
+						"enum": ["http/1.0", "http/1.1", "h2", "h3"]
+					},
 					"serverTiming": {
 						"description": "Simulate up to 128 distinct navigation Server-Timing metric names. Supply names only, without durations or descriptions.",
 						"type": "array",
@@ -70,8 +74,10 @@
 								"server",
 								"x-powered-by",
 								"x-nextjs-cache",
+								"x-sveltekit-page",
 								"cf-cache-status",
 								"x-vercel-cache",
+								"content-encoding",
 								"x-cache",
 								"x-served-by",
 								"x-cache-hits",

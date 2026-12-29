@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/react-final-form@6.5.9\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/react-final-form@6.5.9/es2022/react-final-form.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/react-final-form@6.5.9\"></script>",
+    "<script src=\"https://esm.sh/final-form@6.5.9\"></script>",
+    "<script src=\"https://esm.sh/react-final-form-compat@6.5.9\"></script>",
+    "<script src=\"https://esm.sh/react-final-form@6.5.9/es2022/react-final-form.mjs.map\"></script>"
+  ]
+}

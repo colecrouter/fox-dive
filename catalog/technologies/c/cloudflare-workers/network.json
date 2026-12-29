@@ -1,0 +1,9 @@
+[
+  {
+    "key": "workersExecution",
+    "reason": "The document\u2019s Server-Timing reports Cloudflare Worker execution.",
+    "serverTiming": [
+      "cfWorker"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "Transloco",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "@jsverse/transloco",
+  "status": "supported",
+  "library": true,
+  "website": "https://jsverse.gitbook.io/transloco/",
+  "structuralReason": "The Transloco service combines scoped translation selectors, language management and key updates.",
+  "icon": "icon.svg"
+}

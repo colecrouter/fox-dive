@@ -17,3 +17,9 @@ One development pass retained 3/3 positives with 0/5 control activations. Added 
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/railway.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Deployment address
+
+The [provider documentation](https://docs.railway.com/networking/domains/working-with-domains) describes the default addresses under up.railway.app. Match one label on the document itself. An embedded asset, base URL or shared edge header cannot establish this address. The address identifies delivery even if the application forwards requests elsewhere. Custom domains are outside this check.
+
+Only the generated public service suffix qualifies. The dashboard and private network are outside this rule.

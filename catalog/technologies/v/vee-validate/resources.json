@@ -1,0 +1,46 @@
+[
+  {
+    "key": "veeValidateModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/vee-validate@{version}",
+    "initiator": "script",
+    "reason": "VeeValidate module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "veeValidateUnpkg0",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/vee-validate@{version}/dist/vee-validate.mjs",
+    "initiator": "script",
+    "reason": "VeeValidate module declared or requested from unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "veeValidateJsdelivr0",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/vee-validate@{version}/dist/vee-validate.mjs",
+    "initiator": "script",
+    "reason": "VeeValidate module declared or requested from cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "veeValidateModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/vee-validate@{version}/es2022/vee-validate.mjs",
+    "initiator": "script",
+    "reason": "VeeValidate module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

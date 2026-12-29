@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "ngx-translate structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from ngx-translate/javascript/structural.rs",
+    "js": "class A {getStreamOnTranslationChange(){}getParsedResult(){}getBrowserCultureLang(){}resetLang(){}setTranslation(){}} class B {}"
+  },
+  {
+    "pattern": "ngx-translate partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from ngx-translate/javascript/structural.rs",
+    "js": "class A {getStreamOnTranslationChange(){}getParsedResult(){}getBrowserCultureLang(){}resetLang(){}} class B {setTranslation(){}}"
+  }
+]

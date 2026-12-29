@@ -1,0 +1,8 @@
+[
+  {
+    "key": "jsonLd",
+    "selector": "script[type=\"application/ld+json\" i]:not([src]):not(:empty)",
+    "reason": "An inline data block declares the JSON-LD media type.",
+    "specificity": "distinctive"
+  }
+]

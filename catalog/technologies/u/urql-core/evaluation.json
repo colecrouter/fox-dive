@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "urql Core structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from urql-core/javascript/structural.rs",
+    "js": "const a={reexecuteOperation(){},createRequestOperation(){},executeRequestOperation(){},executeSubscription(){},executeMutation(){},operations$:stream};"
+  },
+  {
+    "pattern": "urql Core partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from urql-core/javascript/structural.rs",
+    "js": "const a={createRequestOperation(){},executeRequestOperation(){},executeSubscription(){},executeMutation(){},operations$:stream}, b={reexecuteOperation(){}};"
+  },
+  {
+    "pattern": "urql Core partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from urql-core/javascript/structural.rs",
+    "js": "const a={reexecuteOperation:true,createRequestOperation:true,executeRequestOperation:true,executeSubscription:true,executeMutation:true,operations$:stream};"
+  }
+]

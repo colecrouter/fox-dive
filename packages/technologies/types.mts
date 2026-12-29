@@ -13,6 +13,7 @@ export type Check = {
 		| { present: string }
 		| { cacheChain: string }
 		| { name: string; equals: string | string[]; allowVersion?: boolean; allowModules?: boolean };
+	navigationProtocol?: string;
 	serverTiming?: string[];
 	sameOriginImages?: boolean;
 	contains?: string;
@@ -108,6 +109,7 @@ export type Plan = {
 	probes?: { key: string; probe: Probe }[];
 	runtime?: { key: string; runtime: Runtime }[];
 	responseHeaders?: ({ key: string } & NonNullable<Check["responseHeader"]>)[];
+	navigationProtocols?: { key: string; protocol: string }[];
 	serverTiming?: { key: string; names: string[] }[];
 	css?: { key: string; customPropertyPrefix: string; minimum: number }[];
 	shadowCSS?: string[];

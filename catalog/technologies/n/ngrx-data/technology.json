@@ -1,0 +1,15 @@
+{
+  "name": "NgRx Data",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://ngrx.io/guide/data",
+  "package": "@ngrx/data",
+  "structuralReason": "One entity service declares query loading, filtering and bulk cache operations.",
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

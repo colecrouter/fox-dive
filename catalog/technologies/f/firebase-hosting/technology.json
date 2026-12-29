@@ -1,0 +1,11 @@
+{
+  "name": "Firebase Hosting",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://firebase.google.com/docs/hosting",
+  "status": "supported"
+}

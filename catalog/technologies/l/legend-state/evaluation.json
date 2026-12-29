@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Legend-State structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from legend-state/javascript/structural.rs",
+    "js": "function change(node) {\n\t\tif (node.isActivatedPrimitive) throw Error(\"[legend-state] Modified locked observable\");\n\t\tnode.listenersImmediate.add(node.linkedFromNodes);\n\t}"
+  },
+  {
+    "pattern": "Legend-State partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from legend-state/javascript/structural.rs",
+    "js": "const ignored = [\"[legend-state] Modified locked observable\"];\n\tconst linked = node => node.linkedFromNodes;"
+  }
+]

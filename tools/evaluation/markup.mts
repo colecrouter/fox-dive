@@ -3,25 +3,32 @@ import type { Browser } from "playwright";
 import type { Input } from "./report.mts";
 
 declare const collectEvidence: typeof discover;
-type Fixture = Pick<Input, "requests" | "serverTiming" | "documentUrl"> & { html: string };
+type Fixture = Pick<Input, "navigationProtocol" | "requests" | "serverTiming" | "documentUrl"> & {
+	html: string;
+};
 
 // Serialized into a clean realm. Never use real navigation or resource timings.
 function collect(inputs: (Fixture & { active: boolean })[]) {
 	const parser = new DOMParser();
-	return inputs.map(({ html, active, requests = [], serverTiming }) => {
+	return inputs.map(({ html, active, requests = [], navigationProtocol, serverTiming }) => {
 		const doc = active ? document : parser.parseFromString(html, "text/html");
 		const start = performance.now();
 		const { page, coverage } = collectEvidence(fixturePlan, doc, location, {
 			getEntriesByType: (type) =>
 				type === "resource"
 					? requests
-					: type === "navigation" && serverTiming
-						? [{ serverTiming: serverTiming.map((name) => ({ name })) }]
+					: type === "navigation" && (serverTiming || navigationProtocol)
+						? [
+								{
+									nextHopProtocol: navigationProtocol,
+									serverTiming: serverTiming?.map((name) => ({ name })),
+								},
+							]
 						: [],
 		});
 		const ms = performance.now() - start;
 		const documentSignals = Object.keys(
-			requests.length || serverTiming
+			requests.length || navigationProtocol || serverTiming
 				? collectEvidence(fixturePlan, doc, location, { getEntriesByType: () => [] }).page
 				: page,
 		);

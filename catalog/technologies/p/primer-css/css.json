@@ -1,0 +1,30 @@
+[
+  {
+    "key": "primercssComponentStyles",
+    "cssPatterns": [
+      {
+        "selector": ".TableObject-item--primary",
+        "property": "width",
+        "value": "99%"
+      },
+      {
+        "selector": ".BtnGroup-parent",
+        "property": "float",
+        "value": "left"
+      },
+      {
+        "selector": ".branch-name",
+        "property": "display",
+        "value": "inline-block"
+      },
+      {
+        "selector": ".Box-overlay--narrow",
+        "property": "width",
+        "value": "320px"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "Primer CSS rules style several table objects, button groups, branch names or overlay boxes."
+  }
+]

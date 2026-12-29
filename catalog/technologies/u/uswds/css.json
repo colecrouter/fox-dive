@@ -1,0 +1,30 @@
+[
+  {
+    "key": "uswdsComponentStyles",
+    "cssPatterns": [
+      {
+        "selector": ".usa-skipnav",
+        "property": "position",
+        "value": "absolute"
+      },
+      {
+        "selector": ".usa-checkbox__input",
+        "property": "left",
+        "value": "-999em"
+      },
+      {
+        "selector": ".usa-breadcrumb__list",
+        "property": "display",
+        "value": "block"
+      },
+      {
+        "selector": ".usa-sr-only",
+        "property": "left",
+        "value": "-999em"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "USWDS styles position several accessibility, form or navigation elements."
+  }
+]

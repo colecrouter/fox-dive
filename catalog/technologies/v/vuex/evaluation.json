@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Vuex structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from vuex/javascript/structural.rs",
+    "js": "function Store() {\n\t\tthis._modulesNamespaceMap = {};\n\t\tthis._wrappedGetters = {};\n\t\tthis._makeLocalGettersCache = {};\n\t\tthis._mutations = {};\n\t\tthis._actions = {};\n\t}"
+  },
+  {
+    "pattern": "Vuex partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from vuex/javascript/structural.rs",
+    "js": "function inspect(store) {\n\t\treturn [store._modulesNamespaceMap, store._wrappedGetters, store._mutations, store._actions];\n\t}"
+  }
+]

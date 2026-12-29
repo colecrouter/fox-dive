@@ -1,0 +1,24 @@
+[
+  {
+    "key": "conformToZodModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@conform-to/zod@{version}",
+    "initiator": "script",
+    "reason": "Conform Zod module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "conformToZodModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@conform-to/zod@{version}/es2022/zod.mjs",
+    "initiator": "script",
+    "reason": "Conform Zod module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

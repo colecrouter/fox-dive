@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "Tolgee Web structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from tolgee-web/javascript/structural.rs",
+    "js": "report(\"Tolgee: Failed to load in-context tools\");api.__TOLGEE_IN_CONTEXT_URL__; api.postMessage; api.recievingMessage; api.addPlugin;"
+  },
+  {
+    "pattern": "Tolgee Web partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from tolgee-web/javascript/structural.rs",
+    "js": "report(\"Tolgee: Failed to load in-context tools\");"
+  },
+  {
+    "pattern": "Tolgee Web partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from tolgee-web/javascript/structural.rs",
+    "js": "api.__TOLGEE_IN_CONTEXT_URL__; api.postMessage; api.recievingMessage; api.addPlugin;"
+  }
+]

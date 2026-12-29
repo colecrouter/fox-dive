@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Rematch structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from rematch/javascript/structural.rs",
+    "js": "function setup(api, model) {\n\t\tapi.devtoolComposer(\"Rematch Store \" + model.name);\n\t\tapi.forEachPlugin(p => p.onStoreCreated(p.onRootReducer(model.baseReducer)));\n\t}"
+  },
+  {
+    "pattern": "Rematch partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from rematch/javascript/structural.rs",
+    "js": "const plugin = { onStoreCreated() {}, onRootReducer() {} };\n\tconst name = \"Rematch Store \" + id;"
+  }
+]

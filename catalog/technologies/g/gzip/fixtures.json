@@ -1,0 +1,8 @@
+{
+  "positive": [
+    {
+      "documentGzip": true
+    }
+  ],
+  "negative": []
+}

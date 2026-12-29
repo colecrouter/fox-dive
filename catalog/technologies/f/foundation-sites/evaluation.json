@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "CDN request after element removal",
+    "source": "Simulated resource timing based on https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Same path on an unrelated host",
+    "source": "Simulated resource timing based on https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/npm/foundation-sites@6.9.0/dist/css/foundation.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

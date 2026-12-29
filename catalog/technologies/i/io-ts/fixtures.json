@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/io-ts@2.2.22\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/io-ts@2.2.22/es2022/io-ts.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/io-ts@2.2.22\"></script>",
+    "<script src=\"https://esm.sh/fp-ts@2.2.22\"></script>",
+    "<script src=\"https://esm.sh/io-ts-compat@2.2.22\"></script>",
+    "<script src=\"https://esm.sh/io-ts@2.2.22/es2022/io-ts.mjs.map\"></script>"
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "ofetch structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from ofetch/javascript/structural.rs",
+    "js": "mark('<no response>');mark('FetchError');a.retryStatusCodes;a.ignoreResponseError;a.onRequestError;a.onResponseError;a.parseResponse;a._data;"
+  },
+  {
+    "pattern": "ofetch partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from ofetch/javascript/structural.rs",
+    "js": "mark('<no response>');mark('FetchError');a.ignoreResponseError;a.onRequestError;a.onResponseError;a.parseResponse;a._data;"
+  }
+]

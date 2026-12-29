@@ -1,0 +1,23 @@
+[
+  {
+    "key": "parsleyForm",
+    "selector": "form[data-parsley-validate]",
+    "specificity": "distinctive",
+    "reason": "Form declares Parsley validation."
+  },
+  {
+    "key": "parsleyjsMap",
+    "specificity": "distinctive",
+    "reason": "Import map binds parsleyjs to a versioned distribution file.",
+    "probe": {
+      "importMap": "parsleyjs",
+      "importScripts": [
+        "parsleyjsUnpkg0",
+        "parsleyjsJsdelivr0",
+        "parsleyjsUnpkg1",
+        "parsleyjsJsdelivr1"
+      ],
+      "importScopes": true
+    }
+  }
+]

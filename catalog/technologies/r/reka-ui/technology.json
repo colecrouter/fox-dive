@@ -1,0 +1,16 @@
+{
+  "name": "Reka UI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Headless UI primitives for Vue.",
+  "website": "https://reka-ui.com/",
+  "package": "reka-ui",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg"
+}

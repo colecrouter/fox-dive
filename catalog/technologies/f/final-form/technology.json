@@ -1,0 +1,14 @@
+{
+  "name": "Final Form",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "final-form",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/final-form",
+  "structuralReason": "Final Form JavaScript contains dirtyFieldsSinceLastSubmit, fieldSubscribers, resetWhileSubmitting and related implementation markers.",
+  "icon": "icon.png"
+}

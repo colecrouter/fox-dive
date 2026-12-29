@@ -86,6 +86,11 @@ export async function observe(
 			const timing = collectEvidence(plan, document.implementation.createHTMLDocument(), location, {
 				getEntriesByType: (type) => (type === "resource" ? loaded : []),
 			});
+			for (const { key } of plan.navigationProtocols ?? [])
+				if (doc.page[key]) {
+					timing.page[key] = true;
+					delete doc.page[key];
+				}
 			return {
 				serverTimingSignals,
 				documentSignals: doc.page,

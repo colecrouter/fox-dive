@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/@modular-forms/solid@0.25.1\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@modular-forms/solid@0.25.1/es2022/solid.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/@modular-forms/solid@0.25.1\"></script>",
+    "<script src=\"https://esm.sh/@modular-forms/qwik@0.25.1\"></script>",
+    "<script src=\"https://esm.sh/@modular-forms/solid-compat@0.25.1\"></script>",
+    "<script src=\"https://esm.sh/@modular-forms/solid@0.25.1/es2022/solid.mjs.map\"></script>"
+  ]
+}

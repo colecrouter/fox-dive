@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/@conform-to/react@1.6.0\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@conform-to/react@1.6.0/es2022/react.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/@conform-to/react@1.6.0\"></script>",
+    "<script src=\"https://esm.sh/@conform-to/dom@1.6.0\"></script>",
+    "<script src=\"https://esm.sh/@conform-to/react-compat@1.6.0\"></script>",
+    "<script src=\"https://esm.sh/@conform-to/react@1.6.0/es2022/react.mjs.map\"></script>"
+  ]
+}

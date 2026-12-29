@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "CDN request after element removal",
+    "source": "Simulated resource timing based on https://unpkg.com/@ionic/core/dist/ionic/ionic.esm.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@ionic/core/dist/ionic/ionic.esm.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same path on an unrelated host",
+    "source": "Simulated resource timing based on https://unpkg.com/@ionic/core/dist/ionic/ionic.esm.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/@ionic/core/dist/ionic/ionic.esm.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

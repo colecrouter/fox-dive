@@ -1,0 +1,13 @@
+{
+  "name": "SPIP",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Publishing system for collaborative websites.",
+  "website": "https://www.spip.net/",
+  "icon": "icon.png",
+  "status": "supported"
+}

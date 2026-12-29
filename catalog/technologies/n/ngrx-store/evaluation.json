@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "NgRx Store structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from ngrx-store/javascript/structural.rs",
+    "js": "function root(config, state) {\n\t\tthis.stateSubscription = state.subscribe();\n\t\tthis.token = token(\"@ngrx/store Internal Runtime Checks\");\n\t\tthis.strict = config.strictActionTypeUniqueness;\n\t\tthis.actions = [\"@ngrx/store/init\", \"@ngrx/store/update-reducers\"];\n\t}"
+  },
+  {
+    "pattern": "NgRx Store partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from ngrx-store/javascript/structural.rs",
+    "js": "const ignored = [\"@ngrx/store/init\", \"@ngrx/store/update-reducers\"];\n\tconfig.strictActionTypeUniqueness = true; this.stateSubscription = state.subscribe();"
+  }
+]

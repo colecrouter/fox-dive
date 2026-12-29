@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<button class=\"mat-mdc-button-base\">Add<span class=\"mat-mdc-button-touch-target\"></span></button>",
+    "<mat-card class=\"mat-mdc-card mdc-card\">News</mat-card>",
+    "<mat-form-field class=\"mat-mdc-form-field\"><div class=\"mat-mdc-form-field-infix\"><input class=\"mat-mdc-input-element\"></div></mat-form-field>"
+  ],
+  "negative": [
+    "<div class=\"mdc-card\"><button class=\"mdc-button\"><span class=\"mdc-button__label\">Add</span></button></div>",
+    "<div class=\"cdk-overlay-container\"></div><mat-card>News</mat-card>"
+  ]
+}

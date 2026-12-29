@@ -363,3 +363,34 @@ test("same-origin images share the weak asset vote and never load scripts", () =
 	assert(limited.coverage.images?.truncated);
 	assert.deepEqual(limited.page, {});
 });
+
+test("the main document protocol is independent of assets and advertised alternatives", () => {
+	const plan = {
+		...empty,
+		navigationProtocols: [
+			{ key: "http2", protocol: "h2" },
+			{ key: "http3", protocol: "h3" },
+		],
+	};
+	const doc = new DOMParser().parseFromString(
+		'<meta http-equiv="Alt-Svc" content="h3=:443">',
+		"text/html",
+	);
+	const read = (navigation: unknown[]) =>
+		discover(plan, doc, location, {
+			getEntriesByType: (type) =>
+				type === "navigation"
+					? navigation
+					: [
+							{
+								name: "https://cdn.example/site.js",
+								initiatorType: "script",
+								nextHopProtocol: "h3",
+							},
+						],
+		}).page;
+	assert.deepEqual(read([{ nextHopProtocol: "h2" }]), { http2: true });
+	assert.deepEqual(read([{ nextHopProtocol: "h3" }]), { http3: true });
+	assert.deepEqual(read([]), {});
+	assert.deepEqual(read([{ nextHopProtocol: "" }]), {});
+});

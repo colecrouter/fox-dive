@@ -1,0 +1,14 @@
+[
+  {
+    "key": "bloggerGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"blogger\" i]",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names Blogger."
+  },
+  {
+    "key": "bloggerPostEndpoint",
+    "selector": "head > link[rel~=\"service.post\" i][type=\"application/atom+xml\" i][href^=\"https://www.blogger.com/feeds/\"][href$=\"/posts/default\"]",
+    "specificity": "distinctive",
+    "reason": "The page declares a Blogger Atom publishing endpoint."
+  }
+]

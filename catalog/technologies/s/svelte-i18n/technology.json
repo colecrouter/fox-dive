@@ -1,0 +1,14 @@
+{
+  "name": "svelte-i18n",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "svelte-i18n",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/kaisermann/svelte-i18n/",
+  "structuralReason": "The svelte-i18n missing locale diagnostic accompanies fallback and missing-message handling."
+}

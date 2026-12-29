@@ -1,0 +1,16 @@
+{
+  "positive": [
+    {
+      "renderDeploymentHost": true
+    },
+    {
+      "renderDeploymentHost": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    {
+      "cloudflareDeclaration": true
+    }
+  ]
+}

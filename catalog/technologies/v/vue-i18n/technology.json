@@ -1,0 +1,15 @@
+{
+  "name": "Vue I18n",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "vue-i18n",
+  "status": "supported",
+  "library": true,
+  "website": "https://vue-i18n.intlify.dev/",
+  "structuralReason": "Vue I18n's plugin declares its component instance registry and lifecycle helpers together.",
+  "icon": "icon.png"
+}

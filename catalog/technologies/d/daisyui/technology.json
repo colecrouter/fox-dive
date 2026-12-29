@@ -1,0 +1,16 @@
+{
+  "name": "daisyUI",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "Tailwind CSS plugin with themed component styles.",
+  "website": "https://daisyui.com/",
+  "package": "daisyui",
+  "status": "supported",
+  "icon": "icon.png"
+}

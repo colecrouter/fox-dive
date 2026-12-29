@@ -1,0 +1,18 @@
+[
+  {
+    "key": "govukfrontendDistribution",
+    "package": "govuk-frontend",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "dist/govuk/govuk-frontend.min.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the GOV.UK Frontend package on an npm CDN."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Wouter declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/wouter@3.13.0/src/use-browser-location.js",
+    "js": "const patch=Symbol.for(\"wouter_v3\"), events=[\"popstate\",\"pushState\",\"replaceState\",\"hashchange\"];"
+  },
+  {
+    "pattern": "Unrelated History API patch",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "const events=['popstate','pushState','replaceState','hashchange']; Symbol.for('history');"
+  }
+]

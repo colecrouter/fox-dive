@@ -1,0 +1,12 @@
+{
+  "name": "Zstandard",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "compression"
+  ],
+  "website": "https://facebook.github.io/zstd/",
+  "status": "supported",
+  "icon": "icon.png"
+}

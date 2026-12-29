@@ -1,0 +1,24 @@
+[
+  {
+    "key": "reactFinalFormModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/react-final-form@{version}",
+    "initiator": "script",
+    "reason": "React Final Form module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "reactFinalFormModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/react-final-form@{version}/es2022/react-final-form.mjs",
+    "initiator": "script",
+    "reason": "React Final Form module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

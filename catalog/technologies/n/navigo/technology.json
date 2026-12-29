@@ -1,0 +1,14 @@
+{
+  "name": "Navigo",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "navigo",
+  "structuralReason": "Page-link updates alongside Navigo named navigation, last resolution and location matching.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/krasimir/navigo"
+}

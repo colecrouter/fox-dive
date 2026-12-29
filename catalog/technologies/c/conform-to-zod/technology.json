@@ -1,0 +1,12 @@
+{
+  "name": "Conform Zod",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "@conform-to/zod",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@conform-to/zod"
+}

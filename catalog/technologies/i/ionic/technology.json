@@ -1,0 +1,16 @@
+{
+  "name": "Ionic Framework",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Web components for mobile and desktop applications.",
+  "website": "https://ionicframework.com/",
+  "package": "@ionic/core",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg"
+}

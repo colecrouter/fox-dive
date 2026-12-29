@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for sveltekit-superforms",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/sveltekit-superforms@2.27.1",
+    "requests": [
+      {
+        "name": "https://esm.sh/sveltekit-superforms@2.27.1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/sveltekit-superforms@2.27.1",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "SvelteKit Superforms structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from sveltekit-superforms/javascript/structural.rs",
+    "js": "use('__superform_json'); use('__superform_id'); use('__superform_file_'); use('__superform_files_');"
+  },
+  {
+    "pattern": "SvelteKit Superforms partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from sveltekit-superforms/javascript/structural.rs",
+    "js": "use('__superform_json'); use('__superform_id'); use('__superform_file_');"
+  }
+]

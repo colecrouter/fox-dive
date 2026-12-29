@@ -1,0 +1,35 @@
+[
+  {
+    "key": "typeboxModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/typebox@{version}",
+    "initiator": "script",
+    "reason": "TypeBox module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "typeboxLegacy",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@sinclair/typebox@{version}",
+    "initiator": "script",
+    "reason": "TypeBox module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "typeboxModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/typebox@{version}/es2022/typebox.mjs",
+    "initiator": "script",
+    "reason": "TypeBox module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

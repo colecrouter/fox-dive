@@ -1,0 +1,12 @@
+{
+  "name": "Publii",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Desktop CMS that publishes static websites.",
+  "website": "https://getpublii.com/",
+  "status": "supported"
+}

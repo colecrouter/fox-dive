@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "TanStack Router declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/@tanstack/router-core@1.173.1/dist/esm/router.js",
+    "js": "class Router { constructor(){ this.buildRouteTree=build; this.getMatchedRoutes=match; this.buildAndCommitLocation=commit; self.__TSR_ROUTER__=this; }}"
+  },
+  {
+    "pattern": "TanStack history and a global reader",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "self.__TSR_ROUTER__=router; history.__TSR_index; history.__TSR_key;"
+  }
+]

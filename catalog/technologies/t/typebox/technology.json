@@ -1,0 +1,14 @@
+{
+  "name": "TypeBox",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "typebox",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/typebox",
+  "structuralReason": "TypeBox symbol keys or mapped type modifier actions with conditional type tags in JavaScript.",
+  "icon": "icon.png"
+}

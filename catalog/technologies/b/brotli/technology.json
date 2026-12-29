@@ -1,0 +1,12 @@
+{
+  "name": "Brotli",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "compression"
+  ],
+  "website": "https://github.com/google/brotli",
+  "status": "supported",
+  "icon": "icon.svg"
+}

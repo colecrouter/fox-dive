@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @hookform/resolvers",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@hookform/resolvers@5.2.2/zod",
+    "requests": [
+      {
+        "name": "https://esm.sh/@hookform/resolvers@5.2.2/zod",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@hookform/resolvers@5.2.2/zod",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

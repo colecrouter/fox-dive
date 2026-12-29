@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Preact Router declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/preact-router@4.1.2/dist/preact-router.module.js",
+    "js": "Object.assign(R.prototype,{canRoute:check,routeTo:go,componentWillMount:prepare,componentWillUnmount:detach,componentDidUpdate:sync,render:view});"
+  },
+  {
+    "pattern": "Link component delegating route changes",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "const link={canRoute,routeTo,render}; link.hasAttribute('data-native');"
+  }
+]

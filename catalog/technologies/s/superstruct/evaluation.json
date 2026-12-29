@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for superstruct",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/superstruct@2.0.2",
+    "requests": [
+      {
+        "name": "https://esm.sh/superstruct@2.0.2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/superstruct@2.0.2",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Superstruct structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from superstruct/javascript/structural.rs",
+    "js": "use('not_refined'); use('not_valid'); api.refiner; api.refinement; api.failures; api.coercer;"
+  },
+  {
+    "pattern": "Superstruct partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from superstruct/javascript/structural.rs",
+    "js": "use('not_refined'); use('not_valid'); api.refiner; api.refinement; api.failures;"
+  }
+]

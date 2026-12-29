@@ -3,7 +3,10 @@
     "<link rel=\"modulepreload\" href=\"/_app/immutable/chunks/a.js\">",
     "<meta name=\"generator\" content=\"SvelteKit\">",
     "<link rel=\"stylesheet\" href=\"/app/_app/immutable/assets/page.css\">",
-    "<script>__sveltekit_demo={base:\"\"};import(\"./mosaic/immutable/entry/start.demo.js\")</script>"
+    "<script>__sveltekit_demo={base:\"\"};import(\"./mosaic/immutable/entry/start.demo.js\")</script>",
+    {
+      "kitPageHeader": true
+    }
   ],
   "negative": [
     "<div id=\"sapper\"></div><script src=\"/client/client.js\"></script>",

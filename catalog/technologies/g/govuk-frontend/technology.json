@@ -1,0 +1,15 @@
+{
+  "name": "GOV.UK Frontend",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "Styles for forms, navigation and layouts in the GOV.UK Design System.",
+  "website": "https://frontend.design-system.service.gov.uk/",
+  "package": "govuk-frontend",
+  "status": "supported"
+}

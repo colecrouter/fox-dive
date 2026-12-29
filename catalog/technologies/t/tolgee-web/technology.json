@@ -1,0 +1,15 @@
+{
+  "name": "Tolgee Web",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "@tolgee/web",
+  "status": "supported",
+  "library": true,
+  "website": "https://tolgee.io/",
+  "structuralReason": "Tolgee\u2019s in-context tools loader accompanies the browser plugin handshake and URL override.",
+  "icon": "icon.png"
+}

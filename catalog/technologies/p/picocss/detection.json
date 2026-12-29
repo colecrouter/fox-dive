@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "picocssFormTokens",
+        "picocssAccordionTokens"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

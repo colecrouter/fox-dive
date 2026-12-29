@@ -14,6 +14,7 @@ const checkFields = new Set([
 	"probe",
 	"runtime",
 	"responseHeader",
+	"navigationProtocol",
 	"serverTiming",
 	"sameOriginImages",
 	"contains",
@@ -145,7 +146,7 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 
 	assert(typeof check.reason === "string" && check.reason.trim(), id + " invalid reason");
 	assert(
-		check.responseHeader || check.serverTiming
+		check.responseHeader || check.navigationProtocol || check.serverTiming
 			? specificity === undefined
 			: specificities.includes(specificity!),
 		id + " invalid specificity",
@@ -202,6 +203,7 @@ function validateCheck(id: string, check: Check, local: Set<string>) {
 			check.customPropertyPrefix,
 			check.cssPatterns,
 			check.responseHeader,
+			check.navigationProtocol,
 			check.serverTiming,
 		].filter(Boolean).length === 1,
 		id + " expected one source",
@@ -254,7 +256,9 @@ function indexCheck(
 	if (check.documentSubdomain) {
 		const domain = check.documentSubdomain;
 		assert(
-			/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]+$/.test(domain),
+			/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]+$/.test(
+				domain.replace(/^\{label\}\./, ""),
+			),
 			id + " invalid document domain",
 		);
 		claim(signatures, id, ["documentSubdomain", domain]);
@@ -262,6 +266,16 @@ function indexCheck(
 		return;
 	}
 	if (responseHeader) return indexHeader(plan, signatures, id, key, responseHeader);
+	if (check.navigationProtocol !== undefined) {
+		const protocol = check.navigationProtocol;
+		assert(
+			["http/1.0", "http/1.1", "h2", "h3"].includes(protocol),
+			id + " invalid navigation protocol",
+		);
+		claim(signatures, id, ["navigationProtocol", protocol], "duplicate navigation protocol");
+		(plan.navigationProtocols ??= []).push({ key, protocol });
+		return;
+	}
 	if (serverTiming) return indexTiming(plan, signatures, id, key, serverTiming);
 	if (check.scriptSuffixes)
 		return indexScriptSuffixes(plan, id, key, check.scriptSuffixes, check.scriptQuery);
@@ -328,10 +342,13 @@ function indexCheck(
 		}
 		for (const host of hosts) {
 			const numbered = tag === "request" && /^[a-z-]*\{digits\}\./.test(host);
-			assert(
-				/^[a-z0-9.-]+\.[a-z]+$/.test(numbered ? host.replace("{digits}", "0") : host),
-				id + " invalid host",
-			);
+			const paired = tag === "request" && host.startsWith("{label}.{label}.");
+			const literal = paired
+				? host.slice("{label}.{label}.".length)
+				: numbered
+					? host.replace("{digits}", "0")
+					: host;
+			assert(/^[a-z0-9.-]+\.[a-z]+$/.test(literal), id + " invalid host");
 			if (tag !== "request") {
 				assert(!Array.isArray(initiator));
 				(plan.hosts[host] ??= []).push({ key, tag, path, prefix, initiator });
@@ -513,7 +530,7 @@ function indexTiming(
 ) {
 	assert(
 		Array.isArray(serverTiming) &&
-			serverTiming.length >= 2 &&
+			(serverTiming.length >= 2 || serverTiming[0] === "cfWorker") &&
 			serverTiming.length <= 16 &&
 			new Set(serverTiming).size === serverTiming.length &&
 			serverTiming.every((name) => typeof name === "string" && /^[A-Za-z0-9_.-]{1,64}$/.test(name)),

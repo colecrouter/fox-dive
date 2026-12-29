@@ -1,0 +1,19 @@
+[
+  {
+    "key": "webawesomeBrowserScript",
+    "package": "@awesome.me/webawesome",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/webawesome.js",
+      "dist/webawesome.loader.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "Web Awesome browser script declared or observed on a package CDN."
+  }
+]

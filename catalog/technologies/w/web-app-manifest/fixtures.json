@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"manifest\" href=\"/app.webmanifest\">",
+    "<link rel=\"alternate MANIFEST\" href=\"/settings\">"
+  ],
+  "negative": [
+    "<html manifest=\"/offline.appcache\"></html>",
+    "<link rel=\"preload\" href=\"/manifest.json\">",
+    "<link rel=\"manifest\">",
+    "<link rel=\"manifest\" href=\"\">"
+  ]
+}

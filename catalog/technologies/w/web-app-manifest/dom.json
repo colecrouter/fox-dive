@@ -1,0 +1,8 @@
+[
+  {
+    "key": "webAppManifest",
+    "selector": "link[rel~=\"manifest\" i][href]:not([href=\"\"])",
+    "reason": "A link declares a web app manifest.",
+    "specificity": "distinctive"
+  }
+]

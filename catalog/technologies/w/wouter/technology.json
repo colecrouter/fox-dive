@@ -1,0 +1,14 @@
+{
+  "name": "Wouter",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "wouter",
+  "structuralReason": "The Wouter v3 history patch marker and its navigation event set.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/molefrog/wouter"
+}

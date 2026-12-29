@@ -1,0 +1,24 @@
+[
+  {
+    "key": "fastestValidatorModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/fastest-validator@{version}",
+    "initiator": "script",
+    "reason": "Fastest Validator module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "fastestValidatorModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/fastest-validator@{version}/es2022/fastest-validator.mjs",
+    "initiator": "script",
+    "reason": "Fastest Validator module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

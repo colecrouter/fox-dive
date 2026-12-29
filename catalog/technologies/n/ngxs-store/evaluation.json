@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "NGXS structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from ngxs-store/javascript/structural.rs",
+    "js": "function registry(ctx) {\n\t\tctx._actionTypeToHandlersMap.set(\"NGXS_META\", ctx._internalStateOperations[\"NGXS_SELECTOR_META\"]);\n\t}"
+  },
+  {
+    "pattern": "NGXS partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from ngxs-store/javascript/structural.rs",
+    "js": "const inspect = type => [type[\"NGXS_META\"], type[\"NGXS_SELECTOR_META\"]];"
+  }
+]

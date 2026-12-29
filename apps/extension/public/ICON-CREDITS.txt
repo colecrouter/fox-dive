@@ -4,6 +4,8 @@ https://creativecommons.org/licenses/by/4.0/
 https://github.com/FortAwesome/Font-Awesome/tree/7.3.1/svgs/brands
 Attribution comments preserved. Paths optimized with SVGO and recolored for the light popup.
 
+twitter-cards = twitter.svg
+shoelace = shoelace.svg
 discourse = discourse.svg
 meta-pixel = meta.svg
 github-pages = github.svg
@@ -38,6 +40,7 @@ https://getbootstrap.com/docs/5.3/assets/img/favicons/favicon-32x32.png
 https://getbootstrap.com/docs/5.3/about/brand/
 
 Redux and Redux Toolkit (redux.svg)
+RTK Query (rtk-query.svg)
 Original Redux project logo, CC0.
 https://github.com/reduxjs/redux/blob/abb5f892f7e46849e5ca9bc13e75cfbc944a71b6/logo/logo.svg
 https://github.com/reduxjs/redux/blob/master/LICENSE-logo.md
@@ -1032,6 +1035,26 @@ Simple Icons 16.41.0 (https://simpleicons.org/), CC0 1.0.
 https://creativecommons.org/publicdomain/zero/1.0/
 Brand names and trademarks belong to their respective owners.
 Simple Icons paths optimized with SVGO.
+recoil = recoil.svg
+redux-saga = reduxsaga.svg
+ngrx-signals = ngrx.svg
+ngrx-store = ngrx.svg
+tanstack-store = tanstack.svg
+tanstack-svelte-query = tanstack.svg
+tanstack-vue-query = tanstack.svg
+nanostores = nanostores.svg
+mobx-state-tree = mobxstatetree.svg
+i18next = i18next.svg
+hookform-resolvers = reacthookform.svg
+tanstack-form = tanstack.svg
+relay-runtime = relay.svg
+ngrx-data = ngrx.svg
+trpc-client = trpc.svg
+apollo-client = apollographql.svg
+render = render.svg
+web-awesome = webawesome.svg
+reka-ui = rekaui.svg
+ionic = ionic.svg
 mkdocs-material = materialformkdocs.svg
 lit-element = lit.svg
 lit-html = lit.svg
@@ -1131,6 +1154,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Foundation for Sites (foundation-sites.svg)
+Devicon v2.17.0, plain Foundation mascot unchanged. Identification only.
+https://github.com/devicons/devicon/blob/v2.17.0/icons/foundation/foundation-plain.svg
 
 AngularJS (angularjs.svg)
 Devicon v2.17.0, original shield unchanged. Used for identification only. All trademarks belong to their respective owners.
@@ -1551,3 +1578,897 @@ Zensical (zensical.png)
 Black symbol-only mark (Zensical-Black-Logomark.svg) from Zensical LLC’s official press kit, rendered to PNG at 40 px. Canvas proportions and supplied clear space are preserved. The brand guidelines allow software directory use and require the logo to retain its original appearance.
 https://zensical.org/about/press-kit/
 https://zensical.org/zensical-press-kit.zip
+
+Angular Material (angular-material.png)
+angular-material = https://github.com/angular/material.angular.io/blob/de23cd20a37e14c2ff5cbbcb6d390fc98a745a3f/src/assets/img/favicons/favicon-32x32.png
+The archived Angular Material documentation uses a stacked-sheets shield. This unchanged historical mark distinguishes the kit from the Angular framework logo used by the current documentation.
+
+The MIT License
+
+Copyright (c) 2021 Google LLC.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Bits UI (bits-ui.svg)
+bits-ui = https://github.com/huntabyte/bits-ui/blob/43734b66b6f3281e2d7044219b9f37b65a872219/docs/static/logo/bits-color-light-mode.svg
+Extracted the square symbol from the light-mode lockup by removing the wordmark and narrowing the viewport. Original paths and colors retained.
+
+MIT License
+
+Copyright (c) 2024 Hunter Johnston <https://github.com/huntabyte>
+Copyright (c) 2024 Pavel Stianko <https://github.com/pavelstianko>
+Copyright (c) 2024 CokaKoala <https://github.com/adriangonz97>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+daisyUI (daisyui.png)
+Original daisyUI mark rendered to an 80 px PNG, used for identification without affiliation or endorsement.
+https://daisyui.com/brand/
+https://img.daisyui.com/images/daisyui/mark-compressed.svg
+
+U.S. Web Design System (uswds.svg)
+USWDS site logo, XML declaration removed. Public domain in the US, CC0 1.0 worldwide.
+https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/img/uswds-logo/4c-lg-on-white.svg
+https://github.com/uswds/uswds-site/blob/af13d80f071c3d897bee422f51954d9d7d156474/LICENSE.md
+
+Pure CSS (purecss.png)
+32 px frame from the project favicon, exported as PNG. BSD-3-Clause.
+https://github.com/pure-css/pure/blob/5db3ad67367186f6cafb5fe9d0b39fdf06d0c4ff/site/static/img/favicon.ico
+https://github.com/pure-css/pure/blob/5db3ad67367186f6cafb5fe9d0b39fdf06d0c4ff/LICENSE
+
+Software License Agreement (BSD License)
+========================================
+
+Copyright 2013 Yahoo! Inc.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+
+    * Neither the name of the Yahoo! Inc. nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL YAHOO! INC. BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Joomla! (joomla.svg)
+joomla = joomla.svg (Simple Icons 16.41.0, CC0 1.0, original path, #000000 fill)
+https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/joomla.svg
+
+Contao (contao.svg)
+contao = contao.svg (Simple Icons 16.41.0, CC0 1.0, original path, #F47C00 fill)
+https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/contao.svg
+
+Concrete CMS (concrete-cms.png)
+Concrete CMS dashboard icon (unchanged)
+https://github.com/concretecms/concretecms/blob/27150636784869995251b763c2371679a57891cb/concrete/images/dashboard/logo.png
+The MIT License
+Copyright © 2008, Concrete CMS Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+JSON-LD (json-ld.png)
+JSON-LD (json-ld)
+JSON-LD Data logo, unmodified 64px PNG. CC0 1.0.
+https://json-ld.org/images/
+https://json-ld.org/images/json-ld-data-64.png
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Routing library marks
+Vue Router (vue-router.svg)
+Vaadin Router (vaadin-router.svg)
+UI-Router for AngularJS (ui-router-angularjs.svg)
+TanStack Router (tanstack-router.svg)
+Svelte SPA Router (svelte-spa-router.svg)
+Solid Router (solid-router.svg)
+Preact Router (preact-router.svg)
+Angular Router (angular-router.svg)
+tanstack-router and vaadin-router use tanstack.svg and vaadin.svg from Simple Icons 16.41.0 (CC0 1.0), paths optimized with SVGO.
+https://github.com/simple-icons/simple-icons/tree/16.41.0/icons
+vue-router, angular-router, ui-router-angularjs, preact-router, solid-router and svelte-spa-router reuse the credited Vue, Angular, AngularJS, Preact, Solid and Svelte artwork unchanged.
+
+urql Core (urql-core.png)
+https://github.com/urql-graphql/urql/blob/e8c80b4609f30e74f32cb312cace691f3336f53b/packages/site/public/favicon/favicon-32.png
+MIT License
+
+Copyright (c) 2018–2020 Formidable,
+Copyright (c) urql GraphQL Team and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+NgRx logo by the NgRx team, https://ngrx.io, via Simple Icons 16.41.0. Monochrome path optimized with SVGO. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Pinia Colada (pinia-colada.png)
+https://github.com/posva/pinia-colada/blob/30334ff71f7aa0fb965130ad19cb0ab75fbd74ed/docs/public/logo.png
+The MIT License (MIT)
+
+Copyright (c) 2023-present Eduardo San Martin Morote
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Brotli (brotli.svg)
+Brotli (brotli) — unmodified, MIT
+https://github.com/google/brotli/blob/eb91887887564007363be8e098a1809bae3967b0/docs/brotli.svg
+
+Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Zstandard (zstandard.png)
+Zstandard (zstandard) — unmodified, BSD-3-Clause
+https://github.com/facebook/zstd/blob/9943ea1f2693dc150750b9b90ab728544431091d/doc/images/zstd_logo86.png
+
+BSD License
+
+For Zstandard software
+
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook, nor Meta, nor the names of its contributors may
+   be used to endorse or promote products derived from this software without
+   specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+SvelteKit Superforms (sveltekit-superforms.svg)
+[Upstream logo](https://github.com/ciscoheat/sveltekit-superforms/blob/main/logo.svg), MIT © 2023 Andreas Söderlund. Inlined fills and removed shadow and duplicate outline.
+
+MIT License
+
+Copyright (c) 2023 Andreas Söderlund
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Lingui Core (lingui-core.svg)
+Lingui Core (lingui-core), optimized with SVGO
+https://github.com/lingui/js-lingui/blob/cad97969d2a8276b5e6602717915fecdd0545bd1/examples/vite-project-react-babel/src/assets/lingui-logo.svg
+
+The MIT License (MIT)
+
+Copyright (c) 2017-2022 Tomáš Ehrlich, (c) 2022-2023 Crowdin.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Vue I18n (vue-i18n.png)
+Vue I18n (vue-i18n), resized to 40 × 35 pixels
+https://github.com/intlify/vue-i18n/blob/fe1a0582f943ea629c9ccb61d9ca55fc3d103c8b/assets/vue-i18n-logo.png
+
+The MIT License (MIT)
+
+Copyright (c) 2016-present kazuya kawaguchi and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Transloco (transloco.svg)
+Transloco (symbol extracted from logo)
+https://github.com/jsverse/transloco/blob/a6ec0f6870c2e874bf9e81e856b2e643f29ad6ed/logo.svg
+
+MIT License
+
+Copyright (c) 2019-2024 Netanel Basal, Shahar Kazaz, and Itay Oded.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Valtio (valtio.svg)
+valtio = https://github.com/pmndrs/valtio/blob/1ba9a31cf99a4f1677e53ccbbe55927d31838297/logo.svg
+Isolated the wireframe cube from the animated banner and thickened and darkened its strokes for the light popup.
+
+MIT License
+
+Copyright (c) 2020 Poimandres
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Vuex (vuex.png)
+vuex = https://github.com/vuejs/vuex/blob/bd907467b8392d6671bb115738285ff7f63d0cf6/docs/public/icons/favicon-32x32.png
+Original 32 px favicon.
+
+The MIT License (MIT)
+
+Copyright (c) 2015-present Evan You
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Effector (effector.png)
+effector = https://github.com/effector/effector/blob/a886579005b8df2691297f41d7d0a84de42de839/documentation/public/favicon.svg
+Rasterized the favicon at 48 px.
+
+(The MIT License)
+
+Copyright (c) 2019 Zero Bias https://github.com/zerobias
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Redux Persist (redux-persist.svg)
+redux-persist = https://github.com/rt2zz/redux-persist/blob/0771b457730d8753e50e8d3a20661bd52850461e/favicon.svg
+Kept the light-background fill and removed the media query.
+
+MIT License
+
+Copyright (c) 2017 Zack Story
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+NGXS (ngxs-store.png)
+ngxs-store = https://github.com/ngxs/store/blob/10a9afdfa1456550faf19fc62c1f15c3c45692ad/docs/assets/ngxs-logo_light_theme.png
+Trimmed the transparent margin and centered the wordmark on a square canvas.
+
+(The MIT License)
+
+Copyright (c) 2018 <amcdaniel2@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Rematch (rematch.svg)
+rematch = https://github.com/rematch/rematch/blob/bde199f08c7709e81458394d2bb9374ad95600a2/website/static/img/logo.svg
+Removed XML declarations and inlined path fills.
+
+MIT License
+
+Copyright (c) 2017 Rematch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ngrx-store and ngrx-signals — NgRx mark by the NgRx team, https://ngrx.io/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Monochrome adaptation from Simple Icons 16.41.0, optimized with SVGO.
+
+nanostores — https://github.com/nanostores/nanostores/blob/7fb5cd871fa00f484ebc866fdf330b56cab2aa20/img/logo-auto.svg
+Monochrome adaptation from Simple Icons 16.41.0, optimized with SVGO.
+
+The MIT License (MIT)
+
+Copyright 2020 Andrey Sitnik <andrey@sitnik.es>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Akita (akita.png)
+https://github.com/salesforce/akita/blob/9997049301febe22b4e9cdd2a3637bada2356aaf/docs/static/img/akita.png
+Unchanged documentation artwork. Apache License 2.0. The Apache 2.0 text is included in these credits.
+
+ArkType (arktype.png)
+https://github.com/arktypeio/arktype/blob/80b9b8401b7579a3ab610f580a91f23ba10e6dd1/ark/docs/public/image/logo.png
+ArkType’s blue AT tile comes from the documentation. PNG unchanged.
+https://github.com/arktypeio/arktype/blob/80b9b8401b7579a3ab610f580a91f23ba10e6dd1/LICENSE
+
+Copyright 2025 ArkType
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Final Form (final-form.png)
+https://github.com/final-form/final-form/blob/2a5cc026c21d9487a403a1025dcea3e0f68f1dea/logo.png
+Erik Rasmussen’s core package uses the plain checkered flag. Resized proportionally to 64 px wide.
+https://github.com/final-form/final-form/blob/2a5cc026c21d9487a403a1025dcea3e0f68f1dea/LICENSE
+
+MIT License
+
+Copyright (c) 2017 Erik Rasmussen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+React Final Form (react-final-form.png)
+https://github.com/final-form/react-final-form/blob/e09c3cf983bcce7721c6b9dfbbabee6fe62bf83c/logo.png
+Erik Rasmussen’s React binding supplies the flag with the React symbol. Resized proportionally to 64 px wide.
+https://github.com/final-form/react-final-form/blob/e09c3cf983bcce7721c6b9dfbbabee6fe62bf83c/LICENSE
+
+MIT License
+
+Copyright (c) 2017 Erik Rasmussen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+FormKit for Vue (formkit-vue.png)
+https://github.com/formkit/formkit/blob/922642ee49989216c281e5cc8442ce01dc5986a0/examples/src/assets/logo.svg
+FormKit, Inc. The Vue package uses the FormKit family mark. Removed the wordmark and rendered the original Combined-Shape path and gradient in a 313-unit square at 96 px.
+https://github.com/formkit/formkit/blob/922642ee49989216c281e5cc8442ce01dc5986a0/LICENSE
+
+MIT License
+
+Copyright (c) 2022-2026 FormKit, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+jQuery Validation (jquery-validation.png)
+https://github.com/jquery-validation/jquery-validation.github.io/blob/0f3863733b32f24a2bbeeeae8a8072a6f7e680d3/assets/jquery-validation-logo.webp
+Jörn Zaefferer and contributors. Converted the website WebP to PNG and cropped the parenthesized checkmark at (432, 46), 92 × 80 px.
+https://github.com/jquery-validation/jquery-validation.github.io/blob/0f3863733b32f24a2bbeeeae8a8072a6f7e680d3/LICENSE-MIT.txt
+
+Copyright (c) 2013 Jörn Zaefferer, http://bassistance.de/
+
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+and logs, available at https://github.com/jquery-validation/jquery-validation.github.io
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Modular Forms for Solid (modular-forms-solid.png)
+https://github.com/fabian-hiller/modular-forms/blob/7bc44f3d18fd05a344d83183a5c3204fb6bb1ba9/website/public/favicon-32x32.png
+Fabian Hiller’s Modular Forms documentation favicon identifies the family. The label specifies Solid. PNG unchanged.
+https://github.com/fabian-hiller/modular-forms/blob/7bc44f3d18fd05a344d83183a5c3204fb6bb1ba9/LICENSE.md
+
+MIT License
+
+Copyright (c) 2022 Fabian Hiller
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Superstruct (superstruct.png)
+https://github.com/ianstormtaylor/superstruct/blob/e414c8afd3b69f6bc0173b8ee25f71d8e5694f01/docs/images/icon.png
+Ian Storm Taylor’s documentation uses the lavender S tile. PNG unchanged.
+https://github.com/ianstormtaylor/superstruct/blob/e414c8afd3b69f6bc0173b8ee25f71d8e5694f01/License.md
+
+The MIT License
+
+Copyright &copy; 2017, [Ian Storm Taylor](https://ianstormtaylor.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+TypeBox (typebox.png)
+https://github.com/sinclairzx81/typebox/blob/b37fe6798103b43f377c1ce6e7de342eda92ad03/docs/resources/image/favicon.ico
+Haydn Paterson’s documentation supplies the TB tile. Converted the 48 px ICO to PNG.
+https://github.com/sinclairzx81/typebox/blob/b37fe6798103b43f377c1ce6e7de342eda92ad03/license
+
+TypeBox
+
+The MIT License (MIT)
+
+Copyright (c) 2017-2026 Haydn Paterson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+VeeValidate (vee-validate.svg)
+VeeValidate Zod (vee-validate-zod.svg)
+https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/veevalidate/veevalidate-original.svg
+Devicon by konpa. The [VeeValidate README](https://github.com/logaretm/vee-validate/blob/1f7b46c90f2a55d5b40ad74b6c6023f61e59d0f1/README.md) credits Baianat for the logo. The green V identifies the family, with the Zod adapter named in its label. SVG unchanged.
+https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/LICENSE
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Vest (vest.png)
+https://github.com/ealush/vest/blob/2359cb183e9dc680969d489583345c9465f66dc2/website/static/favicon.ico
+Evyatar’s Vest site uses the dark V. Converted the 48 px ICO frame to PNG.
+https://github.com/ealush/vest/blob/2359cb183e9dc680969d489583345c9465f66dc2/LICENSE
+
+MIT License
+
+Copyright (c) 2021 Evyatar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Vuelidate (vuelidate.png)
+https://github.com/vuelidate/vuelidate/blob/1c7bac7121060dd95ea3e1484fc2031634f667d8/packages/docs/src/public/favicons/favicon-32x32.png
+Vuelidate’s documentation supplies the two-tone V. PNG unchanged.
+https://github.com/vuelidate/vuelidate/blob/1c7bac7121060dd95ea3e1484fc2031634f667d8/LICENSE
+
+MIT License
+
+Copyright (c) 2016 Vuelidate
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+SPIP (spip.png)
+Logo SPIP.png by Jordan Zucchiatti, January 2017
+https://commons.wikimedia.org/w/index.php?title=File:Logo_SPIP.png&oldid=991506975
+Original artwork and resized PNG (1000 × 743 to 48 × 35) licensed under
+Creative Commons Attribution-ShareAlike 2.5 Generic (CC BY-SA 2.5).
+https://creativecommons.org/licenses/by-sa/2.5/
+
+Angular Localize (angular-localize.svg)
+Font Awesome Free 7.3.1, © 2026 Fonticons, Inc., CC BY 4.0. Recolored for the light popup and optimized with SVGO.
+https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/angular.svg
+Same artwork and attribution as angular.
+
+Lit Localize (lit-localize.svg)
+Simple Icons 16.41.0, CC0 1.0. Path optimized with SVGO.
+https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/lit.svg
+Same artwork and attribution as lit.
+
+react-i18next (react-i18next.svg)
+i18next family mark, unchanged. Simple Icons 16.41.0, CC0 1.0.
+https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/i18next.svg
+
+Paraglide JS (paraglide-js.png)
+Unchanged 97 px favicon used by Paraglide JS. The canopy remains distinct at 20 px.
+https://github.com/generaltranslation/paraglide-js/blob/ce9909703a9a1b341c9184c5c2c4c55b0d81c8cd/assets/paraglideNoBg.png
+https://github.com/generaltranslation/paraglide-js/blob/ce9909703a9a1b341c9184c5c2c4c55b0d81c8cd/LICENSE
+
+MIT License
+
+Copyright (c) 2026 General Translation, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Wuchale (wuchale.png)
+Rendered the documentation favicon as a 64 px PNG to preserve the gradient. The quill remains visible at 20 px.
+https://github.com/wuchalejs/wuchalejs.github.io/blob/0a987a198eb40691f3e1070e28f2255f37b60e79/public/favicon.svg
+https://github.com/wuchalejs/wuchalejs.github.io/blob/0a987a198eb40691f3e1070e28f2255f37b60e79/LICENSE
+
+MIT License
+
+Copyright (c) 2025 wuchale org
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Tolgee Web (tolgee-web.png)
+Rendered the Tolgee family favicon as a 64 px PNG to preserve its CSS fill. The label identifies the web SDK. The public favicon falls outside both enterprise directories.
+https://github.com/tolgee/tolgee-platform/blob/b5227f95190163527fdf817c6dbcb6184dab674e/webapp/public/favicon.svg
+https://github.com/tolgee/tolgee-platform/blob/b5227f95190163527fdf817c6dbcb6184dab674e/LICENSE
+
+Copyright (c) 2023 Tolgee s.r.o.
+
+Tolgee monorepo uses multiple licenses. Portions of this software are licensed as follows:
+- All content that resides under the "ee/" and "/webapp/src/ee" directory of this repository, is licensed under the license defined in "ee/LICENSE".
+- Content outside of the above mentioned directories or restrictions defaults to the "Apache License 2.0" license, as defined below.
+
+Reach out (info@tolgee.io) if you have any questions regarding licenses.
+The Apache License 2.0 text is included in these credits.

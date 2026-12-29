@@ -1,0 +1,16 @@
+{
+  "name": "Pure CSS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "Modular CSS for grids, forms, buttons and menus.",
+  "website": "https://purecss.io/",
+  "package": "purecss",
+  "status": "supported",
+  "icon": "icon.png"
+}

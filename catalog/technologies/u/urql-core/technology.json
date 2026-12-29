@@ -1,0 +1,15 @@
+{
+  "name": "urql Core",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://urql.dev/",
+  "package": "@urql/core",
+  "structuralReason": "One client declares operation creation, reexecution, mutation and subscription handling with an operation stream.",
+  "status": "supported",
+  "library": true,
+  "icon": "icon.png"
+}

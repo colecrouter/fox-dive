@@ -1,0 +1,20 @@
+[
+  {
+    "key": "angularmaterialButton",
+    "selector": "button.mat-mdc-button-base > .mat-mdc-button-touch-target",
+    "reason": "Angular Material button base and touch target.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "angularmaterialCard",
+    "selector": "mat-card.mat-mdc-card.mdc-card",
+    "reason": "Angular Material card host with Angular and MDC classes.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "angularmaterialField",
+    "selector": "mat-form-field.mat-mdc-form-field .mat-mdc-form-field-infix > input.mat-mdc-input-element",
+    "reason": "Angular Material form field wraps its input in an infix.",
+    "specificity": "distinctive"
+  }
+]

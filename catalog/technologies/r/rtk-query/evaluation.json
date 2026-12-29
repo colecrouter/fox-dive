@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "RTK Query structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from rtk-query/javascript/structural.rs",
+    "js": "const a={internal_getRTKQSubscriptions(){},unsubscribeQueryResult(){},updateSubscriptionOptions(){}};"
+  },
+  {
+    "pattern": "RTK Query partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from rtk-query/javascript/structural.rs",
+    "js": "const a={unsubscribeQueryResult(){},updateSubscriptionOptions(){}}, b={internal_getRTKQSubscriptions(){}};"
+  },
+  {
+    "pattern": "RTK Query partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from rtk-query/javascript/structural.rs",
+    "js": "const a={internal_getRTKQSubscriptions:true,unsubscribeQueryResult:true,updateSubscriptionOptions:true};"
+  }
+]

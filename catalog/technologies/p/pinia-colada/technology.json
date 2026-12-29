@@ -1,0 +1,15 @@
+{
+  "name": "Pinia Colada",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://pinia-colada.esm.dev/",
+  "package": "@pinia/colada",
+  "structuralReason": "One query cache declares defined-query handling, entry updates, invalidation and tracking.",
+  "status": "supported",
+  "library": true,
+  "icon": "icon.png"
+}

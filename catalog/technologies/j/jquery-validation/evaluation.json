@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for jquery-validation",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/jquery-validation@1.21.0",
+    "requests": [
+      {
+        "name": "https://esm.sh/jquery-validation@1.21.0",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/jquery-validation@1.21.0",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "jQuery Validation structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from jquery-validation/javascript/structural.rs",
+    "js": "api.autoCreateRanges; api.attributeRules; api.classRuleSettings; api.addClassRules; api.defaultShowErrors;"
+  },
+  {
+    "pattern": "jQuery Validation partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from jquery-validation/javascript/structural.rs",
+    "js": "api.autoCreateRanges; api.attributeRules; api.classRuleSettings; api.addClassRules;"
+  }
+]

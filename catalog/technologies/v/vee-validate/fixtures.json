@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/vee-validate@4.15.1\"></script>",
+    "<script type=\"module\" src=\"https://unpkg.com/vee-validate@4.15.1/dist/vee-validate.mjs\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/vee-validate@4.15.1/dist/vee-validate.mjs\"></script>",
+    "<script type=\"importmap\">{\"imports\": {\"vee-validate\": \"https://unpkg.com/vee-validate@4.15.1/dist/vee-validate.mjs\"}}</script>",
+    "<script type=\"module\" src=\"https://esm.sh/vee-validate@4.15.1/es2022/vee-validate.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/vee-validate@4.15.1\"></script>",
+    "<script src=\"https://esm.sh/@vee-validate/rules@4.15.1\"></script>",
+    "<script src=\"https://esm.sh/vee-validate-compat@4.15.1\"></script>",
+    "<script type=\"importmap\">{\"imports\": {\"vee-validate\": \"https://unpkg.com/vee-validate@1.2.3/styles.css\"}}</script>",
+    "<script src=\"https://esm.sh/vee-validate@4.15.1/es2022/vee-validate.mjs.map\"></script>"
+  ]
+}

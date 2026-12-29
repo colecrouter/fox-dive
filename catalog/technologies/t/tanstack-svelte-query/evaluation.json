@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "@tanstack/svelte-query structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from tanstack-svelte-query/javascript/structural.rs",
+    "js": "Symbol('isRestoring'); c.defaultQueryOptions();o.trackResult();o.getOptimisticResult(); throw Error('No QueryClient was found in Svelte context.');"
+  },
+  {
+    "pattern": "@tanstack/svelte-query partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from tanstack-svelte-query/javascript/structural.rs",
+    "js": "Symbol('isRestoring'); c.defaultQueryOptions();o.trackResult();o.getOptimisticResult();"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "key": "kitPageHeader",
+    "reason": "The document declares X-SvelteKit-Page: true.",
+    "responseHeader": {
+      "name": "x-sveltekit-page",
+      "equals": "true"
+    }
+  }
+]

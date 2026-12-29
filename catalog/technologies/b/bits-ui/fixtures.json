@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div data-bits-floating-content-wrapper><div data-side=\"top\" data-align=\"center\">Help</div></div>",
+    "<div data-bits-announcer><div role=\"log\" aria-live=\"assertive\"></div><div role=\"log\" aria-live=\"polite\"></div></div>"
+  ],
+  "negative": [
+    "<div data-radix-popper-content-wrapper><div data-side=\"top\" data-align=\"center\">Help</div></div>",
+    "<div data-reka-popper-content-wrapper><div data-side=\"top\" data-align=\"center\">Help</div></div>"
+  ]
+}

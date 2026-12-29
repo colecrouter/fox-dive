@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta content=\"blogger\" name=\"generator\">",
+    "<link rel=\"service.post\" type=\"application/atom+xml\" href=\"https://www.blogger.com/feeds/456/posts/default\">"
+  ],
+  "negative": [
+    "<link rel=\"alternate\" type=\"application/atom+xml\" href=\"https://www.blogger.com/feeds/123/posts/default\">",
+    "<iframe src=\"https://www.blogger.com/comment/frame/123\"></iframe><link rel=\"stylesheet\" href=\"https://www.blogger.com/static/v1/widgets/123-css_bundle_v2.css\">",
+    "<meta name=\"generator\" content=\"Blogger Importer\">"
+  ]
+}

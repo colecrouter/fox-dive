@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Wuchale structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from wuchale/javascript/structural.rs",
+    "js": "const f=()=>0,g=()=>0; f._=data; f.l=lang; f.c=()=>[]; f.x=render; f.p=()=>[]; f.t=tag=>{const a=[];return tag(Object.assign(a,{raw:a}))};"
+  },
+  {
+    "pattern": "Wuchale partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from wuchale/javascript/structural.rs",
+    "js": "const f=()=>0,g=()=>0; f._=data; f.l=lang; f.c=()=>[]; f.x=render; f.p=()=>[]; g.t=tag=>{const a=[];return tag(Object.assign(a,{raw:a}))};"
+  }
+]

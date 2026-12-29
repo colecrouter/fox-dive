@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/govuk-frontend@6.6.0/dist/govuk/govuk-frontend.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/govuk-frontend@6.6.0/dist/govuk/govuk-frontend.min.css\">",
+    "<style>.govuk-main-wrapper{display:block}.govuk-skip-link{display:block}.govuk-checkboxes__item{position:relative}.govuk-error-message{clear:both}</style>"
+  ],
+  "negative": [
+    "<style>.govuk-main-wrapper{display:block}.govuk-skip-link{display:block}</style>",
+    "<a class=\"govuk-skip-link\" href=\"#main\">Skip</a><main id=\"main\" class=\"govuk-main-wrapper\"></main>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/govuk-frontend-theme@1/dist/govuk/govuk-frontend.min.css\">"
+  ]
+}

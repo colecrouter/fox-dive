@@ -1,0 +1,12 @@
+{
+  "name": "Parsley.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "parsleyjs",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/parsleyjs"
+}

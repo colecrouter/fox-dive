@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Apollo Client structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from apollo-client/javascript/structural.rs",
+    "js": "class C {refetchObservableQueries(){}getObservableQueries(){}onResetStore(){}onClearStore(){}watchQuery(){}readFragment(){}}"
+  },
+  {
+    "pattern": "Apollo Client partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from apollo-client/javascript/structural.rs",
+    "js": "class C {getObservableQueries(){}onResetStore(){}onClearStore(){}watchQuery(){}readFragment(){}} class D {refetchObservableQueries(){}}"
+  }
+]

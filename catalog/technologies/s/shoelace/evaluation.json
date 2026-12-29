@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "CDN request after element removal",
+    "source": "Simulated resource timing based on https://unpkg.com/@shoelace-style/shoelace/dist/shoelace.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@shoelace-style/shoelace/dist/shoelace.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same path on an unrelated host",
+    "source": "Simulated resource timing based on https://unpkg.com/@shoelace-style/shoelace/dist/shoelace.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/@shoelace-style/shoelace/dist/shoelace.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

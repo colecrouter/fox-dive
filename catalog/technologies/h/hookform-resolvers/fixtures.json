@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/@hookform/resolvers@5.2.2/zod\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@hookform/resolvers@5.2.2/es2022/zod.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/@hookform/resolvers@5.2.2/zod\"></script>",
+    "<script src=\"https://esm.sh/react-hook-form@5.2.2/zod\"></script>",
+    "<script src=\"https://esm.sh/@hookform/resolvers-compat@5.2.2/zod\"></script>",
+    "<script src=\"https://esm.sh/@hookform/resolvers@5.2.2/es2022/zod.mjs.map\"></script>"
+  ]
+}

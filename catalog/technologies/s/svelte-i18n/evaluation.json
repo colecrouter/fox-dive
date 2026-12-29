@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "svelte-i18n structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from svelte-i18n/javascript/structural.rs",
+    "js": "report(\"[svelte-i18n] Cannot format a message without first setting the initial locale.\");api.handleMissingMessage; api.fallbackLocale; api.initialLocale; api.defaultValue;"
+  },
+  {
+    "pattern": "svelte-i18n partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from svelte-i18n/javascript/structural.rs",
+    "js": "report(\"[svelte-i18n] Cannot format a message without first setting the initial locale.\");"
+  },
+  {
+    "pattern": "svelte-i18n partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from svelte-i18n/javascript/structural.rs",
+    "js": "api.handleMissingMessage; api.fallbackLocale; api.initialLocale; api.defaultValue;"
+  }
+]

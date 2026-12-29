@@ -1,0 +1,24 @@
+[
+  {
+    "key": "ioTsModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/io-ts@{version}",
+    "initiator": "script",
+    "reason": "io-ts module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "ioTsModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/io-ts@{version}/es2022/io-ts.mjs",
+    "initiator": "script",
+    "reason": "io-ts module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

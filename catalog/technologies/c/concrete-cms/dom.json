@@ -1,0 +1,14 @@
+[
+  {
+    "key": "concreteCmsGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"Concrete CMS\" i]",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names Concrete CMS."
+  },
+  {
+    "key": "concreteCmsPage",
+    "selector": "div.ccm-page[class*=\" ccm-page-id-\"] .ccm-block-page-title",
+    "specificity": "distinctive",
+    "reason": "A numbered Concrete CMS page wrapper contains its page title block."
+  }
+]

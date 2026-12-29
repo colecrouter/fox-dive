@@ -1,0 +1,11 @@
+{
+  "name": "Heroku",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://devcenter.heroku.com/articles/custom-domains",
+  "status": "supported"
+}

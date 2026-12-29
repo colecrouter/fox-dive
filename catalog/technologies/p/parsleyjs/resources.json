@@ -1,0 +1,68 @@
+[
+  {
+    "key": "parsleyjsModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/parsleyjs@{version}",
+    "initiator": "script",
+    "reason": "Parsley.js module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "parsleyjsUnpkg0",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/parsleyjs@{version}/dist/parsley.min.js",
+    "initiator": "script",
+    "reason": "Parsley.js module declared or requested from unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "parsleyjsJsdelivr0",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/parsleyjs@{version}/dist/parsley.min.js",
+    "initiator": "script",
+    "reason": "Parsley.js module declared or requested from cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "parsleyjsUnpkg1",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/parsleyjs@{version}/dist/parsley.js",
+    "initiator": "script",
+    "reason": "Parsley.js module declared or requested from unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "parsleyjsJsdelivr1",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/parsleyjs@{version}/dist/parsley.js",
+    "initiator": "script",
+    "reason": "Parsley.js module declared or requested from cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "parsleyjsModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/parsleyjs@{version}/es2022/parsleyjs.mjs",
+    "initiator": "script",
+    "reason": "Parsley.js module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "ofetch",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://github.com/unjs/ofetch",
+  "package": "ofetch",
+  "structuralReason": "The fetch error fallback and error name accompany retry controls, response parsing and both error hooks.",
+  "status": "supported",
+  "library": true
+}
