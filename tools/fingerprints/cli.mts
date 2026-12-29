@@ -116,8 +116,9 @@ const command = Command.make("fingerprints").pipe(
 		},
 	]),
 );
-NodeRuntime.runMain(
-	Command.run(command, { version: pkg.version }).pipe(
-		Effect.provide([NodeServices.layer, presenter]),
-	),
-);
+const options = { version: pkg.version };
+const provideServices = Effect.provide([NodeServices.layer, presenter]);
+export const runCommand = (args: string[]) =>
+	Command.runWith(command, options)(args).pipe(provideServices);
+
+if (import.meta.main) NodeRuntime.runMain(Command.run(command, options).pipe(provideServices));

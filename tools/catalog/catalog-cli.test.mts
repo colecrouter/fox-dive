@@ -1,3 +1,5 @@
+import { capture } from "../../tests/command.mts";
+import { runCommand } from "./cli.mts";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -5,10 +7,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "vitest";
 
+const run = (...args: string[]) => capture(runCommand(args));
+
 const catalog = "tools/catalog/cli.mts";
 
-function run(entry: string, ...args: string[]) {
-	const result = spawnSync(process.execPath, [entry, ...args], {
+function spawn(...args: string[]) {
+	const result = spawnSync(process.execPath, [catalog, ...args], {
 		encoding: "utf8",
 		timeout: 30000,
 	});
@@ -16,13 +20,13 @@ function run(entry: string, ...args: string[]) {
 	return { status: result.status, stdout: result.stdout, stderr: result.stderr };
 }
 
-test("catalog help lists contributor commands and exposes command-specific options", () => {
-	const help = run(catalog, "--help");
-	assert.equal(help.status, 0, help.stderr);
+test("catalog help lists contributor commands and exposes command-specific options", async () => {
+	const help = await run("--help");
+	assert.equal(help.ok, true, help.stderr);
 	for (const command of ["new", "inspect", "evaluate", "batch", "digest"])
 		assert.match(help.stdout, new RegExp(command));
-	assert.match(run(catalog, "new", "--help").stdout, /--prefix/);
-	const evaluate = run(catalog, "evaluate", "--help").stdout;
+	assert.match((await run("new", "--help")).stdout, /--prefix/);
+	const evaluate = (await run("evaluate", "--help")).stdout;
 	for (const flag of ["--freeze", "--bundles", "--check-coverage"])
 		assert.ok(evaluate.includes(flag));
 	for (const args of [
@@ -31,13 +35,13 @@ test("catalog help lists contributor commands and exposes command-specific optio
 		["all", "--render", "--check-coverage"],
 		["all", "--split", "baseline"],
 	]) {
-		const invalid = run(catalog, "evaluate", ...args);
-		assert.equal(invalid.status, 1);
+		const invalid = await run("evaluate", ...args);
+		assert.equal(invalid.ok, false);
 		assert.match(invalid.stderr, /Research flags|Drafts require|--check-coverage/);
 	}
 });
 
-test("catalog scaffolds and inspects drafts through explicit subcommands", (t) => {
+test("catalog scaffolds and inspects drafts through explicit subcommands", async (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-catalog-cli-"));
 	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	const id = "test-catalog-cli";
@@ -51,21 +55,21 @@ test("catalog scaffolds and inspects drafts through explicit subcommands", (t) =
 		"--draft",
 		draft,
 	];
-	const created = run(catalog, "new", ...args);
-	assert.equal(created.status, 0, created.stderr);
-	const inspected = run(catalog, "inspect", draft);
-	assert.equal(inspected.status, 0, inspected.stderr);
+	const created = await run("new", ...args);
+	assert.equal(created.ok, true, created.stderr);
+	const inspected = await run("inspect", draft);
+	assert.equal(inspected.ok, true, inspected.stderr);
 	assert.match(inspected.stdout, /positive 2 passed/);
 	assert.match(inspected.stdout, /No collision controls supplied/);
-	const receipt = JSON.parse(run(catalog, "inspect", draft, "--json").stdout);
-	const revision = run(catalog, "digest", draft).stdout.trim();
+	const receipt = JSON.parse((await run("inspect", draft, "--json")).stdout);
+	const revision = (await run("digest", draft)).stdout.trim();
 	assert.equal(receipt.revision, revision);
 	assert.equal(receipt.positive, 2);
 	const path = join(root, "before.json");
-	const evaluated = run(catalog, "evaluate", id, "--draft", draft, "--freeze", path, "--json");
-	assert.equal(evaluated.status, 0, evaluated.stderr);
-	const after = run(catalog, "evaluate", id, "--draft", draft, "--compare", path, "--json");
-	assert.equal(after.status, 0, after.stderr);
+	const evaluated = await run("evaluate", id, "--draft", draft, "--freeze", path, "--json");
+	assert.equal(evaluated.ok, true, evaluated.stderr);
+	const after = await run("evaluate", id, "--draft", draft, "--compare", path, "--json");
+	assert.equal(after.ok, true, after.stderr);
 	const report = JSON.parse(after.stdout);
 	assert.equal(report.version, receipt.plan);
 	assert.equal(report.draftDigest, revision);
@@ -73,9 +77,9 @@ test("catalog scaffolds and inspects drafts through explicit subcommands", (t) =
 	assert.equal(report.comparison.baselineDigest, JSON.parse(readFileSync(path, "utf8")).digest);
 	const html = join(root, "sample.html");
 	writeFileSync(html, '<script src="https://scripts.example.org/sdk/client.js"></script>');
-	assert.notEqual(run(catalog, draft).status, 0);
-	const result = run(catalog, "inspect", draft, html);
-	assert.equal(result.status, 0, result.stderr);
+	assert.notEqual((await run(draft)).ok, true);
+	const result = await run("inspect", draft, html);
+	assert.equal(result.ok, true, result.stderr);
 	assert.match(result.stdout, /"name": "Test Catalog CLI"/);
 	const example = JSON.parse(
 		result.stdout.slice(
@@ -87,19 +91,19 @@ test("catalog scaffolds and inspects drafts through explicit subcommands", (t) =
 	assert(!("level" in example));
 	assert.ok(example.observations[0].reason);
 	const before = readFileSync(join(draft, "technology.json"), "utf8");
-	assert.equal(run(catalog, "new", ...args).status, 1);
+	assert.equal((await run("new", ...args)).ok, false);
 	assert.equal(readFileSync(join(draft, "technology.json"), "utf8"), before);
 });
 
 test("catalog evaluate reports JSON and returns a nonzero status for invalid flags", () => {
-	const report = run(catalog, "evaluate", "jquery", "--json", "--split", "development");
+	const report = spawn("evaluate", "jquery", "--json", "--split", "development");
 	assert.equal(report.status, 0, report.stderr);
 	const output = JSON.parse(report.stdout);
 	assert.equal(output.split, "development");
 	assert.ok(output.byId.jquery.positives > 0);
 	assert.deepEqual(output.coverage.gaps.skippedBrowser, ["jquery"]);
 	assert.deepEqual(output.coverage.gaps.skippedBundles, ["jquery"]);
-	const invalid = run(catalog, "evaluate", "jquery", "--json", "--typo");
+	const invalid = spawn("evaluate", "jquery", "--json", "--typo");
 	assert.equal(invalid.status, 1);
 	assert.equal(invalid.stdout, "");
 	assert.match(invalid.stderr, /--typo/);

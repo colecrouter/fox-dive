@@ -1,5 +1,7 @@
 import type { Browser, Page, BrowserContextOptions } from "playwright";
 import assert from "node:assert/strict";
+import { capture } from "../../tests/command.mts";
+import { runCommand } from "../catalog/cli.mts";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -104,6 +106,14 @@ test("identical browser inputs still fail the run", async () => {
 });
 
 function cli(root: string, ...flags: string[]) {
+	return capture(
+		runCommand(["evaluate", "demo", "--json", ...flags]).pipe(
+			Effect.provide(ConfigProvider.layer(ConfigProvider.fromUnknown({ FOX_CATALOG: root }))),
+		),
+	);
+}
+
+function spawnCli(root: string, ...flags: string[]) {
 	const result = spawnSync(
 		process.execPath,
 		["tools/catalog/cli.mts", "evaluate", "demo", "--json", ...flags],
@@ -117,7 +127,7 @@ function cli(root: string, ...flags: string[]) {
 	return result;
 }
 
-test("invalid options stay on stderr and cannot start a holdout render", () => {
+test("invalid options stay on stderr and cannot start a holdout render", async () => {
 	for (const flags of [
 		["--split", "holdout", "--render"],
 		["--split", "holdout", "--bundles"],
@@ -126,15 +136,15 @@ test("invalid options stay on stderr and cannot start a holdout render", () => {
 		["--draft"],
 		["--typo"],
 	]) {
-		const result = cli("missing-catalog", ...flags);
-		assert.equal(result.status, 1);
+		const result = await cli("missing-catalog", ...flags);
+		assert.equal(result.ok, false);
 		assert.equal(result.stdout, "");
 		assert.match(result.stderr, /Research flags|--jobs|--draft|--typo|--check-coverage/);
 		assert.doesNotMatch(result.stderr, /ENOENT/);
 	}
 });
 
-test("freeze never overwrites, and regression returns both JSON and failure status", (t) => {
+test("freeze never overwrites, and regression returns both JSON and failure status", async (t) => {
 	const root = mkdtempSync(join(tmpdir(), "fox-eval-"));
 	t.onTestFinished(() => rmSync(root, { recursive: true, force: true }));
 	const dir = join(root, "technologies/d/demo");
@@ -147,11 +157,11 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 		save("dom", [{ key: "demo", selector, reason: "Demo marker.", specificity: "identifying" }]);
 	rule(".demo");
 	const file = join(root, "snapshot.json");
-	const before = cli(root, "--render", "--freeze", file);
-	assert.equal(before.status, 0, before.stderr);
+	const before = await cli(root, "--render", "--freeze", file);
+	assert.equal(before.ok, true, before.stderr);
 	assert.deepEqual(JSON.parse(before.stdout).unrendered, ["demo"]);
-	const diff = cli(root, "--runtime-diff", "--freeze", file + ".runtime");
-	assert.equal(diff.status, 1);
+	const diff = await cli(root, "--runtime-diff", "--freeze", file + ".runtime");
+	assert.equal(diff.ok, false);
 	assert.match(diff.stderr, /No browser.json recipes/);
 	assert.equal(JSON.parse(before.stdout).summary.hits, 1);
 	const saved = readFileSync(file, "utf8");
@@ -160,11 +170,11 @@ test("freeze never overwrites, and regression returns both JSON and failure stat
 	assert(snapshot.rows.some((r: { decision: unknown }) => r.decision));
 	assert(snapshot.rows.every((r: object) => !("level" in r)));
 	rule(".other");
-	const overwrite = cli(root, "--freeze", file);
-	assert.equal(overwrite.status, 1);
+	const overwrite = await cli(root, "--freeze", file);
+	assert.equal(overwrite.ok, false);
 	assert.match(overwrite.stderr, /AlreadyExists/);
 	assert.equal(readFileSync(file, "utf8"), saved);
-	const after = cli(root, "--render", "--compare", file);
+	const after = spawnCli(root, "--render", "--compare", file);
 	assert.equal(after.status, 1);
 	assert.match(after.stderr, /Regression/);
 	assert.equal(JSON.parse(after.stdout).comparison.changes[0].outcome, "regression");
