@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "React Intl structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from react-intl/javascript/structural.rs",
+    "js": "report(\"[React Intl] Could not find required `intl` object. <IntlProvider> needs to exist in the component ancestry.\");api.wrapRichTextChunksInFragment; api.textComponent; api.useContext; api.defaultRichTextElements;"
+  },
+  {
+    "pattern": "React Intl partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from react-intl/javascript/structural.rs",
+    "js": "report(\"[React Intl] Could not find required `intl` object. <IntlProvider> needs to exist in the component ancestry.\");"
+  },
+  {
+    "pattern": "React Intl partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from react-intl/javascript/structural.rs",
+    "js": "api.wrapRichTextChunksInFragment; api.textComponent; api.useContext; api.defaultRichTextElements;"
+  }
+]

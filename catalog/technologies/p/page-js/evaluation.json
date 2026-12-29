@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Page.js declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/page@1.11.6/page.mjs",
+    "js": "function Context(page,url){ this.canonicalPath=url; this.pathname=page._decodeURLEncodedURIComponent(url); if(page._hashbang && page.sameOrigin(url)) page.clickHandler(event); }"
+  },
+  {
+    "pattern": "Page navigation helper",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "page.sameOrigin(url); page.clickHandler(event); context.canonicalPath;"
+  }
+]

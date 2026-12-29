@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "Polyglot.js structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from node-polyglot/javascript/structural.rs",
+    "js": "report(\"Polyglot.transformPhrase expects argument #1 to be string\");api.tokenRegex; api.onMissingKey; api.currentLocale; api.pluralRules;"
+  },
+  {
+    "pattern": "Polyglot.js partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from node-polyglot/javascript/structural.rs",
+    "js": "report(\"Polyglot.transformPhrase expects argument #1 to be string\");"
+  },
+  {
+    "pattern": "Polyglot.js partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from node-polyglot/javascript/structural.rs",
+    "js": "api.tokenRegex; api.onMissingKey; api.currentLocale; api.pluralRules;"
+  }
+]

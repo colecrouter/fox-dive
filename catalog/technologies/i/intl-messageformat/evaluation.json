@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "IntlMessageFormat structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from intl-messageformat/javascript/structural.rs",
+    "js": "report(\"IntlMessageFormat.__parse must be set to process `message` of type `string`\");api.getAst; api.formatterCache; api.resolvedLocale; api.formatToParts;"
+  },
+  {
+    "pattern": "IntlMessageFormat partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from intl-messageformat/javascript/structural.rs",
+    "js": "report(\"IntlMessageFormat.__parse must be set to process `message` of type `string`\");"
+  },
+  {
+    "pattern": "IntlMessageFormat partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from intl-messageformat/javascript/structural.rs",
+    "js": "api.getAst; api.formatterCache; api.resolvedLocale; api.formatToParts;"
+  }
+]

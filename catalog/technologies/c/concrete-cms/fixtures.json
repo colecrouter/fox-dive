@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<meta content=\"Concrete CMS\" name=\"generator\">",
+    "<div class=\"ccm-page ccm-page-id-23\"><h1 class=\"ccm-block-page-title\">News</h1></div>"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"Concrete\"><img src=\"/application/files/123/example.png\">",
+    "<meta name=\"generator\" content=\"Concrete CMS Importer\">",
+    "<div class=\"ccm-block-page-title\">Embedded title</div><script src=\"/concrete/js/jquery.js\"></script>"
+  ]
+}

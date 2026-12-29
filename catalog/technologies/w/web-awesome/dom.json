@@ -1,0 +1,8 @@
+[
+  {
+    "key": "webawesomeSelectOption",
+    "selector": "wa-select > wa-option[value]",
+    "reason": "Web Awesome select contains a value-bearing option.",
+    "specificity": "distinctive"
+  }
+]

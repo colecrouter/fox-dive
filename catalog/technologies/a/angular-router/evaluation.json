@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Angular Router declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/@angular/router@19.2.0/fesm2022/router.mjs",
+    "js": "class R {initialNavigation(){} resetConfig(){} createUrlTree(){} navigateByUrl(){} serializeUrl(){} parseUrl(){}}"
+  },
+  {
+    "pattern": "Angular link adapter without router initialization",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "class LinkService {createUrlTree(){} navigateByUrl(){} serializeUrl(){} parseUrl(){}}"
+  }
+]

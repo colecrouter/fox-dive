@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css\">",
+    "<style>.usa-skipnav{position:absolute}.usa-checkbox__input{left:-999em}.usa-breadcrumb__list{display:block}.usa-sr-only{left:-999em}</style>"
+  ],
+  "negative": [
+    "<style>.usa-skipnav{position:absolute}.usa-checkbox__input{left:-999em}</style>",
+    "<style>.usa-banner__inner{display:flex}.usa-banner__guidance{display:flex}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@uswds/uswds-theme@1/dist/css/uswds.min.css\">"
+  ]
+}

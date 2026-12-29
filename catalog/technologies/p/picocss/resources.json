@@ -1,0 +1,23 @@
+[
+  {
+    "key": "picocssDistribution",
+    "package": "@picocss/pico",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "css/pico.min.css",
+      "css/pico.css",
+      "css/pico.classless.css",
+      "css/pico.classless.min.css",
+      "css/pico.conditional.min.css",
+      "css/pico.fluid.classless.min.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the Pico CSS package on an npm CDN."
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "pattern": "demo-app-123abc.herokuapp.com",
+    "expected": true,
+    "source": "Synthetic document location based on https://devcenter.heroku.com/articles/custom-domains",
+    "documentUrl": "https://demo-app-123abc.herokuapp.com/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding demo-app-123abc.herokuapp.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://devcenter.heroku.com/articles/custom-domains",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://demo-app-123abc.herokuapp.com/\"><script src=\"app.js\"></script><img src=\"https://demo-app-123abc.herokuapp.com/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "demo-app-123abc.herokuapp.com.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://devcenter.heroku.com/articles/custom-domains",
+    "documentUrl": "https://demo-app-123abc.herokuapp.com.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "example.herokudns.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://devcenter.heroku.com/articles/custom-domains",
+    "documentUrl": "https://example.herokudns.com/guide/",
+    "html": ""
+  }
+]

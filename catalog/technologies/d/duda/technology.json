@@ -1,0 +1,13 @@
+{
+  "name": "Duda",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder",
+    "cms"
+  ],
+  "description": "Hosted website builder with white-label publishing.",
+  "website": "https://www.duda.co/",
+  "status": "supported"
+}

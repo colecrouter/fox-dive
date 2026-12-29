@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for io-ts",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/io-ts@2.2.22",
+    "requests": [
+      {
+        "name": "https://esm.sh/io-ts@2.2.22",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/io-ts@2.2.22",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

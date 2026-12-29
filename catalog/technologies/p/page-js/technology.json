@@ -1,0 +1,14 @@
+{
+  "name": "Page.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "page",
+  "structuralReason": "Page.js URL decoding, hashbang handling and same-origin click routing.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/visionmedia/page.js"
+}

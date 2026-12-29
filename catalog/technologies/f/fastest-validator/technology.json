@@ -1,0 +1,12 @@
+{
+  "name": "Fastest Validator",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "fastest-validator",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/fastest-validator"
+}

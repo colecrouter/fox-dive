@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Router5 declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/router5@8.0.1/dist/index.es.js",
+    "js": "function fallback(router,url){ const state=router.makeNotFoundState(url); if(state.name===\"@@router5/UNKNOWN_ROUTE\") router.transitionToState(state); }"
+  },
+  {
+    "pattern": "Router5 consumer handling an unknown route",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "const route='@@router5/UNKNOWN_ROUTE'; router.transitionToState(next);"
+  }
+]

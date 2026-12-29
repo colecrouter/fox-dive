@@ -19,3 +19,7 @@ Built [Kit 2.37.0](https://www.npmjs.com/package/@sveltejs/kit/v/2.37.0) with ad
 The scored cases reduce these observations to original examples. A separately compiled plain Svelte component added __svelte and a scoped class without the Kit global. Svelte secondary findings follow the Kit implication or the standalone control. No Kit control activated. Sapper markup is simulated. Avoid inferring Kit from a generic immutable folder or hash. Inline-only bundling, a removed bootstrap, SSR without client code and custom chunk naming can escape detection. Arbitrary-host timing alone cannot restore those markers.
 
 Original reduced fixtures and rules. Existing icon retained. Development evidence only.
+
+## Document response
+
+Steam Vault supplied X-SvelteKit-Page: true on the HTML response. Require the standalone true value. A static export or proxy can omit this field, and a server can imitate it.

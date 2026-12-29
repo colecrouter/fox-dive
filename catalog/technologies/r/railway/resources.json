@@ -1,0 +1,8 @@
+[
+  {
+    "key": "railwayDeploymentHost",
+    "documentSubdomain": "up.railway.app",
+    "reason": "The document uses a Railway deployment address under up.railway.app.",
+    "specificity": "distinctive"
+  }
+]

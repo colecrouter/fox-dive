@@ -29,6 +29,6 @@
   },
   "responseHeaders": {
     "status": "investigated",
-    "reason": "Publisher homepage yielded no product-specific selected field. Other hosts can change headers."
+    "reason": "Observed X-SvelteKit-Page: true on a rendered page. Static deployments may omit it."
   }
 }

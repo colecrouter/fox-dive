@@ -1,0 +1,8 @@
+[
+  {
+    "key": "cloudflareDeploymentHost",
+    "documentSubdomain": "pages.dev",
+    "reason": "The document uses a Cloudflare Pages deployment address under pages.dev.",
+    "specificity": "distinctive"
+  }
+]

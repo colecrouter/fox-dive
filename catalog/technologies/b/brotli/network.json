@@ -1,0 +1,10 @@
+[
+  {
+    "key": "documentBrotli",
+    "reason": "The document response declares Content-Encoding: br.",
+    "responseHeader": {
+      "name": "content-encoding",
+      "equals": "br"
+    }
+  }
+]

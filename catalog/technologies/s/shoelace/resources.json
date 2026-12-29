@@ -1,0 +1,19 @@
+[
+  {
+    "key": "shoelaceBrowserScript",
+    "package": "@shoelace-style/shoelace",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/shoelace.js",
+      "dist/shoelace-autoloader.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "Shoelace browser script declared or observed on a package CDN."
+  }
+]

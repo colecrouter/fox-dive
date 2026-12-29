@@ -1,0 +1,15 @@
+{
+  "name": "Paraglide JS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "@inlang/paraglide-js",
+  "status": "supported",
+  "library": true,
+  "website": "https://paraglidejs.com/",
+  "structuralReason": "Paraglide's locale resolver throws its documented missing-locale diagnostic.",
+  "icon": "icon.png"
+}

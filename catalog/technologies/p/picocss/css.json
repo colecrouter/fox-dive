@@ -1,0 +1,16 @@
+[
+  {
+    "key": "picocssFormTokens",
+    "customPropertyPrefix": "--pico-form-element-",
+    "minimum": 6,
+    "specificity": "supporting",
+    "reason": "Pico CSS styles declare several --pico-form-element- properties."
+  },
+  {
+    "key": "picocssAccordionTokens",
+    "customPropertyPrefix": "--pico-accordion-",
+    "minimum": 3,
+    "specificity": "supporting",
+    "reason": "Pico CSS styles declare several --pico-accordion- properties."
+  }
+]

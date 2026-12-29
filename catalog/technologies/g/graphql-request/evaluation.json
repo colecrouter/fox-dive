@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "graphql-request structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from graphql-request/javascript/structural.rs",
+    "js": "class C {batchRequests(){}setEndpoint(){}setHeader(){}setHeaders(){}request(){}}"
+  },
+  {
+    "pattern": "graphql-request partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from graphql-request/javascript/structural.rs",
+    "js": "class C {setEndpoint(){}setHeader(){}setHeaders(){}request(){}} class D {batchRequests(){}}"
+  }
+]

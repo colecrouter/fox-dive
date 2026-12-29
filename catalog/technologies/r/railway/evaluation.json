@@ -66,5 +66,36 @@
       "x-railway-request-id": "example-3",
       "x-cache": "HIT"
     }
+  },
+  {
+    "pattern": "demo-production.up.railway.app",
+    "expected": true,
+    "source": "Synthetic document location based on https://docs.railway.com/networking/domains/working-with-domains",
+    "documentUrl": "https://demo-production.up.railway.app/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding demo-production.up.railway.app",
+    "expected": false,
+    "source": "Synthetic document location based on https://docs.railway.com/networking/domains/working-with-domains",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://demo-production.up.railway.app/\"><script src=\"app.js\"></script><img src=\"https://demo-production.up.railway.app/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "demo-production.up.railway.app.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://docs.railway.com/networking/domains/working-with-domains",
+    "documentUrl": "https://demo-production.up.railway.app.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "railway.app",
+    "expected": false,
+    "source": "Synthetic document location based on https://docs.railway.com/networking/domains/working-with-domains",
+    "documentUrl": "https://railway.app/guide/",
+    "html": ""
   }
 ]

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/daisyui@5.8.3/daisyui.css\">",
+    "<style>:root{--join-ss:0;--join-se:0;--join-es:0;--join-ee:0;--join-ml:0;--join-mt:0;}:root{--tabcontent-radius-ss:0;--tabcontent-radius-se:0;--tabcontent-radius-es:0;--tabcontent-radius-ee:0;}</style>"
+  ],
+  "negative": [
+    "<style>:root{--join-ss:0;--join-se:0;--join-es:0;--join-ee:0;--join-ml:0;--join-mt:0;}</style>",
+    "<style>:root{--color-base-100:white;--color-primary:blue;--radius-box:1rem;--radius-field:1rem;--radius-selector:1rem}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/daisyui-theme@1/daisyui.css\">"
+  ]
+}

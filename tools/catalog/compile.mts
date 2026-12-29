@@ -193,11 +193,12 @@ function scoringRule(entry: Entry, byId: ReadonlyMap<string, Entry>): Rule {
 	// Transport evidence has a fixed strength across the catalogue. Authors
 	// choose specificity for other sources when they declare the check.
 	for (const check of checks) {
-		rule.signals[check.key] = check.responseHeader
-			? "distinctive"
-			: check.serverTiming
-				? "supporting"
-				: check.specificity!;
+		rule.signals[check.key] =
+			check.responseHeader || check.navigationProtocol || check.serverTiming?.length === 1
+				? "distinctive"
+				: check.serverTiming
+					? "supporting"
+					: check.specificity!;
 		rule.reasons[check.key] = check.reason;
 	}
 

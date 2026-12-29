@@ -1,0 +1,8 @@
+[
+  {
+    "key": "workersRuntime",
+    "selector": "meta[name=\"runtime\"][content=\"Cloudflare Workers\"]",
+    "reason": "A runtime meta tag declares Cloudflare Workers.",
+    "specificity": "distinctive"
+  }
+]

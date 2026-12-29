@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Pinia Colada structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from pinia-colada/javascript/structural.rs",
+    "js": "const a={ensureDefinedQuery,setEntryState,invalidateQueries,setQueriesData,track,untrack};"
+  },
+  {
+    "pattern": "Pinia Colada partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from pinia-colada/javascript/structural.rs",
+    "js": "const a={setEntryState,invalidateQueries,setQueriesData,track,untrack},b={ensureDefinedQuery};"
+  }
+]

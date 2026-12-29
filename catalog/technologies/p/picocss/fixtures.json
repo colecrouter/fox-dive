@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/@picocss/pico@2.1.1/css/pico.fluid.classless.min.css\">",
+    "<style>:root{--pico-form-element-color:0;--pico-form-element-background-color:0;--pico-form-element-border-color:0;--pico-form-element-spacing-horizontal:0;--pico-form-element-spacing-vertical:0;--pico-form-element-focus-color:0;}:root{--pico-accordion-border-color:0;--pico-accordion-open-summary-color:0;--pico-accordion-close-summary-color:0;}</style>"
+  ],
+  "negative": [
+    "<style>:root{--pico-form-element-color:0;--pico-form-element-background-color:0;--pico-form-element-border-color:0;--pico-form-element-spacing-horizontal:0;--pico-form-element-spacing-vertical:0;--pico-form-element-focus-color:0;}</style>",
+    "<style>:root{--pico-primary:blue;--pico-color-red-500:red;--pico-spacing:1rem}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@picocss/pico-theme@1/css/pico.min.css\">"
+  ]
+}

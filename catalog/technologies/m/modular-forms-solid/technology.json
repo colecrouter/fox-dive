@@ -1,0 +1,13 @@
+{
+  "name": "Modular Forms for Solid",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "@modular-forms/solid",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@modular-forms/solid",
+  "icon": "icon.png"
+}

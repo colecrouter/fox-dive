@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "CDN request after element removal",
+    "source": "Simulated resource timing based on https://unpkg.com/@awesome.me/webawesome/dist/webawesome.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@awesome.me/webawesome/dist/webawesome.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same path on an unrelated host",
+    "source": "Simulated resource timing based on https://unpkg.com/@awesome.me/webawesome/dist/webawesome.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/@awesome.me/webawesome/dist/webawesome.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

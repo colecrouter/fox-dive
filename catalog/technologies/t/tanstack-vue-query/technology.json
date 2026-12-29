@@ -1,0 +1,16 @@
+{
+  "name": "@tanstack/vue-query",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://tanstack.com/query/latest/docs/framework/vue/overview",
+  "package": "@tanstack/vue-query",
+  "structuralReason": "The Vue query injection key accompanies plugin persistence callbacks and restoration options.",
+  "status": "supported",
+  "library": true,
+  "componentOf": "tanstack-query",
+  "icon": "icon.svg"
+}

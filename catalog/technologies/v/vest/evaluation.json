@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for vest",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/vest@5.4.6",
+    "requests": [
+      {
+        "name": "https://esm.sh/vest@5.4.6",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/vest@5.4.6",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

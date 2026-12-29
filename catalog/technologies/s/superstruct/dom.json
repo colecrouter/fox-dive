@@ -1,0 +1,15 @@
+[
+  {
+    "key": "superstructMap",
+    "specificity": "distinctive",
+    "reason": "Import map binds superstruct to a versioned distribution file.",
+    "probe": {
+      "importMap": "superstruct",
+      "importScripts": [
+        "superstructUnpkg0",
+        "superstructJsdelivr0"
+      ],
+      "importScopes": true
+    }
+  }
+]

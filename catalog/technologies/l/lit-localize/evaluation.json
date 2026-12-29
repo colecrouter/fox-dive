@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "Lit Localize structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from lit-localize/javascript/structural.rs",
+    "js": "report(\"lit-localize-status\");api.loadingLocale; api.readyLocale; api.errorLocale; api.dispatchEvent;"
+  },
+  {
+    "pattern": "Lit Localize partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from lit-localize/javascript/structural.rs",
+    "js": "report(\"lit-localize-status\");"
+  },
+  {
+    "pattern": "Lit Localize partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from lit-localize/javascript/structural.rs",
+    "js": "api.loadingLocale; api.readyLocale; api.errorLocale; api.dispatchEvent;"
+  }
+]

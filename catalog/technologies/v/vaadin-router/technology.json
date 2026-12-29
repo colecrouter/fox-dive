@@ -1,0 +1,15 @@
+{
+  "name": "Vaadin Router",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "@vaadin/router",
+  "structuralReason": "One class managing a router outlet, subscriptions and named and path URLs.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/vaadin/vaadin-router",
+  "icon": "icon.svg"
+}

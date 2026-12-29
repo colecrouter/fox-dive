@@ -1,0 +1,16 @@
+{
+  "name": "Foundation for Sites",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "Responsive grid and component styles for websites.",
+  "website": "https://get.foundation/sites.html",
+  "package": "foundation-sites",
+  "status": "supported",
+  "icon": "icon.svg"
+}

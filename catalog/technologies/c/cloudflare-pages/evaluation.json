@@ -1,0 +1,43 @@
+[
+  {
+    "pattern": "docs-site.pages.dev",
+    "expected": true,
+    "source": "Synthetic document location based on https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+    "documentUrl": "https://docs-site.pages.dev/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding docs-site.pages.dev",
+    "expected": false,
+    "source": "Synthetic document location based on https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://docs-site.pages.dev/\"><script src=\"app.js\"></script><img src=\"https://docs-site.pages.dev/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "docs-site.pages.dev.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+    "documentUrl": "https://docs-site.pages.dev.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "app.workers.dev",
+    "expected": false,
+    "source": "Synthetic document location based on https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+    "documentUrl": "https://app.workers.dev/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "Worker serving a migrated static site with a legacy Pages asset",
+    "expected": false,
+    "source": "Synthetic migration based on https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/",
+    "documentUrl": "https://docs-site.team.workers.dev/guide/",
+    "html": "<link rel=\"stylesheet\" href=\"https://docs-site.pages.dev/site.css\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  }
+]

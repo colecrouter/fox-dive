@@ -1,0 +1,22 @@
+[
+  {
+    "pattern": "document delivery",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic document based on https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-nexthopprotocol",
+    "navigationProtocol": "h2"
+  },
+  {
+    "pattern": "different protocol",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-nexthopprotocol",
+    "navigationProtocol": "h3"
+  },
+  {
+    "pattern": "missing observation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-nexthopprotocol"
+  }
+]

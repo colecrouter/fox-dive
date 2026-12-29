@@ -1,0 +1,14 @@
+[
+  {
+    "key": "rekauiFloatingContent",
+    "selector": "[data-reka-popper-content-wrapper] > [data-side][data-align]",
+    "reason": "Reka UI positions content inside its named wrapper.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "rekauiMenu",
+    "selector": "[data-reka-menu-content] [role=\"menuitem\"][data-reka-collection-item]",
+    "reason": "Reka UI menu content and collection item.",
+    "specificity": "distinctive"
+  }
+]

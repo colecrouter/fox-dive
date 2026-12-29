@@ -1,0 +1,25 @@
+[
+  {
+    "key": "foundationsitesDistribution",
+    "package": "foundation-sites",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "dist/css/foundation.min.css",
+      "dist/css/foundation.css",
+      "dist/css/foundation-rtl.min.css",
+      "dist/css/foundation-rtl.css",
+      "dist/css/foundation-float.min.css",
+      "dist/css/foundation-float.css",
+      "dist/css/foundation-prototype.min.css",
+      "dist/css/foundation-prototype.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the Foundation for Sites package on an npm CDN."
+  }
+]

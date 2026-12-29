@@ -1,0 +1,24 @@
+[
+  {
+    "key": "vestModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/vest@{version}",
+    "initiator": "script",
+    "reason": "Vest module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "vestModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/vest@{version}/es2022/vest.mjs",
+    "initiator": "script",
+    "reason": "Vest module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

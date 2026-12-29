@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for final-form",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/final-form@4.20.10",
+    "requests": [
+      {
+        "name": "https://esm.sh/final-form@4.20.10",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/final-form@4.20.10",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Final Form structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from final-form/javascript/structural.rs",
+    "js": "api.dirtyFieldsSinceLastSubmit; api.fieldSubscribers; api.resetWhileSubmitting; api.lastFormState; api.destroyOnUnregister;"
+  },
+  {
+    "pattern": "Final Form partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from final-form/javascript/structural.rs",
+    "js": "api.dirtyFieldsSinceLastSubmit; api.fieldSubscribers; api.resetWhileSubmitting; api.lastFormState;"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "key": "purecssDistribution",
+    "package": "purecss",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "build/pure-min.css",
+      "build/pure.css",
+      "build/pure-nr.css",
+      "build/pure-nr-min.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the Pure CSS package on an npm CDN."
+  }
+]

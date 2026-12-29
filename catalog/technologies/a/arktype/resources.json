@@ -1,0 +1,24 @@
+[
+  {
+    "key": "arktypeModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/arktype@{version}",
+    "initiator": "script",
+    "reason": "ArkType module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "arktypeModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/arktype@{version}/es2022/arktype.mjs",
+    "initiator": "script",
+    "reason": "ArkType module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

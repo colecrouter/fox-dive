@@ -1,3 +1,4 @@
+import { responseSignals } from "./headers.mts";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 
@@ -80,4 +81,71 @@ test("same-origin image plans require a weak asset vote", () => {
 		() => compile([{ ...example, checks: [{ ...asset, specificity: "distinctive" }] }]),
 		/weak path/,
 	);
+});
+
+test("navigation protocols are exact and independent of resource and metric names", () => {
+	const row = {
+		id: "example",
+		pattern: "navigation",
+		source: "synthetic",
+		expected: true,
+		html: "",
+	};
+	const detector = (navigationProtocol: string) =>
+		compile([
+			{
+				...example,
+				combinations: undefined,
+				checks: [{ key: "protocol", reason: "Navigation", navigationProtocol }],
+			},
+		]);
+	for (const navigationProtocol of ["http/1.0", "http/1.1", "h2", "h3"]) {
+		const config = detector(navigationProtocol);
+		const positive = { ...row, navigationProtocol };
+		assert.notEqual(signature(row), signature(positive));
+		const hit = score(positive, config);
+		assert.equal(hit.decision?.confidence, "probable");
+		assert.deepEqual(hit.timingSignals, ["protocol"]);
+		assert.deepEqual(hit.documentSignals, []);
+		const resource = {
+			name: "https://cdn.example/a.js",
+			initiatorType: "script",
+			nextHopProtocol: navigationProtocol,
+		};
+		for (const other of [
+			undefined,
+			"",
+			"h3-29",
+			"H2",
+			"http/2",
+			navigationProtocol === "h3" ? "h2" : "h3",
+		])
+			assert(
+				!score(
+					{
+						...row,
+						navigationProtocol: other,
+						requests: [resource],
+						serverTiming: [navigationProtocol],
+					},
+					config,
+				).matched,
+			);
+	}
+	assert.throws(() => detector("h3-29"), /invalid navigation protocol/);
+});
+
+test("only a single document coding counts", () => {
+	for (const equals of ["br", "gzip", "zstd"]) {
+		const plan = { responseHeaders: [{ key: "coding", name: "content-encoding", equals }] };
+		const field = { name: "Content-Encoding", value: " " + equals.toUpperCase() + " " };
+		assert.deepEqual(responseSignals(plan, [field]), { coding: true });
+		for (const headers of [
+			[field, field],
+			[{ ...field, value: equals + ", gzip" }],
+			[{ ...field, name: "Accept-Encoding" }],
+			[{ ...field, name: "Alt-Svc", value: 'h3=":443"' }],
+		])
+			assert.deepEqual(responseSignals(plan, headers), {});
+	}
 });

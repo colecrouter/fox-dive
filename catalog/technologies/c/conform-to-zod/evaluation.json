@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @conform-to/zod",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@conform-to/zod@1.6.0",
+    "requests": [
+      {
+        "name": "https://esm.sh/@conform-to/zod@1.6.0",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@conform-to/zod@1.6.0",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

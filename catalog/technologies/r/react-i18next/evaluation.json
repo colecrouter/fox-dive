@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "react-i18next structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from react-i18next/javascript/structural.rs",
+    "js": "const react={bindI18n:'languageChanged',bindI18nStore:'',transKeepBasicHtmlNodesFor:['br','strong'],transSupportBasicHtmlNodes:true,transEmptyNodeValue:'',useSuspense:true};"
+  },
+  {
+    "pattern": "react-i18next partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from react-i18next/javascript/structural.rs",
+    "js": "const react={bindI18n:'custom',bindI18nStore:'',transKeepBasicHtmlNodesFor:['br','strong'],transSupportBasicHtmlNodes:true,transEmptyNodeValue:'',useSuspense:true};"
+  }
+]

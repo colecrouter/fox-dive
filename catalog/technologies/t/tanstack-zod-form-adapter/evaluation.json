@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @tanstack/zod-form-adapter",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@tanstack/zod-form-adapter@0.42.1",
+    "requests": [
+      {
+        "name": "https://esm.sh/@tanstack/zod-form-adapter@0.42.1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@tanstack/zod-form-adapter@0.42.1",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

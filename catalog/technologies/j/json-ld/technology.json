@@ -1,0 +1,12 @@
+{
+  "name": "JSON-LD",
+  "layers": [
+    "document"
+  ],
+  "functions": [
+    "metadata"
+  ],
+  "status": "supported",
+  "website": "https://json-ld.org/",
+  "icon": "icon.png"
+}

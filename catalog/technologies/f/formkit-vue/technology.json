@@ -1,0 +1,13 @@
+{
+  "name": "FormKit for Vue",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "@formkit/vue",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@formkit/vue",
+  "icon": "icon.png"
+}

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/purecss@3.1.0/build/pure-min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/purecss@3.1.0/build/pure-nr-min.css\">",
+    "<style>.pure-u{display:inline-block}.pure-button-hidden{display:none}.pure-form-message{display:block}.pure-menu-fixed{position:fixed}</style>"
+  ],
+  "negative": [
+    "<style>.pure-u{display:inline-block}.pure-button-hidden{display:none}</style>",
+    "<style>.pure-img{max-width:100%}.pure-g{display:flex}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/purecss-theme@1/build/pure-min.css\">"
+  ]
+}

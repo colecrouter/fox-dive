@@ -1,6 +1,15 @@
 {
   "positive": [
-    "<meta property=\"og:title\">"
+    "<meta property=\"og:title\" content=\"Trail\">",
+    "<meta property=\"og:image:alt\" content=\"View\">",
+    "<meta property=\"og:locale:alternate\" content=\"fr_FR\">",
+    "<meta property=\"og:video:width\" content=\"640\">",
+    "<meta property=\"og:audio:type\" content=\"audio/mpeg\">"
   ],
-  "negative": []
+  "negative": [
+    "<meta property=\"og:title\">",
+    "<meta property=\"og:image\" content=\"\">",
+    "<meta property=\"og:invented\" content=\"Trail\">",
+    "<meta name=\"twitter:title\" content=\"Trail\">"
+  ]
 }

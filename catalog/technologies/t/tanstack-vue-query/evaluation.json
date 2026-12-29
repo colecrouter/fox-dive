@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "@tanstack/vue-query structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from tanstack-vue-query/javascript/structural.rs",
+    "js": "mark('VUE_QUERY_CLIENT');a.clientPersisterOnSuccess;a.queryClientKey;a.queryClientConfig;a.clientPersister;a.isRestoring;"
+  },
+  {
+    "pattern": "@tanstack/vue-query partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from tanstack-vue-query/javascript/structural.rs",
+    "js": "mark('VUE_QUERY_CLIENT');a.queryClientKey;a.queryClientConfig;a.clientPersister;a.isRestoring;"
+  }
+]

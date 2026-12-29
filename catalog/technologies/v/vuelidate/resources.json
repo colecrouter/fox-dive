@@ -1,0 +1,24 @@
+[
+  {
+    "key": "vuelidateModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@vuelidate/core@{version}",
+    "initiator": "script",
+    "reason": "Vuelidate module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "vuelidateModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@vuelidate/core@{version}/es2022/core.mjs",
+    "initiator": "script",
+    "reason": "Vuelidate module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "bitsuiFloatingContent",
+    "selector": "[data-bits-floating-content-wrapper] > [data-side][data-align]",
+    "reason": "Bits UI positions content inside its named wrapper.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "bitsuiDateAnnouncer",
+    "selector": "[data-bits-announcer] > [role=\"log\"][aria-live=\"assertive\"] + [role=\"log\"][aria-live=\"polite\"]",
+    "reason": "Bits UI date announcer contains paired live logs.",
+    "specificity": "distinctive"
+  }
+]

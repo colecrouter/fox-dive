@@ -1,0 +1,15 @@
+{
+  "name": "Preact Router",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "preact-router",
+  "structuralReason": "A component implementing route selection and dispatch with Preact lifecycle methods.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/preactjs/preact-router",
+  "icon": "icon.svg"
+}

@@ -9,7 +9,14 @@
     },
     {
       "vercelCache": true
+    },
+    {
+      "vercelDeploymentHost": true
     }
   ],
-  "negative": []
+  "negative": [
+    {
+      "cloudflareDeclaration": true
+    }
+  ]
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Redux Persist",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "redux-persist",
+  "structuralReason": "Persistence actions appear with Redux Persist’s stored-state reader, reconciliation and write failure options.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/rt2zz/redux-persist",
+  "icon": "icon.svg"
+}

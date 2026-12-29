@@ -1,0 +1,17 @@
+[
+  {
+    "key": "jqueryValidationMap",
+    "specificity": "distinctive",
+    "reason": "Import map binds jquery-validation to a versioned distribution file.",
+    "probe": {
+      "importMap": "jquery-validation",
+      "importScripts": [
+        "jqueryValidationUnpkg0",
+        "jqueryValidationJsdelivr0",
+        "jqueryValidationUnpkg1",
+        "jqueryValidationJsdelivr1"
+      ],
+      "importScopes": true
+    }
+  }
+]

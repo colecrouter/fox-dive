@@ -1,0 +1,15 @@
+{
+  "positive": [
+    {
+      "firebaseDeploymentHost": true
+    },
+    {
+      "firebaseAppHost": true
+    }
+  ],
+  "negative": [
+    {
+      "cloudflareDeclaration": true
+    }
+  ]
+}

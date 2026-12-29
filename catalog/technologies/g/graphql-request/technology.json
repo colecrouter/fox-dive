@@ -1,0 +1,14 @@
+{
+  "name": "graphql-request",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://github.com/graffle-js/graffle/tree/graphql-request",
+  "package": "graphql-request",
+  "structuralReason": "One request client class combines batch requests with endpoint and individual and bulk header setters.",
+  "status": "supported",
+  "library": true
+}

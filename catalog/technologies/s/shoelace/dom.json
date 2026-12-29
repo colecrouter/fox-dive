@@ -1,0 +1,8 @@
+[
+  {
+    "key": "shoelaceSelectOption",
+    "selector": "sl-select > sl-option[value]",
+    "reason": "Shoelace select contains a value-bearing option.",
+    "specificity": "distinctive"
+  }
+]

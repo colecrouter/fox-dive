@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "TanStack Store structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from tanstack-store/javascript/structural.rs",
+    "js": "function atom(value) {\n\t\treturn {_snapshot: value, deps: null, depsTail: null, subs: null, subsTail: null,\n\t\t\tflags: 1, get() { return this._snapshot }, subscribe(fn) {}, _update(x) { this._snapshot = x }};\n\t}"
+  },
+  {
+    "pattern": "TanStack Store partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from tanstack-store/javascript/structural.rs",
+    "js": "const signal = { deps: null, depsTail: null, subs: null, subsTail: null, flags: 1, get() {}, notify() {} };\n\tconst adapter = { _snapshot: 1, subscribe() {}, _update() {} };"
+  }
+]

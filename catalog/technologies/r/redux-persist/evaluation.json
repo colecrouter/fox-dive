@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Redux Persist structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from redux-persist/javascript/structural.rs",
+    "js": "function reducer(options, state, action) {\n\t\tif (action.type === \"persist/PERSIST\") options.getStoredState().catch(options.writeFailHandler);\n\t\tif (action.type === \"persist/REHYDRATE\") return options.stateReconciler(state._persist);\n\t\tif (action.type === \"persist/REGISTER\") return state;\n\t}"
+  },
+  {
+    "pattern": "Redux Persist partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from redux-persist/javascript/structural.rs",
+    "js": "const ignoredActions = [\"persist/PERSIST\", \"persist/REHYDRATE\", \"persist/REGISTER\",\n\t\t\"persist/PAUSE\", \"persist/FLUSH\", \"persist/PURGE\"];\n\tconst ready = state => state._persist.rehydrated;"
+  }
+]

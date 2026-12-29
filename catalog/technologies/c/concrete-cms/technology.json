@@ -1,0 +1,13 @@
+{
+  "name": "Concrete CMS",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Content management system with in-page editing.",
+  "website": "https://www.concretecms.org/",
+  "status": "supported",
+  "icon": "icon.png"
+}

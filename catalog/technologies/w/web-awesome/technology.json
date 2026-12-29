@@ -1,0 +1,16 @@
+{
+  "name": "Web Awesome",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "A collection of customizable web components.",
+  "website": "https://webawesome.com/",
+  "package": "@awesome.me/webawesome",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg"
+}

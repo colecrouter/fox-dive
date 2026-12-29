@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for parsleyjs",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/parsleyjs@2.9.2",
+    "requests": [
+      {
+        "name": "https://esm.sh/parsleyjs@2.9.2",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/parsleyjs@2.9.2",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

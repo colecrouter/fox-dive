@@ -1,0 +1,16 @@
+{
+  "positive": [
+    {
+      "herokuDeploymentHost": true
+    },
+    {
+      "herokuDeploymentHost": true,
+      "expressDeclaration": true
+    }
+  ],
+  "negative": [
+    {
+      "cloudflareDeclaration": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "tanstackZodFormAdapterModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@tanstack/zod-form-adapter@{version}",
+    "initiator": "script",
+    "reason": "TanStack Zod Form Adapter module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "tanstackZodFormAdapterModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@tanstack/zod-form-adapter@{version}/es2022/zod-form-adapter.mjs",
+    "initiator": "script",
+    "reason": "TanStack Zod Form Adapter module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

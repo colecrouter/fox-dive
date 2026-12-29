@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\"}</script>",
+    "<script type=\"Application/LD+JSON\">[]</script>"
+  ],
+  "negative": [
+    "<script type=\"application/json\">{\"@context\":\"https://schema.org\"}</script>",
+    "<script type=\"application/ld+json\"></script>",
+    "<script type=\"application/ld+json\" src=\"/data\">[]</script>"
+  ]
+}

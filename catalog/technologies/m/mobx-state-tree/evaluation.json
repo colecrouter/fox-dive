@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "MobX-State-Tree structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from mobx-state-tree/javascript/structural.rs",
+    "js": "function model(tree) {\n\t\ttree.createObservableInstanceIfNeeded();\n\t\treturn tree.applySnapshotPostProcessor([\"mobx-state-tree node\", \"mobx-state-tree model type\"]);\n\t}"
+  },
+  {
+    "pattern": "MobX-State-Tree partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from mobx-state-tree/javascript/structural.rs",
+    "js": "const tags = [\"mobx-state-tree node\", \"mobx-state-tree model type\"];\n\tconst state = observable({ items: [] });"
+  }
+]

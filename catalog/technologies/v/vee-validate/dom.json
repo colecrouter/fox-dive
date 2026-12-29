@@ -1,0 +1,15 @@
+[
+  {
+    "key": "veeValidateMap",
+    "specificity": "distinctive",
+    "reason": "Import map binds vee-validate to a versioned distribution file.",
+    "probe": {
+      "importMap": "vee-validate",
+      "importScripts": [
+        "veeValidateUnpkg0",
+        "veeValidateJsdelivr0"
+      ],
+      "importScopes": true
+    }
+  }
+]

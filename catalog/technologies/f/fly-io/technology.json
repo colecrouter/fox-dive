@@ -1,0 +1,11 @@
+{
+  "name": "Fly.io",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://fly.io/docs/networking/app-services/",
+  "status": "supported"
+}

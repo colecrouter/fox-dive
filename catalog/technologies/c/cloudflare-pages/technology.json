@@ -1,0 +1,11 @@
+{
+  "name": "Cloudflare Pages",
+  "layers": [
+    "infrastructure"
+  ],
+  "functions": [
+    "hosting"
+  ],
+  "website": "https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+  "status": "supported"
+}

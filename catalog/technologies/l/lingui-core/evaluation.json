@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Lingui Core structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from lingui-core/javascript/structural.rs",
+    "js": "class A {setMessagesCompiler(){}loadAndActivate(){}activate(){}setFormatters(){}_(){}} class B {}"
+  },
+  {
+    "pattern": "Lingui Core partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from lingui-core/javascript/structural.rs",
+    "js": "class A {setMessagesCompiler(){}loadAndActivate(){}activate(){}setFormatters(){}} class B {_(){}}"
+  }
+]

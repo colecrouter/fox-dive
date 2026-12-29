@@ -1,0 +1,203 @@
+[
+  {
+    "pattern": "docs-site.team.workers.dev",
+    "expected": true,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://docs-site.team.workers.dev/",
+    "html": ""
+  },
+  {
+    "pattern": "team.workers.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://team.workers.dev/",
+    "html": ""
+  },
+  {
+    "pattern": "workers.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://workers.dev/",
+    "html": ""
+  },
+  {
+    "pattern": "api.team.workers.dev.example.org",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://api.team.workers.dev.example.org/",
+    "html": ""
+  },
+  {
+    "pattern": "extra.api.team.workers.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://extra.api.team.workers.dev/",
+    "html": ""
+  },
+  {
+    "pattern": "-api.team.workers.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://-api.team.workers.dev/",
+    "html": ""
+  },
+  {
+    "pattern": "api.team.workers.dev:8443",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://api.team.workers.dev:8443/",
+    "html": ""
+  },
+  {
+    "pattern": "site.pages.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://site.pages.dev/",
+    "html": ""
+  },
+  {
+    "pattern": "custom runtime declaration",
+    "expected": true,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "<meta name=\"runtime\" content=\"Cloudflare Workers\">"
+  },
+  {
+    "pattern": "similar runtime",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "<meta name=\"runtime\" content=\"Cloudflare Workers SDK\"><meta name=\"generator\" content=\"Cloudflare Workers\">"
+  },
+  {
+    "pattern": "proxy and embedded asset",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "<base href=\"https://api.team.workers.dev/\"><script src=\"app.js\"></script>",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "fetch api.team.workers.dev",
+    "expected": true,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.team.workers.dev/data",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "xmlhttprequest api.team.workers.dev",
+    "expected": true,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.team.workers.dev/data",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "script api.team.workers.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.team.workers.dev/data",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch api.team.workers.dev.invalid",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.team.workers.dev.invalid/data",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch team.workers.dev",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://team.workers.dev/data",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch api.team.workers.dev:8443",
+    "expected": false,
+    "source": "Synthetic Workers address and declaration controls. https://developers.cloudflare.com/workers/configuration/routing/workers-dev/",
+    "documentUrl": "https://example.org/",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://api.team.workers.dev:8443/data",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Navigation metrics cfWorker",
+    "html": "",
+    "expected": true,
+    "source": "Synthetic variation of the observed document response",
+    "serverTiming": [
+      "cfWorker"
+    ]
+  },
+  {
+    "pattern": "Navigation metrics cfEdge, cfOrigin, cfWorker, cfExtPri",
+    "html": "",
+    "expected": true,
+    "source": "Synthetic variation of the observed document response",
+    "serverTiming": [
+      "cfEdge",
+      "cfOrigin",
+      "cfWorker",
+      "cfExtPri"
+    ]
+  },
+  {
+    "pattern": "Navigation metrics cfCacheStatus, cfEdge, cfOrigin, cfExtPri",
+    "html": "",
+    "expected": false,
+    "source": "Synthetic variation of the observed document response",
+    "serverTiming": [
+      "cfCacheStatus",
+      "cfEdge",
+      "cfOrigin",
+      "cfExtPri"
+    ]
+  },
+  {
+    "pattern": "Navigation metrics cfworker, cfWorkerTime",
+    "html": "",
+    "expected": false,
+    "source": "Synthetic variation of the observed document response",
+    "serverTiming": [
+      "cfworker",
+      "cfWorkerTime"
+    ]
+  }
+]

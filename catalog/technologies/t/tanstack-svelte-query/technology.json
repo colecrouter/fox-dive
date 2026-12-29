@@ -1,0 +1,16 @@
+{
+  "name": "@tanstack/svelte-query",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://tanstack.com/query/latest/docs/framework/svelte/overview",
+  "package": "@tanstack/svelte-query",
+  "structuralReason": "The Svelte query context diagnostic accompanies restoration and optimistic query tracking.",
+  "status": "supported",
+  "library": true,
+  "componentOf": "tanstack-query",
+  "icon": "icon.svg"
+}

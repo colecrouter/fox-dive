@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Akita structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from akita/javascript/structural.rs",
+    "js": "function setup(store) {\n\t\tstore.clearCacheSubscription();\n\t\tstore._akitaCreateEntityFn = store.akitaPreCheckEntity(store.akitaPreUpdateEntity, \"akitaConfig\");\n\t}"
+  },
+  {
+    "pattern": "Akita partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from akita/javascript/structural.rs",
+    "js": "class CustomStore {\n\t\takitaPreCheckEntity(x) { return x }\n\t\takitaPreUpdateEntity(x) { return x }\n\t}"
+  }
+]

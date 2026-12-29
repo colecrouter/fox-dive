@@ -1,0 +1,12 @@
+{
+  "name": "Google Sites",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "site-builder"
+  ],
+  "description": "Hosted website builder from Google.",
+  "website": "https://sites.google.com/",
+  "status": "supported"
+}

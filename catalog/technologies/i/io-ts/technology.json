@@ -1,0 +1,12 @@
+{
+  "name": "io-ts",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "io-ts",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/io-ts"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "joomlaGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"Joomla! - Open Source Content Management\" i]",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names Joomla!."
+  },
+  {
+    "key": "joomlaScriptOptions",
+    "selector": "head > script.joomla-script-options[type=\"application/json\" i]:not([src])",
+    "specificity": "distinctive",
+    "reason": "The page head declares Joomla script options as inline JSON."
+  }
+]

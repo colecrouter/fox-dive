@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Module request for vee-validate",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/vee-validate@4.15.1",
+    "requests": [
+      {
+        "name": "https://esm.sh/vee-validate@4.15.1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/vee-validate@4.15.1",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "VeeValidate structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from vee-validate/javascript/structural.rs",
+    "js": "api.createPathState; api.getPathState; api.destroyPath; api.keepValuesOnUnmount; api.fieldArrays;"
+  },
+  {
+    "pattern": "VeeValidate partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from vee-validate/javascript/structural.rs",
+    "js": "api.createPathState; api.getPathState; api.destroyPath; api.keepValuesOnUnmount;"
+  }
+]

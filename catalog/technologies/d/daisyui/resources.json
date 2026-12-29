@@ -1,0 +1,18 @@
+[
+  {
+    "key": "daisyuiDistribution",
+    "package": "daisyui",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "daisyui.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the daisyUI package on an npm CDN."
+  }
+]

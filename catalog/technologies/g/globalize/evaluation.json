@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "Globalize structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from globalize/javascript/structural.rs",
+    "js": "report(\"E_DEFAULT_LOCALE_NOT_DEFINED\");api._validateDefaultLocale; api._validateCldr; api._runtimeBind; api._formatMessageToParts;"
+  },
+  {
+    "pattern": "Globalize partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from globalize/javascript/structural.rs",
+    "js": "report(\"E_DEFAULT_LOCALE_NOT_DEFINED\");"
+  },
+  {
+    "pattern": "Globalize partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from globalize/javascript/structural.rs",
+    "js": "api._validateDefaultLocale; api._validateCldr; api._runtimeBind; api._formatMessageToParts;"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "i18next structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from i18next/javascript/structural.rs",
+    "js": "class A {getFixedT(){}cloneInstance(){}hasLoadedNamespace(){}changeLanguage(){}loadNamespaces(){}} class B {}"
+  },
+  {
+    "pattern": "i18next partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from i18next/javascript/structural.rs",
+    "js": "class A {getFixedT(){}cloneInstance(){}hasLoadedNamespace(){}changeLanguage(){}} class B {loadNamespaces(){}}"
+  }
+]

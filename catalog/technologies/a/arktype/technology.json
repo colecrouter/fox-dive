@@ -1,0 +1,14 @@
+{
+  "name": "ArkType",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "arktype",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/arktype",
+  "structuralReason": "ArkType JavaScript contains assertRangeUnset, reduceLeftBound, parseUntilFinalizer and related implementation markers.",
+  "icon": "icon.png"
+}

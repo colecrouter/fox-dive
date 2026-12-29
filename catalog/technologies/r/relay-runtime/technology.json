@@ -1,0 +1,15 @@
+{
+  "name": "Relay Runtime",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://relay.dev/",
+  "package": "relay-runtime",
+  "structuralReason": "The Relay environment marker accompanies operation tracking, optimistic replacement and payload commits.",
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

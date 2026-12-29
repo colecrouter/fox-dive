@@ -1,0 +1,12 @@
+{
+  "name": "Twitter Cards",
+  "layers": [
+    "document"
+  ],
+  "functions": [
+    "metadata"
+  ],
+  "status": "supported",
+  "website": "https://developer.x.com/en/docs/x-for-websites/cards/overview/markup",
+  "icon": "icon.svg"
+}

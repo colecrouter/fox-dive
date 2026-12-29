@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "tRPC Client structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from trpc-client/javascript/structural.rs",
+    "js": "class C {$request(){}requestAsPromise(){}query(){}mutation(){}subscription(){}}"
+  },
+  {
+    "pattern": "tRPC Client partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from trpc-client/javascript/structural.rs",
+    "js": "class C {requestAsPromise(){}query(){}mutation(){}subscription(){}} class D {$request(){}}"
+  }
+]

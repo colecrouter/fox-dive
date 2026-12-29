@@ -1,0 +1,13 @@
+{
+  "name": "Contao",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cms"
+  ],
+  "description": "Open-source content management system for websites.",
+  "website": "https://contao.org/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

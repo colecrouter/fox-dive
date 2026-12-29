@@ -1,0 +1,7 @@
+[
+  {
+    "key": "documentHttp2",
+    "reason": "Navigation Timing reports HTTP/2 for the document.",
+    "navigationProtocol": "h2"
+  }
+]

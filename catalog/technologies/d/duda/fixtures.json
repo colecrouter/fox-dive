@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<body class=\"dmRoot flex-site\" id=\"dmRoot\" data-page-alias=\"about\"><div id=\"dm\" class=\"dmwr\"></div></body>",
+    "<body id=\"dmRoot\" class=\"dmRoot dmResellerSite\" data-page-alias=\"home\" data-flex-site><div id=\"dm\" class=\"dmwr\"><main>Welcome</main></div><script id=\"d-js-core\" src=\"https://static.cdn-website.com/mnlt/production/123/_dm/s/rt/dist/scripts/d-js-runtime-flex-package.min.js\"></script></body>"
+  ],
+  "negative": [
+    "<script id=\"d-js-core\" src=\"https://static.cdn-website.com/mnlt/production/123/_dm/s/rt/dist/scripts/d-js-runtime-flex-package.min.js\"></script>",
+    "<div id=\"dmRoot\" class=\"dmRoot\" data-page-alias=\"home\"><div id=\"dm\" class=\"dmwr\"></div></div>",
+    "<body id=\"dmRoot\" class=\"dmRoot\"><div id=\"dm\"></div></body>"
+  ]
+}

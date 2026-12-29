@@ -1,0 +1,10 @@
+[
+  {
+    "key": "documentZstandard",
+    "reason": "The document response declares Content-Encoding: zstd.",
+    "responseHeader": {
+      "name": "content-encoding",
+      "equals": "zstd"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "key": "primercssDistribution",
+    "package": "@primer/css",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "dist/primer.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the Primer CSS package on an npm CDN."
+  }
+]

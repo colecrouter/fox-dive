@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Relay Runtime structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from relay-runtime/javascript/structural.rs",
+    "js": "mark('@@RelayModernEnvironment');a.executeWithSource;a.getOperationTracker;a.replaceUpdate;a.commitPayload;"
+  },
+  {
+    "pattern": "Relay Runtime partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from relay-runtime/javascript/structural.rs",
+    "js": "mark('@@RelayModernEnvironment');a.getOperationTracker;a.replaceUpdate;a.commitPayload;"
+  }
+]

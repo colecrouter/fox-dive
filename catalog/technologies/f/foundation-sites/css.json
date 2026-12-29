@@ -1,0 +1,30 @@
+[
+  {
+    "key": "foundationsitesComponentStyles",
+    "cssPatterns": [
+      {
+        "selector": ".orbit-slide",
+        "property": "position",
+        "value": "absolute"
+      },
+      {
+        "selector": ".is-drilldown",
+        "property": "position",
+        "value": "relative"
+      },
+      {
+        "selector": ".off-canvas-wrapper",
+        "property": "overflow",
+        "value": "hidden"
+      },
+      {
+        "selector": ".reveal-overlay",
+        "property": "position",
+        "value": "fixed"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "Foundation styles position Orbit slides, Drilldown menus, off-canvas wrappers or Reveal overlays."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "U.S. Web Design System",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling",
+    "components"
+  ],
+  "description": "CSS components and layout utilities for US government websites.",
+  "website": "https://designsystem.digital.gov/",
+  "package": "@uswds/uswds",
+  "status": "supported",
+  "icon": "icon.svg"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Conform for React",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "@conform-to/react",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@conform-to/react"
+}

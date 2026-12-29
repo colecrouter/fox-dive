@@ -1,0 +1,15 @@
+{
+  "name": "Rematch",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "@rematch/core",
+  "structuralReason": "Rematch store naming accompanies model reducer and plugin lifecycle hooks.",
+  "status": "supported",
+  "library": true,
+  "website": "https://rematchjs.org/",
+  "icon": "icon.svg"
+}

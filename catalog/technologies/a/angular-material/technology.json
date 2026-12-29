@@ -1,0 +1,16 @@
+{
+  "name": "Angular Material",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "Material Design components for Angular.",
+  "website": "https://material.angular.dev/",
+  "package": "@angular/material",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.png"
+}

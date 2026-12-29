@@ -1,0 +1,8 @@
+{
+  "positive": [
+    {
+      "documentHttp10": true
+    }
+  ],
+  "negative": []
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for runtypes",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/runtypes@7.0.4",
+    "requests": [
+      {
+        "name": "https://esm.sh/runtypes@7.0.4",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/runtypes@7.0.4",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "googleSitesViewer",
+    "selector": "body#yDmH0d script#base-js[src^=\"https://www.gstatic.com/_/atari/_/js/k=atari.vw.\"][src$=\"/m=view\"]",
+    "specificity": "distinctive",
+    "reason": "The Google page shell loads the Google Sites viewer as its base script."
+  }
+]

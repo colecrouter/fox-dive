@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/@formkit/vue@1.6.9\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@formkit/vue@1.6.9/es2022/vue.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/@formkit/vue@1.6.9\"></script>",
+    "<script src=\"https://esm.sh/@formkit/core@1.6.9\"></script>",
+    "<script src=\"https://esm.sh/@formkit/vue-compat@1.6.9\"></script>",
+    "<script src=\"https://esm.sh/@formkit/vue@1.6.9/es2022/vue.mjs.map\"></script>"
+  ]
+}

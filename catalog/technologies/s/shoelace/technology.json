@@ -1,0 +1,16 @@
+{
+  "name": "Shoelace",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui",
+    "components"
+  ],
+  "description": "A collection of customizable web components.",
+  "website": "https://shoelace.style/",
+  "package": "@shoelace-style/shoelace",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg"
+}

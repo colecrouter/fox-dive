@@ -1,0 +1,8 @@
+[
+  {
+    "key": "vercelDeploymentHost",
+    "documentSubdomain": "vercel.app",
+    "reason": "The document uses a Vercel deployment address under vercel.app.",
+    "specificity": "distinctive"
+  }
+]

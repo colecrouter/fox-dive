@@ -1,0 +1,68 @@
+[
+  {
+    "key": "jqueryValidationModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/jquery-validation@{version}",
+    "initiator": "script",
+    "reason": "jQuery Validation module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryValidationUnpkg0",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/jquery-validation@{version}/dist/jquery.validate.min.js",
+    "initiator": "script",
+    "reason": "jQuery Validation module declared or requested from unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryValidationJsdelivr0",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/jquery-validation@{version}/dist/jquery.validate.min.js",
+    "initiator": "script",
+    "reason": "jQuery Validation module declared or requested from cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryValidationUnpkg1",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/jquery-validation@{version}/dist/jquery.validate.js",
+    "initiator": "script",
+    "reason": "jQuery Validation module declared or requested from unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryValidationJsdelivr1",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/jquery-validation@{version}/dist/jquery.validate.js",
+    "initiator": "script",
+    "reason": "jQuery Validation module declared or requested from cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "jqueryValidationModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/jquery-validation@{version}/es2022/jquery-validation.mjs",
+    "initiator": "script",
+    "reason": "jQuery Validation module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

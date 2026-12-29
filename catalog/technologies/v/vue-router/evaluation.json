@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Vue Router declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/vue-router@4.5.1/dist/vue-router.esm-browser.prod.js",
+    "js": "function create(){return {currentRoute, addRoute, removeRoute, getRoutes, beforeResolve, afterEach}}"
+  },
+  {
+    "pattern": "Vue plugin exposing a partial router facade",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "app.config.globalProperties.$router={currentRoute,addRoute,removeRoute,getRoutes}; app.beforeResolve; app.afterEach;"
+  }
+]

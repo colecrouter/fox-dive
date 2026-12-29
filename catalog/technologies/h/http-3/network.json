@@ -1,0 +1,7 @@
+[
+  {
+    "key": "documentHttp3",
+    "reason": "Navigation Timing reports HTTP/3 for the document.",
+    "navigationProtocol": "h3"
+  }
+]

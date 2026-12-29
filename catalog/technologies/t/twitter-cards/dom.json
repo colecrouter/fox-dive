@@ -1,0 +1,8 @@
+[
+  {
+    "key": "twitterCards",
+    "selector": "meta[name=\"twitter:card\" i]:is([content=\"summary\"],[content=\"summary_large_image\"],[content=\"player\"],[content=\"app\"])",
+    "reason": "A twitter:card meta tag declares a recognized card type.",
+    "specificity": "distinctive"
+  }
+]

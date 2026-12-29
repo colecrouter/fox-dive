@@ -1,0 +1,14 @@
+{
+  "name": "Fluent Bundle",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "@fluent/bundle",
+  "status": "supported",
+  "library": true,
+  "website": "https://projectfluent.org/",
+  "structuralReason": "Fluent's bundle class combines resource registration, message lookup and pattern formatting."
+}

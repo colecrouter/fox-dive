@@ -77,19 +77,35 @@ import { plan, rules, technologies, layers, functions } from "@fox-dive/technolo
 import { engine } from "@fox-dive/parser";
 
 test("the coverage audit requires catalog cases even when another fixture supplied the result", () => {
+	const entries = [{ id: row.id }];
 	const positive = { ...row, requests };
 	const hit = score(positive, config);
 	const miss = score(row, config);
 	const negative = { ...row, expected: false };
 	assert.deepEqual(
-		regressionErrors([{ ...positive, pattern: "alias" }, negative], [hit, miss]),
+		regressionErrors([{ ...positive, pattern: "alias" }, negative], [hit, miss], entries),
 		[],
 	);
-	assert.deepEqual(regressionErrors([row, { ...positive, expected: false }], [miss, hit]), [
-		"Catalog regression example load",
-		"Catalog regression example load",
+	assert.deepEqual(
+		regressionErrors([row, { ...positive, expected: false }], [miss, hit], entries),
+		["Catalog regression example load", "Catalog regression example load"],
+	);
+	assert.deepEqual(regressionErrors([positive], [miss], entries), [
+		"Missing catalog case example load",
 	]);
-	assert.deepEqual(regressionErrors([positive], [miss]), ["Missing catalog case example load"]);
+});
+
+test("catalog implementation cases require an observation and reject it on controls", () => {
+	const entries = [{ id: row.id, kind: "implementation" as const }];
+	const miss = score(row, config);
+	const observed = {
+		...miss,
+		decision: { scope: "implementation", confidence: null, disposition: "reported" } as const,
+	};
+	assert.deepEqual(regressionErrors([row], [observed], entries), []);
+	assert.equal(regressionErrors([{ ...row, expected: false }], [observed], entries).length, 1);
+	assert.equal(regressionErrors([row], [miss], entries).length, 1);
+	assert.equal(regressionErrors([row], [observed], [{ id: row.id }]).length, 1);
 });
 
 test("raw script scoring rejects empty scripts and recognizes the Zustand regression", async () => {

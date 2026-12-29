@@ -23,3 +23,9 @@ One development pass retained 11/11 positives with 0/10 control activations. Add
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/vercel.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Deployment address
+
+The [provider documentation](https://vercel.com/docs/deployments/generated-urls) describes the default addresses under vercel.app. Match one label on the document itself. An embedded asset, base URL or shared edge header cannot establish this address. The address identifies delivery even if the application forwards requests elsewhere. Custom domains are outside this check.
+
+Generated preview and production addresses share this suffix. A Next.js application elsewhere is insufficient.

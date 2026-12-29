@@ -1,0 +1,13 @@
+{
+  "name": "React Hook Form Resolvers",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "@hookform/resolvers",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@hookform/resolvers",
+  "icon": "icon.svg"
+}

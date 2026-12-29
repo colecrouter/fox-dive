@@ -1,0 +1,15 @@
+{
+  "name": "Effector",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "effector",
+  "structuralReason": "The graph combines Effector’s effect counters, serialization warnings and scope identifiers.",
+  "status": "supported",
+  "library": true,
+  "website": "https://effector.dev/",
+  "icon": "icon.png"
+}

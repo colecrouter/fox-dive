@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/typebox@1.0.0\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@sinclair/typebox@0.34.41\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/typebox@1.0.0/es2022/typebox.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/typebox@1.0.0\"></script>",
+    "<script src=\"https://esm.sh/ajv@1.0.0\"></script>",
+    "<script src=\"https://esm.sh/typebox-compat@1.0.0\"></script>",
+    "<script src=\"https://assets.example/@sinclair/typebox@0.34.41\"></script>",
+    "<script src=\"https://esm.sh/ajv@0.34.41\"></script>",
+    "<script src=\"https://esm.sh/@sinclair/typebox-compat@0.34.41\"></script>",
+    "<script src=\"https://esm.sh/typebox@1.0.0/es2022/typebox.mjs.map\"></script>"
+  ]
+}

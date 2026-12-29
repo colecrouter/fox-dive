@@ -1,0 +1,14 @@
+{
+  "name": "ngx-translate",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "@ngx-translate/core",
+  "status": "supported",
+  "library": true,
+  "website": "https://ngx-translate.org/",
+  "structuralReason": "The ngx-translate service combines translation streams, parsed results and browser culture lookup."
+}

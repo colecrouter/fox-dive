@@ -1,0 +1,14 @@
+{
+  "name": "Router5",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "routing"
+  ],
+  "package": "router5",
+  "structuralReason": "The Router5 unknown-route sentinel with state transitions and fallback state construction.",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/router5/router5"
+}

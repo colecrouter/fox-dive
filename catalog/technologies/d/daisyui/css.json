@@ -1,0 +1,16 @@
+[
+  {
+    "key": "daisyuiJoinedControls",
+    "customPropertyPrefix": "--join-",
+    "minimum": 6,
+    "specificity": "supporting",
+    "reason": "daisyUI styles declare several --join- properties."
+  },
+  {
+    "key": "daisyuiTabCorners",
+    "customPropertyPrefix": "--tabcontent-radius-",
+    "minimum": 4,
+    "specificity": "supporting",
+    "reason": "daisyUI styles declare several --tabcontent-radius- properties."
+  }
+]

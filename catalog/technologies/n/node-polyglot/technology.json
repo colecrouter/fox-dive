@@ -1,0 +1,14 @@
+{
+  "name": "Polyglot.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "node-polyglot",
+  "status": "supported",
+  "library": true,
+  "website": "https://airbnb.io/polyglot.js/",
+  "structuralReason": "Polyglot\u2019s phrase validation diagnostic appears with its token matcher, plural rules and missing-key handler."
+}

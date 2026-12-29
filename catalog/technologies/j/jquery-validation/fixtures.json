@@ -1,0 +1,19 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/jquery-validation@1.21.0\"></script>",
+    "<script type=\"module\" src=\"https://unpkg.com/jquery-validation@1.21.0/dist/jquery.validate.min.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/jquery-validation@1.21.0/dist/jquery.validate.min.js\"></script>",
+    "<script type=\"module\" src=\"https://unpkg.com/jquery-validation@1.21.0/dist/jquery.validate.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/jquery-validation@1.21.0/dist/jquery.validate.js\"></script>",
+    "<script type=\"importmap\">{\"imports\": {\"jquery-validation\": \"https://unpkg.com/jquery-validation@1.21.0/dist/jquery.validate.min.js\"}}</script>",
+    "<script type=\"module\" src=\"https://esm.sh/jquery-validation@1.21.0/es2022/jquery-validation.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/jquery-validation@1.21.0\"></script>",
+    "<script src=\"https://esm.sh/jquery-validation-unobtrusive@1.21.0\"></script>",
+    "<script src=\"https://esm.sh/jquery-validation-compat@1.21.0\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/jquery-validation@1.21.0/dist/additional-methods.js\"></script>",
+    "<script type=\"importmap\">{\"imports\": {\"jquery-validation\": \"https://unpkg.com/jquery-validation@1.2.3/styles.css\"}}</script>",
+    "<script src=\"https://esm.sh/jquery-validation@1.21.0/es2022/jquery-validation.mjs.map\"></script>"
+  ]
+}

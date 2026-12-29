@@ -79,7 +79,7 @@
 						"minLength": 1
 					},
 					"hosts": {
-						"description": "Exact lowercase hostnames without scheme or path. Request rules may end the first label with {digits}, e.g. o{digits}.ingest.example.org.",
+						"description": "Exact lowercase hostnames without scheme or path. Request rules may end the first label with {digits}, e.g. o{digits}.ingest.example.org, or start with {label}.{label}. for two DNS labels.",
 						"type": "array",
 						"minItems": 1,
 						"uniqueItems": true,
@@ -259,9 +259,9 @@
 						"minLength": 1
 					},
 					"documentSubdomain": {
-						"description": "Base domain of a hosted service, e.g. example.org. Matches a page at one subdomain level such as shop.example.org, excluding the apex and deeper hosts.",
+						"description": "Base domain of a hosted service, e.g. example.org. Matches a page at one subdomain level such as shop.example.org, excluding the apex and deeper hosts. Prefix with {label}. to require one additional label.",
 						"type": "string",
-						"pattern": "^[a-z0-9.-]+[.][a-z]+$"
+						"pattern": "^([{]label[}][.])?[a-z0-9.-]+[.][a-z]+$"
 					}
 				},
 				"required": ["key", "specificity", "reason", "documentSubdomain"]

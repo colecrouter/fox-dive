@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @tanstack/form-core",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@tanstack/form-core@1.0.0",
+    "requests": [
+      {
+        "name": "https://esm.sh/@tanstack/form-core@1.0.0",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@tanstack/form-core@1.0.0",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

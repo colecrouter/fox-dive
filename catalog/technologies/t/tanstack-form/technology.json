@@ -1,0 +1,13 @@
+{
+  "name": "TanStack Form",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "forms"
+  ],
+  "package": "@tanstack/form-core",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/@tanstack/form-core",
+  "icon": "icon.svg"
+}

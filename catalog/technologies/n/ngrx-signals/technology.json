@@ -1,0 +1,15 @@
+{
+  "name": "NgRx Signals",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "@ngrx/signals",
+  "structuralReason": "A Signal Store initializer declares an empty computed state slot alongside state signals, props, methods and hooks.",
+  "status": "supported",
+  "library": true,
+  "website": "https://ngrx.io/guide/signals/signal-store",
+  "icon": "icon.svg"
+}

@@ -10,5 +10,41 @@
       }
     ],
     "expected": true
+  },
+  {
+    "pattern": "X-SvelteKit-Page true",
+    "html": "",
+    "expected": true,
+    "source": "Synthetic variation of the observed document response",
+    "responseHeaders": {
+      "x-sveltekit-page": "true"
+    }
+  },
+  {
+    "pattern": "X-SvelteKit-Page false",
+    "html": "",
+    "expected": false,
+    "source": "Synthetic variation of the observed document response",
+    "responseHeaders": {
+      "x-sveltekit-page": "false"
+    }
+  },
+  {
+    "pattern": "X-SvelteKit-Page true, false",
+    "html": "",
+    "expected": false,
+    "source": "Synthetic variation of the observed document response",
+    "responseHeaders": {
+      "x-sveltekit-page": "true, false"
+    }
+  },
+  {
+    "pattern": "X-SvelteKit-Page trueish",
+    "html": "",
+    "expected": false,
+    "source": "Synthetic variation of the observed document response",
+    "responseHeaders": {
+      "x-sveltekit-page": "trueish"
+    }
   }
 ]

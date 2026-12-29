@@ -1,0 +1,15 @@
+{
+  "name": "RTK Query",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://redux-toolkit.js.org/rtk-query/overview",
+  "structuralReason": "The subscription reducers declare the internal RTK Query subscription lookup alongside update and unsubscribe actions.",
+  "status": "supported",
+  "library": true,
+  "componentOf": "redux",
+  "icon": "icon.svg"
+}

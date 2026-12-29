@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "NgRx Signals structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from ngrx-signals/javascript/structural.rs",
+    "js": "function emptyStore() {\n\t\treturn { [stateKey]: {}, stateSignals: {}, props: {}, methods: {}, hooks: {} };\n\t}"
+  },
+  {
+    "pattern": "NgRx Signals partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from ngrx-signals/javascript/structural.rs",
+    "js": "const feature = { state: {}, stateSignals: {}, props: {}, methods: {}, hooks: {} };"
+  }
+]

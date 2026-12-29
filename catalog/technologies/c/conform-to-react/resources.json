@@ -1,0 +1,24 @@
+[
+  {
+    "key": "conformToReactModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@conform-to/react@{version}",
+    "initiator": "script",
+    "reason": "Conform for React module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "conformToReactModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@conform-to/react@{version}/es2022/react.mjs",
+    "initiator": "script",
+    "reason": "Conform for React module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

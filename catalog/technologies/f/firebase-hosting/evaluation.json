@@ -1,0 +1,57 @@
+[
+  {
+    "pattern": "demo-project.web.app",
+    "expected": true,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://demo-project.web.app/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding demo-project.web.app",
+    "expected": false,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://demo-project.web.app/\"><script src=\"app.js\"></script><img src=\"https://demo-project.web.app/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "demo-project.web.app.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://demo-project.web.app.example.org/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "sample.firebasestorage.app",
+    "expected": false,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://sample.firebasestorage.app/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "demo-project.firebaseapp.com",
+    "expected": true,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://demo-project.firebaseapp.com/guide/",
+    "html": ""
+  },
+  {
+    "pattern": "proxy.example.org embedding demo-project.firebaseapp.com",
+    "expected": false,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://proxy.example.org/guide/",
+    "html": "<base href=\"https://demo-project.firebaseapp.com/\"><script src=\"app.js\"></script><img src=\"https://demo-project.firebaseapp.com/logo.png\">",
+    "responseHeaders": {
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "demo-project.firebaseapp.com.example.org",
+    "expected": false,
+    "source": "Synthetic document location based on https://firebase.google.com/docs/hosting",
+    "documentUrl": "https://demo-project.firebaseapp.com.example.org/guide/",
+    "html": ""
+  }
+]

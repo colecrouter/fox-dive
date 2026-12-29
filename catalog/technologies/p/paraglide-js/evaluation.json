@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Paraglide JS structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from paraglide-js/javascript/structural.rs",
+    "js": "function locale(){ throw new Error(\"No locale found. Read the docs https://paraglidejs.com/errors#no-locale-found\") }"
+  },
+  {
+    "pattern": "Paraglide JS partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from paraglide-js/javascript/structural.rs",
+    "js": "console.log(\"No locale found. Read the docs https://paraglidejs.com/errors#no-locale-found\"); throw new Error(\"No locale found.\");"
+  }
+]

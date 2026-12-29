@@ -1,0 +1,46 @@
+[
+  {
+    "key": "superstructModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/superstruct@{version}",
+    "initiator": "script",
+    "reason": "Superstruct module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "superstructUnpkg0",
+    "hosts": [
+      "unpkg.com"
+    ],
+    "tag": "script",
+    "path": "/superstruct@{version}/dist/index.mjs",
+    "initiator": "script",
+    "reason": "Superstruct module declared or requested from unpkg.com.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "superstructJsdelivr0",
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ],
+    "tag": "script",
+    "path": "/npm/superstruct@{version}/dist/index.mjs",
+    "initiator": "script",
+    "reason": "Superstruct module declared or requested from cdn.jsdelivr.net.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "superstructModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/superstruct@{version}/es2022/superstruct.mjs",
+    "initiator": "script",
+    "reason": "Superstruct module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

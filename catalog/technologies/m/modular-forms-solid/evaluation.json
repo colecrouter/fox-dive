@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @modular-forms/solid",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@modular-forms/solid@0.25.1",
+    "requests": [
+      {
+        "name": "https://esm.sh/@modular-forms/solid@0.25.1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@modular-forms/solid@0.25.1",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

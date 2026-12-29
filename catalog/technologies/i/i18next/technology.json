@@ -1,0 +1,15 @@
+{
+  "name": "i18next",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "i18next",
+  "status": "supported",
+  "library": true,
+  "website": "https://www.i18next.com/",
+  "structuralReason": "The core translator combines fixed translators, namespace loading and instance cloning.",
+  "icon": "icon.svg"
+}

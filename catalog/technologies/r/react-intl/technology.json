@@ -1,0 +1,14 @@
+{
+  "name": "React Intl",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "react-intl",
+  "status": "supported",
+  "library": true,
+  "website": "https://formatjs.github.io/docs/react-intl/",
+  "structuralReason": "The React Intl provider diagnostic accompanies React context access and its rich text configuration."
+}

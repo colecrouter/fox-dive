@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/foundation-sites@6.9.0/dist/css/foundation.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/foundation-sites@6.9.0/dist/css/foundation-prototype.css\">",
+    "<style>.orbit-slide{position:absolute}.is-drilldown{position:relative}.off-canvas-wrapper{overflow:hidden}.reveal-overlay{position:fixed}</style>"
+  ],
+  "negative": [
+    "<style>.orbit-slide{position:absolute}.is-drilldown{position:relative}</style>",
+    "<style>.grid-x{display:flex}.orbit-slide{position:absolute}.orbit-container{position:relative}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/foundation-sites-theme@1/dist/css/foundation.min.css\">"
+  ]
+}

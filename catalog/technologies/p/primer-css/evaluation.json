@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "CDN request after element removal",
+    "source": "Simulated resource timing based on https://cdn.jsdelivr.net/npm/@primer/css@22.3.5/dist/primer.css",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@primer/css@22.3.5/dist/primer.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Same path on an unrelated host",
+    "source": "Simulated resource timing based on https://cdn.jsdelivr.net/npm/@primer/css@22.3.5/dist/primer.css",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/npm/@primer/css@22.3.5/dist/primer.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

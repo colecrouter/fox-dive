@@ -1,0 +1,30 @@
+[
+  {
+    "key": "purecssComponentStyles",
+    "cssPatterns": [
+      {
+        "selector": ".pure-u",
+        "property": "display",
+        "value": "inline-block"
+      },
+      {
+        "selector": ".pure-button-hidden",
+        "property": "display",
+        "value": "none"
+      },
+      {
+        "selector": ".pure-form-message",
+        "property": "display",
+        "value": "block"
+      },
+      {
+        "selector": ".pure-menu-fixed",
+        "property": "position",
+        "value": "fixed"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "Pure CSS rules style several grid, button, form or menu elements."
+  }
+]

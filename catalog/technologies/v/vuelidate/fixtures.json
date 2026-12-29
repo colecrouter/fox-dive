@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"https://esm.sh/@vuelidate/core@2.0.3\"></script>",
+    "<script type=\"module\" src=\"https://esm.sh/@vuelidate/core@2.0.3/es2022/core.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example/@vuelidate/core@2.0.3\"></script>",
+    "<script src=\"https://esm.sh/@vuelidate/validators@2.0.3\"></script>",
+    "<script src=\"https://esm.sh/@vuelidate/core-compat@2.0.3\"></script>",
+    "<script src=\"https://esm.sh/@vuelidate/core@2.0.3/es2022/core.mjs.map\"></script>"
+  ]
+}

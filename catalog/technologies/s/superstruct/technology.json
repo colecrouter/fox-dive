@@ -1,0 +1,14 @@
+{
+  "name": "Superstruct",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "superstruct",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/superstruct",
+  "structuralReason": "Superstruct JavaScript contains not_refined, not_valid, refiner and related implementation markers.",
+  "icon": "icon.png"
+}

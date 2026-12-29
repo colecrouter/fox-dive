@@ -1,0 +1,19 @@
+[
+  {
+    "key": "uswdsDistribution",
+    "package": "@uswds/uswds",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "dist/css/uswds.min.css",
+      "dist/css/uswds.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to the U.S. Web Design System package on an npm CDN."
+  }
+]

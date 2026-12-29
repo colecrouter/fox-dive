@@ -1,0 +1,14 @@
+{
+  "name": "jQuery Validation",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "validation"
+  ],
+  "package": "jquery-validation",
+  "status": "supported",
+  "website": "https://www.npmjs.com/package/jquery-validation",
+  "structuralReason": "jQuery Validation JavaScript contains autoCreateRanges, attributeRules, classRuleSettings and related implementation markers.",
+  "icon": "icon.png"
+}

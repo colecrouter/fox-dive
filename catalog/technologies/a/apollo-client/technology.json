@@ -1,0 +1,15 @@
+{
+  "name": "Apollo Client",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "data-fetching"
+  ],
+  "website": "https://www.apollographql.com/docs/react/",
+  "package": "@apollo/client",
+  "structuralReason": "The client class combines observable query refetching, store lifecycle callbacks and fragment reads.",
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

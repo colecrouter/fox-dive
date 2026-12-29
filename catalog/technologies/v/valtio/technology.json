@@ -1,0 +1,15 @@
+{
+  "name": "Valtio",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "valtio",
+  "structuralReason": "The proxy code shares change notifications across Valtio-style traps or declares Valtio’s child tracking and snapshot operations together.",
+  "status": "supported",
+  "library": true,
+  "website": "https://valtio.dev/",
+  "icon": "icon.svg"
+}

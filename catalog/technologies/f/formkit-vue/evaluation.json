@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Module request for @formkit/vue",
+    "expected": true,
+    "html": "",
+    "source": "https://esm.sh/@formkit/vue@1.6.9",
+    "requests": [
+      {
+        "name": "https://esm.sh/@formkit/vue@1.6.9",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package metadata fetched without a script initiator",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic request control",
+    "requests": [
+      {
+        "name": "https://esm.sh/@formkit/vue@1.6.9",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

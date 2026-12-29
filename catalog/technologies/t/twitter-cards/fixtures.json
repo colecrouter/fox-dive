@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<meta name=\"twitter:card\" content=\"summary\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<meta name=\"twitter:card\" content=\"player\">",
+    "<meta name=\"twitter:card\" content=\"app\">"
+  ],
+  "negative": [
+    "<meta name=\"twitter:title\" content=\"Trail\">",
+    "<meta name=\"twitter:card\" content=\"\">",
+    "<meta name=\"twitter:card\" content=\"article\">",
+    "<meta property=\"og:title\" content=\"Trail\">"
+  ]
+}

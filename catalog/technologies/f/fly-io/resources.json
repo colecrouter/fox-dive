@@ -1,0 +1,8 @@
+[
+  {
+    "key": "flyDeploymentHost",
+    "documentSubdomain": "fly.dev",
+    "reason": "The document uses a Fly.io deployment address under fly.dev.",
+    "specificity": "distinctive"
+  }
+]

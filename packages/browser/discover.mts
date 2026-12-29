@@ -49,6 +49,12 @@ export function discover(
 	const all = doc.querySelectorAll.bind(document);
 	const firstMatch = doc.querySelector.bind(document);
 
+	function twoLabelHost(host: string) {
+		const [first, second, ...suffix] = host.split(".");
+		const label = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+		if (suffix.length >= 2 && label.test(first) && label.test(second)) return suffix.join(".");
+	}
+
 	// Only a live document has a location. A detached timing replay, a base
 	// element or an asset on the provider's domain cannot establish hosting.
 	const site = document.location;
@@ -67,6 +73,11 @@ export function discover(
 			Object.hasOwn(plan.documentSubdomains, domain)
 		)
 			page[plan.documentSubdomains[domain]] = true;
+		const suffix = twoLabelHost(host);
+		if (suffix) {
+			const key = plan.documentSubdomains["{label}." + suffix];
+			if (key) page[key] = true;
+		}
 	}
 
 	function parseURL(raw: string, base?: string) {
@@ -341,8 +352,10 @@ export function discover(
 	}
 	const requests = new Map<string, Plan["hosts"][string]>();
 	let numberedHosts = false;
+	let twoLabelRequests = false;
 	for (const check of plan.requests ?? []) {
 		for (const host of check.hosts) {
+			twoLabelRequests ||= host.startsWith("{label}.{label}.");
 			numberedHosts ||= host.includes("{digits}");
 			if (!requests.has(host)) requests.set(host, []);
 			requests.get(host)!.push(check);
@@ -374,10 +387,14 @@ export function discover(
 		if (plan.cdns && isScript) packageAsset(url, "script");
 		if (plan.cdns && initiatorType === "link") packageAsset(url, "stylesheet");
 		if (!requests.size || url.port) continue;
-		// Normalize only a numeric suffix on the first label. The remaining
+		// Normalize only the configured leading labels. The remaining
 		// hostname must match exactly, including every regional label.
 		if (url.hostname.includes("{")) continue;
 		const hosts = [url.hostname];
+		if (twoLabelRequests) {
+			const suffix = twoLabelHost(url.hostname);
+			if (suffix) hosts.push("{label}.{label}." + suffix);
+		}
 		if (numberedHosts) {
 			const numbered = url.hostname.replace(/^([a-z-]*)\d+\./, "$1{digits}.");
 			if (numbered !== url.hostname) hosts.push(numbered);
@@ -395,10 +412,15 @@ export function discover(
 
 	// Only the document response can support a claim about the site itself.
 	// Descriptions may contain identifiers. Never read or return them.
+	const navigation =
+		plan.navigationProtocols?.length || plan.serverTiming?.length
+			? (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)
+			: undefined;
+	if (navigation?.nextHopProtocol)
+		for (const check of plan.navigationProtocols ?? [])
+			if (navigation.nextHopProtocol === check.protocol) page[check.key] = true;
 	if (plan.serverTiming?.length) {
-		const metrics = (
-			performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
-		)?.serverTiming;
+		const metrics = navigation?.serverTiming;
 		coverage.serverTiming = { available: !!metrics, truncated: (metrics?.length ?? 0) > 128 };
 		if (metrics) {
 			const names = new Set();

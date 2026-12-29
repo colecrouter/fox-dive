@@ -1,0 +1,14 @@
+{
+  "name": "Globalize",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "globalize",
+  "status": "supported",
+  "library": true,
+  "website": "https://github.com/globalizejs/globalize/",
+  "structuralReason": "Globalize\u2019s default locale error accompanies its CLDR validation and runtime binding helpers."
+}

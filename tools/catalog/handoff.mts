@@ -291,7 +291,7 @@ function exercises(row: Row, channel: string) {
 		case "serverTiming":
 			return (row.serverTimingCount ?? 0) > 0 && !!row.coverage?.serverTiming?.available;
 		case "timing":
-			return (row.requestCount ?? 0) > 0;
+			return row.environment === "navigation timing" || (row.requestCount ?? 0) > 0;
 		default:
 			return row.environment !== "bundle";
 	}

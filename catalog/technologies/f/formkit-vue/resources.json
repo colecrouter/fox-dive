@@ -1,0 +1,24 @@
+[
+  {
+    "key": "formkitVueModule",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@formkit/vue@{version}",
+    "initiator": "script",
+    "reason": "FormKit for Vue module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "formkitVueModuleBuild",
+    "hosts": [
+      "esm.sh"
+    ],
+    "tag": "script",
+    "path": "/@formkit/vue@{version}/es2022/vue.mjs",
+    "initiator": "script",
+    "reason": "FormKit for Vue module declared or requested from esm.sh.",
+    "specificity": "distinctive"
+  }
+]

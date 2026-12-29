@@ -1,0 +1,15 @@
+{
+  "name": "MobX-State-Tree",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "mobx-state-tree",
+  "structuralReason": "Model and node tags accompany MobX-State-Tree’s lazy instance and snapshot processing.",
+  "status": "supported",
+  "library": true,
+  "website": "https://mobx-state-tree.js.org/",
+  "icon": "icon.svg"
+}

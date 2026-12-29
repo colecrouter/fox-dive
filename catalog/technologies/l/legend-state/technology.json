@@ -1,0 +1,14 @@
+{
+  "name": "Legend-State",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "state-management"
+  ],
+  "package": "@legendapp/state",
+  "structuralReason": "A Legend-State locked observable diagnostic accompanies linked nodes and immediate listener handling.",
+  "status": "supported",
+  "library": true,
+  "website": "https://legendapp.com/open-source/state/"
+}

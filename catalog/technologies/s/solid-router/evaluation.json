@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Solid Router declaration before startup",
+    "expected": true,
+    "source": "Synthetic example based on https://unpkg.com/@solidjs/router@2.0.1/dist/routing.js",
+    "js": "function create(){return {navigatorFactory, renderPath, parsePath, beforeLeave, singleFlight, wrapParams}}"
+  },
+  {
+    "pattern": "Solid navigation adapter without router state",
+    "expected": false,
+    "source": "Synthetic control",
+    "js": "const adapter={renderPath,parsePath,beforeLeave,navigatorFactory};"
+  }
+]

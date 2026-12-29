@@ -1,0 +1,30 @@
+[
+  {
+    "key": "govukfrontendComponentStyles",
+    "cssPatterns": [
+      {
+        "selector": ".govuk-main-wrapper",
+        "property": "display",
+        "value": "block"
+      },
+      {
+        "selector": ".govuk-skip-link",
+        "property": "display",
+        "value": "block"
+      },
+      {
+        "selector": ".govuk-checkboxes__item",
+        "property": "position",
+        "value": "relative"
+      },
+      {
+        "selector": ".govuk-error-message",
+        "property": "clear",
+        "value": "both"
+      }
+    ],
+    "minimum": 3,
+    "specificity": "distinctive",
+    "reason": "GOV.UK Frontend rules style several form, skip link or main layout elements."
+  }
+]

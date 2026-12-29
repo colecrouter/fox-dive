@@ -1,0 +1,20 @@
+[
+  {
+    "pattern": "Angular Localize structural example 1",
+    "expected": true,
+    "source": "Synthetic JavaScript from angular-localize/javascript/structural.rs",
+    "js": "report(\"MissingTranslationError\");api.TRANSLATIONS; api.parsedMessage; api.legacyIds; api.placeholderNames; api.substitutions; api.messageParts;"
+  },
+  {
+    "pattern": "Angular Localize partial or unrelated structure 2",
+    "expected": false,
+    "source": "Synthetic JavaScript from angular-localize/javascript/structural.rs",
+    "js": "report(\"MissingTranslationError\");"
+  },
+  {
+    "pattern": "Angular Localize partial or unrelated structure 3",
+    "expected": false,
+    "source": "Synthetic JavaScript from angular-localize/javascript/structural.rs",
+    "js": "api.TRANSLATIONS; api.parsedMessage; api.legacyIds; api.placeholderNames; api.substitutions; api.messageParts;"
+  }
+]

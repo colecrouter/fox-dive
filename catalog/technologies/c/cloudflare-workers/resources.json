@@ -1,0 +1,21 @@
+[
+  {
+    "key": "workersDocument",
+    "documentSubdomain": "{label}.workers.dev",
+    "reason": "The document uses a Cloudflare Workers deployment address under workers.dev.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "workersEndpoint",
+    "hosts": [
+      "{label}.{label}.workers.dev"
+    ],
+    "tag": "request",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ],
+    "reason": "The page requested a workers.dev endpoint via fetch or XHR. This does not establish page hosting.",
+    "specificity": "distinctive"
+  }
+]

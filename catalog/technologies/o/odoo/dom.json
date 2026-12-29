@@ -1,0 +1,14 @@
+[
+  {
+    "key": "odooGenerator",
+    "selector": "head > meta[name=\"generator\" i][content=\"Odoo\" i]",
+    "specificity": "identifying",
+    "reason": "The generator meta tag names Odoo."
+  },
+  {
+    "key": "odooWebsitePage",
+    "selector": "html[data-website-id]:not([data-website-id=\"\"])[data-main-object^=\"website.page(\"][data-main-object$=\",)\"]",
+    "specificity": "distinctive",
+    "reason": "The document root identifies an Odoo website.page record and website ID."
+  }
+]

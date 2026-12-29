@@ -1,0 +1,11 @@
+{
+  "name": "gzip",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "compression"
+  ],
+  "website": "https://www.rfc-editor.org/rfc/rfc1952.html",
+  "status": "supported"
+}

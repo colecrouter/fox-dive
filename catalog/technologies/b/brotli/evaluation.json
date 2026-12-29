@@ -1,0 +1,44 @@
+[
+  {
+    "pattern": "document delivery",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic document based on https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding",
+    "responseHeaders": {
+      "content-encoding": "br"
+    }
+  },
+  {
+    "pattern": "different encoding",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding",
+    "responseHeaders": {
+      "content-encoding": "gzip"
+    }
+  },
+  {
+    "pattern": "missing observation",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding"
+  },
+  {
+    "pattern": "stacked codings",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding",
+    "responseHeaders": {
+      "content-encoding": "br, deflate"
+    }
+  },
+  {
+    "pattern": "mixed case",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic document based on https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding",
+    "responseHeaders": {
+      "content-encoding": "BR"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "firebaseDeploymentHost",
+    "documentSubdomain": "web.app",
+    "reason": "The document uses a Firebase Hosting deployment address under web.app.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "firebaseAppHost",
+    "documentSubdomain": "firebaseapp.com",
+    "reason": "The document uses a Firebase Hosting deployment address under firebaseapp.com.",
+    "specificity": "distinctive"
+  }
+]

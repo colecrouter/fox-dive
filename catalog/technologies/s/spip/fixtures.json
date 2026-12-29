@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"SPIP 3.2.1\">",
+    "<meta content=\"SPIP 4.4.12 GIT [4.4: example]\" name=\"generator\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"SPIP Export\">",
+    "<a class=\"spip_out\" href=\"https://www.spip.net/\">Help</a>"
+  ]
+}

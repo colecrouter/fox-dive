@@ -1,0 +1,14 @@
+[
+  {
+    "key": "primevueComponentStyle",
+    "selector": "style[data-primevue-style-id]:not([data-primevue-style-id=\"\"]):not(:empty)",
+    "reason": "PrimeVue marks its injected stylesheet with a named style ID.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "primevueDialogTitle",
+    "selector": ".p-dialog[role=\"dialog\"][aria-labelledby^=\"pv_id_\"][aria-labelledby$=\"_header\"] .p-dialog-title[id^=\"pv_id_\"][id$=\"_header\"]",
+    "reason": "PrimeVue dialog and title use its generated header ID convention.",
+    "specificity": "distinctive"
+  }
+]

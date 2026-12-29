@@ -1,0 +1,24 @@
+{
+  "positive": [
+    {
+      "workersDocument": true
+    },
+    {
+      "workersRuntime": true
+    },
+    {
+      "workersEndpoint": true
+    },
+    {
+      "workersExecution": true
+    }
+  ],
+  "negative": [
+    {
+      "cloudflareDeclaration": true
+    },
+    {
+      "cloudflareDeploymentHost": true
+    }
+  ]
+}

@@ -20,6 +20,7 @@ export function signature({
 	js,
 	requests = [],
 	responseHeaders,
+	navigationProtocol,
 	serverTiming,
 }: Input) {
 	return digest([
@@ -28,6 +29,7 @@ export function signature({
 		js,
 		requests.map((r) => [r.name, r.initiatorType]),
 		...(responseHeaders ? [{ responseHeaders }] : []),
+		...(navigationProtocol ? [{ navigationProtocol }] : []),
 		...(serverTiming ? [serverTiming] : []),
 		...(documentUrl ? [{ documentUrl }] : []),
 	]);
@@ -97,7 +99,17 @@ export function score(
 	scan?: Scanner,
 	evidence?: import("./markup.mts").MarkupEvidence,
 ) {
-	const { id, pattern, expected, source, html, js, serverTiming, requests = [] } = input;
+	const {
+		id,
+		pattern,
+		expected,
+		source,
+		html,
+		js,
+		navigationProtocol,
+		serverTiming,
+		requests = [],
+	} = input;
 	assert(
 		typeof expected === "boolean" &&
 			typeof pattern === "string" &&
@@ -158,12 +170,18 @@ export function score(
 				getEntriesByType: (type) =>
 					type === "resource"
 						? requests
-						: type === "navigation" && serverTiming
-							? [{ serverTiming: serverTiming.map((name) => ({ name })) }]
+						: type === "navigation" && (serverTiming || navigationProtocol)
+							? [
+									{
+										nextHopProtocol: navigationProtocol,
+										serverTiming: serverTiming?.map((name) => ({ name })),
+									},
+								]
 							: [],
 			}));
 			// Headers are merged separately, so capture the unmodified page first.
-			if (!requests.length && !serverTiming) documentSignals = Object.keys(signals);
+			if (!requests.length && !navigationProtocol && !serverTiming)
+				documentSignals = Object.keys(signals);
 			if (input.responseHeaders)
 				Object.assign(signals, responseSignals(plan, selectedHeaders(input.responseHeaders)));
 			mergePage(hits, signals, rules);
@@ -171,7 +189,7 @@ export function score(
 
 			// Attribute shared CDN keys independently. Synthetic observations must
 			// never be counted as evidence collected from the document itself.
-			if (requests.length || serverTiming)
+			if (requests.length || navigationProtocol || serverTiming)
 				documentSignals = Object.keys(
 					discover(pagePlan, window.document, window.location, { getEntriesByType: () => [] }).page,
 				);
@@ -207,11 +225,13 @@ export function score(
 					? "bundle"
 					: input.responseHeaders
 						? "response headers"
-						: serverTiming
-							? "server timing"
-							: requests.length
-								? "resource timing"
-								: "markup",
+						: navigationProtocol
+							? "navigation timing"
+							: serverTiming
+								? "server timing"
+								: requests.length
+									? "resource timing"
+									: "markup",
 			responseHeaderSignals: (plan.responseHeaders ?? [])
 				.filter((c) => signals[c.key])
 				.map((c) => c.key),
@@ -219,7 +239,9 @@ export function score(
 				.filter((c) => signals[c.key])
 				.map((c) => c.key),
 			documentSignals,
-			timingSignals,
+			timingSignals: timingSignals.concat(
+				(plan.navigationProtocols ?? []).filter((c) => signals[c.key]).map((c) => c.key),
+			),
 		},
 		name,
 		hits,

@@ -1,0 +1,15 @@
+{
+  "name": "Lit Localize",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "package": "@lit/localize",
+  "status": "supported",
+  "library": true,
+  "website": "https://lit.dev/docs/localization/overview/",
+  "structuralReason": "Lit\u2019s localization status event appears with all three locale transition payloads and event dispatch.",
+  "icon": "icon.svg"
+}

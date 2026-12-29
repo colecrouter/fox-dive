@@ -12,7 +12,7 @@ import { freeze, compare, matrix } from "./research.mts";
 import { compile } from "../catalog/compile.mts";
 import { loadScanner } from "./scanner.mts";
 import { digest, score, signature, summary } from "./score.mts";
-import { checkCoverage, coverageReport, developmentBundles } from "./coverage.mts";
+import { checkCoverage, coverageReport, developmentBundles, found } from "./coverage.mts";
 
 export type Input = {
 	id: string;
@@ -31,17 +31,23 @@ export type Input = {
 	};
 	requests?: { name: string; initiatorType: string }[];
 	responseHeaders?: object;
+	navigationProtocol?: string;
 	serverTiming?: string[];
 };
 
 // Unlike disclosed observations, catalog regression cases must always match.
 // Compare by signature because a fixture may already have supplied the same input.
-export function regressionErrors(cases: Input[], rows: Row[]) {
+export function regressionErrors(
+	cases: Input[],
+	rows: Row[],
+	entries: { id: string; kind?: string }[],
+) {
+	const byId = new Map(entries.map((entry) => [entry.id, entry]));
 	const results = new Map(rows.map((row) => [row.signature, row]));
 	const errors: string[] = [];
 	for (const input of cases) {
 		const result = results.get(signature(input));
-		if (!result || result.matched !== input.expected)
+		if (!result || found(byId.get(input.id) ?? {}, result) !== input.expected)
 			errors.push(
 				(result ? "Catalog regression " : "Missing catalog case ") + input.id + " " + input.pattern,
 			);
@@ -273,9 +279,10 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 					const rows = await markupEvidence(
 						browser,
 						compiled.plan,
-						markup.map(({ html, requests, serverTiming, documentUrl }) => ({
+						markup.map(({ html, requests, navigationProtocol, serverTiming, documentUrl }) => ({
 							html: html!,
 							requests,
+							navigationProtocol,
 							serverTiming,
 							documentUrl,
 						})),
@@ -374,7 +381,9 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 						);
 						if (audit) {
 							report.audit = checkCoverage(report.coverage, open);
-							report.audit.errors.push(...regressionErrors(regressions, staticRows));
+							report.audit.errors.push(
+								...regressionErrors(regressions, staticRows, catalog.entries),
+							);
 						}
 					}
 					if (live)

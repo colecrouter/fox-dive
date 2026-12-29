@@ -28,6 +28,22 @@ These files supply upstream notices where the installed packages or minimal tool
 
 ## Technology icons
 
+The [packaged icon credits](apps/extension/public/ICON-CREDITS.txt) retain the unmodified Brotli artwork’s MIT notice and the Zstandard logo’s BSD-3-Clause notice.
+
+The [packaged credits](apps/extension/public/ICON-CREDITS.txt) include upstream artwork notices for ArkType, Final Form, React Final Form, FormKit, jQuery Validation, Modular Forms, Superstruct, TypeBox, Vest and Vuelidate. VeeValidate and its Zod adapter share the Devicon mark.
+
+The resized SPIP logo by Jordan Zucchiatti remains under [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). See the [packaged credits](apps/extension/public/ICON-CREDITS.txt) for the source and modifications.
+
+Angular Localize, Lit Localize and react-i18next reuse the Angular, Lit and i18next marks respectively. The [packaged credits](apps/extension/public/ICON-CREDITS.txt) include MIT notices for Paraglide JS and Wuchale and Apache 2.0 terms for Tolgee Web.
+
+Akita uses its unchanged documentation emblem under Apache 2.0. TanStack Svelte Query and TanStack Vue Query reuse the credited TanStack mark. See the [packaged credits](apps/extension/public/ICON-CREDITS.txt).
+
+Routing libraries reuse the credited framework marks and add TanStack and Vaadin from [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0/icons) under CC0 1.0. See the [packaged credits](apps/extension/public/ICON-CREDITS.txt).
+
+The [packaged credits](apps/extension/public/ICON-CREDITS.txt) cover the Devicon Foundation mascot (MIT), Pure CSS tile (BSD-3-Clause), USWDS mark (CC0 1.0) and [daisyUI mark](https://daisyui.com/brand/) under its brand agreement.
+
+The packaged icon credits also include the Concrete CMS dashboard mark’s MIT notice and the CC0 1.0 sources for the Joomla! and Contao marks from Simple Icons 16.41.0.
+
 The [frontend framework artwork review](docs/research/frontend-detectors.md#artwork-and-cost) lists the new imports and original letter badges. The [packaged credits](apps/extension/public/ICON-CREDITS.txt) include MIT notices for AngularJS, Backbone.js, Inferno, Intercooler.js, Mithril, Riot, Ripple, Solid and SproutCore, the Yahoo BSD notice for YUI and the Simple Icons sources. The two Lit subpackages share the existing Lit mark. The original letter badges are covered by the project MIT license.
 
 The [Next.js favicon](https://nextjs.org/favicon.ico) identifies the product under [Vercel’s brand guidelines](https://vercel.com/geist/brands#usage). The expanded technology profile and [packaged credits](apps/extension/public/ICON-CREDITS.txt) carry the trademark attribution.

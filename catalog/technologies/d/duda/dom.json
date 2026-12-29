@@ -1,0 +1,8 @@
+[
+  {
+    "key": "dudaPageWrapper",
+    "selector": "body#dmRoot.dmRoot[data-page-alias] div#dm.dmwr",
+    "specificity": "distinctive",
+    "reason": "The Duda page body carries a page alias and contains its site wrapper."
+  }
+]
