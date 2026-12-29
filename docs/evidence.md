@@ -20,7 +20,7 @@ For an external script, select the `script[src]` element itself. The collector s
 
 An inline check reads eligible source without executing it. It ignores external bodies. A lexical scan skips comments, quoted examples, template text and common regular expressions. Expressions inside templates remain eligible. A name or call must respect identifier boundaries. The collector permits underscore-ended bootstrap prefixes. For `inlineAll`, at least one fragment must occur in code or as an exact quoted object key. Exact bracket lookups and data fragments such as endpoint URLs can corroborate code. Strings containing unrelated API examples do not supply a call.
 
-This is a heuristic. It distinguishes control blocks from common division expressions, but can still mistake a regular expression following a function declaration for division. It cannot establish receiver ownership, reachability or successful execution. Preserve valid declarations before initialization. See the [inline controls](../tests/inline-precision.test.mts) and [catalogue replay](../tests/acquisition-gaps.test.mts).
+This is a heuristic. It distinguishes control blocks from common division expressions, but can still mistake a regular expression following a function declaration for division. It cannot establish receiver ownership, reachability or successful execution. Preserve valid declarations before initialization. See the [inline controls](../packages/browser/inline-precision.browser.test.mts) and [catalogue replay](../tests/acquisition-gaps.test.mts).
 
 The 300-item queue limit and aggregate 2,097,152 UTF-16 unit inline limit are unchanged. `coverage.scripts` distinguishes queue overflow from oversized inline bodies. See the [budget experiment](research/script-budget-review.md).
 

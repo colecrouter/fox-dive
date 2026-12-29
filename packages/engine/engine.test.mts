@@ -1,5 +1,5 @@
-import { emptyScan, type Scanner } from "./fixtures.mts";
-import { test } from "node:test";
+import { emptyScan, type Scanner } from "../../tests/fixtures.mts";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { inspect, type Qualification } from "@fox-dive/engine";
 

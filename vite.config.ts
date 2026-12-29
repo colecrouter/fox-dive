@@ -1,6 +1,28 @@
+import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vite-plus";
 
+const nodeProject = (name: string, ...include: string[]) => ({
+	test: { name, include, environment: "node" as const },
+});
+
 export default defineConfig({
+	test: {
+		projects: [
+			nodeProject("engine", "packages/engine/*.test.mts"),
+			{
+				test: {
+					name: "browser",
+					include: ["packages/browser/*.browser.test.mts"],
+					browser: {
+						enabled: true,
+						headless: true,
+						provider: playwright(),
+						instances: [{ browser: "chromium" }],
+					},
+				},
+			},
+		],
+	},
 	run: {
 		// Builds share generated files, and release checks must inspect the current artifacts.
 		cache: false,
@@ -44,8 +66,10 @@ export default defineConfig({
 			],
 			test: {
 				dependsOn: ["build"],
-				command:
+				command: [
+					"vp test run",
 					"node --test tools/catalog/catalog.test.mts tools/fingerprints/index.test.mts tests/*.test.mts",
+				],
 			},
 			"test:fixtures": {
 				dependsOn: ["catalog:build"],

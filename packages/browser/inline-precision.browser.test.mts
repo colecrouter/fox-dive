@@ -1,13 +1,10 @@
-import assert from "node:assert/strict";
-import { after, test } from "node:test";
-import { Script } from "node:vm";
-import { JSDOM } from "jsdom";
-import { discover } from "@fox-dive/browser/discover";
+import { assert, test } from "vitest";
+import { parse } from "acorn";
+import { discover } from "./discover.mts";
 
-const { window } = new JSDOM("", { url: "https://fixture.invalid/" });
-after(() => window.close());
-const script = window.document.createElement("script");
-window.document.body.append(script);
+const doc = new DOMParser().parseFromString("", "text/html");
+const script = doc.createElement("script");
+doc.body.append(script);
 const plan = {
 	selectors: {},
 	hosts: {},
@@ -24,10 +21,10 @@ const plan = {
 
 function scan(source: string) {
 	// Validate the fixture without executing page code.
-	new Script(source);
+	parse(source, { ecmaVersion: "latest" });
 	script.text = source;
-	const result = discover(plan, window.document, window.location, { getEntriesByType: () => [] });
-	assert.equal(result.scripts[0].code, source);
+	const result = discover(plan, doc, location, { getEntriesByType: () => [] });
+	assert.strictEqual(result.scripts[0].code, source);
 	return result.page;
 }
 
