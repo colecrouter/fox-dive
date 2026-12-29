@@ -66,6 +66,12 @@ async function prepare(args: string[]) {
 	const digest = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
 	let signals: string[] | undefined;
 	const sources = snapshot.comparisonPackages.map(comparisonSource);
+	const supportedSources = new Set(sources);
+	const supportedNames = new Set<string>();
+	let supportedSignals = false;
+	let inventory: ReturnType<typeof research> | undefined;
+	let records: ReturnType<typeof plan> | undefined;
+	const runtimeRecords = () => (records ??= plan(groups, inventory));
 
 	// Solid signals preserve their own ordering
 	// and thresholds. They never add candidates to the full ownership census.
@@ -87,7 +93,12 @@ async function prepare(args: string[]) {
 		if (["production", "utility", "scoring"].includes(action) && meta.status !== "supported")
 			continue;
 		assert.equal(meta.package, d.package, d.id);
-		sources.push(...checkLock(d));
+		const locked = checkLock(d);
+		sources.push(...locked);
+		if (meta.status === "supported") {
+			for (const source of locked) supportedSources.add(source);
+			for (const name of names(d)) supportedNames.add(name);
+		}
 		const expected = names(d);
 		let current;
 		const legacy = d.dir + "/fingerprints.txt";
@@ -118,6 +129,7 @@ async function prepare(args: string[]) {
 		assert(!expected.length, d.id + " incomplete fingerprint groups");
 		if (existsSync(d.dir + "/signals.js")) {
 			assert(!signals);
+			supportedSignals = meta.status === "supported";
 			signals = await seed(d.dir + "/signals.js");
 			assert(signals?.every((h) => hash.test(h)));
 		}
@@ -144,12 +156,13 @@ async function prepare(args: string[]) {
 		// Verification runs before the regular build on a fresh checkout.
 		if (!existsSync("dist/assets/engine.wasm")) await import("../wasm.mts");
 		const { hashes } = await import("./hashes.mts");
-		const inventory = research();
+		const observed = research();
+		inventory = observed;
 		const { exactInspector } = await import("./exact.mts");
 		const reader = (d: (typeof definitions)[number]) =>
 			d.sourceVariants
-				? exactInspector(d, inventory, hashes)
-				: inspector(d, groups, inventory, hashes);
+				? exactInspector(d, observed, hashes)
+				: inspector(d, groups, observed, hashes);
 		if (preview) {
 			const d = definitions.find((d) => d.id === arg || d.package === arg);
 			assert(d, "Unknown technology");
@@ -261,24 +274,31 @@ async function prepare(args: string[]) {
 
 	// The review receipt covers the ungrouped reference set. Runtime builds
 	// apply source selection and group equivalent functions in the full pack.
-	function assets(values: Groups) {
-		const records = ["production", "development"].includes(action) ? plan(values) : null;
+	function assets(values: Groups, target?: "development" | "production") {
+		const production = target === "production";
+		const records = target ? runtimeRecords() : null;
+		const provenance = production
+			? sources.filter((source) => supportedSources.has(source))
+			: sources;
+		const selected = Object.keys(values).filter((name) => !production || supportedNames.has(name));
 		return {
 			"catalog.bin": pack(
-				order(snapshot.order, Object.keys(values)).map((name) => ({
+				order(snapshot.order, selected).map((name) => ({
 					name,
 					base: records ? [...records.get(name)!.votes.keys()] : values[name],
 					votes: records ? records.get(name)!.votes : null,
 				})),
 			),
-			"signals.json": Buffer.from(JSON.stringify(signals ?? [])),
-			"provenance.json": Buffer.from(JSON.stringify({ sources }, null, 2) + "\n"),
+			"signals.json": Buffer.from(
+				JSON.stringify(production && !supportedSignals ? [] : (signals ?? [])),
+			),
+			"provenance.json": Buffer.from(JSON.stringify({ sources: provenance }, null, 2) + "\n"),
 		};
 	}
 
-	function write(target: string, values: Groups) {
+	function write(target: string, values: Groups, mode?: "development" | "production") {
 		mkdirSync(target, { recursive: true });
-		for (const [name, bytes] of Object.entries(assets(values))) {
+		for (const [name, bytes] of Object.entries(assets(values, mode))) {
 			writeFileSync(resolve(target, name), bytes);
 			console.log(name, bytes.length, digest(bytes));
 		}
@@ -359,7 +379,7 @@ async function prepare(args: string[]) {
 			case "verify": {
 				assert(!arg, action + " takes no arguments");
 				for (const d of definitions) comparisons(d);
-				plan(groups);
+				runtimeRecords();
 				const packed = assets(groups);
 				const checksums = Object.fromEntries(
 					Object.entries(packed).map(([name, bytes]) => [name, digest(bytes)]),
@@ -404,7 +424,7 @@ async function prepare(args: string[]) {
 			case "development":
 			case "production": {
 				assert(arg, "Supply the production asset directory");
-				write(arg, groups);
+				write(arg, groups, action);
 				break;
 			}
 			case "generate":
@@ -513,12 +533,17 @@ async function prepare(args: string[]) {
 	};
 }
 
-// The build isolates each pack in its own process. Contributor commands use cli.mts.
+// One process per build. Verify the ungrouped receipt before emitting either
+// runtime pack. Both selections use the same complete ownership census.
 if (import.meta.main) {
-	const [target, directory, ...extra] = process.argv.slice(2);
+	const [mode, development, production, ...extra] = process.argv.slice(2);
 	assert(
-		(target === "production" || target === "development") && directory && !extra.length,
+		(mode === "build" || mode === "dev") && development && production && !extra.length,
 		"Use vp run fingerprints --help for contributor commands",
 	);
-	await runFingerprints([target, directory]);
+	const execute = await prepare([mode === "build" ? "verify" : "development"]);
+	assert(execute);
+	if (mode === "build") await execute(["verify"]);
+	await execute(["development", development]);
+	await execute(["production", production]);
 }

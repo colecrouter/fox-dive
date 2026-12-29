@@ -18,6 +18,8 @@ After `npm ci` succeeds, [the installer](../tools/optional.mts) records a receip
 
 ## Scanner assets
 
+A normal build compiles WASM first, then verifies all reference sources against the review receipt. Both packs share that build’s ownership checks. Production includes only supported records and their provenance, plus the shared comparison sources. Run `vp run validate` for standalone verification without packaging.
+
 ```sh
 vp run catalog:build
 vp exec node tools/build.mts --reuse-scanner

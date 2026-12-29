@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
 const run = (cmd: string, args: string[], options: ExecFileSyncOptions = {}) =>
 	execFileSync(cmd, args, { stdio: "inherit", ...options });
 
-// Vite+ prepares the catalogue for both tasks and validates fingerprints for production.
+// Vite+ prepares the catalogue for both tasks before scanner compilation.
 const dev = process.argv.includes("--dev");
 
 // Reuse is opt-in. CI and release builds regenerate the scanner from source.
@@ -49,8 +49,7 @@ if (reuse && scannerStageCurrent(".", key)) console.log("Reusing verified scanne
 else {
 	forgetScannerStage(".");
 	await import("./wasm.mts");
-	run("node", ["tools/fingerprints/index.mts", "development", development]);
-	run("node", ["tools/fingerprints/index.mts", "production", assets]);
+	run("node", ["tools/fingerprints/index.mts", dev ? "dev" : "build", development, assets]);
 	// Leave no receipt if any input moved while the stages ran.
 	if ((await stageKey()) === key) recordScannerStage(".", key);
 }

@@ -79,7 +79,7 @@ export default defineConfig({
 				dependsOn: ["typecheck"],
 				command: "node tools/fingerprints/cli.mts verify",
 			},
-			build: { dependsOn: ["validate"], command: "node tools/build.mts" },
+			build: { dependsOn: ["typecheck"], command: "node tools/build.mts" },
 			dev: { dependsOn: ["prepare", "catalog:build"], command: "node tools/build.mts --dev" },
 			"benchmark:collector": {
 				dependsOn: ["catalog:build"],
