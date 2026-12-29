@@ -67,6 +67,25 @@ export function omissions(
 		});
 }
 
+// Empty static fixtures have the same inert tree. Keep selectors that match
+// the skeleton (html, body, :root, etc.). Never cache a document or its signals.
+type Plan = Parameters<typeof discover>[0];
+const emptySelectors = {
+	live: new WeakMap<Plan["selectors"], Plan["selectors"]>(),
+	detached: new WeakMap<Plan["selectors"], Plan["selectors"]>(),
+};
+function emptyPlan(plan: Plan, doc: Document): Plan {
+	const cache = doc.defaultView ? emptySelectors.live : emptySelectors.detached;
+	let selectors = cache.get(plan.selectors);
+	if (!selectors) {
+		selectors = Object.fromEntries(
+			Object.entries(plan.selectors).filter(([, selector]) => doc.querySelector(selector)),
+		);
+		cache.set(plan.selectors, selectors);
+	}
+	return { ...plan, selectors };
+}
+
 /**
  * Replay one labeled input. A bundle goes through the parser and engine.
  * HTML uses an inert document with only the observations supplied by the case.
@@ -121,7 +140,9 @@ export function score(
 		});
 		try {
 			const start = performance.now();
-			({ page: signals, coverage } = discover(plan, window.document, window.location, {
+			// Custom URLs can change selector results (for example :target).
+			const pagePlan = html === "" && !input.documentUrl ? emptyPlan(plan, window.document) : plan;
+			({ page: signals, coverage } = discover(pagePlan, window.document, window.location, {
 				getEntriesByType: (type) =>
 					type === "resource"
 						? requests
@@ -129,6 +150,8 @@ export function score(
 							? [{ serverTiming: serverTiming.map((name) => ({ name })) }]
 							: [],
 			}));
+			// Headers are merged separately, so capture the unmodified page first.
+			if (!requests.length && !serverTiming) documentSignals = Object.keys(signals);
 			if (input.responseHeaders)
 				Object.assign(signals, responseSignals(plan, selectedHeaders(input.responseHeaders)));
 			mergePage(hits, signals, rules);
@@ -136,17 +159,18 @@ export function score(
 
 			// Attribute shared CDN keys independently. Synthetic observations must
 			// never be counted as evidence collected from the document itself.
-			documentSignals = Object.keys(
-				requests.length || serverTiming || input.responseHeaders
-					? discover(plan, window.document, window.location, { getEntriesByType: () => [] }).page
-					: signals,
-			);
-			if (requests.length)
+			if (requests.length || serverTiming)
+				documentSignals = Object.keys(
+					discover(pagePlan, window.document, window.location, { getEntriesByType: () => [] }).page,
+				);
+			if (requests.length) {
+				const detached = window.document.implementation.createHTMLDocument();
 				timingSignals = Object.keys(
-					discover(plan, window.document.implementation.createHTMLDocument(), window.location, {
+					discover(emptyPlan(plan, detached), detached, window.location, {
 						getEntriesByType: (type) => (type === "resource" ? requests : []),
 					}).page,
 				);
+			}
 		} finally {
 			window.close();
 		}

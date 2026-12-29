@@ -48,6 +48,20 @@ test("separate weak evidence, strong matches and collisions", () => {
 	assert.equal(summary([]).lower95, null);
 });
 
+test("empty fixtures retain skeleton selectors without leaking timing or pruning real markup", () => {
+	const compiled = {
+		...config,
+		plan: { ...config.plan, selectors: { ...config.plan.selectors, skeleton: "body:empty" } },
+	};
+	const blank = { ...row, html: "" };
+	const timed = score({ ...blank, requests }, compiled);
+	assert.deepEqual(timed.documentSignals, ["skeleton"]);
+	assert(timed.timingSignals.includes("requestExample"));
+	assert.deepEqual(score(blank, compiled).documentSignals, ["skeleton"]);
+	assert.deepEqual(score(row, compiled).documentSignals, ["appRoot"]);
+	assert.deepEqual(score(blank, config).documentSignals, []);
+});
+
 test("a renamed pattern does not change the example identity", () => {
 	assert.equal(signature(row), signature({ ...row, pattern: "different", expected: false }));
 	assert.notEqual(signature(row), signature({ ...row, requests }));
