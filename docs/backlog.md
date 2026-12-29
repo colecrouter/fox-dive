@@ -6,7 +6,7 @@ Start with the [independent findings](research/detector-audit-resolution.md#open
 
 ## Open development cases
 
-The [development replay](evaluation.md#catalog-wide-development-check) checks these [dispositions](../tools/evaluation/fixtures/development/gaps.json) against the current catalog. Each heading suggests who should run the next experiment. Record the actual worker in the [batch handoff](research/contribution-trial.md#batch-handoffs). A channel can remain inactive even when every combined decision passes.
+The [development replay](evaluation.md#catalog-wide-development-check) checks these [dispositions](../tools/evaluation/fixtures/development/gaps.json) against the current catalog. Each heading suggests who should run the next experiment. For independent audits, record the actual worker in the [batch handoff](research/contribution-trial.md#batch-handoffs). A channel can remain inactive even when every combined decision passes.
 
 ### Attribution reviewer
 
@@ -216,7 +216,7 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [vercel](../catalog/technologies/v/vercel/) | serverTiming | — |
 | [video-js](../catalog/technologies/v/video-js/) | javascript, serverTiming, responseHeaders | — |
 | [vike](../catalog/technologies/v/vike/) | javascript, css | responseHeaders, serverTiming |
-| [vuetify](../catalog/technologies/v/vuetify/) | timing, css | — |
+| [vuetify](../catalog/technologies/v/vuetify/) | css | — |
 | [waku](../catalog/technologies/w/waku/) | javascript, css, serverTiming, responseHeaders | — |
 | [webflow](../catalog/technologies/w/webflow/) | timing | — |
 | [woocommerce](../catalog/technologies/w/woocommerce/) | css, javascript, serverTiming, responseHeaders | — |

@@ -52,7 +52,7 @@ Check structural hits separately from exact vote qualification.
 
 ## Comparing development cases
 
-Use [prepare and submit](detector-handoffs.md) for delegated drafts. For manual comparisons choose a unique snapshot path and repeat the same draft and flags. Edit between the last two commands.
+Use [prepare and submit](detector-handoffs.md) for controlled trial drafts. For manual comparisons choose a unique snapshot path and repeat the same draft and flags. Edit between the last two commands.
 
 ```sh
 vp run optional install rendered

@@ -2,7 +2,11 @@
   "positive": [
     "<div class=\"v-application\"><div class=\"v-application__wrap\">",
     "<button class=\"v-btn\"><span class=\"v-btn__content\">",
-    "<article class=\"v-card\"><span class=\"v-card__underlay\"></span></article>"
+    "<article class=\"v-card\"><span class=\"v-card__underlay\"></span></article>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/vuetify@4.4.1/dist/vuetify.min.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/vuetify@4.4.1/dist/vuetify.min.css\">"
   ],
-  "negative": []
+  "negative": [
+    "<script src=\"https://unpkg.com/vue@3/dist/vue.global.js\"></script><link rel=\"stylesheet\" href=\"/dist/vuetify.min.css\">"
+  ]
 }

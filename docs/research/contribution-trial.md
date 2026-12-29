@@ -2,7 +2,7 @@
 
 ## Running a delegated catalog batch
 
-Use the [coordinator checklist](../../.agents/skills/fox-dive-batch/SKILL.md) for assignments. See [earlier trials](contribution-history.md) for historical results.
+For controlled trials use the [audit checklist](../../.agents/skills/fox-dive-audit/SKILL.md). Ordinary [category expansion](../../.agents/skills/fox-dive-batch/SKILL.md) skips this protocol. See [earlier trials](contribution-history.md) for historical results.
 
 ### Selecting a category
 

@@ -47,7 +47,7 @@ export function backlogMarkdown() {
 		"",
 		"The [development replay](evaluation.md#catalog-wide-development-check) checks these [dispositions](../" +
 			file +
-			") against the current catalog. Each heading suggests who should run the next experiment. Record the actual worker in the [batch handoff](research/contribution-trial.md#batch-handoffs). A channel can remain inactive even when every combined decision passes.",
+			") against the current catalog. Each heading suggests who should run the next experiment. For independent audits, record the actual worker in the [batch handoff](research/contribution-trial.md#batch-handoffs). A channel can remain inactive even when every combined decision passes.",
 		"",
 	];
 	const byOwner = Object.groupBy(open, (item) => item.owner);

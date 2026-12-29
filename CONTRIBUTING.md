@@ -10,13 +10,7 @@ Follow [setup](README.md#build) and [architecture](docs/architecture.md). Test n
 
 ### Short author path
 
-Use Node 26.8+ and `vp install --frozen-lockfile`. Pick a [profile](docs/research/profiles.md) and [entry files](catalog/README.md). For trusted delegated drafts follow [handoffs](docs/detector-handoffs.md).
-
-```sh
-vp exec node tools/catalog/cli.mts prepare "$draft" "$work"
-# Edit the draft and add a regression case. Rebuild changed scanner inputs.
-vp exec node tools/catalog/cli.mts submit "$draft" "$work"
-```
+Use Node 26.8+ and `vp install --frozen-lockfile`. Pick a [profile](docs/research/profiles.md) and [entry files](catalog/README.md). Start with a representative use and a realistic lookalike. Follow the evidence that distinguishes them. Save [formal handoffs](docs/detector-handoffs.md) for independent trials.
 
 ### 1. Define the claim and check the source
 
@@ -37,11 +31,11 @@ Original rules and synthetic fixtures can detect proprietary products. Check cop
 
 ### 2. Establish a baseline
 
-Freeze the untouched entry outside its directory. Use matching [evaluation flags](docs/evaluation.md#comparing-development-cases) throughout.
+Run focused checks on the original when correcting behavior. For a saved comparison, freeze outside the entry and use matching [evaluation flags](docs/evaluation.md#comparing-development-cases) throughout.
 
 #### Reproduce a correction report
 
-Reproduce the [reported steps](README.md#report-a-detection-issue). After freezing, add a minimal failing case and the closest plausible control.
+Reproduce the [reported steps](README.md#report-a-detection-issue). Add a minimal failing case and the closest plausible control.
 
 #### Try a page detector
 
@@ -59,7 +53,7 @@ vp run catalog inspect "$draft"
 
 ### 3. Choose and implement evidence
 
-Keep product-specific declarations. Reserve negatives for genuine collisions. Use `"negative": []` if none apply. Test generic parser boundaries centrally. Check another activation path that bypasses the first signal.
+Keep product-specific declarations. Reserve negatives for genuine collisions. Use `"negative": []` if none apply. Test generic parser boundaries centrally. Test another path when it could change the attribution.
 
 ### 4. Review reference fingerprints when applicable
 
@@ -67,8 +61,8 @@ Follow [reference authoring](docs/fingerprints.md#author-a-reference). Pause aro
 
 ### 5. Compare and submit
 
-Run `vp run catalog inspect ID` or inspect the draft path. Compare against the freeze, separating fixed regressions, recoveries, unresolved cases, control hits and new cases. Report limitations.
+Run `vp run catalog inspect ID` or inspect the draft path. Check what changed with `vp exec node tools/catalog/cli.mts evaluate ID --json`. For saved comparisons separate existing cases from additions. Report limitations.
 
 ## Who verifies what?
 
-Authors own focused checks. Reviewers verify attribution and evaluators independently replay unseen cases. Solo contributors or [batch coordinators](docs/research/contribution-trial.md#decide-and-verify-integration) run `vp run verify` once after integration and the [catalog replay](docs/evaluation.md#catalog-wide-development-check) for detector or collector changes.
+Contributors run focused checks. Review the combined changes for attribution and regressions. Solo contributors or coordinators run `vp run verify` and the [catalog replay](docs/evaluation.md#catalog-wide-development-check) once per integrated detector or collector batch. [Independent trials](docs/research/contribution-trial.md#batch-handoffs) additionally require frozen evidence and separate reviewers and evaluators.

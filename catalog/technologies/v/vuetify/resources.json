@@ -1,0 +1,23 @@
+[
+  {
+    "key": "vuetifyDistribution",
+    "package": "vuetify",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script",
+      "stylesheet"
+    ],
+    "files": [
+      "dist/vuetify.js",
+      "dist/vuetify.min.js",
+      "dist/vuetify.esm.js",
+      "dist/vuetify.css",
+      "dist/vuetify.min.css"
+    ],
+    "reason": "Vuetify script or stylesheet declared or observed on a package CDN.",
+    "specificity": "distinctive"
+  }
+]

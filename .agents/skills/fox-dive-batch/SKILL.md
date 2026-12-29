@@ -1,15 +1,14 @@
 ---
 name: fox-dive-batch
-description: Coordinate a delegated Fox Dive detector expansion, release coverage batch or independent validation round. For a single detector edit, use the contributor checklist directly.
+description: Coordinate ordinary Fox Dive catalog expansion across related technologies. Use fox-dive-audit for controlled independent trials.
 ---
 
-# Coordinate a Fox Dive batch
+# Expand a category
 
-Use this checklist when delegation is authorized. Read [AGENTS.md](../../../AGENTS.md) and follow the one canonical protocol in [batch handoffs](../../../docs/research/contribution-trial.md#batch-handoffs). Respect the user's model choices, scope and stopping point.
+Give each contributor a coherent ecosystem and a user question. Put current priorities and constraints in the assignment. Respect delegation permissions and model choices. A solo contributor can follow the same approach.
 
-1. Confirm delegation, scope and stopping point. Survey [gaps](../../../docs/backlog.md#open-development-cases) using [profiles](../../../docs/research/profiles.md). Group related comparisons.
-2. Assign distinct author, reviewer, evaluator and coordinator. Prefer GPT-6.2 Sol at medium effort for moderate release and control tasks when available. Give each worker only the inputs needed for its role.
-3. Freeze claims, original digest and private evidence before authoring. Resolve artwork before sealing. Run `batch FILE` after every handoff. Follow its missing-case instructions.
-4. Share [build setup](../../../docs/detector-builds.md) and [author commands](../../../docs/detector-handoffs.md). Keep the author and reviewer across corrections. Send row references and deltas. Record actual artifact owners and reassign incomplete work.
-5. Verify disputed evidence, exclusions and attribution directly. Refresh exposed holdouts. Stop unsupported passes. Escalate repeated collection failures with a minimal reproduction.
-6. Integrate reviewed bytes only. Run [final checks](../../../docs/research/contribution-trial.md#decide-and-verify-integration), archive receipts and report unresolved gaps.
+- Survey existing coverage and lookalikes together. Reuse sources, fixtures and controls across related products. A positive for one may expose a collision in another.
+- Choose the next change by its likely benefit to users. Leave adequate detectors alone. When a remaining variant needs speculative attribution or custom machinery, record a short TODO and consider the next opportunity.
+- Keep parallel drafts isolated by technology ID. Follow the [author path](../../../CONTRIBUTING.md#catalog-changes). Return a batch summary of changes, evidence, risks and deferrals.
+- Review the combined diff. Focus on broad matches, shared code, attribution, licensing and regressions. Reproduce disputed cases. Drop an unsafe rule without blocking unrelated improvements.
+- Integrate accepted edits together and run [shared checks](../../../CONTRIBUTING.md#who-verifies-what) once. Reserve the [audit](../fox-dive-audit/SKILL.md) for independent quality measurement or an explicit trial.

@@ -15,8 +15,8 @@
 
 Choose from available evidence even when the existing detector uses another channel. Try declarations, constrained paths and distinctive bindings first. For valuable gaps test a small reference selection on real shipped bundles against near neighbors. Escalate custom Rust analyzers and new collection capabilities separately.
 
-Stop at coverage, a capability limit or two iterations without reliable gains. Explain abstentions and the next experiment.
+Move on when another opportunity offers more value. Leave a short TODO for useful gaps.
 
 ## Independent channel coverage
 
-Isolate each claimed channel. Test requests separately from markup and confirm which check fired.
+For independent audits, isolate each claimed channel. Test requests separately from markup and confirm which check fired.

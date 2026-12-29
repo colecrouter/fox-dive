@@ -17,3 +17,11 @@ One iteration. On fixed inputs, 4/4 positives and 0/4 controls matched. On added
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/vuetify.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Hosted distributions
+
+Checked the [Vuetify 4.4.1 distribution](https://www.npmjs.com/package/vuetify/v/4.4.1) in the rendered workspace. Like Element Plus, Vuetify can appear before components mount. Match package paths on jsDelivr and unpkg. A local filename alongside Vue alone is ambiguous.
+
+On December 29, 2026, one pass from bd26afa retained 6 positives and 3 clear controls. Two declarations and two simulated timing entries matched. The added Vue control stayed clear. Secondary findings included Vue and jsDelivr.
+
+TODO: Investigate a distinctive theme signature for self-hosted styles if common deployments need it.
