@@ -1,13 +1,9 @@
 {
-  "name": "formik",
-  "layers": [
-    "client"
-  ],
-  "functions": [
-    "forms"
-  ],
-  "package": "formik",
-  "status": "experimental",
-  "statusReason": "Check Redoc votes against bundled dependencies and verify ownership with source maps.",
-  "library": true
+	"name": "formik",
+	"layers": ["client"],
+	"functions": ["forms"],
+	"package": "formik",
+	"status": "experimental",
+	"statusReason": "Bundled applications and published browser builds passed one independent holdout. Small leaf-only imports can fall below the threshold.",
+	"library": true
 }

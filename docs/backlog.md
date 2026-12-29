@@ -270,9 +270,9 @@ Evidence — fingerprint. Check rrweb Player attribution against independent com
 
 ### [formik](../catalog/technologies/f/formik/)
 
-Evidence — fingerprint. Check Redoc votes against bundled dependencies and verify ownership with source maps.
+Evidence — fingerprint. Bundled applications and published browser builds passed one independent holdout. Small leaf-only imports can fall below the threshold.
 
-- No research record.
+- resources — CDN script URLs for formik.umd.production.min.js exist on older 2.0–2.1 releases, but bundled applications rename assets and Formik 2.2+ dropped UMD distributions from npm dist.
 
 ### [joi](../catalog/technologies/j/joi/)
 

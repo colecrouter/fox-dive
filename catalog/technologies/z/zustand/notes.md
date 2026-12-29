@@ -44,6 +44,8 @@ Round three retained all 172 positives from the 191-build local matrix in both s
 
 Round four recovers the five disclosed production assets with numeric requests, including the Next.js webpack IE 11 chunk, and the reduced guarded control. The missing-guard, different-export and wrong-value controls stay clear. Both scanner modes retain all 172 hits from the earlier 191-build local matrix. The reviewer reported 33 losses among 51 code-split ES5 builds, outside the disclosed asset set. The three-pass unsafe-Terser alias remains a known miss.
 
+TODO: external Babel `transform-runtime` helper calls such as `(0, o.A)(value)`, without an `undefined` guard, are not accepted. A later candidate that accepted them also accepted three existing near-miss tests, so it was not adopted. Next, verify the helper source (`@babel/runtime/helpers/typeof`) before accepting the call.
+
 ## Popup icon
 
 [Source artwork](https://github.com/pmndrs/zustand/blob/6fd8b3920fcfeab8d3b977db40e548ff66e5264b/examples/demo/public/favicon.ico). Copyright (c) 2019 Paul Henschel. [MIT](https://github.com/pmndrs/zustand/blob/6fd8b3920fcfeab8d3b977db40e548ff66e5264b/LICENSE). Rendered the project favicon as a 40 px PNG. See the [packaged credits](../../../../apps/extension/public/ICON-CREDITS.txt).

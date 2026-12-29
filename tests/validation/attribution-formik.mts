@@ -105,13 +105,10 @@ try {
 			assert(!scripts[0].error, scripts[0].error);
 			const formik = findings.find((hit) => hit.name === "formik") ?? null;
 			const qualification = qualifications.find((q) => q.name === "formik") ?? null;
-			const confirms: boolean = mode === "development" && id !== "react";
+			const confirms: boolean = mode === "development" && id === "formik";
 			assert.equal(formik?.decision?.confidence ?? null, confirms ? "confirmed" : null);
 			if (mode === "development" && id === "babel") {
-				assert.deepEqual(
-					[...new Set(qualification?.votes.map((vote) => vote.base))].sort(),
-					[17, 18],
-				);
+				assert.deepEqual(qualification?.votes ?? [], []);
 			}
 			const url = "https://" + id + "-" + minify + ".invalid/";
 			const html =

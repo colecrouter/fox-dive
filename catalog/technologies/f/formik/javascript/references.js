@@ -1,4 +1,5 @@
 // Reference data only. Adapted from readable and minified builds, with isolated function wrappers and formatting.
+// Filtered to Formik-specific functions; shared compiler helpers and generic utilities removed.
 // See REFERENCES-LICENSE.txt for upstream notices.
 /**
  * @package formik
@@ -6,83 +7,6 @@
  * @source https://unpkg.com/formik@2.4.9/dist/formik.esm.js
  * @license Apache-2.0
  */
-/** @line 11 */
-(function _extends() {
-	_extends =
-		Object.assign ||
-		function (target) {
-			for (var i = 1; i < arguments.length; i++) {
-				var source = arguments[i];
-				for (var key in source) {
-					if (Object.prototype.hasOwnProperty.call(source, key)) {
-						target[key] = source[key];
-					}
-				}
-			}
-			return target;
-		};
-	return _extends.apply(this, arguments);
-});
-/** @line 11 */
-(function T() {
-	return (
-		(T =
-			Object.assign ||
-			function (e) {
-				for (var r = 1; r < arguments.length; r++) {
-					var t = arguments[r];
-					for (var o in t) Object.prototype.hasOwnProperty.call(t, o) && (e[o] = t[o]);
-				}
-				return e;
-			}),
-		T.apply(this, arguments)
-	);
-});
-/** @line 11 */
-(function rr() {
-	return (rr =
-		Object.assign ||
-		function (e) {
-			for (var t = 1; t < arguments.length; t++) {
-				var r = arguments[t];
-				for (var n in r) Object.prototype.hasOwnProperty.call(r, n) && (e[n] = r[n]);
-			}
-			return e;
-		}).apply(this, arguments);
-});
-/** @line 35 */
-(function _objectWithoutPropertiesLoose(source, excluded) {
-	if (source == null) return {};
-	var target = {};
-	var sourceKeys = Object.keys(source);
-	var key, i;
-	for (i = 0; i < sourceKeys.length; i++) {
-		key = sourceKeys[i];
-		if (excluded.indexOf(key) >= 0) continue;
-		target[key] = source[key];
-	}
-	return target;
-});
-/** @line 35 */
-(function $(e, r) {
-	if (e == null) return {};
-	var t = {},
-		o = Object.keys(e),
-		n,
-		i;
-	for (i = 0; i < o.length; i++) ((n = o[i]), !(r.indexOf(n) >= 0) && (t[n] = e[n]));
-	return t;
-});
-/** @line 35 */
-(function ro(e, t) {
-	if (null == e) return {};
-	var r,
-		n,
-		o = {},
-		i = Object.keys(e);
-	for (n = 0; n < i.length; n++) ((r = i[n]), t.indexOf(r) >= 0 || (o[r] = e[r]));
-	return o;
-});
 /** @line 62 */
 (function useFormikContext() {
 	var formik = (0, import_react.useContext)(FormikContext);
@@ -95,150 +19,6 @@
 			: tiny_warning_esm_default(false)
 		: void 0;
 	return formik;
-});
-/** @line 126 */
-(function getActiveElement(doc) {
-	doc = doc || (typeof document !== "undefined" ? document : void 0);
-	if (typeof doc === "undefined") {
-		return null;
-	}
-	try {
-		return doc.activeElement || doc.body;
-	} catch (e) {
-		return doc.body;
-	}
-});
-/** @line 143 */
-(function getIn(obj, key, def, p) {
-	if (p === void 0) {
-		p = 0;
-	}
-	var path = toPath_default(key);
-	while (obj && p < path.length) {
-		obj = obj[path[p++]];
-	}
-	if (p !== path.length && !obj) {
-		return def;
-	}
-	return obj === void 0 ? def : obj;
-});
-/** @line 143 */
-(function b(e, r, t, o) {
-	o === void 0 && (o = 0);
-	for (var n = tt(r); e && o < n.length;) e = e[n[o++]];
-	return (o !== n.length && !e) || e === void 0 ? t : e;
-});
-/** @line 143 */
-(function rg(e, t, r, n) {
-	void 0 === n && (n = 0);
-	for (var o = re(t); e && n < o.length;) e = e[o[n++]];
-	return n === o.length || e ? (void 0 === e ? r : e) : r;
-});
-/** @line 186 */
-(function setIn(obj, path, value) {
-	var res = clone_default(obj);
-	var resVal = res;
-	var i = 0;
-	var pathArray = toPath_default(path);
-	for (; i < pathArray.length - 1; i++) {
-		var currentPath = pathArray[i];
-		var currentObj = getIn(obj, pathArray.slice(0, i + 1));
-		if (currentObj && (isObject2(currentObj) || Array.isArray(currentObj))) {
-			resVal = resVal[currentPath] = clone_default(currentObj);
-		} else {
-			var nextPath = pathArray[i + 1];
-			resVal = resVal[currentPath] = isInteger(nextPath) && Number(nextPath) >= 0 ? [] : {};
-		}
-	}
-	if ((i === 0 ? obj : resVal)[pathArray[i]] === value) {
-		return obj;
-	}
-	if (value === void 0) {
-		delete resVal[pathArray[i]];
-	} else {
-		resVal[pathArray[i]] = value;
-	}
-	if (i === 0 && value === void 0) {
-		delete res[pathArray[i]];
-	}
-	return res;
-});
-/** @line 186 */
-(function K(e, r, t) {
-	for (var o = et(e), n = o, i = 0, a = tt(r); i < a.length - 1; i++) {
-		var s = a[i],
-			f = b(e, a.slice(0, i + 1));
-		if (f && (te(f) || Array.isArray(f))) n = n[s] = et(f);
-		else {
-			var d = a[i + 1];
-			n = n[s] = qo(d) && Number(d) >= 0 ? [] : {};
-		}
-	}
-	return (i === 0 ? e : n)[a[i]] === t
-		? e
-		: (t === void 0 ? delete n[a[i]] : (n[a[i]] = t), i === 0 && t === void 0 && delete o[a[i]], o);
-});
-/** @line 186 */
-(function rS(e, t, r) {
-	for (var n = tZ(e), o = n, i = 0, a = re(t); i < a.length - 1; i++) {
-		var u = a[i],
-			c = rg(e, a.slice(0, i + 1));
-		if (c && (rp(c) || Array.isArray(c))) o = o[u] = tZ(c);
-		else {
-			var s = a[i + 1];
-			o = o[u] = rd(s) && Number(s) >= 0 ? [] : {};
-		}
-	}
-	return (0 === i ? e : o)[a[i]] === r
-		? e
-		: (void 0 === r ? delete o[a[i]] : (o[a[i]] = r), 0 === i && void 0 === r && delete n[a[i]], n);
-});
-/** @line 232 */
-(function setNestedObjectValues(object, value, visited, response) {
-	if (visited === void 0) {
-		visited = /* @__PURE__ */ new WeakMap();
-	}
-	if (response === void 0) {
-		response = {};
-	}
-	for (var _i = 0, _Object$keys = Object.keys(object); _i < _Object$keys.length; _i++) {
-		var k = _Object$keys[_i];
-		var val = object[k];
-		if (isObject2(val)) {
-			if (!visited.get(val)) {
-				visited.set(val, true);
-				response[k] = Array.isArray(val) ? [] : {};
-				setNestedObjectValues(val, value, visited, response[k]);
-			}
-		} else {
-			response[k] = value;
-		}
-	}
-	return response;
-});
-/** @line 232 */
-(function ct(e, r, t, o) {
-	(t === void 0 && (t = new WeakMap()), o === void 0 && (o = {}));
-	for (var n = 0, i = Object.keys(e); n < i.length; n++) {
-		var a = i[n],
-			s = e[a];
-		te(s)
-			? t.get(s) || (t.set(s, !0), (o[a] = Array.isArray(s) ? [] : {}), ct(s, r, t, o[a]))
-			: (o[a] = r);
-	}
-	return o;
-});
-/** @line 232 */
-(function rj(e, t, r, n) {
-	(void 0 === r && (r = new WeakMap()), void 0 === n && (n = {}));
-	for (var o = 0, i = Object.keys(e); o < i.length; o++) {
-		var a = i[o],
-			u = e[a];
-		rp(u)
-			? r.get(u) || (r.set(u, !0), (n[a] = Array.isArray(u) ? [] : {}), rj(u, t, r, n[a]))
-			: (n[a] = t);
-	}
-	return n;
 });
 /** @line 262 */
 (function formikReducer(state, msg) {
@@ -2220,24 +2000,6 @@
 	});
 });
 /** @line 398 */
-(function (action) {
-	var prev = stateRef.current;
-	stateRef.current = formikReducer(prev, action);
-	if (prev !== stateRef.current)
-		setIteration(function (x) {
-			return x + 1;
-		});
-});
-/** @line 398 */
-(function (u) {
-	var p = Ve.current;
-	((Ve.current = il(p, u)),
-		p !== Ve.current &&
-			Ce(function (m) {
-				return m + 1;
-			}));
-});
-/** @line 398 */
 (function (e) {
 	var t = g.current;
 	((g.current = (function (e, t) {
@@ -2282,124 +2044,6 @@
 			_(function (e) {
 				return e + 1;
 			}));
-});
-/** @line 406 */
-(function (values, field) {
-	return new Promise(function (resolve, reject) {
-		var maybePromisedErrors = props.validate(values, field);
-		if (maybePromisedErrors == null) {
-			resolve(emptyErrors);
-		} else if (isPromise(maybePromisedErrors)) {
-			maybePromisedErrors.then(
-				function (errors) {
-					resolve(errors || emptyErrors);
-				},
-				function (actualException) {
-					if (false) {
-						console.warn(
-							"Warning: An unhandled error was caught during validation in <Formik validate />",
-							actualException,
-						);
-					}
-					reject(actualException);
-				},
-			);
-		} else {
-			resolve(maybePromisedErrors);
-		}
-	});
-});
-/** @line 406 */
-(function (u, p) {
-	return new Promise(function (m, v) {
-		var g = l.validate(u, p);
-		g == null
-			? m(fe)
-			: Ar(g)
-				? g.then(
-						function (S) {
-							m(S || fe);
-						},
-						function (S) {
-							v(S);
-						},
-					)
-				: m(g);
-	});
-});
-/** @line 406 */
-(function (e, t) {
-	return new Promise(function (r, n) {
-		var o = p.validate(e, t);
-		null == o
-			? r(rE)
-			: rm(o)
-				? o.then(
-						function (e) {
-							r(e || rE);
-						},
-						function (e) {
-							n(e);
-						},
-					)
-				: r(o);
-	});
-});
-/** @line 407 */
-(function (resolve, reject) {
-	var maybePromisedErrors = props.validate(values, field);
-	if (maybePromisedErrors == null) {
-		resolve(emptyErrors);
-	} else if (isPromise(maybePromisedErrors)) {
-		maybePromisedErrors.then(
-			function (errors) {
-				resolve(errors || emptyErrors);
-			},
-			function (actualException) {
-				if (false) {
-					console.warn(
-						"Warning: An unhandled error was caught during validation in <Formik validate />",
-						actualException,
-					);
-				}
-				reject(actualException);
-			},
-		);
-	} else {
-		resolve(maybePromisedErrors);
-	}
-});
-/** @line 407 */
-(function (m, v) {
-	var g = l.validate(u, p);
-	g == null
-		? m(fe)
-		: Ar(g)
-			? g.then(
-					function (S) {
-						m(S || fe);
-					},
-					function (S) {
-						v(S);
-					},
-				)
-			: m(g);
-});
-/** @line 407 */
-(function (r, n) {
-	var o = p.validate(e, t);
-	null == o
-		? r(rE)
-		: rm(o)
-			? o.then(
-					function (e) {
-						r(e || rE);
-					},
-					function (e) {
-						n(e);
-					},
-				)
-			: r(o);
 });
 /** @line 432 */
 (function (values, field) {
@@ -2461,49 +2105,6 @@
 			},
 		);
 	});
-});
-/** @line 436 */
-(function (resolve, reject) {
-	promise.then(
-		function () {
-			resolve(emptyErrors);
-		},
-		function (err) {
-			if (err.name === "ValidationError") {
-				resolve(yupToFormErrors(err));
-			} else {
-				if (false) {
-					console.warn(
-						"Warning: An unhandled error was caught during validation in <Formik validationSchema />",
-						err,
-					);
-				}
-				reject(err);
-			}
-		},
-	);
-});
-/** @line 436 */
-(function (S, D) {
-	g.then(
-		function () {
-			S(fe);
-		},
-		function (X) {
-			X.name === "ValidationError" ? S(Jo(X)) : D(X);
-		},
-	);
-});
-/** @line 436 */
-(function (e, t) {
-	o.then(
-		function () {
-			e(rE);
-		},
-		function (r) {
-			"ValidationError" === r.name ? e(rw(r)) : t(r);
-		},
-	);
 });
 /** @line 439 */
 (function (err) {
@@ -2600,70 +2201,6 @@
 		return ("DO_NOT_DELETE_YOU_WILL_BE_FIRED" === r || (r && (e = rS(e, t[n], r))), e);
 	}, {});
 });
-/** @line 486 */
-(function (values) {
-	return Promise.all([
-		runFieldLevelValidations(values),
-		props.validationSchema ? runValidationSchema(values) : {},
-		props.validate ? runValidateHandler(values) : {},
-	]).then(function (_ref2) {
-		var fieldErrors = _ref2[0],
-			schemaErrors = _ref2[1],
-			validateErrors = _ref2[2];
-		var combinedErrors = es_default.all([fieldErrors, schemaErrors, validateErrors], {
-			arrayMerge,
-		});
-		return combinedErrors;
-	});
-});
-/** @line 486 */
-(function (u) {
-	return Promise.all([mt(u), l.validationSchema ? Cr(u) : {}, l.validate ? pt(u) : {}]).then(
-		function (p) {
-			var m = p[0],
-				v = p[1],
-				g = p[2],
-				S = $e.all([m, v, g], { arrayMerge: al });
-			return S;
-		},
-	);
-});
-/** @line 486 */
-(function (e) {
-	return Promise.all([w(e), p.validationSchema ? O(e) : {}, p.validate ? E(e) : {}]).then(
-		function (e) {
-			var t = e[0],
-				r = e[1],
-				n = e[2];
-			return T.all([t, r, n], { arrayMerge: rC });
-		},
-	);
-});
-/** @line 487 */
-(function (_ref2) {
-	var fieldErrors = _ref2[0],
-		schemaErrors = _ref2[1],
-		validateErrors = _ref2[2];
-	var combinedErrors = es_default.all([fieldErrors, schemaErrors, validateErrors], {
-		arrayMerge,
-	});
-	return combinedErrors;
-});
-/** @line 487 */
-(function (p) {
-	var m = p[0],
-		v = p[1],
-		g = p[2],
-		S = $e.all([m, v, g], { arrayMerge: al });
-	return S;
-});
-/** @line 487 */
-(function (e) {
-	var t = e[0],
-		r = e[1],
-		n = e[2];
-	return T.all([t, r, n], { arrayMerge: rC });
-});
 /** @line 498 */
 (function (values) {
 	if (values === void 0) {
@@ -2728,24 +2265,6 @@
 		});
 	}
 	return combinedErrors;
-});
-/** @line 522 */
-(function () {
-	if (
-		validateOnMount &&
-		isMounted.current === true &&
-		(0, import_react_fast_compare.default)(initialValues.current, props.initialValues)
-	) {
-		validateFormWithHighPriority(initialValues.current);
-	}
-});
-/** @line 522 */
-(function () {
-	a && N.current === !0 && (0, re.default)(_.current, l.initialValues) && z(_.current);
-});
-/** @line 522 */
-(function () {
-	a && !0 === m.current && (0, tQ.default)(d.current, p.initialValues) && R(d.current);
 });
 /** @line 527 */
 (function (nextState) {
@@ -2899,35 +2418,6 @@
 			submitCount: e && e.submitCount && "number" == typeof e.submitCount ? e.submitCount : 0,
 		},
 	});
-});
-/** @line 564 */
-(function () {
-	if (
-		isMounted.current === true &&
-		!(0, import_react_fast_compare.default)(initialValues.current, props.initialValues)
-	) {
-		if (enableReinitialize) {
-			initialValues.current = props.initialValues;
-			resetForm();
-			if (validateOnMount) {
-				validateFormWithHighPriority(initialValues.current);
-			}
-		}
-	}
-});
-/** @line 564 */
-(function () {
-	N.current === !0 &&
-		!(0, re.default)(_.current, l.initialValues) &&
-		d &&
-		((_.current = l.initialValues), Ne(), a && z(_.current));
-});
-/** @line 564 */
-(function () {
-	!0 === m.current &&
-		!(0, tQ.default)(d.current, p.initialValues) &&
-		s &&
-		((d.current = p.initialValues), C(), a && R(d.current));
 });
 /** @line 576 */
 (function () {
@@ -3346,44 +2836,6 @@
 		(void 0 === r ? o : r) ? R(S.values) : Promise.resolve()
 	);
 });
-/** @line 788 */
-(function (e, path) {
-	if (e.persist) {
-		e.persist();
-	}
-	var _e$target = e.target,
-		name = _e$target.name,
-		id = _e$target.id,
-		outerHTML = _e$target.outerHTML;
-	var field = path ? path : name ? name : id;
-	if (!field && false) {
-		warnAboutMissingIdentifier({
-			htmlContent: outerHTML,
-			documentationAnchorLink: "handleblur-e-any--void",
-			handlerName: "handleBlur",
-		});
-	}
-	setFieldTouched(field, true);
-});
-/** @line 788 */
-(function (u, p) {
-	u.persist && u.persist();
-	var m = u.target,
-		v = m.name,
-		g = m.id,
-		S = m.outerHTML,
-		D = p || v || g;
-	pe(D, !0);
-});
-/** @line 788 */
-(function (e, t) {
-	e.persist && e.persist();
-	var r = e.target,
-		n = r.name,
-		o = r.id,
-		i = (r.outerHTML, t || n || o);
-	L(i, !0);
-});
 /** @line 818 */
 (function (stateOrCb) {
 	if (isFunction2(stateOrCb)) {
@@ -3622,22 +3074,6 @@
 			console.warn("Warning: An unhandled error was caught from submitForm()", e);
 		}));
 });
-/** @line 959 */
-(function (e) {
-	if (e && e.preventDefault && isFunction2(e.preventDefault)) {
-		e.preventDefault();
-	}
-	if (e && e.stopPropagation && isFunction2(e.stopPropagation)) {
-		e.stopPropagation();
-	}
-	resetForm();
-});
-/** @line 959 */
-(function (u) {
-	(u && u.preventDefault && P(u.preventDefault) && u.preventDefault(),
-		u && u.stopPropagation && P(u.stopPropagation) && u.stopPropagation(),
-		Ne());
-});
 /** @line 970 */
 (function (name) {
 	return {
@@ -3647,34 +3083,6 @@
 		initialValue: getIn(initialValues.current, name),
 		initialTouched: !!getIn(initialTouched.current, name),
 		initialError: getIn(initialErrors.current, name),
-	};
-});
-/** @line 980 */
-(function (name) {
-	return {
-		setValue: function setValue(value, shouldValidate) {
-			return setFieldValue(name, value, shouldValidate);
-		},
-		setTouched: function setTouched2(value, shouldValidate) {
-			return setFieldTouched(name, value, shouldValidate);
-		},
-		setError: function setError(value) {
-			return setFieldError(name, value);
-		},
-	};
-});
-/** @line 980 */
-(function (u) {
-	return {
-		setValue: function (m, v) {
-			return le(u, m, v);
-		},
-		setTouched: function (m, v) {
-			return pe(u, m, v);
-		},
-		setError: function (m) {
-			return Ue(u, m);
-		},
 	};
 });
 /** @line 993 */
@@ -3751,36 +3159,6 @@
 				: "select" === u && c && ((o.value = o.value || []), (o.multiple = !0));
 	}
 	return o;
-});
-/** @line 1031 */
-(function () {
-	return typeof isInitialValid !== "undefined"
-		? dirty
-			? state.errors && Object.keys(state.errors).length === 0
-			: isInitialValid !== false && isFunction2(isInitialValid)
-				? isInitialValid(props)
-				: isInitialValid
-		: state.errors && Object.keys(state.errors).length === 0;
-});
-/** @line 1031 */
-(function () {
-	return typeof s < "u"
-		? Mr
-			? F.errors && Object.keys(F.errors).length === 0
-			: s !== !1 && P(s)
-				? s(l)
-				: s
-		: F.errors && Object.keys(F.errors).length === 0;
-});
-/** @line 1031 */
-(function () {
-	return void 0 !== u
-		? et
-			? S.errors && 0 === Object.keys(S.errors).length
-			: !1 !== u && rf(u)
-				? u(p)
-				: u
-		: S.errors && 0 === Object.keys(S.errors).length;
 });
 /** @line 1071 */
 (function Formik(props) {
@@ -3943,238 +3321,6 @@
 	void 0 === r && (r = !1);
 	var o = rR(e);
 	return t[r ? "validateSync" : "validate"](o, { abortEarly: !1, context: n || o });
-});
-/** @line 1155 */
-(function prepareDataForValidation(values) {
-	var data = Array.isArray(values) ? [] : {};
-	for (var k in values) {
-		if (Object.prototype.hasOwnProperty.call(values, k)) {
-			var key = String(k);
-			if (Array.isArray(values[key]) === true) {
-				data[key] = values[key].map(function (value) {
-					if (Array.isArray(value) === true || isPlainObject_default(value)) {
-						return prepareDataForValidation(value);
-					} else {
-						return value !== "" ? value : void 0;
-					}
-				});
-			} else if (isPlainObject_default(values[key])) {
-				data[key] = prepareDataForValidation(values[key]);
-			} else {
-				data[key] = values[key] !== "" ? values[key] : void 0;
-			}
-		}
-	}
-	return data;
-});
-/** @line 1155 */
-(function Or(e) {
-	var r = Array.isArray(e) ? [] : {};
-	for (var t in e)
-		if (Object.prototype.hasOwnProperty.call(e, t)) {
-			var o = String(t);
-			Array.isArray(e[o]) === !0
-				? (r[o] = e[o].map(function (n) {
-						return Array.isArray(n) === !0 || kr(n) ? Or(n) : n !== "" ? n : void 0;
-					}))
-				: kr(e[o])
-					? (r[o] = Or(e[o]))
-					: (r[o] = e[o] !== "" ? e[o] : void 0);
-		}
-	return r;
-});
-/** @line 1155 */
-(function rR(e) {
-	var t = Array.isArray(e) ? [] : {};
-	for (var r in e)
-		if (Object.prototype.hasOwnProperty.call(e, r)) {
-			var n = String(r);
-			!0 === Array.isArray(e[n])
-				? (t[n] = e[n].map(function (e) {
-						return !0 === Array.isArray(e) || W(e) ? rR(e) : "" !== e ? e : void 0;
-					}))
-				: W(e[n])
-					? (t[n] = rR(e[n]))
-					: (t[n] = "" !== e[n] ? e[n] : void 0);
-		}
-	return t;
-});
-/** @line 1163 */
-(function (value) {
-	if (Array.isArray(value) === true || isPlainObject_default(value)) {
-		return prepareDataForValidation(value);
-	} else {
-		return value !== "" ? value : void 0;
-	}
-});
-/** @line 1163 */
-(function (n) {
-	return Array.isArray(n) === !0 || kr(n) ? Or(n) : n !== "" ? n : void 0;
-});
-/** @line 1163 */
-(function (e) {
-	return !0 === Array.isArray(e) || W(e) ? rR(e) : "" !== e ? e : void 0;
-});
-/** @line 1185 */
-(function arrayMerge(target, source, options) {
-	var destination = target.slice();
-	source.forEach(function merge(e, i) {
-		if (typeof destination[i] === "undefined") {
-			var cloneRequested = options.clone !== false;
-			var shouldClone = cloneRequested && options.isMergeableObject(e);
-			destination[i] = shouldClone ? es_default(Array.isArray(e) ? [] : {}, e, options) : e;
-		} else if (options.isMergeableObject(e)) {
-			destination[i] = es_default(target[i], e, options);
-		} else if (target.indexOf(e) === -1) {
-			destination.push(e);
-		}
-	});
-	return destination;
-});
-/** @line 1185 */
-(function al(e, r, t) {
-	var o = e.slice();
-	return (
-		r.forEach(function (i, a) {
-			if (typeof o[a] > "u") {
-				var s = t.clone !== !1,
-					f = s && t.isMergeableObject(i);
-				o[a] = f ? $e(Array.isArray(i) ? [] : {}, i, t) : i;
-			} else t.isMergeableObject(i) ? (o[a] = $e(e[a], i, t)) : e.indexOf(i) === -1 && o.push(i);
-		}),
-		o
-	);
-});
-/** @line 1185 */
-(function rC(e, t, r) {
-	var n = e.slice();
-	return (
-		t.forEach(function (t, o) {
-			if (void 0 === n[o]) {
-				var i = !1 !== r.clone && r.isMergeableObject(t);
-				n[o] = i ? T(Array.isArray(t) ? [] : {}, t, r) : t;
-			} else r.isMergeableObject(t) ? (n[o] = T(e[o], t, r)) : -1 === e.indexOf(t) && n.push(t);
-		}),
-		n
-	);
-});
-/** @line 1187 */
-(function merge(e, i) {
-	if (typeof destination[i] === "undefined") {
-		var cloneRequested = options.clone !== false;
-		var shouldClone = cloneRequested && options.isMergeableObject(e);
-		destination[i] = shouldClone ? es_default(Array.isArray(e) ? [] : {}, e, options) : e;
-	} else if (options.isMergeableObject(e)) {
-		destination[i] = es_default(target[i], e, options);
-	} else if (target.indexOf(e) === -1) {
-		destination.push(e);
-	}
-});
-/** @line 1187 */
-(function (i, a) {
-	if (typeof o[a] > "u") {
-		var s = t.clone !== !1,
-			f = s && t.isMergeableObject(i);
-		o[a] = f ? $e(Array.isArray(i) ? [] : {}, i, t) : i;
-	} else t.isMergeableObject(i) ? (o[a] = $e(e[a], i, t)) : e.indexOf(i) === -1 && o.push(i);
-});
-/** @line 1187 */
-(function (t, o) {
-	if (void 0 === n[o]) {
-		var i = !1 !== r.clone && r.isMergeableObject(t);
-		n[o] = i ? T(Array.isArray(t) ? [] : {}, t, r) : t;
-	} else r.isMergeableObject(t) ? (n[o] = T(e[o], t, r)) : -1 === e.indexOf(t) && n.push(t);
-});
-/** @line 1213 */
-(function getValueForCheckbox(currentValue, checked, valueProp) {
-	if (typeof currentValue === "boolean") {
-		return Boolean(checked);
-	}
-	var currentArrayOfValues = [];
-	var isValueInArray = false;
-	var index = -1;
-	if (!Array.isArray(currentValue)) {
-		if (!valueProp || valueProp == "true" || valueProp == "false") {
-			return Boolean(checked);
-		}
-	} else {
-		currentArrayOfValues = currentValue;
-		index = currentValue.indexOf(valueProp);
-		isValueInArray = index >= 0;
-	}
-	if (checked && valueProp && !isValueInArray) {
-		return currentArrayOfValues.concat(valueProp);
-	}
-	if (!isValueInArray) {
-		return currentArrayOfValues;
-	}
-	return currentArrayOfValues.slice(0, index).concat(currentArrayOfValues.slice(index + 1));
-});
-/** @line 1213 */
-(function sl(e, r, t) {
-	if (typeof e == "boolean") return !!r;
-	var o = [],
-		n = !1,
-		i = -1;
-	if (Array.isArray(e)) ((o = e), (i = e.indexOf(t)), (n = i >= 0));
-	else if (!t || t == "true" || t == "false") return !!r;
-	return r && t && !n ? o.concat(t) : n ? o.slice(0, i).concat(o.slice(i + 1)) : o;
-});
-/** @line 1256 */
-(function useEventCallback(fn) {
-	var ref = (0, import_react.useRef)(fn);
-	useIsomorphicLayoutEffect(function () {
-		ref.current = fn;
-	});
-	return (0, import_react.useCallback)(function () {
-		for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-			args[_key] = arguments[_key];
-		}
-		return ref.current.apply(void 0, args);
-	}, []);
-});
-/** @line 1256 */
-(function Y(e) {
-	var r = (0, c.useRef)(e);
-	return (
-		fl(function () {
-			r.current = e;
-		}),
-		(0, c.useCallback)(function () {
-			for (var t = arguments.length, o = new Array(t), n = 0; n < t; n++) o[n] = arguments[n];
-			return r.current.apply(void 0, o);
-		}, [])
-	);
-});
-/** @line 1256 */
-(function rP(e) {
-	var t = (0, tJ.useRef)(e);
-	return (
-		rF(function () {
-			t.current = e;
-		}),
-		(0, tJ.useCallback)(function () {
-			for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
-			return t.current.apply(void 0, r);
-		}, [])
-	);
-});
-/** @line 1262 */
-(function () {
-	for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-		args[_key] = arguments[_key];
-	}
-	return ref.current.apply(void 0, args);
-});
-/** @line 1262 */
-(function () {
-	for (var t = arguments.length, o = new Array(t), n = 0; n < t; n++) o[n] = arguments[n];
-	return r.current.apply(void 0, o);
-});
-/** @line 1262 */
-(function () {
-	for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
-	return t.current.apply(void 0, r);
 });
 /** @line 1271 */
 (function useField(propsOrFieldName) {
@@ -4830,28 +3976,6 @@
 		return ((o.displayName = "WithFormik(" + t + ")"), (0, rt.default)(o, e));
 	};
 });
-/** @line 1432 */
-(function (vanillaProps) {
-	var val = {};
-	for (var k in vanillaProps) {
-		if (vanillaProps.hasOwnProperty(k) && typeof vanillaProps[k] !== "function") {
-			val[k] = vanillaProps[k];
-		}
-	}
-	return val;
-});
-/** @line 1432 */
-(function (n) {
-	var i = {};
-	for (var a in n) n.hasOwnProperty(a) && typeof n[a] != "function" && (i[a] = n[a]);
-	return i;
-});
-/** @line 1432 */
-(function (e) {
-	var t = {};
-	for (var r in e) e.hasOwnProperty(r) && "function" != typeof e[r] && (t[r] = e[r]);
-	return t;
-});
 /** @line 1446 */
 (function createFormik(Component$1) {
 	var componentDisplayName =
@@ -5288,32 +4412,6 @@
 		(r.WrappedComponent = e), (r.displayName = "FormikConnect(" + t + ")"), (0, ft.default)(r, e)
 	);
 });
-/** @line 1519 */
-(function C2(props) {
-	return (0, import_react.createElement)(FormikConsumer, null, function (formik) {
-		!!!formik
-			? false
-				? tiny_warning_esm_default(
-						false,
-						"Formik context is undefined, please verify you are rendering <Form>, <Field>, <FastField>, <FieldArray>, or your custom context-using component as a child of a <Formik> component. Component name: " +
-							Comp.name,
-					)
-				: tiny_warning_esm_default(false)
-			: void 0;
-		return (0, import_react.createElement)(
-			Comp,
-			_extends({}, props, {
-				formik,
-			}),
-		);
-	});
-});
-/** @line 1519 */
-(function (n) {
-	return (0, c.createElement)(Wo, null, function (i) {
-		return (i || ee(!1), (0, c.createElement)(e, T({}, n, { formik: i })));
-	});
-});
 /** @line 1520 */
 (function (formik) {
 	!!!formik
@@ -5331,111 +4429,6 @@
 			formik,
 		}),
 	);
-});
-/** @line 1541 */
-(function move2(array, from, to) {
-	var copy = copyArrayLike(array);
-	var value = copy[from];
-	copy.splice(from, 1);
-	copy.splice(to, 0, value);
-	return copy;
-});
-/** @line 1541 */
-(function (r, t, o) {
-	var n = ce(r),
-		i = n[t];
-	return (n.splice(t, 1), n.splice(o, 0, i), n);
-});
-/** @line 1548 */
-(function swap2(arrayLike, indexA, indexB) {
-	var copy = copyArrayLike(arrayLike);
-	var a = copy[indexA];
-	copy[indexA] = copy[indexB];
-	copy[indexB] = a;
-	return copy;
-});
-/** @line 1548 */
-(function (r, t, o) {
-	var n = ce(r),
-		i = n[t];
-	return ((n[t] = n[o]), (n[o] = i), n);
-});
-/** @line 1566 */
-(function copyArrayLike2(arrayLike) {
-	if (!arrayLike) {
-		return [];
-	} else if (Array.isArray(arrayLike)) {
-		return [].concat(arrayLike);
-	} else {
-		var maxIndex = Object.keys(arrayLike)
-			.map(function (key) {
-				return parseInt(key);
-			})
-			.reduce(function (max, el) {
-				return el > max ? el : max;
-			}, 0);
-		return Array.from(
-			_extends({}, arrayLike, {
-				length: maxIndex + 1,
-			}),
-		);
-	}
-});
-/** @line 1566 */
-(function (r) {
-	if (r) {
-		if (Array.isArray(r)) return [].concat(r);
-		var t = Object.keys(r)
-			.map(function (o) {
-				return parseInt(o);
-			})
-			.reduce(function (o, n) {
-				return n > o ? n : o;
-			}, 0);
-		return Array.from(T({}, r, { length: t + 1 }));
-	} else return [];
-});
-/** @line 1566 */
-(function (e) {
-	if (!e) return [];
-	if (Array.isArray(e)) return [].concat(e);
-	var t = Object.keys(e)
-		.map(function (e) {
-			return parseInt(e);
-		})
-		.reduce(function (e, t) {
-			return t > e ? t : e;
-		}, 0);
-	return Array.from(rr({}, e, { length: t + 1 }));
-});
-/** @line 1583 */
-(function createAlterationHandler2(alteration, defaultFunction) {
-	var fn = typeof alteration === "function" ? alteration : defaultFunction;
-	return function (data) {
-		if (Array.isArray(data) || isObject2(data)) {
-			var clone2 = copyArrayLike(data);
-			return fn(clone2);
-		}
-		return data;
-	};
-});
-/** @line 1583 */
-(function (r, t) {
-	var o = typeof r == "function" ? r : t;
-	return function (n) {
-		if (Array.isArray(n) || te(n)) {
-			var i = ce(n);
-			return o(i);
-		}
-		return n;
-	};
-});
-/** @line 1583 */
-(function (e, t) {
-	var r = "function" == typeof e ? e : t;
-	return function (e) {
-		return Array.isArray(e) || rp(e) ? r(rH(e)) : e;
-	};
 });
 /** @line 1597 */
 (function (_React$Component) {
@@ -6793,51 +5786,6 @@
 		t
 	);
 });
-/** @line 1750 */
-(function (array) {
-	var copy = array ? copyArrayLike(array) : [];
-	if (!result) {
-		result = copy[index];
-	}
-	if (isFunction2(copy.splice)) {
-		copy.splice(index, 1);
-	}
-	return isFunction2(copy.every)
-		? copy.every(function (v) {
-				return v === void 0;
-			})
-			? []
-			: copy
-		: copy;
-});
-/** @line 1750 */
-(function (a) {
-	var s = a ? ce(a) : [];
-	return (
-		i || (i = s[n]),
-		P(s.splice) && s.splice(n, 1),
-		P(s.every) &&
-		s.every(function (f) {
-			return f === void 0;
-		})
-			? []
-			: s
-	);
-});
-/** @line 1750 */
-(function (r) {
-	var n = r ? rH(r) : [];
-	return (
-		t || (t = n[e]),
-		rf(n.splice) && n.splice(e, 1),
-		rf(n.every) &&
-		n.every(function (e) {
-			return void 0 === e;
-		})
-			? []
-			: n
-	);
-});
 /** @line 1769 */
 (function pop() {
 	var result;
@@ -6869,14 +5817,6 @@
 		),
 		n
 	);
-});
-/** @line 1773 */
-(function (array) {
-	var tmp = array.slice();
-	if (!result) {
-		result = tmp && tmp.pop && tmp.pop();
-	}
-	return tmp;
 });
 /** @line 1785 */
 (function render() {
@@ -7601,94 +6541,6 @@
 			return (0, tJ.createElement)(d, rr({}, s, u), o);
 		}),
 		t
-	);
-});
-/** @line 1874 */
-(function FastFieldInner2(props) {
-	var _this;
-	_this = _React$Component.call(this, props) || this;
-	var render = props.render,
-		children = props.children,
-		component = props.component,
-		is = props.as,
-		name = props.name;
-	!!render
-		? false
-			? tiny_warning_esm_default(
-					false,
-					"<FastField render> has been deprecated. Please use a child callback function instead: <FastField name={" +
-						name +
-						"}>{props => ...}</FastField> instead.",
-				)
-			: tiny_warning_esm_default(false)
-		: void 0;
-	!!(component && render)
-		? false
-			? tiny_warning_esm_default(
-					false,
-					"You should not use <FastField component> and <FastField render> in the same <FastField> component; <FastField component> will be ignored",
-				)
-			: tiny_warning_esm_default(false)
-		: void 0;
-	!!(is && children && isFunction2(children))
-		? false
-			? tiny_warning_esm_default(
-					false,
-					"You should not use <FastField as> and <FastField children> as a function in the same <FastField> component; <FastField as> will be ignored.",
-				)
-			: tiny_warning_esm_default(false)
-		: void 0;
-	!!(component && children && isFunction2(children))
-		? false
-			? tiny_warning_esm_default(
-					false,
-					"You should not use <FastField component> and <FastField children> as a function in the same <FastField> component; <FastField component> will be ignored.",
-				)
-			: tiny_warning_esm_default(false)
-		: void 0;
-	!!(render && children && !isEmptyChildren(children))
-		? false
-			? tiny_warning_esm_default(
-					false,
-					"You should not use <FastField render> and <FastField children> in the same <FastField> component; <FastField children> will be ignored",
-				)
-			: tiny_warning_esm_default(false)
-		: void 0;
-	return _this;
-});
-/** @line 1874 */
-(function r(o) {
-	var n;
-	n = e.call(this, o) || this;
-	var i = o.render,
-		a = o.children,
-		s = o.component,
-		f = o.as,
-		d = o.name;
-	return (
-		i && ee(!1),
-		s && i && ee(!1),
-		f && a && P(a) && ee(!1),
-		s && a && P(a) && ee(!1),
-		i && a && !wr(a) && ee(!1),
-		n
-	);
-});
-/** @line 1874 */
-(function t(t) {
-	var r = e.call(this, t) || this,
-		n = t.render,
-		o = t.children,
-		i = t.component,
-		a = t.as;
-	return (
-		t.name,
-		n && tX(!1),
-		i && n && tX(!1),
-		a && o && rf(o) && tX(!1),
-		i && o && rf(o) && tX(!1),
-		n && o && !rv(o) && tX(!1),
-		r
 	);
 });
 /** @line 1893 */

@@ -1,0 +1,34 @@
+{
+	"javascript": {
+		"status": "investigated",
+		"reason": "Removed shared Babel compiler helpers (_extends, _objectWithoutPropertiesLoose) and generic DOM, path, object, array, merge, event, and React Context/hook utilities from javascript/references.js, narrowing from 234 keys in 53 groups to 143 keys in 31 Formik-specific groups. Confirmed across Formik 2.0.8 through 2.4.9 published ESM/CJS/UMD builds and across esbuild, SWC, and Vite/Rolldown bundles covering useFormik, Formik, Form, Field, useField, withFormik, FieldArray, FastField, ErrorMessage, and connect. Controls covering Babel 7.12.5 helpers, deepmerge combineMerge, React useEventCallback, generic path/array helpers, React Hook Form, Yup, and lodash-es all record zero votes. Remaining risk: aggressive tree-shaking on non-esbuild unminified builds importing only leaf helpers (e.g., useField or FieldArray without useFormik) retains 2 base votes in Vite dev builds."
+	},
+	"dom": {
+		"status": "not applicable",
+		"reason": "Formik renders ordinary HTML form and input elements or caller-supplied React components without Formik-specific attributes, class names, or comments."
+	},
+	"css": {
+		"status": "not applicable",
+		"reason": "Formik ships no stylesheet, CSS custom properties, or styling conventions."
+	},
+	"runtime": {
+		"status": "not applicable",
+		"reason": "Formik stores form state in React Context and hooks without attaching a window global or DOM element property; a UMD global is absent in bundled applications."
+	},
+	"resources": {
+		"status": "untested",
+		"reason": "CDN script URLs for formik.umd.production.min.js exist on older 2.0–2.1 releases, but bundled applications rename assets and Formik 2.2+ dropped UMD distributions from npm dist."
+	},
+	"timing": {
+		"status": "not applicable",
+		"reason": "Bundled applications load application-owned asset URLs that carry no Formik identity."
+	},
+	"serverTiming": {
+		"status": "not applicable",
+		"reason": "Server-Timing response metrics do not identify client-side React form libraries."
+	},
+	"responseHeaders": {
+		"status": "not applicable",
+		"reason": "Document response headers do not identify client-side React form libraries."
+	}
+}

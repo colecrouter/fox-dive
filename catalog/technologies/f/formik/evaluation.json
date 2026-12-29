@@ -1,0 +1,110 @@
+[
+	{
+		"pattern": "withFormik higher-order component bundle",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik",
+			"exports": ["withFormik"]
+		}
+	},
+	{
+		"pattern": "FieldArray dynamic list bundle",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik",
+			"exports": ["FieldArray"]
+		}
+	},
+	{
+		"pattern": "FastField and ErrorMessage bundle",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik",
+			"exports": ["FastField", "ErrorMessage"]
+		}
+	},
+	{
+		"pattern": "connect context HOC bundle",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik",
+			"exports": ["connect"]
+		}
+	},
+	{
+		"pattern": "Published ESM browser build (formik.esm.js)",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik/dist/formik.esm.js",
+			"exports": ["Formik", "useFormik", "Field"]
+		}
+	},
+	{
+		"pattern": "Published minified CJS production build (formik.cjs.production.min.js)",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik/dist/formik.cjs.production.min.js",
+			"exports": ["Formik", "useFormik"]
+		}
+	},
+	{
+		"pattern": "Published CJS development build (formik.cjs.development.js)",
+		"expected": true,
+		"source": "https://www.npmjs.com/package/formik/v/2.4.9",
+		"bundle": {
+			"entry": "formik/dist/formik.cjs.development.js",
+			"exports": ["Formik", "useFormik"]
+		}
+	},
+	{
+		"pattern": "Babel compiler helpers (_extends and _objectWithoutPropertiesLoose, readable)",
+		"expected": false,
+		"source": "Synthetic control reproducing Babel runtime 7.x _extends and _objectWithoutPropertiesLoose helpers without Formik",
+		"js": "function _extends(){_extends=Object.assign||function(target){for(var i=1;i<arguments.length;i++){var source=arguments[i];for(var key in source){if(Object.prototype.hasOwnProperty.call(source,key)){target[key]=source[key];}}}return target;};return _extends.apply(this,arguments);}function _objectWithoutPropertiesLoose(source,excluded){if(source==null)return{};var target={};var sourceKeys=Object.keys(source);var key,i;for(i=0;i<sourceKeys.length;i++){key=sourceKeys[i];if(excluded.indexOf(key)>=0)continue;target[key]=source[key];}return target;}export{_extends,_objectWithoutPropertiesLoose};"
+	},
+	{
+		"pattern": "Babel compiler helpers (_extends and _objectWithoutPropertiesLoose, minified)",
+		"expected": false,
+		"source": "Synthetic control reproducing minified Babel runtime 7.x _extends and _objectWithoutPropertiesLoose helpers without Formik",
+		"js": "function T(){return(T=Object.assign||function(e){for(var r=1;r<arguments.length;r++){var t=arguments[r];for(var o in t)Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);}return e;}),T.apply(this,arguments);}function $(e,r){if(e==null)return{};var t={},o=Object.keys(e),n,i;for(i=0;i<o.length;i++)((n=o[i]),!(r.indexOf(n)>=0)&&(t[n]=e[n]));return t;}export{T,$};"
+	},
+	{
+		"pattern": "Generic helper utilities (deepmerge combineMerge, React useEventCallback, path and array utilities)",
+		"expected": false,
+		"source": "Synthetic control combining documented deepmerge combineMerge, React FAQ useEventCallback, DOM activeElement, path get/set, array move/swap/copy, and event preventDefault helpers without Formik",
+		"js": "function getActiveElement(doc){doc=doc||(typeof document!==\"undefined\"?document:void 0);if(typeof doc===\"undefined\"){return null;}try{return doc.activeElement||doc.body;}catch(e){return doc.body;}}function getIn(obj,key,def,p){if(p===void 0){p=0;}var path=toPath(key);while(obj&&p<path.length){obj=obj[path[p++]];}if(p!==path.length&&!obj){return def;}return obj===void 0?def:obj;}function setNestedObjectValues(object,value,visited,response){if(visited===void 0){visited=new WeakMap();}if(response===void 0){response={};}for(var _i=0,_Object$keys=Object.keys(object);_i<_Object$keys.length;_i++){var k=_Object$keys[_i];var val=object[k];if(isObject(val)){if(!visited.get(val)){visited.set(val,true);response[k]=Array.isArray(val)?[]:{};setNestedObjectValues(val,value,visited,response[k]);}}else{response[k]=value;}}return response;}function arrayMerge(target,source,options){var destination=target.slice();source.forEach(function merge(e,i){if(typeof destination[i]===\"undefined\"){var cloneRequested=options.clone!==false;var shouldClone=cloneRequested&&options.isMergeableObject(e);destination[i]=shouldClone?mergeAll(Array.isArray(e)?[]:{},e,options):e;}else if(options.isMergeableObject(e)){destination[i]=mergeAll(target[i],e,options);}else if(target.indexOf(e)===-1){destination.push(e);}});return destination;}function useEventCallback(fn){var ref=(0,React.useRef)(fn);useLayout(function(){ref.current=fn;});return(0,React.useCallback)(function(){for(var _len=arguments.length,args=new Array(_len),_key=0;_key<_len;_key++){args[_key]=arguments[_key];}return ref.current.apply(void 0,args);},[]);}function move(array,from,to){var copy=copyArrayLike(array);var value=copy[from];copy.splice(from,1);copy.splice(to,0,value);return copy;}function swap(arrayLike,indexA,indexB){var copy=copyArrayLike(arrayLike);var a=copy[indexA];copy[indexA]=copy[indexB];copy[indexB]=a;return copy;}function copyArrayLike(arrayLike){if(!arrayLike){return[];}else if(Array.isArray(arrayLike)){return[].concat(arrayLike);}else{var maxIndex=Object.keys(arrayLike).map(function(key){return parseInt(key);}).reduce(function(max,el){return el>max?el:max;},0);return Array.from(Object.assign({},arrayLike,{length:maxIndex+1}));}}function stopAndReset(e){if(e&&e.preventDefault&&isFn(e.preventDefault)){e.preventDefault();}if(e&&e.stopPropagation&&isFn(e.stopPropagation)){e.stopPropagation();}reset();}export{getActiveElement,getIn,setNestedObjectValues,arrayMerge,useEventCallback,move,swap,copyArrayLike,stopAndReset};"
+	},
+	{
+		"pattern": "React Hook Form Controller and useFieldArray",
+		"expected": false,
+		"source": "https://www.npmjs.com/package/react-hook-form",
+		"bundle": {
+			"entry": "react-hook-form",
+			"exports": ["useForm", "Controller", "useFieldArray"]
+		}
+	},
+	{
+		"pattern": "Formik runtime dependencies without Formik (lodash-es)",
+		"expected": false,
+		"source": "https://www.npmjs.com/package/lodash-es",
+		"bundle": {
+			"entry": "lodash-es",
+			"exports": ["clone", "isPlainObject", "toPath"]
+		}
+	},
+	{
+		"pattern": "Yup schema validation without Formik",
+		"expected": false,
+		"source": "https://www.npmjs.com/package/yup",
+		"bundle": {
+			"entry": "yup",
+			"exports": ["object", "string"]
+		}
+	}
+]
