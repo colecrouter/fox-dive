@@ -2120,7 +2120,7 @@ Akita (akita.png)
 https://github.com/salesforce/akita/blob/9997049301febe22b4e9cdd2a3637bada2356aaf/docs/static/img/akita.png
 Unchanged documentation artwork. Apache License 2.0. The Apache 2.0 text is included in these credits.
 
-arktype = icon.png
+ArkType (arktype.png)
 https://github.com/arktypeio/arktype/blob/80b9b8401b7579a3ab610f580a91f23ba10e6dd1/ark/docs/public/image/logo.png
 ArkType’s blue AT tile comes from the documentation. PNG unchanged.
 https://github.com/arktypeio/arktype/blob/80b9b8401b7579a3ab610f580a91f23ba10e6dd1/LICENSE
@@ -2133,7 +2133,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-final-form = icon.png
+Final Form (final-form.png)
 https://github.com/final-form/final-form/blob/2a5cc026c21d9487a403a1025dcea3e0f68f1dea/logo.png
 Erik Rasmussen’s core package uses the plain checkered flag. Resized proportionally to 64 px wide.
 https://github.com/final-form/final-form/blob/2a5cc026c21d9487a403a1025dcea3e0f68f1dea/LICENSE
@@ -2160,7 +2160,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-react-final-form = icon.png
+React Final Form (react-final-form.png)
 https://github.com/final-form/react-final-form/blob/e09c3cf983bcce7721c6b9dfbbabee6fe62bf83c/logo.png
 Erik Rasmussen’s React binding supplies the flag with the React symbol. Resized proportionally to 64 px wide.
 https://github.com/final-form/react-final-form/blob/e09c3cf983bcce7721c6b9dfbbabee6fe62bf83c/LICENSE
@@ -2187,7 +2187,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-formkit-vue = icon.png
+FormKit for Vue (formkit-vue.png)
 https://github.com/formkit/formkit/blob/922642ee49989216c281e5cc8442ce01dc5986a0/examples/src/assets/logo.svg
 FormKit, Inc. The Vue package uses the FormKit family mark. Removed the wordmark and rendered the original Combined-Shape path and gradient in a 313-unit square at 96 px.
 https://github.com/formkit/formkit/blob/922642ee49989216c281e5cc8442ce01dc5986a0/LICENSE
@@ -2214,7 +2214,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-jquery-validation = icon.png
+jQuery Validation (jquery-validation.png)
 https://github.com/jquery-validation/jquery-validation.github.io/blob/0f3863733b32f24a2bbeeeae8a8072a6f7e680d3/assets/jquery-validation-logo.webp
 Jörn Zaefferer and contributors. Converted the website WebP to PNG and cropped the parenthesized checkmark at (432, 46), 92 × 80 px.
 https://github.com/jquery-validation/jquery-validation.github.io/blob/0f3863733b32f24a2bbeeeae8a8072a6f7e680d3/LICENSE-MIT.txt
@@ -2244,7 +2244,7 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-modular-forms-solid = icon.png
+Modular Forms for Solid (modular-forms-solid.png)
 https://github.com/fabian-hiller/modular-forms/blob/7bc44f3d18fd05a344d83183a5c3204fb6bb1ba9/website/public/favicon-32x32.png
 Fabian Hiller’s Modular Forms documentation favicon identifies the family. The label specifies Solid. PNG unchanged.
 https://github.com/fabian-hiller/modular-forms/blob/7bc44f3d18fd05a344d83183a5c3204fb6bb1ba9/LICENSE.md
@@ -2259,7 +2259,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-superstruct = icon.png
+Superstruct (superstruct.png)
 https://github.com/ianstormtaylor/superstruct/blob/e414c8afd3b69f6bc0173b8ee25f71d8e5694f01/docs/images/icon.png
 Ian Storm Taylor’s documentation uses the lavender S tile. PNG unchanged.
 https://github.com/ianstormtaylor/superstruct/blob/e414c8afd3b69f6bc0173b8ee25f71d8e5694f01/License.md
@@ -2274,7 +2274,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-typebox = icon.png
+TypeBox (typebox.png)
 https://github.com/sinclairzx81/typebox/blob/b37fe6798103b43f377c1ce6e7de342eda92ad03/docs/resources/image/favicon.ico
 Haydn Paterson’s documentation supplies the TB tile. Converted the 48 px ICO to PNG.
 https://github.com/sinclairzx81/typebox/blob/b37fe6798103b43f377c1ce6e7de342eda92ad03/license
@@ -2303,7 +2303,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-vee-validate vee-validate-zod = icon.svg
+VeeValidate (vee-validate.svg)
+VeeValidate Zod (vee-validate-zod.svg)
 https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/veevalidate/veevalidate-original.svg
 Devicon by konpa. The [VeeValidate README](https://github.com/logaretm/vee-validate/blob/1f7b46c90f2a55d5b40ad74b6c6023f61e59d0f1/README.md) credits Baianat for the logo. The green V identifies the family, with the Zod adapter named in its label. SVG unchanged.
 https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/LICENSE
@@ -2329,7 +2330,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-vest = icon.png
+Vest (vest.png)
 https://github.com/ealush/vest/blob/2359cb183e9dc680969d489583345c9465f66dc2/website/static/favicon.ico
 Evyatar’s Vest site uses the dark V. Converted the 48 px ICO frame to PNG.
 https://github.com/ealush/vest/blob/2359cb183e9dc680969d489583345c9465f66dc2/LICENSE
@@ -2356,7 +2357,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-vuelidate = icon.png
+Vuelidate (vuelidate.png)
 https://github.com/vuelidate/vuelidate/blob/1c7bac7121060dd95ea3e1484fc2031634f667d8/packages/docs/src/public/favicons/favicon-32x32.png
 Vuelidate’s documentation supplies the two-tone V. PNG unchanged.
 https://github.com/vuelidate/vuelidate/blob/1c7bac7121060dd95ea3e1484fc2031634f667d8/LICENSE
@@ -2383,28 +2384,28 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-SPIP (icons/spip.png)
+SPIP (spip.png)
 Logo SPIP.png by Jordan Zucchiatti, January 2017
 https://commons.wikimedia.org/w/index.php?title=File:Logo_SPIP.png&oldid=991506975
 Original artwork and resized PNG (1000 × 743 to 48 × 35) licensed under
 Creative Commons Attribution-ShareAlike 2.5 Generic (CC BY-SA 2.5).
 https://creativecommons.org/licenses/by-sa/2.5/
 
-angular-localize (icon.svg)
+Angular Localize (angular-localize.svg)
 Font Awesome Free 7.3.1, © 2026 Fonticons, Inc., CC BY 4.0. Recolored for the light popup and optimized with SVGO.
 https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/angular.svg
 Same artwork and attribution as angular.
 
-lit-localize (icon.svg)
+Lit Localize (lit-localize.svg)
 Simple Icons 16.41.0, CC0 1.0. Path optimized with SVGO.
 https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/lit.svg
 Same artwork and attribution as lit.
 
-react-i18next (icon.svg)
+react-i18next (react-i18next.svg)
 i18next family mark, unchanged. Simple Icons 16.41.0, CC0 1.0.
 https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/i18next.svg
 
-paraglide-js (icon.png)
+Paraglide JS (paraglide-js.png)
 Unchanged 97 px favicon used by Paraglide JS. The canopy remains distinct at 20 px.
 https://github.com/generaltranslation/paraglide-js/blob/ce9909703a9a1b341c9184c5c2c4c55b0d81c8cd/assets/paraglideNoBg.png
 https://github.com/generaltranslation/paraglide-js/blob/ce9909703a9a1b341c9184c5c2c4c55b0d81c8cd/LICENSE
@@ -2431,7 +2432,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-wuchale (icon.png)
+Wuchale (wuchale.png)
 Rendered the documentation favicon as a 64 px PNG to preserve the gradient. The quill remains visible at 20 px.
 https://github.com/wuchalejs/wuchalejs.github.io/blob/0a987a198eb40691f3e1070e28f2255f37b60e79/public/favicon.svg
 https://github.com/wuchalejs/wuchalejs.github.io/blob/0a987a198eb40691f3e1070e28f2255f37b60e79/LICENSE
@@ -2458,7 +2459,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-tolgee-web (icon.png)
+Tolgee Web (tolgee-web.png)
 Rendered the Tolgee family favicon as a 64 px PNG to preserve its CSS fill. The label identifies the web SDK. The public favicon falls outside both enterprise directories.
 https://github.com/tolgee/tolgee-platform/blob/b5227f95190163527fdf817c6dbcb6184dab674e/webapp/public/favicon.svg
 https://github.com/tolgee/tolgee-platform/blob/b5227f95190163527fdf817c6dbcb6184dab674e/LICENSE
