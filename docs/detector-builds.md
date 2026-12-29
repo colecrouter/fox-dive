@@ -54,3 +54,11 @@ The receipt does not inspect installed package contents, a Cargo configuration o
 Verification hashes the installed tree, so its cost grows with the tree. Rebuilt and reused scanner assets matched the initial baseline byte for byte.
 
 Run the invalidation tests with `vp test run tools/reuse.test.mts`.
+
+## Push verification
+
+A newer push cancels the previous run on that branch. [The selector](../tools/verification.mts) checks the cumulative diff since the last successful push on the same branch. If that commit is missing from the 50-commit checkout, ancestry is uncertain, or a path is unknown, all checks run.
+
+Fast checks always run. Documentation alone stops there. Extension UI and icon edits add packaging and integration tests. Browser recipes and evaluation examples add catalog replay. Detector rules, authored reference functions and detector fixtures add both. Shared inputs, including Rust, reference recipes, locks and tooling, trigger the full workflow.
+
+Native tests can start independently. The WASM job feeds both reference reproduction and fingerprint packing. Once the scanner is ready, packaging and catalog replay can proceed independently. Release verification stays unconditional.

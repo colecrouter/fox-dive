@@ -64,7 +64,7 @@ The [build](tools/build.mts) compiles and validates detector declarations, build
 | `dist/development/` | Full research assets for local evaluation. Exclude from distribution |
 
 The Effect CLI accepts at most one HTML file and any number of local JS files. It reads inline scripts without executing them and skips remote URLs. Only the extension examines live JavaScript bindings. See [browser permissions and limitations](apps/extension/README.md).
-For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise a clean install and upgrade in Chromium. Branch pushes and pull requests run verification. Publishing a GitHub Release starts [independently retryable distribution jobs](docs/releases.md#ci-and-publication) for GitHub assets and the Chrome Web Store.
+For [release candidates](docs/releases.md), run `vp run release` to verify and rebuild the versioned artifacts in `dist/release/`. Run `vp run release:check` to check an existing candidate against local build outputs. Use `vp run release:browser` to repeat that check and exercise a clean install and upgrade in Chromium. Each branch push runs verification once. Pull requests from forks need a push to a branch in this repository to run these checks. Publishing a GitHub Release starts [independently retryable distribution jobs](docs/releases.md#ci-and-publication) for GitHub assets and the Chrome Web Store.
 
 The CLI returns raw `findings` and grouped `products`. Each product retains its component evidence. The extension lists individual matches with libraries last. The playground displays the [product view](catalog/README.md#product-names-and-component-evidence).
 
@@ -105,7 +105,7 @@ vp exec playwright install chromium
 vp run verify
 ```
 
-On Linux a fresh CI machine may need Playwright's `--with-deps` option. [CI](.github/workflows/verify.yml) splits verification into fast and build jobs, then runs catalog replay and reference reproduction in parallel using the built scanner.
+On Linux a fresh CI machine may need Playwright's `--with-deps` option. [CI](.github/workflows/verify.yml) always runs fast checks. [Change selection](docs/detector-builds.md#push-verification) determines which additional jobs run.
 
 | Command | What runs | Playwright Chromium |
 | --- | --- | --- |

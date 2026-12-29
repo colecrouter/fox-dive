@@ -13,6 +13,11 @@ const browserChecks = [
 	"node tests/sidebar.mts",
 ];
 const builtProjects = ["catalog", "evaluation", "fingerprints", "parser", "integration"];
+const integrationChecks = [
+	"vp test run " + builtProjects.map((name) => "--project=" + name).join(" "),
+	"node --test tests/archives.test.mts",
+	...browserChecks,
+];
 const cliTests = [
 	"packages/engine/source-map.test.mts",
 	"packages/browser/headers-reload.test.mts",
@@ -119,13 +124,9 @@ export default defineConfig({
 			},
 			"verify:build": {
 				dependsOn: ["build"],
-				command: [
-					"cargo test --locked --features native",
-					"vp test run " + builtProjects.map((name) => "--project=" + name).join(" "),
-					"node --test tests/archives.test.mts",
-					...browserChecks,
-				],
+				command: ["cargo test --locked --features native", ...integrationChecks],
 			},
+			"verify:integration": integrationChecks,
 			"verify:references": [
 				"vp run optional install fingerprints",
 				"vp exec tsrs --noEmit -p tools/fingerprints/training",
