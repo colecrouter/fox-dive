@@ -41,7 +41,7 @@ test("inert replay isolates documents and never executes fixture scripts", async
 });
 
 test("custom URLs and active CSS stay isolated from synthetic timing observations", async () => {
-	const [active, blank] = await markupEvidence(
+	const [active, next, blank] = await markupEvidence(
 		browser,
 		{
 			selectors: { target: ":target", executed: "aside" },
@@ -60,11 +60,13 @@ test("custom URLs and active CSS stay isolated from synthetic timing observation
 				serverTiming: ["edge"],
 				requests: [{ name: "https://metrics.example.org/ping/a", initiatorType: "fetch" }],
 			},
+			{ html: '<div id="next"></div>', documentUrl: "https://example.org/#next" },
 			"",
 		],
 	);
 	assert.deepEqual(active.documentSignals.sort(), ["target", "theme"]);
 	assert.deepEqual(active.timingSignals, ["request"]);
 	assert.equal(active.page.metric, true);
+	assert.deepEqual(next.page, { target: true });
 	assert.deepEqual(blank.page, {});
 });

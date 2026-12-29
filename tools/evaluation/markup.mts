@@ -47,8 +47,11 @@ export async function markupEvidence(
 	const page = await browser.newPage({ serviceWorkers: "block", javaScriptEnabled: false });
 	try {
 		let body = "<!doctype html>";
+		let destination = "";
 		await page.route("**/*", (route) =>
-			route.request().isNavigationRequest() && route.request().frame() === page.mainFrame()
+			route.request().isNavigationRequest() &&
+			route.request().frame() === page.mainFrame() &&
+			route.request().url() === destination
 				? route.fulfill({
 						contentType: "text/html",
 						body,
@@ -57,6 +60,17 @@ export async function markupEvidence(
 				: route.abort(),
 		);
 		const load = async (url: string, html: string) => {
+			const target = new URL(url);
+			if (!["http:", "https:"].includes(target.protocol))
+				throw Error("Expected an HTTP(S) fixture URL");
+			target.hash = "";
+			destination = target.href;
+			// A fragment-only navigation reuses the previous DOM and skips routing.
+			if (
+				page.url().split("#")[0] === destination &&
+				(url.includes("#") || page.url().includes("#"))
+			)
+				await page.goto("about:blank");
 			body = html;
 			await page.goto(url);
 			await page.evaluate("globalThis.collectEvidence=" + discover.toString() + ";void 0");
