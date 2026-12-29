@@ -105,14 +105,18 @@ vp exec playwright install chromium
 vp run verify
 ```
 
-On Linux a fresh CI machine may need Playwright's `--with-deps` option. [CI](.github/workflows/verify.yml) runs the same `vp run verify` command.
+On Linux a fresh CI machine may need Playwright's `--with-deps` option. [CI](.github/workflows/verify.yml) splits verification into fast and build jobs, then runs catalog replay and reference reproduction in parallel using the built scanner.
 
 | Command | What runs | Playwright Chromium |
 | --- | --- | --- |
 | `vp run validate` | Compile the catalogues, check types and verify fingerprint checksums | No |
 | `vp run build` | Validate and build the release artifacts | No |
-| `vp run test` | Build and run the Node tests, including boolean detector fixtures | No |
+| `vp run test` | Build and run Vitest and archive checks | Yes |
 | `vp run test:fixtures` | Compile the catalogues and check HTML detector fixtures in inert documents | Yes |
+| `vp run verify:fast` | Check formatting, lint, types and source tests without packaging | Yes |
+| `vp run verify:build` | Build, run native and integration tests, and check packaged browsers | Yes |
+| `vp run verify:catalog` | After building, install optional dependencies and replay all development cases | Yes |
+| `vp run verify:references` | After building, install pinned dependencies and reproduce source observations | No |
 | `vp run verify` | Lint, formatting checks, Rust checks, both test suites and browser smoke tests | Yes |
 
 Use `vp run format` to format workspace sources and tests. For focused detector work, `vp run catalog inspect ID` checks one entry's examples locally with JSDOM.

@@ -9,7 +9,16 @@ import { discover } from "@fox-dive/browser/discover";
 import { runtime } from "@fox-dive/browser/runtime";
 import { channelEvidence } from "./research.mts";
 
-import { digest, finding, analyzeScript, omissions, outcome, replay, score } from "./score.mts";
+import {
+	type ReplayDocument,
+	digest,
+	finding,
+	analyzeScript,
+	omissions,
+	outcome,
+	replay,
+	score,
+} from "./score.mts";
 const origin = "https://fixture.invalid/";
 /** Render one trusted recipe. Abort every request outside its supplied assets and record live document and timing evidence separately. */
 export async function observe(
@@ -20,6 +29,7 @@ export async function observe(
 	diff: Diff | undefined,
 	prepared: Effect.Success<ReturnType<typeof prepareRecipe>>,
 	scan?: Parameters<typeof analyzeScript>[1],
+	baseline?: ReplayDocument,
 ) {
 	const { plan, rules, technologies } = compiled;
 	const { assets, css, js, source } = prepared;
@@ -97,7 +107,12 @@ export async function observe(
 	const name = Object.keys(technologies).find((k) => technologies[k].id === recipe.id);
 	assert(name);
 	const { pattern, expected, id } = recipe;
-	const initial = score({ id, pattern, expected, source, html: assets.get(origin)![1] }, compiled);
+	const initial = score(
+		{ id, pattern, expected, source, html: assets.get(origin)![1] },
+		compiled,
+		undefined,
+		baseline,
+	);
 	const script = js ? analyzeScript(assets.get(js)![1], scan) : null;
 	const { hits, views, without, signals } = renderedEvidence(
 		name,

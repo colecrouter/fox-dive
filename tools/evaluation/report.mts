@@ -10,7 +10,7 @@ import { EvaluationError, failure } from "./browser.mts";
 import { freeze, compare, matrix } from "./research.mts";
 import { compile } from "../catalog/compile.mts";
 import { loadScanner } from "./scanner.mts";
-import { digest, score, signature, summary } from "./score.mts";
+import { digest, ReplayDocument, score, signature, summary } from "./score.mts";
 import { checkCoverage, coverageReport, developmentBundles } from "./coverage.mts";
 
 export type Input = {
@@ -262,6 +262,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 	// so a repeated example cannot change the reported recall.
 	const staticRows = yield* Effect.tryPromise({
 		try: async () => {
+			using batch = split === "development" ? new ReplayDocument() : undefined;
 			const seen = new Map(),
 				staticRows: Row[] = [];
 			for (const input of inputs) {
@@ -273,7 +274,7 @@ export const prepareEvaluation = Effect.fn("evaluate.prepare")(function* ({
 					continue;
 				}
 				seen.set(key, input.expected);
-				staticRows.push(score(input, compiled, scan));
+				staticRows.push(score(input, compiled, scan, batch));
 				// JSDOM retains documents until pending events run. Yield between
 				// groups so an all-catalog replay stays bounded on a normal Node heap.
 				if (staticRows.length % 20 === 0)

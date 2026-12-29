@@ -1,3 +1,4 @@
+import { ReplayDocument } from "./score.mts";
 import { loadScanner } from "./scanner.mts";
 import { createRequire } from "node:module";
 import * as Effect from "effect/Effect";
@@ -95,13 +96,16 @@ export const renderEffect = Effect.fn("evaluate.render")(function* (
 		}
 	}
 	const scan = recipes.some((r) => r.entry) ? yield* scanner ?? defaultScanner : undefined;
+	// Only the synchronous, inert baseline shares a parser. Each live recipe
+	// still gets its own isolated browser context.
+	using baseline = new ReplayDocument();
 	return yield* renderBatch(
 		recipes,
 		(browser, page, recipe) =>
 			Effect.gen(function* () {
 				const prepared = yield* prepareRecipe(recipe);
 				return yield* Effect.tryPromise(() =>
-					observe(browser, page, recipe, compiled, diff, prepared, scan),
+					observe(browser, page, recipe, compiled, diff, prepared, scan, baseline),
 				);
 			}),
 		jobs,
