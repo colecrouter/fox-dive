@@ -1,12 +1,30 @@
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vite-plus";
 
+const checks = [
+	"vp run lint",
+	"vp run format:check",
+	"cargo fmt --all --check",
+	"node tools/check-structural.mts",
+];
+const browserChecks = [
+	"node --test tests/browser/*.test.mts",
+	"node tests/smoke.mts",
+	"node tests/sidebar.mts",
+];
+const builtProjects = ["catalog", "evaluation", "fingerprints", "parser", "integration"];
+const cliTests = [
+	"packages/engine/source-map.test.mts",
+	"packages/browser/headers-reload.test.mts",
+];
+
 const nodeProject = (name: string, ...include: string[]) => ({
 	test: {
 		name,
 		include,
 		environment: "node" as const,
 		exclude: [
+			...(name === "integration" ? [] : cliTests),
 			"**/*.browser.test.mts",
 			"tests/archives.test.mts",
 			"apps/extension/browser-types.test.mts",
@@ -27,7 +45,7 @@ export default defineConfig({
 			nodeProject("extension", "apps/extension/*.test.mts"),
 			nodeProject("parser", "packages/parser/*.test.mts"),
 			nodeProject("collector", "packages/browser/*.test.mts"),
-			nodeProject("integration", "tests/*.test.mts"),
+			nodeProject("integration", "tests/*.test.mts", ...cliTests),
 			nodeProject("engine", "packages/engine/*.test.mts"),
 			{
 				test: {
@@ -92,17 +110,33 @@ export default defineConfig({
 				dependsOn: ["catalog:build"],
 				command: "node --test tests/browser/*.test.mts",
 			},
-			verify: [
-				"vp run lint",
-				"vp run format:check",
-				"cargo fmt --all --check",
-				"node tools/check-structural.mts",
-				"cargo test --locked --features native",
-				"vp run test",
-				"node --test tests/browser/*.test.mts",
-				"node tests/smoke.mts",
-				"node tests/sidebar.mts",
+			"verify:fast": {
+				dependsOn: ["typecheck"],
+				command: [
+					...checks,
+					"vp test run " + builtProjects.map((name) => `--project='!${name}'`).join(" "),
+				],
+			},
+			"verify:build": {
+				dependsOn: ["build"],
+				command: [
+					"cargo test --locked --features native",
+					"vp test run " + builtProjects.map((name) => "--project=" + name).join(" "),
+					"node --test tests/archives.test.mts",
+					...browserChecks,
+				],
+			},
+			"verify:references": [
+				"vp run optional install fingerprints",
+				"vp exec tsrs --noEmit -p tools/fingerprints/training",
+				"vp run fingerprints collect --check",
 			],
+			"verify:catalog": [
+				"vp run optional install fingerprints",
+				"vp run optional install rendered",
+				"node tools/catalog/cli.mts evaluate all --render --bundles --jobs 2 --check-coverage --json > dist/development-coverage.json",
+			],
+			verify: [...checks, "cargo test --locked --features native", "vp run test", ...browserChecks],
 
 			optional: "node tools/optional.mts",
 			catalog: "node tools/catalog/cli.mts",
