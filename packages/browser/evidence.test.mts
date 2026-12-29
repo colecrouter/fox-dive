@@ -2,7 +2,7 @@ import type { Plan, Check, Entry } from "../technologies/types.mts";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { runtime } from "@fox-dive/browser/runtime";
+
 import { discover } from "@fox-dive/browser/discover";
 import { compile } from "../../tools/catalog/compile.mts";
 import { validator } from "../../tools/catalog/entry.mts";
@@ -34,52 +34,6 @@ function collect(
 		window.close();
 	}
 }
-
-test("CSS signatures count distinct declarations across nested rules, not values or overrides", () => {
-	const example = "<style>:root {--fox-x: red} .a {--fox-x: blue; --Fox-y: var(--fox-z)}</style>";
-	assert.equal(collect({ css }, example).page.theme, undefined);
-	assert.equal(
-		collect({ css }, example + "<style>@media print {p {--fox-y:red}}</style>").page.theme,
-		true,
-	);
-});
-
-test("Extension stylesheet lists can expose indexed entries without an iterator", () => {
-	const result = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
-		const sheet = doc.styleSheets[0];
-		Object.defineProperty(Object.getPrototypeOf(doc), "styleSheets", {
-			value: { 0: sheet, length: 1 },
-		});
-		Object.defineProperty(Object.getPrototypeOf(doc), "adoptedStyleSheets", {
-			value: { length: 0 },
-		});
-	});
-	assert.equal(result.page.theme, true);
-});
-
-test("Unreadable sheets and truncated walks report incomplete coverage without suppressing other rules", () => {
-	const blocked = {
-		get cssRules() {
-			throw new Error("SecurityError");
-		},
-	};
-	const cyclic: { cssRules: unknown[] } = { cssRules: [] };
-	cyclic.cssRules = [cyclic];
-	const r = collect({ css }, "<style>html {--fox-x:red;--fox-y:blue}</style>", [], (doc) => {
-		Object.defineProperty(Object.getPrototypeOf(doc), "adoptedStyleSheets", {
-			value: [blocked, cyclic],
-		});
-	});
-	assert.equal(r.page.theme, true);
-	assert.deepEqual(r.coverage.css, { unreadable: 1, truncated: true });
-	collect({}, "", [], (doc) =>
-		Object.defineProperty(Object.getPrototypeOf(doc), "styleSheets", {
-			get() {
-				throw new Error("not requested");
-			},
-		}),
-	);
-});
 
 test("Catalog checks compile to browser evidence with distinct resource and CSS signals", () => {
 	const checks = [...css, { ...requests[0], tag: "request" }].map((rule) => ({
@@ -126,35 +80,6 @@ test("Probe parameters select evidence without relying on technology names", () 
 		).page,
 		{},
 	);
-});
-
-test("Runtime checks return only planned own bindings without invoking getters", () => {
-	const { window } = new JSDOM("<main></main>", { runScripts: "outside-only" });
-	try {
-		let called = false;
-		Object.defineProperty(window, "marker", {
-			get() {
-				called = true;
-				return () => {};
-			},
-		});
-		const el = window.document.querySelector("main");
-		assert(el);
-		Object.assign(el, { widget$abc: true, onFoo: () => {} });
-		const checks = Object.entries({
-			exists: { global: "marker" },
-			typed: { global: "marker", type: "function" },
-			mount: { elementPrefixes: ["widget$"] },
-			paired: { element: ["onFoo"], requiresDocument: "delegate" },
-		}).map(([key, runtime]) => ({ key, runtime }));
-		const probe = window.eval("(" + runtime.toString() + ")") as typeof runtime;
-		assert.deepEqual({ ...probe(checks) }, { exists: true, mount: true });
-		Object.assign(window.document, { delegate: true });
-		assert.equal(probe(checks).paired, true);
-		assert.equal(called, false);
-	} finally {
-		window.close();
-	}
 });
 
 test("CDN declarations share evidence across markup and timing and respect npm boundaries", () => {

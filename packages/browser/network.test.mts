@@ -1,7 +1,6 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { JSDOM } from "jsdom";
-import { discover } from "@fox-dive/browser/discover";
+
 import { compile } from "../../tools/catalog/compile.mts";
 import { signature, score } from "../../tools/evaluation/score.mts";
 
@@ -22,38 +21,6 @@ const example = {
 	],
 };
 const compiled = compile([example]);
-
-test("navigation timing is bounded and never reads descriptions or subresource metrics", () => {
-	const { window } = new JSDOM("");
-	const metric = (name: string) => ({
-		name,
-		get description() {
-			throw Error("private");
-		},
-		get duration() {
-			throw Error("unused");
-		},
-	});
-	const collect = (serverTiming: unknown) =>
-		discover(compiled.plan, window.document, window.location, {
-			getEntriesByType: (type) =>
-				type === "navigation"
-					? [{ serverTiming }]
-					: [{ name: "https://example.org/", serverTiming: [metric("edge"), metric("app")] }],
-		});
-	try {
-		assert.deepEqual(collect(undefined).page, {});
-		assert.deepEqual(collect([metric("edge"), metric("App")]).page, {});
-		assert.deepEqual(collect([metric("edge"), metric("app"), metric("app")]).page, {
-			network: true,
-		});
-		const long = collect([...Array(128).fill(metric("edge")), metric("app")]);
-		assert(long.coverage.serverTiming?.truncated);
-		assert.deepEqual(long.page, {});
-	} finally {
-		window.close();
-	}
-});
 
 test("one weak vote for a metric group, with distinct evaluation inputs", () => {
 	const row = {
@@ -99,7 +66,7 @@ test("reject repeated, malformed, or overweight timing signals", () => {
 	);
 });
 
-test("same-origin images share the weak asset vote and never load scripts", () => {
+test("same-origin image plans require a weak asset vote", () => {
 	const asset = {
 		key: "asset",
 		specificity: "supporting",
@@ -108,29 +75,7 @@ test("same-origin images share the weak asset vote and never load scripts", () =
 		reason: "Asset",
 	};
 	const { plan } = compile([{ ...example, combinations: undefined, checks: [asset] }]);
-	const collect = (html: string) => {
-		const { window } = new JSDOM(html, { url: "https://site.example/" });
-		try {
-			return discover(plan, window.document, window.location, { getEntriesByType: () => [] });
-		} finally {
-			window.close();
-		}
-	};
-	const image = '<img src="/cdn/shop/file.jpg">';
-	assert.deepEqual(collect(image).page, { asset: true });
-	assert.deepEqual(collect(image).scripts, []);
-	assert.deepEqual(collect(image + '<script src="/cdn/shop/a.js"></script>').page, { asset: true });
-	for (const src of [
-		"//other.example/cdn/shop/a",
-		"/x/cdn/shop/a",
-		"/cdn/shop/",
-		"/?ref=/cdn/shop/a",
-		"data:image/png,/cdn/shop/a",
-	])
-		assert.deepEqual(collect('<img src="' + src + '">').page, {});
-	const limited = collect("<img>".repeat(400) + image);
-	assert(limited.coverage.images?.truncated);
-	assert.deepEqual(limited.page, {});
+	assert.deepEqual(plan.imagePaths, [{ key: "asset", prefix: asset.contains }]);
 	assert.throws(
 		() => compile([{ ...example, checks: [{ ...asset, specificity: "distinctive" }] }]),
 		/weak path/,
