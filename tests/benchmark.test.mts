@@ -17,14 +17,12 @@ test("timing uses midpoint median and nearest-rank p95", () => {
 	assert.throws(() => timing([1, NaN]));
 });
 
-test("collector budgets report size and both latency overruns independently", () => {
+test("collector budgets allow the limits and report latency overruns independently", () => {
 	const row = { name: "test", medianMs: 5, median: 5, p95: 10 };
-	assert.deepEqual(checkBudget(120 * 1024, [row]), []);
-	assert.deepEqual(checkBudget(120 * 1024 + 1, [{ ...row, median: 6 }]), [
-		"plan bytes",
-		"test median",
-	]);
-	assert.deepEqual(checkBudget(1, [{ ...row, p95: 11 }]), ["test p95"]);
+	assert.deepEqual(checkBudget([row]), []);
+	assert.deepEqual(checkBudget([{ ...row, median: 6 }]), ["test median"]);
+	assert.deepEqual(checkBudget([{ ...row, p95: 11 }]), ["test p95"]);
+	assert.deepEqual(checkBudget([{ ...row, median: 6, p95: 11 }]), ["test median", "test p95"]);
 });
 
 test("controlled reload preserves ordinary hits without activating negative controls", () => {

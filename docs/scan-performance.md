@@ -74,9 +74,9 @@ The median first match arrived about 2.1 seconds earlier on this deliberately st
 
 ## Collector budget
 
-Use `vp run benchmark:collector --check` during [catalog batch review](research/catalog-validation.md). This optional check returns a nonzero status for plan size or latency overruns. Omit `--check` to report only. After building the catalog, `node tests/comparison/collector.mts --check` writes plain JSON.
+Use `vp run benchmark:collector --check` during [catalog batch review](research/catalog-validation.md). This optional check returns a nonzero status for median or p95 latency overruns. Omit `--check` to report only. After building the catalog, `node tests/comparison/collector.mts --check` writes plain JSON.
 
-The [runner](../tests/comparison/collector.mts) times the supported plan's page collector and runtime checks in warm Chromium. It uses an isolated document, five warm-up passes and 31 observations per workload. The median is the middle observation and p95 is the nearest rank. The review limits below are engineering choices. They leave room for timing noise while making a large cost increase visible. The serialized plan has a separate limit of 120 KiB.
+The [runner](../tests/comparison/collector.mts) times the supported plan's page collector and runtime checks in warm Chromium. It uses an isolated document, five warm-up passes and 31 observations per workload. The median is the middle observation and p95 is the nearest rank. The review limits below are engineering choices. They leave room for timing noise while making a large cost increase visible. The report still includes the serialized plan size in UTF-8 bytes. We retired the 120 KiB limit while the catalog grows. [Issue #5](https://github.com/colecrouter/fox-dive/issues/5) tracks how to measure injection and memory costs before setting a new limit.
 
 Three fresh runs on December 26, 2026 used Chromium 161.0.8219.4, 214 DOM selectors and a 99,344-byte UTF-8 plan. The observed columns show the range across runs in milliseconds.
 
@@ -96,7 +96,7 @@ Repeat a suspected overrun on an idle machine, comparing the same browser and ha
 
 We compared production plan `fb933f457193507a` from `981d491` with `d9152efcf3889b96` in the [detector audit](research/detector-audit-resolution.md#collector-decisions). The runner was identical. Three pairs alternated the starting and integrated builds in fresh Chromium 161.0.8219.4 processes on the same machine. Both plans used 274 selectors.
 
-The serialized plan fell from **139,110 to 110,297 bytes**. The starting plan exceeded the 122,880-byte limit by 16,230 bytes. The integrated plan has 12,583 bytes left. All three integrated runs passed every existing limit. The main improvement was size. The styled workload took longer and stayed within budget.
+The serialized plan fell from **139,110 to 110,297 bytes**. The starting plan exceeded the former 122,880-byte limit by 16,230 bytes. The integrated plan came in 12,583 bytes below it. All three integrated runs passed every existing limit. The main improvement was size. The styled workload took longer and stayed within budget.
 
 | Workload | Starting median (ms) | Integrated median (ms) | Starting p95 (ms) | Integrated p95 (ms) |
 | --- | ---: | ---: | ---: | ---: |

@@ -10,7 +10,6 @@ declare const collect: typeof discover;
 declare const inspectRuntime: typeof runtime;
 
 // Local review budgets. Wall-clock checks are opt-in and never gate CI.
-const maxPlanBytes = 120 * 1024;
 const workloads = [
 	{ name: "small", cards: 20, scripts: 0, entries: 100, inline: 0, css: 0, medianMs: 5 },
 	{ name: "medium", cards: 200, scripts: 0, entries: 100, inline: 0, css: 0, medianMs: 15 },
@@ -20,11 +19,9 @@ const workloads = [
 ];
 
 export function checkBudget(
-	bytes: number,
 	rows: { name: string; medianMs: number; median: number; p95: number }[],
 ) {
 	const over = [];
-	if (bytes > maxPlanBytes) over.push("plan bytes");
 	for (const { name, medianMs, median, p95 } of rows) {
 		if (median > medianMs) over.push(name + " median");
 		if (p95 > 2 * medianMs) over.push(name + " p95");
@@ -140,10 +137,9 @@ async function benchmark() {
 			version,
 			chromium: browser.version(),
 			bytes,
-			maxPlanBytes,
 			selectors: Object.keys(plan.selectors).length,
 			rows,
-			over: checkBudget(bytes, rows),
+			over: checkBudget(rows),
 		};
 	} finally {
 		await browser.close();
