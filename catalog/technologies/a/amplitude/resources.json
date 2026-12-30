@@ -1,0 +1,13 @@
+[
+  {
+    "key": "amplitudeScript",
+    "specificity": "distinctive",
+    "reason": "Amplitude browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.amplitude.com"
+    ],
+    "tag": "script",
+    "path": "/libs/analytics-browser-{version}-min.js.gz",
+    "initiator": "script"
+  }
+]

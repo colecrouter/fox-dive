@@ -1,0 +1,12 @@
+{
+  "name": "Sezzle",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Sezzle Express Checkout web integration.",
+  "website": "https://sezzle.com",
+  "status": "supported"
+}

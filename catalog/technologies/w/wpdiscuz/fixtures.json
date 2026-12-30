@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"/wp-content/plugins/wpdiscuz/assets/js/wpdiscuz-combo.min.js\" async></script>",
+    "<script src=\"/wp-content/plugins/wpdiscuz/assets/js/wpdiscuz-combo-no_quill.min.js?ver=7\" async></script>"
+  ],
+  "negative": [
+    "<div id=\"comments\" class=\"comments-area\"></div>",
+    "<script src=\"/wp-content/plugins/another-comments/assets/js/wpdiscuz-combo.min.js\" async></script>",
+    "<script src=\"https://example.disqus.com/embed.js\" async></script>"
+  ]
+}

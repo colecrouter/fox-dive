@@ -1,0 +1,8 @@
+{
+  "name": "Jotform",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Hosted forms and JavaScript embeds.",
+  "website": "https://www.jotform.com/",
+  "status": "supported"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "bazaarvoiceWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "[data-bv-show='reviews'][data-bv-product-id]:not([data-bv-product-id='']),[data-bv-show='rating_summary'][data-bv-product-id]:not([data-bv-product-id=''])",
+    "reason": "The Bazaarvoice review or rating summary declaration is present."
+  }
+]

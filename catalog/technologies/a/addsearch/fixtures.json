@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.addsearch.com/v5/addsearch-ui.min.js?key=demo\"></script>",
+    "<script src=\"https://cdn.addsearch.com/v5/addsearch-ui.min.js?key=demo&id=asw_01\"></script>"
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist>",
+    "<script src=\"https://cdn.example.org/v5/addsearch-ui.min.js\"></script>",
+    "<script src=\"https://cdn.addsearch.com/v5/addsearch-ui.min.js.map\"></script>"
+  ]
+}

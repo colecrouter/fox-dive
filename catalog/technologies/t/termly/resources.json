@@ -1,0 +1,20 @@
+[
+	{
+		"key": "termlyResourceBlocker",
+		"specificity": "distinctive",
+		"reason": "Termly resource-blocker script declaration or script timing entry.",
+		"hosts": ["app.termly.io"],
+		"tag": "script",
+		"prefix": "/resource-blocker/",
+		"initiator": "script"
+	},
+	{
+		"key": "termlyLegacyEmbed",
+		"specificity": "distinctive",
+		"reason": "Termly legacy CMP embed script declaration or script timing entry.",
+		"hosts": ["app.termly.io"],
+		"tag": "script",
+		"path": "/embed.min.js",
+		"initiator": "script"
+	}
+]

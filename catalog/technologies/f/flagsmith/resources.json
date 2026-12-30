@@ -1,0 +1,34 @@
+[
+  {
+    "key": "flagsmithBrowserDist",
+    "package": "@flagsmith/flagsmith",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "index.js"
+    ],
+    "reason": "A package CDN script references the Flagsmith browser SDK.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "flagsmithLegacyDist",
+    "package": "flagsmith",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "index.js"
+    ],
+    "reason": "A package CDN script references the legacy Flagsmith browser SDK.",
+    "specificity": "identifying"
+  }
+]

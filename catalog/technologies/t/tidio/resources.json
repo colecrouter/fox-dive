@@ -1,0 +1,12 @@
+[
+  {
+    "key": "tidioWidgetLoader",
+    "hosts": [
+      "code.tidio.co"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Tidio loader script observed."
+  }
+]

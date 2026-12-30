@@ -1,0 +1,12 @@
+{
+  "name": "Smartsupp",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable live chat and customer messaging widget.",
+  "website": "https://www.smartsupp.com",
+  "status": "supported"
+}

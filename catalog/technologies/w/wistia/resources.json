@@ -1,0 +1,24 @@
+[
+  {
+    "key": "wistiaEmbedScript1",
+    "specificity": "identifying",
+    "reason": "Wistia embed script declared from fast.wistia.com or fast.wistia.net.",
+    "hosts": [
+      "fast.wistia.com",
+      "fast.wistia.net"
+    ],
+    "tag": "script",
+    "path": "/player.js"
+  },
+  {
+    "key": "wistiaEmbedScript2",
+    "specificity": "identifying",
+    "reason": "Wistia embed script declared from fast.wistia.com or fast.wistia.net.",
+    "hosts": [
+      "fast.wistia.com",
+      "fast.wistia.net"
+    ],
+    "tag": "script",
+    "path": "/assets/external/E-v1.js"
+  }
+]

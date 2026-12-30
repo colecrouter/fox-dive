@@ -1,0 +1,12 @@
+{
+	"positive": [
+		"<script src=\"https://cdn.equalweb.com/core/5.2.0/accessibility.js\"></script>",
+		"<script defer src=\"https://cdn.equalweb.com/core/5.2.8/accessibility.js\"></script>"
+	],
+	"negative": [
+		"<script src=\"https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js\"></script>",
+		"<script src=\"https://cdn.equalweb.com/core/5.2.0/accessibility.js.map\"></script>",
+		"<script src=\"https://cdn.equalweb.com.example.org/core/5.2.0/accessibility.js\"></script>",
+		"<a href=\"https://cdn.equalweb.com/core/5.2.0/accessibility.js\">Widget setup</a><button aria-label=\"Accessibility options\">Options</button>"
+	]
+}

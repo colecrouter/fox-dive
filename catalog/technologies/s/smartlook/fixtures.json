@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://web-sdk.smartlook.com/recorder.js\"></script>",
+    "<script async src=\"//web-sdk.smartlook.com/recorder.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://web-sdk.smartlook.com/other/recorder.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/recorder.js\"></script>",
+    "<script async src=\"https://web-sdk.smartlook.com.example.invalid/recorder.js\"></script>",
+    "<a href=\"https://web-sdk.smartlook.com/recorder.js\">SDK example</a>"
+  ]
+}

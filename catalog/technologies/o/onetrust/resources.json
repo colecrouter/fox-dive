@@ -1,0 +1,11 @@
+[
+	{
+		"key": "onetrustConsentLoader",
+		"specificity": "distinctive",
+		"reason": "OneTrust loader script declaration or script timing entry.",
+		"hosts": ["cdn.cookielaw.org"],
+		"tag": "script",
+		"path": "/scripttemplates/otSDKStub.js",
+		"initiator": "script"
+	}
+]

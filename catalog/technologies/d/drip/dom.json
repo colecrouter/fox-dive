@@ -1,0 +1,8 @@
+[
+  {
+    "key": "dripWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "script[src^='https://tag.getdrip.com/'][src$='.js'],script[src^='//tag.getdrip.com/'][src$='.js']",
+    "reason": "A Drip website script is declared."
+  }
+]

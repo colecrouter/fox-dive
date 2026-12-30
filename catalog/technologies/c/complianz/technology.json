@@ -1,0 +1,8 @@
+{
+	"name": "Complianz",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Complianz WordPress cookie consent plugin.",
+	"website": "https://complianz.io/",
+	"status": "supported"
+}

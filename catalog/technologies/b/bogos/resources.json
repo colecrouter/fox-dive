@@ -1,0 +1,11 @@
+[
+  {
+    "key": "bogosBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The BOGOS storefront extension script is present.",
+    "hosts": ["static.bogos.io"],
+    "tag": "script",
+    "prefix": "/bogos-app-ext/",
+    "initiator": "script"
+  }
+]

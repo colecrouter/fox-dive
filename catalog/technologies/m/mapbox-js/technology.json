@@ -1,0 +1,13 @@
+{
+  "name": "Mapbox.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "Legacy Leaflet-based JavaScript library for interactive Mapbox maps.",
+  "website": "https://github.com/mapbox/mapbox.js",
+  "status": "supported",
+  "icon": "icon.svg"
+}

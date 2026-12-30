@@ -1,0 +1,8 @@
+{
+	"name": "CookieYes",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Hosted cookie consent banner and preference manager.",
+	"website": "https://www.cookieyes.com/",
+	"status": "supported"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "datadomeTag",
+    "specificity": "distinctive",
+    "reason": "DataDome Bot Protect JavaScript tag script declaration, script preload or script timing entry.",
+    "hosts": [
+      "js.datadome.co"
+    ],
+    "tag": "script",
+    "path": "/tags.js",
+    "initiator": "script"
+  },
+  {
+    "key": "datadomeTagVersioned",
+    "specificity": "distinctive",
+    "reason": "DataDome Bot Protect JavaScript tag pinned script declaration, script preload or script timing entry.",
+    "hosts": [
+      "js.datadome.co"
+    ],
+    "tag": "script",
+    "path": "/v{version}/tags.js",
+    "initiator": "script"
+  }
+]

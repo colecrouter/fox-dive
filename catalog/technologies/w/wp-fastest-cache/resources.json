@@ -1,0 +1,8 @@
+[
+  {
+    "key": "wpFastestCacheAsset",
+    "contains": "/wp-content/cache/wpfc-minified/",
+    "reason": "The document declares an asset in the WP Fastest Cache minification directory.",
+    "specificity": "distinctive"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "Adobe Experience Platform Tags",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "tag-management"
+  ],
+  "description": "Adobe\u2019s web tag manager, formerly Launch.",
+  "website": "https://experienceleague.adobe.com/en/docs/experience-platform/tags/home",
+  "status": "supported"
+}

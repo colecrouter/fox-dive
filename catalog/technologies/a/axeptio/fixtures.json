@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://static.axept.io/sdk.js\"></script>",
+		"<script defer src=\"https://static.axept.io/sdk.js?v=2\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://static.axept.io.example.org/sdk.js\"></script>",
+		"<script src=\"https://static.axept.io/other.js\"></script>",
+		"<script>window.axeptioSettings = {};</script>"
+	]
+}

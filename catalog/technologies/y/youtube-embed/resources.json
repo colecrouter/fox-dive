@@ -1,0 +1,12 @@
+[
+  {
+    "key": "youtubeEmbedEmbedScript1",
+    "specificity": "identifying",
+    "reason": "YouTube Embed embed script declared from www.youtube.com.",
+    "hosts": [
+      "www.youtube.com"
+    ],
+    "tag": "script",
+    "path": "/iframe_api"
+  }
+]

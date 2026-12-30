@@ -1,0 +1,8 @@
+[
+  {
+    "key": "sealSubscriptionsWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": ".sealsubs-target-element[data-seal-extension][data-product-id]:not([data-product-id=''])",
+    "reason": "A configured Seal Subscriptions product widget target is present."
+  }
+]

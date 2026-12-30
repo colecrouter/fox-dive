@@ -1,0 +1,12 @@
+{
+  "name": "Searchanise",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://searchanise.io/",
+  "description": "Searchanise storefront search widgets.",
+  "status": "supported"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "miroEmbedEmbedFrame1",
+    "selector": "iframe:is([src^=\"https://miro.com/app/live-embed/\"], [src^=\"//miro.com/app/live-embed/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"live-embed/\"],[src*=\"live-embed/?\"],[src*=\"live-embed/#\"])",
+    "specificity": "identifying",
+    "reason": "Miro Embed iframe declared from miro.com."
+  }
+]

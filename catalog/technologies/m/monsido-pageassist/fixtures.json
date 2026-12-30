@@ -1,0 +1,12 @@
+{
+	"positive": [
+		"<script src=\"https://cdn.monsido.com/page-assist/v2/mon-page-assist-loader.js\"></script>",
+		"<script defer src=\"https://cdn.monsido.com/page-assist/mon-page-assist.js\"></script>"
+	],
+	"negative": [
+		"<script src=\"https://cdn.userway.org/widget.js\"></script>",
+		"<script src=\"https://app-script.monsido.com/v2/monsido-script.js\"></script>",
+		"<script src=\"https://cdn.monsido.com.example.org/page-assist/v2/mon-page-assist-loader.js\"></script>",
+		"<a href=\"https://cdn.monsido.com/page-assist/v2/mon-page-assist-loader.js\">Widget setup</a><button aria-label=\"Accessibility options\">Options</button>"
+	]
+}

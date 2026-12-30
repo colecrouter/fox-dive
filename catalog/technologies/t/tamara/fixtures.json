@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form>",
+    "<form method=\"post\" action=\"https://sbcheckout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.tamara.co/widget-v2/tamara-widget.js\"></script>",
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form>",
+    "<form method=\"get\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form>",
+    "<form method=\"post\" action=\"https://checkout.payfort.com.example.org/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form>",
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\">",
+    "<img src=\"/payment-marks/tamara.svg\" alt=\"Tamara\">",
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><fieldset disabled><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></fieldset><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form>"
+  ]
+}

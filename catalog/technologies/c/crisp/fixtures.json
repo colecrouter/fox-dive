@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://client.crisp.chat/l.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://example.crisp.help/\">Help center</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

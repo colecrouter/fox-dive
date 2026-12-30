@@ -1,0 +1,12 @@
+{
+  "name": "Yext Search",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.yext.com/products/search",
+  "description": "Yext Search UI SDK in the browser.",
+  "status": "supported"
+}

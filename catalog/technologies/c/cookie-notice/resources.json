@@ -1,0 +1,8 @@
+[
+	{
+		"key": "cookieNoticePluginScript",
+		"specificity": "distinctive",
+		"reason": "Cookie Notice WordPress plugin frontend script declaration or script timing entry.",
+		"scriptSuffixes": ["/wp-content/plugins/cookie-notice/js/front.min.js"]
+	}
+]

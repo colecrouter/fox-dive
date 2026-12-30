@@ -1,0 +1,12 @@
+{
+  "name": "Akamai mPulse",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://techdocs.akamai.com/mpulse/docs",
+  "description": "Akamai mPulse browser monitoring loader."
+}

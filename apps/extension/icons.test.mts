@@ -24,3 +24,13 @@ test("all layers have distinct placeholders and libraries override layers", () =
 	assert.equal(fallbackIconPath({ finding: {}, library: true }), library);
 	assert.equal(fallbackIconPath(row("unknown")), library);
 });
+
+test("fallbacks distinguish functions and specialize broad embed tags", () => {
+	const outline = (id: string, functions: string[]) =>
+		fallbackIconPath({ finding: { id, functions, layers: ["integration"] }, library: false });
+	assert.notEqual(outline("tabby", ["payments"]), outline("tally", ["forms"]));
+	assert.equal(outline("tally", ["unknown", "forms"]), outline("tally", ["forms"]));
+	assert.equal(outline("youtube-embed", ["embeds"]), outline("vimeo-embed", ["embeds"]));
+	assert.notEqual(outline("youtube-embed", ["embeds"]), outline("spotify-embed", ["embeds"]));
+	assert.notEqual(outline("calendly", ["embeds"]), outline("miro-embed", ["embeds"]));
+});

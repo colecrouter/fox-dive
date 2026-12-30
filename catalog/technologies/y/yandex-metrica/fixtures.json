@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script async src=\"https://mc.yandex.ru/metrika/tag.js?id=123456\"></script>",
+    "<script async src=\"https://mc.yandex.com/metrika/tag.js\"></script>",
+    "<script async src=\"//mc.yandex.ru/metrika/tag.js?id=123456\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://mc.yandex.ru/other/tag.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/metrika/tag.js\"></script>",
+    "<script async src=\"https://mc.yandex.ru.example.invalid/metrika/tag.js?id=123456\"></script>",
+    "<a href=\"https://mc.yandex.ru/metrika/tag.js?id=123456\">SDK example</a>"
+  ]
+}

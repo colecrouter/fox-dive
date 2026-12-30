@@ -1,0 +1,12 @@
+{
+  "name": "Pingdom RUM",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://www.pingdom.com/product/real-user-monitoring/",
+  "description": "Pingdom real user monitoring browser script."
+}

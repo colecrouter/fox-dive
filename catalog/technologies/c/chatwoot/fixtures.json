@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://app.chatwoot.com/packs/js/sdk.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://app.chatwoot.com/\">Support</a>",
+    "<script async src=\"https://assets.example.org/packs/js/sdk.js\"></script>"
+  ]
+}

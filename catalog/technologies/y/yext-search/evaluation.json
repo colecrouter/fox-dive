@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Yext Search UI SDK loaded dynamically",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.sitescdn.net/answers/v1.17/answers.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Yext Answers theme stylesheet",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.sitescdn.net/answers/answers.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

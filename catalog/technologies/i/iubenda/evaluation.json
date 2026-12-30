@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://www.iubenda.com/en/help/3834-cache-and-optimisation-of-the-iubenda-cookie-solution/",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.iubenda.com/cs/iubenda_cs.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://www.iubenda.com/en/help/3834-cache-and-optimisation-of-the-iubenda-cookie-solution/",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.iubenda.com/cs/iubenda_cs.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

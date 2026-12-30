@@ -1,0 +1,20 @@
+[
+	{
+		"key": "pageAssistLoaderV2",
+		"specificity": "distinctive",
+		"reason": "Monsido PageAssist v2 widget loader script declaration or script timing entry.",
+		"hosts": ["cdn.monsido.com"],
+		"tag": "script",
+		"path": "/page-assist/v2/mon-page-assist-loader.js",
+		"initiator": "script"
+	},
+	{
+		"key": "pageAssistLoaderLegacy",
+		"specificity": "distinctive",
+		"reason": "Monsido PageAssist legacy widget loader script declaration or script timing entry.",
+		"hosts": ["cdn.monsido.com"],
+		"tag": "script",
+		"path": "/page-assist/mon-page-assist.js",
+		"initiator": "script"
+	}
+]

@@ -1,0 +1,12 @@
+{
+  "name": "AppDynamics Browser RUM",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://www.splunk.com/en_us/products/appdynamics.html",
+  "description": "AppDynamics browser monitoring agent."
+}

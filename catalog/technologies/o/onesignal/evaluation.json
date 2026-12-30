@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "script timing without a surviving declaration",
+    "source": "https://documentation.onesignal.com/docs/en/web-sdk-setup",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "other storefront asset in timing",
+    "source": "https://documentation.onesignal.com/docs/en/web-sdk-setup",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

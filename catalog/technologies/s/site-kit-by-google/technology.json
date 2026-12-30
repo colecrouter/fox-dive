@@ -1,0 +1,11 @@
+{
+  "name": "Site Kit by Google",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "website": "https://sitekit.withgoogle.com/",
+  "status": "supported"
+}

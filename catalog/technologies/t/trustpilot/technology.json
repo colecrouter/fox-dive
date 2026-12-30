@@ -1,0 +1,7 @@
+{
+  "name": "Trustpilot",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://trustpilot.com",
+  "status": "supported"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "gravityFrontEndScript",
+    "scriptSuffixes": ["/wp-content/plugins/gravityforms/js/gravityforms.min.js"],
+    "specificity": "supporting",
+    "reason": "The page references a Gravity Forms front-end script in its WordPress plugin directory."
+  }
+]

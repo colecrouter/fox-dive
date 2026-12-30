@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.treasuredata.com/sdk/4.4/td.min.js\"></script>",
+    "<script async src=\"https://cdn.treasuredata.com/sdk/2.5/td.min.js\"></script>",
+    "<script async src=\"//cdn.treasuredata.com/sdk/4.4/td.min.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.treasuredata.com/cm/0.1/td-cm.min.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/sdk/4.4/td.min.js\"></script>",
+    "<script async src=\"https://cdn.treasuredata.com.example.invalid/sdk/4.4/td.min.js\"></script>",
+    "<a href=\"https://cdn.treasuredata.com/sdk/4.4/td.min.js\">SDK example</a>"
+  ]
+}

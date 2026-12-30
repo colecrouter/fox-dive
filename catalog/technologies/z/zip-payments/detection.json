@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "zipSdk",
+        "zipApiButton"
+      ],
+      "specificity": "identifying"
+    }
+  ]
+}

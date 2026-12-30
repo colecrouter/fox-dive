@@ -1,0 +1,20 @@
+[
+  {
+    "key": "dailymotionEmbedPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://geo.dailymotion.com/player/\"], [src^=\"//geo.dailymotion.com/player/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"player/\"],[src*=\"player/?\"],[src*=\"player/#\"])",
+    "specificity": "identifying",
+    "reason": "Dailymotion Embed iframe declared from geo.dailymotion.com."
+  },
+  {
+    "key": "dailymotionEmbedPlayerFrame2",
+    "selector": "iframe:is([src^=\"https://www.dailymotion.com/embed/video/\"], [src^=\"//www.dailymotion.com/embed/video/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"video/\"],[src*=\"video/?\"],[src*=\"video/#\"])",
+    "specificity": "identifying",
+    "reason": "Dailymotion Embed iframe declared from www.dailymotion.com."
+  },
+  {
+    "key": "dailymotionEmbedPlayerFrame3",
+    "selector": "iframe:is([src^=\"https://www.dailymotion.com/embed/playlist/\"], [src^=\"//www.dailymotion.com/embed/playlist/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"playlist/\"],[src*=\"playlist/?\"],[src*=\"playlist/#\"])",
+    "specificity": "identifying",
+    "reason": "Dailymotion Embed iframe declared from www.dailymotion.com."
+  }
+]

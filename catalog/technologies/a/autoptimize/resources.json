@@ -1,0 +1,8 @@
+[
+  {
+    "key": "autoptimizeCachedCss",
+    "specificity": "distinctive",
+    "reason": "The document declares an Autoptimize-generated cached stylesheet.",
+    "contains": "/wp-content/cache/autoptimize/css/autoptimize_"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "gtranslateLoader",
+    "specificity": "distinctive",
+    "reason": "The document declares the GTranslate browser loader.",
+    "hosts": [
+      "cdn.gtranslate.net"
+    ],
+    "tag": "script",
+    "path": "/widgets/latest/float.js"
+  }
+]

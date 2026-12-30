@@ -9,7 +9,16 @@
     "<script src=\"https://js.stripe.com/acacia/stripe.js\"></script>",
     "<script src=\"https://js.stripe.com/basil/stripe.js\"></script>",
     "<script src=\"https://js.stripe.com/clover/stripe.js\"></script>",
-    "<script src=\"https://js.stripe.com/endive/stripe.js\"></script>"
+    "<script src=\"https://js.stripe.com/endive/stripe.js\"></script>",
+    "<iframe name=\"__privateStripeFrame13\" src=\"https://js.stripe.com/v3/elements-inner-payment-0123456789abcdef.html\"></iframe>",
+    "<iframe name=\"__privateStripeFrame7\" src=\"https://js.stripe.com/v3/elements-inner-card-0123456789abcdef.html\"></iframe>",
+    "<iframe src=\"https://js.stripe.com/v3/embedded-checkout-inner-0123456789abcdef.html\"></iframe>"
   ],
-  "negative": []
+  "negative": [
+    "<div id=\"payment-element\" class=\"StripeElement\"></div><div id=\"checkout\"></div>",
+    "<iframe name=\"__privateStripeFrame13\" src=\"https://js.stripe.com.example.org/v3/elements-inner-payment-example.html\"></iframe>",
+    "<iframe name=\"__privateStripeFrame13\" src=\"https://js.stripe.com/v3/m-outer-example.html\"></iframe>",
+    "<iframe src=\"https://js.stripe.com/v3/embedded-checkout-inner-example.html\" srcdoc=\"Placeholder\"></iframe>",
+    "<a href=\"https://checkout.stripe.com/c/pay/example\">Pay on Stripe</a>"
+  ]
 }

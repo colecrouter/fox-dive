@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://platform-api.sharethis.com/js/sharethis.js#property=example&product=inline-share-buttons\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://sharethis.com/\">ShareThis</a>",
+    "<script src=\"https://sharethis.com/platform-api/\"></script>",
+    "<script src=\"https://example.test/platform-api.sharethis.com/js/sharethis.js#property=example&product=inline-share-buttons\"></script>"
+  ]
+}

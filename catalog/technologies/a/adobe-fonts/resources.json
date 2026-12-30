@@ -1,0 +1,12 @@
+[
+  {
+    "key": "adobeFontsFontStylesheet",
+    "specificity": "distinctive",
+    "reason": "The document declares a stylesheet from Adobe Fonts.",
+    "hosts": [
+      "use.typekit.net"
+    ],
+    "tag": "stylesheet",
+    "initiator": "link"
+  }
+]

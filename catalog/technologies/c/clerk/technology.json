@@ -1,0 +1,12 @@
+{
+  "name": "Clerk",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "ui"
+  ],
+  "description": "Browser authentication SDK and prebuilt sign-in components.",
+  "website": "https://clerk.com",
+  "status": "supported"
+}

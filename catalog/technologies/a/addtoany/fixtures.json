@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://static.addtoany.com/menu/page.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://www.addtoany.com/add_to/facebook?linkurl=https://example.test/\">Share</a>",
+    "<img src=\"https://static.addtoany.com/buttons/a2a.svg\">",
+    "<script src=\"https://example.test/static.addtoany.com/menu/page.js\"></script>"
+  ]
+}

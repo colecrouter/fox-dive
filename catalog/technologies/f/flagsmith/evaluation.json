@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Standalone SDK observed in script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@flagsmith/flagsmith@12.6.0/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy browser SDK observed in script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing from the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/flagsmith@9/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

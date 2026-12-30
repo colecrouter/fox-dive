@@ -1,0 +1,12 @@
+[
+  {
+    "key": "jwPlayerEmbedScript1",
+    "specificity": "identifying",
+    "reason": "JW Player embed script declared from cdn.jwplayer.com.",
+    "hosts": [
+      "cdn.jwplayer.com"
+    ],
+    "tag": "script",
+    "prefix": "/players/"
+  }
+]

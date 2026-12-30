@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://js.driftt.com/include/123456/example.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://www.salesloft.com/platform/drift\">Contact</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

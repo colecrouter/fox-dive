@@ -1,0 +1,12 @@
+{
+  "name": "seQura",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "seQura identification form for sandbox checkout.",
+  "website": "https://www.sequra.com",
+  "status": "supported"
+}

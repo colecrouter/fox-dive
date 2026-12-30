@@ -1,0 +1,8 @@
+[
+  {
+    "key": "lyticsScript",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://c.lytics.io/api/tag/\"],[src^=\"//c.lytics.io/api/tag/\"])[src$=\"/latest.min.js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
+    "reason": "Lytics browser script declared with the vendor loader URL."
+  }
+]

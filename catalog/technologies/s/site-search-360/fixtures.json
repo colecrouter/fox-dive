@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://js.sitesearch360.com/plugin/bundle/1234.js\"></script>",
+    "<script src=\"https://cdn.sitesearch360.com/v15/sitesearch360-v15.min.js\"></script>",
+    "<script src=\"https://cdn.sitesearch360.com/v14/sitesearch360-v14.min.js\"></script>"
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist>",
+    "<script src=\"https://cdn.sitesearch360.com/ss360-tracker.min.js\"></script>",
+    "<script src=\"https://js.example.org/plugin/bundle/1234.js\"></script>"
+  ]
+}

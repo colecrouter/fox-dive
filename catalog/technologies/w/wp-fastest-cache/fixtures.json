@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/cache/wpfc-minified/site/styles.css\">",
+    "<script src=\"/wp-content/cache/wpfc-minified/site/app.js\"></script>"
+  ],
+  "negative": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/cache/autoptimize/css/autoptimize_example.css\">",
+    "<script src=\"/assets/site.js?source=/wp-content/cache/wpfc-minified/app.js\"></script>"
+  ]
+}

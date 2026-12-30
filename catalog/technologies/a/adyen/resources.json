@@ -1,0 +1,16 @@
+[
+  {
+    "key": "adyenWebSdk",
+    "specificity": "identifying",
+    "reason": "The Adyen Web SDK script is declared or observed.",
+    "hosts": [
+      "checkoutshopper-test.cdn.adyen.com",
+      "checkoutshopper-live.cdn.adyen.com",
+      "checkoutshopper-live-us.cdn.adyen.com",
+      "checkoutshopper-live.adyen.com"
+    ],
+    "tag": "script",
+    "path": "/checkoutshopper/sdk/{version}/adyen.js",
+    "initiator": "script"
+  }
+]

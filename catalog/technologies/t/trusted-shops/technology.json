@@ -1,0 +1,7 @@
+{
+  "name": "Trusted Shops",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://trustedshops.com",
+  "status": "supported"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Chart.js script timing after the declaration is removed",
+    "expected": true,
+    "source": "Synthetic timing record for the published distribution path",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/chart.js@4.5.1/dist/chart.umd.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Chart.js distribution URL fetched as data",
+    "expected": false,
+    "source": "Synthetic non-script request control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/chart.js@4.5.1/dist/chart.umd.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Controller methods on one class",
+    "source": "Handwritten structural regression based on the Chart.js 4 controller API",
+    "expected": true,
+    "js": "class Controller { ensureScalesHaveIDs() {} buildOrUpdateControllers() {} _getSortedDatasetMetas() {} notifyPlugins() {} }"
+  },
+  {
+    "pattern": "Methods split across unrelated classes",
+    "source": "Handwritten structural regression based on the Chart.js 4 controller API",
+    "expected": false,
+    "js": "class Scales { ensureScalesHaveIDs() {} buildOrUpdateControllers() {} } class Plugins { _getSortedDatasetMetas() {} notifyPlugins() {} }"
+  }
+]

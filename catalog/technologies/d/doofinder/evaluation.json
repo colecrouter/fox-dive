@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Live Layer loaded dynamically",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.doofinder.com/livelayer/1/js/loader.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Doofinder shared product loader",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.doofinder.com/apps/loader/2.x/loader.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

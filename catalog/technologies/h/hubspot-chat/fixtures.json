@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script async src=\"https://js.usemessages.com/conversations-embed.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://js.hs-scripts.com/123456.js\"></script>",
+    "<script async src=\"https://js.hsforms.net/forms/embed/v2.js\"></script>",
+    "<a href=\"https://www.hubspot.com/contact\">Contact</a>"
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "pattern": "Default loader retained in script timing",
+    "source": "https://developers.sift.com/docs/java/apis-overview/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.sift.com/s.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Pinned loader retained in script timing",
+    "source": "https://developers.sift.com/docs/java/apis-overview/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.sift.com/js/s-117.js?fixture=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL observed as a fetch",
+    "source": "https://developers.sift.com/docs/java/apis-overview/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.sift.com/s.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Akamai delivery with generic challenge markup",
+    "source": "https://techdocs.akamai.com/edgeworkers/docs/common-errors",
+    "expected": false,
+    "html": "<form id=\"challenge-form\"><div data-sitekey=\"fixture\"></div></form>",
+    "responseHeaders": {
+      "server": "AkamaiGHost"
+    }
+  }
+]

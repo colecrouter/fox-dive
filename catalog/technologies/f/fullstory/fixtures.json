@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://edge.fullstory.com/s/fs.js\"></script>",
+    "<script async src=\"//edge.fullstory.com/s/fs.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://edge.fullstory.com/other/fs.js\"></script>",
+    "<script async src=\"https://rs.fullstory.com/rec/page\"></script>",
+    "<script async src=\"https://edge.fullstory.com.example.invalid/s/fs.js\"></script>",
+    "<a href=\"https://edge.fullstory.com/s/fs.js\">SDK example</a>"
+  ]
+}

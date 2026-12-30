@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://www.paypal.com/web-sdk/v6/core\"></script><scalapay-button hidden></scalapay-button>",
+    "<script async src=\"https://www.paypal.com/web-sdk/v6/core\"></script><scalapay-button id=\"provider-button\"></scalapay-button>"
+  ],
+  "negative": [
+    "<script src=\"https://www.paypal.com/web-sdk/v6/core\"></script>",
+    "<scalapay-button hidden></scalapay-button>",
+    "<script src=\"https://cdn.scalapay.com/widget/v5/js/scalapay-widget.js\"></script><scalapay-widget></scalapay-widget>",
+    "<script src=\"https://www.paypal.com/web-sdk/v6/core\"></script><button>Pay with Scalapay</button>",
+    "<script src=\"https://www.paypal.com.example.org/web-sdk/v6/core\"></script><scalapay-button hidden></scalapay-button>"
+  ]
+}

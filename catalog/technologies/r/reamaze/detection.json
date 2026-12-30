@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "reamazeWidgetLoader",
+        "reamazeShoutbox"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

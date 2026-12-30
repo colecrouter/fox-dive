@@ -1,0 +1,12 @@
+{
+  "name": "Tidio",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Customer messaging and live chat widget.",
+  "website": "https://www.tidio.com",
+  "status": "supported"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Treasure Data",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Customer data collection through the Treasure Data JavaScript SDK.",
+  "website": "https://treasuredata.com",
+  "status": "supported"
+}

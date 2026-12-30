@@ -1,0 +1,12 @@
+{
+  "name": "Fullstory",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Behavioral analytics and session replay for websites.",
+  "website": "https://fullstory.com",
+  "status": "supported"
+}

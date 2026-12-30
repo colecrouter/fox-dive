@@ -1,0 +1,8 @@
+[
+  {
+    "key": "fibosearchWidget",
+    "selector": ".dgwt-wcas-search-wrapp input[type=\"search\"].dgwt-wcas-search-input",
+    "reason": "The search input is inside a FiboSearch widget wrapper.",
+    "specificity": "distinctive"
+  }
+]

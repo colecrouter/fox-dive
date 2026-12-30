@@ -1,0 +1,13 @@
+[
+  {
+    "key": "heapScript",
+    "specificity": "distinctive",
+    "reason": "Heap browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.heapanalytics.com"
+    ],
+    "tag": "script",
+    "path": "/js/heap-{digits}.js",
+    "initiator": "script"
+  }
+]

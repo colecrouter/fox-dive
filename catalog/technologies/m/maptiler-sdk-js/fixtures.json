@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.maptiler.com/maptiler-sdk-js/v4.2.1/maptiler-sdk.umd.min.js\"></script>",
+    "<script type=\"module\" src=\"https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js\"></script>",
+    "<img src=\"https://api.maptiler.com/tiles/satellite/2/1/1.jpg?key=example\">",
+    "<img src=\"https://api.maptiler.com/maps/streets/static/0,0,2/300x200.png?key=example\">"
+  ]
+}

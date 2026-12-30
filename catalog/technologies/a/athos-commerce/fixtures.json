@@ -1,0 +1,15 @@
+{
+  "positive": [
+    {
+      "athosSearch": true
+    },
+    {
+      "athosAutocomplete": true
+    }
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"local\"><datalist id=\"local\"><option value=\"Documentation\"></datalist>",
+    "<script src=\"https://cdn.athoscommerce.net/analytics/beacon.js\"></script>",
+    "<script src=\"https://demo.a.athoscommerce.net/v1/autocomplete\"></script>"
+  ]
+}

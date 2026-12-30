@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src='//cdn.attn.tv/example-shop/dtag.js'></script>",
+    "<script src='https://cdn.attn.tv/another-shop/dtag.js'></script>"
+  ],
+  "negative": [
+    "<script src='https://example.com/example-shop/dtag.js'></script>",
+    "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>",
+    "<script src='https://cdn.attn.tv/example-shop/unrelated.js'></script>"
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Synthetic browser API before mount",
+    "expected": true,
+    "html": "<script>window.Chart={getChart(){},registry:{}}</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "Incomplete wrapper namespace",
+    "expected": false,
+    "html": "<script>window.Chart={getChart(){}}</script>",
+    "ready": "#root"
+  }
+]

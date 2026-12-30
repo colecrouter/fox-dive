@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Retained script timing for checkout-sdk.sezzle.com/express_checkout.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout-sdk.sezzle.com/express_checkout.min.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "sezzleExpressCheckout URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout-sdk.sezzle.com/express_checkout.min.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

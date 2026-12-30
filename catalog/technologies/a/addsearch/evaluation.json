@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Search browser script timing",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.addsearch.com/v5/addsearch-ui.min.js?key=demo",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-search script timing",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.addsearch.com/v5/addsearch-ui.min.js.map",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

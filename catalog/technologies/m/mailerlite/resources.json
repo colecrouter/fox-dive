@@ -1,0 +1,11 @@
+[
+  {
+    "key": "mailerliteBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The MailerLite universal website script is present.",
+    "hosts": ["assets.mailerlite.com"],
+    "tag": "script",
+    "path": "/js/universal.js",
+    "initiator": "script"
+  }
+]

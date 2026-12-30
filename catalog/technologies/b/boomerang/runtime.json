@@ -1,0 +1,26 @@
+[
+  {
+    "key": "boomrAddVar",
+    "reason": "BOOMR exposes its beacon variable API.",
+    "runtime": {
+      "global": "BOOMR",
+      "path": [
+        "addVar"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  },
+  {
+    "key": "boomrSubscribe",
+    "reason": "BOOMR exposes its event subscription API.",
+    "runtime": {
+      "global": "BOOMR",
+      "path": [
+        "subscribe"
+      ],
+      "type": "function"
+    },
+    "specificity": "supporting"
+  }
+]

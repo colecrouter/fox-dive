@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Algolia lite client loaded by script",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/lite/builds/browser.umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Algolia loader-shaped URL fetched from a different host",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.example.org/npm/algoliasearch@5.68.0/dist/lite/builds/browser.umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Generic search endpoint used by a browser",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/1/indexes/*/queries",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

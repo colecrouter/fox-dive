@@ -1,0 +1,11 @@
+[
+	{
+		"key": "consentmanagerConsentLoader",
+		"specificity": "distinctive",
+		"reason": "consentmanager loader script declaration or script timing entry.",
+		"hosts": ["cdn.consentmanager.net"],
+		"tag": "script",
+		"prefix": "/delivery/autoblocking/",
+		"initiator": "script"
+	}
+]

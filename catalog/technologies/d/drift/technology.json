@@ -1,0 +1,12 @@
+{
+  "name": "Drift",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable conversational sales and chat widget.",
+  "website": "https://www.salesloft.com/platform/drift",
+  "status": "supported"
+}

@@ -1,0 +1,21 @@
+{
+  "positive": [
+    "<script src=\"https://js.datadome.co/tags.js\"></script>",
+    "<script async src=\"https://js.datadome.co/v5.1.13/tags.js?fixture=1\"></script>",
+    "<link rel=\"preload\" as=\"script\" href=\"https://js.datadome.co/tags.js\">"
+  ],
+  "negative": [
+    "<script src=\"https://js.datadome.co/v5/tags.js\"></script>",
+    "<script src=\"https://js.datadome.co.example/tags.js\"></script>",
+    "<script src=\"https://static.example/tags.js\"></script>",
+    "<script src=\"https://js.datadome.co/unrelated.js?loader=/tags.js\"></script>",
+    "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script>",
+    "<script src=\"/cdn-cgi/challenge-platform/scripts/jsd/main.js\"></script>",
+    "<form id=\"challenge-form\"><div data-sitekey=\"fixture\"></div></form>",
+    "<script src=\"https://cdn.sift.com/s.js\"></script>",
+    "<script src=\"https://js.hcaptcha.com/1/api.js\"></script>",
+    "<script src=\"https://www.google.com/recaptcha/api.js\"></script>",
+    "<link rel=\"preconnect\" href=\"https://js.datadome.co/tags.js\">",
+    "<script type=\"application/json\" src=\"https://js.datadome.co/tags.js\"></script>"
+  ]
+}

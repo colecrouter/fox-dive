@@ -1,0 +1,12 @@
+{
+  "positive": [
+    {
+      "bloomreachAutosuggest": true
+    }
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"local\"><datalist id=\"local\"><option value=\"Documentation\"></datalist>",
+    "<script src=\"https://cdn.brcdn.com/v1/br-trk-123.js\"></script>",
+    "<script src=\"https://suggest.dxpapi.com/api/v2/suggest/?q=demo\"></script>"
+  ]
+}

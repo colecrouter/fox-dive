@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<iframe src=\"https://geo.dailymotion.com/player/example.html?video=xexample\"></iframe>",
+    "<iframe src=\"https://www.dailymotion.com/embed/video/xexample\"></iframe>",
+    "<iframe src=\"https://www.dailymotion.com/embed/playlist/xexample\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://www.dailymotion.com/video/xexample\"></iframe>",
+    "<img src=\"https://www.dailymotion.com/thumbnail/video/xexample\">",
+    "<a href=\"https://geo.dailymotion.com/player/example.html?video=xexample\">Open</a><img src=\"https://geo.dailymotion.com/player/example.html?video=xexample\" alt=\"\">",
+    "<a href=\"https://www.dailymotion.com/embed/video/xexample\">Open</a><img src=\"https://www.dailymotion.com/embed/video/xexample\" alt=\"\">",
+    "<a href=\"https://www.dailymotion.com/embed/playlist/xexample\">Open</a><img src=\"https://www.dailymotion.com/embed/playlist/xexample\" alt=\"\">",
+    "<iframe srcdoc=\"placeholder\" src=\"https://geo.dailymotion.com/player/example.html?video=xexample\"></iframe>"
+  ]
+}

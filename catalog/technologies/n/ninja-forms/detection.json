@@ -1,0 +1,8 @@
+{
+  "combinations": [
+    {
+      "allOf": ["ninjaFormMarkup", "ninjaFrontEndScript"],
+      "specificity": "distinctive"
+    }
+  ]
+}

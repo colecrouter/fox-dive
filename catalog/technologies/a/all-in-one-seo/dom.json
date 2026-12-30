@@ -1,0 +1,8 @@
+[
+  {
+    "key": "aioseoSchemaGraph",
+    "selector": "script.aioseo-schema[type=\"application/ld+json\"]:not(:empty)",
+    "specificity": "distinctive",
+    "reason": "The document contains a JSON-LD script with the aioseo-schema class."
+  }
+]

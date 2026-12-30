@@ -1,0 +1,38 @@
+[
+	{
+		"pattern": "widget loader observed after element removal",
+		"source": "https://support.accessibe.com/hc/en-us/articles/28993202078354-How-to-uninstall-accessWidget",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://acsbapp.com/apps/app/dist/js/app.js?fixture=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "widget URL fetched as data",
+		"source": "https://support.accessibe.com/hc/en-us/articles/28993202078354-How-to-uninstall-accessWidget",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://acsbapp.com/apps/app/dist/js/app.js",
+				"initiatorType": "fetch"
+			}
+		]
+	},
+	{
+		"pattern": "neighbor script observed",
+		"source": "https://support.accessibe.com/hc/en-us/articles/28993202078354-How-to-uninstall-accessWidget",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://acsbapp.com/apps/app/dist/js/config.js",
+				"initiatorType": "script"
+			}
+		]
+	}
+]

@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<iframe src=\"https://tally.so/embed/Fox123\"></iframe>",
+    "<iframe data-tally-src=\"https://tally.so/embed/Fox123?hideTitle=1\"></iframe>",
+    "<script src=\"https://tally.so/widgets/embed.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://tally.so/embed/Fox123\">Open form</a>",
+    "<a href=\"https://tally.so/r/Fox123\">Open form</a>",
+    "<iframe src=\"https://tally.so/help/embed-your-form\"></iframe>",
+    "<iframe src=\"https://tally.so/embed/?hideTitle=1\"></iframe>",
+    "<iframe data-tally-src=\"https://example.test/embed/Fox123\"></iframe>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://tally.so/embed/Fox123\"></iframe>"
+  ]
+}

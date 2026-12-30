@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<div class='sealsubs-target-element' data-seal-extension data-product-id='101'></div>",
+    "<div class='sealsubs-target-element' data-seal-extension data-product-id='202' data-handle='example-item'></div>"
+  ],
+  "negative": [
+    "<form action='/cart/add'><input name='selling_plan' value='101'></form>",
+    "<script src=\"https://cdn.shopify.com/extensions/example/theme/assets/storefront.js\"></script>",
+    "<div class='sealsubs-target-element' data-seal-extension data-product-id=''></div>"
+  ]
+}

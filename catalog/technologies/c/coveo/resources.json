@@ -1,0 +1,24 @@
+[
+  {
+    "key": "coveoSearchFramework",
+    "hosts": [
+      "static.cloud.coveo.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/searchui/v1.2537/js/CoveoJsSearch.min.js",
+    "reason": "The Coveo JavaScript Search Framework was referenced or observed.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "coveoSearchFrameworkLazy",
+    "hosts": [
+      "static.cloud.coveo.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/searchui/v2.2900/js/CoveoJsSearch.Lazy.min.js",
+    "reason": "The lazy Coveo JavaScript Search Framework was referenced or observed.",
+    "specificity": "distinctive"
+  }
+]

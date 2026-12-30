@@ -1,0 +1,12 @@
+{
+  "name": "HubSpot Chat",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable HubSpot Conversations support widget.",
+  "website": "https://www.hubspot.com/products/crm/live-chat",
+  "status": "supported"
+}

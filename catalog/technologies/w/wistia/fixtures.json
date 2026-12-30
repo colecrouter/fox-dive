@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<iframe src=\"https://fast.wistia.net/embed/iframe/example101\"></iframe>",
+    "<script src=\"https://fast.wistia.com/player.js\"></script>",
+    "<script src=\"https://fast.wistia.com/assets/external/E-v1.js\"></script>"
+  ],
+  "negative": [
+    "<img src=\"https://fast.wistia.com/embed/medias/example101/swatch\">",
+    "<a href=\"https://fast.wistia.net/embed/iframe/example101\">Open</a><img src=\"https://fast.wistia.net/embed/iframe/example101\" alt=\"\">",
+    "<script src=\"https://example.test/fast.wistia.com/player.js\"></script>",
+    "<script src=\"https://example.test/fast.wistia.com/assets/external/E-v1.js\"></script>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://fast.wistia.net/embed/iframe/example101\"></iframe>"
+  ]
+}

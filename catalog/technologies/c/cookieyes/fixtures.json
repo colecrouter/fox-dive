@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://cdn-cookieyes.com/client_data/000000000000000000000000/script.js\"></script>",
+		"<script defer src=\"https://cdn-cookieyes.com/client_data/000000000000000000000000/script.js?v=2\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://cdn-cookieyes.com.example.org/client_data/000000000000000000000000/script.js\"></script>",
+		"<script src=\"https://cdn-cookieyes.com/other.js\"></script>",
+		"<script src=\"https://example.org/client_data/000000000000000000000000/script.js\"></script>"
+	]
+}

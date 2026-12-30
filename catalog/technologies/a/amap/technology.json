@@ -1,0 +1,13 @@
+{
+  "name": "Amap",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "Amap JavaScript API for interactive web maps.",
+  "website": "https://lbs.amap.com/api/javascript-api-v2/summary",
+  "status": "supported",
+  "icon": "icon.svg"
+}

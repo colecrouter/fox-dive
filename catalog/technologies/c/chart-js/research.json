@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Canvas markup is shared. The owned canvas state is a JavaScript property."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "No independently identifying stylesheet is needed to create the default chart."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Uses exact distribution paths on reviewed CDNs and exact npm package identities."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script timing checks cover removed declarations and distinguish script requests from fetch."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Observed UMD namespace before mount and the canvas own property during its lifetime in 4.5.1 and 2.9.4."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Modern class fingerprint matched the 4.5.1 UMD and a tree-shaken esbuild bundle. The 2.9.4 object-based controller and property-mangled builds are gaps."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client chart rendering is independent of navigation timing metrics."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Client chart rendering is independent of document response headers."
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "mailchimpForWordpressWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "form.mc4wp-form input[type='hidden'][name='_mc4wp_form_id'][value]:not([value=''])",
+    "reason": "The Mailchimp for WordPress signup form with the plugin’s hidden form identifier is present."
+  }
+]

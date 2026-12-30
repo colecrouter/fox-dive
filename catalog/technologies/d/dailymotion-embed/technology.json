@@ -1,0 +1,12 @@
+{
+  "name": "Dailymotion Embed",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Hosted video player embedded in a web page.",
+  "website": "https://www.dailymotion.com/",
+  "status": "supported"
+}

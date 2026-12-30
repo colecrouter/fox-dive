@@ -1,0 +1,8 @@
+[
+  {
+    "key": "ninjaFormMarkup",
+    "selector": ".nf-form-cont[id^=\"nf-form-\"][id$=\"-cont\"]:not([id=\"nf-form--cont\"])",
+    "specificity": "supporting",
+    "reason": "The page contains a generated Ninja Forms form container."
+  }
+]

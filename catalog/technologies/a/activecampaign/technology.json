@@ -1,0 +1,7 @@
+{
+  "name": "ActiveCampaign",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://activecampaign.com",
+  "status": "supported"
+}

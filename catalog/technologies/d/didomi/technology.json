@@ -1,0 +1,8 @@
+{
+	"name": "Didomi",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Didomi web consent management platform.",
+	"website": "https://www.didomi.io/",
+	"status": "supported"
+}

@@ -1,0 +1,23 @@
+{
+  "positive": [
+    "<script src=\"https://maps.googleapis.com/maps/api/js?key=example\"></script>",
+    "<iframe loading=\"lazy\" src=\"https://www.google.com/maps/embed?pb=example\"></iframe>",
+    "<iframe loading=\"lazy\" src=\"https://www.google.com/maps/embed/v1/place?key=example&amp;q=Library\"></iframe>",
+    "<iframe src=\"//www.google.com/maps/embed/v1/directions?key=example&amp;origin=Park&amp;destination=Library\"></iframe>",
+    "<iframe src=\"https://www.google.com/maps/embed/v1/view?key=example&amp;center=0,0\"></iframe>",
+    "<iframe src=\"https://www.google.com/maps/embed/v1/streetview?key=example&amp;location=0,0\"></iframe>",
+    "<iframe src=\"https://www.google.com/maps/embed/v1/search?key=example&amp;q=Library\"></iframe>"
+  ],
+  "negative": [
+    "<a href=\"https://www.google.com/maps/dir/?api=1&destination=Library\">Map</a>",
+    "<a href=\"https://www.google.com/maps/embed?pb=example\">Map</a>",
+    "<iframe loading=\"lazy\" src=\"https://www.google.com/maps/place/Library\"></iframe>",
+    "<iframe loading=\"lazy\" src=\"https://www.google.com/maps/embed/v1/placeholder?key=example\"></iframe>",
+    "<iframe loading=\"lazy\" src=\"https://www.google.com.example/maps/embed?pb=example\"></iframe>",
+    "<iframe src=\"https://www.google.com/maps/embed?pb=example\" srcdoc=\"Map preview\"></iframe>",
+    "<img src=\"https://maps.googleapis.com/maps/api/staticmap?center=Library\">",
+    "<img src=\"https://tile.googleapis.com/v1/2dtiles/10/1/2?session=example\">",
+    "<link rel=\"preconnect\" href=\"https://maps.googleapis.com\">",
+    "<iframe src=\"https://www.google.com/maps/embed?pb=\"></iframe>"
+  ]
+}

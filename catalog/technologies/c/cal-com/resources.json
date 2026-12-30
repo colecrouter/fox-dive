@@ -1,0 +1,12 @@
+[
+  {
+    "key": "calComEmbedScript1",
+    "specificity": "identifying",
+    "reason": "Cal.com Embed embed script declared from app.cal.com.",
+    "hosts": [
+      "app.cal.com"
+    ],
+    "tag": "script",
+    "path": "/embed/embed.js"
+  }
+]

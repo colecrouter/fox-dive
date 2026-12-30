@@ -1,0 +1,12 @@
+{
+  "name": "Re:amaze",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable Re:amaze Shoutbox support widget.",
+  "website": "https://www.reamaze.com",
+  "status": "supported"
+}

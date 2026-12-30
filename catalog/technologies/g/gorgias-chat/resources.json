@@ -1,0 +1,13 @@
+[
+  {
+    "key": "gorgiasChatWidgetLoader",
+    "hosts": [
+      "config.gorgias.chat"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Gorgias Chat loader script observed.",
+    "path": "/gorgias-chat-bundle.js"
+  }
+]

@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://support.termly.io/hc/en-us/articles/30710458065681-Termly-CMP-embed-script-versions",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://app.termly.io/resource-blocker/00000000-0000-0000-0000-000000000000?autoBlock=on",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://support.termly.io/hc/en-us/articles/30710458065681-Termly-CMP-embed-script-versions",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://app.termly.io/resource-blocker/00000000-0000-0000-0000-000000000000?autoBlock=on",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

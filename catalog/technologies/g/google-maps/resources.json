@@ -1,0 +1,13 @@
+[
+  {
+    "key": "mapsJavaScript",
+    "hosts": [
+      "maps.googleapis.com"
+    ],
+    "tag": "script",
+    "path": "/maps/api/js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Google Maps JavaScript API loader."
+  }
+]

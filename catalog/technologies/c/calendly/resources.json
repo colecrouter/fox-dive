@@ -1,0 +1,12 @@
+[
+  {
+    "key": "calendlyEmbedScript1",
+    "specificity": "identifying",
+    "reason": "Calendly embed script declared from assets.calendly.com.",
+    "hosts": [
+      "assets.calendly.com"
+    ],
+    "tag": "script",
+    "path": "/assets/external/widget.js"
+  }
+]

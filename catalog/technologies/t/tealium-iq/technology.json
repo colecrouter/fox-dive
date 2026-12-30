@@ -1,0 +1,12 @@
+{
+  "name": "Tealium iQ",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "tag-management"
+  ],
+  "description": "Client-side tag management through the Tealium Universal Tag.",
+  "website": "https://tealium.com",
+  "status": "supported"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Apple MapKit JS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "Apple Maps JavaScript SDK for interactive web maps.",
+  "website": "https://developer.apple.com/documentation/mapkitjs",
+  "status": "supported",
+  "icon": "icon.svg"
+}

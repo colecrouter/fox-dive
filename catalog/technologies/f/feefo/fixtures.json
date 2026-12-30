@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://api.feefo.com/api/javascript/example-shop\"></script>",
+    "<script defer src=\"https://api.feefo.com/api/javascript/example-shop?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<img src='https://api.feefo.com/api/logo?merchant=example-shop'>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>"
+  ]
+}

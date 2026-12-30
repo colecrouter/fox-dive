@@ -1,0 +1,13 @@
+[
+  {
+    "key": "sequraIdentificationForm",
+    "specificity": "identifying",
+    "reason": "The seQura sandbox identification form script is declared or observed.",
+    "hosts": [
+      "sandbox.sequrapi.com"
+    ],
+    "tag": "script",
+    "path": "/assets/sequra_form-{hex32}.js",
+    "initiator": "script"
+  }
+]

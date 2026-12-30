@@ -1,0 +1,19 @@
+[
+  {
+    "key": "splitBrowserImport",
+    "probe": {
+      "inlineAny": [
+        "from '@splitsoftware/splitio-browserjs'",
+        "from'@splitsoftware/splitio-browserjs'",
+        "import '@splitsoftware/splitio-browserjs'",
+        "import('@splitsoftware/splitio-browserjs'",
+        "from \"@splitsoftware/splitio-browserjs\"",
+        "from\"@splitsoftware/splitio-browserjs\"",
+        "import \"@splitsoftware/splitio-browserjs\"",
+        "import(\"@splitsoftware/splitio-browserjs\""
+      ]
+    },
+    "reason": "An inline script imports the Split browser SDK package.",
+    "specificity": "distinctive"
+  }
+]

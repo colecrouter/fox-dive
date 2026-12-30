@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<iframe src=\"https://iframe.videodelivery.net/0123456789abcdef0123456789abcdef\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://example.test/customer-demo.cloudflarestream.com/example/iframe\"></iframe>",
+    "<img src=\"https://customer-demo.cloudflarestream.com/example/thumbnails/thumbnail.jpg\">",
+    "<video src=\"https://customer-demo.cloudflarestream.com/example/manifest/video.m3u8\"></video>",
+    "<a href=\"https://iframe.videodelivery.net/0123456789abcdef0123456789abcdef\">Open</a><img src=\"https://iframe.videodelivery.net/0123456789abcdef0123456789abcdef\" alt=\"\">",
+    "<iframe srcdoc=\"placeholder\" src=\"https://iframe.videodelivery.net/0123456789abcdef0123456789abcdef\"></iframe>"
+  ]
+}

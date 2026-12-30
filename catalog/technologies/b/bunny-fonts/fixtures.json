@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://fonts.bunny.net/css?family=inter:400\">"
+  ],
+  "negative": [
+    "<link rel=\"preconnect\" href=\"https://fonts.bunny.net\">",
+    "<link rel=\"stylesheet\" href=\"/assets/css?family=inter:400\">",
+    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Inter\">"
+  ]
+}

@@ -1,0 +1,38 @@
+[
+	{
+		"pattern": "widget loader observed after element removal",
+		"source": "https://www.skynettechnologies.com/thank-you-all-in-one-accessibility",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js?fixture=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "widget URL fetched as data",
+		"source": "https://www.skynettechnologies.com/thank-you-all-in-one-accessibility",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js",
+				"initiatorType": "fetch"
+			}
+		]
+	},
+	{
+		"pattern": "neighbor script observed",
+		"source": "https://www.skynettechnologies.com/thank-you-all-in-one-accessibility",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://www.skynettechnologies.com/accessibility/js/accessibility.js",
+				"initiatorType": "script"
+			}
+		]
+	}
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "key": "addSearchWidget",
+    "hosts": [
+      "cdn.addsearch.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v5/addsearch-ui.min.js",
+    "reason": "The AddSearch v5 search widget script was referenced or observed.",
+    "specificity": "distinctive"
+  }
+]

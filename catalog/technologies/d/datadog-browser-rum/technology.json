@@ -1,0 +1,13 @@
+{
+  "name": "Datadog Browser RUM",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://www.datadoghq.com/product/real-user-monitoring/",
+  "description": "Datadog browser monitoring SDK.",
+  "package": "@datadog/browser-rum"
+}

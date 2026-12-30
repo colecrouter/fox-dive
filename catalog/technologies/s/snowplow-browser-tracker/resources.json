@@ -1,0 +1,19 @@
+[
+  {
+    "key": "snowplowBrowserScript",
+    "specificity": "distinctive",
+    "reason": "Snowplow JavaScript tracker package declared on an npm CDN.",
+    "package": "@snowplow/javascript-tracker",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/sp.js",
+      "dist/sp.lite.js"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "name": "Hextom Free Shipping Bar",
+  "layers": ["integration"],
+  "functions": ["e-commerce"],
+  "website": "https://apps.shopify.com/free-shipping-bar",
+  "status": "supported"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "vwoSyncScript",
+    "hosts": [
+      "dev.visualwebsiteoptimizer.com"
+    ],
+    "tag": "script",
+    "path": "/lib/{digits}.js",
+    "initiator": "script",
+    "reason": "A script URL references the synchronous VWO SmartCode.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "vwoAsyncScript",
+    "hosts": [
+      "dev.visualwebsiteoptimizer.com"
+    ],
+    "tag": "script",
+    "path": "/j.php",
+    "initiator": "script",
+    "reason": "A script URL references the asynchronous VWO SmartCode endpoint.",
+    "specificity": "identifying"
+  }
+]

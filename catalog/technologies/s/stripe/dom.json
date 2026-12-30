@@ -1,0 +1,14 @@
+[
+  {
+    "key": "stripeElementsFrame",
+    "specificity": "identifying",
+    "reason": "A Stripe Elements iframe uses the Stripe-owned source and private frame name.",
+    "selector": "iframe[name^=\"__privateStripeFrame\"][src^=\"https://js.stripe.com/v3/elements-inner-\"]:not([srcdoc])"
+  },
+  {
+    "key": "stripeEmbeddedCheckoutFrame",
+    "specificity": "identifying",
+    "reason": "A Stripe Embedded Checkout inner iframe uses the Stripe-owned source.",
+    "selector": "iframe[src^=\"https://js.stripe.com/v3/embedded-checkout-inner-\"]:not([srcdoc])"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "RudderStack",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Customer event collection through the RudderStack JavaScript SDK.",
+  "website": "https://rudderstack.com",
+  "status": "supported"
+}

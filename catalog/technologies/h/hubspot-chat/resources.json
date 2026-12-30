@@ -1,0 +1,13 @@
+[
+  {
+    "key": "hubspotChatWidgetLoader",
+    "hosts": [
+      "js.usemessages.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "HubSpot Chat loader script observed.",
+    "path": "/conversations-embed.js"
+  }
+]

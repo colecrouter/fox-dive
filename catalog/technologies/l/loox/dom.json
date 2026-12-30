@@ -1,0 +1,8 @@
+[
+  {
+    "key": "looxWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "#looxReviews[data-product-id]:not([data-product-id='']),#looxReviews[data-loox-aggregate],loox-dynamic-carousel-widget[data-widget='dynamic-carousel-widget'],.loox-rating[data-fetch][data-id]:not([data-id=''])",
+    "reason": "The Loox reviews widget declaration is present."
+  }
+]

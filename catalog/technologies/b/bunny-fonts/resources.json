@@ -1,0 +1,13 @@
+[
+  {
+    "key": "bunnyFontsFontStylesheet",
+    "specificity": "distinctive",
+    "reason": "The document declares a stylesheet from Bunny Fonts.",
+    "hosts": [
+      "fonts.bunny.net"
+    ],
+    "tag": "stylesheet",
+    "initiator": "link",
+    "path": "/css"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Typesense",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://typesense.org/",
+  "description": "Typesense InstantSearch adapter in the browser.",
+  "status": "supported",
+  "package": "typesense-instantsearch-adapter"
+}

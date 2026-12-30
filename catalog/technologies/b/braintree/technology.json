@@ -1,0 +1,12 @@
+{
+  "name": "Braintree",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Braintree Web SDK and Drop-in payment UI.",
+  "website": "https://www.braintreepayments.com",
+  "status": "supported"
+}

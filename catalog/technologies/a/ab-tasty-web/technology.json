@@ -1,0 +1,12 @@
+{
+  "name": "AB Tasty Web Experimentation",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags"
+  ],
+  "description": "Client-side web experiment and campaign tag.",
+  "website": "https://www.abtasty.com/",
+  "status": "supported"
+}

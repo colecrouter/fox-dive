@@ -1,0 +1,10 @@
+[
+  {
+    "key": "avadaSeoBrowserLoader",
+    "specificity": "distinctive",
+    "reason": "The script path ends with the Avada SEO Suite 208 Flying Pages asset.",
+    "scriptSuffixes": [
+      "/avada-seo-suite-208/assets/flying-pages.js"
+    ]
+  }
+]

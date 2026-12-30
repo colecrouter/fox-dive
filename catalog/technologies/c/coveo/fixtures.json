@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://static.cloud.coveo.com/searchui/v1.2537/js/CoveoJsSearch.min.js\"></script>",
+    "<script src=\"https://static.cloud.coveo.com/searchui/v2.2900/js/CoveoJsSearch.Lazy.min.js\"></script>",
+    "<atomic-search-interface><atomic-search-box></atomic-search-box></atomic-search-interface>",
+    "<atomic-search-interface><atomic-result-list></atomic-result-list></atomic-search-interface>"
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist>",
+    "<script src=\"https://static.cloud.coveo.com/searchui/v2.10126/2/js/cultures/ru.js\"></script>",
+    "<script src=\"https://static.example.org/searchui/v2.2900/js/CoveoJsSearch.Lazy.min.js\"></script>",
+    "<atomic-commerce-interface><atomic-commerce-search-box></atomic-commerce-search-box></atomic-commerce-interface>"
+  ]
+}

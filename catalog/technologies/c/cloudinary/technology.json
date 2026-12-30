@@ -1,0 +1,11 @@
+{
+  "name": "Cloudinary",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "website": "https://cloudinary.com/",
+  "status": "supported"
+}

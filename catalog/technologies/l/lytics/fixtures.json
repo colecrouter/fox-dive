@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://c.lytics.io/api/tag/fixture/latest.min.js\"></script>",
+    "<script async src=\"//c.lytics.io/api/tag/fixture/latest.min.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://c.lytics.io/api/tag/fixture/config.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/api/tag/fixture/latest.min.js\"></script>",
+    "<script async src=\"https://c.lytics.io.example.invalid/api/tag/fixture/latest.min.js\"></script>",
+    "<a href=\"https://c.lytics.io/api/tag/fixture/latest.min.js\">SDK example</a>"
+  ]
+}

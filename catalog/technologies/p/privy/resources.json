@@ -1,0 +1,11 @@
+[
+  {
+    "key": "privyBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Privy Shopify widget script is present.",
+    "hosts": ["shopify.privy.com"],
+    "tag": "script",
+    "path": "/widget.js",
+    "initiator": "script"
+  }
+]

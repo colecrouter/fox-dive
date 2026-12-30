@@ -1,0 +1,12 @@
+{
+  "name": "Userflow",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "ui"
+  ],
+  "description": "In-app onboarding flows, checklists and banners.",
+  "website": "https://www.userflow.com",
+  "status": "supported"
+}

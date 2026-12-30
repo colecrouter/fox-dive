@@ -1,0 +1,12 @@
+{
+  "name": "SAP Emarsys Web Extend",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Behavioral event collection for SAP Emarsys.",
+  "website": "https://help.sap.com/docs/SAP_EMARSYS",
+  "status": "supported"
+}

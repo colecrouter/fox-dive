@@ -1,0 +1,8 @@
+{
+  "name": "Userback",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Website feedback and survey widget.",
+  "website": "https://userback.io/",
+  "status": "supported"
+}

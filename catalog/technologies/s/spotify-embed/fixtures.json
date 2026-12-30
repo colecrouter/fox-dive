@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<iframe src=\"https://open.spotify.com/embed/track/ExampleTrack123\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://open.spotify.com/track/ExampleTrack123\"></iframe>",
+    "<a href=\"https://open.spotify.com/embed/track/ExampleTrack123\">Open</a><img src=\"https://open.spotify.com/embed/track/ExampleTrack123\" alt=\"\">",
+    "<iframe srcdoc=\"placeholder\" src=\"https://open.spotify.com/embed/track/ExampleTrack123\"></iframe>"
+  ]
+}

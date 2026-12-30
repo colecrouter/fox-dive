@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://diffuser-cdn.app-us1.com/diffuser/diffuser.js\"></script>",
+    "<script defer src=\"https://diffuser-cdn.app-us1.com/diffuser/diffuser.js?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<a href='https://example.activehosted.com/f/1'>Subscribe</a>",
+    "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>"
+  ]
+}

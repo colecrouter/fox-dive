@@ -1,0 +1,12 @@
+{
+  "name": "Lucky Orange",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Website behavior analytics and session replay.",
+  "website": "https://luckyorange.com",
+  "status": "supported"
+}

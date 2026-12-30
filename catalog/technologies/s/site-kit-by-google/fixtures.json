@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<meta name=\"generator\" content=\"Site Kit by Google 1.132.0\">"
+  ],
+  "negative": [
+    "<meta name=\"generator\" content=\"WordPress 6.9\">",
+    "<meta name=\"description\" content=\"Site Kit by Google 1.132.0\">"
+  ]
+}

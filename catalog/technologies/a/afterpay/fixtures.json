@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://portal.afterpay.com/afterpay.js\"></script>",
+    "<script src=\"https://portal.sandbox.afterpay.com/afterpay.js\"></script>"
+  ],
+  "negative": [
+    "<afterpay-placement data-amount=\"80.00\"></afterpay-placement>",
+    "<script src=\"https://js.afterpay.com/afterpay-1.x.js\"></script>",
+    "<iframe name=\"__privateStripeFrame9\" src=\"https://js.stripe.com/v3/elements-inner-afterpay-message-modal-example.html\"></iframe>",
+    "<img src=\"/payment-marks/afterpay.svg\" alt=\"Afterpay\">"
+  ]
+}

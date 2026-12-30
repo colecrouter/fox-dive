@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/algoliasearch@5.68.0/dist/lite/builds/browser.umd.js\"></script>",
+    "<script src=\"https://unpkg.com/algoliasearch@5.68.0/dist/algoliasearch.umd.js\"></script>",
+    "<script src=\"https://unpkg.com/algoliasearch@4.24.0/dist/algoliasearch-lite.umd.js\"></script>",
+    "<script>const client = {algoliaAgents(){ return {host: \"-dsn.algolia.net\", agent: \"x-algolia-agent\", auth: \"x-algolia-application-id\", route: \"/queries\"}; }};</script>"
+  ],
+  "negative": [
+    "<form role=\"search\"><input type=\"search\" role=\"combobox\" aria-controls=\"suggestions\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist></form>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@algolia/autocomplete-js@1.19.4/dist/umd/index.production.js\"></script><form role=\"search\"><input type=\"search\" role=\"combobox\" aria-controls=\"suggestions\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist></form>",
+    "<script src=\"https://unpkg.com/search-insights@2.17.3/dist/search-insights.min.js\"></script>",
+    "<script src=\"https://cdn.example.org/npm/algoliasearch@5.68.0/dist/lite/builds/browser.umd.js\"></script>",
+    "<script>const local = {algoliaAgents(){ return { route: \"/queries\", options: [\"Documentation\"] }; }};</script>",
+    "<script>const algoliaAgents = () => [];</script><script>const example = [\"-dsn.algolia.net\", \"x-algolia-agent\", \"x-algolia-application-id\", \"/queries\"];</script>"
+  ]
+}

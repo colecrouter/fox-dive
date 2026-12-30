@@ -1,0 +1,13 @@
+{
+  "name": "Flagsmith",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags"
+  ],
+  "description": "Browser SDK for feature flags and remote configuration.",
+  "website": "https://www.flagsmith.com",
+  "status": "supported",
+  "icon": "icon.png"
+}

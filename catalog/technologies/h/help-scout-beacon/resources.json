@@ -1,0 +1,12 @@
+[
+  {
+    "key": "helpScoutBeaconWidgetLoader",
+    "hosts": [
+      "beacon-v2.helpscout.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Help Scout Beacon loader script observed."
+  }
+]

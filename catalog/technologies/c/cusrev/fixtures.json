@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div class='cr-reviews-grid'><article class='cr-review-card'>Example review</article></div>",
+    "<section class='cr-reviews-grid'><div class='grid'><div class='cr-review-card'>Another review</div></div></section>"
+  ],
+  "negative": [
+    "<div class='cr-reviews-grid'></div>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>"
+  ]
+}

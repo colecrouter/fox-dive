@@ -1,0 +1,12 @@
+{
+  "name": "Amazon CloudWatch RUM",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://aws.amazon.com/cloudwatch/features/",
+  "description": "Amazon CloudWatch real user monitoring web client."
+}

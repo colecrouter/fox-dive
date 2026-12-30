@@ -1,0 +1,17 @@
+[
+  {
+    "key": "bloomreachAutosuggest",
+    "hosts": [
+      "suggest.dxpapi.com",
+      "staging-suggest.dxpapi.com"
+    ],
+    "tag": "request",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ],
+    "path": "/api/v2/suggest/",
+    "reason": "The browser observed a request to the Bloomreach Discovery Autosuggest endpoint.",
+    "specificity": "distinctive"
+  }
+]

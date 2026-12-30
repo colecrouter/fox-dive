@@ -1,0 +1,12 @@
+[
+  {
+    "key": "utterancesLoader",
+    "specificity": "distinctive",
+    "reason": "The document declares the utterances browser loader.",
+    "hosts": [
+      "utteranc.es"
+    ],
+    "tag": "script",
+    "path": "/client.js"
+  }
+]

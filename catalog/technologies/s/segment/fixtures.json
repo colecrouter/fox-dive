@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.segment.com/analytics.js/v1/fixture/analytics.min.js\"></script>",
+    "<script async src=\"//cdn.segment.com/analytics.js/v1/fixture/analytics.min.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.segment.com/next-integrations/actions/fixture.js\"></script>",
+    "<script async src=\"https://cdn.segment.com/analytics.js/v1/fixture/analytics.min.js.map\"></script>",
+    "<script async src=\"https://cdn.segment.com.example.invalid/analytics.js/v1/fixture/analytics.min.js\"></script>",
+    "<a href=\"https://cdn.segment.com/analytics.js/v1/fixture/analytics.min.js\">SDK example</a>",
+    "<script src=\"https://cdn.segment.com/analytics.js/v1/../fixture/analytics.min.js\"></script>",
+    "<script>window.analytics = [];</script>"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Privy",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://privy.com",
+  "status": "supported"
+}

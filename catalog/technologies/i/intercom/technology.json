@@ -4,7 +4,8 @@
     "integration"
   ],
   "functions": [
-    "ui"
+    "ui",
+    "live-chat"
   ],
   "description": "Embeddable customer support and messaging widget.",
   "website": "https://www.intercom.com",

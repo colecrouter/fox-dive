@@ -1,0 +1,12 @@
+{
+  "name": "Matomo Tag Manager",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "tag-management"
+  ],
+  "description": "Browser tag management through Matomo containers.",
+  "website": "https://matomo.org/tag-manager",
+  "status": "supported"
+}

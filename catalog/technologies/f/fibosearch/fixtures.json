@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<div class=\"dgwt-wcas-search-wrapp\"><form role=\"search\"><input type=\"search\" class=\"dgwt-wcas-search-input\"></form></div>",
+    "<div class=\"site-search\"><div class=\"dgwt-wcas-search-wrapp dgwt-wcas-no-submit\"><div class=\"dgwt-wcas-sf-wrapp\"><input type=\"search\" class=\"dgwt-wcas-search-input\"></div></div></div>"
+  ],
+  "negative": [
+    "<form class=\"woocommerce-product-search\"><input type=\"search\" class=\"search-field\" id=\"woocommerce-product-search-field\"></form>",
+    "<div class=\"dgwt-wcas-search-wrapp\"><form><input type=\"search\" list=\"local\"></form></div>",
+    "<input type=\"search\" class=\"dgwt-wcas-search-input\">"
+  ]
+}

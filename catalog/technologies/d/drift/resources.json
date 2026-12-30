@@ -1,0 +1,13 @@
+[
+  {
+    "key": "driftWidgetLoader",
+    "hosts": [
+      "js.driftt.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Drift loader script observed.",
+    "prefix": "/include/"
+  }
+]

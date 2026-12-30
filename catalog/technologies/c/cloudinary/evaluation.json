@@ -1,0 +1,44 @@
+[
+  {
+    "pattern": "Transformed image request",
+    "expected": true,
+    "source": "https://cloudinary.com/documentation/advanced_url_delivery_options",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://res.cloudinary.com/example/image/upload/w_320/cover.png",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Similar CDN host",
+    "expected": false,
+    "source": "Synthetic lookalike",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://res.cloudinary.com.example.test/example/image/upload/w_320/cover.png",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch to delivery host",
+    "expected": false,
+    "source": "Synthetic non-image initiator",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://res.cloudinary.com/example/image/upload/w_320/cover.png",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Outbound image link",
+    "expected": false,
+    "source": "Synthetic outbound link",
+    "html": "<a href=\"https://res.cloudinary.com/example/image/upload/cover.png\">View image</a>"
+  }
+]

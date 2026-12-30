@@ -1,0 +1,7 @@
+{
+  "name": "Loox",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://loox.io",
+  "status": "supported"
+}

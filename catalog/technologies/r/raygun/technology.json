@@ -1,0 +1,12 @@
+{
+  "name": "Raygun Browser SDK",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://raygun.com/",
+  "description": "Raygun4JS browser SDK for crash reporting and real user monitoring."
+}

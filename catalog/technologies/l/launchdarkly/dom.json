@@ -1,0 +1,27 @@
+[
+  {
+    "key": "launchDarklyBrowserImport",
+    "probe": {
+      "inlineAny": [
+        "from '@launchdarkly/js-client-sdk'",
+        "from'@launchdarkly/js-client-sdk'",
+        "import '@launchdarkly/js-client-sdk'",
+        "import('@launchdarkly/js-client-sdk'",
+        "from \"@launchdarkly/js-client-sdk\"",
+        "from\"@launchdarkly/js-client-sdk\"",
+        "import \"@launchdarkly/js-client-sdk\"",
+        "import(\"@launchdarkly/js-client-sdk\"",
+        "from 'launchdarkly-js-client-sdk'",
+        "from'launchdarkly-js-client-sdk'",
+        "import 'launchdarkly-js-client-sdk'",
+        "import('launchdarkly-js-client-sdk'",
+        "from \"launchdarkly-js-client-sdk\"",
+        "from\"launchdarkly-js-client-sdk\"",
+        "import \"launchdarkly-js-client-sdk\"",
+        "import(\"launchdarkly-js-client-sdk\""
+      ]
+    },
+    "reason": "An inline script imports a LaunchDarkly browser SDK package.",
+    "specificity": "distinctive"
+  }
+]

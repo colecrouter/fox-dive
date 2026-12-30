@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script data-dtconfig=\"rid=1\" src=\"/ruxitagentjs_ICA1589ENPQRTUVXfghqru_10307250124095659.js\"></script>",
+    "<script data-dtconfig=\"rid=2\" src=\"/shop/ruxitagentjs_ICA1589ENPQRTUVXfghqru_10307250124095659.js\"></script>"
+  ],
+  "negative": [
+    "<script data-dtconfig=\"rid=1\" src=\"/assets/app.js\"></script>",
+    "<script src=\"/ruxitagentjs_example.js\"></script>"
+  ]
+}

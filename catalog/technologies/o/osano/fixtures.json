@@ -1,0 +1,15 @@
+{
+	"positive": [
+		"<script defer src=\"https://cmp.osano.com/second-user/second-config/osano.js\"></script>",
+		"<script defer src=\"https://cmp.osano.com/example-user/example-config/osano.js\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://cmp.osano.com/other.js\"></script>",
+		"<script src=\"https://cmp.osano.com.example.org/example/config/osano.js\"></script>",
+		"<script src=\"/osano.js\"></script>",
+		"<script src=\"https://cmp.osano.com/other?next=/osano.js\"></script>"
+	]
+}

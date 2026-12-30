@@ -1,0 +1,7 @@
+{
+  "name": "Seal Subscriptions",
+  "layers": ["integration"],
+  "functions": ["e-commerce"],
+  "website": "https://sealsubscriptions.com",
+  "status": "supported"
+}

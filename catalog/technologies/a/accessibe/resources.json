@@ -1,0 +1,11 @@
+[
+	{
+		"key": "accessWidgetLoader",
+		"specificity": "distinctive",
+		"reason": "accessiBe accessWidget loader script declaration or script timing entry.",
+		"hosts": ["acsbapp.com"],
+		"tag": "script",
+		"path": "/apps/app/dist/js/app.js",
+		"initiator": "script"
+	}
+]

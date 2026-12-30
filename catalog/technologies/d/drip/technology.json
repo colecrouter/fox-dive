@@ -1,0 +1,7 @@
+{
+  "name": "Drip",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://drip.com",
+  "status": "supported"
+}

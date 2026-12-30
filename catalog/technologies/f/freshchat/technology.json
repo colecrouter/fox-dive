@@ -1,0 +1,12 @@
+{
+  "name": "Freshchat",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable Freshworks web messenger.",
+  "website": "https://www.freshworks.com/freshchat-livechat-software/",
+  "status": "supported"
+}

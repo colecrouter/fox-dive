@@ -1,0 +1,12 @@
+{
+  "name": "Coveo",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.coveo.com/",
+  "description": "Coveo Atomic Search UI and legacy JavaScript Search Framework.",
+  "status": "supported"
+}

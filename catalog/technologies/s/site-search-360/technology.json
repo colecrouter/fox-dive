@@ -1,0 +1,12 @@
+{
+  "name": "Site Search 360",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.sitesearch360.com/",
+  "description": "Site Search 360 browser search plugin.",
+  "status": "supported"
+}

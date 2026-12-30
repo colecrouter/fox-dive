@@ -1,0 +1,12 @@
+{
+  "name": "Klarna Checkout",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Legacy embedded checkout from Klarna, now continued as Kustom Checkout.",
+  "website": "https://www.klarna.com/international/enterprise/platforms-and-partners/kustom/",
+  "status": "supported"
+}

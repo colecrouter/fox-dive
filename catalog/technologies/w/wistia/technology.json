@@ -1,0 +1,12 @@
+{
+  "name": "Wistia",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Hosted video player embedded in a web page.",
+  "website": "https://wistia.com/",
+  "status": "supported"
+}

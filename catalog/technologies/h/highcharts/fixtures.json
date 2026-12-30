@@ -1,0 +1,22 @@
+{
+  "positive": [
+    "<script src=\"https://code.highcharts.com/highcharts.js\"></script>",
+    "<script src=\"https://code.highcharts.com/12.4.0/highcharts.js\"></script>",
+    "<script src=\"https://unpkg.com/highcharts@13.1.1/highcharts.js\"></script>",
+    "<div data-highcharts-chart=\"0\"><div class=\"highcharts-container\" id=\"highcharts-test-0\"><svg class=\"highcharts-root\"><path d=\"M0 0h10v10Z\"/></svg></div></div>",
+    "<script src=\"https://code.highcharts.com/highcharts.src.js\"></script>",
+    "<script src=\"https://code.highcharts.com/12.4.0/highcharts.src.js\"></script>",
+    "<script src=\"https://code.highcharts.com/es5/highcharts.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://code.highcharts.com/modules/exporting.js\"></script>",
+    "<script src=\"https://code.highcharts.com/dashboards/dashboards.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/highcharts-react-official@3.2.3/dist/highcharts-react.min.js\"></script>",
+    "<script src=\"https://example.test/vendor/highcharts.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+    "<div data-highcharts-chart=\"0\"><svg class=\"highcharts-root\"/></div>",
+    "<div class=\"highcharts-container\" id=\"highcharts-demo\"><svg class=\"highcharts-root\"/></div>",
+    "<div data-highcharts-chart=\"\"><div class=\"highcharts-container\" id=\"highcharts-demo\"><svg class=\"highcharts-root\"/></div></div>",
+    "<canvas></canvas><svg><path d=\"M0 0h10v10Z\"/></svg>"
+  ]
+}

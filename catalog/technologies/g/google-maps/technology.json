@@ -1,0 +1,13 @@
+{
+  "name": "Google Maps",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "Interactive Google Maps embeds and JavaScript API integrations.",
+  "website": "https://developers.google.com/maps/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

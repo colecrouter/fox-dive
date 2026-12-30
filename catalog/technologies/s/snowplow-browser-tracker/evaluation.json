@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Tracker request after script removal",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.2/dist/sp.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch of the tracker URL",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.2/dist/sp.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Standalone plugin request",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@snowplow/browser-plugin-site-tracking@4.10.2/dist/index.umd.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

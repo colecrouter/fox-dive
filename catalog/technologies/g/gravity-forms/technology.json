@@ -1,0 +1,8 @@
+{
+  "name": "Gravity Forms",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "WordPress plugin for publishing forms.",
+  "website": "https://www.gravityforms.com/",
+  "status": "supported"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Amplitude",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Product analytics through the Amplitude Browser SDK.",
+  "website": "https://amplitude.com",
+  "status": "supported"
+}

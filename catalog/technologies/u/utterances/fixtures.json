@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://utteranc.es/client.js\" async></script>"
+  ],
+  "negative": [
+    "<a href=\"https://github.com/example/project/issues/1\">Comment on GitHub</a>",
+    "<script src=\"https://giscus.app/client.js\" async></script>"
+  ]
+}

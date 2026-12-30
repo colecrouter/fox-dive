@@ -1,0 +1,32 @@
+[
+  {
+    "key": "elfsightEmbedScript1",
+    "specificity": "identifying",
+    "reason": "Elfsight embed script declared from elfsightcdn.com.",
+    "hosts": [
+      "elfsightcdn.com"
+    ],
+    "tag": "script",
+    "path": "/platform.js"
+  },
+  {
+    "key": "elfsightEmbedScript2",
+    "specificity": "identifying",
+    "reason": "Elfsight embed script declared from static.elfsight.com.",
+    "hosts": [
+      "static.elfsight.com"
+    ],
+    "tag": "script",
+    "path": "/platform/platform.js"
+  },
+  {
+    "key": "elfsightEmbedScript3",
+    "specificity": "identifying",
+    "reason": "Elfsight embed script declared from apps.elfsight.com.",
+    "hosts": [
+      "apps.elfsight.com"
+    ],
+    "tag": "script",
+    "path": "/p/platform.js"
+  }
+]

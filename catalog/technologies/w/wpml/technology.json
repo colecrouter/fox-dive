@@ -1,0 +1,11 @@
+{
+  "name": "WPML",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "website": "https://wpml.org/",
+  "status": "supported"
+}

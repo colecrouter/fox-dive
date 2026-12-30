@@ -1,0 +1,8 @@
+[
+  {
+    "key": "googleCalendarEmbedEmbedFrame1",
+    "selector": "iframe:is([src^=\"https://calendar.google.com/calendar/embed?\"], [src^=\"//calendar.google.com/calendar/embed?\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "identifying",
+    "reason": "Google Calendar Embed iframe declared from calendar.google.com."
+  }
+]

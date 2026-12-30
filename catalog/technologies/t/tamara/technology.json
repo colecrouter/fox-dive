@@ -1,0 +1,12 @@
+{
+  "name": "Tamara",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Tamara installment checkout through Amazon Payment Services.",
+  "website": "https://tamara.co",
+  "status": "supported"
+}

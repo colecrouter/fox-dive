@@ -1,0 +1,7 @@
+{
+  "name": "All in One SEO",
+  "layers": ["document", "content"],
+  "functions": ["metadata"],
+  "website": "https://aioseo.com/",
+  "status": "supported"
+}

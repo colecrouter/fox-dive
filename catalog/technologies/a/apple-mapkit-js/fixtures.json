@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.apple-mapkit.com/mk/6.0.0/mapkit.core.js\"></script>",
+    "<script src=\"https://cdn.apple-mapkit.com/mk/x/mapkit.core.js\"></script>",
+    "<script src=\"https://cdn.apple-mapkit.com/mk/6.0.x/mapkit.core.js\"></script>",
+    "<script src=\"https://cdn.apple-mapkit.com/mk/5.78.1/mapkit.js\"></script>",
+    "<script src=\"https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://maps.apple.com/?q=Library\">Map</a>",
+    "<img src=\"https://snapshot.apple-mapkit.com/api/v1/snapshot?center=Library\">",
+    "<link rel=\"preconnect\" href=\"https://cdn.apple-mapkit.com\">"
+  ]
+}

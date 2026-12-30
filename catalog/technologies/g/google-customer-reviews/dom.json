@@ -1,0 +1,8 @@
+[
+  {
+    "key": "googleCustomerReviewsBadge",
+    "specificity": "distinctive",
+    "selector": "iframe:is([src^='https://www.google.com/shopping/customerreviews/badge?'],[src^='//www.google.com/shopping/customerreviews/badge?']):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "reason": "A Google Customer Reviews badge iframe is present."
+  }
+]

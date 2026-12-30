@@ -1,0 +1,8 @@
+[
+  {
+    "key": "scalapayCheckoutButton",
+    "specificity": "supporting",
+    "reason": "The Scalapay checkout button is declared.",
+    "selector": "scalapay-button"
+  }
+]

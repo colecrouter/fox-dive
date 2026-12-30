@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://cdn.shopify.com/extensions/6110e6e6-11de-41ee-8f29-ae62507bc73b/pandectes-gdpr-compliance-96/assets/pandectes-core.js\"></script>",
+		"<script defer src=\"https://cdn.shopify.com/extensions/6110e6e6-11de-41ee-8f29-ae62507bc73b/pandectes-gdpr-compliance-96/assets/pandectes-core.js?storeId=0\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://cdn.shopify.com/extensions/00000000-0000-0000-0000-000000000000/pandectes-gdpr-compliance-96/assets/pandectes-core.js\"></script>",
+		"<script src=\"https://cdn.shopify.com/shopifycloud/privacy-banner/storefront-banner.js\"></script>",
+		"<script>window.Shopify.customerPrivacy.setTrackingConsent({});</script>"
+	]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "MapTiler SDK JS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "JavaScript SDK for rendering interactive maps with MapTiler Cloud.",
+  "website": "https://docs.maptiler.com/sdk-js/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

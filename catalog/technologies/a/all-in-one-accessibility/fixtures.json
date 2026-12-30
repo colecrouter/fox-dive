@@ -1,0 +1,12 @@
+{
+	"positive": [
+		"<script src=\"https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js\"></script>",
+		"<script defer src=\"https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js?fixture=1\"></script>"
+	],
+	"negative": [
+		"<script src=\"https://cdn.monsido.com/page-assist/v2/mon-page-assist-loader.js\"></script>",
+		"<script src=\"https://www.skynettechnologies.com/accessibility/js/accessibility.js\"></script>",
+		"<script src=\"https://www.skynettechnologies.com.example.org/accessibility/js/all-in-one-accessibility-js-widget-minify.js\"></script>",
+		"<a href=\"https://www.skynettechnologies.com/accessibility/js/all-in-one-accessibility-js-widget-minify.js\">Widget setup</a><button aria-label=\"Accessibility options\">Options</button>"
+	]
+}

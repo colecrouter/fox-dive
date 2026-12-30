@@ -1,0 +1,7 @@
+{
+  "name": "Bazaarvoice",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://bazaarvoice.com",
+  "status": "supported"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "tallyFrame",
+    "selector": "iframe[src^=\"https://tally.so/embed/\"]:not([src$=\"/embed/\"], [src*=\"/embed/?\"], [src*=\"/embed/#\"], [src*=\"/embed//\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a Tally embed URL."
+  },
+  {
+    "key": "tallyLazyFrame",
+    "selector": "iframe[data-tally-src^=\"https://tally.so/embed/\"]:not([data-tally-src$=\"/embed/\"], [data-tally-src*=\"/embed/?\"], [data-tally-src*=\"/embed/#\"], [data-tally-src*=\"/embed//\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a deferred Tally embed URL."
+  }
+]

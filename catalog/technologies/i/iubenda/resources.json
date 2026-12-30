@@ -1,0 +1,11 @@
+[
+	{
+		"key": "iubendaConsentLoader",
+		"specificity": "distinctive",
+		"reason": "iubenda loader script declaration or script timing entry.",
+		"hosts": ["cdn.iubenda.com"],
+		"tag": "script",
+		"path": "/cs/iubenda_cs.js",
+		"initiator": "script"
+	}
+]

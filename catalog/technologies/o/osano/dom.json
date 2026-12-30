@@ -1,0 +1,8 @@
+[
+	{
+		"key": "osanoSdkLoader",
+		"specificity": "distinctive",
+		"reason": "Osano SDK script declaration.",
+		"selector": "script[src^=\"https://cmp.osano.com/\"][src$=\"/osano.js\"]:not([src*=\"?\"],[src*=\"#\"])"
+	}
+]

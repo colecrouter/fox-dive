@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://cdn.kiprotect.com/klaro/v0.7/klaro.js\"></script>",
+		"<script defer src=\"https://cdn.kiprotect.com/klaro/v0.7/klaro-no-css.js\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://cdn.kiprotect.com/klaro/v0.7/config.js\"></script>",
+		"<script src=\"https://example.org/klaro.js\"></script>",
+		"<script>const klaroConfig = {};</script>"
+	]
+}

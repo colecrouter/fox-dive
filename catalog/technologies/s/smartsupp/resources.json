@@ -1,0 +1,13 @@
+[
+  {
+    "key": "smartsuppWidgetLoader",
+    "hosts": [
+      "www.smartsuppchat.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Smartsupp loader script observed.",
+    "path": "/loader.js"
+  }
+]

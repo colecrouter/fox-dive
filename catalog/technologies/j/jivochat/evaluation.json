@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request without markup",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://code.jivosite.com/widget/Example123",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

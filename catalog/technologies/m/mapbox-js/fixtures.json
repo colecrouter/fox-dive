@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://api.mapbox.com/mapbox.js/v3.3.1/mapbox.js\"></script>",
+    "<script src=\"https://api.mapbox.com/mapbox.js/v3.3.1/mapbox.standalone.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js\"></script>",
+    "<script src=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\"></script>",
+    "<img src=\"https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/0,0,2/300x200\">",
+    "<img src=\"https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/512/2/1/1\">"
+  ]
+}

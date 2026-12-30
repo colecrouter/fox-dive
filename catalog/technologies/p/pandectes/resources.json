@@ -1,0 +1,11 @@
+[
+	{
+		"key": "pandectesExtensionLoader",
+		"specificity": "distinctive",
+		"reason": "Pandectes Shopify extension core script declaration or script timing entry.",
+		"hosts": ["cdn.shopify.com"],
+		"tag": "script",
+		"path": "/extensions/6110e6e6-11de-41ee-8f29-ae62507bc73b/pandectes-gdpr-compliance-{digits}/assets/pandectes-core.js",
+		"initiator": "script"
+	}
+]

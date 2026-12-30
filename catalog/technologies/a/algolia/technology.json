@@ -1,0 +1,14 @@
+{
+  "name": "Algolia",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.algolia.com/",
+  "description": "JavaScript search client for Algolia.",
+  "status": "supported",
+  "package": "algoliasearch",
+  "icon": "icon.svg"
+}

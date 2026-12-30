@@ -1,0 +1,14 @@
+[
+  {
+    "key": "clerkSdkDeclaration",
+    "selector": "script[src^=\"https://\"][src*=\"/npm/@clerk/clerk-js@\"][src$=\"/dist/clerk.browser.js\"][data-clerk-publishable-key^=\"pk_\"]:not([src*=\"?\"],[src*=\"#\"]):is(:not([type]),[type=\"text/javascript\" i],[type=\"application/javascript\" i],[type=\"module\" i],[type=\"\"])",
+    "reason": "Script declares the Clerk browser SDK with a Clerk publishable key attribute.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "clerkSignInWidget",
+    "selector": ".cl-signIn-root.cl-rootBox .cl-signIn-start",
+    "reason": "Page contains Clerk’s sign-in root and start screen markup.",
+    "specificity": "distinctive"
+  }
+]

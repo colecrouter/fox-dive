@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/typesense-instantsearch-adapter@2/dist/typesense-instantsearch-adapter.min.js\"></script>",
+    "<script src=\"https://unpkg.com/typesense-instantsearch-adapter@2/dist/typesense-instantsearch-adapter.min.js\"></script>"
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/instantsearch.js@4/dist/instantsearch.production.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/other-instantsearch-adapter@2/dist/typesense-instantsearch-adapter.min.js\"></script>"
+  ]
+}

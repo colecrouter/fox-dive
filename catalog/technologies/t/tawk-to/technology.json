@@ -1,0 +1,12 @@
+{
+  "name": "Tawk.to",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable live support chat widget.",
+  "website": "https://www.tawk.to",
+  "status": "supported"
+}

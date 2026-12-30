@@ -1,0 +1,8 @@
+[
+  {
+    "key": "gravityFormMarkup",
+    "selector": ".gform_wrapper[id^=\"gform_wrapper_\"]:not([id=\"gform_wrapper_\"]) form[id^=\"gform_\"]:not([id=\"gform_\"])",
+    "specificity": "supporting",
+    "reason": "The page contains a generated Gravity Forms form container."
+  }
+]

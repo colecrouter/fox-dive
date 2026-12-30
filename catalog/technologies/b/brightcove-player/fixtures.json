@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<iframe src=\"https://players.brightcove.net/12345/default_default/index.html?videoId=23456\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://studio.brightcove.com/products/videocloud/players\"></iframe>",
+    "<video-js controls></video-js>",
+    "<a href=\"https://players.brightcove.net/12345/default_default/index.html?videoId=23456\">Open</a><img src=\"https://players.brightcove.net/12345/default_default/index.html?videoId=23456\" alt=\"\">",
+    "<iframe src=\"https://players.brightcove.net/12345/default_default/config.json\"></iframe>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://players.brightcove.net/12345/default_default/index.html?videoId=23456\"></iframe>"
+  ]
+}

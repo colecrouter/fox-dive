@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request without markup",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.driftt.com/include/123456/example.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

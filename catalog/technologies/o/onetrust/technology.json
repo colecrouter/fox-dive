@@ -1,0 +1,8 @@
+{
+	"name": "OneTrust",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "OneTrust cookie consent integration.",
+	"website": "https://www.onetrust.com/products/cookie-consent/",
+	"status": "supported"
+}

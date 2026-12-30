@@ -1,0 +1,8 @@
+[
+  {
+    "key": "spotifyEmbedEmbedFrame1",
+    "selector": "iframe:is([src^=\"https://open.spotify.com/embed/\"], [src^=\"//open.spotify.com/embed/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"embed/\"],[src*=\"embed/?\"],[src*=\"embed/#\"])",
+    "specificity": "identifying",
+    "reason": "Spotify Embed iframe declared from open.spotify.com."
+  }
+]

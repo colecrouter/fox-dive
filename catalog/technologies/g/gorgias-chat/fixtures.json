@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://config.gorgias.chat/gorgias-chat-bundle.js?appKey=example\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://example.gorgias.help/\">Help center</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

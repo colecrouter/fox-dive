@@ -1,0 +1,24 @@
+[
+  {
+    "key": "doofinderLiveLayer",
+    "hosts": [
+      "cdn.doofinder.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/livelayer/1/js/loader.min.js",
+    "reason": "The Doofinder Live Layer loader was referenced or observed.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "doofinderSearchScript",
+    "hosts": [
+      "eu1-search.doofinder.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/5/script/{hex32}.js",
+    "reason": "A keyed Doofinder search-layer script was referenced or observed.",
+    "specificity": "distinctive"
+  }
+]

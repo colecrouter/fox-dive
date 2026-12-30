@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<iframe src=\"https://docs.google.com/forms/d/e/1FAIpQLSyntheticFixture/viewform?embedded=true\"></iframe>",
+    "<iframe src=\"//docs.google.com/forms/d/e/1FAIpQLSyntheticFixture/viewform\"></iframe>"
+  ],
+  "negative": [
+    "<a href=\"https://docs.google.com/forms/d/e/1FAIpQLSyntheticFixture/viewform?embedded=true\">Open form</a>",
+    "<iframe src=\"https://docs.google.com/document/d/SyntheticFixture/preview\"></iframe>",
+    "<iframe src=\"https://docs.google.com/forms/d/e/1FAIpQLSyntheticFixture/edit\"></iframe>",
+    "<iframe src=\"https://docs.google.com.example.test/forms/d/e/1FAIpQLSyntheticFixture/viewform\"></iframe>",
+    "<iframe src=\"https://docs.google.com/forms/d/e//viewform?embedded=true\"></iframe>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://docs.google.com/forms/d/e/1FAIpQLSyntheticFixture/viewform?embedded=true\"></iframe>"
+  ]
+}

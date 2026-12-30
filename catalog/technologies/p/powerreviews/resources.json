@@ -1,0 +1,11 @@
+[
+  {
+    "key": "powerreviewsBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The PowerReviews Content Engine script is present.",
+    "hosts": ["ui.powerreviews.com"],
+    "tag": "script",
+    "path": "/stable/4.1/ui.js",
+    "initiator": "script"
+  }
+]

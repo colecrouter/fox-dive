@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://static.zdassets.com/ekr/snippet.js?key=example\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://example.zendesk.com/hc/en-us/requests/new\">Support</a>",
+    "<script async src=\"https://static.zdassets.com/hc/assets/help-center.js\"></script>"
+  ]
+}

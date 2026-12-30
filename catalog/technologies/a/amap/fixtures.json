@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://webapi.amap.com/maps?v=2.0&amp;key=example\"></script>",
+    "<script async src=\"//webapi.amap.com/maps?v=1.4.15&amp;key=example&amp;callback=init\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://www.amap.com/\">Map</a>",
+    "<img src=\"https://restapi.amap.com/v3/staticmap?location=0,0\">",
+    "<script src=\"https://webapi.amap.com/ui/1.1/main.js\"></script>",
+    "<script src=\"https://webapi.amap.com/maps/example\"></script>"
+  ]
+}

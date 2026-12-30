@@ -1,0 +1,12 @@
+{
+  "name": "FiboSearch",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://fibosearch.com/",
+  "description": "FiboSearch autocomplete widget for WooCommerce.",
+  "status": "supported"
+}

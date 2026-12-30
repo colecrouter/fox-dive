@@ -1,0 +1,7 @@
+{
+  "name": "Rebuy",
+  "layers": ["integration"],
+  "functions": ["e-commerce"],
+  "website": "https://rebuyengine.com",
+  "status": "supported"
+}

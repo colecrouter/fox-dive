@@ -1,0 +1,12 @@
+{
+  "name": "Heap",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Behavioral analytics through Heap.js.",
+  "website": "https://heap.io",
+  "status": "supported"
+}

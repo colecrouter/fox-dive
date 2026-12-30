@@ -1,0 +1,7 @@
+{
+  "name": "Trustindex",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://trustindex.io",
+  "status": "supported"
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "key": "wpdiscuzComboScript",
+    "specificity": "distinctive",
+    "reason": "The document declares the wpDiscuz combined front-end script.",
+    "scriptSuffixes": [
+      "/wpdiscuz/assets/js/wpdiscuz-combo.min.js",
+      "/wpdiscuz/assets/js/wpdiscuz-combo-no_quill.min.js"
+    ]
+  }
+]

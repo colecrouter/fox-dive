@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"/docs/pagefind/pagefind-component-ui.js\"></script>",
+    "<script type=\"module\" src=\"/pagefind/pagefind.js\"></script>",
+    "<script src=\"/pagefind/pagefind-ui.js\"></script>"
+  ],
+  "negative": [
+    "<form role=\"search\"><input type=\"search\" role=\"combobox\" aria-controls=\"suggestions\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist></form>",
+    "<main data-pagefind-body><form role=\"search\"><input type=\"search\" role=\"combobox\" aria-controls=\"suggestions\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist></form></main>",
+    "<script src=\"/docs/pagefind/pagefind.js.map\"></script>",
+    "<script src=\"/load.js?path=/pagefind/pagefind.js\"></script>"
+  ]
+}

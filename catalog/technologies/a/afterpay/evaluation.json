@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Retained script timing for portal.afterpay.com/afterpay.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://portal.afterpay.com/afterpay.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for portal.sandbox.afterpay.com/afterpay.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://portal.sandbox.afterpay.com/afterpay.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "afterpayCheckout URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://portal.afterpay.com/afterpay.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Shopify widget initializer loaded dynamically",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://searchanise-ef84.kxcdn.com/widgets/shopify/init.js?a=demo&r=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Widget initializer on an unrelated CDN tenant",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop-example.kxcdn.com/widgets/shopify/init.js?a=demo&r=1",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

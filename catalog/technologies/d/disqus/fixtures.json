@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div id=\"disqus_thread\"><iframe src=\"https://disqus.com/embed/comments/?f=example\"></iframe></div>"
+  ],
+  "negative": [
+    "<div id=\"disqus_thread\"></div><a href=\"https://disqus.com/embed/comments/?f=example\">Comments</a>",
+    "<script src=\"https://example.disqus.com/count.js\" async></script>",
+    "<iframe src=\"https://disqus.com.example.test/embed/comments/\"></iframe>"
+  ]
+}

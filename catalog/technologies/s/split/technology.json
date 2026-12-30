@@ -1,0 +1,12 @@
+{
+  "name": "Split by Harness",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags"
+  ],
+  "description": "Browser SDK for Split feature delivery.",
+  "website": "https://www.split.io",
+  "status": "supported"
+}

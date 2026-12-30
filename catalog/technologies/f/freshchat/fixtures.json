@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script async src=\"https://wchat.freshchat.com/js/widget.js\"></script>",
+    "<script chat=\"true\" src=\"https://fw-cdn.com/1234567/7654321.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://fw-cdn.com/1234567/7654321.js\"></script>",
+    "<a href=\"https://example.freshdesk.com/support/home\">Support</a>"
+  ]
+}

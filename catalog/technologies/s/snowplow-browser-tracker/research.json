@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The documented npm CDN package serves standalone tracker builds. The separate tracker plugin package is a lookalike control."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Replay a synthetic script acquisition of the tracker package and compare it with a plugin request and a fetch of the tracker URL."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "TODO: Test pinned self-hosted tracker builds and controls containing only individual tracker plugins."
+  }
+}

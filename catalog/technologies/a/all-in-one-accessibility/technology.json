@@ -1,0 +1,8 @@
+{
+	"name": "All in One Accessibility",
+	"layers": ["integration"],
+	"functions": ["accessibility"],
+	"description": "Website accessibility widget.",
+	"website": "https://www.skynettechnologies.com/all-in-one-accessibility",
+	"status": "supported"
+}

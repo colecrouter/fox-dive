@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/@launchdarkly/js-client-sdk@4.0.0\"></script>",
+    "<script src=\"https://unpkg.com/launchdarkly-js-client-sdk@3.9.0/dist/ldclient.min.js\"></script>",
+    "<script type=\"module\">import { createClient as client } from \"@launchdarkly/js-client-sdk\";</script>",
+    "<script type=\"module\">const sdk = import('launchdarkly-js-client-sdk');</script>"
+  ],
+  "negative": [
+    "<script type=\"module\">const flags = { checkout: { enabled: true, variation: \"control\" } };</script>",
+    "<script type=\"module\">import { init } from \"@launchdarkly/node-server-sdk\";</script>",
+    "<script type=\"module\">import { Observability } from \"@launchdarkly/observability\";</script>",
+    "<script src=\"https://shop.example/dist/ldclient.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@launchdarkly/js-client-sdk-extra@4.0.0/dist/index.js\"></script>",
+    "<script type=\"module\">const documentation = \"from '@launchdarkly/js-client-sdk'\";</script>"
+  ]
+}

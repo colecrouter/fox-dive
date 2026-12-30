@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Vendor loader request after script removal",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch of the loader URL",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Lookalike script request",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://cdn.amplitude.com/libs/session-replay-browser-1.2.3-min.js.gz",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

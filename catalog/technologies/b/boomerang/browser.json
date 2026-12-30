@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Boomerang beacon and event methods",
+    "expected": true,
+    "html": "<script>window.BOOMR={addVar(){},subscribe(){}}</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "Bootstrap stub only",
+    "expected": false,
+    "html": "<script>window.BOOMR={subscribe(){}}</script>",
+    "ready": "#root"
+  }
+]

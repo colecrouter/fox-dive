@@ -1,0 +1,13 @@
+[
+  {
+    "key": "smartlookScript",
+    "specificity": "distinctive",
+    "reason": "Smartlook browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "web-sdk.smartlook.com"
+    ],
+    "tag": "script",
+    "path": "/recorder.js",
+    "initiator": "script"
+  }
+]

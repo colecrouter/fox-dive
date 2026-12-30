@@ -1,0 +1,11 @@
+{
+  "name": "Bunny Fonts",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "fonts"
+  ],
+  "website": "https://fonts.bunny.net/",
+  "status": "supported"
+}

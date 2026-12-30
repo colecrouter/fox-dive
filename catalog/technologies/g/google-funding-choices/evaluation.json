@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://support.google.com/admanager/answer/10075997",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://fundingchoicesmessages.google.com/i/pub-0000000000000000?ers=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://support.google.com/admanager/answer/10075997",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://fundingchoicesmessages.google.com/i/pub-0000000000000000?ers=1",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

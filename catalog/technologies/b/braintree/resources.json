@@ -1,0 +1,24 @@
+[
+  {
+    "key": "braintreeClient",
+    "specificity": "identifying",
+    "reason": "The Braintree Web client SDK script is declared or observed.",
+    "hosts": [
+      "js.braintreegateway.com"
+    ],
+    "tag": "script",
+    "path": "/web/{version}/js/client.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "braintreeDropIn",
+    "specificity": "identifying",
+    "reason": "The Braintree Drop-in SDK script is declared or observed.",
+    "hosts": [
+      "js.braintreegateway.com"
+    ],
+    "tag": "script",
+    "path": "/web/dropin/{version}/js/dropin.min.js",
+    "initiator": "script"
+  }
+]

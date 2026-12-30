@@ -1,0 +1,8 @@
+[
+  {
+    "key": "trustpilotTrustBox",
+    "specificity": "distinctive",
+    "selector": ".trustpilot-widget[data-template-id]:not([data-template-id=''])[data-businessunit-id]:not([data-businessunit-id=''])",
+    "reason": "A configured Trustpilot TrustBox is declared."
+  }
+]

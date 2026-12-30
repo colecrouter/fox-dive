@@ -1,0 +1,8 @@
+[
+  {
+    "key": "wistiaPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://fast.wistia.net/embed/iframe/\"], [src^=\"//fast.wistia.net/embed/iframe/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"iframe/\"],[src*=\"iframe/?\"],[src*=\"iframe/#\"])",
+    "specificity": "identifying",
+    "reason": "Wistia iframe declared from fast.wistia.net."
+  }
+]

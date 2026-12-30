@@ -1,0 +1,204 @@
+[
+  {
+    "key": "datadogUS1Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/us1/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUS1Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/us1/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUS3Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/us3/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUS3Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/us3/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUS5Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/us5/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUS5Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/us5/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogEU1Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/eu1/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogEU1Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/eu1/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogAP1Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ap1/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogAP1Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ap1/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogAP2Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ap2/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogAP2Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/ap2/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUK1Rum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/uk1/v{digits}/datadog-rum.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogUK1Slim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/uk1/v{digits}/datadog-rum-slim.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogGlobalRum",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/datadog-rum-v{digits}.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogGlobalSlim",
+    "hosts": [
+      "www.datadoghq-browser-agent.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/datadog-rum-slim-v{digits}.js",
+    "specificity": "distinctive",
+    "reason": "A Datadog Browser RUM CDN bundle was declared or observed."
+  },
+  {
+    "key": "datadogRumPackage",
+    "package": "@datadog/browser-rum",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "specificity": "distinctive",
+    "reason": "The Datadog Browser RUM package entry was declared or observed."
+  },
+  {
+    "key": "datadogSlimPackage",
+    "package": "@datadog/browser-rum-slim",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "specificity": "distinctive",
+    "reason": "The Datadog Browser RUM Slim package entry was declared or observed."
+  }
+]

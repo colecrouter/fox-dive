@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Clerk browser SDK after script tag removal",
+    "expected": true,
+    "source": "Synthetic script timing from the Clerk 6.50.6 browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@clerk/clerk-js@6.50.6/dist/clerk.legacy.browser.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

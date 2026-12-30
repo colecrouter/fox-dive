@@ -1,0 +1,14 @@
+[
+  {
+    "key": "zipGatewayForm",
+    "specificity": "identifying",
+    "reason": "A browser POST form targets the Zip U.S. checkout authorization endpoint.",
+    "selector": "form[method=\"post\" i]:is([action=\"https://gateway.us.zip.co/orders/authorize\"], [action=\"https://gateway.sand.us.zip.co/orders/authorize\"])"
+  },
+  {
+    "key": "zipApiButton",
+    "specificity": "supporting",
+    "reason": "The Zip API checkout button is declared.",
+    "selector": "zip-button[integrationtype=\"api\"]"
+  }
+]

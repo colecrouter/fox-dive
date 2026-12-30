@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Retained script timing for pay.google.com/gp/p/js/pay.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pay.google.com/gp/p/js/pay.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "googlePaySdk URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pay.google.com/gp/p/js/pay.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

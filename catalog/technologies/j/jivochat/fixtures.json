@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://code.jivosite.com/widget/Example123\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://www.jivochat.com/contact/\">Contact</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

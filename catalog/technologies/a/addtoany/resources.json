@@ -1,0 +1,12 @@
+[
+  {
+    "key": "addtoanyEmbedScript1",
+    "specificity": "identifying",
+    "reason": "AddToAny embed script declared from static.addtoany.com.",
+    "hosts": [
+      "static.addtoany.com"
+    ],
+    "tag": "script",
+    "path": "/menu/page.js"
+  }
+]

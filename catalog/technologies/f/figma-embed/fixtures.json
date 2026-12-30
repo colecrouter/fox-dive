@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<iframe src=\"https://embed.figma.com/design/ExampleFile?embed-host=example\"></iframe>",
+    "<iframe src=\"https://embed.figma.com/board/ExampleFile?embed-host=example\"></iframe>",
+    "<iframe src=\"https://embed.figma.com/proto/ExampleFile?embed-host=example\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://www.figma.com/design/ExampleFile\"></iframe>",
+    "<iframe src=\"https://embed.figma.com.evil.test/design/ExampleFile\"></iframe>",
+    "<a href=\"https://embed.figma.com/design/ExampleFile?embed-host=example\">Open</a><img src=\"https://embed.figma.com/design/ExampleFile?embed-host=example\" alt=\"\">",
+    "<a href=\"https://embed.figma.com/board/ExampleFile?embed-host=example\">Open</a><img src=\"https://embed.figma.com/board/ExampleFile?embed-host=example\" alt=\"\">",
+    "<a href=\"https://embed.figma.com/proto/ExampleFile?embed-host=example\">Open</a><img src=\"https://embed.figma.com/proto/ExampleFile?embed-host=example\" alt=\"\">",
+    "<iframe srcdoc=\"placeholder\" src=\"https://embed.figma.com/design/ExampleFile?embed-host=example\"></iframe>"
+  ]
+}

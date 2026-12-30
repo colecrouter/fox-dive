@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request without markup",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://app.chatwoot.com/packs/js/sdk.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

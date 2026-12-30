@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://s.go-mpulse.net/boomerang/AAAAA-BBBBB-CCCCC-DDDDD-EEEEE\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://s.go-mpulse.net/config.json\"></script>",
+    "<script src=\"https://static.example.org/js/boomerang-1.0.0.min.js\"></script>"
+  ]
+}

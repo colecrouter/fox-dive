@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.doofinder.com/livelayer/1/js/loader.min.js\"></script>",
+    "<script src=\"https://eu1-search.doofinder.com/5/script/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.js\"></script>"
+  ],
+  "negative": [
+    "<form role=\"search\"><input type=\"search\" role=\"combobox\" aria-controls=\"suggestions\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist></form>",
+    "<script src=\"https://cdn.doofinder.com/apps/loader/2.x/loader.min.js\"></script>",
+    "<script src=\"https://eu1-config.doofinder.com/2.x/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.js\"></script>",
+    "<script src=\"https://cdn.example.org/livelayer/1/js/loader.min.js\"></script>"
+  ]
+}

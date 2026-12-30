@@ -1,0 +1,13 @@
+[
+  {
+    "key": "raygunBrowserBundle",
+    "hosts": [
+      "cdn.raygun.io"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/raygun4js/raygun.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Raygun Browser SDK browser script was declared or observed."
+  }
+]

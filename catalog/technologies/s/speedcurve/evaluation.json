@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Observed browser loader",
+    "expected": true,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.speedcurve.com/js/lux.js?id=12345",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Adjacent product or unrelated resource",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.example.org/js/lux.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL fetched as data",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.speedcurve.com/js/lux.js?id=12345",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

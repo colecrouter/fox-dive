@@ -1,0 +1,13 @@
+[
+  {
+    "key": "fullstoryScript",
+    "specificity": "distinctive",
+    "reason": "Fullstory browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "edge.fullstory.com"
+    ],
+    "tag": "script",
+    "path": "/s/fs.js",
+    "initiator": "script"
+  }
+]

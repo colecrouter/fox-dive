@@ -1,0 +1,8 @@
+[
+  {
+    "key": "yotpoReviewsWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": ".yotpo.yotpo-main-widget[data-product-id]:not([data-product-id='']),.yotpo.bottomLine[data-appkey]:not([data-appkey=''])[data-product-id]:not([data-product-id=''])",
+    "reason": "A legacy Yotpo reviews or rating declaration is present."
+  }
+]

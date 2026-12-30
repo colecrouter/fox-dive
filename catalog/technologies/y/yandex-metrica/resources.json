@@ -1,0 +1,14 @@
+[
+  {
+    "key": "yandexMetricaScript",
+    "specificity": "distinctive",
+    "reason": "Yandex Metrica browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "mc.yandex.ru",
+      "mc.yandex.com"
+    ],
+    "tag": "script",
+    "path": "/metrika/tag.js",
+    "initiator": "script"
+  }
+]

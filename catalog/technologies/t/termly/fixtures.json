@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://app.termly.io/resource-blocker/00000000-0000-0000-0000-000000000000?autoBlock=on\"></script>",
+		"<script defer src=\"https://app.termly.io/embed.min.js\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://app.termly.io/resource-blocker\"></script>",
+		"<script src=\"https://app.termly.io.example.org/embed.min.js\"></script>",
+		"<a href=\"https://app.termly.io/document/privacy-policy/example\">Privacy policy</a>"
+	]
+}

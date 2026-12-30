@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Observed browser loader",
+    "expected": true,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@elastic/apm-rum@5.12.0/dist/bundles/elastic-apm-rum.umd.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Adjacent product or unrelated resource",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@elastic/apm-rum-core",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL fetched as data",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@elastic/apm-rum@5.12.0/dist/bundles/elastic-apm-rum.umd.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

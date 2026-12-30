@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/@elastic/apm-rum@5.12.0/dist/bundles/elastic-apm-rum.umd.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://unpkg.com/@elastic/apm-rum-core\"></script>",
+    "<script src=\"https://unpkg.com/elastic-apm-node\"></script>"
+  ]
+}

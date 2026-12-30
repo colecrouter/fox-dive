@@ -1,0 +1,27 @@
+[
+  {
+    "key": "flagsmithBrowserImport",
+    "probe": {
+      "inlineAny": [
+        "from '@flagsmith/flagsmith'",
+        "from'@flagsmith/flagsmith'",
+        "import '@flagsmith/flagsmith'",
+        "import('@flagsmith/flagsmith'",
+        "from \"@flagsmith/flagsmith\"",
+        "from\"@flagsmith/flagsmith\"",
+        "import \"@flagsmith/flagsmith\"",
+        "import(\"@flagsmith/flagsmith\"",
+        "from 'flagsmith'",
+        "from'flagsmith'",
+        "import 'flagsmith'",
+        "import('flagsmith'",
+        "from \"flagsmith\"",
+        "from\"flagsmith\"",
+        "import \"flagsmith\"",
+        "import(\"flagsmith\""
+      ]
+    },
+    "reason": "An inline script imports a Flagsmith browser SDK package.",
+    "specificity": "distinctive"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "key": "rudderstackScript1",
+    "specificity": "distinctive",
+    "reason": "RudderStack browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.rudderlabs.com"
+    ],
+    "tag": "script",
+    "path": "/v3/modern/rsa.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "rudderstackScript2",
+    "specificity": "distinctive",
+    "reason": "RudderStack browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.rudderlabs.com"
+    ],
+    "tag": "script",
+    "path": "/v3/legacy/rsa.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "rudderstackScript3",
+    "specificity": "distinctive",
+    "reason": "RudderStack browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.rudderlabs.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/modern/rsa.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "rudderstackScript4",
+    "specificity": "distinctive",
+    "reason": "RudderStack browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.rudderlabs.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/legacy/rsa.min.js",
+    "initiator": "script"
+  }
+]

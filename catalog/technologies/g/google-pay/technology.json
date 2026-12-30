@@ -1,0 +1,12 @@
+{
+  "name": "Google Pay",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Google Pay client integration for web payments.",
+  "website": "https://pay.google.com",
+  "status": "supported"
+}

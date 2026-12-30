@@ -1,0 +1,13 @@
+[
+  {
+    "key": "crispWidgetLoader",
+    "hosts": [
+      "client.crisp.chat"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Crisp loader script observed.",
+    "path": "/l.js"
+  }
+]

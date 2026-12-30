@@ -1,0 +1,8 @@
+[
+  {
+    "key": "ninjaFrontEndScript",
+    "scriptSuffixes": ["/wp-content/plugins/ninja-forms/assets/js/min/front-end.js"],
+    "specificity": "supporting",
+    "reason": "The page references a Ninja Forms front-end script in its WordPress plugin directory."
+  }
+]

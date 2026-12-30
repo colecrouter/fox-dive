@@ -1,0 +1,14 @@
+[
+  {
+    "key": "youtubeEmbedPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://www.youtube.com/embed/\"], [src^=\"//www.youtube.com/embed/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"embed/\"],[src*=\"embed/?\"],[src*=\"embed/#\"])",
+    "specificity": "identifying",
+    "reason": "YouTube Embed iframe declared from www.youtube.com."
+  },
+  {
+    "key": "youtubeEmbedPlayerFrame2",
+    "selector": "iframe:is([src^=\"https://www.youtube-nocookie.com/embed/\"], [src^=\"//www.youtube-nocookie.com/embed/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"embed/\"],[src*=\"embed/?\"],[src*=\"embed/#\"])",
+    "specificity": "identifying",
+    "reason": "YouTube Embed iframe declared from www.youtube-nocookie.com."
+  }
+]

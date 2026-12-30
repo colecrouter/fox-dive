@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.livechatinc.com/tracking.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://direct.lc.chat/12345678/\">Chat</a>",
+    "<script async src=\"https://cdn.livechatinc.com/partners/tracking/track.js\"></script>"
+  ]
+}

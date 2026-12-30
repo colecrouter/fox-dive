@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\"></script>",
+    "<script async src=\"//cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.amplitude.com/libs/session-replay-browser-1.2.3-min.js.gz\"></script>",
+    "<script async src=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz.map\"></script>",
+    "<script async src=\"https://cdn.amplitude.com.example.invalid/libs/analytics-browser-2.55.3-min.js.gz\"></script>",
+    "<a href=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\">SDK example</a>"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://app.cal.com/embed/embed.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://cal.com/example/intro\">Book</a>",
+    "<iframe src=\"https://app.cal.com/example/intro\"></iframe>",
+    "<button data-cal-link=\"example/intro\">Book</button>",
+    "<script src=\"https://example.test/app.cal.com/embed/embed.js\"></script>"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Google Forms",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Hosted forms and surveys.",
+  "website": "https://workspace.google.com/products/forms/",
+  "status": "supported"
+}

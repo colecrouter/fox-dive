@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://js.userflow.com/es2020/userflow.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.pendo.io/agent/static/example-app-id/pendo.js\"></script>",
+    "<a href=\"https://help.userflow.com/\">Help center</a>"
+  ]
+}

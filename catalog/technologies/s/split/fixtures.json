@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script type=\"module\">import { SplitFactory as factory } from \"@splitsoftware/splitio-browserjs\";</script>",
+    "<script type=\"module\">const sdk = import('@splitsoftware/splitio-browserjs');</script>"
+  ],
+  "negative": [
+    "<script type=\"module\">const flags = { checkout: { enabled: true, variation: \"control\" } };</script>",
+    "<script type=\"module\">import { SplitFactory } from \"@splitsoftware/splitio\";</script>",
+    "<script type=\"module\">const client = SplitFactory({ core: { key: \"example\" } }).client();</script>",
+    "<script type=\"module\">import { useFeatureFlag } from \"@harnessio/ff-react-client-sdk\";</script>"
+  ]
+}

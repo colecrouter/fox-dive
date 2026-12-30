@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<iframe id=\"JotFormIFrame-100000000000001\" src=\"https://form.jotform.com/100000000000001\"></iframe>",
+    "<script src=\"https://form.jotform.com/jsform/100000000000001\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://form.jotform.com/100000000000001\">Open form</a>",
+    "<iframe src=\"https://www.jotform.com/products/\"></iframe>",
+    "<iframe id=\"JotFormIFrame-example\" src=\"https://example.test/form\"></iframe>",
+    "<script src=\"https://form.jotform.com/jsform/?preview=1\"></script>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>",
+    "<iframe srcdoc=\"placeholder\" id=\"JotFormIFrame-100000000000001\" src=\"https://form.jotform.com/100000000000001\"></iframe>"
+  ]
+}

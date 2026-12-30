@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://github.com/dfactoryplugins/cookie-notice",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://example.org/wp-content/plugins/cookie-notice/js/front.min.js?ver=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://github.com/dfactoryplugins/cookie-notice",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://example.org/wp-content/plugins/cookie-notice/js/front.min.js?ver=1",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

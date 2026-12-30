@@ -1,0 +1,8 @@
+[
+  {
+    "key": "coveoAtomicSearch",
+    "selector": "atomic-search-interface atomic-search-box, atomic-search-interface atomic-result-list",
+    "reason": "A Coveo Atomic search interface declares a search box or result list.",
+    "specificity": "distinctive"
+  }
+]

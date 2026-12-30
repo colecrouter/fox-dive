@@ -1,0 +1,47 @@
+[
+  {
+    "pattern": "Default loader retained in script timing",
+    "source": "https://docs.datadome.co/docs/javascript-tag",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.datadome.co/tags.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Pinned loader retained in script timing",
+    "source": "https://docs.datadome.co/docs/javascript-tag",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.datadome.co/v5.1.13/tags.js?fixture=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL observed as a fetch",
+    "source": "https://docs.datadome.co/docs/javascript-tag",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.datadome.co/tags.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Akamai delivery with generic challenge markup",
+    "source": "https://techdocs.akamai.com/edgeworkers/docs/common-errors",
+    "expected": false,
+    "html": "<form id=\"challenge-form\"><div data-sitekey=\"fixture\"></div></form>",
+    "responseHeaders": {
+      "server": "AkamaiGHost"
+    }
+  }
+]

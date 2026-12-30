@@ -1,0 +1,39 @@
+[
+  {
+    "key": "highchartsProduct",
+    "specificity": "supporting",
+    "reason": "The Highcharts global exposes product.",
+    "runtime": {
+      "global": "Highcharts",
+      "path": [
+        "product"
+      ],
+      "type": "string",
+      "equals": "Highcharts"
+    }
+  },
+  {
+    "key": "highchartsRenderer",
+    "specificity": "supporting",
+    "reason": "The Highcharts global exposes SVGRenderer.",
+    "runtime": {
+      "global": "Highcharts",
+      "path": [
+        "SVGRenderer"
+      ],
+      "type": "function"
+    }
+  },
+  {
+    "key": "highchartsChart",
+    "specificity": "supporting",
+    "reason": "The Highcharts global exposes chart.",
+    "runtime": {
+      "global": "Highcharts",
+      "path": [
+        "chart"
+      ],
+      "type": "function"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "key": "arcgisFour",
+    "hosts": [
+      "js.arcgis.com"
+    ],
+    "tag": "script",
+    "path": "/4.{digits}/",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the ArcGIS Maps SDK for JavaScript 4.x entry point."
+  },
+  {
+    "key": "arcgisFive",
+    "hosts": [
+      "js.arcgis.com"
+    ],
+    "tag": "script",
+    "path": "/5.{digits}/",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the ArcGIS Maps SDK for JavaScript 5.x entry point."
+  },
+  {
+    "key": "arcgisCore",
+    "hosts": [
+      "js.arcgis.com"
+    ],
+    "tag": "script",
+    "path": "/5.{digits}/core.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the ArcGIS Maps SDK for JavaScript core bundle."
+  },
+  {
+    "key": "arcgisComponents",
+    "hosts": [
+      "js.arcgis.com"
+    ],
+    "tag": "script",
+    "path": "/4.{digits}/map-components/",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the ArcGIS Maps SDK for JavaScript map components."
+  }
+]

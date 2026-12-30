@@ -56,6 +56,10 @@ The [packaged credits](apps/extension/public/ICON-CREDITS.txt) include the sourc
 
 The [packaged icon credits](apps/extension/public/ICON-CREDITS.txt) include the sources, artwork licenses and publisher guidelines for the documentation tools. They retain the repository license notices for Fern, HonKit, Material for MkDocs, Mintlify, ReadMe, Starlight and VuePress, along with the separate Twemoji and mdBook artwork credits.
 
+The [packaged icon credits](apps/extension/public/ICON-CREDITS.txt) include the Chart.js and Pagefind artwork under MIT, the Flagsmith favicon under BSD-3-Clause and the Twemoji crystal ball used for utterances under CC BY 4.0. The Disqus social icon uses the credited Font Awesome Free drawing. Fox Dive's function outlines are original project artwork.
+
+The giscus favicon is a Twemoji derivative under CC BY 4.0. The [packaged credits](apps/extension/public/ICON-CREDITS.txt) record the source and upstream modification.
+
 ## Fingerprint inputs
 
 The [reference workflow](docs/fingerprints.md) records package names, releases, source URLs, integrity values and upstream license labels in catalogue locks. The generated notice lists direct production references and comparison packages separately from bundled software. Some inputs only inform collision checks.

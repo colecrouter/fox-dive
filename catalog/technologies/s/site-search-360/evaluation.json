@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Search browser script timing",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.sitesearch360.com/plugin/bundle/1234.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-search script timing",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.sitesearch360.com/ss360-tracker.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

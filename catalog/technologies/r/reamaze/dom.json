@@ -1,0 +1,12 @@
+[
+  {
+    "key": "reamazeShoutbox",
+    "probe": {
+      "inlineAll": [
+        "_support['ui']['widget'] = true"
+      ]
+    },
+    "specificity": "supporting",
+    "reason": "Inline script enables the Re:amaze Shoutbox."
+  }
+]

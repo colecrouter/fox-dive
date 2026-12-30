@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<div class=\"nf-form-cont\" id=\"nf-form-4-cont\"></div><script src=\"/wp-content/plugins/ninja-forms/assets/js/min/front-end.js?ver=1\"></script>",
+    "<div class=\"nf-form-cont\" id=\"nf-form-29-cont\"><div class=\"nf-form-wrap\"></div></div><script src=\"https://cdn.example.test/site/wp-content/plugins/ninja-forms/assets/js/min/front-end.js?ver=1\"></script>"
+  ],
+  "negative": [
+    "<div class=\"nf-form-cont\" id=\"nf-form-4-cont\"></div>",
+    "<script src=\"/wp-content/plugins/ninja-forms/assets/js/min/front-end.js?ver=1\"></script>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form><script src=\"/wp-content/plugins/ninja-forms/assets/js/min/front-end.js?ver=1\"></script>",
+    "<div class=\"nf-form-cont\" id=\"nf-form-4-cont\"></div><script src=\"/wp-content/themes/site/ninja-forms/assets/js/min/front-end.js\"></script>",
+    "<a href=\"/wp-content/plugins/ninja-forms/assets/js/min/front-end.js\">Script reference</a><div class=\"nf-form-cont\" id=\"nf-form-4-cont\"></div>"
+  ]
+}

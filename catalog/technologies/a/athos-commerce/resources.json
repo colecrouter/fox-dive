@@ -1,0 +1,30 @@
+[
+  {
+    "key": "athosSearch",
+    "hosts": [
+      "{label}.{label}.athoscommerce.net"
+    ],
+    "tag": "request",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ],
+    "path": "/v1/search",
+    "reason": "The browser observed a request to an Athos Commerce search endpoint.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "athosAutocomplete",
+    "hosts": [
+      "{label}.{label}.athoscommerce.net"
+    ],
+    "tag": "request",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest"
+    ],
+    "path": "/v1/autocomplete",
+    "reason": "The browser observed a request to an Athos Commerce autocomplete endpoint.",
+    "specificity": "distinctive"
+  }
+]

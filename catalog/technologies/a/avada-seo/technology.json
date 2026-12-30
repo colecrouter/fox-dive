@@ -1,0 +1,7 @@
+{
+  "name": "Avada SEO",
+  "layers": ["integration"],
+  "functions": ["e-commerce"],
+  "website": "https://apps.shopify.com/avada-seo-suite",
+  "status": "supported"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "soundcloudEmbedEmbedFrame1",
+    "selector": "iframe:is([src^=\"https://w.soundcloud.com/player/?\"], [src^=\"//w.soundcloud.com/player/?\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "identifying",
+    "reason": "SoundCloud Embed iframe declared from w.soundcloud.com."
+  }
+]

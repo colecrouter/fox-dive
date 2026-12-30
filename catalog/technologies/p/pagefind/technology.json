@@ -1,0 +1,13 @@
+{
+  "name": "Pagefind",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://pagefind.app/",
+  "description": "Browser search UI and client for Pagefind static indexes.",
+  "status": "supported",
+  "icon": "icon.png"
+}

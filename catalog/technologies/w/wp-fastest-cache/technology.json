@@ -1,0 +1,11 @@
+{
+  "name": "WP Fastest Cache",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "performance"
+  ],
+  "website": "https://wordpress.org/plugins/wp-fastest-cache/",
+  "status": "supported"
+}

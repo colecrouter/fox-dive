@@ -1,0 +1,14 @@
+[
+  {
+    "key": "squareWebPayments",
+    "specificity": "identifying",
+    "reason": "The Square Web Payments SDK script is declared or observed.",
+    "hosts": [
+      "web.squarecdn.com",
+      "sandbox.web.squarecdn.com"
+    ],
+    "tag": "script",
+    "path": "/v1/square.js",
+    "initiator": "script"
+  }
+]

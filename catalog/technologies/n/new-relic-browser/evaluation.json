@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Observed browser loader",
+    "expected": true,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js-agent.newrelic.com/nr-loader-spa-1.300.0.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Adjacent product or unrelated resource",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://log-api.newrelic.com/log/v1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL fetched as data",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js-agent.newrelic.com/nr-loader-spa-1.300.0.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

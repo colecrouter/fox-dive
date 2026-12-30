@@ -1,0 +1,8 @@
+[
+  {
+    "key": "trustedShopsWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "script[src^='https://widgets.trustedshops.com/js/'][data-desktop-enable-custom],script[src^='//widgets.trustedshops.com/js/'][data-desktop-enable-custom]",
+    "reason": "The Trusted Shops Trustbadge script is declared."
+  }
+]

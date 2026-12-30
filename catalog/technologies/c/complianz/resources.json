@@ -1,0 +1,11 @@
+[
+	{
+		"key": "complianzPluginScript",
+		"specificity": "distinctive",
+		"reason": "Complianz WordPress plugin frontend script declaration or script timing entry.",
+		"scriptSuffixes": [
+			"/wp-content/plugins/complianz-gdpr/cookiebanner/js/complianz.min.js",
+			"/wp-content/plugins/complianz-gdpr-premium/cookiebanner/js/complianz.min.js"
+		]
+	}
+]

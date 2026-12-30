@@ -1,0 +1,12 @@
+{
+  "name": "Help Scout Beacon",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable support widget for help content, contact and chat.",
+  "website": "https://www.helpscout.com/live-chat/",
+  "status": "supported"
+}

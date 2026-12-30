@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "Retained script timing for checkoutshopper-test.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkoutshopper-test.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for checkoutshopper-live.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkoutshopper-live.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for checkoutshopper-live-us.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkoutshopper-live-us.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for checkoutshopper-live.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkoutshopper-live.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "adyenWebSdk URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkoutshopper-test.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]
