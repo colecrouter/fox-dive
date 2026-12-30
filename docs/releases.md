@@ -29,7 +29,7 @@ Run `vp run release:check` against the existing build to recheck archive content
 
 Run `vp run release:browser` after `vp run release`. It first runs `release:check`, then the [browser rehearsal](../tests/release-browser.mts) extracts the versioned ZIP and runs it as the only extension in a clean Playwright Chromium profile.
 
-The first scan must recognize SvelteKit and Redux Toolkit on a local fixture without reloading it. **Reload & scan** must load the document exactly once more and identify Express from its response header. **Rescan** must drop Express without another navigation.
+The first scan must recognize SvelteKit and Redux Toolkit on a local fixture without reloading it. **Deep dive** must load the document exactly once more and identify Express from its response header. **Rescan** must drop Express without another navigation.
 
 The rehearsal downloads the 0.1.0 compact ZIP from GitHub and verifies its pinned SHA-256 before extraction. For offline use, set `FOX_PREVIOUS_ZIP` to a local copy of that archive. A second profile starts with this released build and turns **Compact rows** on and back off to save the old preference. After Chromium exits, the check replaces the entire extension directory with the untouched candidate, reopens the same profile and checks the extension ID, version, compact popup layout and scan flows. The old preference must not override the new layout. This exercises unpacked upgrades. Once a signed predecessor exists, also update it through the store and verify the browser's installation disclosures and the popup layout.
 

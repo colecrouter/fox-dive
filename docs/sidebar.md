@@ -6,7 +6,7 @@ Keep a snapshot visible while interacting with the page. The panel shares the po
 
 1. [Build Fox Dive](../README.md#build) and load `dist/extension` in `chrome://extensions`. If this folder is already loaded, click **Reload** on the extension card.
 2. Open a web page and click Fox Dive in the toolbar. Choose **Side panel** beside the result count, then **Scan tab** for a snapshot or **Auto-rescan** to scan now and follow navigation. Both can request page scripts again.
-3. Expand a technology, then interact with the page without navigating. The timestamp identifies the snapshot. Select **Rescan** to refresh it. Matching disclosures stay open on the same document. **Reload & scan** remains in the popup.
+3. Expand a technology, then interact with the page without navigating. The timestamp identifies the snapshot. Select **Rescan** to refresh it. Matching disclosures stay open on the same document. **Deep dive** remains in the popup.
 4. Navigate to a different subdomain with **Auto-rescan** on. The panel clears the report and pauses. Click Fox Dive in the toolbar to resume. Restricted pages still cannot be inspected.
 5. Switch tabs. The report clears and Auto-rescan stays checked. Choose **Scan tab** to follow the new tab. If the panel asks for access, click Fox Dive in the toolbar.
 
@@ -14,7 +14,7 @@ Keep a snapshot visible while interacting with the page. The panel shares the po
 
 The [Chromium configuration](../apps/extension/wxt.config.ts) declares [sidePanel](https://developer.chrome.com/docs/extensions/reference/api/sidePanel). It keeps [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) and requests neither permanent site access nor the tabs permission. There is no background scanner or saved result history. The Firefox build omits the panel entry and permission.
 
-The [panel session](../apps/extension/sidebar.mts) watches one tab in the panel’s window at a time. Switching tabs, moving or closing the tab, or hiding the panel stops watching that tab. Auto-rescan defaults to off and lasts only for the open panel. It never invokes Reload & scan.
+The [panel session](../apps/extension/sidebar.mts) watches one tab in the panel’s window at a time. Switching tabs, moving or closing the tab, or hiding the panel stops watching that tab. Auto-rescan defaults to off and lasts only for the open panel. It never invokes Deep dive.
 
 Changing origins pauses automatic scans. When the popup opens, it sends only a tab ID. The panel checks that the watched tab is active in its window and that Chrome exposes its URL before resuming.
 

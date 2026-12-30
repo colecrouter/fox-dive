@@ -117,12 +117,6 @@
 		{/if}
 	</div>
 	{#if __FOX_SIDEBAR__ && panelError}<p role="alert">Couldn’t open the side panel.</p>{/if}
-	{#if !sidebar}
-		<p id="reload-help" hidden>
-			Reload &amp; scan reloads this tab and checks its document response headers. Save your work
-			first. Ordinary scans skip header access.
-		</p>
-	{/if}
 	{#if __FOX_FIREFOX__ && cleanupWarning}<p class="hint" role="alert">
 			Could not confirm cleanup. Check site access in Firefox Add-ons Manager.
 		</p>{/if}
@@ -154,7 +148,7 @@
 			{#if !busy && report?.interrupted}
 				<p class="hint" role="status">
 					Reload scan interrupted. These results exclude response headers. Dismiss any page dialogs
-					before trying Reload &amp; scan again.
+					before trying Deep dive again.
 				</p>
 			{/if}
 			{#if !busy && report && !rows.length && !report.interrupted && !reopen}
@@ -171,7 +165,7 @@
 					</p>
 					{#if !sidebar && !report.headersChecked}
 						<p>
-							<strong>Reload &amp; scan</strong> also checks response headers. Save your work first.
+							<strong>Deep dive</strong> also checks response headers. Save your work first.
 						</p>
 					{/if}
 				</div>

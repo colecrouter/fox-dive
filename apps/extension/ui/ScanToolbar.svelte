@@ -68,11 +68,12 @@
 			id="deep"
 			disabled={busy && !answer}
 			onclick={() => (answer ? answer(true) : run(true))}
-			aria-describedby="reload-help"
-			title="Save your work first. Reload this tab to check document response headers."
+			aria-describedby="reload-caption"
+			title="Checks document response headers. Save your work before reloading."
 		>
-			{__FOX_FIREFOX__ && answer ? "Allow & reload" : "Reload & scan"}
+			{__FOX_FIREFOX__ && answer ? "Allow & reload" : "Deep dive"}
 		</button>
+		<small id="reload-caption">Reloads current page</small>
 	{/if}
 </div>
 
@@ -86,15 +87,22 @@
 
 <style>
 	.toolbar {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
-		gap: var(--space-8);
-	}
-	.toolbar {
+		gap: var(--space-2) var(--space-8);
 		padding: var(--space-14) var(--space-14) 0;
 	}
+	.toolbar:has(#deep) {
+		grid-template-columns: minmax(0, 1fr) auto auto;
+	}
+	#reload-caption {
+		grid-column: 3;
+		text-align: center;
+		font-size: var(--text-small);
+		color: var(--muted-ink);
+	}
 	#host {
-		flex: 1;
 		min-width: 0;
 		position: relative;
 		font-size: var(--text-title);

@@ -2,7 +2,7 @@
 
 A Manifest V3 extension for on-demand, local JavaScript and page technology detection.
 
-For the [desktop Firefox preview](../../docs/firefox.md), load `dist/extension-firefox/manifest.json` as a temporary add-on. Firefox may ask for site access on **Reload & scan**. Fox Dive releases access it requested after inspecting the page. If Firefox also clears activeTab, reopen the popup to scan again.
+For the [desktop Firefox preview](../../docs/firefox.md), load `dist/extension-firefox/manifest.json` as a temporary add-on. Firefox may ask for site access on **Deep dive**. Fox Dive releases access it requested after inspecting the page. If Firefox also clears activeTab, reopen the popup to scan again.
 
 For the [Chromium side panel](../../docs/sidebar.md), choose **Side panel** beside the result count in the popup, then **Scan tab** for a snapshot or **Auto-rescan** to scan immediately and follow navigation. After an origin change, click Fox Dive in the toolbar to resume. This choice lasts only for the current panel session. Firefox keeps the popup only.
 
@@ -19,7 +19,7 @@ Long hostnames show both ends of the address. Click the shortened hostname or fo
 
 **Rescan** keeps the previous list labeled while checking the same document. Matching rows stay expanded. A reload clears the list immediately. Each scan collects evidence again, and only the final report includes scan details.
 
-Ordinary scans use activeTab and scripting. The extension declares webRequest at install time. Only **Reload & scan** listens for selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends its scan and discards its report.
+Ordinary scans use activeTab and scripting. The extension declares webRequest at install time. Only **Deep dive** listens for selected document response headers. Save work first because this reloads the tab. Keep the popup open. See [network evidence](../../docs/network-evidence.md). It has no always-on content script, permanent host access, analytics or saved scan history. The popup owns a dedicated worker. Closing the popup ends its scan and discards its report.
 
 If a page dialog closes the popup during a reload, dismiss it and reopen Fox Dive. The new scan runs without response headers. A [short-lived retry hint](../../docs/network-evidence.md) uses the tab ID and expiry in local storage. Only another explicit click can reload the page again.
 
@@ -65,7 +65,7 @@ Limits are 300 entries, 2 Mi UTF-16 code units of inline text, 12 MiB per extern
 
 ### Reading scan timings
 
-- **Acquisition** includes tab discovery, page probes and script reads. On **Reload & scan** it also includes time waiting for navigation.
+- **Acquisition** includes tab discovery, page probes and script reads. On **Deep dive** it also includes time waiting for navigation.
 - **Analysis** measures the engine call after the worker has both the scripts and the initialized parser.
 - **Total** measures elapsed time from the start of the scan until the popup receives the report. It includes worker startup and messaging. Engine initialization overlaps script downloads, so acquisition and analysis may add up to less than the total.
 

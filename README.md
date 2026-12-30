@@ -20,7 +20,7 @@ Firefox users can try the [unsigned desktop preview](docs/firefox.md) from a loc
 
 - **Check a match.** Expand a technology to see the evidence. **Confirmed**, **Likely** and **Possible** describe the strength of the match. A script URL can identify a library even if the request failed. A bundled library can be present without running.
 - **Find a missing library.** Open the feature that uses it, then choose **Rescan**. Check **Scan details** for skipped scripts.
-- **Look for server clues.** Save your work first. **Reload & scan** reloads the page to inspect selected document response headers. Ordinary scans skip this step.
+- **Look for server clues.** Save your work first. **Deep dive** reloads the page to inspect selected document response headers. Ordinary scans skip this step.
 
 Analysis runs on your device. Fox Dive keeps no scan history. A scan may request HTTPS scripts again from their original hosts, including query strings. Read the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions and limitations.
 
@@ -72,7 +72,7 @@ CLI reports have `schemaVersion: 2`. The separate `version` field identifies the
 
 ### Optional document response headers
 
-Use **Reload & scan** in the extension or supply selected fields with `vp run scan --headers response.json page.html`. See [network evidence](docs/network-evidence.md) for the JSON format, permissions and reload behavior.
+Use **Deep dive** in the extension or supply selected fields with `vp run scan --headers response.json page.html`. See [network evidence](docs/network-evidence.md) for the JSON format, permissions and reload behavior.
 
 ### Optional local source maps
 

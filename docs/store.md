@@ -16,13 +16,13 @@ The name and summary come from the [manifest](../apps/extension/wxt.config.ts). 
 
 ## Detailed description
 
-Identify the technologies behind the page you choose. Opening Fox Dive inspects the active tab's main document, scripts, styles and resource activity on your device. It may request HTTPS scripts again from their original hosts, including URL query strings. Fox Dive keeps no scan history. Optional report links open GitHub with the extension version and, for incorrect matches, the selected technology name and confidence. Optional Reload & scan reloads the page to check selected document response headers. Save your work first.
+Identify the technologies behind the page you choose. Opening Fox Dive inspects the active tab's main document, scripts, styles and resource activity on your device. It may request HTTPS scripts again from their original hosts, including URL query strings. Fox Dive keeps no scan history. Optional report links open GitHub with the extension version and, for incorrect matches, the selected technology name and confidence. Optional Deep dive reloads the page to check selected document response headers. Save your work first.
 
 Curious whether a site uses SvelteKit or a particular JavaScript library? Open Fox Dive from the Extensions menu. Browse results by category, with libraries at the end. Fox Dive can recognize some libraries inside bundled JavaScript even when the script filename gives nothing away.
 
 Each result shows a confidence label. Expand a result to see what matched. A match can come from code shipped with the page even if the page never runs it. Open Scan details to see which scripts Fox Dive could read.
 
-If a feature loads only after you open it, try it and then rescan. To keep results visible while exploring a page, choose Side panel and then Scan tab for a snapshot or Auto-rescan to scan now and follow navigation. These scans can request scripts again. Click Fox Dive in the toolbar to resume after a change of site or subdomain. After switching tabs, choose Scan tab. Fox Dive declares webRequest at installation and listens for document headers only when you choose Reload & scan.
+If a feature loads only after you open it, try it and then rescan. To keep results visible while exploring a page, choose Side panel and then Scan tab for a snapshot or Auto-rescan to scan now and follow navigation. These scans can request scripts again. Click Fox Dive in the toolbar to resume after a change of site or subdomain. After switching tabs, choose Scan tab. Fox Dive declares webRequest at installation and listens for document headers only when you choose Deep dive.
 
 ## Generate the artwork
 
