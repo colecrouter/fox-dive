@@ -365,9 +365,4 @@ Evidence — fingerprint. Only one accepted key, below the two-key threshold. Fi
 
 - No research record.
 
-## Cross-catalogue follow-ups
-
-- Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning, and managed hosting attribution.
-- Revisit automated catalogue license review after contributors have used the current policy in practice.
-
 ## retired (0)

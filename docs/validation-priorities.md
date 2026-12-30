@@ -62,3 +62,7 @@ vp run optional clean fingerprints
 ```
 
 To include the two website artifacts, pass the module cache directory from the first two [comparison capture commands](comparison.md) to `vp run fingerprints utility` before cleanup. The audit checks their pinned digests and parses the files without executing them. Without a cache, `siteHits` is null. The report includes source groups, per-record support and individual failures. The Phase 7.4 index SHA-256 was `ac9e6e693d78e87b1a8f960ec605425c1138760b83e0effe6101ea973f4ee8dc`.
+
+## Further detector research
+
+Investigate the [six independent misses](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/fingerprint-inventory/four/README.md), stylesheet coverage after pruning, and managed hosting attribution.

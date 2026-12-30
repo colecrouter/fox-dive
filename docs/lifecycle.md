@@ -32,3 +32,7 @@ These counts describe the full development catalog. The 156 supported entries in
 Phase 4.5 added [opt-in response header checks](network-evidence.md), timing and document evidence. Cookie names and request headers are deferred pending concrete attribution cases. Product design remains a later discussion.
 
 The [Phase 4.6 optimization review](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/optimization/README.md) updates the development counts, documents independent cases and traces ambiguous experimental matches. The [supported inventory](https://github.com/colecrouter/fox-dive/blob/95b135d2c3d8fe41080fbb323b7e5ab4eece9ce3/labs/workflow/optimization/inventory.md) records follow-up priorities.
+
+## Catalogue license review
+
+Revisit automated catalogue license review after contributors have used the current policy in practice.
