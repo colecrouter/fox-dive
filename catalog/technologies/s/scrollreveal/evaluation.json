@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Browser package script after declaration removal",
+    "expected": true,
+    "source": "Synthetic Resource Timing using a published browser package URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same package URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

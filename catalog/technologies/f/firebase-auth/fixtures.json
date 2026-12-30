@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script async src=\"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js\"></script>",
+    "<script async src=\"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js\"></script>"
+  ],
+  "negative": [
+    "<form action=\"/login\"><input name=\"email\" autocomplete=\"username\"><input type=\"password\" autocomplete=\"current-password\"><button>Sign in</button></form>",
+    "<a href=\"/authorize?response_type=code&amp;client_id=demo&amp;scope=openid\">Continue with SSO</a>",
+    "<script src=\"https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js\"></script>",
+    "<script src=\"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js\"></script>",
+    "<script src=\"https://accounts.google.com/gsi/client\"></script>",
+    "<iframe src=\"https://demo.firebaseapp.com/__/auth/iframe\"></iframe>",
+    "<a href=\"https://demo.web.app/login\">Sign in</a>"
+  ]
+}

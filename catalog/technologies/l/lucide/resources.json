@@ -1,0 +1,19 @@
+[
+  {
+    "key": "lucideDistribution",
+    "package": "lucide",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/umd/lucide.js",
+      "dist/umd/lucide.min.js"
+    ],
+    "reason": "Lucide browser script on an npm CDN.",
+    "specificity": "distinctive"
+  }
+]

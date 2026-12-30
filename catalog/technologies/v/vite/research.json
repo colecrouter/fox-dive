@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Vite 6 and 8 inject a module script for the development client with either root or nested base."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Split browser builds of Vite 5, 6, 7 and 8 dispatch a Vite-specific cancelable preload error event. Single-module builds can omit it. Generic modulepreload behavior and transpiler helpers have wider ownership."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "A removed development script can leave a distinctive request, pending a parsed endpoint matcher."
+  }
+}

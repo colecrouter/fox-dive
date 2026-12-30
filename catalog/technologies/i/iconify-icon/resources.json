@@ -1,0 +1,30 @@
+[
+  {
+    "key": "iconifyIconDistribution",
+    "package": "iconify-icon",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/iconify-icon.js",
+      "dist/iconify-icon.min.js"
+    ],
+    "reason": "Iconify web component script on an npm CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "iconifyIconPublisherScript",
+    "hosts": [
+      "code.iconify.design"
+    ],
+    "tag": "script",
+    "path": "/iconify-icon/{version}/iconify-icon.min.js",
+    "initiator": "script",
+    "reason": "Iconify web component script on the publisher CDN.",
+    "specificity": "distinctive"
+  }
+]

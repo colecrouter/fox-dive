@@ -288,11 +288,36 @@ test("Fastly cache chains require aligned fields and expose only a boolean", () 
 		assert.deepEqual(check({ [key.toLowerCase()]: data[key] }), {});
 	}
 	assert.deepEqual(check({ "X-Served-By": "cache-jfk1041-LAX, cache-ord1720-ORD" }), {});
+	assert.deepEqual(check({ "X-Served-By": "cache-iad-kcgs123456-IAD, cache-ord1720-ORD" }), {
+		item0: true,
+	});
+	for (const node of [
+		"cache-yyz-cytz480042-LAX",
+		"cache-yyz-node-extra1-YYZ",
+		"cache-yyz-cytz-YYZ",
+	])
+		assert.deepEqual(check({ "X-Served-By": node + ", cache-ord1720-ORD" }), {});
 	assert.deepEqual(check({ "X-Cache": "HIT" }), {});
 	assert.deepEqual(check({ "X-Cache-Hits": "2, -1" }), {});
 	assert.throws(() => make([field, field]));
 	assert.throws(() => make([{ ...field, specificity: "identifying" }]));
 	assert.throws(() => make([{ responseHeader: { cacheChain: "unknown" } }]));
+});
+
+test("Envoy's document timing header requires a single decimal duration and discards it", () => {
+	const name = "X-Envoy-Upstream-Service-Time";
+	const plan = make([{ responseHeader: { present: name.toLowerCase() } }]);
+	for (const value of ["0", " 147 ", "130000"]) {
+		const offline = selectedHeaders({ [name]: value });
+		assert.deepEqual(offline, [{ name, value: "0" }]);
+		assert.deepEqual(responseSignals(plan, offline), { item0: true });
+		assert.deepEqual(responseSignals(plan, [{ name, value }]), { item0: true });
+		assert.deepEqual(responseSignals(plan, [...offline, ...offline]), {});
+	}
+	for (const value of ["", "-1", "0.4", "10ms", "1, 2", "1".repeat(17), "present"]) {
+		assert.deepEqual(responseSignals(plan, selectedHeaders({ [name]: value })), {});
+		assert.deepEqual(responseSignals(plan, [{ name, value }]), {});
+	}
 });
 
 test("CLI identifies shielded delivery without emitting cache identifiers", (t) => {

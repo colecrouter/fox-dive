@@ -1,0 +1,20 @@
+[
+  {
+    "key": "openCartCommon",
+    "selector": "script:is([src=\"catalog/view/javascript/common.js\"], [src$=\"/catalog/view/javascript/common.js\"]):not([src*=\"?\"],[src*=\"#\"])",
+    "reason": "The document declares the OpenCart catalog common script.",
+    "specificity": "supporting"
+  },
+  {
+    "key": "openCartStylesheet",
+    "reason": "The document declares an OpenCart catalog storefront stylesheet.",
+    "specificity": "supporting",
+    "selector": "link[rel~=\"stylesheet\"]:is([href=\"catalog/view/stylesheet/stylesheet.css\"],[href$=\"/catalog/view/stylesheet/stylesheet.css\"]):not([href*=\"?\"],[href*=\"#\"])"
+  },
+  {
+    "key": "openCartThemeStylesheet",
+    "reason": "The document declares an OpenCart catalog storefront stylesheet.",
+    "specificity": "supporting",
+    "selector": "link[rel~=\"stylesheet\"]:is([href=\"catalog/view/theme/default/stylesheet/stylesheet.css\"],[href$=\"/catalog/view/theme/default/stylesheet/stylesheet.css\"]):not([href*=\"?\"],[href*=\"#\"])"
+  }
+]

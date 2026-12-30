@@ -2,7 +2,12 @@
   "positive": [
     "<script src=\"https://cloud.umami.is/script.js\"></script>",
     "<script defer src=\"https://cloud.umami.is/script.js?v=2\"></script>",
-    "<script defer src=\"//cloud.umami.is/script.js?mode=defer\"></script>"
+    "<script defer src=\"//cloud.umami.is/script.js?mode=defer\"></script>",
+    "<script defer src=\"/metrics/beacon.js\" data-website-id=\"d12c5618-5de7-49cf-b332-12a430258ef1\" data-host-url=\"https://metrics.example.invalid\" data-exclude-search=\"true\"></script>"
   ],
-  "negative": []
+  "negative": [
+    "<script src=\"/script.js\" data-website-id=\"d12c5618-5de7-49cf-b332-12a430258ef1\"></script>",
+    "<script src=\"/script.js\" data-host-url=\"https://metrics.example.invalid\" data-exclude-search=\"true\"></script>",
+    "<script src=\"/script.js\" data-website-id=\"d12c5618-5de7-49cf-b332-12a430258ef1\" data-host-url=\"\" data-exclude-search=\"true\"></script>"
+  ]
 }

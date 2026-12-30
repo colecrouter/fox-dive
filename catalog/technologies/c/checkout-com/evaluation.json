@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "script timing for https://checkout-web-components.checkout.com/index.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout-web-components.checkout.com/index.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "img timing for https://checkout-web-components.checkout.com/index.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout-web-components.checkout.com/index.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "fetch timing for https://checkout-web-components.checkout.com/index.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout-web-components.checkout.com/index.js",
+        "initiatorType": "fetch"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

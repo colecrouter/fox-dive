@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://app.rybbit.io/api/script.js?siteId=42\"></script>",
+    "<script defer src=\"//app.rybbit.io/api/script.js\" data-site-id=\"42\"></script>"
+  ],
+  "negative": [
+    "<script src=\"/api/script.js?siteId=42\"></script>",
+    "<script src=\"https://app.rybbit.io/api/script.js.map\"></script>",
+    "<script src=\"https://app.rybbit.io.example.invalid/api/script.js?siteId=42\"></script>",
+    "<script src=\"https://cdn.usefathom.com/script.js\" data-site=\"DEMO\"></script>"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The named Shopify app block and its direct JSON-LD child identify the declaration. Generic schema markup and empty blocks are insufficient."
+  }
+}

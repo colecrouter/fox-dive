@@ -1,0 +1,14 @@
+{
+  "name": "NextAuth.js",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "authentication"
+  ],
+  "description": "Client-side session management for Next.js applications.",
+  "website": "https://authjs.dev/",
+  "status": "supported",
+  "package": "next-auth",
+  "structuralReason": "The NextAuth.js client configuration pairs browser and server base paths with its session refresh state."
+}

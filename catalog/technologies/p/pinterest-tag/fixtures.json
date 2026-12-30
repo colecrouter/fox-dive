@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://s.pinimg.com/ct/core.js\"></script>",
+    "<script src=\"//s.pinimg.com/ct/core.js?rev=2\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.pinterest.com/js/pinit.js\"></script>",
+    "<script src=\"https://s.pinimg.com.preview.invalid/ct/core.js\"></script>",
+    "<a href=\"https://pinterest.com/user/\">Pinterest</a>"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script async src=\"https://securepubads.g.doubleclick.net/tag/js/gpt.js\"></script>",
+    "<script async src=\"https://www.googletagservices.com/tag/js/gpt.js\"></script>",
+    "<script async src=\"https://googletagservices.com/tag/js/gpt.js\"></script>",
+    "<script async src=\"https://pagead2.googlesyndication.com/tag/js/gpt.js\"></script>",
+    "<script async src=\"//pagead2.googlesyndication.com/tag/js/gpt.js?v=1\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script>",
+    "<iframe src=\"https://securepubads.g.doubleclick.net/gampad/ads\"></iframe>",
+    "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-EXAMPLE\"></script>",
+    "<script async src=\"https://securepubads.g.doubleclick.net/tag/js/gpt.js.map\"></script>",
+    "<script async src=\"https://securepubads.g.doubleclick.net.example/tag/js/gpt.js\"></script>",
+    "<link rel=\"preconnect\" href=\"https://securepubads.g.doubleclick.net\">"
+  ]
+}

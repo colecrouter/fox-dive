@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "The hosted integrations declare a regional script URL. Inline boilerplate, the queued posthog stub and ordinary markup do not establish that the SDK loaded."
+    "reason": "Require the project token prefix directly on the compact posthogKey field, together with posthogHost in the same inline script. The declaration does not establish initialization or collection."
   },
   "resources": {
     "status": "investigated",

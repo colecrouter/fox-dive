@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"/_snowpack/hmr-client.js\"></script>",
+    "<script type=\"module\" src=\"http://localhost:8080/demo/_snowpack/hmr-client.js\"></script>"
+  ],
+  "negative": [
+    "<script type=\"module\" src=\"/@vite/client\"></script>",
+    "<script type=\"module\" src=\"/hmr-client.js\"></script>",
+    "<script type=\"module\" src=\"/app.js?path=/_snowpack/hmr-client.js\"></script>",
+    "<script type=\"module\" src=\"data:text/javascript,/_snowpack/hmr-client.js\"></script>",
+    "<script type=\"application/json\" src=\"/_snowpack/hmr-client.js\"></script>",
+    "<script type=\"module\" src=\"/web_modules/react.js\"></script>"
+  ]
+}

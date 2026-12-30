@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Asynchronous widget",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.pe/widget/widget_async.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Wrong path",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://shop.pe/widget/unrelated.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

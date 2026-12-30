@@ -83,9 +83,9 @@ The [development replay](evaluation.md#catalog-wide-development-check) checks th
 | [redux-thunk](../catalog/technologies/r/redux-thunk/) | 2 | javascript | Ambiguous attribution. The research-only middleware supplies insufficient independent evidence. | Keep below threshold until distinguishable from other small middleware. |
 | [tanstack-react-query](../catalog/technologies/t/tanstack-react-query/) | 1 | — | Ambiguous attribution. One direct source group survives in this build. | Test for a second independent source group with shared-dependency controls. |
 
-## supported (575)
+## supported (634)
 
-### Recorded gaps (143)
+### Recorded gaps (160)
 
 Follow the entry link for the reason and the distribution that still needs investigation.
 
@@ -95,14 +95,15 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [ag-grid](../catalog/technologies/a/ag-grid/) | javascript | — |
 | [akamai](../catalog/technologies/a/akamai/) | serverTiming | — |
 | [alpinejs](../catalog/technologies/a/alpinejs/) | javascript | — |
-| [amazon-cloudfront](../catalog/technologies/a/amazon-cloudfront/) | serverTiming | — |
 | [analog](../catalog/technologies/a/analog/) | javascript | serverTiming, responseHeaders |
 | [ant-design](../catalog/technologies/a/ant-design/) | timing, css | — |
+| [aos](../catalog/technologies/a/aos/) | javascript | — |
 | [apache](../catalog/technologies/a/apache/) | serverTiming, dom | — |
 | [apache-wicket](../catalog/technologies/a/apache-wicket/) | javascript, css | responseHeaders, serverTiming |
 | [asp-net](../catalog/technologies/a/asp-net/) | serverTiming, javascript, css | — |
 | [astro](../catalog/technologies/a/astro/) | javascript, css | — |
 | [aurelia](../catalog/technologies/a/aurelia/) | javascript | — |
+| [auth0-browser](../catalog/technologies/a/auth0-browser/) | javascript | — |
 | [backbone](../catalog/technologies/b/backbone/) | javascript | — |
 | [bigcommerce](../catalog/technologies/b/bigcommerce/) | css, javascript, serverTiming, responseHeaders | runtime |
 | [bitrix](../catalog/technologies/b/bitrix/) | css, javascript, serverTiming, responseHeaders | — |
@@ -110,8 +111,8 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [bugsnag-js](../catalog/technologies/b/bugsnag-js/) | runtime | — |
 | [caddy](../catalog/technologies/c/caddy/) | serverTiming, dom | — |
 | [cafe24](../catalog/technologies/c/cafe24/) | css, javascript, serverTiming, responseHeaders | timing, runtime |
+| [checkout-com](../catalog/technologies/c/checkout-com/) | javascript | — |
 | [clerk](../catalog/technologies/c/clerk/) | javascript | — |
-| [cloudflare](../catalog/technologies/c/cloudflare/) | serverTiming | — |
 | [cloudflare-turnstile](../catalog/technologies/c/cloudflare-turnstile/) | css | runtime, javascript, serverTiming, responseHeaders |
 | [codemirror](../catalog/technologies/c/codemirror/) | css, javascript | — |
 | [contact-form-7](../catalog/technologies/c/contact-form-7/) | runtime, javascript, css, responseHeaders, serverTiming | — |
@@ -121,6 +122,7 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [d3-shape](../catalog/technologies/d/d3-shape/) | resources, timing | — |
 | [datadome](../catalog/technologies/d/datadome/) | — | javascript |
 | [datatables](../catalog/technologies/d/datatables/) | javascript | — |
+| [descope](../catalog/technologies/d/descope/) | javascript | — |
 | [discourse](../catalog/technologies/d/discourse/) | css, javascript, serverTiming, responseHeaders | runtime |
 | [django](../catalog/technologies/d/django/) | responseHeaders, resources, javascript, css, serverTiming | — |
 | [dojo-toolkit](../catalog/technologies/d/dojo-toolkit/) | javascript | — |
@@ -132,12 +134,16 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [expo-router](../catalog/technologies/e/expo-router/) | css | responseHeaders, serverTiming |
 | [express](../catalog/technologies/e/express/) | serverTiming | — |
 | [ext-js](../catalog/technologies/e/ext-js/) | javascript | — |
+| [farm](../catalog/technologies/f/farm/) | javascript | — |
 | [fastly](../catalog/technologies/f/fastly/) | serverTiming | — |
+| [firebase-auth](../catalog/technologies/f/firebase-auth/) | javascript | — |
 | [font-awesome](../catalog/technologies/f/font-awesome/) | javascript | css |
 | [framer](../catalog/technologies/f/framer/) | css, javascript, serverTiming, responseHeaders | runtime |
 | [fresh](../catalog/technologies/f/fresh/) | css, javascript, serverTiming, responseHeaders | timing |
 | [gatsby](../catalog/technologies/g/gatsby/) | css | — |
 | [gl-matrix](../catalog/technologies/g/gl-matrix/) | resources, timing | — |
+| [google-adsense](../catalog/technologies/g/google-adsense/) | dom | — |
+| [google-identity-services](../catalog/technologies/g/google-identity-services/) | dom | — |
 | [hcaptcha](../catalog/technologies/h/hcaptcha/) | css, runtime, javascript | serverTiming, responseHeaders |
 | [headless-ui](../catalog/technologies/h/headless-ui/) | javascript | — |
 | [htmx](../catalog/technologies/h/htmx/) | javascript | — |
@@ -156,10 +162,12 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [knockout](../catalog/technologies/k/knockout/) | javascript | — |
 | [laravel](../catalog/technologies/l/laravel/) | responseHeaders, resources, javascript, css, serverTiming | — |
 | [leaflet](../catalog/technologies/l/leaflet/) | — | javascript |
+| [lenis](../catalog/technologies/l/lenis/) | javascript | — |
 | [linkedin-insight-tag](../catalog/technologies/l/linkedin-insight-tag/) | javascript | — |
 | [lit-element](../catalog/technologies/l/lit-element/) | resources | — |
 | [livewire](../catalog/technologies/l/livewire/) | javascript, serverTiming, responseHeaders | — |
 | [localforage](../catalog/technologies/l/localforage/) | runtime, resources, timing | — |
+| [lottie-web](../catalog/technologies/l/lottie-web/) | javascript | — |
 | [lytics](../catalog/technologies/l/lytics/) | timing | — |
 | [magento](../catalog/technologies/m/magento/) | css, javascript | serverTiming, responseHeaders |
 | [mantine](../catalog/technologies/m/mantine/) | javascript | — |
@@ -171,18 +179,23 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [meta-pixel](../catalog/technologies/m/meta-pixel/) | runtime | — |
 | [meteor](../catalog/technologies/m/meteor/) | css, javascript, serverTiming, responseHeaders | timing |
 | [mithril](../catalog/technologies/m/mithril/) | javascript | — |
+| [moast](../catalog/technologies/m/moast/) | timing | — |
 | [mochi](../catalog/technologies/m/mochi/) | javascript | css |
 | [mouseflow](../catalog/technologies/m/mouseflow/) | timing | — |
+| [msal-browser](../catalog/technologies/m/msal-browser/) | javascript | — |
 | [mui](../catalog/technologies/m/mui/) | timing, css | — |
 | [netlify](../catalog/technologies/n/netlify/) | serverTiming | — |
 | [next-js](../catalog/technologies/n/next-js/) | css, serverTiming, javascript | — |
 | [nginx](../catalog/technologies/n/nginx/) | serverTiming | — |
 | [nuxt](../catalog/technologies/n/nuxt/) | css | — |
+| [paddle-checkout](../catalog/technologies/p/paddle-checkout/) | runtime | — |
 | [phoenix-liveview](../catalog/technologies/p/phoenix-liveview/) | css, javascript, serverTiming, responseHeaders | — |
 | [php](../catalog/technologies/p/php/) | serverTiming, dom | — |
+| [piwik-pro-tag-manager](../catalog/technologies/p/piwik-pro-tag-manager/) | timing | — |
 | [polymer](../catalog/technologies/p/polymer/) | javascript | — |
 | [prestashop](../catalog/technologies/p/prestashop/) | css, javascript, serverTiming | responseHeaders |
 | [primereact](../catalog/technologies/p/primereact/) | javascript | — |
+| [pushowl](../catalog/technologies/p/pushowl/) | resources | — |
 | [quasar](../catalog/technologies/q/quasar/) | css | — |
 | [quill](../catalog/technologies/q/quill/) | css, javascript | — |
 | [qwik-city](../catalog/technologies/q/qwik-city/) | css | responseHeaders, serverTiming |
@@ -194,12 +207,15 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [redwoodsdk](../catalog/technologies/r/redwoodsdk/) | javascript, css, serverTiming, responseHeaders | — |
 | [remix](../catalog/technologies/r/remix/) | javascript, css | responseHeaders, serverTiming |
 | [riot](../catalog/technologies/r/riot/) | javascript | — |
+| [rive](../catalog/technologies/r/rive/) | javascript | — |
 | [sap-emarsys-web-extend](../catalog/technologies/s/sap-emarsys-web-extend/) | timing | — |
+| [scrollreveal](../catalog/technologies/s/scrollreveal/) | javascript | — |
 | [segment](../catalog/technologies/s/segment/) | timing | — |
 | [select2](../catalog/technologies/s/select2/) | — | javascript |
 | [shopify](../catalog/technologies/s/shopify/) | runtime, timing | — |
 | [sift](../catalog/technologies/s/sift/) | — | javascript |
 | [slick-carousel](../catalog/technologies/s/slick-carousel/) | javascript | — |
+| [snowpack](../catalog/technologies/s/snowpack/) | javascript | — |
 | [snowplow-browser-tracker](../catalog/technologies/s/snowplow-browser-tracker/) | javascript | — |
 | [solid](../catalog/technologies/s/solid/) | timing | — |
 | [solidstart](../catalog/technologies/s/solidstart/) | css | responseHeaders, serverTiming |
@@ -228,6 +244,7 @@ Follow the entry link for the reason and the distribution that still needs inves
 | [vercel](../catalog/technologies/v/vercel/) | serverTiming | — |
 | [video-js](../catalog/technologies/v/video-js/) | javascript, serverTiming, responseHeaders | — |
 | [vike](../catalog/technologies/v/vike/) | javascript, css | responseHeaders, serverTiming |
+| [vite](../catalog/technologies/v/vite/) | timing | — |
 | [vuetify](../catalog/technologies/v/vuetify/) | css | — |
 | [waku](../catalog/technologies/w/waku/) | javascript, css, serverTiming, responseHeaders | — |
 | [webflow](../catalog/technologies/w/webflow/) | timing | — |

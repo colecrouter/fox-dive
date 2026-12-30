@@ -1,0 +1,13 @@
+{
+  "name": "Google Identity Services",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "authentication",
+    "ui"
+  ],
+  "description": "Google’s browser library for sign-in and authorization.",
+  "website": "https://developers.google.com/identity/gsi/web",
+  "status": "supported"
+}

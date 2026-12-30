@@ -1,0 +1,23 @@
+[
+  {
+    "key": "rybbitCloudLoader",
+    "specificity": "distinctive",
+    "reason": "Rybbit browser loader endpoint.",
+    "hosts": [
+      "app.rybbit.io"
+    ],
+    "path": "/api/script.js",
+    "tag": "script"
+  },
+  {
+    "key": "rybbitCloudLoaderTiming",
+    "specificity": "distinctive",
+    "reason": "Observed a script request to the Rybbit browser loader endpoint.",
+    "hosts": [
+      "app.rybbit.io"
+    ],
+    "path": "/api/script.js",
+    "tag": "request",
+    "initiator": "script"
+  }
+]

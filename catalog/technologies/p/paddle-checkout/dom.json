@@ -1,0 +1,8 @@
+[
+  {
+    "key": "paddleCheckoutLink",
+    "specificity": "supporting",
+    "reason": "A Paddle checkout link declares items or a transaction.",
+    "selector": "a[href].paddle_button:is([data-items*='\"priceId\"'], [data-transaction-id^=\"txn_\"]:not([data-transaction-id=\"txn_\"]))"
+  }
+]

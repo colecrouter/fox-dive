@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Initialization leaves duration and easing on the body and marks a data-aos child with aos-init. A data attribute alone can precede any library choice."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The aos package publishes both dist/aos.js and dist/aos.css. A pinned release and moving version selectors produced the same presence result."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Script and link examples detect the corresponding package assets after tag removal. Fetching those URLs as data abstains."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Compare self-hosted AOS bundles with other scroll effects before attributing code without package URLs."
+  }
+}

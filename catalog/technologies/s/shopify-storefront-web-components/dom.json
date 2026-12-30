@@ -1,0 +1,8 @@
+[
+  {
+    "key": "shopifyStoreComponent",
+    "reason": "A Shopify Storefront Web Components store declares its store domain.",
+    "specificity": "distinctive",
+    "selector": "shopify-store[store-domain^=\"https://\"]:not([store-domain=\"https://\"])"
+  }
+]

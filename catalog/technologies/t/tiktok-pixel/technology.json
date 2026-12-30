@@ -1,0 +1,12 @@
+{
+  "name": "TikTok Pixel",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Website event measurement for TikTok advertising.",
+  "website": "https://ads.tiktok.com/resources/help/article/tiktok-pixel",
+  "status": "supported"
+}

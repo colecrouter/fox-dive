@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "removed Lucide UMD script",
+    "source": "https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "similarly named sibling package",
+    "source": "https://unpkg.com/lucide-lab@1.96.0/dist/umd/lucide.min.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/lucide-lab@1.96.0/dist/umd/lucide.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

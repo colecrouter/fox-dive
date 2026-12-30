@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/aos@2.3.4/dist/aos.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css\">",
+    "<body data-aos-duration=\"500\" data-aos-easing=\"ease\"><p data-aos=\"fade-up\" class=\"aos-init\"></p></body>"
+  ],
+  "negative": [
+    "<div data-aos=\"fade-up\"></div>",
+    "<script src=\"https://unpkg.com/aos-next@1.0.0/dist/aos.js\"></script>",
+    "<script src=\"https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js\"></script>",
+    "<script src=\"https://unpkg.com.example.org/aos@2.3.4/dist/aos.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/aos@2.3.4/dist/aos.js\">",
+    "<body data-aos-duration=\"500\" data-aos-easing=\"ease\"><p data-aos=\"fade-up\"></p></body>",
+    "<p data-aos=\"slide-left\" class=\"aos-init\"></p>",
+    "<body data-aos-easing=\"ease\" data-aos-duration=\"300\"><p data-aos=\"fade\"></p><i class=\"aos-init\"></i></body>"
+  ]
+}

@@ -23,5 +23,14 @@
         "dynamic"
       ]
     }
+  },
+  {
+    "key": "cloudflareDeliveryTiming",
+    "reason": "The document reports Cloudflare cache, edge and origin timing metrics.",
+    "serverTiming": [
+      "cfCacheStatus",
+      "cfEdge",
+      "cfOrigin"
+    ]
   }
 ]

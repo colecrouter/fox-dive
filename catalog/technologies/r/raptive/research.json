@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The command queue and script construction must share a program with the dedicated AdThrive host and site loader path. A hostname string alone is insufficient."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Only a 24-digit hexadecimal site segment followed by ads.min.js is recognized in the published path. Neighboring scripts and source maps abstain."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A script request can survive removal or redirection of the loader. Replaying a disclosed request as a timing candidate identified Raptive without implying that an ad rendered."
+  }
+}

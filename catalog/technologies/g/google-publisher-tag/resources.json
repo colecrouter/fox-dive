@@ -1,0 +1,16 @@
+[
+  {
+    "key": "gptLoader",
+    "hosts": [
+      "securepubads.g.doubleclick.net",
+      "www.googletagservices.com",
+      "googletagservices.com",
+      "pagead2.googlesyndication.com"
+    ],
+    "path": "/tag/js/gpt.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "Google Publisher Tag loader script at /tag/js/gpt.js."
+  }
+]

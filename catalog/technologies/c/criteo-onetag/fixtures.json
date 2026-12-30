@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script async src=\"https://static.criteo.net/js/ld/ld.js\"></script>",
+    "<script async src=\"https://static.criteo.com/js/ld/ld.js\"></script>",
+    "<script async src=\"https://dynamic.criteo.com/js/ld/ld.js\"></script>",
+    "<script async src=\"//dynamic.criteo.com/js/ld/ld.js?a=123\"></script>"
+  ],
+  "negative": [
+    "<iframe src=\"https://gum.criteo.com/syncframe\"></iframe>",
+    "<script async src=\"https://static.criteo.net/js/ld/ld.js.map\"></script>",
+    "<script async src=\"https://static.criteo.net.example/js/ld/ld.js\"></script>",
+    "<link rel=\"preconnect\" href=\"https://static.criteo.net\">"
+  ]
+}

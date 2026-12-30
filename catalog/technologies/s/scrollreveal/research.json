@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The npm package supplies named full, minified and module distributions. A generic scroll class or data-sr-id alone is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A script request retained after removal qualified. A data fetch of the same URL did not."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Test self-hosted bundles against other reveal and scroll libraries."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "unocssRings",
+        "unocssSpacing"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "unocssRings",
+        "unocssTransforms"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script>window.webPixelsManager.init({webPixelsConfigList:[{configuration:\"{\\\"endpoint\\\":\\\"https:\\/\\/m.moast.io\\/apps\\/moast\\/event\\\"}\"}]})</script>",
+    "<script>window.webPixelsManager.init({webPixelsConfigList:[{configuration:\"{\\\"endpoint\\\":\\\"https://m.moast.io/apps/moast/event\\\"}\"}]})</script>"
+  ],
+  "negative": [
+    "<script>window.webPixelsManager.init({webPixelsConfigList:[{configuration:\"{\\\"endpoint\\\":\\\"https://m.moast.io/apps/moast/event/other\\\"}\"}]})</script>",
+    "<script>window.webPixelsManager.init({webPixelsConfigList:[{configuration:\"{\\\"endpoint\\\":\\\"https://m.moast.io.example.org/apps/moast/event\\\"}\"}]})</script>",
+    "<script>window.webPixelsManager.init({webPixelsConfigList:[{configuration:\"{\\\"endpoint\\\":\\\"https://example.org/apps/moast/event\\\"}\"}]})</script>",
+    "<script>window.webPixelsManager.init({links:[{configuration:\"{\\\"endpoint\\\":\\\"https://m.moast.io/apps/moast/event\\\"}\"}]})</script>",
+    "<a href=\"https://m.moast.io/apps/moast/event\">Moast</a>",
+    "<script>configure({webPixelsConfigList:[{configuration:\"{\\\"endpoint\\\":\\\"https://m.moast.io/apps/moast/event\\\"}\"}]})</script>"
+  ]
+}

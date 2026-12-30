@@ -1,0 +1,14 @@
+[
+  {
+    "key": "lucidePlaceholder",
+    "selector": "[data-lucide]:not([data-lucide=\"\"],[data-lucide*=\" \"])",
+    "reason": "Lucide icon name declared with data-lucide.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "lucideSvg",
+    "selector": "svg.lucide:is([class^=\"lucide-\"],[class*=\" lucide-\"]):not([class~=\"lucide-\"])",
+    "reason": "Inline SVG with Lucide base and namespaced icon classes.",
+    "specificity": "distinctive"
+  }
+]

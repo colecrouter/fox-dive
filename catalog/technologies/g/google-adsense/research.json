@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The pagead adsbygoogle.js path distinguishes AdSense from Publisher Tag on a shared host. Account parameters are unnecessary."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A retained script request qualifies. A data fetch or another advertising script does not."
+  },
+  "dom": {
+    "status": "untested",
+    "reason": "Check AMP placements against other Google ad formats before claiming AdSense from markup alone."
+  }
+}

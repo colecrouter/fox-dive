@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The shopify-store declaration needs a configured HTTPS store domain. Accelerated checkout markup and generic Shopify sections do not identify the component library."
+  }
+}

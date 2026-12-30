@@ -1,0 +1,12 @@
+{
+  "name": "Google AdSense",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Google publisher ad monetization.",
+  "website": "https://adsense.google.com/start/",
+  "status": "supported"
+}

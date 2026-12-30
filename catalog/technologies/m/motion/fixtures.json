@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js\"></script>",
+    "<script src=\"https://unpkg.com/motion@15.0.3/dist/motion.dev.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/motion-utils@12.23.6/dist/index.js\"></script>",
+    "<script src=\"https://assets.example.com/dist/motion.js\"></script>",
+    "<script src=\"https://unpkg.com/gsap@3.13.0/dist/gsap.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net.example.org/npm/motion@15.0.3/dist/motion.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js\">"
+  ]
+}

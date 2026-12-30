@@ -1,0 +1,44 @@
+[
+  {
+    "pattern": "document edge, upstream and cache metrics",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cfOrigin",
+      "app",
+      "cfCacheStatus",
+      "cfEdge"
+    ],
+    "expected": true
+  },
+  {
+    "pattern": "edge and upstream metrics without cache corroboration",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cfEdge",
+      "cfOrigin"
+    ],
+    "expected": false
+  },
+  {
+    "pattern": "generic CDN metrics",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "edge",
+      "origin",
+      "cdn-cache"
+    ],
+    "expected": false
+  },
+  {
+    "pattern": "Worker execution by itself",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cfWorker"
+    ],
+    "expected": false
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Hosted script",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated API",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/services/search",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Plain fetch",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

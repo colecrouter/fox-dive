@@ -1,6 +1,17 @@
 {
   "positive": [
-    "<script src=\"https://cdn1.affirm.com/a\"></script>"
+    "<script src=\"https://cdn1.affirm.com/js/v2/affirm.js\"></script>",
+    "<script src=\"https://cdn1-sandbox.affirm.com/js/v2/affirm.js\"></script>",
+    "<script src=\"https://cdn1.affirm.com/js/v2/affirm.js\"></script><p class=\"affirm-as-low-as\" data-amount=\"4200\"></p>"
   ],
-  "negative": []
+  "negative": [
+    "<script src=\"https://cdn1.affirm.com/a\"></script>",
+    "<p class=\"affirm-as-low-as\" data-amount=\"4200\"></p>",
+    "<script>window._affirm_config = { locale: \"en_US\" };</script>",
+    "<script src=\"https://cdn1.affirm.com.example.org/js/v2/affirm.js\"></script>",
+    "<img src=\"/payment-icons/affirm.svg\" alt=\"Affirm\">",
+    "<img src=\"https://cdn1.affirm.com/js/v2/affirm.js\" alt=\"\">",
+    "<afterpay-placement data-amount=\"42.00\"></afterpay-placement>",
+    "<script src=\"https://js.stripe.com/v3/\"></script>"
+  ]
 }

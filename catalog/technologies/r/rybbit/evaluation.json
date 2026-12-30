@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Loader after removal from markup",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://app.rybbit.io/api/script.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-script fetch of the loader",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://app.rybbit.io/api/script.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Script on a lookalike host",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://app.rybbit.io.example.invalid/api/script.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

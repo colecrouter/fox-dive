@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<link id=\"storefront-style-css\" rel=\"stylesheet\" href=\"/wp-content/themes/storefront/style.css?ver=4.6.2\"><link id=\"storefront-icons-css\" rel=\"stylesheet\" href=\"/wp-content/themes/storefront/assets/css/base/icons.css?ver=4.6.2\">",
+    "<link id=\"storefront-style-css\" rel=\"stylesheet\" href=\"https://assets.example.test/theme/style.css\"><link id=\"storefront-icons-css\" rel=\"stylesheet\" href=\"https://assets.example.test/theme/icons.css\"><link id=\"storefront-child-style-css\" rel=\"stylesheet\" href=\"/wp-content/themes/shop-child/style.css\">"
+  ],
+  "negative": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/themes/storefront/style.css\">",
+    "<link id=\"storefront-child-style-css\" rel=\"stylesheet\" href=\"/wp-content/themes/shop-child/style.css\">",
+    "<link id=\"storefront-style-css\" rel=\"stylesheet\" href=\"\">",
+    "<meta name=\"generator\" content=\"WooCommerce 11.4.1\"><link id=\"woocommerce-general-css\" rel=\"stylesheet\" href=\"/wp-content/plugins/woocommerce/assets/css/woocommerce.css\">",
+    "<link id=\"storefront-style-css\" rel=\"stylesheet\" href=\"/assets/style.css\">",
+    "<link id=\"storefront-icons-css\" rel=\"stylesheet\" href=\"/assets/icons.css\">"
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "key": "lottiePlayerElement",
+    "reason": "A Lottie player element declares an animation source.",
+    "specificity": "supporting",
+    "selector": "lottie-player[src]:not([src=\"\"])"
+  },
+  {
+    "key": "lottiePlayerFile",
+    "reason": "The document declares a lottie-player.js script.",
+    "specificity": "supporting",
+    "selector": "script[src$=\"/lottie-player.js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])"
+  }
+]

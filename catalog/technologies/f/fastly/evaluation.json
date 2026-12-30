@@ -65,5 +65,49 @@
       "x-cache-hits": "1",
       "x-cache": "HIT"
     }
+  },
+  {
+    "pattern": "Single facility-qualified cache node",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic cache chain based on observed Fastly delivery node shapes",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz123456-YYZ",
+      "x-cache": "HIT",
+      "x-cache-hits": "1"
+    }
+  },
+  {
+    "pattern": "Mixed shield and edge nodes",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic cache chain based on observed Fastly delivery node shapes",
+    "responseHeaders": {
+      "x-served-by": "cache-sjc1001-SJC, cache-iad-kcgs123456-IAD",
+      "x-cache": "MISS, HIT",
+      "x-cache-hits": "0, 1"
+    }
+  },
+  {
+    "pattern": "Mismatched facility node region",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic cache chain based on observed Fastly delivery node shapes",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz123456-SJC",
+      "x-cache": "HIT",
+      "x-cache-hits": "1"
+    }
+  },
+  {
+    "pattern": "Extraneous node suffix",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic cache chain based on observed Fastly delivery node shapes",
+    "responseHeaders": {
+      "x-served-by": "cache-ord-rack-abcd123-ORD",
+      "x-cache": "HIT",
+      "x-cache-hits": "1"
+    }
   }
 ]

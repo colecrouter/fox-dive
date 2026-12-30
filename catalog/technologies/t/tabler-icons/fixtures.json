@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<svg class=\"tabler-icon tabler-icon-heart\"></svg>",
+    "<svg class=\"tabler-icon-user tabler-icon\"></svg>",
+    "<svg class=\"control tabler-icon tabler-icon-zoom-in\"></svg>"
+  ],
+  "negative": [
+    "<svg class=\"tabler-icon\"></svg>",
+    "<svg class=\"tabler-icon-heart\"></svg>",
+    "<svg class=\"lucide lucide-heart\"></svg>",
+    "<i class=\"tabler-icon tabler-icon-user\"></i>",
+    "<iconify-icon icon=\"tabler:heart\"></iconify-icon>",
+    "<svg class=\"tabler-icon not-tabler-icon-heart\"></svg>",
+    "<svg class=\"tabler-icon tabler-icon-\"></svg>"
+  ]
+}

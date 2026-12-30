@@ -9,3 +9,7 @@ One iteration. On fixed inputs, 1/1 positives and 0/1 controls matched. On added
 ## Popup icon
 
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/paypal.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.
+
+## Shopify configuration
+
+A disclosed Shopify document declares v4 PayPal metadata with a shop ID and a production environment. Require the named metadata element, nonempty shop ID, explicit true flag and production setting together. This can survive without PayPal SDK loading and does not establish that payments are enabled. The ID and other attribute values stay in the document. Standalone marks and disabled declarations do not qualify.

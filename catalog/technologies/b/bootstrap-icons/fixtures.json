@@ -1,0 +1,21 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css\">",
+    "<svg class=\"bi\"><use href=\"/assets/bootstrap-icons.svg#toggles\"></use></svg>",
+    "<svg class=\"bi\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><use xlink:href=\"bootstrap-icons.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\"><use href=\"https://static.example.org/dist/bootstrap-icons.svg#star\"></use></svg>"
+  ],
+  "negative": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css\">",
+    "<svg class=\"bi\"><use href=\"/sprite.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\"><use href=\"/bootstrap-icons.svg#\"></use></svg>",
+    "<i class=\"bi bi-alarm\"></i>",
+    "<iconify-icon icon=\"bi:alarm\"></iconify-icon>",
+    "<svg><use href=\"/bootstrap-icons.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><use href=\"/sprite.svg#alarm\" xlink:href=\"bootstrap-icons.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\"><use href=\"https://example.org/?next=/bootstrap-icons.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\"><use href=\"data:image/svg+xml,/bootstrap-icons.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\"><use href=\"#/bootstrap-icons.svg#alarm\"></use></svg>",
+    "<svg class=\"bi\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><use xlink:href=\"redirect?to=/bootstrap-icons.svg#home\"></use></svg>"
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "pattern": "Browser package script after declaration removal",
+    "expected": true,
+    "source": "Synthetic Resource Timing using a published browser package URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@rive-app/canvas@2.61.0/rive.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same package URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@rive-app/canvas@2.61.0/rive.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Rive Canvas Lite in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@rive-app/canvas-lite@2.61.0/rive.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Rive Canvas Lite fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@rive-app/canvas-lite@2.61.0/rive.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Rive WebGL2 in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.61.0",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Rive WebGL2 fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.61.0",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

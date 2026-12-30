@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Rspack marks script elements created by its chunk loader. The marker can disappear after the load."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Rspack 1.0.14, 1.3.15 and 1.7.12 expose a runtime ID and version getter on the same binding. Rspack 2.3.7 emitted a branded queue or script loader. Rspack 0.7.5 shares webpack identifiers without these reviewed markers."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Rspack",
+  "description": "Rust-based JavaScript bundler compatible with webpack's ecosystem.",
+  "website": "https://rspack.rs/",
+  "package": "@rspack/core",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "bundler"
+  ],
+  "status": "supported",
+  "icon": "icon.svg",
+  "structuralReason": "A browser bundle declares the Rspack runtime identity, initializes its chunk queue or uses its script loader marker."
+}

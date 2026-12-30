@@ -1,0 +1,8 @@
+[
+  {
+    "key": "paypalShopifyMetadata",
+    "reason": "Shopify declares in-context PayPal configuration for a shop.",
+    "specificity": "distinctive",
+    "selector": "meta#in-context-paypal-metadata[data-shop-id]:not([data-shop-id=\"\"])[data-paypal-v4=\"true\"][data-environment=\"production\"]"
+  }
+]

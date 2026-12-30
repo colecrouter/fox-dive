@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Script timing for fireworkFeedLoader",
+    "source": "https://docs.firework.com/firework-for-developers/web/integration-guide/components/carousel-grid",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://asset.fwcdn3.com/js/embed-feed.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Script timing for fireworkCombinedLoader",
+    "source": "https://docs.firework.com/firework-for-developers/web/integration-guide/components/carousel-grid",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://asset.fwcdn3.com/js/fwn.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Script timing for fireworkLegacyFeedLoader",
+    "source": "https://docs.firework.com/firework-for-developers/web/integration-guide/components/carousel-grid",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://asset.fwcdn2.com/js/embed-feed.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch of the loader URL",
+    "source": "https://docs.firework.com/firework-for-developers/web/integration-guide/components/carousel-grid",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://asset.fwcdn3.com/js/embed-feed.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

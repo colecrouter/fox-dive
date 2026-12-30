@@ -1,0 +1,8 @@
+[
+  {
+    "key": "storefrontParentStylesheet",
+    "selector": "html:has(link#storefront-icons-css[rel~=\"stylesheet\"][href]:not([href=\"\"])) link#storefront-style-css[rel~=\"stylesheet\"][href]:not([href=\"\"])",
+    "reason": "The document declares the WooCommerce Storefront parent and icon stylesheet handles.",
+    "specificity": "distinctive"
+  }
+]

@@ -94,5 +94,87 @@
       "x-amz-cf-id": "example-3",
       "x-cache": "HIT"
     }
+  },
+  {
+    "pattern": "viewer document timing on a hit",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-response-headers-policies.html",
+    "serverTiming": [
+      "cdn-cache-hit",
+      "cdn-pop",
+      "cdn-rid",
+      "cdn-hit-layer",
+      "cdn-downstream-fbl"
+    ]
+  },
+  {
+    "pattern": "viewer document timing on a miss",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-response-headers-policies.html",
+    "serverTiming": [
+      "cdn-upstream-layer",
+      "cdn-cache-miss",
+      "cdn-pop",
+      "cdn-rid",
+      "cdn-downstream-fbl"
+    ]
+  },
+  {
+    "pattern": "partial edge timing",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-response-headers-policies.html",
+    "serverTiming": [
+      "cdn-pop",
+      "cdn-rid"
+    ]
+  },
+  {
+    "pattern": "generic Akamai timing with an Akamai request metric",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-response-headers-policies.html",
+    "serverTiming": [
+      "cdn-cache",
+      "edge",
+      "origin",
+      "ak_p"
+    ]
+  },
+  {
+    "pattern": "unrelated asset declaration without document timing",
+    "expected": false,
+    "html": "<script src=\"https://d111111abcdef8.cloudfront.net/site.js\"></script>",
+    "source": "Synthetic navigation based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-response-headers-policies.html"
+  },
+  {
+    "pattern": "Distribution hostname https://d111111abcdef8.cloudfront.net/shop/",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic document based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LinkFormat.html",
+    "documentUrl": "https://d111111abcdef8.cloudfront.net/shop/"
+  },
+  {
+    "pattern": "Distribution hostname https://x.other.cloudfront.net/",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LinkFormat.html",
+    "documentUrl": "https://x.other.cloudfront.net/"
+  },
+  {
+    "pattern": "Distribution hostname https://d111111abcdef8.cloudfront.net.example.org/",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LinkFormat.html",
+    "documentUrl": "https://d111111abcdef8.cloudfront.net.example.org/"
+  },
+  {
+    "pattern": "Distribution hostname https://cloudfront.net/",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic document based on https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LinkFormat.html",
+    "documentUrl": "https://cloudfront.net/"
   }
 ]

@@ -17,3 +17,11 @@ One iteration on the expanded development set moved from 4/13 to 13/13 positives
 ## Popup icon
 
 [Font Awesome Free 7.3.1](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/cloudflare.svg), © 2026 Fonticons, Inc. Recolored for the light popup. Path optimized with SVGO. [CC BY 4.0 attribution](../../../../apps/extension/public/ICON-CREDITS.txt) ships with the extension.
+
+## Ordinary document timing
+
+Require `cfEdge`, `cfOrigin` and `cfCacheStatus` together in the navigation's Server-Timing metric names. [Yottaa's Cloudflare configuration](https://docs.yottaa.com/v1/docs/collecting-custom-cdn-metrics-in-yottaa) documents the trio. The scan sees metric names, so the finding describes a Cloudflare delivery declaration without determining the cache outcome or origin. Optional or suppressed metrics limit coverage. Forwarding or copying all three can also reproduce the signature. Analytics script URLs and Worker timing alone do not satisfy this rule.
+
+## JavaScript Detections declaration
+
+[Cloudflare](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/) documents injecting a script into HTML. The generated bootstrap seen on two disclosed documents sets the challenge parameters and points at the JSD loader inside an iframe. Require the code and both markers in the same inline script. The collector returns a boolean, never challenge parameter values. A copied response can retain this declaration. It does not establish current origin hosting, successful validation or a particular cache outcome. Exclude generic challenge paths, standalone Turnstile integrations and analytics beacons.

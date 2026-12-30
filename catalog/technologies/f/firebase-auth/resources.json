@@ -1,0 +1,24 @@
+[
+  {
+    "key": "firebaseAuthCompat",
+    "hosts": [
+      "www.gstatic.com"
+    ],
+    "tag": "script",
+    "path": "/firebasejs/{version}/firebase-auth-compat.js",
+    "initiator": "script",
+    "reason": "Script URL matches the Firebase Authentication compat SDK.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "firebaseAuthModule",
+    "hosts": [
+      "www.gstatic.com"
+    ],
+    "tag": "script",
+    "path": "/firebasejs/{version}/firebase-auth.js",
+    "initiator": "script",
+    "reason": "Script URL matches the Firebase Authentication SDK.",
+    "specificity": "distinctive"
+  }
+]

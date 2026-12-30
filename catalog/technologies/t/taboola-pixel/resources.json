@@ -1,0 +1,29 @@
+[
+  {
+    "key": "taboolaPixelLoader",
+    "reason": "A script declares or requests the Taboola Pixel loader.",
+    "specificity": "distinctive",
+    "hosts": [
+      "cdn.taboola.com"
+    ],
+    "tag": "script",
+    "path": "/libtrc/unip/{digits}/tfa.js",
+    "initiator": "script"
+  },
+  {
+    "key": "taboolaUnipEvent",
+    "reason": "A request targets the Taboola unified pixel log endpoint.",
+    "specificity": "distinctive",
+    "hosts": [
+      "trc.taboola.com"
+    ],
+    "tag": "request",
+    "path": "/{digits}/log/3/unip",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon",
+      "img"
+    ]
+  }
+]

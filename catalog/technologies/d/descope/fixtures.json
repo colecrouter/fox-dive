@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<script async src=\"https://descopecdn.com/npm/@descope/web-component@3.34.0/dist/index.js\"></script>",
+    "<script async src=\"https://descopecdn.com/npm/@descope/web-js-sdk@1.36.0/dist/index.umd.js\"></script>",
+    "<descope-wc project-id=\"Pfixture\" flow-id=\"sign-up-or-in\"></descope-wc>"
+  ],
+  "negative": [
+    "<form action=\"/login\"><input name=\"email\" autocomplete=\"username\"><input type=\"password\" autocomplete=\"current-password\"><button>Sign in</button></form>",
+    "<a href=\"/authorize?response_type=code&amp;client_id=demo&amp;scope=openid\">Continue with SSO</a>",
+    "<script src=\"https://descopecdn.com/npm/@descope/web-js-sdk@1.36.0/package.json\"></script>",
+    "<script src=\"https://descopecdn.com/npm/@example/sign-in@1.0.0/dist/index.js\"></script>",
+    "<descope-wc></descope-wc>",
+    "<descope-wc project-id=\"\" flow-id=\"sign-up-or-in\"></descope-wc>",
+    "<descope-wc project-id=\"Pfixture\"></descope-wc><div flow-id=\"sign-up-or-in\"></div>",
+    "<div project-id=\"Pfixture\" flow-id=\"sign-up-or-in\"></div>",
+    "<script src=\"https://cdn.auth0.com/js/auth0/10.0.0/auth0.min.js\"></script>"
+  ]
+}

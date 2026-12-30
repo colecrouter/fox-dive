@@ -1,0 +1,14 @@
+{
+  "name": "LottieFiles Player",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation",
+    "components"
+  ],
+  "description": "The LottieFiles web component for displaying Lottie animations.",
+  "website": "https://github.com/LottieFiles/lottie-player",
+  "status": "supported",
+  "package": "@lottiefiles/lottie-player"
+}

@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://shop.pe/widget/widget_async.js#demo\"></script>",
+    "<script src=\"//shop.pe/widget/widget_async.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://assets.example.net/widget/widget_async.js\"></script>",
+    "<script src=\"https://shop.pe/other.js\"></script>",
+    "<script src=\"https://static.addtoany.com/menu/page.js\"></script>"
+  ]
+}

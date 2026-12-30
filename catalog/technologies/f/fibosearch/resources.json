@@ -1,0 +1,11 @@
+[
+  {
+    "key": "fibosearchFrontendScript",
+    "scriptSuffixes": [
+      "/wp-content/plugins/ajax-search-for-woocommerce/assets/js/search.js",
+      "/wp-content/plugins/ajax-search-for-woocommerce/assets/js/search.min.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "The storefront declares or loads the FiboSearch frontend search script."
+  }
+]

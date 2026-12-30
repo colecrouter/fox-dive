@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The gpt.js path is shared by the distribution hosts. Separate AdSense and Tag Manager scripts do not identify the publisher library."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The publisher path qualified with a script initiator on each tested host. Generic ad traffic does not establish this tag."
+  }
+}

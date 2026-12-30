@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "viewer document timing on a hit",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cdn-cache-hit",
+      "cdn-pop",
+      "cdn-rid",
+      "cdn-hit-layer",
+      "cdn-downstream-fbl"
+    ],
+    "expected": true
+  },
+  {
+    "pattern": "viewer document timing on a miss",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cdn-upstream-layer",
+      "cdn-cache-miss",
+      "cdn-pop",
+      "cdn-rid",
+      "cdn-downstream-fbl"
+    ],
+    "expected": true
+  },
+  {
+    "pattern": "partial edge timing",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cdn-pop",
+      "cdn-rid"
+    ],
+    "expected": false
+  },
+  {
+    "pattern": "generic Akamai timing with an Akamai request metric",
+    "html": "<main></main>",
+    "ready": "main",
+    "serverTiming": [
+      "cdn-cache",
+      "edge",
+      "origin",
+      "ak_p"
+    ],
+    "expected": false
+  }
+]

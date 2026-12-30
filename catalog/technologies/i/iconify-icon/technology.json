@@ -1,0 +1,14 @@
+{
+  "name": "Iconify Icon",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "icons"
+  ],
+  "description": "Custom element that renders icons from multiple collections.",
+  "website": "https://github.com/iconify/iconify/tree/main/iconify-icon/icon",
+  "icon": "icon.svg",
+  "status": "supported",
+  "library": true
+}

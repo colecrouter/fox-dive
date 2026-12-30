@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script defer src=\"https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js\"></script>",
+    "<i data-lucide=\"menu\"></i>",
+    "<svg class=\"lucide lucide-square-activity\" viewBox=\"0 0 24 24\"></svg>"
+  ],
+  "negative": [
+    "<svg class=\"feather feather-activity\"></svg>",
+    "<svg class=\"lucide\"></svg>",
+    "<svg class=\"lucide-menu\"></svg>",
+    "<i data-lucide=\"\"></i>",
+    "<iconify-icon icon=\"lucide:menu\"></iconify-icon>",
+    "<script defer src=\"https://unpkg.com/lucide-lab@1.96.0/dist/umd/lucide.min.js\"></script>",
+    "<i data-lucide=\" \"></i>",
+    "<svg class=\"lucide lucide-\"></svg>"
+  ]
+}

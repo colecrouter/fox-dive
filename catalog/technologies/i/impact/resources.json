@@ -1,0 +1,18 @@
+[
+  {
+    "key": "impactTrackingEvent",
+    "reason": "A request targets impact.com’s page load endpoint.",
+    "specificity": "distinctive",
+    "hosts": [
+      "trkapi.impact.com"
+    ],
+    "tag": "request",
+    "path": "/PageLoad",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "img",
+      "beacon"
+    ]
+  }
+]

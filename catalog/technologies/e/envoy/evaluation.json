@@ -1,0 +1,87 @@
+[
+  {
+    "pattern": "default document banner",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto",
+    "responseHeaders": {
+      "server": "Envoy"
+    }
+  },
+  {
+    "pattern": "banner with forwarded framework",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto",
+    "responseHeaders": {
+      "server": "envoy",
+      "x-powered-by": "Express"
+    }
+  },
+  {
+    "pattern": "custom server name",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto",
+    "responseHeaders": {
+      "server": "edge-router"
+    }
+  },
+  {
+    "pattern": "compound server banner",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto",
+    "responseHeaders": {
+      "server": "nginx, envoy"
+    }
+  },
+  {
+    "pattern": "Envoy branding in an nginx document",
+    "expected": false,
+    "html": "<main>Envoy Proxy</main>",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto",
+    "responseHeaders": {
+      "server": "nginx"
+    }
+  },
+  {
+    "pattern": "cache status without an Envoy banner",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto",
+    "responseHeaders": {
+      "x-cache": "HIT"
+    }
+  },
+  {
+    "pattern": "Forwarded upstream service duration",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter",
+    "responseHeaders": {
+      "server": "cloudflare",
+      "x-envoy-upstream-service-time": "123"
+    }
+  },
+  {
+    "pattern": "Invalid duration suffix",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter",
+    "responseHeaders": {
+      "server": "cloudflare",
+      "x-envoy-upstream-service-time": "123ms"
+    }
+  },
+  {
+    "pattern": "Combined duration values",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic response based on https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter",
+    "responseHeaders": {
+      "server": "cloudflare",
+      "x-envoy-upstream-service-time": "15, 20"
+    }
+  }
+]

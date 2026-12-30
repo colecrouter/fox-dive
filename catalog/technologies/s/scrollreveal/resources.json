@@ -1,0 +1,20 @@
+[
+  {
+    "key": "scrollRevealScript",
+    "specificity": "identifying",
+    "reason": "ScrollReveal script from the scrollreveal npm package.",
+    "package": "scrollreveal",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/scrollreveal.js",
+      "dist/scrollreveal.min.js",
+      "dist/scrollreveal.es.js"
+    ]
+  }
+]

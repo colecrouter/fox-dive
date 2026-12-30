@@ -1,8 +1,10 @@
 # Matomo Tag Manager
 
-[Vendor installation reference](https://matomo.org/faq/how-to-install/set-up-a-tracker-proxy-on-your-domain-using-matomo-tag-manager/). The Matomo Cloud CDN container is separate from the Matomo analytics tracker. Self-hosted container filenames and queue stubs alone are insufficient. The rule establishes browser script presence. It does not establish initialization, event delivery or replay activity.
+The [vendor installation reference](https://matomo.org/faq/how-to-install/set-up-a-tracker-proxy-on-your-domain-using-matomo-tag-manager/) documents the container script separately from the Matomo Analytics tracker. The declaration rule recognizes containers on the Matomo Cloud CDN.
 
-TODO: Investigate self-hosted and bundled forms using product-specific evidence where these deployments are supported.
+The [upstream generated embed fixture](https://github.com/matomo-org/tag-manager/blob/2c7c06d6be63f94ae827db5fcdadbbda155c255b/tests/System/expected/test_live_with_content__TagManager.getContainerEmbedCode.xml) shows a startup timestamp key, a startup event and a container URL in the same script that creates the script element. Those markers identify the default inline embed on both cloud and self-hosted installations. The startup event is matched in its generated single-quoted form. A queue stub, a bare self-hosted filename and a Matomo Analytics tracker are insufficient evidence.
+
+TODO: Verify a product-specific runtime signal for self-hosted script tags, bundled containers and rewritten bootstraps.
 
 ## Popup icon
 

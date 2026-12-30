@@ -1,0 +1,12 @@
+{
+  "name": "AddShoppers",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Marketing and audience engagement widgets.",
+  "website": "https://www.addshoppers.com/",
+  "status": "supported"
+}

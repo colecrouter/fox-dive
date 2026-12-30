@@ -1,0 +1,35 @@
+[
+  {
+    "key": "razorpayCheckout",
+    "specificity": "identifying",
+    "reason": "The Razorpay Standard Checkout script is declared or observed.",
+    "hosts": [
+      "checkout.razorpay.com"
+    ],
+    "tag": "script",
+    "path": "/v1/checkout.js",
+    "initiator": "script"
+  },
+  {
+    "key": "razorpayButton",
+    "specificity": "identifying",
+    "reason": "The Razorpay Payment Button script is declared or observed.",
+    "hosts": [
+      "checkout.razorpay.com"
+    ],
+    "tag": "script",
+    "path": "/v1/payment-button.js",
+    "initiator": "script"
+  },
+  {
+    "key": "razorpayCdnButton",
+    "specificity": "identifying",
+    "reason": "The Razorpay CDN Payment Button script is declared or observed.",
+    "hosts": [
+      "cdn.razorpay.com"
+    ],
+    "tag": "script",
+    "path": "/static/widget/payment-button.js",
+    "initiator": "script"
+  }
+]

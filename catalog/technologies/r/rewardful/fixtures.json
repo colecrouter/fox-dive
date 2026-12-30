@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script async src=\"https://r.wdfl.co/rw.js\"></script>",
+    "<script async src=\"//r.wdfl.co/rw.js\" data-rewardful=\"fixture\" data-domains=\"shop.example.test\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://r.wdfl.co/other.js\"></script>",
+    "<script src=\"https://affiliates.example.test/rw.js\"></script>",
+    "<a href=\"/pricing?via=partner\">Pricing</a>"
+  ]
+}

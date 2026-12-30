@@ -1,0 +1,15 @@
+{
+  "name": "scrollreveal",
+  "label": "ScrollReveal",
+  "website": "https://scrollrevealjs.org/",
+  "package": "scrollreveal",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

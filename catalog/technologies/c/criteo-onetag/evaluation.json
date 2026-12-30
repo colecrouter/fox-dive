@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "script timing for https://static.criteo.net/js/ld/ld.js?a=123",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.criteo.net/js/ld/ld.js?a=123",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://static.criteo.com/js/ld/ld.js?a=123",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.criteo.com/js/ld/ld.js?a=123",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://dynamic.criteo.com/js/ld/ld.js?a=123",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://dynamic.criteo.com/js/ld/ld.js?a=123",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch timing for https://static.criteo.net/js/ld/ld.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.criteo.net/js/ld/ld.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://gum.criteo.com/syncframe",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://gum.criteo.com/syncframe",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

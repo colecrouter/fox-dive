@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The hosted container path, script insertion and paired tag and consent manager setup must share an inline program. Analytics-only setup is insufficient."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "Verify tenant hostname and container ID constraints before adding a request-only rule."
+  }
+}

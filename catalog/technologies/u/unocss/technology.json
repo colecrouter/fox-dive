@@ -1,0 +1,15 @@
+{
+  "name": "UnoCSS",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "framework",
+    "styling"
+  ],
+  "description": "On-demand atomic CSS engine with build-time and browser integrations.",
+  "website": "https://unocss.dev/",
+  "package": "@unocss/runtime",
+  "status": "supported",
+  "icon": "icon.svg"
+}

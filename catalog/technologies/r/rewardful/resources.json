@@ -1,0 +1,13 @@
+[
+  {
+    "key": "rewardfulLoader",
+    "hosts": [
+      "r.wdfl.co"
+    ],
+    "tag": "script",
+    "path": "/rw.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Rewardful affiliate script is present."
+  }
+]

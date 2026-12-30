@@ -1,0 +1,6 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Next.js 15.5.9 and 16.4.6 production builds register a browser module on the global TURBOPACK queue. Parallel webpack builds using the same page omit that shape. Shadowed globals and stray references abstain."
+  }
+}

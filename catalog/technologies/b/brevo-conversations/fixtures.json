@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script async src=\"https://conversations-widget.brevo.com/brevo-conversations.js\"></script>",
+    "<script async src=\"https://cdn.brevo.com/js/brevo-conversations.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.brevo.com/js/sdk-loader.js\"></script>",
+    "<script async src=\"https://conversations-widget.brevo.com/sockjs/info\"></script>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

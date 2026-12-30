@@ -3,9 +3,22 @@
     "key": "onesignalBrowserLoader",
     "specificity": "identifying",
     "reason": "The OneSignal v16 Web Push page SDK is present.",
-    "hosts": ["cdn.onesignal.com"],
+    "hosts": [
+      "cdn.onesignal.com"
+    ],
     "tag": "script",
     "path": "/sdks/web/v16/OneSignalSDK.page.js",
     "initiator": "script"
+  },
+  {
+    "key": "onesignalLegacyPageLoader",
+    "hosts": [
+      "cdn.onesignal.com"
+    ],
+    "tag": "script",
+    "path": "/sdks/OneSignalSDK.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The legacy OneSignal Web SDK script is present."
   }
 ]

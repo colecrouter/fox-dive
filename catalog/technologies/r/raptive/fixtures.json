@@ -1,0 +1,20 @@
+{
+  "positive": [
+    "<script src=\"https://ads.adthrive.com/sites/abcdef0123456789abcdef01/ads.min.js?cb=1\"></script>",
+    "<script>adthrive.cmd=[]; const el=document.createElement('script');el.src='https://ads.adthrive.com/sites/'+site+'/ads.min.js';</script>",
+    "<script>w.adthrive.cmd=[];w.adthrive.host='ads.adthrive.com';const t=d.createElement('script');t.src='https://'+w.adthrive.host+'/sites/'+id+'/ads.min.js';</script>",
+    "<script src=\"https://ads.adthrive.com/sites/0123456789abcdef12345678/ads.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://other.test/sites/abcdef0123456789abcdef01/ads.min.js\"></script>",
+    "<script src=\"https://ads.adthrive.com/other/ads.min.js\"></script>",
+    "<script src=\"https://securepubads.g.doubleclick.net/tag/js/gpt.js\"></script>",
+    "<script>const publisher=\"ads.adthrive.com\";</script>",
+    "<script>adthrive.cmd=[];const el=document.createElement('script');el.src='https://notads.adthrive.com/sites/'+id+'/ads.min.js';</script>",
+    "<script src=\"https://ads.adthrive.com/sites/abcdef0123456789abcdef01/other.js\"></script>",
+    "<script src=\"https://ads.adthrive.com/sites/abcdef0123456789abcdef01/ads.min.js.map\"></script>",
+    "<script src=\"https://ads.adthrive.com/sites/abc123/ads.min.js\"></script>",
+    "<script src=\"https://ads.adthrive.com/sites/abcdef0123456789abcdef010/ads.min.js\"></script>",
+    "<script src=\"https://ads.adthrive.com/sites/zzzzzz0123456789abcdef01/ads.min.js\"></script>"
+  ]
+}

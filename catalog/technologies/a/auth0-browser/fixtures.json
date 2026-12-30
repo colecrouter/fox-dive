@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.auth0.com/js/auth0-spa-js/2.9/auth0-spa-js.production.js\"></script>",
+    "<script async src=\"https://cdn.auth0.com/js/auth0-spa-js/1.0/auth0-spa-js.production.js\"></script>",
+    "<script async src=\"https://cdn.auth0.com/js/auth0/10.0.0/auth0.min.js\"></script>",
+    "<script async src=\"https://cdn.auth0.com/js/auth0/9.26/auth0.min.js\"></script>"
+  ],
+  "negative": [
+    "<form action=\"/login\"><input name=\"email\" autocomplete=\"username\"><input type=\"password\" autocomplete=\"current-password\"><button>Sign in</button></form>",
+    "<a href=\"/authorize?response_type=code&amp;client_id=demo&amp;scope=openid\">Continue with SSO</a>",
+    "<script src=\"https://cdn.auth0.com/js/polyfills/1.0/base64.min.js\"></script>",
+    "<script src=\"https://cdn.auth0.com/js/lock/11.16.0/lock.min.js\"></script>",
+    "<script src=\"https://accounts.google.com/gsi/client\"></script>",
+    "<script src=\"https://cdn.auth0.com.example.org/js/auth0/10.0.0/auth0.min.js\"></script>",
+    "<a href=\"https://example.us.auth0.com/authorize?client_id=demo\">Continue with Auth0</a>"
+  ]
+}

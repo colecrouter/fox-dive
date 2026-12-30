@@ -1,11 +1,17 @@
 {
   "positive": [
     "<shop-pay-wallet-button></shop-pay-wallet-button>",
-    "<script src=\"https://cdn.shopify.com/shopifycloud/shop-js/shop-pay-payment-request.js\"></script>"
+    "<script src=\"https://cdn.shopify.com/shopifycloud/shop-js/shop-pay-payment-request.js\"></script>",
+    "<script>window.ShopifyPay.apiHost=\"shop.app\\/pay\";window.ShopifyPay.redirectState={}</script>",
+    "<script>window.ShopifyPay.apiHost=\"shop.app/pay\";window.ShopifyPay.redirectState={}</script>"
   ],
   "negative": [
     "<img src=\"/payment-marks/shop-pay.svg\" alt=\"Shop Pay\"><p>Shop Pay Installments available</p>",
     "<shopify-accelerated-checkout><shopify-buy-it-now-button></shopify-buy-it-now-button></shopify-accelerated-checkout>",
-    "<script src=\"https://cdn.shopify.com/shopifycloud/shop-js/shop-login-button.js\"></script>"
+    "<script src=\"https://cdn.shopify.com/shopifycloud/shop-js/shop-login-button.js\"></script>",
+    "<script>const x=\"shop.app\\/pay\";</script>",
+    "<script>window.ShopifyPay.apiHost=\"example.org\";window.ShopifyPay.redirectState={}</script>",
+    "<script>window.ShopifyPay.apiHost=\"fake-shop.app/pay\";window.ShopifyPay.redirectState={}</script>",
+    "<script>window.ShopifyPay.apiHost=\"shop.app/payments\";window.ShopifyPay.redirectState={}</script>"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<div class=\"shopify-block shopify-app-block json-ld-for-seo\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Notebook\"}</script></div>",
+    "<div class=\"shopify-block shopify-app-block json-ld-for-seo\"><script type=\"application/ld+json\">{\"@type\":\"WebSite\",\"name\":\"Notebook Shop\"}</script><script type=\"application/ld+json\">{\"@type\":\"Organization\",\"name\":\"Notebook Shop\"}</script></div>"
+  ],
+  "negative": [
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Notebook\"}</script>",
+    "<div class=\"shopify-block shopify-app-block json-ld-for-seo\"></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Notebook\"}</script>",
+    "<div class=\"shopify-block shopify-app-block json-ld-for-seo\"><script type=\"application/ld+json\"></script></div>",
+    "<div class=\"shopify-block shopify-app-block other-schema\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Notebook\"}</script></div>",
+    "<div class=\"json-ld-for-seo\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Notebook\"}</script></div>"
+  ]
+}

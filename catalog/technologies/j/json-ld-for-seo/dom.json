@@ -1,0 +1,8 @@
+[
+  {
+    "key": "jsonLdForSeoAppBlock",
+    "selector": "div.shopify-block.shopify-app-block.json-ld-for-seo > script[type=\"application/ld+json\"]:not(:empty)",
+    "reason": "The named Shopify JSON-LD for SEO app block contains a structured-data declaration.",
+    "specificity": "distinctive"
+  }
+]

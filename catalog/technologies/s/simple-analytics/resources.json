@@ -1,0 +1,23 @@
+[
+  {
+    "key": "simpleAnalyticsLoader",
+    "specificity": "distinctive",
+    "reason": "Simple Analytics browser loader endpoint.",
+    "hosts": [
+      "scripts.simpleanalyticscdn.com"
+    ],
+    "path": "/latest.js",
+    "tag": "script"
+  },
+  {
+    "key": "simpleAnalyticsLoaderTiming",
+    "specificity": "distinctive",
+    "reason": "Observed a script request to the Simple Analytics browser loader endpoint.",
+    "hosts": [
+      "scripts.simpleanalyticscdn.com"
+    ],
+    "path": "/latest.js",
+    "tag": "request",
+    "initiator": "script"
+  }
+]

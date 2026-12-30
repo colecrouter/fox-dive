@@ -22,5 +22,29 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Legacy page loader in script timing",
+    "source": "https://github.com/OneSignal/OneSignal-Website-SDK/blob/main/MIGRATION_GUIDE.md",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.onesignal.com/sdks/OneSignalSDK.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy worker URL in timing",
+    "source": "https://github.com/OneSignal/OneSignal-Website-SDK/blob/main/MIGRATION_GUIDE.md",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.onesignal.com/sdks/OneSignalSDKWorker.js",
+        "initiatorType": "script"
+      }
+    ]
   }
 ]

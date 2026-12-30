@@ -1,0 +1,12 @@
+{
+  "name": "SEOAnt Speed Up",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "performance"
+  ],
+  "description": "Shopify page speed tooling with the legacy SEOAnt name.",
+  "website": "https://apps.shopify.com/page-speed-boost",
+  "status": "supported"
+}

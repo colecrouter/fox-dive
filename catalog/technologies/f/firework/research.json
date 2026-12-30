@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The feed element must specify a channel. An empty channel is insufficient."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The feed script has current and older distribution hosts. The combined loader supports several widgets, so it cannot establish a particular placement."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Script timing covered both feed hosts and the combined loader. The presence of a script does not establish video playback."
+  }
+}

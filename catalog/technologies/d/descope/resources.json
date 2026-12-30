@@ -1,0 +1,24 @@
+[
+  {
+    "key": "descopeWebComponent",
+    "hosts": [
+      "descopecdn.com"
+    ],
+    "tag": "script",
+    "path": "/npm/@descope/web-component@{version}/dist/index.js",
+    "initiator": "script",
+    "reason": "Script URL matches the Descope Web Component SDK.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "descopeWebJs",
+    "hosts": [
+      "descopecdn.com"
+    ],
+    "tag": "script",
+    "path": "/npm/@descope/web-js-sdk@{version}/dist/index.umd.js",
+    "initiator": "script",
+    "reason": "Script URL matches the Descope WebJS SDK.",
+    "specificity": "distinctive"
+  }
+]

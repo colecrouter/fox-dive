@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.taboola.com/libtrc/unip/1234/tfa.js\"></script>",
+    "<script src=\"//cdn.taboola.com/libtrc/unip/5678/tfa.js?v=2\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.taboola.com/libtrc/publisher/loader.js\"></script>",
+    "<script src=\"https://cdn.taboola.com/libtrc/unip/demo/tfa.js\"></script>",
+    "<script src=\"https://cdn.taboola.com/libtrc/unip/1234/tfa.js.map\"></script>"
+  ]
+}

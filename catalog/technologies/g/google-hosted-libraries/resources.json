@@ -1,0 +1,26 @@
+[
+  {
+    "key": "googleLibrariesAsset",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "prefix": "/ajax/libs/",
+    "tag": "resource",
+    "specificity": "distinctive",
+    "reason": "The document references an asset in the Google Hosted Libraries directory."
+  },
+  {
+    "key": "googleLibrariesTiming",
+    "hosts": [
+      "ajax.googleapis.com"
+    ],
+    "prefix": "/ajax/libs/",
+    "tag": "request",
+    "initiator": [
+      "script",
+      "link"
+    ],
+    "specificity": "distinctive",
+    "reason": "The browser requested a script or link from Google Hosted Libraries."
+  }
+]

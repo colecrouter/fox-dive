@@ -1,0 +1,18 @@
+[
+  {
+    "key": "varnishVia",
+    "reason": "The document Via field declares a Varnish intermediary.",
+    "responseHeader": {
+      "name": "via",
+      "equals": "1.1 varnish"
+    }
+  },
+  {
+    "key": "varnishServer",
+    "reason": "The document Server field declares Varnish.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "varnish"
+    }
+  }
+]

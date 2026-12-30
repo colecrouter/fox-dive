@@ -1,0 +1,13 @@
+[
+  {
+    "key": "adsenseLoader",
+    "hosts": [
+      "pagead2.googlesyndication.com"
+    ],
+    "path": "/pagead/js/adsbygoogle.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "Google AdSense loader script at /pagead/js/adsbygoogle.js."
+  }
+]

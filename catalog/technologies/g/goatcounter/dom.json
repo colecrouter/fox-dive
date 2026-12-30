@@ -1,0 +1,8 @@
+[
+  {
+    "key": "goatCounterEmbed",
+    "specificity": "distinctive",
+    "reason": "A script declares the GoatCounter count endpoint.",
+    "selector": "script[src]:not([src=\"\"])[data-goatcounter$=\"/count\"]:is([data-goatcounter^=\"https://\"],[data-goatcounter^=\"/\"])"
+  }
+]

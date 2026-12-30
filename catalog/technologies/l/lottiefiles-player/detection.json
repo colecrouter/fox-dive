@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "lottiePlayerElement",
+        "lottiePlayerFile"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "positive": [{"authkitHostedPage": true}],
+  "negative": [
+    "<a href=\"https://example.authkit.app/sign-in\">Continue to sign in</a>",
+    "<form action=\"/login\"><input type=\"password\"><button>Sign in</button></form>"
+  ]
+}

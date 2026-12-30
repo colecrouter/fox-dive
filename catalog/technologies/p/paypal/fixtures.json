@@ -2,7 +2,12 @@
   "positive": [
     "<script src=\"https://www.paypal.com/sdk/js\"></script>",
     "<script defer src=\"https://www.paypal.com/sdk/js?components=buttons\"></script>",
-    "<script defer src=\"//www.paypal.com/sdk/js?components=marks\"></script>"
+    "<script defer src=\"//www.paypal.com/sdk/js?components=marks\"></script>",
+    "<meta id=\"in-context-paypal-metadata\" data-shop-id=\"42\" data-paypal-v4=\"true\" data-environment=\"production\">"
   ],
-  "negative": []
+  "negative": [
+    "<meta id=\"in-context-paypal-metadata\" data-shop-id=\"42\" data-paypal-v4=\"false\" data-environment=\"production\">",
+    "<meta id=\"in-context-paypal-metadata\" data-paypal-v4=\"true\" data-environment=\"production\">",
+    "<img alt=\"PayPal\" src=\"/marks/paypal.svg\">"
+  ]
 }

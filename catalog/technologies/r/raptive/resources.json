@@ -1,0 +1,13 @@
+[
+  {
+    "key": "raptiveSiteLoader",
+    "specificity": "distinctive",
+    "tag": "script",
+    "hosts": [
+      "ads.adthrive.com"
+    ],
+    "initiator": "script",
+    "reason": "The document declares or requests Raptive’s site-specific AdThrive ad loader.",
+    "path": "/sites/{hex24}/ads.min.js"
+  }
+]

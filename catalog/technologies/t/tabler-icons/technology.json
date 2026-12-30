@@ -1,0 +1,14 @@
+{
+  "name": "Tabler Icons",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "icons"
+  ],
+  "description": "SVG icon collection with framework component libraries.",
+  "website": "https://tabler.io/icons",
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

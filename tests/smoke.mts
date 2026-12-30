@@ -81,7 +81,9 @@ try {
 					body: '<section class="shopify-section"></section><script src="/shop.js"></script>',
 				})
 			: route.fulfill({
-					headers: { "Server-Timing": "pageType, servedBy, _y, _s, _cmp" },
+					headers: {
+						"Server-Timing": "pageType, servedBy, _y, _s, _cmp, cfCacheStatus, cfEdge, cfOrigin",
+					},
 					contentType: "application/javascript",
 					body: "void 0;",
 				}),
@@ -99,9 +101,22 @@ try {
 		}),
 		plan,
 	);
-	assert.equal(isolated.observed, 5);
+	assert.equal(isolated.observed, 8);
 	assert(isolated.signals.shopifySection);
 	assert(!isolated.signals.shopifyTiming);
+	assert(!isolated.signals.cloudflareDeliveryTiming);
+	await nested.route("https://example.invalid/document", (route) =>
+		route.fulfill({
+			contentType: "text/html",
+			body: "<main></main>",
+			headers: { "Server-Timing": 'cfEdge;dur=5, cfOrigin, cfCacheStatus;desc="private"' },
+		}),
+	);
+	await nested.goto("https://example.invalid/document");
+	await nested.addScriptTag({ content: "globalThis.collect=" + discover.toString() });
+	const documentSignals = await nested.evaluate((config) => collect(config).page, plan);
+	assert.equal(documentSignals.cloudflareDeliveryTiming, true);
+	assert(!JSON.stringify(documentSignals).includes("private"));
 	await nested.close();
 	const delivery = await browser.newPage();
 	await delivery.route("**/*", (r) =>
@@ -244,6 +259,7 @@ const initialHeaders = {
 	"X-Powered-By": "Next.js",
 	Server: "Cloudflare",
 	"CF-Cache-Status": "DYNAMIC",
+	"X-Envoy-Upstream-Service-Time": "145782",
 	"X-Vercel-Cache": "PRERENDER",
 };
 let delivery: Record<string, string> = initialHeaders;
@@ -419,25 +435,28 @@ try {
 		assert.doesNotMatch(report, /\bRedux\n/);
 		assert.ok(report.indexOf("SvelteKit") < report.indexOf("Redux Toolkit"));
 		assert.doesNotMatch(report, /private-value/);
-		assert.doesNotMatch(report, /Next\.js|Vercel|Cloudflare/);
+		assert.doesNotMatch(report, /Next\.js|Vercel|Cloudflare|Envoy/);
 		await popup.evaluate('document.getElementById("deep").click()', true);
 		const deep = await popup.report();
 		assert.match(deep, /Next\.js\nLikely/);
 		assert.match(deep, /Cloudflare\nLikely/);
-		assert.doesNotMatch(deep, /PRERENDER|DYNAMIC/);
+		assert.match(deep, /Envoy Proxy\nLikely/);
+		assert.doesNotMatch(deep, /PRERENDER|DYNAMIC|145782/);
 		assert.match(deep, /Vercel\nLikely/);
 		assert.match(deep, /Document response headers checked/);
 		delivery = {
 			Server: "Netlify",
-			"X-Served-By": "cache-jfk1041-JFK, cache-ord1720-ORD",
+			Via: "1.1 varnish",
+			"X-Served-By": "cache-jfk1041-JFK, cache-ord-abcd1720-ORD",
 			"X-Cache": "HIT, HIT",
 			"X-Cache-Hits": "1, 7",
 		};
 		await popup.evaluate('document.getElementById("deep").click()', true);
 		const layered = await popup.report();
 		assert.match(layered, /Fastly\nLikely/);
+		assert.match(layered, /Varnish\nLikely/);
 		assert.match(layered, /Netlify\nLikely/);
-		assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel/);
+		assert.doesNotMatch(layered, /cache-jfk|cache-ord|Cloudflare|Vercel|Envoy/);
 		for (const [banner, provider] of [
 			["AkamaiGHost", "Akamai"],
 			["railway-edge", "Railway"],

@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The lenis package exposes browser scripts and a specific sheet in dist. Generic smooth-scroll classes do not qualify."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A script entry or stylesheet link entry identifies its own package file after removal. Data fetches remain controls."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Check minified self-hosted scroll libraries that omit the package URL."
+  }
+}

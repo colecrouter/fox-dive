@@ -1,0 +1,50 @@
+[
+  {
+    "key": "riveCanvas",
+    "specificity": "identifying",
+    "reason": "Rive script from the @rive-app/canvas npm package.",
+    "package": "@rive-app/canvas",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "rive.js"
+    ]
+  },
+  {
+    "key": "riveCanvasLite",
+    "specificity": "identifying",
+    "reason": "Rive script from the @rive-app/canvas-lite npm package.",
+    "package": "@rive-app/canvas-lite",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "rive.js"
+    ]
+  },
+  {
+    "key": "riveWebgl2",
+    "specificity": "identifying",
+    "reason": "Rive script from the @rive-app/webgl2 npm package.",
+    "package": "@rive-app/webgl2",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "rive.js"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Envoy Proxy",
+  "status": "supported",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "http",
+    "routing"
+  ],
+  "website": "https://www.envoyproxy.io/",
+  "icon": "icon.svg"
+}

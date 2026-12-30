@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script async src=\"https://bat.bing.com/bat.js\"></script>",
+    "<script async src=\"//bat.bing.com/bat.js?v=1\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://www.bing.com/bat.js\"></script>",
+    "<img src=\"https://bat.bing.com/action/0?ti=123\" alt=\"\">",
+    "<script async src=\"https://bat.bing.com/bat.js.map\"></script>",
+    "<script async src=\"https://bat.bing.com.example/bat.js\"></script>",
+    "<link rel=\"preconnect\" href=\"https://bat.bing.com\">"
+  ]
+}

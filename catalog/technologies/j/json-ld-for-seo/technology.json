@@ -1,0 +1,12 @@
+{
+  "name": "Ilana’s JSON-LD for SEO",
+  "website": "https://apps.shopify.com/json-ld-for-seo",
+  "layers": [
+    "document"
+  ],
+  "functions": [
+    "metadata"
+  ],
+  "description": "Shopify app that emits structured data for storefronts.",
+  "status": "supported"
+}

@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The custom element declares a renderer independently of the collection prefix. The legacy SVG Framework uses different markup."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The web component is distributed on the publisher CDN and as the iconify-icon package. The published 3.0.5 browser paths exclude legacy Iconify."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Retained publisher and npm CDN script requests cover both removal cases. The older Iconify SVG Framework URL abstains."
+  }
+}

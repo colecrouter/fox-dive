@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Page load event",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://trkapi.impact.com/PageLoad",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated request",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://trkapi.impact.com/other",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Lookalike host",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/PageLoad",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

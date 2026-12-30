@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<script async src=\"https://accounts.google.com/gsi/client\"></script>",
+    "<link rel=\"preload\" as=\"script\" href=\"https://accounts.google.com/gsi/client\">"
+  ],
+  "negative": [
+    "<form action=\"/login\"><input name=\"email\" autocomplete=\"username\"><input type=\"password\" autocomplete=\"current-password\"><button>Sign in</button></form>",
+    "<a href=\"/authorize?response_type=code&amp;client_id=demo&amp;scope=openid\">Continue with SSO</a>",
+    "<script src=\"https://accounts.google.com/gsi/client-preview\"></script>",
+    "<script src=\"https://accounts.google.com/gsi/client/\"></script>",
+    "<script src=\"https://apis.google.com/js/platform.js\"></script>",
+    "<a href=\"https://accounts.google.com/o/oauth2/v2/auth?client_id=demo\">Continue with Google</a>",
+    "<div class=\"g_id_signin\"></div>",
+    "<link rel=\"preconnect\" href=\"https://accounts.google.com\">",
+    "<script src=\"https://example.org/gsi/client\"></script>",
+    "<link rel=\"preload\" as=\"image\" href=\"https://accounts.google.com/gsi/client\">"
+  ]
+}

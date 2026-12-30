@@ -6,6 +6,7 @@
   "negative": [
     "<a href='https://example.sibforms.com/serve/fixture'>Join</a>",
     "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>",
-    "<script src='https://conversations-widget.brevo.com/brevo-conversations.js'></script>"
+    "<script src='https://conversations-widget.brevo.com/brevo-conversations.js'></script>",
+    "<script src=\"https://cdn.brevo.com/js/brevo-conversations.js\"></script>"
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "name": "Paddle Checkout",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Declarative checkout links for Paddle Billing.",
+  "website": "https://www.paddle.com",
+  "status": "supported"
+}

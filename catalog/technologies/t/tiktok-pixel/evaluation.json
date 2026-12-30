@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "script timing for https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=TESTPIXEL",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=TESTPIXEL",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch timing for https://analytics.tiktok.com/i18n/pixel/events.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://analytics.tiktok.com/i18n/pixel/events.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://www.tiktok.com/embed.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.tiktok.com/embed.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

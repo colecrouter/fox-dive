@@ -1,0 +1,6 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "An exact Via 1.1 varnish or Server varnish declaration identifies an intermediary. A separate Fastly cache chain alone is insufficient. Multiple intermediaries may hide a Via match."
+  }
+}

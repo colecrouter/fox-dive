@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The data-lucide declaration precedes registration. Lucide React 0.468.0 and 1.97.0 retained the pair of SVG classes. Other renderers can omit this namespace."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Two Lucide browser distribution files identify the package on jsDelivr and unpkg. The lucide-lab package is a control."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The same UMD asset can identify Lucide after removal. A collection name alone gives no evidence of that request."
+  }
+}

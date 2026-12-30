@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "A client script or typed preload on accounts.google.com at /gsi/client qualifies. OAuth links, generic buttons and the older platform SDK do not."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A retained client script request qualifies after tag removal. The neighboring stylesheet and a fetch of the client URL abstain."
+  },
+  "dom": {
+    "status": "untested",
+    "reason": "Check complete One Tap configuration separately from an unconfigured sign-in button."
+  }
+}

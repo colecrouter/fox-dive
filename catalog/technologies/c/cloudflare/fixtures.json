@@ -9,7 +9,16 @@
     },
     {
       "cloudflareCache": true
-    }
+    },
+    {
+      "cloudflareDeliveryTiming": true
+    },
+    "<script>let f=document.createElement('iframe'); document.body.appendChild(f); const d=f.contentDocument; const s=d.createElement('script'); s.text=\"window.__CF$cv$params={};\"; s.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js'; d.head.appendChild(s)</script>"
   ],
-  "negative": []
+  "negative": [
+    "<script src=\"/cdn-cgi/challenge-platform/scripts/jsd/api.js\"></script>",
+    "<script>let f=document.createElement('iframe');document.body.appendChild(f);f.contentDocument.write('window.__CF$cv$params={}')</script><script>const url='/cdn-cgi/challenge-platform/scripts/jsd/main.js'</script>",
+    "<script>let f=document.createElement('iframe');document.body.appendChild(f);f.contentDocument.write('/cdn-cgi/challenge-platform/scripts/jsd/main.js')</script>",
+    "<script src=\"https://challenges.cloudflare.com/turnstile/v0/api.js\"></script>"
+  ]
 }

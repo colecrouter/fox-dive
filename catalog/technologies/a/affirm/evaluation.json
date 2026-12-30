@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "script timing for https://cdn1.affirm.com/js/v2/affirm.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn1.affirm.com/js/v2/affirm.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "script timing for https://cdn1-sandbox.affirm.com/js/v2/affirm.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn1-sandbox.affirm.com/js/v2/affirm.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "img timing for https://cdn1.affirm.com/js/v2/affirm.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn1.affirm.com/js/v2/affirm.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "fetch timing for https://cdn1.affirm.com/js/v2/affirm.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn1.affirm.com/js/v2/affirm.js",
+        "initiatorType": "fetch"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

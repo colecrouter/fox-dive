@@ -4,6 +4,7 @@
     "integration"
   ],
   "functions": [
+    "authentication",
     "ui"
   ],
   "description": "Browser authentication SDK and prebuilt sign-in components.",

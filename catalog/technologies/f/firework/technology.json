@@ -1,0 +1,14 @@
+{
+  "name": "Firework",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "e-commerce",
+    "marketing"
+  ],
+  "description": "Embeddable shoppable video playlists.",
+  "website": "https://firework.com",
+  "status": "supported",
+  "icon": "icon.svg"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "aosConfiguredElements",
+    "reason": "An AOS-initialized element appears under a body with AOS duration and easing settings.",
+    "specificity": "distinctive",
+    "selector": "body[data-aos-duration][data-aos-easing] [data-aos].aos-init"
+  }
+]

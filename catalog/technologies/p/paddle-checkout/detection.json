@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "paddleBillingSdk",
+        "paddleCheckoutLink"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

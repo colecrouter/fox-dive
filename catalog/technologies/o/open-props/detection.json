@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "openPropsElastic",
+        "openPropsSquish",
+        "openPropsSlide"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

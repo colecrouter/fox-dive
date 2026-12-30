@@ -1,0 +1,13 @@
+[
+  {
+    "key": "googleIdentityClient",
+    "hosts": [
+      "accounts.google.com"
+    ],
+    "tag": "script",
+    "path": "/gsi/client",
+    "initiator": "script",
+    "reason": "Script URL matches the Google Identity Services client library.",
+    "specificity": "distinctive"
+  }
+]

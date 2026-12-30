@@ -1,0 +1,13 @@
+[
+  {
+    "key": "uetLoader",
+    "hosts": [
+      "bat.bing.com"
+    ],
+    "path": "/bat.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "Microsoft Advertising UET loader script at /bat.js."
+  }
+]

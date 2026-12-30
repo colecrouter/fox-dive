@@ -1,0 +1,13 @@
+{
+  "name": "MSAL Browser",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "authentication"
+  ],
+  "description": "Microsoft Authentication Library for JavaScript browser applications.",
+  "website": "https://learn.microsoft.com/en-us/entra/msal/javascript/browser/",
+  "status": "supported",
+  "package": "@azure/msal-browser"
+}

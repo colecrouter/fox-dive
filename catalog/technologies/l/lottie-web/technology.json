@@ -1,0 +1,15 @@
+{
+  "name": "lottie-web",
+  "label": "lottie-web",
+  "website": "https://airbnb.io/lottie/",
+  "package": "lottie-web",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

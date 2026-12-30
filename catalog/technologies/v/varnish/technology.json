@@ -1,0 +1,13 @@
+{
+  "name": "Varnish",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "http",
+    "performance"
+  ],
+  "description": "HTTP caching reverse proxy.",
+  "website": "https://varnish-cache.org/",
+  "status": "supported"
+}

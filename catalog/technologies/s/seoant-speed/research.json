@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The allowlist and derived white list names must share an inline program. Comments, text strings and split scripts failed to identify the optimizer."
+  }
+}

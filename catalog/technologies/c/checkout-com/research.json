@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The Flow entry uses index.js on checkout-web-components.checkout.com. Maps and other hosts fail the full URL check."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A retained Flow script request qualifies without a mounted checkout. A data fetch does not."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Inspect the npm integration for a stable Flow marker when the hosted entry is absent."
+  }
+}

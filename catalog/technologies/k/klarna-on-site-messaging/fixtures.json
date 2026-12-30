@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<klarna-placement data-key=\"credit-promotion-badge\" data-locale=\"en-US\"></klarna-placement>",
+    "<klarna-placement data-key=\"top-strip-promotion-badge\" data-locale=\"de-DE\"></klarna-placement>"
+  ],
+  "negative": [
+    "<klarna-placement data-key=\"credit-promotion-badge\"></klarna-placement>",
+    "<klarna-placement data-locale=\"en-US\" data-key=\"\"></klarna-placement>",
+    "<iframe name=\"klarna-checkout-iframe\" src=\"https://checkout.klarna.com/\"></iframe>",
+    "<img alt=\"Klarna\" src=\"/klarna.svg\">"
+  ]
+}

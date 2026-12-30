@@ -1,0 +1,13 @@
+[
+  {
+    "key": "quickCepLoader",
+    "reason": "A script declares or requests the QuickCEP chat initializer.",
+    "specificity": "distinctive",
+    "hosts": [
+      "chat.quickcep.com"
+    ],
+    "tag": "script",
+    "path": "/initQuickChat.js",
+    "initiator": "script"
+  }
+]

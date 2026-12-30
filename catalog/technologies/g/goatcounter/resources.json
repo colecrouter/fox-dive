@@ -1,0 +1,23 @@
+[
+  {
+    "key": "goatCounterLoader",
+    "specificity": "distinctive",
+    "reason": "GoatCounter browser loader endpoint.",
+    "hosts": [
+      "gc.zgo.at"
+    ],
+    "path": "/count.js",
+    "tag": "script"
+  },
+  {
+    "key": "goatCounterLoaderTiming",
+    "specificity": "distinctive",
+    "reason": "Observed a script request to the GoatCounter browser loader endpoint.",
+    "hosts": [
+      "gc.zgo.at"
+    ],
+    "path": "/count.js",
+    "tag": "request",
+    "initiator": "script"
+  }
+]

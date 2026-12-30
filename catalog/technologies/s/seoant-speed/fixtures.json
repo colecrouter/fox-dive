@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script>const AllowUrlArray_SEOAnt=[],WhiteUrlArray_SEOAnt=[]</script>",
+    "<script>if(WhiteUrlArray_SEOAnt.includes(u))AllowUrlArray_SEOAnt.push(u)</script>"
+  ],
+  "negative": [
+    "<!-- SEOAnt Speed Up Script -->",
+    "<script>const AllowUrlArray_SEOAnt=[]</script><script>const WhiteUrlArray_SEOAnt=[]</script>",
+    "<script>const message=\"AllowUrlArray_SEOAnt WhiteUrlArray_SEOAnt\"</script>"
+  ]
+}

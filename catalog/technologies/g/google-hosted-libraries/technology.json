@@ -1,0 +1,12 @@
+{
+  "name": "Google Hosted Libraries",
+  "layers": [
+    "network"
+  ],
+  "functions": [
+    "cdn"
+  ],
+  "description": "Google’s CDN for open source web libraries.",
+  "website": "https://developers.google.com/speed/libraries",
+  "status": "supported"
+}

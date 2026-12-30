@@ -1,0 +1,14 @@
+[
+  {
+    "key": "pixelBootstrap",
+    "probe": {
+      "inlineAll": [
+        "https://analytics.tiktok.com/i18n/pixel/events.js",
+        "createElement(",
+        "ttq.load("
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "Inline script pairs the TikTok Pixel loader URL with script creation and a ttq.load call."
+  }
+]

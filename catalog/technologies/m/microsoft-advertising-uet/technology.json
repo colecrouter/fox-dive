@@ -1,0 +1,12 @@
+{
+  "name": "Microsoft Advertising UET",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Universal Event Tracking for conversion measurement and remarketing.",
+  "website": "https://help.ads.microsoft.com/apex/index/3/en/56686",
+  "status": "supported"
+}

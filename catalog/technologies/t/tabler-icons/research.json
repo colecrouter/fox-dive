@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "React renderings in versions 2.47.0 and 3.64.0 pair the SVG base class with a named icon class by default. A custom class can remove the namespace in 2.47.0. Collection references and other SVG libraries abstain."
+  }
+}

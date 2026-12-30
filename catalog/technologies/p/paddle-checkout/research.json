@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A checkout link needs the Paddle button class and item pricing or transaction configuration. The link needs separate Billing SDK evidence."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The version 2 Billing SDK can serve other uses, so the loader alone is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "In the presence of a configured checkout link, a retained SDK script request qualifies but fetching the URL as data does not."
+  },
+  "runtime": {
+    "status": "untested",
+    "reason": "Review programmatic overlay and inline checkout states without a declarative button."
+  }
+}

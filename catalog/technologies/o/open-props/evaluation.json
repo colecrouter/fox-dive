@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Package request without its element",
+    "source": "Synthetic resource timing for https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Package path on a lookalike host",
+    "source": "Synthetic resource timing for https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/npm/open-props@1.7.23/open-props.min.css",
+        "initiatorType": "link"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Klarna On-site Messaging",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing",
+    "payments"
+  ],
+  "description": "Promotional placements for Klarna payment options.",
+  "website": "https://docs.klarna.com/acquirer/klarna/on-site-messaging/",
+  "status": "supported"
+}

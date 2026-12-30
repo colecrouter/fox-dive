@@ -1,0 +1,12 @@
+{
+  "name": "impact.com",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Partner and affiliate tracking integrations.",
+  "website": "https://impact.com/",
+  "status": "supported"
+}

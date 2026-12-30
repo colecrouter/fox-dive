@@ -1,0 +1,13 @@
+[
+  {
+    "key": "checkoutComFlow",
+    "specificity": "identifying",
+    "reason": "The Checkout.com Flow script is declared or observed.",
+    "hosts": [
+      "checkout-web-components.checkout.com"
+    ],
+    "tag": "script",
+    "path": "/index.js",
+    "initiator": "script"
+  }
+]

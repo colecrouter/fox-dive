@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "script timing for https://bat.bing.com/bat.js?v=1",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://bat.bing.com/bat.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch timing for https://bat.bing.com/bat.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://bat.bing.com/bat.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://www.bing.com/bat.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.bing.com/bat.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

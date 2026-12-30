@@ -12,6 +12,7 @@ const paths: Record<string, string> = {
 
 // Function outlines share the layer icons' 20-unit grid and stroke.
 const functionIcons = new Map([
+	["authentication", "M5 9h10v9H5zM7 9V6a3 3 0 0 1 6 0v3m-3 4v1"],
 	["payments", "M2 5h16v11H2zM2 9h16M5 13h3"],
 	["forms", "M4 2h12v16H4zM7 6h6M7 10h6M7 14h3"],
 	["analytics", "M3 3v14h15M7 13V9m4 4V5m4 8v-3"],
@@ -38,7 +39,6 @@ const video = "M3 4h14v12H3zM8 7l5 3-5 3z";
 const audio = "M3 8v4m4-8v12m4-10v8m4-11v14m3-9v4";
 const calendar = "M3 4h14v14H3zM3 8h14M7 2v4m6-4v4M7 12h2m3 0h1";
 const productIcons = new Map([
-	["clerk", "M5 9h10v9H5zM7 9V6a3 3 0 0 1 6 0v3m-3 4v1"],
 	["userflow", "M3 2l13 8-6 1-3 6zM11 12l4 5"],
 	["cloudinary", "M2 3h16v14H2zM3 15l5-6 4 4 2-2 4 4M13 7h.1"],
 	["all-in-one-seo", "M2 3h13v4M2 3v13h6M5 7h4m-4 4h2M16 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-1 2 3 3"],

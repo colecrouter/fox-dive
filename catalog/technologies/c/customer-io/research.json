@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The US and EU Journeys scripts have separate track.js and track-eu.js names on assets.customer.io. A generic track.js elsewhere is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Both regional scripts qualify in timing. Loading one as data does not identify the browser integration."
+  }
+}

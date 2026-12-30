@@ -1,0 +1,6 @@
+{
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "The exact Server banner and a single decimal upstream service time each qualify. A synthetic reload preserved a Cloudflare declaration while discarding the Envoy duration. Duplicate fields and non-numeric values failed validation."
+  }
+}

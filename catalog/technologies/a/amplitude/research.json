@@ -5,6 +5,6 @@
   },
   "timing": {
     "status": "investigated",
-    "reason": "Replay a synthetic script observation and exclude fetch and sibling requests."
+    "reason": "Synthetic cases test the CDN loader and documented regional Analytics ingestion endpoints against unrelated initiators, a generic proxy path and a replay endpoint."
   }
 }

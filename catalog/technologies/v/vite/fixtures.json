@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script type=\"module\" src=\"/@vite/client\"></script><script type=\"module\" src=\"/main.js\"></script>",
+    "<script type=\"module\" src=\"/shop/@vite/client\"></script>",
+    "<script type=\"module\" src=\"http://localhost:5173/@vite/client\"></script>",
+    "<script type=\"module\" src=\"/@vite/client?v=dev\"></script>"
+  ],
+  "negative": [
+    "<script type=\"module\" crossorigin src=\"/assets/index-abc123.js\"></script><link rel=\"modulepreload\" href=\"/assets/shared-ff0033.js\">",
+    "<script type=\"module\" src=\"/_snowpack/hmr-client.js\"></script>",
+    "<script type=\"module\" src=\"/@vite/client.js\"></script>",
+    "<script type=\"module\" src=\"/example.js?path=/@vite/client\"></script>",
+    "<script type=\"module\" src=\"data:text/javascript,/@vite/client\"></script>",
+    "<script type=\"application/json\" src=\"/@vite/client\"></script>",
+    "<link rel=\"modulepreload\" href=\"/@vite/client\">"
+  ]
+}

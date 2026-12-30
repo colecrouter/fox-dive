@@ -1,0 +1,10 @@
+{
+  "name": "Farm",
+  "description": "Rust-based web build tool with a browser module runtime.",
+  "website": "https://www.farmfe.org/",
+  "package": "@farmfe/core",
+  "layers": ["build"],
+  "functions": ["bundler"],
+  "status": "supported",
+  "icon": "icon.svg"
+}

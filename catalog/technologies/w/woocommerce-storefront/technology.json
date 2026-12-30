@@ -1,0 +1,12 @@
+{
+  "name": "WooCommerce Storefront",
+  "website": "https://woocommerce.com/storefront/",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Storefront theme for WordPress and WooCommerce.",
+  "status": "supported"
+}

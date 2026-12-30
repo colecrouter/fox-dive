@@ -6,7 +6,15 @@
     {
       "cloudfrontCache": true,
       "expressDeclaration": true
+    },
+    {
+      "cloudfrontDeliveryTiming": true
+    },
+    {
+      "cloudfrontDistributionHost": true
     }
   ],
-  "negative": []
+  "negative": [
+    "<script src=\"https://d111111abcdef8.cloudfront.net/app.js\"></script>"
+  ]
 }

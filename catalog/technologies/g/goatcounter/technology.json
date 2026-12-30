@@ -1,0 +1,13 @@
+{
+  "name": "GoatCounter",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Privacy-focused web analytics.",
+  "website": "https://www.goatcounter.com",
+  "status": "supported",
+  "icon": "icon.svg"
+}

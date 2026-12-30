@@ -1,0 +1,12 @@
+{
+  "name": "OpenCart",
+  "website": "https://www.opencart.com/",
+  "layers": [
+    "content"
+  ],
+  "functions": [
+    "e-commerce"
+  ],
+  "description": "Open-source commerce platform.",
+  "status": "supported"
+}

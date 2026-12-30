@@ -1,0 +1,12 @@
+{
+  "name": "Criteo OneTag",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Advertiser event collection for Criteo Commerce Growth.",
+  "website": "https://help.criteo.com/kb/guide/en/introduction-to-the-criteo-onetag-8fjCDwCENw",
+  "status": "supported"
+}

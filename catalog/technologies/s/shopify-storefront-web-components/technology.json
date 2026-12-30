@@ -1,0 +1,13 @@
+{
+  "name": "Shopify Storefront Web Components",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "components",
+    "e-commerce"
+  ],
+  "description": "Shopify custom elements for embedding storefronts.",
+  "website": "https://shopify.dev/docs/api/storefront-web-components",
+  "status": "supported"
+}

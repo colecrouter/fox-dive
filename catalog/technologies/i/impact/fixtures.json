@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://utt.impactcdn.com/A123-example.js\"></script>",
+    "<script src=\"//utt.impactcdn.com/partner.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://utt.impactcdn.com.invalid/id.js\"></script>",
+    "<script src=\"https://utt.impactcdn.com/url?foo=partner.js\"></script>",
+    "<script src=\"https://cdn.example.org/partner.js\"></script>",
+    "<a href=\"https://impact.com/\">Partners</a>"
+  ]
+}

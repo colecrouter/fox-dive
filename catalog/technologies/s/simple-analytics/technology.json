@@ -1,0 +1,13 @@
+{
+  "name": "Simple Analytics",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Privacy-focused page and event analytics.",
+  "website": "https://www.simpleanalytics.com",
+  "status": "supported",
+  "icon": "icon.svg"
+}

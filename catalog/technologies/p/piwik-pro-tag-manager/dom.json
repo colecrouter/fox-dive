@@ -1,0 +1,15 @@
+[
+  {
+    "key": "piwikProContainerBootstrap",
+    "specificity": "distinctive",
+    "reason": "Inline Piwik PRO bootstrap references the hosted container and creates its script.",
+    "probe": {
+      "inlineAll": [
+        ".containers.piwik.pro/",
+        "createElement(",
+        "insertBefore(",
+        "\"ppms\",[\"tm\",\"cm\"]"
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "VanChat",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Shopping assistant and live chat integration.",
+  "website": "https://apps.shopify.com/vanchat",
+  "status": "supported"
+}

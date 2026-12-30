@@ -1,0 +1,36 @@
+[
+  {
+    "key": "lenisScript",
+    "specificity": "identifying",
+    "reason": "Lenis script from the lenis npm package.",
+    "package": "lenis",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/lenis.js",
+      "dist/lenis.min.js",
+      "dist/lenis.mjs"
+    ]
+  },
+  {
+    "key": "lenisStylesheet",
+    "specificity": "identifying",
+    "reason": "Lenis stylesheet from the lenis npm package.",
+    "package": "lenis",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "dist/lenis.css"
+    ]
+  }
+]

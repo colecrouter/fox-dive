@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<shopify-store store-domain=\"https://demo.myshopify.com\"></shopify-store>",
+    "<shopify-store store-domain=\"https://store.example.org\" country=\"CA\" language=\"en\"></shopify-store>"
+  ],
+  "negative": [
+    "<shopify-store></shopify-store>",
+    "<shopify-store store-domain=\"\"></shopify-store>",
+    "<shopify-accelerated-checkout store-domain=\"https://example.org\"></shopify-accelerated-checkout>",
+    "<div class=\"shopify-section\"></div>"
+  ]
+}

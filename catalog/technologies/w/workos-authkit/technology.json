@@ -1,0 +1,13 @@
+{
+  "name": "WorkOS AuthKit",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "authentication",
+    "ui"
+  ],
+  "description": "WorkOS hosted sign-in and user authentication.",
+  "website": "https://workos.com/authkit",
+  "status": "supported"
+}

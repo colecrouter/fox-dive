@@ -8,6 +8,7 @@
     "<script src=\"https://js.klarna.com/web-sdk/v2/klarna.mjs\"></script>",
     "<iframe name=\"klarna-checkout-iframe\" src=\"https://checkout.klarna.com.example.org/\"></iframe>",
     "<iframe name=\"payment\" src=\"https://checkout.klarna.com/\"></iframe>",
-    "<iframe name=\"klarna-checkout-iframe\" src=\"https://checkout.klarna.com\" srcdoc=\"Placeholder\"></iframe>"
+    "<iframe name=\"klarna-checkout-iframe\" src=\"https://checkout.klarna.com\" srcdoc=\"Placeholder\"></iframe>",
+    "<klarna-placement data-key=\"credit-promotion-badge\" data-locale=\"en-US\"></klarna-placement>"
   ]
 }

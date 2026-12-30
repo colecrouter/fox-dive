@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The chat widget and CDN each have a brevo-conversations.js entry. The separate Brevo automation SDK does not identify chat."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Both chat URLs are covered by script timing. A loader fetch without a script initiator abstains."
+  }
+}

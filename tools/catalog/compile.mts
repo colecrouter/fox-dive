@@ -185,6 +185,13 @@ function validateRelationships(byId: ReadonlyMap<string, Entry>) {
 	for (const id of byId.keys()) visit(id);
 }
 
+// Only reviewed provider signatures can stand alone. Score each group once,
+// even if several of its metrics describe the same hop.
+const deliveryTimings = new Map([
+	["cloudflare", "cfCacheStatus,cfEdge,cfOrigin"],
+	["amazon-cloudfront", "cdn-downstream-fbl,cdn-pop,cdn-rid"],
+]);
+
 /** A rule interprets collected booleans without needing selectors or URLs. */
 function scoringRule(entry: Entry, byId: ReadonlyMap<string, Entry>): Rule {
 	const { name, checks, kind, review } = entry;
@@ -193,12 +200,16 @@ function scoringRule(entry: Entry, byId: ReadonlyMap<string, Entry>): Rule {
 	// Transport evidence has a fixed strength across the catalogue. Authors
 	// choose specificity for other sources when they declare the check.
 	for (const check of checks) {
-		rule.signals[check.key] =
-			check.responseHeader || check.navigationProtocol || check.serverTiming?.length === 1
-				? "distinctive"
-				: check.serverTiming
-					? "supporting"
-					: check.specificity!;
+		if (check.serverTiming) {
+			const names = check.serverTiming.toSorted().join(",");
+			rule.signals[check.key] =
+				names === "cfWorker" || names === deliveryTimings.get(entry.id)
+					? "distinctive"
+					: "supporting";
+		} else {
+			rule.signals[check.key] =
+				check.responseHeader || check.navigationProtocol ? "distinctive" : check.specificity!;
+		}
 		rule.reasons[check.key] = check.reason;
 	}
 

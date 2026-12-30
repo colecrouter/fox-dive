@@ -1,0 +1,6 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The current document must be one tenant label below authkit.app. Links, nested labels, the apex and custom sign-in domains remain clear."
+  }
+}

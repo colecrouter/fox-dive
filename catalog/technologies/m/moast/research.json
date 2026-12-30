@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The serialized event endpoint appeared in a Shopify pixel configuration. Both slash encodings matched in the manager initializer. Adjacent paths, other hosts and unrelated lists did not."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "Check whether the app pixel request is visible in the top document before relying on event timing."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Rewardful",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Affiliate and referral program integration.",
+  "website": "https://www.rewardful.com",
+  "status": "supported",
+  "icon": "icon.svg"
+}

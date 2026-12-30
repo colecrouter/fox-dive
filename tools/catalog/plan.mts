@@ -336,7 +336,7 @@ function indexCheck(
 		// consumes a single value, leaving the rest of the path literal.
 		for (const segment of (path ?? prefix ?? "").split("/")) {
 			assert(
-				/^[^{}]*(?:\{(?:digits|version|hex32)\}[^{}]*)?$/.test(segment),
+				/^[^{}]*(?:\{(?:digits|version|hex24|hex32)\}[^{}]*)?$/.test(segment),
 				id + " invalid path token",
 			);
 		}

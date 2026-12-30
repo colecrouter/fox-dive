@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Pixel loader",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.taboola.com/libtrc/unip/12/tfa.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unified pixel",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://trc.taboola.com/123/log/3/unip",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Related log path",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://trc.taboola.com/123/log/3/other",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-numeric account",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://trc.taboola.com/name/log/3/unip",
+        "initiatorType": "beacon"
+      }
+    ]
+  }
+]

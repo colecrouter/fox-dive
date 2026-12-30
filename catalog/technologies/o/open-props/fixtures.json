@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/open-props@1.7.23/open-props.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://unpkg.com/open-props@1.7.23/easings.min.css\">",
+    "<style>:root{--ease-elastic-in-1:0;--ease-elastic-in-2:0;--ease-elastic-in-3:0;--ease-elastic-out-1:0;--ease-elastic-out-2:0;--ease-elastic-out-3:0;--ease-squish-1:0;--ease-squish-2:0;--ease-squish-3:0;--ease-squish-4:0;}:root{--animation-slide-in-up:0;--animation-slide-in-down:0;--animation-slide-in-left:0;--animation-slide-in-right:0;}</style>"
+  ],
+  "negative": [
+    "<style>:root{--ease-elastic-in-1:0;--ease-elastic-in-2:0;--ease-elastic-in-3:0;--ease-elastic-out-1:0;--ease-elastic-out-2:0;--ease-elastic-out-3:0;--ease-squish-1:0;--ease-squish-2:0;--ease-squish-3:0;--ease-squish-4:0;}</style>",
+    "<style>:root{--animation-slide-in-up:0;--animation-slide-in-down:0;--animation-slide-in-left:0;--animation-slide-in-right:0;--size-fluid-1:0;--size-fluid-2:0;--gradient-1:0;--gradient-2:0;--ease-out-1:0;}</style>",
+    "<style>.demo{animation:var(--animation-slide-in-up);transition-timing-function:var(--ease-squish-1)}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/open-props@1.7.23/normalize.min.css\">",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/open-props-theme@1/open-props.min.css\">"
+  ]
+}

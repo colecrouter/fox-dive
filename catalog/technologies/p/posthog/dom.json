@@ -1,0 +1,13 @@
+[
+  {
+    "key": "posthogClientConfig",
+    "reason": "An inline configuration declares a PostHog project token and host.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "posthogKey:\"phc_",
+        "posthogHost"
+      ]
+    }
+  }
+]

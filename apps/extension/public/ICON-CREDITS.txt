@@ -1037,6 +1037,8 @@ Simple Icons 16.41.0 (https://simpleicons.org/), CC0 1.0.
 https://creativecommons.org/publicdomain/zero/1.0/
 Brand names and trademarks belong to their respective owners.
 Simple Icons paths optimized with SVGO.
+snowpack = snowpack.svg
+vite = vite.svg
 recoil = recoil.svg
 redux-saga = reduxsaga.svg
 ngrx-signals = ngrx.svg
@@ -2544,3 +2546,48 @@ utterances (utterances.svg)
 https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f52e.svg
 The crystal ball represents the emoji used in the utterances project title. The Twemoji drawing is unchanged.
 Copyright Twitter, Inc. and other contributors. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Brevo Conversations (brevo-conversations.svg)
+Original chat bubble pictogram by Fox Dive contributors, licensed under MIT.
+
+Customer.io (customer-io.svg)
+Original message envelope pictogram by Fox Dive contributors, licensed under MIT.
+
+Rewardful (rewardful.svg)
+Original referral branches pictogram by Fox Dive contributors, licensed under MIT.
+
+Firework (firework.svg)
+Original video tile with play symbol pictogram by Fox Dive contributors, licensed under MIT.
+
+AOS (aos.svg)
+Lenis (lenis.svg)
+lottie-web (lottie-web.svg)
+Rive (rive.svg)
+ScrollReveal (scrollreveal.svg)
+Original Fox Dive feature glyphs under the project MIT license.
+
+Open Props (open-props.svg)
+UnoCSS (unocss.svg)
+Original Fox Dive letter badges under the repository MIT license.
+
+GoatCounter (goatcounter.svg)
+Original goat pictogram by Fox Dive contributors, licensed under MIT.
+
+Rybbit (rybbit.svg)
+Simple Analytics (simple-analytics.svg)
+Original letter badges by Fox Dive contributors, licensed under MIT.
+
+Envoy Proxy (envoy.svg)
+Simple Icons 16.41.0, CC0 1.0, original envoyproxy.svg path, currentColor fill.
+https://www.npmjs.com/package/simple-icons/v/16.41.0
+The Envoy Proxy mark identifies the project. Brand trademarks belong to their respective owners.
+
+Bootstrap Icons (bootstrap-icons.svg)
+Iconify Icon (iconify-icon.svg)
+Lucide (lucide.svg)
+Tabler Icons (tabler-icons.svg)
+Farm (farm.svg)
+Parcel (parcel.svg)
+Rspack (rspack.svg)
+Turbopack (turbopack.svg)
+Original Fox Dive artwork. MIT, see LICENSE.txt.

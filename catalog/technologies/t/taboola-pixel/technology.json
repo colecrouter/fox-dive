@@ -1,0 +1,12 @@
+{
+  "name": "Taboola Pixel",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Taboola’s browser pixel for advertising and conversion measurement.",
+  "website": "https://developers.taboola.com/pixel/docs/add-the-base-pixel-manually",
+  "status": "supported"
+}

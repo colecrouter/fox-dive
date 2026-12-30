@@ -6,5 +6,7 @@
   "functions": [
     "payments"
   ],
+  "description": "Affirm browser SDK for financing offers and checkout.",
+  "website": "https://www.affirm.com",
   "status": "supported"
 }

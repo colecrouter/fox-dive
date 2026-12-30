@@ -1,0 +1,16 @@
+[
+  {
+    "key": "cloudflareChallengeBootstrap",
+    "reason": "Inline code declares the Cloudflare JavaScript Detections iframe and challenge loader.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "createElement('iframe')",
+        "contentDocument",
+        "\"window.__CF$cv$params={",
+        "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "appendChild("
+      ]
+    }
+  }
+]

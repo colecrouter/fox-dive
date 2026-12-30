@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "FiboSearch asset timing with script initiator",
+    "expected": true,
+    "source": "Synthetic Resource Timing entry for the published plugin frontend script",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.test/wp-content/plugins/ajax-search-for-woocommerce/assets/js/search.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "FiboSearch asset timing with fetch initiator",
+    "expected": false,
+    "source": "Synthetic Resource Timing entry for the published plugin frontend script",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.test/wp-content/plugins/ajax-search-for-woocommerce/assets/js/search.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

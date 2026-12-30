@@ -1,0 +1,14 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "Generated Wind3 and Wind4 sheets matched UnoCSS. Tailwind and Windi controls did not complete the combined property groups. Minimal output can omit preflights."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The @unocss/runtime package is independently observable. Ordinary utility classes are insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A retained request for the runtime qualified. The same path on a lookalike host did not."
+  }
+}

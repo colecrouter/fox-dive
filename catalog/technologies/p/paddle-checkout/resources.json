@@ -1,0 +1,13 @@
+[
+  {
+    "key": "paddleBillingSdk",
+    "specificity": "supporting",
+    "reason": "The Paddle Billing SDK script is declared or observed.",
+    "hosts": [
+      "cdn.paddle.com"
+    ],
+    "tag": "script",
+    "path": "/paddle/v2/paddle.js",
+    "initiator": "script"
+  }
+]

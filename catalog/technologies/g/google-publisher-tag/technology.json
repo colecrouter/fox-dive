@@ -1,0 +1,12 @@
+{
+  "name": "Google Publisher Tag",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Google Ad Manager library for publisher ad slots.",
+  "website": "https://developers.google.com/publisher-tag",
+  "status": "supported"
+}

@@ -19,5 +19,19 @@
     "minimum": 2,
     "reason": "Tailwind inset ring declarations.",
     "specificity": "supporting"
+  },
+  {
+    "key": "tailwindRotationAxes",
+    "customPropertyPrefix": "--tw-rotate-",
+    "minimum": 3,
+    "reason": "The stylesheet declares three Tailwind-compatible rotation properties.",
+    "specificity": "supporting"
+  },
+  {
+    "key": "tailwindDropShadow",
+    "customPropertyPrefix": "--tw-drop-shadow-",
+    "minimum": 3,
+    "reason": "The stylesheet declares the Tailwind drop-shadow property group.",
+    "specificity": "supporting"
   }
 ]

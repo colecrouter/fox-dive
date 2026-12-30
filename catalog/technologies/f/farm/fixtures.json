@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=/index-58417e0f.js data-farm-resource=true></script>",
+    "<script src=/assets/index.07d02c66.js data-farm-resource=true></script>"
+  ],
+  "negative": [
+    "<div data-farm-resource=\"true\"></div>",
+    "<script data-farm-resource=\"true\"></script>",
+    "<script src=\"\" data-farm-resource=\"true\"></script>",
+    "<script src=\"/farm.js\" data-farm-resource=\"false\"></script>",
+    "<script src=\"/app.js\" data-rspack=\"app:chunk-0\"></script>",
+    "<script type=\"module\" src=\"/assets/index-abc123.js\"></script>"
+  ]
+}
