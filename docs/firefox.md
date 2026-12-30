@@ -4,6 +4,10 @@
 
 Run `vp run build`, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `dist/extension-firefox/manifest.json`. The build also writes an unsigned `dist/fox-dive-firefox.zip`. The release jobs still publish only Chromium.
 
+### Before store distribution
+
+Review Mozilla’s consent requirements, test the minimum supported Firefox version and ESR, and verify signing, installation, and updates. [Recovery after an abandoned site permission prompt](https://github.com/colecrouter/fox-dive/issues/1) is tracked separately.
+
 ### Site access in the preview
 
 Ordinary scans use activeTab. **Deep dive** checks for existing access first. If needed, **Allow & reload** calls [permissions.request](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/permissions/request) directly in the click handler. Waiting for a tab lookup inside that handler lost Firefox's user activation in the desktop trial. Refusal stops before navigation. A grant covers the current scheme and hostname across ports, paths and tabs. Reloads are disabled in private windows.

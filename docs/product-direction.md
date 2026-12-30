@@ -2,11 +2,13 @@
 
 The supplied full-size Fox Dive concept places the fox and waves behind the header and lets the scan panel overlap the artwork. Keep live text, controls and results in the foreground. The supplied 1440 × 480 hero has open space on the left and a focal point on the right. The artwork folder also contains extension, web app and Apple icon variants. These assets do not determine which platforms to ship.
 
-## Phase 10 — Extension experience
+## Extension experience
 
-The [popup audit](popup-audit.md) sets the next design priorities. Keep quick lookup in the popup. Use the [Chromium side panel](sidebar.md) to keep results visible while exploring a page. The [roadmap](roadmap.md#10--extension-experience) tracks both surfaces and the feedback workflow.
+The [popup audit](popup-audit.md) sets the next design priorities. Keep quick lookup in the popup. Use the [Chromium side panel](sidebar.md) to keep results visible while exploring a page. The popup and side panel link to [feedback forms](../README.md#report-a-detection-issue) for missing technologies, incorrect matches, and extension bugs. Users review reports before posting. Ordinary scans have no automatic telemetry.
 
-## Phase 6.3 popup
+Revisit dark mode, additional product surfaces, commercial hosting, and telemetry when there is evidence of demand.
+
+## Popup layout
 
 The compact popup displays the [original artwork](../apps/extension/hero.svg) at its full 3:1 aspect ratio. The results panel overlaps the lower snowbank by 20 pixels, leaving the paws visible. The domain and scan controls stay above the scrolling results. Expand a technology for its evidence or open Scan details for timings and files. The summary keeps coverage warnings visible when details are closed.
 

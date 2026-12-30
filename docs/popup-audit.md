@@ -44,7 +44,7 @@ Try a short contextual hint on empty or incomplete results. Keep the cost of rel
 | One unavailable script | No readable scripts · 1 skipped | Keep the reference to Scan details and name what was skipped. |
 | Bootstrap markup and the same unavailable script | 1 technology · 1 skipped | Keep Bootstrap visible. Try “1 script skipped” to distinguish files from technologies. |
 
-The current hint mentions Scan details in text. Test whether making that reference actionable helps. Keep evidence, file names and timing out of collapsed technology rows. For [feedback in 10.4](roadmap.md#10--extension-experience), distinguish a missing match from an incorrect one and let users review what they share. No automatic report submission.
+The current hint mentions Scan details in text. Test whether making that reference actionable helps. Keep evidence, file names and timing out of collapsed technology rows. For [detection feedback](../README.md#report-a-detection-issue), distinguish a missing match from an incorrect one and let users review what they share. No automatic report submission.
 
 ### 4. Prioritize recognizable icons
 
