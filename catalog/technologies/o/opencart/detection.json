@@ -1,0 +1,18 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "openCartCommon",
+        "openCartStylesheet"
+      ],
+      "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "openCartCommon",
+        "openCartThemeStylesheet"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

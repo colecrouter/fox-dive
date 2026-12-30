@@ -8,7 +8,11 @@
     "reason": "Resource requests identify asset delivery and cannot establish document delivery."
   },
   "serverTiming": {
-    "status": "untested",
-    "reason": "A distinctive metric group could help where the banner is stripped. No independent attribution established."
+    "status": "investigated",
+    "reason": "A single reviewed group requires all three navigation metrics. Synthetic Chromium cases cover complete and incomplete groups. Sampling and stripping can hide delivery."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "Verified the generated JavaScript Detections declaration in disclosed document HTML. A generic Cloudflare asset, a standalone challenge path or markers split across scripts are insufficient."
   }
 }

@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Exact vendor loader host and path, with original neighboring-path and host controls."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The same loader can remain in Resource Timing after its element disappears. The rule requires a script initiator."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The documented product-specific attribute and default count endpoint can identify a custom loader declaration."
+  }
+}

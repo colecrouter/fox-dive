@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/@unocss/runtime@66.15.0/uno.global.js\"></script>",
+    "<script src=\"https://unpkg.com/@unocss/runtime@66.15.0/attributify.global.js\"></script>",
+    "<style>*{--un-ring-offset-shadow:0;--un-ring-offset-width:0;--un-ring-offset-color:0;--un-ring-shadow:0;--un-border-spacing-x:0;--un-border-spacing-y:0;}</style>",
+    "<style>@supports (color:red){*{--un-ring-offset-shadow:0;--un-ring-offset-width:0;--un-ring-offset-color:0;--un-ring-shadow:0;--un-translate-x:0;--un-translate-y:0;--un-translate-z:0;}}</style>"
+  ],
+  "negative": [
+    "<div un-cloak class=\"flex p-4 ring-2 shadow-lg border-spacing-2\"></div>",
+    "<style>*{--tw-ring-offset-shadow:0;--tw-ring-offset-width:0;--tw-ring-offset-color:0;--tw-ring-shadow:0;--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;}</style>",
+    "<style>*{--un-ring-offset-shadow:0;--un-ring-offset-width:0;--un-ring-offset-color:0;--un-ring-shadow:0;}</style>",
+    "<style>*{--un-border-spacing-x:0;--un-border-spacing-y:0;--un-translate-x:0;--un-translate-y:0;--un-translate-z:0;}</style>",
+    "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@unocss/reset@66.15.0/tailwind.min.css\">",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@unocss/runtime@66.15.0/preset-wind3.global.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@unocss/runtime-extra@1/uno.global.js\"></script>"
+  ]
+}

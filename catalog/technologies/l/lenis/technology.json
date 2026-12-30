@@ -1,0 +1,15 @@
+{
+  "name": "lenis",
+  "label": "Lenis",
+  "website": "https://lenis.darkroom.engineering/",
+  "package": "lenis",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

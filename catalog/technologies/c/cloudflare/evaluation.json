@@ -150,5 +150,53 @@
       "x-vercel-cache": "MISS"
     },
     "source": "Simulated document based on https://developers.cloudflare.com/cache/concepts/cache-responses/"
+  },
+  {
+    "pattern": "document edge, upstream and cache metrics",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.yottaa.com/v1/docs/collecting-custom-cdn-metrics-in-yottaa",
+    "serverTiming": [
+      "cfOrigin",
+      "app",
+      "cfCacheStatus",
+      "cfEdge"
+    ]
+  },
+  {
+    "pattern": "unrelated asset declaration without document timing",
+    "expected": false,
+    "html": "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\"></script>",
+    "source": "Synthetic navigation based on https://docs.yottaa.com/v1/docs/collecting-custom-cdn-metrics-in-yottaa"
+  },
+  {
+    "pattern": "edge and upstream metrics without cache corroboration",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.yottaa.com/v1/docs/collecting-custom-cdn-metrics-in-yottaa",
+    "serverTiming": [
+      "cfEdge",
+      "cfOrigin"
+    ]
+  },
+  {
+    "pattern": "generic CDN metrics",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.yottaa.com/v1/docs/collecting-custom-cdn-metrics-in-yottaa",
+    "serverTiming": [
+      "edge",
+      "origin",
+      "cdn-cache"
+    ]
+  },
+  {
+    "pattern": "Worker execution by itself",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic navigation based on https://docs.yottaa.com/v1/docs/collecting-custom-cdn-metrics-in-yottaa",
+    "serverTiming": [
+      "cfWorker"
+    ]
   }
 ]

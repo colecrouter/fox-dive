@@ -1,0 +1,8 @@
+[
+  {
+    "key": "iconifyIconElement",
+    "selector": "iconify-icon[icon]:not([icon=\"\"],[icon^=\" \"],[icon$=\" \"])",
+    "reason": "Iconify custom element with a declared icon.",
+    "specificity": "distinctive"
+  }
+]

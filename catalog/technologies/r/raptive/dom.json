@@ -1,0 +1,30 @@
+[
+  {
+    "key": "raptiveBootstrap",
+    "reason": "An inline AdThrive command queue builds the Raptive ad loader URL.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "adthrive.cmd",
+        "//ads.adthrive.com/sites/",
+        "/ads.min.js",
+        "createElement("
+      ]
+    }
+  },
+  {
+    "key": "raptiveHostBootstrap",
+    "reason": "An AdThrive bootstrap sets the Raptive host and constructs the site ad script.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "adthrive.cmd",
+        "adthrive.host",
+        "'ads.adthrive.com'",
+        "/sites/",
+        "/ads.min.js",
+        "createElement("
+      ]
+    }
+  }
+]

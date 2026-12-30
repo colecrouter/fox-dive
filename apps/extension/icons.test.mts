@@ -29,6 +29,11 @@ test("fallbacks distinguish functions and specialize broad embed tags", () => {
 	const outline = (id: string, functions: string[]) =>
 		fallbackIconPath({ finding: { id, functions, layers: ["integration"] }, library: false });
 	assert.notEqual(outline("tabby", ["payments"]), outline("tally", ["forms"]));
+	assert.equal(
+		outline("clerk", ["authentication", "ui"]),
+		outline("next-auth", ["authentication"]),
+	);
+	assert.notEqual(outline("next-auth", ["authentication"]), outline("widget", ["ui"]));
 	assert.equal(outline("tally", ["unknown", "forms"]), outline("tally", ["forms"]));
 	assert.equal(outline("youtube-embed", ["embeds"]), outline("vimeo-embed", ["embeds"]));
 	assert.notEqual(outline("youtube-embed", ["embeds"]), outline("spotify-embed", ["embeds"]));

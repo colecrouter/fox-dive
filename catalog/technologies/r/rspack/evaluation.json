@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "Named asynchronous queue",
+    "expected": true,
+    "js": "self.rspackChunkshop=self.rspackChunkshop||[];",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Script loading API",
+    "expected": true,
+    "js": "function start(old,k){if(old.getAttribute(\"data-rspack\")===k)return old;const s=document.createElement(\"script\");s.setAttribute(\"data-rspack\",k);return s}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Runtime identity and getter",
+    "expected": true,
+    "js": "function load(){} load.rv=()=>\"1.3.15\";load.ruid=\"bundler=rspack@1.3.15\";",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Matching literals on separate loaders",
+    "expected": false,
+    "js": "function a(){}function b(){}a.ruid=\"bundler=rspack@1.3.15\";b.rv=()=>\"1.3.15\";",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Compatible queue and script marker",
+    "expected": false,
+    "js": "self.webpackChunkshop=self.webpackChunkshop||[];old.getAttribute(\"data-webpack\");document.createElement(\"script\").setAttribute(\"data-webpack\", k);",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Shadowed queue",
+    "expected": false,
+    "js": "function build(self){self.rspackChunk=self.rspackChunk||[]}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Read-only script marker",
+    "expected": false,
+    "js": "document.querySelector(\"script\").getAttribute(\"data-rspack\");",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Script creation inside a property write",
+    "expected": true,
+    "js": "function load(old,key){let s;if(old.getAttribute(\"data-rspack\")===key)return;(s=document.createElement(\"script\")).timeout=120;s.setAttribute(\"data-rspack\",\"build:\"+key)}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Unrelated script and attribute write",
+    "expected": false,
+    "js": "const badge=document.querySelector(\"div\");if(badge.getAttribute(\"data-rspack\"))badge.setAttribute(\"data-rspack\",\"false\");const other=document.createElement(\"script\");",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Reassigned script reference",
+    "expected": false,
+    "js": "function load(old,key){old.getAttribute(\"data-rspack\");let tag=document.createElement(\"script\");tag=old;tag.setAttribute(\"data-rspack\",key)}",
+    "source": "Original synthetic browser build example"
+  }
+]

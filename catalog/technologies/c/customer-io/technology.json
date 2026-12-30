@@ -1,0 +1,13 @@
+{
+  "name": "Customer.io",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Customer.io Journeys web SDK for customer engagement and in-app messaging.",
+  "website": "https://customer.io",
+  "status": "supported",
+  "icon": "icon.svg"
+}

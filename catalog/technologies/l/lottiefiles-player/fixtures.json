@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js\"></script>",
+    "<script src=\"/assets/lottie-player.js\"></script><lottie-player src=\"/sample.json\"></lottie-player>"
+  ],
+  "negative": [
+    "<script src=\"/custom/lottie-player.js\"></script>",
+    "<lottie-player src=\"animation.json\"></lottie-player>",
+    "<script src=\"/app/lottie-player.js\"></script><dotlottie-player src=\"a.lottie\"></dotlottie-player>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.js\"></script>"
+  ]
+}

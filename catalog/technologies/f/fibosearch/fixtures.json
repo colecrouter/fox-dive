@@ -1,11 +1,15 @@
 {
   "positive": [
     "<div class=\"dgwt-wcas-search-wrapp\"><form role=\"search\"><input type=\"search\" class=\"dgwt-wcas-search-input\"></form></div>",
-    "<div class=\"site-search\"><div class=\"dgwt-wcas-search-wrapp dgwt-wcas-no-submit\"><div class=\"dgwt-wcas-sf-wrapp\"><input type=\"search\" class=\"dgwt-wcas-search-input\"></div></div></div>"
+    "<div class=\"site-search\"><div class=\"dgwt-wcas-search-wrapp dgwt-wcas-no-submit\"><div class=\"dgwt-wcas-sf-wrapp\"><input type=\"search\" class=\"dgwt-wcas-search-input\"></div></div></div>",
+    "<script src=\"/wp-content/plugins/ajax-search-for-woocommerce/assets/js/search.min.js?ver=1\"></script>"
   ],
   "negative": [
     "<form class=\"woocommerce-product-search\"><input type=\"search\" class=\"search-field\" id=\"woocommerce-product-search-field\"></form>",
     "<div class=\"dgwt-wcas-search-wrapp\"><form><input type=\"search\" list=\"local\"></form></div>",
-    "<input type=\"search\" class=\"dgwt-wcas-search-input\">"
+    "<input type=\"search\" class=\"dgwt-wcas-search-input\">",
+    "<script src=\"/assets/js/search.min.js\"></script>",
+    "<script src=\"/wp-content/plugins/other-search/assets/js/search.min.js\"></script>",
+    "<script src=\"/wp-content/plugins/ajax-search-for-woocommerce/assets/js/admin.min.js\"></script>"
   ]
 }

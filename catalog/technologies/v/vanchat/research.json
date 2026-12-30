@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The VanChat root must also declare the shop domain. A bare root, another shop component and a vendor link are insufficient."
+  }
+}

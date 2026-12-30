@@ -1,12 +1,16 @@
 {
   "positive": [
     "<script async src=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\"></script>",
-    "<script async src=\"//cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\"></script>"
+    "<script async src=\"//cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.55.3/lib/scripts/amplitude-min.js\"></script>",
+    "<script src=\"https://unpkg.com/@amplitude/analytics-browser@2.55.3/lib/scripts/amplitude-min.umd.js\"></script>"
   ],
   "negative": [
     "<script async src=\"https://cdn.amplitude.com/libs/session-replay-browser-1.2.3-min.js.gz\"></script>",
     "<script async src=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz.map\"></script>",
     "<script async src=\"https://cdn.amplitude.com.example.invalid/libs/analytics-browser-2.55.3-min.js.gz\"></script>",
-    "<a href=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\">SDK example</a>"
+    "<a href=\"https://cdn.amplitude.com/libs/analytics-browser-2.55.3-min.js.gz\">SDK example</a>",
+    "<script src=\"https://unpkg.com/@amplitude/analytics-browser@2.55.3/lib/scripts/amplitude-gtm-min.js\"></script>",
+    "<script src=\"https://unpkg.com/@amplitude/session-replay-browser@1.2.3/lib/scripts/amplitude-min.js\"></script>"
   ]
 }

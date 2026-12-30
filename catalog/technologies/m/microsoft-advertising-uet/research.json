@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The bat.js script is specific to bat.bing.com. An identically named file on the Bing website does not qualify."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The script request is visible in its own document. In a controlled iframe it was absent from the parent’s Resource Timing buffer."
+  }
+}

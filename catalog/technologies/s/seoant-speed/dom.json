@@ -1,0 +1,13 @@
+[
+  {
+    "key": "seoAntSpeedLists",
+    "reason": "Inline code references both SEOAnt speed optimizer URL lists.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "AllowUrlArray_SEOAnt",
+        "WhiteUrlArray_SEOAnt"
+      ]
+    }
+  }
+]

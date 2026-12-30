@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The ajax.googleapis.com host and /ajax/libs/ directory distinguish hosted library declarations from other Google API assets."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The script and link initiators are eligible on that path. This identifies asset distribution and says nothing about document delivery."
+  }
+}

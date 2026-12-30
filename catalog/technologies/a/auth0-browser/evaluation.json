@@ -1,0 +1,110 @@
+[
+  {
+    "pattern": "Auth0 Browser SDKs script timing without a declaration",
+    "expected": true,
+    "source": "Synthetic timing using a documented distribution URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0-spa-js/2.9/auth0-spa-js.production.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Auth0 Browser SDKs script URL fetched as data",
+    "expected": false,
+    "source": "Synthetic timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0-spa-js/2.9/auth0-spa-js.production.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Auth0 Browser SDKs adjacent resource in script timing",
+    "expected": false,
+    "source": "Synthetic timing path control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/polyfills/1.0/base64.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy SPA SDK in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0-spa-js/1.0/auth0-spa-js.production.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy SPA SDK fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0-spa-js/1.0/auth0-spa-js.production.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Versioned Auth0.js in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0/10.0.0/auth0.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Versioned Auth0.js fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0/10.0.0/auth0.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Auth0.js release alias in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0/9.26/auth0.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Auth0.js release alias fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.auth0.com/js/auth0/9.26/auth0.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

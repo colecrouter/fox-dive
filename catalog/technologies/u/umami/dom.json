@@ -1,0 +1,8 @@
+[
+  {
+    "key": "umamiConfiguredTracker",
+    "specificity": "distinctive",
+    "reason": "A script declares an Umami website ID, host override and query exclusion.",
+    "selector": "script[src]:not([src=\"\"])[data-website-id]:not([data-website-id=\"\"])[data-host-url]:not([data-host-url=\"\"])[data-exclude-search=\"true\"]"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "animeScript",
+    "specificity": "identifying",
+    "reason": "Anime.js script from the animejs npm package.",
+    "package": "animejs",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "lib/anime.js",
+      "lib/anime.min.js",
+      "dist/bundles/anime.umd.js",
+      "dist/bundles/anime.umd.min.js",
+      "dist/bundles/anime.esm.js",
+      "dist/bundles/anime.esm.min.js",
+      "dist/modules/index.js"
+    ]
+  }
+]

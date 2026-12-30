@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The allowlist covers full browser and module builds. An animation file or player element alone cannot establish the underlying renderer."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A script request for the published player qualified without a tag. A fetch of the same file did not."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Check bundled renderers and light distributions separately from web component wrappers."
+  }
+}

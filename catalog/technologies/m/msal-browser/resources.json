@@ -1,0 +1,26 @@
+[
+  {
+    "key": "msalBrowserMinified",
+    "hosts": [
+      "alcdn.msauth.net",
+      "alcdn.msftauth.net"
+    ],
+    "tag": "script",
+    "path": "/browser/{version}/js/msal-browser.min.js",
+    "initiator": "script",
+    "reason": "Script URL matches the minified MSAL Browser build on a Microsoft CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "msalBrowserUnminified",
+    "hosts": [
+      "alcdn.msauth.net",
+      "alcdn.msftauth.net"
+    ],
+    "tag": "script",
+    "path": "/browser/{version}/js/msal-browser.js",
+    "initiator": "script",
+    "reason": "Script URL matches the unminified MSAL Browser build on a Microsoft CDN.",
+    "specificity": "distinctive"
+  }
+]

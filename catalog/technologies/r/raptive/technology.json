@@ -1,0 +1,12 @@
+{
+  "name": "Raptive",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Publisher advertising platform formerly known as AdThrive.",
+  "website": "https://raptive.com/",
+  "status": "supported"
+}

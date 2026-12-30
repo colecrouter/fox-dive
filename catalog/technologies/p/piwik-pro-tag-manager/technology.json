@@ -1,0 +1,12 @@
+{
+  "name": "Piwik PRO Tag Manager",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "tag-management"
+  ],
+  "description": "Web tag management through the Piwik PRO browser container.",
+  "website": "https://help.piwik.pro/guides/tag-manager-for-beginners/what-does-tag-manager-do/",
+  "status": "supported"
+}

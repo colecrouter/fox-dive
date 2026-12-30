@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<script src=\"https://checkout.razorpay.com/v1/checkout.js\"></script>",
+    "<script src=\"https://checkout.razorpay.com/v1/payment-button.js\"></script>",
+    "<script src=\"https://cdn.razorpay.com/static/widget/payment-button.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://checkout.razorpay.com/v1/checkout.js.map\"></script>",
+    "<script src=\"https://cdn.razorpay.com/v1/checkout.js\"></script>",
+    "<script>window.razorpayOptions = { currency: \"INR\" };</script>",
+    "<p>Pay in installments with Razorpay</p>",
+    "<script src=\"https://checkout.razorpay.com.example.org/v1/checkout.js\"></script>",
+    "<img src=\"/payment-icons/razorpay.svg\" alt=\"Razorpay\">",
+    "<img src=\"https://checkout.razorpay.com/v1/checkout.js\" alt=\"\">",
+    "<afterpay-placement data-amount=\"42.00\"></afterpay-placement>",
+    "<script src=\"https://js.stripe.com/v3/\"></script>"
+  ]
+}

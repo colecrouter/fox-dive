@@ -1,0 +1,14 @@
+{
+  "css": {
+    "status": "investigated",
+    "reason": "The elastic and squish easing groups together with slide animations distinguish the reviewed token set. A partial group stays below the reporting threshold."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Full and shadow sheets plus the reviewed motion modules qualify on the npm CDNs. A reset-only sheet abstains."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The published stylesheet qualified with a link initiator. A similar hostname did not."
+  }
+}

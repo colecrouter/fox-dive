@@ -1,0 +1,22 @@
+[
+  {
+    "key": "unocssRuntime",
+    "package": "@unocss/runtime",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "uno.global.js",
+      "attributify.global.js",
+      "mini.global.js",
+      "core.global.js",
+      "full.global.js"
+    ],
+    "specificity": "distinctive",
+    "reason": "A script URL points to an UnoCSS browser runtime build on an npm CDN."
+  }
+]

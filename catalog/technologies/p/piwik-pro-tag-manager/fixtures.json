@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script>const node = document.createElement('script'); node.src = 'https://fixture.containers.piwik.pro/' + containerId + '.js'; document.head.insertBefore(node, null); configure(window,\"ppms\",[\"tm\",\"cm\"]);</script>",
+    "<script>const node = document.createElement('script'); node.src = '//fixture.containers.piwik.pro/' + containerId + '.js'; document.head.insertBefore(node, null); configure(window,\"ppms\",[\"tm\",\"cm\"]);</script>"
+  ],
+  "negative": [
+    "<script>const node = document.createElement('script'); node.src = 'https://fixture.containers.piwik.pro/ppms.js'; document.head.insertBefore(node, null);</script>",
+    "<script>const node = document.createElement('script'); node.src = 'https://fixture.piwik.pro/ppms.js'; document.head.insertBefore(node, null);</script>",
+    "<script src=\"https://fixture.containers.piwik.pro/ppms.js\"></script>",
+    "<script>const node = document.createElement('script'); node.src = 'https://fixture.containers.piwik.pro.example.invalid/' + id + '.js'; document.head.insertBefore(node, null); configure(window,\"ppms\",[\"tm\",\"cm\"]);</script>",
+    "<script type=\"text/plain\">const node = document.createElement('script'); node.src = 'https://fixture.containers.piwik.pro/' + containerId + '.js'; document.head.insertBefore(node, null); configure(window,\"ppms\",[\"tm\",\"cm\"]);</script>",
+    "<script>/* const node = document.createElement('script'); node.src = 'https://fixture.containers.piwik.pro/' + containerId + '.js'; document.head.insertBefore(node, null); configure(window,\"ppms\",[\"tm\",\"cm\"]); */</script>"
+  ]
+}

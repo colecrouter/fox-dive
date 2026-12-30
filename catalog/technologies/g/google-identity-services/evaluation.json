@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Google Identity Services script timing without a declaration",
+    "expected": true,
+    "source": "Synthetic timing using a documented distribution URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://accounts.google.com/gsi/client",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Google Identity Services script URL fetched as data",
+    "expected": false,
+    "source": "Synthetic timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://accounts.google.com/gsi/client",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Google Identity Services adjacent resource in script timing",
+    "expected": false,
+    "source": "Synthetic timing path control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://accounts.google.com/gsi/style",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script src=\"/chunk-418.js\" data-rspack=\"store:chunk-418\"></script>",
+    "<script src=\"/assets/lazy.js?v=dev\" data-rspack=\"survey:chunk-lazy\"></script>"
+  ],
+  "negative": [
+    "<script src=\"/chunk-418.js\" data-webpack=\"store:chunk-418\"></script>",
+    "<div data-rspack=\"store:chunk-418\"></div>",
+    "<script src=\"/chunk-418.js\" data-rspack=\"\"></script>",
+    "<script data-rspack=\"store:chunk-418\"></script>",
+    "<script src=\"/bundle.js\" data-rspack=\"false\"></script>",
+    "<script src=\"/bundle.js\" data-rspack=\"shop:chunk-\"></script>",
+    "<script type=\"application/json\" src=\"/bundle.js\" data-rspack=\"shop:chunk-8\"></script>"
+  ]
+}

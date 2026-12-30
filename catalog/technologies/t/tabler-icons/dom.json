@@ -1,0 +1,8 @@
+[
+  {
+    "key": "tablerIconSvg",
+    "reason": "Inline SVG with Tabler Icons base and namespaced icon classes.",
+    "specificity": "distinctive",
+    "selector": "svg.tabler-icon:is([class^=\"tabler-icon-\"],[class*=\" tabler-icon-\"]):not([class~=\"tabler-icon-\"])"
+  }
+]

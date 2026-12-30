@@ -1,0 +1,23 @@
+[
+  {
+    "key": "unocssRings",
+    "customPropertyPrefix": "--un-ring-",
+    "minimum": 4,
+    "specificity": "supporting",
+    "reason": "Styles declare several UnoCSS-namespaced ring properties."
+  },
+  {
+    "key": "unocssSpacing",
+    "customPropertyPrefix": "--un-border-spacing-",
+    "minimum": 2,
+    "specificity": "supporting",
+    "reason": "Styles declare UnoCSS-namespaced border spacing properties."
+  },
+  {
+    "key": "unocssTransforms",
+    "customPropertyPrefix": "--un-translate-",
+    "minimum": 3,
+    "specificity": "supporting",
+    "reason": "Styles declare UnoCSS-namespaced translation properties."
+  }
+]

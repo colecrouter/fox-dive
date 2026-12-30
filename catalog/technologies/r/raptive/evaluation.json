@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "Ad script after removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ads.adthrive.com/sites/abcdef0123456789abcdef01/ads.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch alone",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ads.adthrive.com/sites/abcdef0123456789abcdef01/ads.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Lookalike domain",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ads.adthrive.com.example.com/sites/abcdef0123456789abcdef01/ads.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated script on the publisher host",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ads.adthrive.com/sites/abcdef0123456789abcdef01/other.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-hexadecimal site segment",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ads.adthrive.com/sites/preview/ads.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

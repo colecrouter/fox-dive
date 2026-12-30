@@ -24,5 +24,14 @@
       "name": "server",
       "equals": "cloudfront"
     }
+  },
+  {
+    "key": "cloudfrontDeliveryTiming",
+    "reason": "The document reports CloudFront point-of-presence, request and viewer timing metrics.",
+    "serverTiming": [
+      "cdn-pop",
+      "cdn-rid",
+      "cdn-downstream-fbl"
+    ]
   }
 ]

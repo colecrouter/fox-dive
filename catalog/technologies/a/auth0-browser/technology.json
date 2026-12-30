@@ -1,0 +1,12 @@
+{
+  "name": "Auth0 Browser SDKs",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "authentication"
+  ],
+  "description": "Browser SDKs for integrating Auth0 authentication.",
+  "website": "https://auth0.com/docs/libraries",
+  "status": "supported"
+}

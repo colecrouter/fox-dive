@@ -1,0 +1,15 @@
+{
+  "name": "Vite",
+  "description": "Frontend development server and production build tool.",
+  "website": "https://vite.dev/",
+  "package": "vite",
+  "structuralReason": "Vite's production preload helper dispatches a cancelable vite:preloadError event.",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "bundler"
+  ],
+  "status": "supported",
+  "icon": "icon.svg"
+}

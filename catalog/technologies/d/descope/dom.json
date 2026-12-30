@@ -1,0 +1,8 @@
+[
+  {
+    "key": "descopeFlowElement",
+    "selector": "descope-wc[project-id^=\"P\"][flow-id]:not([project-id=\"P\"],[flow-id=\"\"])",
+    "reason": "Page declares a Descope component with a project and a flow.",
+    "specificity": "distinctive"
+  }
+]

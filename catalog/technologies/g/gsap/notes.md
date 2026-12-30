@@ -13,3 +13,7 @@ Additional npm distributions of 3.1.1, 3.5.1, 3.10.4 and 3.13.0 retained 8/8 rea
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/gsap.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## CDN evidence
+
+The GSAP 3.13.0 npm archive supplies the checked core entry points. A standalone ScrollTrigger or Draggable declaration alone does not establish that the core is present. See the [upstream distribution](https://github.com/greensock/GSAP/blob/3.13.0/package.json). Resource Timing accepts script requests after the declaration is removed. Fixtures test absent initialization, nearby packages, lookalike hosts and wrong asset types. Self-hosted copies and anonymous bundles fall outside this CDN rule.

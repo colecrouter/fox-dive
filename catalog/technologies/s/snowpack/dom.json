@@ -1,0 +1,8 @@
+[
+  {
+    "key": "hmrClient",
+    "specificity": "distinctive",
+    "reason": "A module script declares the Snowpack hot-reload client.",
+    "selector": "script[type='module' i]:is([src='_snowpack/hmr-client.js'], [src$='/_snowpack/hmr-client.js']:not([src*='?'], [src*='#'], [src^='data:' i], [src^='blob:' i]), [src^='/_snowpack/hmr-client.js?'], [src^='/_snowpack/hmr-client.js#'])"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "Parcel 1.12.5 and 2.16.4 generate identifiable module registries in the surveyed browser builds. Some scope-hoisted bundles may omit the registry."
+  }
+}

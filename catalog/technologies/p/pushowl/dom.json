@@ -1,0 +1,20 @@
+[
+  {
+    "key": "pushOwlManifest",
+    "reason": "A web app manifest link explicitly declares PushOwl.",
+    "specificity": "distinctive",
+    "selector": "link[rel~=\"manifest\"][data-pushowl-manifest=\"true\"][href]:not([href=\"\"])"
+  },
+  {
+    "key": "pushOwlThemeConfig",
+    "reason": "An inline Shopify theme configuration declares PushOwl settings.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "window.pushowlSubdomain",
+        "window.pushowlGUID",
+        "window.pushowlConfigUrl"
+      ]
+    }
+  }
+]

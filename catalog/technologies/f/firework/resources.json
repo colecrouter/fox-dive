@@ -1,0 +1,35 @@
+[
+  {
+    "key": "fireworkFeedLoader",
+    "hosts": [
+      "asset.fwcdn3.com"
+    ],
+    "tag": "script",
+    "path": "/js/embed-feed.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Firework playlist loader is present."
+  },
+  {
+    "key": "fireworkCombinedLoader",
+    "hosts": [
+      "asset.fwcdn3.com"
+    ],
+    "tag": "script",
+    "path": "/js/fwn.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "The Firework combined widget loader is present."
+  },
+  {
+    "key": "fireworkLegacyFeedLoader",
+    "hosts": [
+      "asset.fwcdn2.com"
+    ],
+    "tag": "script",
+    "path": "/js/embed-feed.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Firework Shopify playlist loader is present."
+  }
+]

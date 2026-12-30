@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://chat.quickcep.com/initQuickChat.js?platform=shopify\"></script>",
+    "<script src=\"//chat.quickcep.com/initQuickChat.js\"></script>"
+  ],
+  "negative": [
+    "<script type=\"AllowJs\" src=\"https://chat.quickcep.com/initQuickChat.js\"></script>",
+    "<script src=\"https://chat.quickcep.com/other.js\"></script>",
+    "<script src=\"https://chat.quickcep.com.example.net/initQuickChat.js\"></script>"
+  ]
+}

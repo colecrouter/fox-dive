@@ -1,0 +1,24 @@
+[
+  {
+    "key": "brevoConversationsWidget",
+    "hosts": [
+      "conversations-widget.brevo.com"
+    ],
+    "tag": "script",
+    "path": "/brevo-conversations.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Brevo Conversations chat loader is present."
+  },
+  {
+    "key": "brevoConversationsCdn",
+    "hosts": [
+      "cdn.brevo.com"
+    ],
+    "tag": "script",
+    "path": "/js/brevo-conversations.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Brevo Conversations chat loader is present."
+  }
+]

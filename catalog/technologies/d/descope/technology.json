@@ -1,0 +1,13 @@
+{
+  "name": "Descope",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "authentication",
+    "ui"
+  ],
+  "description": "Browser SDKs and web components for Descope authentication flows.",
+  "website": "https://www.descope.com",
+  "status": "supported"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "vanChatStoreRoot",
+    "reason": "A VanChat root declares the shop domain.",
+    "specificity": "distinctive",
+    "selector": "div#vanchat-root[data-shop-domain]:not([data-shop-domain=\"\"])"
+  }
+]

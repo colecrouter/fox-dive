@@ -1,0 +1,25 @@
+[
+  {
+    "key": "staticLoader",
+    "hosts": [
+      "static.criteo.net",
+      "static.criteo.com"
+    ],
+    "path": "/js/ld/ld.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "Criteo OneTag loader script at /js/ld/ld.js."
+  },
+  {
+    "key": "dynamicLoader",
+    "hosts": [
+      "dynamic.criteo.com"
+    ],
+    "path": "/js/ld/ld.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "Criteo OneTag loader script at /js/ld/ld.js."
+  }
+]

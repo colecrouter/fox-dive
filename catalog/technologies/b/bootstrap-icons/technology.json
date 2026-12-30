@@ -1,0 +1,14 @@
+{
+  "name": "Bootstrap Icons",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "icons"
+  ],
+  "description": "SVG icon collection distributed as individual icons, a sprite, and an icon font.",
+  "website": "https://icons.getbootstrap.com/",
+  "icon": "icon.svg",
+  "status": "supported",
+  "library": true
+}

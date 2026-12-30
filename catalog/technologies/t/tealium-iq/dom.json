@@ -4,5 +4,11 @@
     "specificity": "distinctive",
     "selector": "script:is([src^=\"https://tags.tiqcdn.com/utag/\"],[src^=\"//tags.tiqcdn.com/utag/\"])[src$=\"/utag.js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
     "reason": "Tealium iQ browser script declared with the vendor loader URL."
+  },
+  {
+    "key": "tealiumIqSyncScript",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://tags.tiqcdn.com/utag/\"],[src^=\"//tags.tiqcdn.com/utag/\"])[src$=\"/utag.sync.js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
+    "reason": "Tealium iQ synchronous script declared with its vendor loader URL."
   }
 ]

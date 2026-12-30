@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "Descope script timing without a declaration",
+    "expected": true,
+    "source": "Synthetic timing using a documented distribution URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://descopecdn.com/npm/@descope/web-component@3.34.0/dist/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Descope script URL fetched as data",
+    "expected": false,
+    "source": "Synthetic timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://descopecdn.com/npm/@descope/web-component@3.34.0/dist/index.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Descope adjacent resource in script timing",
+    "expected": false,
+    "source": "Synthetic timing path control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://descopecdn.com/npm/@example/sign-in@1.0.0/dist/index.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Descope WebJS binding in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://descopecdn.com/npm/@descope/web-js-sdk@1.36.0/dist/index.umd.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Descope WebJS binding fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://descopecdn.com/npm/@descope/web-js-sdk@1.36.0/dist/index.umd.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

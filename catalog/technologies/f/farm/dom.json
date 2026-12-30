@@ -1,0 +1,8 @@
+[
+  {
+    "key": "entryResource",
+    "specificity": "distinctive",
+    "reason": "An external script carries the Farm resource marker.",
+    "selector": "script[src][data-farm-resource='true']:not([src=''])"
+  }
+]

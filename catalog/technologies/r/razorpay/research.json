@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Standard Checkout and the embedded Payment Button have distinct paths. Neither establishes that a transaction took place."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Script timing covered the checkout loader and two Payment Button paths. A fetch and another host remained clear."
+  }
+}

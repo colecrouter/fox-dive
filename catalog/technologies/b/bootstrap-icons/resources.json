@@ -1,0 +1,19 @@
+[
+  {
+    "key": "bootstrapIconsFont",
+    "package": "bootstrap-icons",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "font/bootstrap-icons.css",
+      "font/bootstrap-icons.min.css"
+    ],
+    "reason": "Bootstrap Icons font stylesheet on an npm CDN.",
+    "specificity": "distinctive"
+  }
+]

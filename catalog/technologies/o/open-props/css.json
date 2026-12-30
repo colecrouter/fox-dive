@@ -1,0 +1,23 @@
+[
+  {
+    "key": "openPropsElastic",
+    "customPropertyPrefix": "--ease-elastic-",
+    "minimum": 6,
+    "specificity": "supporting",
+    "reason": "Styles declare several Open Props elastic easing tokens."
+  },
+  {
+    "key": "openPropsSquish",
+    "customPropertyPrefix": "--ease-squish-",
+    "minimum": 4,
+    "specificity": "supporting",
+    "reason": "Styles declare several Open Props squish easing tokens."
+  },
+  {
+    "key": "openPropsSlide",
+    "customPropertyPrefix": "--animation-slide-",
+    "minimum": 4,
+    "specificity": "supporting",
+    "reason": "Styles declare several Open Props slide animation tokens."
+  }
+]

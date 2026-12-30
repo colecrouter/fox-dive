@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The affiliate loader uses the exact rw.js path on r.wdfl.co. Neighboring scripts and links alone are insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A script request qualified without a surviving element. Fetching the same path as data did not."
+  }
+}

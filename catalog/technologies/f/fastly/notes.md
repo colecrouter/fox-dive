@@ -17,3 +17,7 @@ One development pass retained 3/3 positives with 0/6 control activations. The ad
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/fastly.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Facility-qualified cache nodes
+
+The [delivery node identifier](https://www.fastly.com/documentation/reference/http/http-headers/X-Served-By/) can include a hyphen and four letters between the location and the numeric suffix. Public documents at www.fastly.com and docs.rs exhibited mixed old and new node formats. Keep the matching location codes and aligned cache state and hit counters. Unknown node shapes and mismatched list lengths still abstain.

@@ -13,6 +13,13 @@
         "tailwindInset"
       ],
       "specificity": "distinctive"
+    },
+    {
+      "allOf": [
+        "tailwindRotationAxes",
+        "tailwindDropShadow"
+      ],
+      "specificity": "distinctive"
     }
   ]
 }

@@ -67,6 +67,22 @@ test("reject repeated, malformed, or overweight timing signals", () => {
 	);
 });
 
+test("only a complete provider timing signature can qualify on its own", () => {
+	for (const [id, names] of [
+		["cloudflare", ["cfEdge", "cfCacheStatus", "cfOrigin"]],
+		["amazon-cloudfront", ["cdn-rid", "cdn-downstream-fbl", "cdn-pop"]],
+	] as const) {
+		const timing = (owner: string, serverTiming: string[]) =>
+			compile([
+				{ ...example, id: owner, combinations: undefined, checks: [{ ...check, serverTiming }] },
+			]).rules[0].signals.network;
+		assert.equal(timing(id, [...names]), "distinctive");
+		assert.equal(timing("other", [...names]), "supporting");
+		assert.equal(timing(id, names.slice(0, 2)), "supporting");
+		assert.equal(timing(id, ["cdn-pop", "edge", "origin"]), "supporting");
+	}
+});
+
 test("same-origin image plans require a weak asset vote", () => {
 	const asset = {
 		key: "asset",

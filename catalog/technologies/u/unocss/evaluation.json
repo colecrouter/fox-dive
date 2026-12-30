@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Package request without its element",
+    "source": "Synthetic resource timing for https://cdn.jsdelivr.net/npm/@unocss/runtime@66.15.0/uno.global.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@unocss/runtime@66.15.0/uno.global.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Package path on a lookalike host",
+    "source": "Synthetic resource timing for https://cdn.jsdelivr.net/npm/@unocss/runtime@66.15.0/uno.global.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.example.invalid/npm/@unocss/runtime@66.15.0/uno.global.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "key": "auth0SpaScript",
+    "hosts": [
+      "cdn.auth0.com"
+    ],
+    "tag": "script",
+    "path": "/js/auth0-spa-js/2.9/auth0-spa-js.production.js",
+    "initiator": "script",
+    "reason": "Script URL matches the Auth0 SPA SDK on the Auth0 CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "auth0SpaHistoricScript",
+    "hosts": [
+      "cdn.auth0.com"
+    ],
+    "tag": "script",
+    "path": "/js/auth0-spa-js/1.0/auth0-spa-js.production.js",
+    "initiator": "script",
+    "reason": "Script URL matches the Auth0 SPA SDK on the Auth0 CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "auth0JsScript",
+    "hosts": [
+      "cdn.auth0.com"
+    ],
+    "tag": "script",
+    "path": "/js/auth0/{version}/auth0.min.js",
+    "initiator": "script",
+    "reason": "Script URL matches Auth0.js on the Auth0 CDN.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "auth0JsLegacyAlias",
+    "hosts": [
+      "cdn.auth0.com"
+    ],
+    "tag": "script",
+    "path": "/js/auth0/9.26/auth0.min.js",
+    "initiator": "script",
+    "reason": "Script URL matches Auth0.js on the Auth0 CDN.",
+    "specificity": "distinctive"
+  }
+]

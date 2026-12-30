@@ -1,0 +1,59 @@
+[
+  {
+    "pattern": "Single named hop",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "via": "1.1 Varnish"
+    },
+    "source": "Original simulated document header example"
+  },
+  {
+    "pattern": "Explicit banner",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "server": "Varnish"
+    },
+    "source": "Original simulated document header example"
+  },
+  {
+    "pattern": "Generic cache hit",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "x-cache": "HIT"
+    },
+    "source": "Original simulated document header example"
+  },
+  {
+    "pattern": "Lookalike proxy",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "via": "1.1 varnish.example.org"
+    },
+    "source": "Original simulated document header example"
+  },
+  {
+    "pattern": "Other hops",
+    "expected": false,
+    "html": "",
+    "responseHeaders": {
+      "via": "1.1 cache-a, 1.1 varnish"
+    },
+    "source": "Original simulated document header example"
+  },
+  {
+    "pattern": "CDN and named hop",
+    "expected": true,
+    "html": "",
+    "responseHeaders": {
+      "via": "1.1 varnish",
+      "x-served-by": "cache-lhr1245-LHR",
+      "x-cache": "HIT",
+      "x-cache-hits": "1"
+    },
+    "source": "Original simulated document header example"
+  }
+]

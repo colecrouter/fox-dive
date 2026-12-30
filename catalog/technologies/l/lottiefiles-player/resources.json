@@ -1,0 +1,18 @@
+[
+  {
+    "key": "lottieFilesDistribution",
+    "specificity": "distinctive",
+    "reason": "The LottieFiles player package is declared or requested from an npm CDN.",
+    "package": "@lottiefiles/lottie-player",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/lottie-player.js"
+    ]
+  }
+]

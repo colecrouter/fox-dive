@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A configured descope-wc element declares a project ID and flow on the same node. A generic login form has neither."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The Web Component and WebJS SDK have different versioned filenames on the Descope CDN."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Both distributions qualified in synthetic script requests. A data fetch and neighboring paths did not."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Compare self-hosted WebJS clients with component wrappers before detecting bundles."
+  }
+}

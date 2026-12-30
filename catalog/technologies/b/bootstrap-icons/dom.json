@@ -1,0 +1,8 @@
+[
+  {
+    "key": "bootstrapIconsSprite",
+    "selector": "svg.bi use:not([*|href$=\"#\"],[*|href*=\"?\"],[*|href*=\"#/\"],[*|href^=\"data:\" i],[*|href^=\"blob:\" i]):is([href^=\"bootstrap-icons.svg#\"],[href*=\"/bootstrap-icons.svg#\"],:not([href]):is([*|href^=\"bootstrap-icons.svg#\"],[*|href*=\"/bootstrap-icons.svg#\"]))",
+    "reason": "Bootstrap Icons class with a reference to its named SVG sprite.",
+    "specificity": "distinctive"
+  }
+]

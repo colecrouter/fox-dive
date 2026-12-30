@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The conversion loader is ct/core.js on s.pinimg.com. Generic share and image assets do not establish the tag."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The loader and versioned event endpoint have separate initiators. Tracking requests ignore query values. Adjacent paths and user lookups fail the endpoint check."
+  }
+}

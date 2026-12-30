@@ -1,0 +1,19 @@
+[
+  {
+    "key": "motionScript",
+    "specificity": "identifying",
+    "reason": "Motion script from the motion npm package.",
+    "package": "motion",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/motion.js",
+      "dist/motion.dev.js"
+    ]
+  }
+]

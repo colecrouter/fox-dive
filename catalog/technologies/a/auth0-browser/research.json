@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The SPA and Auth0.js distributions use different CDN directories and names. The tested aliases and full versions exclude generic OAuth links and forms."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The historical and current SPA paths and both Auth0.js URL forms qualified in script timing. A data fetch is insufficient."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Verify bundled SDKs against Auth0 Lock and other clients using the same protocol."
+  }
+}

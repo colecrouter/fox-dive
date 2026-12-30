@@ -1,0 +1,74 @@
+[
+  {
+    "pattern": "script timing for https://securepubads.g.doubleclick.net/tag/js/gpt.js?v=1",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://securepubads.g.doubleclick.net/tag/js/gpt.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://www.googletagservices.com/tag/js/gpt.js?v=1",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.googletagservices.com/tag/js/gpt.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://googletagservices.com/tag/js/gpt.js?v=1",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://googletagservices.com/tag/js/gpt.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://pagead2.googlesyndication.com/tag/js/gpt.js?v=1",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pagead2.googlesyndication.com/tag/js/gpt.js?v=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch timing for https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The three verified runtime packages are Canvas, Canvas Lite and WebGL2. A canvas or .riv URL alone is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "All three packages activated from retained script requests. Data fetches did not."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Compare bundled Canvas Single and framework wrappers before attributing self-hosted runtime code."
+  }
+}

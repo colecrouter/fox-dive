@@ -1,0 +1,13 @@
+{
+  "name": "Brevo Conversations",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable customer support chat widget.",
+  "website": "https://www.brevo.com",
+  "status": "supported",
+  "icon": "icon.svg"
+}

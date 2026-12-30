@@ -1,0 +1,10 @@
+{
+  "javascript": {
+    "status": "investigated",
+    "reason": "The session configuration and paired base paths co-occur in the same object in 4.22.1, 4.24.13 and 5.0.0-beta.32. Split objects and string callbacks abstain."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A generic session path can be implemented independently. A request to /api/auth/session is insufficient to identify the client."
+  }
+}

@@ -378,6 +378,7 @@ test("a versioned or keyed script can be declared and observed under one signal"
 		["/v{digits}/app.js", "/v7/app.js"],
 		["/v{version}/app.js", "/v7.1.0/app.js"],
 		["/{version}/bundle.", "/1.2.3/bundle.min.js"],
+		["/sites/{hex24}/asset.js", "/sites/" + "aF".repeat(12) + "/asset.js"],
 		["/{hex32}.min.js", "/" + "a".repeat(32) + ".min.js"],
 	]) {
 		const filter = pattern.endsWith(".") ? { prefix: pattern } : { path: pattern };

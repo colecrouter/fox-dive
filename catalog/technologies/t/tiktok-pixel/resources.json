@@ -1,0 +1,13 @@
+[
+  {
+    "key": "pixelLoader",
+    "hosts": [
+      "analytics.tiktok.com"
+    ],
+    "path": "/i18n/pixel/events.js",
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "TikTok Pixel loader script at /i18n/pixel/events.js."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Paddle Billing checkout link with retained SDK timing",
+    "expected": true,
+    "html": "<a href=\"#\" class=\"paddle_button\" data-transaction-id=\"txn_example\">Pay invoice</a>",
+    "requests": [
+      {
+        "name": "https://cdn.paddle.com/paddle/v2/paddle.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing and original declarative checkout link"
+  },
+  {
+    "pattern": "Paddle Billing checkout link with SDK URL fetched as data",
+    "expected": false,
+    "html": "<a href=\"#\" class=\"paddle_button\" data-transaction-id=\"txn_example\">Pay invoice</a>",
+    "requests": [
+      {
+        "name": "https://cdn.paddle.com/paddle/v2/paddle.js",
+        "initiatorType": "fetch"
+      }
+    ],
+    "source": "Synthetic Resource Timing and original declarative checkout link"
+  }
+]

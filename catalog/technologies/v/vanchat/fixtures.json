@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<div id=\"vanchat-root\" data-shop-domain=\"store.example.com\"></div>",
+    "<div id=\"vanchat-root\" data-shop-domain=\"sample.myshopify.com\"><iframe></iframe></div>"
+  ],
+  "negative": [
+    "<div id=\"vanchat-root\"></div>",
+    "<div id=\"other\" data-shop-domain=\"store.example.com\"></div>",
+    "<a href=\"https://vanchat.app/\">Chat</a>"
+  ]
+}

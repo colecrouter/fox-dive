@@ -21,3 +21,7 @@ One iteration reached 5/8 and 0/7 false positives at 22:39:40 UTC. Both gains we
 Started at 06:35 UTC from `4276ca5`. The frozen development cases retained 5/8 positives and 0/5 control activations. Final coverage including additional cases was 6/9 with the same controls.
 
 Checked @tailwindcss/browser 4.3.5 dist/index.global.js and the package entry declaration. Replaced the broad version prefix. The three class-only misses still lack compiler attribution. The synthetic unpkg compiler request matched after tag removal. Compiled site CSS need not request a browser compiler.
+
+## Ring-free builds
+
+[Axis rotation](https://tailwindcss.com/docs/rotate) and [drop shadows](https://tailwindcss.com/docs/filter-drop-shadow) can survive in a v4 build without ring utilities. A local Tailwind CSS 4.3.5 build with rotations on three axes and a colored drop shadow produced three axis names plus size, alpha and color under the drop-shadow prefix. Windi CSS 3.5.6 also produced all three axes but only a bare `--tw-drop-shadow`. UnoCSS 66.15.0 Wind3 and Wind4 used a different namespace. Require both groups in readable declarations. A single filter or repeated property alone is insufficient. The original GitHub stylesheet miss was a disclosed development example. A copied namespace can still qualify.

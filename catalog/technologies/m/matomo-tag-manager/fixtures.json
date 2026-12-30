@@ -1,7 +1,9 @@
 {
   "positive": [
     "<script async src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\"></script>",
-    "<script async src=\"//cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\"></script>"
+    "<script async src=\"//cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\"></script>",
+    "<script>window._mtm ||= []; window._mtm.push({'mtm.startTime': Date.now(), event: 'mtm.Start'}); const tag = document.createElement('script'); tag.src = '/js/container_Fixture1.js'; document.head.append(tag);</script>",
+    "<script>window._mtm ||= []; window._mtm.push({'mtm.startTime': Date.now(), event: 'mtm.Start'}); const tag = document.createElement('script'); tag.src = 'https://cdn.matomo.cloud/fixture.matomo.cloud/container_Fixture1.js'; document.head.append(tag);</script>"
   ],
   "negative": [
     "<script async src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/matomo.js\"></script>",
@@ -10,6 +12,10 @@
     "<a href=\"https://cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\">SDK example</a>",
     "<script src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/matomo.js?redirect=/fixture.matomo.cloud/container_AbC123.js\"></script>",
     "<script src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/container_demo/../matomo.js\"></script>",
-    "<script>window._mtm = [];</script>"
+    "<script>window._mtm = [];</script>",
+    "<script>window._mtm ||= []; window._mtm.push({'mtm.startTime': Date.now(), event: 'mtm.Start'});</script>",
+    "<script>window._paq ||= []; window._paq.push(['trackPageView']); const tag = document.createElement('script'); tag.src = '/js/matomo.js'; document.head.append(tag);</script>",
+    "<script>const tag = document.createElement('script'); tag.src = '/js/container_Fixture1.js'; document.head.append(tag);</script>",
+    "<script type=\"application/json\">window._mtm ||= []; window._mtm.push({'mtm.startTime': Date.now(), event: 'mtm.Start'}); const tag = document.createElement('script'); tag.src = '/js/container_Fixture1.js'; document.head.append(tag);</script>"
   ]
 }

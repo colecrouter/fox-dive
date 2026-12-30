@@ -1,0 +1,18 @@
+{
+  "positive": [
+    "<script src=\"catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"catalog/view/theme/default/stylesheet/stylesheet.css\">",
+    "<script src=\"/shop/catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"https://assets.example.test/shop/catalog/view/stylesheet/stylesheet.css\">",
+    "<script src=\"/catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"/catalog/view/theme/default/stylesheet/stylesheet.css\">",
+    "<script src=\"catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"catalog/view/stylesheet/stylesheet.css\">"
+  ],
+  "negative": [
+    "<script src=\"/catalog/view/javascript/common.js\"></script>",
+    "<link rel=\"stylesheet\" href=\"/catalog/view/stylesheet/stylesheet.css\">",
+    "<script src=\"/admin/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"/admin/view/stylesheet/stylesheet.css\">",
+    "<script src=\"/assets/common.js\"></script><link rel=\"stylesheet\" href=\"/assets/stylesheet.css\">",
+    "<script src=\"/catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"/catalog/view/stylesheet/stylesheet.css.bak\">",
+    "<script src=\"/preview?file=/catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"/preview#file=/catalog/view/stylesheet/stylesheet.css\">",
+    "<script src=\"/catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"/preview?file=/catalog/view/stylesheet/stylesheet.css\">",
+    "<script src=\"/catalog/view/javascript/common.js\"></script><link rel=\"stylesheet\" href=\"/files?url=/catalog/view/theme/default/stylesheet/stylesheet.css\">"
+  ]
+}

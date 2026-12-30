@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The conversion loader has a numeric account segment under libtrc/unip. Publisher recommendation widgets cannot identify this pixel."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The script and the separate unip logging endpoint qualified in timing. Other log paths and nonnumeric account segments did not."
+  }
+}

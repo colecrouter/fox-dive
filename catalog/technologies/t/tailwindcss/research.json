@@ -6,5 +6,9 @@
   "timing": {
     "status": "investigated",
     "reason": "The synthetic unpkg compiler request matched after tag removal. Compiled site CSS need not request a browser compiler."
+  },
+  "css": {
+    "status": "investigated",
+    "reason": "Compared ring-free Tailwind CSS 4.3.5 with Windi CSS 3.5.6 and UnoCSS 66.15.0. Smaller or unreadable builds can omit either group."
   }
 }

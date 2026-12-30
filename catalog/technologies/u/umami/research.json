@@ -2,5 +2,9 @@
   "timing": {
     "status": "investigated",
     "reason": "Replayed a removed resource in Chromium with an inert intercepted response. A retained timing entry indicates a request, not initialization."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "A nonempty website ID and host override with query exclusion identify a configured tracker more precisely than the generic filename or website ID alone."
   }
 }

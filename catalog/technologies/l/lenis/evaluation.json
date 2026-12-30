@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Browser package script after declaration removal",
+    "expected": true,
+    "source": "Synthetic Resource Timing using a published browser package URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/lenis@1.3.32/dist/lenis.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same package URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/lenis@1.3.32/dist/lenis.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Lenis stylesheet in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "Lenis stylesheet fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

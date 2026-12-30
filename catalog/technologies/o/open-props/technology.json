@@ -1,0 +1,14 @@
+{
+  "name": "Open Props",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "styling"
+  ],
+  "description": "CSS design tokens for colors, sizing, motion and other styling primitives.",
+  "website": "https://open-props.style/",
+  "package": "open-props",
+  "status": "supported",
+  "icon": "icon.svg"
+}

@@ -4,5 +4,18 @@
     "specificity": "distinctive",
     "selector": "script:is([src^=\"https://cdn.matomo.cloud/\"],[src^=\"//cdn.matomo.cloud/\"])[src*=\".matomo.cloud/container_\"][src$=\".js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
     "reason": "Matomo Tag Manager browser script declared with the vendor loader URL."
+  },
+  {
+    "key": "matomoContainerBootstrap",
+    "specificity": "distinctive",
+    "reason": "Inline Matomo Tag Manager bootstrap declares the startup event and a container script.",
+    "probe": {
+      "inlineAll": [
+        "mtm.startTime",
+        "'mtm.Start'",
+        "/container_",
+        "createElement("
+      ]
+    }
   }
 ]

@@ -32,7 +32,7 @@
 				"enum": ["http/1.0", "http/1.1", "h2", "h3"]
 			},
 			"serverTiming": {
-				"description": "Require all listed names among the first 128 navigation metrics. Only cfWorker can stand alone. Groups are supporting.",
+				"description": "Require all listed names among the first 128 navigation metrics. Only cfWorker and reviewed provider signatures can stand alone. Other groups are supporting.",
 				"type": "array",
 				"items": {
 					"type": "string",
@@ -71,11 +71,12 @@
 				],
 				"properties": {
 					"present": {
-						"description": "Match one allowed field by presence only. The value must be a single valid token and is never returned as an identifier.",
+						"description": "Match one allowed field by presence only. Envoy service time requires decimal milliseconds. The value must be a single valid token and is never returned as an identifier.",
 						"enum": [
 							"x-akamai-request-id",
 							"x-amz-cf-id",
 							"x-aspnet-version",
+							"x-envoy-upstream-service-time",
 							"x-nf-request-id",
 							"x-railway-request-id",
 							"x-vercel-id"
@@ -89,6 +90,7 @@
 						"description": "Lowercase response field to compare with equals. Choose a field on the allowlist.",
 						"enum": [
 							"server",
+							"via",
 							"x-powered-by",
 							"x-nextjs-cache",
 							"x-sveltekit-page",

@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Initializer request",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://chat.quickcep.com/initQuickChat.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Metadata fetch",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://chat.quickcep.com/initQuickChat.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

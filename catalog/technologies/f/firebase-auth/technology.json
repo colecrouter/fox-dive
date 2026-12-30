@@ -1,0 +1,12 @@
+{
+  "name": "Firebase Authentication",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "authentication"
+  ],
+  "description": "Firebase’s client SDK for authentication and federated sign-in.",
+  "website": "https://firebase.google.com/products/auth",
+  "status": "supported"
+}

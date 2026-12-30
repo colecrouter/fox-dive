@@ -1,0 +1,8 @@
+[
+  {
+    "key": "applePayShopCapabilities",
+    "reason": "Shopify declares an Apple Pay shop capabilities configuration.",
+    "specificity": "distinctive",
+    "selector": "script#apple-pay-shop-capabilities[type=\"application/json\"]:not([src]):not(:empty)"
+  }
+]

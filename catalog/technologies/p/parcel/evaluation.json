@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Legacy loader registry",
+    "expected": true,
+    "js": "function load(){}load.isParcelRequire=true;load.Module=Module;load.register=function(key,fn){registry[key]=fn};",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Generated global registry",
+    "expected": true,
+    "js": "let g=globalThis,r=g.parcelRequireb02a;if(!r){(r=function(k){return modules[k]}).register=function(k,f){modules[k]=f};g.parcelRequireb02a=r}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Shared API names on different loaders",
+    "expected": false,
+    "js": "function a(){}function b(){}a.isParcelRequire=true;a.Module=Module;b.register=()=>{};",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Unrelated loader methods",
+    "expected": false,
+    "js": "function r(){}r.Module=Module;r.register=()=>{};",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Similar global with no registry",
+    "expected": false,
+    "js": "let load=getLoader();globalThis.parcelRequireabcd=load;",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Similar collection with no global",
+    "expected": false,
+    "js": "let load;const store={};store.parcelRequireb02a=load;(load=function(){}).register=()=>{};",
+    "source": "Original synthetic browser build example"
+  }
+]

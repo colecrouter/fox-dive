@@ -60,6 +60,10 @@ The [packaged icon credits](apps/extension/public/ICON-CREDITS.txt) include the 
 
 The giscus favicon is a Twemoji derivative under CC BY 4.0. The [packaged credits](apps/extension/public/ICON-CREDITS.txt) record the source and upstream modification.
 
+The Envoy Proxy popup icon uses the Simple Icons 16.41.0 path under CC0 1.0, with a monochrome fill. See the [packaged credits](apps/extension/public/ICON-CREDITS.txt).
+
+The Vite and Snowpack popup marks come from the credited Simple Icons collection. Farm, Parcel, Rspack and Turbopack use original letter badges. Bootstrap Icons, Iconify Icon, Lucide and Tabler Icons use original illustrations. These drawings use the project MIT license.
+
 ## Fingerprint inputs
 
 The [reference workflow](docs/fingerprints.md) records package names, releases, source URLs, integrity values and upstream license labels in catalogue locks. The generated notice lists direct production references and comparison packages separately from bundled software. Some inputs only inform collision checks.

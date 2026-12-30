@@ -2,13 +2,19 @@
   "positive": [
     "<script async src=\"https://tags.tiqcdn.com/utag/fixture/main/prod/utag.js\"></script>",
     "<script async src=\"https://tags.tiqcdn.com/utag/fixture/main/qa/utag.js\"></script>",
-    "<script async src=\"//tags.tiqcdn.com/utag/fixture/main/prod/utag.js\"></script>"
+    "<script async src=\"//tags.tiqcdn.com/utag/fixture/main/prod/utag.js\"></script>",
+    "<script async src=\"https://tags.tiqcdn.com/utag/fixture/main/prod/utag.sync.js\"></script>",
+    "<script async src=\"//tags.tiqcdn.com/utag/fixture/main/prod/utag.sync.js\"></script>"
   ],
   "negative": [
     "<script async src=\"https://tags.tiqcdn.com/utag/fixture/main/prod/utag.1.js\"></script>",
     "<script async src=\"https://collect.tealiumiq.com/event\"></script>",
     "<script async src=\"https://tags.tiqcdn.com.example.invalid/utag/fixture/main/prod/utag.js\"></script>",
     "<a href=\"https://tags.tiqcdn.com/utag/fixture/main/prod/utag.js\">SDK example</a>",
-    "<script>window.utag_data = {};</script>"
+    "<script>window.utag_data = {};</script>",
+    "<script src=\"https://tags.tiqcdn.com/utag/fixture/main/prod/utag.sync.js.map\"></script>",
+    "<script src=\"https://tags.tiqcdn.com/other/fixture/main/prod/utag.sync.js\"></script>",
+    "<script src=\"https://fixture.invalid/utag/fixture/main/prod/utag.sync.js\"></script>",
+    "<script src=\"https://tags.tiqcdn.com/utag/fixture/main/prod/utag.js?ref=/utag.sync.js\"></script>"
   ]
 }

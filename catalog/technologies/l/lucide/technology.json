@@ -1,0 +1,14 @@
+{
+  "name": "Lucide",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "icons"
+  ],
+  "description": "Open-source SVG icon library with vanilla JavaScript and framework integrations.",
+  "website": "https://lucide.dev/",
+  "icon": "icon.svg",
+  "status": "supported",
+  "library": true
+}

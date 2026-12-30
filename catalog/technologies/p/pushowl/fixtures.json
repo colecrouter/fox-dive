@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<link rel=\"manifest\" data-pushowl-manifest=\"true\" href=\"/app.webmanifest\">",
+    "<link rel=\"manifest\" data-pushowl-manifest=\"true\" href=\"blob:https://example.org/demo\">",
+    "<script>window.pushowlSubdomain=\"demo\";window.pushowlGUID=\"id\";window.pushowlConfigUrl=\"/config\"</script>"
+  ],
+  "negative": [
+    "<link rel=\"manifest\" href=\"/manifest.json\">",
+    "<link rel=\"manifest\" href=\"/manifest.json\" data-pushowl-manifest=\"false\">",
+    "<script src=\"https://cdn.shopify.com/extensions/a/other/assets/pushowl-shopify.js\"></script>",
+    "<script src=\"https://other.invalid/extensions/demo/pushowl-200/assets/pushowl-shopify.js\"></script>",
+    "<script>window.pushowlSubdomain=\"demo\";window.pushowlGUID=\"id\"</script><script>window.pushowlConfigUrl=\"/config\"</script>",
+    "<script>const readme=\"window.pushowlSubdomain window.pushowlGUID window.pushowlConfigUrl\"</script>"
+  ]
+}

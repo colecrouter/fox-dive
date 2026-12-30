@@ -1,0 +1,24 @@
+[
+  {
+    "key": "customerIoJourneysUs",
+    "hosts": [
+      "assets.customer.io"
+    ],
+    "tag": "script",
+    "path": "/assets/track.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Customer.io Journeys Web SDK loader is present."
+  },
+  {
+    "key": "customerIoJourneysEu",
+    "hosts": [
+      "assets.customer.io"
+    ],
+    "tag": "script",
+    "path": "/assets/track-eu.js",
+    "initiator": "script",
+    "specificity": "identifying",
+    "reason": "The Customer.io Journeys EU Web SDK loader is present."
+  }
+]

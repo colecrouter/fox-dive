@@ -1,0 +1,29 @@
+[
+  {
+    "key": "pinterestTagCore",
+    "reason": "A script declares or requests the Pinterest Tag loader.",
+    "specificity": "distinctive",
+    "hosts": [
+      "s.pinimg.com"
+    ],
+    "tag": "script",
+    "path": "/ct/core.js",
+    "initiator": "script"
+  },
+  {
+    "key": "pinterestTagEvent",
+    "reason": "A request targets the Pinterest Tag event endpoint.",
+    "specificity": "distinctive",
+    "hosts": [
+      "ct.pinterest.com"
+    ],
+    "tag": "request",
+    "path": "/v3/",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon",
+      "img"
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "pattern": "WorkOS AuthKit tenant document",
+    "expected": true,
+    "source": "Synthetic document URL based on WorkOS hosted AuthKit documentation",
+    "documentUrl": "https://example.authkit.app/sign-in",
+    "html": "<form><input name=\"email\"><button>Continue</button></form>"
+  },
+  {
+    "pattern": "AuthKit apex hostname",
+    "expected": false,
+    "source": "Synthetic document URL based on WorkOS hosted AuthKit documentation",
+    "documentUrl": "https://authkit.app/sign-in",
+    "html": "<form><input name=\"email\"><button>Continue</button></form>"
+  },
+  {
+    "pattern": "Nested hostname",
+    "expected": false,
+    "source": "Synthetic document URL based on WorkOS hosted AuthKit documentation",
+    "documentUrl": "https://preview.example.authkit.app/sign-in",
+    "html": "<form><input name=\"email\"><button>Continue</button></form>"
+  },
+  {
+    "pattern": "Tenant hostname embedded in an unrelated domain",
+    "expected": false,
+    "source": "Synthetic document URL based on WorkOS hosted AuthKit documentation",
+    "documentUrl": "https://example.authkit.app.example.org/sign-in",
+    "html": "<form><input name=\"email\"><button>Continue</button></form>"
+  },
+  {
+    "pattern": "Generic sign-in page on a custom domain",
+    "expected": false,
+    "source": "Synthetic document URL based on WorkOS hosted AuthKit documentation",
+    "documentUrl": "https://login.example.org/sign-in",
+    "html": "<form><input name=\"email\"><button>Continue</button></form>"
+  }
+]

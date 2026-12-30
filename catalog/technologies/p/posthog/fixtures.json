@@ -3,11 +3,19 @@
     "<script async src=\"https://us-assets.i.posthog.com/static/array.js\"></script>",
     "<script defer src=\"https://eu-assets.i.posthog.com/static/1.380.0/array.js\"></script>",
     "<script src=\"https://cdn.jsdelivr.net/npm/posthog-js@1.467.13/dist/array.js\"></script>",
-    "<script src=\"https://eu-assets.i.posthog.com/static/1/array.js?v=1\"></script>"
+    "<script src=\"https://eu-assets.i.posthog.com/static/1/array.js?v=1\"></script>",
+    "<script>window.config={posthogKey:\"phc_demo\",posthogHost:\"/telemetry\"}</script>",
+    "<script>const app={posthogHost:\"/api\",posthogKey:\"phc_project\"}</script>"
   ],
   "negative": [
     "<script src=\"https://unpkg.com/posthog-js@1.467.13/dist/conversations.js\"></script>",
     "<script src=\"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js\"></script>",
-    "<script src=\"https://eu-assets.i.posthog.com/static/1.380.0/recorder.js\"></script>"
+    "<script src=\"https://eu-assets.i.posthog.com/static/1.380.0/recorder.js\"></script>",
+    "<script>const x={posthogKey:\"\",posthogHost:\"/analytics\"}</script>",
+    "<script>const x={posthogKey:\"phc_example\"}</script><script>const y={posthogHost:\"/analytics\"}</script>",
+    "<script type=\"application/json\">{\"posthogKey\":\"phc_example\",\"posthogHost\":\"/metrics\"}</script>",
+    "<script>const lesson='posthogKey posthogHost \"phc_example\"'</script>",
+    "<script>const app={posthogKey:\"\",posthogHost:\"/api\",example:\"phc_demo\"}</script>",
+    "<script>const app={otherposthogKey:\"phc_demo\",posthogHost:\"/api\"}</script>"
   ]
 }

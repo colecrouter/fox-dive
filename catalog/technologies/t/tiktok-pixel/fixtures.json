@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script async src=\"https://analytics.tiktok.com/i18n/pixel/events.js\"></script>",
+    "<script async src=\"//analytics.tiktok.com/i18n/pixel/events.js?sdkid=TESTPIXEL\"></script>",
+    "<script>const pixelScript = document.createElement(\"script\"); pixelScript.src = \"https://analytics.tiktok.com/i18n/pixel/events.js\"; ttq.load(\"TESTPIXEL\");</script>"
+  ],
+  "negative": [
+    "<script async src=\"https://www.tiktok.com/embed.js\"></script>",
+    "<script async src=\"https://analytics.tiktok.com/i18n/pixel/events.js.map\"></script>",
+    "<script async src=\"https://analytics.tiktok.com.example/i18n/pixel/events.js\"></script>",
+    "<link rel=\"preconnect\" href=\"https://analytics.tiktok.com\">",
+    "<script>const example = 'document.createElement(\"script\"); ttq.load(\"TESTPIXEL\"); https://analytics.tiktok.com/i18n/pixel/events.js';</script>",
+    "<script>const pixelScript = document.createElement(\"script\"); pixelScript.src = \"https://analytics.tiktok.com.example/i18n/pixel/events.js\"; ttq.load(\"TESTPIXEL\");</script>",
+    "<script>const pixelScript = document.createElement(\"script\"); pixelScript.src = \"https://analytics.tiktok.com/i18n/pixel/events.js\";</script>"
+  ]
+}

@@ -1,9 +1,14 @@
 {
   "positive": [
     "<script src=\"https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js\"></script>",
-    "<script src=\"https://applepay.cdn-apple.com/jsapi/1.3.8/apple-pay-sdk.js\"></script>"
+    "<script src=\"https://applepay.cdn-apple.com/jsapi/1.3.8/apple-pay-sdk.js\"></script>",
+    "<script type=\"application/json\" id=\"apple-pay-shop-capabilities\">{\"merchantCapabilities\":[\"supports3DS\"],\"supportedNetworks\":[\"visa\"]}</script>"
   ],
   "negative": [
-    "<script src=\"https://www.paypal.com/sdk/js?components=applepay\"></script>"
+    "<script src=\"https://www.paypal.com/sdk/js?components=applepay\"></script>",
+    "<script>ApplePaySession.canMakePayments()</script>",
+    "<script id=\"apple-pay-shop-capabilities\" type=\"application/json\"></script>",
+    "<script type=\"application/json\">{\"merchantCapabilities\":[\"supports3DS\"]}</script>",
+    "<img alt=\"Apple Pay\" src=\"/payment-options/apple-pay.svg\">"
   ]
 }

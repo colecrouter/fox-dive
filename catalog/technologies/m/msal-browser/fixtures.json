@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<script async src=\"https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js\"></script>",
+    "<script async src=\"https://alcdn.msftauth.net/browser/2.3.0/js/msal-browser.min.js\"></script>",
+    "<script async src=\"https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.js\"></script>"
+  ],
+  "negative": [
+    "<form action=\"/login\"><input name=\"email\" autocomplete=\"username\"><input type=\"password\" autocomplete=\"current-password\"><button>Sign in</button></form>",
+    "<a href=\"/authorize?response_type=code&amp;client_id=demo&amp;scope=openid\">Continue with SSO</a>",
+    "<script src=\"https://alcdn.msauth.net/browser/1.4.18/js/msal.min.js\"></script>",
+    "<script src=\"https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js.map\"></script>",
+    "<script src=\"https://example.org/browser/2.35.0/js/msal-browser.min.js\"></script>",
+    "<a href=\"https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=demo\">Continue with Microsoft</a>",
+    "<script src=\"https://accounts.google.com/gsi/client\"></script>"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The development server and the production HTML build both declare an external script with the Farm resource marker."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "The runtime could provide a signal when the marked script declaration is absent. Ownership and release variation need more testing."
+  }
+}

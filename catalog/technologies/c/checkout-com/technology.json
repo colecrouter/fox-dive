@@ -1,0 +1,12 @@
+{
+  "name": "Checkout.com Flow",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Checkout.com\u2019s embedded payment interface.",
+  "website": "https://www.checkout.com",
+  "status": "supported"
+}

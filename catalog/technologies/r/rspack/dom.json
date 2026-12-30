@@ -1,0 +1,8 @@
+[
+  {
+    "key": "chunkScript",
+    "specificity": "distinctive",
+    "reason": "A script carries the Rspack chunk loader marker.",
+    "selector": "script[src][data-rspack*=\":chunk-\"]:not([src=\"\"],[data-rspack$=\":chunk-\"])"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "Parcel",
+  "description": "Web application bundler with built-in asset transformation.",
+  "website": "https://parceljs.org/",
+  "package": "parcel",
+  "layers": ["build"],
+  "functions": ["bundler"],
+  "status": "supported",
+  "icon": "icon.svg",
+  "structuralReason": "A Parcel module registry exposes its branded loader and registration methods."
+}

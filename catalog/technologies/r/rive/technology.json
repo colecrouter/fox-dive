@@ -1,0 +1,15 @@
+{
+  "name": "rive",
+  "label": "Rive",
+  "website": "https://rive.app/",
+  "package": "@rive-app/canvas",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "animation"
+  ],
+  "status": "supported",
+  "library": true,
+  "icon": "icon.svg"
+}

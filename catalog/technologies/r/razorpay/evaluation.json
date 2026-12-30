@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "script timing for https://checkout.razorpay.com/v1/checkout.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout.razorpay.com/v1/checkout.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "script timing for https://checkout.razorpay.com/v1/payment-button.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout.razorpay.com/v1/payment-button.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "script timing for https://cdn.razorpay.com/static/widget/payment-button.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.razorpay.com/static/widget/payment-button.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "img timing for https://checkout.razorpay.com/v1/checkout.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout.razorpay.com/v1/checkout.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "fetch timing for https://checkout.razorpay.com/v1/checkout.js",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://checkout.razorpay.com/v1/checkout.js",
+        "initiatorType": "fetch"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

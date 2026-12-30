@@ -34,5 +34,89 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "EU HTTP V2 ingestion",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api.eu.amplitude.com/2/httpapi",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "US batch ingestion",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api2.amplitude.com/batch",
+        "initiatorType": "beacon"
+      }
+    ]
+  },
+  {
+    "pattern": "Same-origin proxy with a generic batch route",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://example.invalid/batch",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Amplitude replay configuration request",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://sr-client-cfg.amplitude.com/config",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Image targeting HTTP V2 ingestion",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://api2.amplitude.com/2/httpapi",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "Amplitude Analytics Browser npm build in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.55.3/lib/scripts/amplitude-min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Amplitude Analytics Browser npm build fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.55.3/lib/scripts/amplitude-min.js",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]

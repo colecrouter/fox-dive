@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Require the lottie-player element with a source and the matching script filename. A dotlottie-player and an unrelated script alone are controls."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The @lottiefiles/lottie-player distribution is distinct from the lottie-web renderer."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A removed component loader still qualified by script timing. Fetching it as data and requesting the sibling renderer abstained."
+  }
+}

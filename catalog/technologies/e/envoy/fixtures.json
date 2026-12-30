@@ -1,0 +1,17 @@
+{
+  "positive": [
+    {
+      "envoyDeclaration": true
+    },
+    {
+      "envoyDeclaration": true,
+      "expressDeclaration": true
+    },
+    {
+      "envoyServiceTime": true
+    }
+  ],
+  "negative": [
+    "<main>Envoy Proxy</main>"
+  ]
+}

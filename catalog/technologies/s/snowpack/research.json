@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Snowpack 3.8.8 injects a namespaced HMR module declaration in development. The default production HTML lacks it."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Generic browser modules from the default production build provide insufficient attribution. Optional production plugins need a separate survey."
+  }
+}

@@ -1,11 +1,14 @@
 [
   {
     "key": "affirm",
+    "specificity": "distinctive",
+    "reason": "The Affirm.js SDK for promotional messaging or checkout is declared or observed.",
     "hosts": [
-      "cdn1.affirm.com"
+      "cdn1.affirm.com",
+      "cdn1-sandbox.affirm.com"
     ],
     "tag": "script",
-    "reason": "Affirm script.",
-    "specificity": "distinctive"
+    "path": "/js/v2/affirm.js",
+    "initiator": "script"
   }
 ]

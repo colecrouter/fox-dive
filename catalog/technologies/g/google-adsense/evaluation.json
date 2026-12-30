@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "script timing for https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123",
+    "source": "Synthetic resource timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "fetch timing for https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "script timing for https://pagead2.googlesyndication.com/tag/js/gpt.js",
+    "source": "Synthetic resource timing",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://pagead2.googlesyndication.com/tag/js/gpt.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

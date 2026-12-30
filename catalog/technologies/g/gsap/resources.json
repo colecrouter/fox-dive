@@ -1,0 +1,20 @@
+[
+  {
+    "key": "gsapScript",
+    "specificity": "identifying",
+    "reason": "GSAP script from the gsap npm package.",
+    "package": "gsap",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/gsap.js",
+      "dist/gsap.min.js",
+      "index.js"
+    ]
+  }
+]

@@ -41,3 +41,7 @@ The [publisher's four-color logomark](https://brand.posthog.com/logo/posthog-log
 At 05:39 UTC on `981d491`, the freeze matched 13/13 positives and 0/6 controls. All fixed outcomes held. The added cases matched 1/1 positives and 0/1 controls.
 
 The installed posthog-js 1.467.13 `array.no-external` build creates the browser global. Its loaded callback verifies opt-out with page capture and remote flags disabled. All four runtime checks gave a Confirmed finding without service requests. An opted-out Mixpanel 2.88.0 client aliased as `posthog` activated only the shared loaded flag for this detector. It correctly identified Mixpanel alone. SDK initialization gives no evidence of collected events. Private or renamed exports can still escape this probe.
+
+## First-party configuration declaration
+
+[PostHog reverse proxies](https://posthog.com/docs/advanced/proxy) can use an arbitrary path on a site's own domain. The compact `posthogKey` setting must start with the double-quoted [project token](https://posthog.com/docs/settings/projects) prefix. Require a `posthogHost` field in the same inline script. This is evidence of a client declaration. Different quoting or whitespace can hide this form. The rule does not read out the token or assume an event was sent. Inert JSON, path names and a key without the host setting are insufficient. Fields can be renamed or appear in different objects within one script. The initial case was a disclosed Nuxt deployment.

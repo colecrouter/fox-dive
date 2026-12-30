@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A Universal Tracking Tag script uses the dedicated impactcdn host and a JavaScript filename. Exclude query and fragment imitations."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The PageLoad endpoint on trkapi.impact.com identifies a tracking attempt without exposing its parameters. Custom tracking domains may be missed."
+  }
+}

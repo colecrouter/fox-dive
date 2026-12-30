@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A placement needs both a nonempty key and locale. A checkout iframe and payment artwork do not establish this messaging widget."
+  }
+}

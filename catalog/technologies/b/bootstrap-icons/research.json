@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "A named sprite with a fragment and the bi SVG class works with href and legacy xlink:href. An unrelated sprite and class-only markup abstain."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The two font stylesheet paths in the bootstrap-icons package distinguish the icon font from the Bootstrap framework."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A retained link request can recover the icon font after removal. The framework stylesheet is a separate product."
+  }
+}

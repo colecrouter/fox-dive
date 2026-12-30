@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Require the storefront common script together with a version 3 default theme or version 4 stylesheet. Admin assets, individual paths and query or fragment imitations fail the pairing."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script async src=\"https://assets.customer.io/assets/track.js\"></script>",
+    "<script async src=\"https://assets.customer.io/assets/track-eu.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://assets.example.test/assets/track.js\"></script>",
+    "<script async src=\"https://assets.customer.io/assets/track.js.map\"></script>",
+    "<a href=\"https://e.customeriomail.com/example\">Read more</a>"
+  ]
+}

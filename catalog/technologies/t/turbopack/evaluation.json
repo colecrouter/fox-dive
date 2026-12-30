@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Browser module registration",
+    "expected": true,
+    "js": "(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push([typeof document === \"object\" ? document.currentScript : void 0, 18, m => m.s([])]);",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Multiple registered factories",
+    "expected": true,
+    "js": "(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push([\"object\"==typeof document?document.currentScript:void 0,1,function(m){m.exports=2},2,c=>c.i(1)]);",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Framework feature flag only",
+    "expected": false,
+    "js": "if (process.env.TURBOPACK) loadAssets();",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "A webpack-compatible queue",
+    "expected": false,
+    "js": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[42],{18:function(m){m.exports=1}}]);",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "A local queue object",
+    "expected": false,
+    "js": "function local(globalThis){(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push([typeof document===\"object\"?document.currentScript:void 0,1,m=>m.s([])])}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Event queue with same name",
+    "expected": false,
+    "js": "(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push([\"loaded\",18,()=>{}]);",
+    "source": "Original synthetic browser build example"
+  }
+]

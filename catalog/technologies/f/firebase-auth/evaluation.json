@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "Firebase Authentication script timing without a declaration",
+    "expected": true,
+    "source": "Synthetic timing using a documented distribution URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Firebase Authentication script URL fetched as data",
+    "expected": false,
+    "source": "Synthetic timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Firebase Authentication adjacent resource in script timing",
+    "expected": false,
+    "source": "Synthetic timing path control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Firebase Authentication compat build in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Firebase Authentication compat build fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

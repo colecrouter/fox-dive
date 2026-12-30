@@ -1,0 +1,8 @@
+[
+  {
+    "key": "cloudfrontDistributionHost",
+    "documentSubdomain": "cloudfront.net",
+    "reason": "The document is on a default CloudFront distribution hostname.",
+    "specificity": "distinctive"
+  }
+]

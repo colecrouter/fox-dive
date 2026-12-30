@@ -1,0 +1,8 @@
+[
+  {
+    "key": "authkitHostedPage",
+    "documentSubdomain": "authkit.app",
+    "specificity": "distinctive",
+    "reason": "The current page is on a WorkOS AuthKit tenant hostname."
+  }
+]

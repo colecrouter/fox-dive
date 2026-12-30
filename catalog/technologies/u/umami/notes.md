@@ -15,3 +15,9 @@ One iteration. On fixed inputs, 2/3 positives and 0/5 controls matched. On added
 ## Popup icon
 
 [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/umami.svg), CC0 1.0. Brand trademarks belong to their respective owners. Path optimized with SVGO.
+
+## Custom tracker declarations
+
+The [tracker configuration reference](https://docs.umami.is/docs/tracker-configuration) describes the website ID, host override, and query exclusion. Require all three on one script so ordinary scripts carrying only a website ID remain controls. This identifies an integration declaration before initialization.
+
+TODO: Find runtime or bundle evidence for minimal custom loaders that specify only a website ID.

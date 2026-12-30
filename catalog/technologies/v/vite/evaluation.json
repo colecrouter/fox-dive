@@ -1,0 +1,44 @@
+[
+  {
+    "pattern": "Cancelable production preload event",
+    "expected": true,
+    "js": "function report(err){const notice=new Event(\"vite:preloadError\",{cancelable:true});notice.payload=err;window.dispatchEvent(notice)}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Minified preload dispatcher",
+    "expected": true,
+    "js": "let e=new Event(\"vite:preloadError\",{cancelable:!0});window.dispatchEvent(e)",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Consumer subscribed to event",
+    "expected": false,
+    "js": "window.addEventListener(\"vite:preloadError\",()=>location.reload())",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Unrelated dispatch",
+    "expected": false,
+    "js": "const e=new Event(\"vite:preloadError\",{cancelable:true});window.dispatchEvent(other)",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Local event constructor",
+    "expected": false,
+    "js": "function stub(Event){const e=new Event(\"vite:preloadError\",{cancelable:true});window.dispatchEvent(e)}",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "No cancelable option",
+    "expected": false,
+    "js": "const e=new Event(\"vite:preloadError\");window.dispatchEvent(e)",
+    "source": "Original synthetic browser build example"
+  },
+  {
+    "pattern": "Rebound variable",
+    "expected": false,
+    "js": "let e=new Event(\"vite:preloadError\",{cancelable:true});e=other;window.dispatchEvent(e)",
+    "source": "Original synthetic browser build example"
+  }
+]

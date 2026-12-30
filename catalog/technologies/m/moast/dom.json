@@ -1,0 +1,26 @@
+[
+  {
+    "key": "moastShopifyEscaped",
+    "reason": "Shopify’s web pixel configuration declares the Moast event endpoint.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "window.webPixelsManager.init(",
+        "webPixelsConfigList",
+        "\\\"endpoint\\\":\\\"https:\\/\\/m.moast.io\\/apps\\/moast\\/event\\\""
+      ]
+    }
+  },
+  {
+    "key": "moastShopify",
+    "reason": "Shopify’s web pixel configuration declares the Moast event endpoint.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "window.webPixelsManager.init(",
+        "webPixelsConfigList",
+        "\\\"endpoint\\\":\\\"https://m.moast.io/apps/moast/event\\\""
+      ]
+    }
+  }
+]

@@ -142,5 +142,77 @@
         "initiatorType": "fetch"
       }
     ]
+  },
+  {
+    "pattern": "Regional major loader after script removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://us-assets.i.posthog.com/static/1/array.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Regional major loader downloaded as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://us-assets.i.posthog.com/static/1/array.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Pinned regional loader after script removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://eu-assets.i.posthog.com/static/1.380.0/array.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Pinned regional loader downloaded as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://eu-assets.i.posthog.com/static/1.380.0/array.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Packaged PostHog client after script removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/posthog-js@1.467.13/dist/array.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Packaged PostHog client downloaded as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/posthog-js@1.467.13/dist/array.js",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]

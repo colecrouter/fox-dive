@@ -1,0 +1,13 @@
+{
+  "name": "Moast",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing",
+    "analytics"
+  ],
+  "description": "Shoppable video and analytics for online stores.",
+  "website": "https://www.moast.io/",
+  "status": "supported"
+}

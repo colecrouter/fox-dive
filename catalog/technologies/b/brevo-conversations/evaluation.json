@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Script timing for brevoConversationsWidget",
+    "source": "https://help.brevo.com/hc/en-us/articles/7831106865810-Install-the-chat-widget-manually-on-any-website",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://conversations-widget.brevo.com/brevo-conversations.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Script timing for brevoConversationsCdn",
+    "source": "https://help.brevo.com/hc/en-us/articles/7831106865810-Install-the-chat-widget-manually-on-any-website",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.brevo.com/js/brevo-conversations.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch of the loader URL",
+    "source": "https://help.brevo.com/hc/en-us/articles/7831106865810-Install-the-chat-widget-manually-on-any-website",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://conversations-widget.brevo.com/brevo-conversations.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

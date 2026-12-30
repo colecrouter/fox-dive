@@ -1,0 +1,14 @@
+{
+  "name": "Snowpack",
+  "description": "ES module development server and frontend build tool.",
+  "website": "https://www.snowpack.dev/",
+  "package": "snowpack",
+  "layers": [
+    "build"
+  ],
+  "functions": [
+    "bundler"
+  ],
+  "status": "supported",
+  "icon": "icon.svg"
+}

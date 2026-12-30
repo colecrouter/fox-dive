@@ -1,0 +1,12 @@
+{
+  "name": "QuickCEP",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Customer support and chat for online stores.",
+  "website": "https://apps.shopify.com/quickcep",
+  "status": "supported"
+}

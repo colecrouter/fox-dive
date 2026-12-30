@@ -1,0 +1,8 @@
+[
+  {
+    "key": "devClient",
+    "specificity": "distinctive",
+    "reason": "A module script declares the Vite development client.",
+    "selector": "script[type='module' i]:is([src='@vite/client'], [src$='/@vite/client']:not([src*='?'], [src*='#'], [src^='data:' i], [src^='blob:' i]), [src^='/@vite/client?'], [src^='/@vite/client#'])"
+  }
+]

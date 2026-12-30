@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The two documented CDN hosts expose minified and unminified MSAL Browser files in a versioned browser directory. Generic authorization links do not qualify."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Both filenames qualified in script timing. Fetches as data and adjacent paths remained clear."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Sample recent npm releases and compare against other Microsoft identity clients."
+  }
+}

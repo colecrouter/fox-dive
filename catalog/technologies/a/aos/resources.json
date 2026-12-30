@@ -1,0 +1,34 @@
+[
+  {
+    "key": "aosScript",
+    "specificity": "identifying",
+    "reason": "AOS script from the aos npm package.",
+    "package": "aos",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/aos.js"
+    ]
+  },
+  {
+    "key": "aosStylesheet",
+    "specificity": "identifying",
+    "reason": "AOS stylesheet from the aos npm package.",
+    "package": "aos",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "dist/aos.css"
+    ]
+  }
+]

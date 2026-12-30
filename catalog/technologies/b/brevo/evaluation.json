@@ -22,5 +22,29 @@
         "initiatorType": "script"
       }
     ]
+  },
+  {
+    "pattern": "Legacy automation SDK after script removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sibautomation.com/sa.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy automation SDK downloaded as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sibautomation.com/sa.js",
+        "initiatorType": "fetch"
+      }
+    ]
   }
 ]

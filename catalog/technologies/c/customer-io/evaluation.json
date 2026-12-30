@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Script timing for customerIoJourneysUs",
+    "source": "https://docs.customer.io/integrations/data-in/connections/javascript/legacy-js/getting-started/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.customer.io/assets/track.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Script timing for customerIoJourneysEu",
+    "source": "https://docs.customer.io/integrations/data-in/connections/javascript/legacy-js/getting-started/",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.customer.io/assets/track-eu.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch of the loader URL",
+    "source": "https://docs.customer.io/integrations/data-in/connections/javascript/legacy-js/getting-started/",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://assets.customer.io/assets/track.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -307,9 +307,11 @@ export function discover(
 						? /^\d+/.exec(rest)
 						: token === "{version}"
 							? /^\d+\.\d+\.\d+/.exec(rest)
-							: token === "{hex32}"
-								? /^[a-f0-9]{32}/i.exec(rest)
-								: null;
+							: token === "{hex24}"
+								? /^[a-f0-9]{24}/i.exec(rest)
+								: token === "{hex32}"
+									? /^[a-f0-9]{32}/i.exec(rest)
+									: null;
 				if (!value) return false;
 				rest = rest.slice(value[0].length);
 				literal = segment.slice(end);

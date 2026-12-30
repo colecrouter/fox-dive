@@ -1,0 +1,12 @@
+{
+  "name": "PushOwl",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Web push and marketing tools for Shopify.",
+  "website": "https://apps.shopify.com/pushowl",
+  "status": "supported"
+}

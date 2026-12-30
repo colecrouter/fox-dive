@@ -1,0 +1,13 @@
+{
+  "name": "Rybbit",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Web and product analytics.",
+  "website": "https://rybbit.com",
+  "status": "supported",
+  "icon": "icon.svg"
+}

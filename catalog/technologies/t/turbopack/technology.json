@@ -1,0 +1,10 @@
+{
+  "name": "Turbopack",
+  "layers": ["build"],
+  "functions": ["bundler"],
+  "description": "JavaScript and TypeScript bundler integrated with Next.js.",
+  "website": "https://nextjs.org/docs/app/api-reference/turbopack",
+  "status": "supported",
+  "icon": "icon.svg",
+  "structuralReason": "A browser chunk registers a script, module ID and factory on the global Turbopack queue."
+}

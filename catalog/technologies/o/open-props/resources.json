@@ -1,0 +1,21 @@
+[
+  {
+    "key": "openPropsDistribution",
+    "package": "open-props",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "stylesheet"
+    ],
+    "files": [
+      "open-props.min.css",
+      "open-props.shadow.min.css",
+      "easings.min.css",
+      "animations.min.css"
+    ],
+    "specificity": "distinctive",
+    "reason": "A stylesheet URL points to an Open Props token build on an npm CDN."
+  }
+]

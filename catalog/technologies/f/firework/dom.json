@@ -1,0 +1,8 @@
+[
+  {
+    "key": "fireworkConfiguredFeed",
+    "selector": "fw-embed-feed[channel]:not([channel=\"\"])",
+    "reason": "A Firework feed element declares a channel.",
+    "specificity": "distinctive"
+  }
+]

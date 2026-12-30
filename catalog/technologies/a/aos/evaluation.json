@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Browser package script after declaration removal",
+    "expected": true,
+    "source": "Synthetic Resource Timing using a published browser package URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/aos@2.3.4/dist/aos.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Same package URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/aos@2.3.4/dist/aos.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "AOS stylesheet in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css",
+        "initiatorType": "link"
+      }
+    ]
+  },
+  {
+    "pattern": "AOS stylesheet fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script async src=\"https://scripts.simpleanalyticscdn.com/latest.js\"></script>",
+    "<script async src=\"//scripts.simpleanalyticscdn.com/latest.js\" data-hostname=\"demo.example.invalid\"></script>"
+  ],
+  "negative": [
+    "<script src=\"/latest.js\" data-hostname=\"demo.example.invalid\"></script>",
+    "<script src=\"https://scripts.simpleanalyticscdn.com/latest.js.map\"></script>",
+    "<script src=\"https://scripts.simpleanalyticscdn.com.example.invalid/latest.js\"></script>"
+  ]
+}

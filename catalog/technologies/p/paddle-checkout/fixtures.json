@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><a href=\"#\" class=\"paddle_button\" data-items='[{\"priceId\":\"pri_example\",\"quantity\":1}]'>Subscribe</a>",
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><a href=\"#\" class=\"paddle_button\" data-transaction-id=\"txn_example\">Pay invoice</a>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><div id=\"pricing\"></div>",
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><script>Paddle.Initialize({ token: \"test_example\" });</script>",
+    "<a href=\"#\" class=\"paddle_button\" data-items='[{\"priceId\":\"pri_example\",\"quantity\":1}]'>Subscribe</a>",
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><a href=\"#\" class=\"paddle_button\" data-product=\"42\">Classic checkout</a>",
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><a href=\"#\" class=\"paddle_button\" data-items=\"[]\">Checkout placeholder</a>",
+    "<script src=\"https://cdn.paddle.com/paddle/v2/paddle.js\"></script><img class=\"paddle_button\" src=\"/payment-icons/paddle.svg\" alt=\"Paddle\">",
+    "<script src=\"https://cdn.paddle.com.example.org/paddle/v2/paddle.js\"></script><a href=\"#\" class=\"paddle_button\" data-transaction-id=\"txn_example\">Pay invoice</a>"
+  ]
+}

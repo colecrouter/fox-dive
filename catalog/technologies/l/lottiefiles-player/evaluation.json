@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "LottieFiles player web component in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "LottieFiles player web component fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Sibling renderer in Resource Timing",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

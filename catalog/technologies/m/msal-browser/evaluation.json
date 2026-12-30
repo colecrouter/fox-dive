@@ -1,0 +1,62 @@
+[
+  {
+    "pattern": "MSAL Browser script timing without a declaration",
+    "expected": true,
+    "source": "Synthetic timing using a documented distribution URL",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "MSAL Browser script URL fetched as data",
+    "expected": false,
+    "source": "Synthetic timing initiator control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "MSAL Browser adjacent resource in script timing",
+    "expected": false,
+    "source": "Synthetic timing path control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://alcdn.msauth.net/browser/1.4.18/js/msal.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unminified MSAL Browser in Resource Timing after element removal",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Unminified MSAL Browser fetched as data",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://alcdn.msauth.net/browser/2.35.0/js/msal-browser.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -4,12 +4,14 @@ export const presenceFields = [
 	"x-akamai-request-id",
 	"x-amz-cf-id",
 	"x-aspnet-version",
+	"x-envoy-upstream-service-time",
 	"x-nf-request-id",
 	"x-railway-request-id",
 	"x-vercel-id",
 ];
 export const responseFields = [
 	"server",
+	"via",
 	"x-powered-by",
 	"x-nextjs-cache",
 	"x-sveltekit-page",
@@ -22,13 +24,12 @@ export const responseFields = [
 ];
 
 // Presence checks never return an identifier or expose it to a catalogue predicate.
-function marker(value: unknown) {
-	return typeof value === "string" &&
-		value.length <= 256 &&
-		/^[^,\s]+$/.test(value.trim()) &&
-		!/[\r\n]/.test(value)
-		? "present"
-		: "";
+function marker(name: string, value: unknown) {
+	if (typeof value !== "string" || value.length > 256 || /[\r\n]/.test(value)) return "";
+	// Use a numeric placeholder so a redacted offline header passes the same
+	// grammar as a live response. Never carry the actual duration into scoring.
+	if (name === "x-envoy-upstream-service-time") return /^\d{1,16}$/.test(value.trim()) ? "0" : "";
+	return /^[^,\s]+$/.test(value.trim()) ? "present" : "";
 }
 
 function single(headers: Header[], name: string) {
@@ -55,7 +56,7 @@ function fastlyChain(headers: Header[]) {
 		hits?.length === nodes.length &&
 		nodes.every(
 			(node, i) =>
-				/^cache-([a-z]{3})[0-9]{1,10}-\1$/.test(node) &&
+				/^cache-([a-z]{3})(?:-[a-z]{4})?[0-9]{1,10}-\1$/.test(node) &&
 				/^(hit|miss)$/.test(states[i]) &&
 				/^\d{1,16}$/.test(hits[i]),
 		)
@@ -75,7 +76,7 @@ export function responseSignals(
 		if ("present" in check) {
 			if (!presenceFields.includes(check.present)) continue;
 			const fields = headers.filter((h) => h.name?.toLowerCase() === check.present);
-			if (fields.length === 1 && marker(fields[0].value)) signals[check.key] = true;
+			if (fields.length === 1 && marker(check.present, fields[0].value)) signals[check.key] = true;
 			continue;
 		}
 		if (!("name" in check) || !responseFields.includes(check.name)) continue;
@@ -109,6 +110,6 @@ export function selectedHeaders(data: unknown) {
 			/[\r\n]/.test(value)
 		)
 			throw Error("Unsupported response field or value.");
-		return { name, value: presence ? marker(value) : value };
+		return { name, value: presence ? marker(name.toLowerCase(), value) : value };
 	});
 }

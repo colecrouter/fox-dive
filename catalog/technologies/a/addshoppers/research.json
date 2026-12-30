@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The loader is widget_async.js under the widget directory on shop.pe. The same filename on a shared asset host is insufficient."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A retained script request to that original URL can identify the widget. A redirect destination on a shared CDN cannot."
+  }
+}

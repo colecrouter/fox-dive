@@ -9,3 +9,11 @@ One iteration on the expanded development set moved from 0/4 to 4/4 positives wi
 Started 2026-12-21 23:06 UTC. Frozen baseline matched 4/4 positives and 0/6 controls. [Reference](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/standard-logs-reference.html). Viewer responses may preserve a CloudFront ID behind another proxy. A generic Amazon request ID alone is insufficient. Accept an explicit CloudFront server declaration, not copied error text. Actual failed navigations remain unavailable to the extension. Compare normal, forwarded and absent declarations. Shared proxies can strip or forge headers. No independent deployment validation.
 
 One development pass retained 4/4 positives with 0/6 control activations. Added cases matched 4/4 positives and 0/4 controls. Secondary findings across the set included Caddy, Express, Vercel, nginx.
+
+## Ordinary document timing
+
+Require `cdn-pop`, `cdn-rid` and `cdn-downstream-fbl` together in navigation Server-Timing. [AWS response header policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-response-headers-policies.html) show this group on hits and misses. The policy can be disabled or sampled, and headers can be forwarded or copied. Only names are needed. The finding describes a document delivery declaration without identifying the origin or deriving a cache result. Generic cache metrics, incomplete groups and embedded asset URLs are insufficient.
+
+## Distribution host
+
+[AWS distribution URLs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LinkFormat.html) use one label before cloudfront.net. Match the document hostname only. Assets, links and aliases do not qualify through this rule. Origin hosting remains unknown.

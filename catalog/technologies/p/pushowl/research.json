@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "An explicit manifest marker or the theme program’s three configuration names can qualify. A storefront extension filename overlapped another app path and was rejected."
+  },
+  "resources": {
+    "status": "untested",
+    "reason": "Check Shopify extension path segments separately before accepting an external PushOwl filename without configuration."
+  }
+}

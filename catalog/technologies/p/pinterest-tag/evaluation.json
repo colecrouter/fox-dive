@@ -1,0 +1,74 @@
+[
+  {
+    "pattern": "Tag removed after load",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://s.pinimg.com/ct/core.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Direct event transport",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ct.pinterest.com/v3/?event=test",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Tracking pixel",
+    "expected": true,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ct.pinterest.com/v3/",
+        "initiatorType": "img"
+      }
+    ]
+  },
+  {
+    "pattern": "User lookup",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ct.pinterest.com/user/",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Unrelated versioned path",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://ct.pinterest.com/v3/example",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Another host",
+    "expected": false,
+    "source": "Original synthetic Resource Timing example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://example.org/v3/",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

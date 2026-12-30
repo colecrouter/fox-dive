@@ -1,0 +1,8 @@
+[
+  {
+    "key": "impactTrackingScript",
+    "reason": "A script declares impact.com’s Universal Tracking Tag on its distribution host.",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://utt.impactcdn.com/\"],[src^=\"//utt.impactcdn.com/\"])[src$=\".js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The events.js URL, script creation and ttq.load call in one inline program identify the bootstrap. The video embed alone does not."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "The loader requires the analytics host and full pixel path. Query values are unnecessary."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The loader qualified as a script request after tag removal. Data fetches do not qualify."
+  }
+}

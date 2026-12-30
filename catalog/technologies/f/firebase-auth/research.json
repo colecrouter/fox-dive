@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The modular and compat Auth scripts are separate files in the versioned gstatic Firebase distribution. Generic Firebase scripts cannot identify Auth."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Retained script requests for both Auth files matched. Fetching SDK data and requesting other Firebase modules did not."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Compare npm bundles with other Firebase products sharing the same core client."
+  }
+}

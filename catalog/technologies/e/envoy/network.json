@@ -1,0 +1,17 @@
+[
+  {
+    "key": "envoyDeclaration",
+    "reason": "Document Server field declares Envoy Proxy.",
+    "responseHeader": {
+      "name": "server",
+      "equals": "envoy"
+    }
+  },
+  {
+    "key": "envoyServiceTime",
+    "reason": "The document response declares an Envoy upstream service time.",
+    "responseHeader": {
+      "present": "x-envoy-upstream-service-time"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The OneTag loader has the same ld.js pathname on the static and dynamic Criteo hosts. A Criteo sync iframe is a separate integration."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "The script initiator and exact loader path survive account query changes without using account values."
+  }
+}

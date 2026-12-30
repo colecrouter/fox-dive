@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script async src=\"//gc.zgo.at/count.js\"></script>",
+    "<script async src=\"/telemetry/visitor.js\" data-goatcounter=\"https://metrics.example.invalid/count\"></script>"
+  ],
+  "negative": [
+    "<script src=\"/count.js\"></script>",
+    "<script src=\"/count.js\" data-goatcounter=\"\"></script>",
+    "<script src=\"/count.js\" data-goatcounter=\"https://metrics.example.invalid/dashboard\"></script>",
+    "<div data-goatcounter=\"/count\"></div>",
+    "<script src=\"https://gc.zgo.at/count.js.map\"></script>"
+  ]
+}

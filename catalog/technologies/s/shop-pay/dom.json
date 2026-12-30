@@ -4,5 +4,29 @@
     "specificity": "distinctive",
     "reason": "Shopify’s Shop Pay checkout element is present.",
     "selector": "shop-pay-wallet-button"
+  },
+  {
+    "key": "shopPayShopifyConfig",
+    "reason": "A Shopify Pay configuration declares the Shop Pay host and redirect state.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "window.ShopifyPay.apiHost",
+        "window.ShopifyPay.redirectState",
+        "\"shop.app\\/pay\""
+      ]
+    }
+  },
+  {
+    "key": "shopPayPlainConfig",
+    "reason": "A Shopify Pay configuration declares the Shop Pay host and redirect state.",
+    "specificity": "distinctive",
+    "probe": {
+      "inlineAll": [
+        "window.ShopifyPay.apiHost",
+        "window.ShopifyPay.redirectState",
+        "\"shop.app/pay\""
+      ]
+    }
   }
 ]

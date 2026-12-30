@@ -1,0 +1,12 @@
+{
+  "name": "Razorpay",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Standard Checkout and embedded Payment Button for Razorpay.",
+  "website": "https://razorpay.com",
+  "status": "supported"
+}

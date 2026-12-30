@@ -1,0 +1,6 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Require the parent style and icon handles together. A single theme URL, child handle or generic WooCommerce setup does not establish the Storefront parent theme."
+  }
+}

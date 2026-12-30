@@ -1,0 +1,15 @@
+{
+  "positive": [
+    {
+      "varnishVia": true
+    },
+    {
+      "varnishServer": true
+    }
+  ],
+  "negative": [
+    {
+      "fastlyCacheChain": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Pinterest Tag",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "marketing"
+  ],
+  "description": "Pinterest’s advertising and conversion measurement tag.",
+  "website": "https://help.pinterest.com/en/business/article/install-the-base-code",
+  "status": "supported"
+}

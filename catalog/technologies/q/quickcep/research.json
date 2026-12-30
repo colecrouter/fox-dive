@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The chat initializer requires an executable script on the exact QuickCEP host. An inactive AllowJs script alone does not qualify."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A script request can identify a later initialization. A data fetch of the same path is insufficient."
+  }
+}

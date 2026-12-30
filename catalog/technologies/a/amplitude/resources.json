@@ -9,5 +9,54 @@
     "tag": "script",
     "path": "/libs/analytics-browser-{version}-min.js.gz",
     "initiator": "script"
+  },
+  {
+    "key": "amplitudeBrowserNpm",
+    "specificity": "distinctive",
+    "reason": "Amplitude Browser SDK distribution on an npm CDN.",
+    "package": "@amplitude/analytics-browser",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "lib/scripts/amplitude-min.js",
+      "lib/scripts/amplitude-min.umd.js"
+    ]
+  },
+  {
+    "key": "amplitudeHttpEvents",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted an Amplitude Analytics event upload endpoint.",
+    "hosts": [
+      "api2.amplitude.com",
+      "api.eu.amplitude.com"
+    ],
+    "tag": "request",
+    "path": "/2/httpapi",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ]
+  },
+  {
+    "key": "amplitudeBatchEvents",
+    "specificity": "distinctive",
+    "reason": "A browser request targeted an Amplitude Analytics event upload endpoint.",
+    "hosts": [
+      "api2.amplitude.com",
+      "api.eu.amplitude.com"
+    ],
+    "tag": "request",
+    "path": "/batch",
+    "initiator": [
+      "fetch",
+      "xmlhttprequest",
+      "beacon"
+    ]
   }
 ]

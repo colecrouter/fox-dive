@@ -1,0 +1,13 @@
+[
+  {
+    "key": "addShoppersWidget",
+    "reason": "The AddShoppers asynchronous widget is declared or requested on shop.pe.",
+    "specificity": "distinctive",
+    "hosts": [
+      "shop.pe"
+    ],
+    "tag": "script",
+    "path": "/widget/widget_async.js",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "klarnaMessagingPlacement",
+    "reason": "A Klarna messaging placement declares a key and locale.",
+    "specificity": "distinctive",
+    "selector": "klarna-placement[data-key][data-locale]:not([data-key=\"\"],[data-locale=\"\"])"
+  }
+]
