@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://web.squarecdn.com/v1/square.js\"></script>",
+    "<script src=\"https://sandbox.web.squarecdn.com/v1/square.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://js.squareup.com/v2/paymentform\"></script>",
+    "<a href=\"https://square.link/u/example\">Pay invoice</a>",
+    "<script src=\"https://web.squarecdn.com/v1/square.js.map\"></script>"
+  ]
+}

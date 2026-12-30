@@ -1,0 +1,38 @@
+[
+	{
+		"pattern": "widget loader observed after element removal",
+		"source": "https://www.equalweb.com/platform/accessibility_widget/install.html",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.equalweb.com/core/5.2.8/accessibility.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "widget URL fetched as data",
+		"source": "https://www.equalweb.com/platform/accessibility_widget/install.html",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.equalweb.com/core/5.2.0/accessibility.js",
+				"initiatorType": "fetch"
+			}
+		]
+	},
+	{
+		"pattern": "neighbor script observed",
+		"source": "https://www.equalweb.com/platform/accessibility_widget/install.html",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.equalweb.com/core/5.2.0/accessibility.js.map",
+				"initiatorType": "script"
+			}
+		]
+	}
+]

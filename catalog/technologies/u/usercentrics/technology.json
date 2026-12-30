@@ -1,0 +1,8 @@
+{
+	"name": "Usercentrics",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Usercentrics Web CMP integration.",
+	"website": "https://usercentrics.com/",
+	"status": "supported"
+}

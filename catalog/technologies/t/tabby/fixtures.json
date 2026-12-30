@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form>",
+    "<form method=\"post\" action=\"https://sbcheckout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form>"
+  ],
+  "negative": [
+    "<script src=\"https://checkout.tabby.ai/tabby-promo.js\"></script>",
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form>",
+    "<form method=\"get\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form>",
+    "<form method=\"post\" action=\"https://checkout.payfort.com.example.org/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></form>",
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\">",
+    "<img src=\"/payment-marks/tabby.svg\" alt=\"Tabby\">",
+    "<form method=\"post\" action=\"https://checkout.payfort.com/FortAPI/paymentPage\"><fieldset disabled><input type=\"hidden\" name=\"payment_option\" value=\"TABBY\"></fieldset><input type=\"hidden\" name=\"payment_option\" value=\"TAMARA\"></form>"
+  ]
+}

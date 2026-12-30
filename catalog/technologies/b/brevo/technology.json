@@ -1,0 +1,7 @@
+{
+  "name": "Brevo",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://brevo.com",
+  "status": "supported"
+}

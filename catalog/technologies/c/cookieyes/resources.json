@@ -1,0 +1,11 @@
+[
+	{
+		"key": "cookieyesConsentLoader",
+		"specificity": "distinctive",
+		"reason": "CookieYes loader script declaration or script timing entry.",
+		"hosts": ["cdn-cookieyes.com"],
+		"tag": "script",
+		"prefix": "/client_data/",
+		"initiator": "script"
+	}
+]

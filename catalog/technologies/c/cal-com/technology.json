@@ -1,0 +1,12 @@
+{
+  "name": "Cal.com Embed",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Scheduling widget embedded in a web page.",
+  "website": "https://cal.com/",
+  "status": "supported"
+}

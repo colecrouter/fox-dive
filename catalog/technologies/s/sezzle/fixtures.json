@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://checkout-sdk.sezzle.com/express_checkout.min.js\"></script>",
+    "<div id=\"express-button\"></div><script defer src=\"https://checkout-sdk.sezzle.com/express_checkout.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://widget.sezzle.com/v1/javascript/price-widget?merchantId=example\"></script>",
+    "<img src=\"/payment-marks/sezzle.svg\" alt=\"Sezzle\"><p>Sezzle available at checkout</p>",
+    "<script src=\"https://checkout-sdk.sezzle.com/express_checkout.min.js.map\"></script>"
+  ]
+}

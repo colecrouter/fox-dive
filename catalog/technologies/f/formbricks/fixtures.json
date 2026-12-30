@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<iframe src=\"https://app.formbricks.com/s/synthetic-survey\"></iframe>",
+    "<iframe loading=\"lazy\" src=\"https://app.formbricks.com/s/second-survey?source=website\"></iframe>"
+  ],
+  "negative": [
+    "<a href=\"https://app.formbricks.com/s/synthetic-survey\">Open form</a>",
+    "<iframe src=\"https://app.formbricks.com/auth/login\"></iframe>",
+    "<iframe src=\"https://survey.example.test/s/synthetic-survey\"></iframe>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://app.formbricks.com/s/synthetic-survey\"></iframe>"
+  ]
+}

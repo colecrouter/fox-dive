@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Async account tag observed in script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://try.abtasty.com/0123456789abcdef0123456789abcdef.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Account tag URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://try.abtasty.com/0123456789abcdef0123456789abcdef.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

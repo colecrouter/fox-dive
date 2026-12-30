@@ -1,0 +1,12 @@
+{
+  "name": "Zendesk Web Widget",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable Zendesk customer support and messaging widget.",
+  "website": "https://www.zendesk.com",
+  "status": "supported"
+}

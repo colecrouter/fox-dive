@@ -1,0 +1,16 @@
+{
+  "positive": [
+    "<form method=\"post\" action=\"https://gateway.us.zip.co/orders/authorize\"></form>",
+    "<form method=\"POST\" action=\"https://gateway.sand.us.zip.co/orders/authorize\"></form>",
+    "<script src=\"https://cdn.us.zip.co/v1/zip.js\"></script><zip-button integrationtype=\"api\"></zip-button>",
+    "<script src=\"https://cdn.sand.us.zip.co/v1/zip.js\"></script><zip-button integrationtype=\"api\"></zip-button>"
+  ],
+  "negative": [
+    "<form method=\"get\" action=\"https://gateway.us.zip.co/orders/authorize\"></form>",
+    "<form method=\"post\" action=\"https://gateway.us.zip.co.example.org/orders/authorize\"></form>",
+    "<script src=\"https://cdn.us.zip.co/v1/zip.js\"></script><zip-payment-widget amount=\"100\"></zip-payment-widget>",
+    "<zip-button integrationtype=\"api\"></zip-button>",
+    "<a href=\"https://gateway.us.zip.co/orders/authorize\">Zip</a>",
+    "<img src=\"/payment-marks/zip.svg\" alt=\"Zip\">"
+  ]
+}

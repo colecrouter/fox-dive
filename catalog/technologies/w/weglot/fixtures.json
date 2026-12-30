@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.weglot.com/weglot.min.js\" async></script>"
+  ],
+  "negative": [
+    "<link rel=\"alternate\" hreflang=\"fr\" href=\"/fr/\"><a href=\"/fr/\">Fran\u00e7ais</a>",
+    "<script src=\"https://cdn.example.test/weglot.min.js\" async></script>"
+  ]
+}

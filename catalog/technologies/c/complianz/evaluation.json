@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://wordpress.org/support/topic/minify-doubling-js-script/",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://example.org/wp-content/plugins/complianz-gdpr/cookiebanner/js/complianz.min.js?ver=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://wordpress.org/support/topic/minify-doubling-js-script/",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://example.org/wp-content/plugins/complianz-gdpr/cookiebanner/js/complianz.min.js?ver=1",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

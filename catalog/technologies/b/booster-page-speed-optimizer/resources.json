@@ -1,0 +1,13 @@
+[
+  {
+    "key": "boosterPageSpeedOptimizerBrowserLoader",
+    "specificity": "distinctive",
+    "reason": "The Shopify-hosted Booster Page Speed Optimizer script is declared.",
+    "hosts": [
+      "cdn.shopify.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/s/files/{digits}/{digits}/{digits}/t/{digits}/assets/booster-page-speed-optimizer.js"
+  }
+]

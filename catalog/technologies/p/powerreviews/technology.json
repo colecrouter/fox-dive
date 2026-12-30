@@ -1,0 +1,7 @@
+{
+  "name": "PowerReviews",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://powerreviews.com",
+  "status": "supported"
+}

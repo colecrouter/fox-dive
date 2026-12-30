@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.appdynamics.com/adrum/adrum-latest.js\"></script>",
+    "<script src=\"https://cdn.appdynamics.com/adrum/adrum-23.10.0.4353.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.appdynamics.com/adrum/adrum-xd.html\"></script>"
+  ]
+}

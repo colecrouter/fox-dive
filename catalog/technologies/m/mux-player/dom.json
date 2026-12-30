@@ -1,0 +1,8 @@
+[
+  {
+    "key": "muxPlayerPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://player.mux.com/\"],[src^=\"//player.mux.com/\"]):not([src*=\"/watch/\"],[src*=\"/api/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"player.mux.com/\"],[src*=\"player.mux.com/?\"],[src*=\"player.mux.com/#\"])",
+    "specificity": "identifying",
+    "reason": "Mux Player iframe declared from player.mux.com."
+  }
+]

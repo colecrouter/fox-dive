@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://js.api.here.com/v3/3.2/mapsjs-core.js\"></script>",
+    "<script src=\"https://js.api.here.com/v3/3.1/mapsjs-core.js\"></script>"
+  ],
+  "negative": [
+    "<img src=\"https://maps.hereapi.com/v3/base/mc/2/1/1/png\">",
+    "<a href=\"https://wego.here.com/\">Map</a>",
+    "<script src=\"https://js.api.here.com/v3/3.2/mapsjs-core.js.map\"></script>"
+  ]
+}

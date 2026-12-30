@@ -1,0 +1,8 @@
+{
+	"name": "Axeptio",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Website consent management platform.",
+	"website": "https://www.axeptio.eu/",
+	"status": "supported"
+}

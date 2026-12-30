@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "The vendor installation example establishes the loader URL. Original fixtures compare the declaration with sibling products or generic script paths."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Replay a synthetic script observation and exclude fetch and sibling requests."
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Retained script timing for web.squarecdn.com/v1/square.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://web.squarecdn.com/v1/square.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for sandbox.web.squarecdn.com/v1/square.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://sandbox.web.squarecdn.com/v1/square.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "squareWebPayments URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://web.squarecdn.com/v1/square.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

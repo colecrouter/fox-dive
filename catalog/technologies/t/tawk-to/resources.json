@@ -1,0 +1,12 @@
+[
+  {
+    "key": "tawkToWidgetLoader",
+    "hosts": [
+      "embed.tawk.to"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Tawk.to loader script observed."
+  }
+]

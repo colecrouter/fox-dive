@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Retained script timing for js.mollie.com/v1/mollie.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.mollie.com/v1/mollie.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "mollieV1 URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.mollie.com/v1/mollie.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for js.mollie.com/v2/mollie.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.mollie.com/v2/mollie.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "mollieV2 URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.mollie.com/v2/mollie.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

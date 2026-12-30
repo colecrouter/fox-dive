@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://web.cmp.usercentrics.eu/ui/loader.js\"></script>",
+		"<script defer src=\"https://app.usercentrics.eu/browser-ui/latest/loader.js\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://app.usercentrics.eu/loader.js\"></script>",
+		"<script src=\"https://web.cmp.usercentrics.eu.example.org/ui/loader.js\"></script>",
+		"<script id=\"usercentrics-cmp\" data-settings-id=\"example\" src=\"/loader.js\"></script>"
+	]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "LogRocket",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Session replay and browser diagnostics.",
+  "website": "https://logrocket.com",
+  "status": "supported"
+}

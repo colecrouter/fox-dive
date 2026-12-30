@@ -1,0 +1,11 @@
+[
+  {
+    "hosts": ["tally.so"],
+    "tag": "script",
+    "path": "/widgets/embed.js",
+    "initiator": "script",
+    "reason": "A script references the Tally embed loader or the loader remains in resource timing.",
+    "key": "tallyEmbedScript",
+    "specificity": "identifying"
+  }
+]

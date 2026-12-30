@@ -1,0 +1,11 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "boomrAddVar",
+        "boomrSubscribe"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

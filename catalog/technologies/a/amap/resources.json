@@ -1,0 +1,13 @@
+[
+  {
+    "key": "amapJavaScript",
+    "hosts": [
+      "webapi.amap.com"
+    ],
+    "tag": "script",
+    "path": "/maps",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Amap JavaScript API loader."
+  }
+]

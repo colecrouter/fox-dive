@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<iframe src=\"https://miro.com/app/live-embed/exampleBoard=/\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://miro.com/app/board/exampleBoard=/\"></iframe>",
+    "<a href=\"https://miro.com/app/live-embed/exampleBoard=/\">Open</a><img src=\"https://miro.com/app/live-embed/exampleBoard=/\" alt=\"\">",
+    "<iframe srcdoc=\"placeholder\" src=\"https://miro.com/app/live-embed/exampleBoard=/\"></iframe>"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.mouseflow.com/projects/00000000-0000-4000-8000-000000000001.js\"></script>",
+    "<script async src=\"//cdn.mouseflow.com/projects/00000000-0000-4000-8000-000000000001.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.mouseflow.com/projects/00000000-0000-4000-8000-000000000001.js.map\"></script>",
+    "<script async src=\"https://cdn.mouseflow.com/assets/fixture.js\"></script>",
+    "<script async src=\"https://cdn.mouseflow.com.example.invalid/projects/00000000-0000-4000-8000-000000000001.js\"></script>",
+    "<a href=\"https://cdn.mouseflow.com/projects/00000000-0000-4000-8000-000000000001.js\">SDK example</a>"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+	"name": "Osano",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Osano website consent manager.",
+	"website": "https://www.osano.com/",
+	"status": "supported"
+}

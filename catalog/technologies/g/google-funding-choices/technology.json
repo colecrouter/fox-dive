@@ -1,0 +1,8 @@
+{
+	"name": "Google Funding Choices",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Google Privacy & messaging integration for publisher messages.",
+	"website": "https://support.google.com/admanager/answer/10075997",
+	"status": "supported"
+}

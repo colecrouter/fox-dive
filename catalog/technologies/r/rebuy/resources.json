@@ -1,0 +1,11 @@
+[
+  {
+    "key": "rebuyBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Rebuy onsite script is present.",
+    "hosts": ["cdn.rebuyengine.com"],
+    "tag": "script",
+    "path": "/onsite/js/rebuy.js",
+    "initiator": "script"
+  }
+]

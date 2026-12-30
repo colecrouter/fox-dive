@@ -1,0 +1,13 @@
+[
+  {
+    "key": "jivochatWidgetLoader",
+    "hosts": [
+      "code.jivosite.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "JivoChat loader script observed.",
+    "prefix": "/widget/"
+  }
+]

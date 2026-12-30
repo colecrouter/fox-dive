@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script type=\"application/ld+json\" class=\"aioseo-schema\">{\"@context\":\"https://schema.org\",\"@graph\":[]}</script>"
+  ],
+  "negative": [
+    "<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@graph\":[]}</script>",
+    "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[]}</script>",
+    "<script type=\"application/ld+json\" class=\"aioseo-schema\"></script>"
+  ]
+}

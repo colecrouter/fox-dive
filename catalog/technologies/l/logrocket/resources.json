@@ -1,0 +1,13 @@
+[
+  {
+    "key": "logrocketScript",
+    "specificity": "distinctive",
+    "reason": "LogRocket browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "cdn.logr-in.com"
+    ],
+    "tag": "script",
+    "path": "/LogRocket.min.js",
+    "initiator": "script"
+  }
+]

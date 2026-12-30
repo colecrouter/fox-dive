@@ -1,0 +1,8 @@
+{
+  "positive": [
+    {
+      "cloudinaryImageRequest": true
+    }
+  ],
+  "negative": []
+}

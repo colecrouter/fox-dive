@@ -1,0 +1,12 @@
+{
+  "name": "Smartlook",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Session recording and behavioral analytics for websites.",
+  "website": "https://smartlook.com",
+  "status": "supported"
+}

@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://cookiecontrol.com/docs/v9/getting-started/",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cc.cdn.civiccomputing.com/9/cookieControl-9.x.min.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://cookiecontrol.com/docs/v9/getting-started/",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cc.cdn.civiccomputing.com/9/cookieControl-9.x.min.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

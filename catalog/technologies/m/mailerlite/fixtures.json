@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://assets.mailerlite.com/js/universal.js\"></script>",
+    "<script defer src=\"https://assets.mailerlite.com/js/universal.js?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<a href='https://subscribepage.io/example'>Subscribe</a>",
+    "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>"
+  ]
+}

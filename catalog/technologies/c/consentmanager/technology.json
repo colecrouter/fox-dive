@@ -1,0 +1,8 @@
+{
+	"name": "consentmanager",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Consent management platform for websites.",
+	"website": "https://www.consentmanager.net/",
+	"status": "supported"
+}

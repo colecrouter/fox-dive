@@ -1,0 +1,8 @@
+{
+	"name": "Klaro",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Open-source website consent manager.",
+	"website": "https://klaro.org/",
+	"status": "supported"
+}

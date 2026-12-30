@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<form class='mc4wp-form'><input name='_mc4wp_form_id' value='1' type='hidden'></form>",
+    "<form class='mc4wp-form mc4wp-form-8'><div><input name='_mc4wp_form_id' value='8' type='hidden'></div></form>"
+  ],
+  "negative": [
+    "<form action='https://example.list-manage.com/subscribe/post'><input name='EMAIL'></form>",
+    "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>"
+  ]
+}

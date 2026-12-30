@@ -1,0 +1,12 @@
+{
+  "name": "VWO SmartCode",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags"
+  ],
+  "description": "Shared web snippet for VWO Testing, Personalize, Insights and Web Rollouts.",
+  "website": "https://wingify.com",
+  "status": "supported"
+}

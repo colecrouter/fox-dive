@@ -1,0 +1,10 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "The vendor installation example establishes the loader URL. Original fixtures compare the declaration with sibling products or generic script paths."
+  },
+  "timing": {
+    "status": "untested",
+    "reason": "TODO: Cover removed loaders once the resource matcher can constrain the variable path and filename together."
+  }
+}

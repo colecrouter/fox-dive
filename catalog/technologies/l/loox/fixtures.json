@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<div id='looxReviews' data-product-id='101'></div>",
+    "<div id='looxReviews' data-loox-aggregate></div>",
+    "<loox-dynamic-carousel-widget data-widget='dynamic-carousel-widget'></loox-dynamic-carousel-widget>",
+    "<div class='loox-rating' data-fetch data-id='101'></div>"
+  ],
+  "negative": [
+    "<div class='loox-referral-widget'></div>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>",
+    "<div id='looxReviews' data-product-id=''></div>"
+  ]
+}

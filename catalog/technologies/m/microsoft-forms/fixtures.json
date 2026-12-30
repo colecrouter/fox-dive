@@ -1,0 +1,17 @@
+{
+  "positive": [
+    "<iframe src=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=SyntheticForm&amp;embed=true\"></iframe>",
+    "<iframe src=\"https://forms.office.com/Pages/ResponsePage.aspx?id=SyntheticForm&amp;embed=true\"></iframe>",
+    "<iframe src=\"https://forms.microsoft.com/pages/responsepage.aspx?id=SyntheticForm&amp;embed=true\"></iframe>"
+  ],
+  "negative": [
+    "<a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=SyntheticForm&amp;embed=true\">Open form</a>",
+    "<a href=\"https://forms.office.com/r/Synthetic\">Open form</a>",
+    "<iframe src=\"https://forms.cloud.microsoft/Pages/DesignPageV2.aspx?id=SyntheticForm&amp;embed=true\"></iframe>",
+    "<iframe src=\"https://forms.cloud.microsoft.example.test/Pages/ResponsePage.aspx?id=SyntheticForm&amp;embed=true\"></iframe>",
+    "<iframe src=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=&amp;embed=true\"></iframe>",
+    "<iframe src=\"https://forms.office.com/Pages/ResponsePage.aspx?id=\"></iframe>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=SyntheticForm&amp;embed=true\"></iframe>"
+  ]
+}

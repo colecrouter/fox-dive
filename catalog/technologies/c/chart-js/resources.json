@@ -1,0 +1,69 @@
+[
+  {
+    "key": "chartJsNpm",
+    "specificity": "distinctive",
+    "reason": "Chart.js distribution script from an npm CDN.",
+    "package": "chart.js",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/chart.umd.js",
+      "dist/chart.umd.min.js",
+      "dist/chart.js",
+      "dist/chart.min.js",
+      "dist/Chart.js",
+      "dist/Chart.min.js",
+      "dist/Chart.bundle.js",
+      "dist/Chart.bundle.min.js"
+    ]
+  },
+  {
+    "key": "chartJsCdnjsUmd",
+    "specificity": "distinctive",
+    "reason": "Chart.js script from its cdnjs library directory.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/Chart.js/{version}/chart.umd.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "chartJsCdnjsV2",
+    "specificity": "distinctive",
+    "reason": "Chart.js script from its cdnjs library directory.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/Chart.js/{version}/Chart.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "chartJsCdnjsV3",
+    "specificity": "distinctive",
+    "reason": "Chart.js script from its cdnjs library directory.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/Chart.js/{version}/chart.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "chartJsCdnjsV2Bundle",
+    "specificity": "distinctive",
+    "reason": "Chart.js script from its cdnjs library directory.",
+    "hosts": [
+      "cdnjs.cloudflare.com"
+    ],
+    "tag": "script",
+    "path": "/ajax/libs/Chart.js/{version}/Chart.bundle.min.js",
+    "initiator": "script"
+  }
+]

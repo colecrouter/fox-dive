@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request with inline Shoutbox configuration",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "<script>_support['ui']['widget'] = true;</script>",
+    "requests": [
+      {
+        "name": "https://cdn.reamaze.com/assets/reamaze.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

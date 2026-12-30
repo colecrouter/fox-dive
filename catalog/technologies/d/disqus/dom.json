@@ -1,0 +1,8 @@
+[
+  {
+    "key": "disqusCommentsFrame",
+    "specificity": "distinctive",
+    "reason": "The document includes a Disqus comments iframe.",
+    "selector": "iframe:is([src^=\"https://disqus.com/embed/comments/\"],[src^=\"//disqus.com/embed/comments/\"]):not([srcdoc])"
+  }
+]

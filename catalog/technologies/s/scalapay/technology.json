@@ -1,0 +1,12 @@
+{
+  "name": "Scalapay",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Scalapay checkout integration through PayPal’s browser SDK.",
+  "website": "https://www.scalapay.com",
+  "status": "supported"
+}

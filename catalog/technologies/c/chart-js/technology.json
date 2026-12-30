@@ -1,0 +1,16 @@
+{
+  "name": "Chart.js",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui"
+  ],
+  "description": "JavaScript library for interactive charts.",
+  "website": "https://www.chartjs.org/",
+  "package": "chart.js",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg",
+  "structuralReason": "A JavaScript class implements the Chart.js scale, dataset controller and plugin lifecycle methods."
+}

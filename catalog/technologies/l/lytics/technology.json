@@ -1,0 +1,12 @@
+{
+  "name": "Lytics",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Customer data collection through the Lytics web tag.",
+  "website": "https://lytics.com",
+  "status": "supported"
+}

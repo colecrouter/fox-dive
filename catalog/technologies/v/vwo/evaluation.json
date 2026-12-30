@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Async SmartCode observed in script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://dev.visualwebsiteoptimizer.com/j.php?a=918273",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "SmartCode endpoint fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://dev.visualwebsiteoptimizer.com/j.php?a=918273",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Synchronous SmartCode observed in script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing from the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://dev.visualwebsiteoptimizer.com/lib/918273.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

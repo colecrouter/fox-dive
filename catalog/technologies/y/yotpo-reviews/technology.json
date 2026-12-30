@@ -1,0 +1,7 @@
+{
+  "name": "Yotpo Reviews",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://yotpo.com/platform/reviews/",
+  "status": "supported"
+}

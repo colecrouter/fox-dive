@@ -1,0 +1,11 @@
+{
+  "name": "wpDiscuz",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "comments"
+  ],
+  "website": "https://wpdiscuz.com/",
+  "status": "supported"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "key": "sharethisEmbedScript1",
+    "specificity": "identifying",
+    "reason": "ShareThis embed script declared from platform-api.sharethis.com.",
+    "hosts": [
+      "platform-api.sharethis.com"
+    ],
+    "tag": "script",
+    "path": "/js/sharethis.js"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "Tally",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Hosted forms and survey embeds.",
+  "website": "https://tally.so/",
+  "status": "supported"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "BOGOS",
+  "layers": ["integration"],
+  "functions": ["e-commerce"],
+  "website": "https://bogos.io",
+  "status": "supported"
+}

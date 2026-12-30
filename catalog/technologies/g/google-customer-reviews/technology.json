@@ -1,0 +1,7 @@
+{
+  "name": "Google Customer Reviews",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://support.google.com/merchants/answer/7188525",
+  "status": "supported"
+}

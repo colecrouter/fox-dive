@@ -1,0 +1,13 @@
+[
+  {
+    "key": "googlePaySdk",
+    "specificity": "identifying",
+    "reason": "The Google Pay API script is declared or observed.",
+    "hosts": [
+      "pay.google.com"
+    ],
+    "tag": "script",
+    "path": "/gp/p/js/pay.js",
+    "initiator": "script"
+  }
+]

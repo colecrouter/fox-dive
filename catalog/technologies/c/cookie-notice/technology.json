@@ -1,0 +1,8 @@
+{
+	"name": "Cookie Notice",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Cookie Notice WordPress cookie consent plugin.",
+	"website": "https://wordpress.org/plugins/cookie-notice/",
+	"status": "supported"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "key": "mapsShareEmbed",
+    "selector": "iframe:is([src^=\"https://www.google.com/maps/embed?pb=\"], [src^=\"//www.google.com/maps/embed?pb=\"]):not([srcdoc]):not([src$=\"embed?pb=\"])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a Google Maps share embed."
+  },
+  {
+    "key": "mapsEmbedPlace",
+    "selector": "iframe:is([src^=\"https://www.google.com/maps/embed/v1/place?\"],[src^=\"//www.google.com/maps/embed/v1/place?\"]):not([srcdoc])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares the Google Maps Embed API place mode."
+  },
+  {
+    "key": "mapsEmbedView",
+    "selector": "iframe:is([src^=\"https://www.google.com/maps/embed/v1/view?\"],[src^=\"//www.google.com/maps/embed/v1/view?\"]):not([srcdoc])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares the Google Maps Embed API view mode."
+  },
+  {
+    "key": "mapsEmbedDirections",
+    "selector": "iframe:is([src^=\"https://www.google.com/maps/embed/v1/directions?\"],[src^=\"//www.google.com/maps/embed/v1/directions?\"]):not([srcdoc])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares the Google Maps Embed API directions mode."
+  },
+  {
+    "key": "mapsEmbedStreetview",
+    "selector": "iframe:is([src^=\"https://www.google.com/maps/embed/v1/streetview?\"],[src^=\"//www.google.com/maps/embed/v1/streetview?\"]):not([srcdoc])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares the Google Maps Embed API streetview mode."
+  },
+  {
+    "key": "mapsEmbedSearch",
+    "selector": "iframe:is([src^=\"https://www.google.com/maps/embed/v1/search?\"],[src^=\"//www.google.com/maps/embed/v1/search?\"]):not([srcdoc])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares the Google Maps Embed API search mode."
+  }
+]

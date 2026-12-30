@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "script timing without a surviving declaration",
+    "source": "https://developers.brevo.com/docs/getting-started-with-js-implementation",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.brevo.com/js/sdk-loader.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "other storefront asset in timing",
+    "source": "https://developers.brevo.com/docs/getting-started-with-js-implementation",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://conversations-widget.brevo.com/brevo-conversations.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

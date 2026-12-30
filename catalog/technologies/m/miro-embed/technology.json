@@ -1,0 +1,12 @@
+{
+  "name": "Miro Embed",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Third-party widget embedded in a web page.",
+  "website": "https://miro.com/",
+  "status": "supported"
+}

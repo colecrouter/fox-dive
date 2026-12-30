@@ -1,0 +1,8 @@
+[
+  {
+    "key": "wpmlSwitcherStylesheet",
+    "specificity": "distinctive",
+    "reason": "The document declares a stylesheet from WPML\u2019s language switcher templates.",
+    "selector": "link[rel=\"stylesheet\" i][href^=\"/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/\"],link[rel=\"stylesheet\" i][id^=\"wpml-\"][href*=\"/plugins/sitepress-multilingual-cms/templates/language-switchers/\"]"
+  }
+]

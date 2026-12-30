@@ -1,0 +1,8 @@
+[
+  {
+    "key": "sapEmarsysWebExtendScript",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://recommender.scarabresearch.com/js/\"],[src^=\"//recommender.scarabresearch.com/js/\"])[src$=\"/scarab-v2.js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
+    "reason": "SAP Emarsys Web Extend browser script declared with the vendor loader URL."
+  }
+]

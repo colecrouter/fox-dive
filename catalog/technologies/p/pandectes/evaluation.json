@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://help.pandectes.io/en/article/add-the-banner-on-a-custom-page-outside-shopify-11ivdnf/",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.shopify.com/extensions/6110e6e6-11de-41ee-8f29-ae62507bc73b/pandectes-gdpr-compliance-96/assets/pandectes-core.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://help.pandectes.io/en/article/add-the-banner-on-a-custom-page-outside-shopify-11ivdnf/",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.shopify.com/extensions/6110e6e6-11de-41ee-8f29-ae62507bc73b/pandectes-gdpr-compliance-96/assets/pandectes-core.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

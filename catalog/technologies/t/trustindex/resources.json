@@ -1,0 +1,11 @@
+[
+  {
+    "key": "trustindexBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Trustindex review widget loader is present.",
+    "hosts": ["cdn.trustindex.io"],
+    "tag": "script",
+    "path": "/loader.js",
+    "initiator": "script"
+  }
+]

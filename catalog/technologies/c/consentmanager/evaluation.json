@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://help.shopwired.io/manual/consentmanager",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.consentmanager.net/delivery/autoblocking/0000000000000.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://help.shopwired.io/manual/consentmanager",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.consentmanager.net/delivery/autoblocking/0000000000000.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

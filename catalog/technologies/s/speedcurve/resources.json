@@ -1,0 +1,13 @@
+[
+  {
+    "key": "speedCurveLux",
+    "hosts": [
+      "cdn.speedcurve.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/js/lux.js",
+    "specificity": "distinctive",
+    "reason": "A hosted SpeedCurve RUM browser script was declared or observed."
+  }
+]

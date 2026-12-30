@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Observed browser loader",
+    "expected": true,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.datadoghq-browser-agent.com/us3/v7/datadog-rum.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Adjacent product or unrelated resource",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.datadoghq-browser-agent.com/us3/v7/datadog-logs.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL fetched as data",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.datadoghq-browser-agent.com/us3/v7/datadog-rum.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

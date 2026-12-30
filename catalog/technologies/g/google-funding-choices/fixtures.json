@@ -1,0 +1,14 @@
+{
+	"positive": [
+		"<script defer src=\"https://fundingchoicesmessages.google.com/i/pub-0000000000000000?ers=1\"></script>",
+		"<script defer src=\"https://fundingchoicesmessages.google.com/i/pub-1111111111111111\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://fundingchoicesmessages.google.com/i/pub-example\"></script>",
+		"<script src=\"https://fundingchoicesmessages.google.com.example.org/i/pub-0000\"></script>",
+		"<script src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script>"
+	]
+}

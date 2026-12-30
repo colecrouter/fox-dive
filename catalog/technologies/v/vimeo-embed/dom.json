@@ -1,0 +1,8 @@
+[
+  {
+    "key": "vimeoEmbedPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://player.vimeo.com/video/\"], [src^=\"//player.vimeo.com/video/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"video/\"],[src*=\"video/?\"],[src*=\"video/#\"])",
+    "specificity": "identifying",
+    "reason": "Vimeo Embed iframe declared from player.vimeo.com."
+  }
+]

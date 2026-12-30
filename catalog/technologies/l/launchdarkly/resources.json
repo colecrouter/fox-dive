@@ -1,0 +1,34 @@
+[
+  {
+    "key": "launchDarklyBrowserDist",
+    "package": "@launchdarkly/js-client-sdk",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/index.js"
+    ],
+    "reason": "A package CDN script references the LaunchDarkly browser SDK.",
+    "specificity": "identifying"
+  },
+  {
+    "key": "launchDarklyLegacyDist",
+    "package": "launchdarkly-js-client-sdk",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/ldclient.min.js"
+    ],
+    "reason": "A package CDN script references the legacy LaunchDarkly browser SDK.",
+    "specificity": "identifying"
+  }
+]

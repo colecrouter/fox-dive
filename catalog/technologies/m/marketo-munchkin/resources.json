@@ -1,0 +1,11 @@
+[
+  {
+    "key": "marketoMunchkinBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Adobe Marketo Engage Munchkin script is present.",
+    "hosts": ["munchkin.marketo.net"],
+    "tag": "script",
+    "path": "/munchkin.js",
+    "initiator": "script"
+  }
+]

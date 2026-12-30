@@ -1,0 +1,15 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\"></script>",
+    "<script async src=\"//cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/matomo.js\"></script>",
+    "<script async src=\"https://stats.example.invalid/container_AbC123.js\"></script>",
+    "<script async src=\"https://cdn.matomo.cloud.example.invalid/fixture.matomo.cloud/container_AbC123.js\"></script>",
+    "<a href=\"https://cdn.matomo.cloud/fixture.matomo.cloud/container_AbC123.js\">SDK example</a>",
+    "<script src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/matomo.js?redirect=/fixture.matomo.cloud/container_AbC123.js\"></script>",
+    "<script src=\"https://cdn.matomo.cloud/fixture.matomo.cloud/container_demo/../matomo.js\"></script>",
+    "<script>window._mtm = [];</script>"
+  ]
+}

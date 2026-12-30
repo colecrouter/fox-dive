@@ -1,0 +1,8 @@
+{
+	"name": "Pandectes",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Shopify storefront consent management integration.",
+	"website": "https://pandectes.io/",
+	"status": "supported"
+}

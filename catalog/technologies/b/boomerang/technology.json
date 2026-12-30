@@ -1,0 +1,12 @@
+{
+  "name": "Boomerang",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://github.com/akamai/boomerang",
+  "description": "Boomerang browser performance measurement library."
+}

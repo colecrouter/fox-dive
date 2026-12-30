@@ -1,0 +1,12 @@
+{
+  "name": "Segment",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Customer event collection through Segment Analytics.js.",
+  "website": "https://segment.com",
+  "status": "supported"
+}

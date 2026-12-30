@@ -1,0 +1,8 @@
+[
+  {
+    "key": "dynatraceAgent",
+    "selector": "script[data-dtconfig][src*=\"/ruxitagentjs_\"][src$=\".js\"]",
+    "specificity": "distinctive",
+    "reason": "A Dynatrace RUM agent declaration includes Dynatrace configuration."
+  }
+]

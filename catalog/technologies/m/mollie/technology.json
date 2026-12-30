@@ -1,0 +1,12 @@
+{
+  "name": "Mollie",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Mollie.js Components for browser checkout.",
+  "website": "https://www.mollie.com",
+  "status": "supported"
+}

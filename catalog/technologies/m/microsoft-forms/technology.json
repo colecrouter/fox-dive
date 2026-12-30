@@ -1,0 +1,8 @@
+{
+  "name": "Microsoft Forms",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Hosted forms, quizzes and polls.",
+  "website": "https://forms.cloud.microsoft/",
+  "status": "supported"
+}

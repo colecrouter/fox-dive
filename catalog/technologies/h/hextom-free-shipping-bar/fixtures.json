@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div id=\"fsb_placeholder\"><div id=\"fsb_bar\">Example shipping message</div></div>",
+    "<div id=\"fsb_placeholder\"><section><div id=\"fsb_bar\">Example shipping message</div></section></div>"
+  ],
+  "negative": [
+    "<div id=\"fsb_placeholder\"></div>",
+    "<script src=\"https://cdn.shopify.com/extensions/example/theme/assets/storefront.js\"></script>"
+  ]
+}

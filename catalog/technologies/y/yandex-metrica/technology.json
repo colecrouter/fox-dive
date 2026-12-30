@@ -1,0 +1,12 @@
+{
+  "name": "Yandex Metrica",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Browser analytics and visitor behavior reports.",
+  "website": "https://metrica.yandex.com",
+  "status": "supported"
+}

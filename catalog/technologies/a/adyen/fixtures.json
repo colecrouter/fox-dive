@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://checkoutshopper-test.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js\"></script>",
+    "<script src=\"https://checkoutshopper-live.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js\"></script>",
+    "<script src=\"https://checkoutshopper-live-us.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js\"></script>",
+    "<script src=\"https://checkoutshopper-live.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://checkoutshopper-live.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.js.map\"></script>",
+    "<link rel=\"stylesheet\" href=\"https://checkoutshopper-live.cdn.adyen.com/checkoutshopper/sdk/6.14.0/adyen.css\">",
+    "<img src=\"https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/visa.svg\" alt=\"Visa\">"
+  ]
+}

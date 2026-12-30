@@ -1,0 +1,14 @@
+[
+  {
+    "key": "inlineWidgetLoader",
+    "probe": {
+      "inlineAll": [
+        "//embed.tawk.to/",
+        "Tawk_API",
+        "Tawk_LoadStart"
+      ]
+    },
+    "specificity": "distinctive",
+    "reason": "Inline script declares the Tawk.to widget bootstrap."
+  }
+]

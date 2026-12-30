@@ -1,0 +1,24 @@
+[
+  {
+    "key": "mollieV1",
+    "specificity": "identifying",
+    "reason": "The Mollie.js v1 Components script is declared or observed.",
+    "hosts": [
+      "js.mollie.com"
+    ],
+    "tag": "script",
+    "path": "/v1/mollie.js",
+    "initiator": "script"
+  },
+  {
+    "key": "mollieV2",
+    "specificity": "identifying",
+    "reason": "The Mollie.js v2 Components script is declared or observed.",
+    "hosts": [
+      "js.mollie.com"
+    ],
+    "tag": "script",
+    "path": "/v2/mollie.js",
+    "initiator": "script"
+  }
+]

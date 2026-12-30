@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"//widgets.trustedshops.com/js/X0123456789ABCDEF0123456789ABCDEF.js\" data-desktop-enable-custom=\"false\"></script>",
+    "<script src=\"https://widgets.trustedshops.com/js/XFEDCBA9876543210FEDCBA9876543210.js\" data-desktop-enable-custom=\"true\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://example.com/js/badge.js\" data-desktop-enable-custom=\"false\"></script>",
+    "<img src=\"https://widgets.trustedshops.com/js/badge.png\">"
+  ]
+}

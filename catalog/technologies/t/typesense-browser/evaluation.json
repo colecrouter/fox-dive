@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Search browser script timing",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/typesense-instantsearch-adapter@2/dist/typesense-instantsearch-adapter.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-search script timing",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/instantsearch.js@4/dist/instantsearch.production.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

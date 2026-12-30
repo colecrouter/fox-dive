@@ -2,6 +2,8 @@
 
 Fox Dive is an extension-first, on-demand technology lookup tool. The CLI and playground support development and evaluation. The [product direction](product-direction.md) describes the popup and the [detector backlog](backlog.md) tracks individual technologies.
 
+See the [integration candidates](research/integration-candidates.md) for proposed additions and the first attribution checks for each group.
+
 ## Completed milestones
 
 | Phase                      | Delivered                                                                                                                                                                                                                                    |

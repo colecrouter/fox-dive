@@ -1,0 +1,8 @@
+[
+  {
+    "key": "highlevelFormsFrame",
+    "specificity": "identifying",
+    "reason": "A HighLevel form iframe is declared on the LeadConnector widget host.",
+    "selector": "iframe:is([src^=\"https://api.leadconnectorhq.com/widget/form/\"], [src^=\"//api.leadconnectorhq.com/widget/form/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"form/\"],[src*=\"form/?\"],[src*=\"form/#\"])"
+  }
+]

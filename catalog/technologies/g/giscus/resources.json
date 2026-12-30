@@ -1,0 +1,12 @@
+[
+  {
+    "key": "giscusLoader",
+    "specificity": "distinctive",
+    "reason": "The document declares the giscus browser loader.",
+    "hosts": [
+      "giscus.app"
+    ],
+    "tag": "script",
+    "path": "/client.js"
+  }
+]

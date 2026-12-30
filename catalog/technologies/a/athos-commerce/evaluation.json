@@ -1,0 +1,74 @@
+[
+  {
+    "pattern": "Athos search request",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.a.athoscommerce.net/v1/search?q=demo",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Athos autocomplete request",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.a.athoscommerce.net/v1/autocomplete?q=dem",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Athos category endpoint",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.a.athoscommerce.net/v1/category",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Athos recommendation hostname",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.a.p13n.athoscommerce.net/v1/search",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Athos analytics SDK",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.athoscommerce.net/analytics/beacon.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Generic storefront search",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://demo.example.org/v1/search",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

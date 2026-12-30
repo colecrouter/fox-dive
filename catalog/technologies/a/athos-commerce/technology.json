@@ -1,0 +1,12 @@
+{
+  "name": "Athos Commerce",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://athoscommerce.com/",
+  "description": "Browser requests to Athos Commerce search and autocomplete.",
+  "status": "supported"
+}

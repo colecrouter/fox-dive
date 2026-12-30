@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://try.abtasty.com/0123456789abcdef0123456789abcdef.js\"></script>",
+    "<script src=\"//try.abtasty.com/fedcba9876543210fedcba9876543210.js?cache=1\"></script>"
+  ],
+  "negative": [
+    "<script type=\"module\">import { Flagship } from \"@flagship.io/js-sdk\";</script>",
+    "<script src=\"https://try.abtasty.com/0123456789abcdef.js\"></script>",
+    "<script src=\"https://try.abtasty.com/assets/tag.js\"></script>",
+    "<script src=\"https://try.abtasty.com.example.org/0123456789abcdef0123456789abcdef.js\"></script>"
+  ]
+}

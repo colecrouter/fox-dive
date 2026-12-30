@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Resource timing after the declaration is removed",
+    "expected": true,
+    "source": "Synthetic Resource Timing observation using the catalog markup example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.userback.io/widget/v1.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "The same URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing observation using the catalog markup example",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.userback.io/widget/v1.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

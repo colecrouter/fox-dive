@@ -1,0 +1,36 @@
+[
+  {
+    "key": "chartJsLookup",
+    "specificity": "supporting",
+    "reason": "The Chart global exposes getChart.",
+    "runtime": {
+      "global": "Chart",
+      "path": [
+        "getChart"
+      ],
+      "type": "function"
+    }
+  },
+  {
+    "key": "chartJsRegistry",
+    "specificity": "supporting",
+    "reason": "The Chart global exposes registry.",
+    "runtime": {
+      "global": "Chart",
+      "path": [
+        "registry"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "key": "chartJsCanvasBinding",
+    "specificity": "distinctive",
+    "reason": "A sampled element carries the Chart.js canvas state property.",
+    "runtime": {
+      "element": [
+        "$chartjs"
+      ]
+    }
+  }
+]

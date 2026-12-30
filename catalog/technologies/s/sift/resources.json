@@ -1,0 +1,24 @@
+[
+  {
+    "key": "siftSdk",
+    "specificity": "distinctive",
+    "reason": "Sift fraud detection browser SDK script declaration, script preload or script timing entry.",
+    "hosts": [
+      "cdn.sift.com"
+    ],
+    "tag": "script",
+    "path": "/s.js",
+    "initiator": "script"
+  },
+  {
+    "key": "siftSdkVersioned",
+    "specificity": "distinctive",
+    "reason": "Sift fraud detection browser SDK pinned script declaration, script preload or script timing entry.",
+    "hosts": [
+      "cdn.sift.com"
+    ],
+    "tag": "script",
+    "path": "/js/s-{digits}.js",
+    "initiator": "script"
+  }
+]

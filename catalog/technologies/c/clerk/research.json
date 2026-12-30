@@ -1,0 +1,18 @@
+{
+  "resources": {
+    "status": "investigated",
+    "reason": "Checked the standalone browser and legacy browser entry filenames against @clerk/clerk-js 6.50.6. Unrelated package chunks and links are controls."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "A synthetic script timing entry exercises the legacy browser distribution after tag removal. Timing alone does not identify custom Frontend API URLs."
+  },
+  "dom": {
+    "status": "investigated",
+    "reason": "The published quickstart declares the SDK on an instance Frontend API origin. The @clerk/ui 1.48.0 source defines the sign-in root, root box and start screen classes. Fixtures use synthetic markup."
+  },
+  "javascript": {
+    "status": "untested",
+    "reason": "Private or rebundled SDKs can hide the package URL and may render no prebuilt sign-in widget."
+  }
+}

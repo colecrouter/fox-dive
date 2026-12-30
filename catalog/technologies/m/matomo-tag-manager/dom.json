@@ -1,0 +1,8 @@
+[
+  {
+    "key": "matomoTagManagerScript",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://cdn.matomo.cloud/\"],[src^=\"//cdn.matomo.cloud/\"])[src*=\".matomo.cloud/container_\"][src$=\".js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
+    "reason": "Matomo Tag Manager browser script declared with the vendor loader URL."
+  }
+]

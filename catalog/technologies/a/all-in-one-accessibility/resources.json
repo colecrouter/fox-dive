@@ -1,0 +1,11 @@
+[
+	{
+		"key": "aioaWidgetLoader",
+		"specificity": "distinctive",
+		"reason": "All in One Accessibility widget loader script declaration or script timing entry.",
+		"hosts": ["www.skynettechnologies.com"],
+		"tag": "script",
+		"path": "/accessibility/js/all-in-one-accessibility-js-widget-minify.js",
+		"initiator": "script"
+	}
+]

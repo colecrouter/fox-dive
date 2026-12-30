@@ -1,0 +1,13 @@
+[
+  {
+    "key": "scalapayPayPalCore",
+    "specificity": "supporting",
+    "reason": "The PayPal v6 core SDK script is declared or observed.",
+    "hosts": [
+      "www.paypal.com"
+    ],
+    "tag": "script",
+    "path": "/web-sdk/v6/core",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,11 @@
+[
+	{
+		"key": "equalwebWidgetLoader",
+		"specificity": "distinctive",
+		"reason": "EqualWeb widget loader script declaration or script timing entry.",
+		"hosts": ["cdn.equalweb.com"],
+		"tag": "script",
+		"path": "/core/{version}/accessibility.js",
+		"initiator": "script"
+	}
+]

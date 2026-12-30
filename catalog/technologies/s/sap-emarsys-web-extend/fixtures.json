@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://recommender.scarabresearch.com/js/0123456789ABCDEF/scarab-v2.js\"></script>",
+    "<script async src=\"//recommender.scarabresearch.com/js/0123456789ABCDEF/scarab-v2.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://recommender.scarabresearch.com/merchants/scarab-v2.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/js/0123456789ABCDEF/scarab-v2.js\"></script>",
+    "<script async src=\"https://recommender.scarabresearch.com.example.invalid/js/0123456789ABCDEF/scarab-v2.js\"></script>",
+    "<a href=\"https://recommender.scarabresearch.com/js/0123456789ABCDEF/scarab-v2.js\">SDK example</a>"
+  ]
+}

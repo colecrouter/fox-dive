@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "API button with retained SDK script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing and documented button type",
+    "html": "<zip-button integrationtype=\"api\"></zip-button>",
+    "requests": [
+      {
+        "name": "https://cdn.us.zip.co/v1/zip.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Information widget with retained SDK script timing",
+    "expected": false,
+    "source": "Synthetic Resource Timing and documented promotional widget",
+    "html": "<zip-payment-widget amount=\"100\"></zip-payment-widget>",
+    "requests": [
+      {
+        "name": "https://cdn.us.zip.co/v1/zip.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

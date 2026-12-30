@@ -1,0 +1,11 @@
+[
+	{
+		"key": "userwayWidgetLoader",
+		"specificity": "distinctive",
+		"reason": "UserWay widget loader script declaration or script timing entry.",
+		"hosts": ["cdn.userway.org"],
+		"tag": "script",
+		"path": "/widget.js",
+		"initiator": "script"
+	}
+]

@@ -1,0 +1,12 @@
+{
+  "name": "Doofinder",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.doofinder.com/",
+  "description": "Doofinder Live Layer storefront search integration.",
+  "status": "supported"
+}

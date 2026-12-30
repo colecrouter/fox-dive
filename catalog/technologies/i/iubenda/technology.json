@@ -1,0 +1,8 @@
+{
+	"name": "iubenda",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Hosted privacy controls and cookie consent integration.",
+	"website": "https://www.iubenda.com/",
+	"status": "supported"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "maptilerUmd",
+    "hosts": [
+      "cdn.maptiler.com"
+    ],
+    "tag": "script",
+    "path": "/maptiler-sdk-js/v{version}/maptiler-sdk.umd.min.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the MapTiler SDK JS UMD bundle."
+  },
+  {
+    "key": "maptilerModule",
+    "hosts": [
+      "cdn.maptiler.com"
+    ],
+    "tag": "script",
+    "path": "/maptiler-sdk-js/v{version}/maptiler-sdk.min.mjs",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the MapTiler SDK JS ES module."
+  }
+]

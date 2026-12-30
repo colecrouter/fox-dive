@@ -1,0 +1,8 @@
+[
+  {
+    "key": "mouseflowScript",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://cdn.mouseflow.com/projects/\"],[src^=\"//cdn.mouseflow.com/projects/\"])[src$=\".js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
+    "reason": "Mouseflow browser script declared with the vendor loader URL."
+  }
+]

@@ -1,0 +1,11 @@
+[
+	{
+		"key": "axeptioConsentLoader",
+		"specificity": "distinctive",
+		"reason": "Axeptio loader script declaration or script timing entry.",
+		"hosts": ["static.axept.io"],
+		"tag": "script",
+		"path": "/sdk.js",
+		"initiator": "script"
+	}
+]

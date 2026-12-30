@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.nfcube.com/instafeed-0123456789abcdef0123456789abcdef.js?shop=example.myshopify.com\"></script>",
+    "<script src=\"https://cdn.nfcube.com/instafeed-fedcba9876543210fedcba9876543210.js\"></script>"
+  ],
+  "negative": [
+    "<div id=\"instafeed\"></div>",
+    "<script src=\"https://example.com/cdn/shop/t/1/assets/instafeed.js\"></script>"
+  ]
+}

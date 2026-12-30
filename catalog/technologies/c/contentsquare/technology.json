@@ -1,0 +1,12 @@
+{
+  "name": "Contentsquare",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Digital experience analytics through the Contentsquare main tag.",
+  "website": "https://contentsquare.com",
+  "status": "supported"
+}

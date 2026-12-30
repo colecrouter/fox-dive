@@ -1,0 +1,12 @@
+{
+  "name": "Optimizely Web Snippet",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags"
+  ],
+  "description": "Browser snippet shared by Optimizely Web Experimentation and Personalization.",
+  "website": "https://www.optimizely.com/products/web-experimentation/",
+  "status": "supported"
+}

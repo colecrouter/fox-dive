@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Retained script timing for js.braintreegateway.com/web/3.147.0/js/client.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.braintreegateway.com/web/3.147.0/js/client.min.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "braintreeClient URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.braintreegateway.com/web/3.147.0/js/client.min.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "Retained script timing for js.braintreegateway.com/web/dropin/1.48.0/js/dropin.min.js",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.braintreegateway.com/web/dropin/1.48.0/js/dropin.min.js",
+        "initiatorType": "script"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  },
+  {
+    "pattern": "braintreeDropIn URL observed as an image",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.braintreegateway.com/web/dropin/1.48.0/js/dropin.min.js",
+        "initiatorType": "img"
+      }
+    ],
+    "source": "Synthetic Resource Timing for the documented SDK URL"
+  }
+]

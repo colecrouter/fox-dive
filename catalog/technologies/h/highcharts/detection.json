@@ -1,0 +1,12 @@
+{
+  "combinations": [
+    {
+      "allOf": [
+        "highchartsProduct",
+        "highchartsRenderer",
+        "highchartsChart"
+      ],
+      "specificity": "distinctive"
+    }
+  ]
+}

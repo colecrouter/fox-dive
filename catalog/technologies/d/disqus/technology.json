@@ -1,0 +1,12 @@
+{
+  "name": "Disqus",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "comments"
+  ],
+  "website": "https://disqus.com/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

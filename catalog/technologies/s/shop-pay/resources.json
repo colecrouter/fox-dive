@@ -1,0 +1,13 @@
+[
+  {
+    "key": "shopPayRequest",
+    "specificity": "identifying",
+    "reason": "The Shop Pay payment request SDK script is declared or observed.",
+    "hosts": [
+      "cdn.shopify.com"
+    ],
+    "tag": "script",
+    "path": "/shopifycloud/shop-js/shop-pay-payment-request.js",
+    "initiator": "script"
+  }
+]

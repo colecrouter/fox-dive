@@ -1,0 +1,12 @@
+{
+  "name": "Crisp",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable Crisp customer support chatbox.",
+  "website": "https://crisp.chat",
+  "status": "supported"
+}

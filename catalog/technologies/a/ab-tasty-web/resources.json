@@ -1,0 +1,13 @@
+[
+  {
+    "key": "abTastyWebTag",
+    "hosts": [
+      "try.abtasty.com"
+    ],
+    "tag": "script",
+    "path": "/{hex32}.js",
+    "initiator": "script",
+    "reason": "A script URL references an AB Tasty web account tag.",
+    "specificity": "identifying"
+  }
+]

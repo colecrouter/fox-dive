@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<div class=\"wp-gr wpac\"><span class=\"wp-google-rating\">5.0</span></div>",
+    "<div class=\"wp-gr wpac\"><a class=\"wp-google-name\" href=\"/reviewer\">Example reviewer</a></div>"
+  ],
+  "negative": [
+    "<div class=\"wp-gr wpac\"></div>",
+    "<span class=\"wp-google-rating\" itemprop=\"ratingValue\">5.0</span>",
+    "<script src=\"/wp-content/plugins/example/assets/rplg.js\"></script>"
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "key": "adobeExperiencePlatformTagsScript1",
+    "specificity": "distinctive",
+    "reason": "Adobe Experience Platform Tags browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "assets.adobedtm.com"
+    ],
+    "tag": "script",
+    "path": "/launch-EN{hex32}.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "adobeExperiencePlatformTagsScript2",
+    "specificity": "distinctive",
+    "reason": "Adobe Experience Platform Tags browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "assets.adobedtm.com"
+    ],
+    "tag": "script",
+    "path": "/launch-EN{hex32}-development.min.js",
+    "initiator": "script"
+  },
+  {
+    "key": "adobeExperiencePlatformTagsScript3",
+    "specificity": "distinctive",
+    "reason": "Adobe Experience Platform Tags browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "assets.adobedtm.com"
+    ],
+    "tag": "script",
+    "path": "/launch-EN{hex32}-staging.min.js",
+    "initiator": "script"
+  }
+]

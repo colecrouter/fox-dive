@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://munchkin.marketo.net/munchkin.js\"></script>",
+    "<script defer src=\"https://munchkin.marketo.net/munchkin.js?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<script src='https://app.example.com/js/forms2/js/forms2.min.js'></script>",
+    "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>"
+  ]
+}

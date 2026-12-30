@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"https://use.typekit.net/abc1234.css\">"
+  ],
+  "negative": [
+    "<link rel=\"preconnect\" href=\"https://use.typekit.net\">",
+    "<link rel=\"stylesheet\" href=\"/assets/abc1234.css\">",
+    "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Inter\">"
+  ]
+}

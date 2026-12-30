@@ -1,0 +1,11 @@
+[
+  {
+    "key": "activecampaignBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The ActiveCampaign site tracking script is present.",
+    "hosts": ["diffuser-cdn.app-us1.com"],
+    "tag": "script",
+    "path": "/diffuser/diffuser.js",
+    "initiator": "script"
+  }
+]

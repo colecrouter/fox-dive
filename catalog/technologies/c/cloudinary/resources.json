@@ -1,0 +1,12 @@
+[
+  {
+    "key": "cloudinaryImageRequest",
+    "specificity": "distinctive",
+    "reason": "An image request used Cloudinary\u2019s shared delivery host.",
+    "hosts": [
+      "res.cloudinary.com"
+    ],
+    "tag": "request",
+    "initiator": "img"
+  }
+]

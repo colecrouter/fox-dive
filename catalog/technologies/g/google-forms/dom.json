@@ -1,0 +1,8 @@
+[
+  {
+    "key": "googleFormsFrame",
+    "selector": "iframe:is([src^=\"https://docs.google.com/forms/d/e/1FAIpQL\"], [src^=\"//docs.google.com/forms/d/e/1FAIpQL\"]):is([src$=\"/viewform\"], [src*=\"/viewform?\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a Google Forms response page."
+  }
+]

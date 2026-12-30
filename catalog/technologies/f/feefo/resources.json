@@ -1,0 +1,11 @@
+[
+  {
+    "key": "feefoBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Feefo review widget script is present.",
+    "hosts": ["api.feefo.com"],
+    "tag": "script",
+    "prefix": "/api/javascript/",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://sandbox.sequrapi.com/assets/sequra_form-0123456789abcdef0123456789abcdef.js\"></script>",
+    "<script async src=\"https://sandbox.sequrapi.com/assets/sequra_form-55555555555555555555555555555555.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://sandbox.sequracdn.com/assets/sequra-checkout.min.js\"></script>",
+    "<script src=\"https://live.sequracdn.com/assets/sequra-checkout.min.js\"></script>",
+    "<script src=\"https://sandbox.sequrapi.com/assets/sequra_form-example.js\"></script>",
+    "<img src=\"/payment-marks/sequra.svg\" alt=\"seQura\">"
+  ]
+}

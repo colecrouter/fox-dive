@@ -1,0 +1,13 @@
+[
+  {
+    "key": "livechatWidgetLoader",
+    "hosts": [
+      "cdn.livechatinc.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "LiveChat loader script observed.",
+    "path": "/tracking.js"
+  }
+]

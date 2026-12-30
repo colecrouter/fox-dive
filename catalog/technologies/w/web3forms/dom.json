@@ -1,0 +1,8 @@
+[
+  {
+    "key": "web3formsAction",
+    "selector": "form[method=\"post\" i]:is([action=\"https://api.web3forms.com/submit\"], [action^=\"https://api.web3forms.com/submit/\"]):not([action^=\"https://api.web3forms.com/submit/success\"])",
+    "specificity": "distinctive",
+    "reason": "A POST form declares the Web3Forms submission endpoint."
+  }
+]

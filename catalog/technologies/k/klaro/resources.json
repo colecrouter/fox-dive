@@ -1,0 +1,20 @@
+[
+	{
+		"key": "klaroStandardLoader",
+		"specificity": "distinctive",
+		"reason": "Klaro standard loader declaration or script timing entry.",
+		"hosts": ["cdn.kiprotect.com"],
+		"tag": "script",
+		"path": "/klaro/v0.7/klaro.js",
+		"initiator": "script"
+	},
+	{
+		"key": "klaroUnstyledLoader",
+		"specificity": "distinctive",
+		"reason": "Klaro CSS-free loader declaration or script timing entry.",
+		"hosts": ["cdn.kiprotect.com"],
+		"tag": "script",
+		"path": "/klaro/v0.7/klaro-no-css.js",
+		"initiator": "script"
+	}
+]

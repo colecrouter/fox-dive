@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div data-bv-show='reviews' data-bv-product-id='sku-01'></div>",
+    "<div data-bv-show='rating_summary' data-bv-product-id='sku-02'></div>"
+  ],
+  "negative": [
+    "<script src='https://apps.bazaarvoice.com/deployments/example/main_site/production/en_US/bv.js'></script>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>"
+  ]
+}

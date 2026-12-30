@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://assets.sitescdn.net/answers/v1.17/answers.min.js\"></script>",
+    "<script src=\"https://assets.sitescdn.net/answers/answers.min.js\"></script>"
+  ],
+  "negative": [
+    "<input type=\"search\" list=\"local\"><datalist id=\"local\"><option value=\"Documentation\"></datalist>",
+    "<link rel=\"stylesheet\" href=\"https://assets.sitescdn.net/answers/answers.css\">",
+    "<script src=\"https://assets.example.org/answers/v1.17/answers.min.js\"></script>"
+  ]
+}

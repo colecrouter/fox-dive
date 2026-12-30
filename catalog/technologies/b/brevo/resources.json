@@ -1,0 +1,20 @@
+[
+  {
+    "key": "brevoBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Brevo website SDK loader is present.",
+    "hosts": ["cdn.brevo.com"],
+    "tag": "script",
+    "path": "/js/sdk-loader.js",
+    "initiator": "script"
+  },
+  {
+    "key": "brevoLegacyLoader",
+    "specificity": "identifying",
+    "reason": "The legacy Sendinblue automation script is present.",
+    "hosts": ["sibautomation.com"],
+    "tag": "script",
+    "path": "/sa.js",
+    "initiator": "script"
+  }
+]

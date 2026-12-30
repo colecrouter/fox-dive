@@ -1,0 +1,34 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Mounted markup pairs the render-target attribute with the generated container and SVG. Generic SVG and partial marker shapes stay clear."
+  },
+  "css": {
+    "status": "not applicable",
+    "reason": "No independently identifying stylesheet is needed to create the default chart."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Uses exact distribution paths on reviewed CDNs and exact npm package identities."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script timing checks cover removed declarations and distinguish script requests from fetch."
+  },
+  "runtime": {
+    "status": "investigated",
+    "reason": "Observed the namespace before mount and checked the target markup on mount and destruction."
+  },
+  "javascript": {
+    "status": "investigated",
+    "reason": "Core and standalone integrations were reviewed locally. Proprietary reference keys require separate review. Opaque unmounted builds can be missed."
+  },
+  "serverTiming": {
+    "status": "not applicable",
+    "reason": "Client chart rendering is independent of navigation timing metrics."
+  },
+  "responseHeaders": {
+    "status": "not applicable",
+    "reason": "Client chart rendering is independent of document response headers."
+  }
+}

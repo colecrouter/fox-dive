@@ -1,0 +1,35 @@
+[
+  {
+    "key": "siteSearch360Bundle",
+    "hosts": [
+      "js.sitesearch360.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/plugin/bundle/{digits}.js",
+    "reason": "A Site Search 360 project search bundle was referenced or observed.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "siteSearch360V15",
+    "hosts": [
+      "cdn.sitesearch360.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v15/sitesearch360-v15.min.js",
+    "reason": "The Site Search 360 v15 search plugin was referenced or observed.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "siteSearch360V14",
+    "hosts": [
+      "cdn.sitesearch360.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/v14/sitesearch360-v14.min.js",
+    "reason": "The Site Search 360 v14 search plugin was referenced or observed.",
+    "specificity": "distinctive"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "name": "Rich Showcase for Google Reviews",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://richplugins.com",
+  "status": "supported"
+}

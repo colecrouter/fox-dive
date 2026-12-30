@@ -1,0 +1,8 @@
+[
+  {
+    "key": "attentiveWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "script[src^='https://cdn.attn.tv/'][src$='/dtag.js'],script[src^='//cdn.attn.tv/'][src$='/dtag.js']",
+    "reason": "The Attentive storefront tag is present."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://shopify.privy.com/widget.js\"></script>",
+    "<script defer src=\"https://shopify.privy.com/widget.js?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<a href='https://www.privy.com'>Powered by Privy</a>",
+    "<form action=\"/newsletter\"><input name=\"email\" type=\"email\"></form>"
+  ]
+}

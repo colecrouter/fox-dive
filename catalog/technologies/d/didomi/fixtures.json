@@ -1,0 +1,15 @@
+{
+	"positive": [
+		"<script id=\"spcloader\" defer src=\"https://sdk.privacy-center.org/00000000-0000-0000-0000-000000000000/loader.js?target_type=notice&target=example\"></script>",
+		"<script defer src=\"https://sdk.privacy-center.org/00000000-0000-0000-0000-000000000000/loader.js\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://sdk.privacy-center.org/sdk.js\"></script>",
+		"<script src=\"https://sdk.privacy-center.org.example.org/example/loader.js\"></script>",
+		"<script id=\"spcloader\" src=\"/loader.js\"></script>",
+		"<script src=\"https://sdk.privacy-center.org/other?next=/loader.js\"></script>"
+	]
+}

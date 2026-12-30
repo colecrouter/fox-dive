@@ -1,0 +1,13 @@
+{
+  "name": "Elastic APM RUM",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://www.elastic.co/docs/reference/apm/agents/rum-js",
+  "description": "Elastic APM browser agent.",
+  "package": "@elastic/apm-rum"
+}

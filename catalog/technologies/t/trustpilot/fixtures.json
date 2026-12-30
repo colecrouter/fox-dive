@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js\"></script>",
+    "<script defer src=\"https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js?fixture=1\"></script>",
+    "<div class='trustpilot-widget' data-template-id='fixture-template' data-businessunit-id='fixture-business'></div>"
+  ],
+  "negative": [
+    "<script src='https://invitejs.trustpilot.com/tp.min.js'></script>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>",
+    "<a href='https://www.trustpilot.com/review/example.com'>Reviews</a>"
+  ]
+}

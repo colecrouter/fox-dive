@@ -1,0 +1,12 @@
+{
+  "name": "Vimeo Embed",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Hosted video player embedded in a web page.",
+  "website": "https://vimeo.com/",
+  "status": "supported"
+}

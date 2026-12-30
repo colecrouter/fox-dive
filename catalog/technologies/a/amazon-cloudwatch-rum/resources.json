@@ -1,0 +1,13 @@
+[
+  {
+    "key": "cloudWatchRumClient",
+    "hosts": [
+      "client.rum.us-east-1.amazonaws.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/{version}/cwr.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Amazon CloudWatch RUM browser script was declared or observed."
+  }
+]

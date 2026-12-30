@@ -1,0 +1,13 @@
+[
+  {
+    "key": "zendeskWebWidgetWidgetLoader",
+    "hosts": [
+      "static.zdassets.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Zendesk Web Widget loader script observed.",
+    "path": "/ekr/snippet.js"
+  }
+]

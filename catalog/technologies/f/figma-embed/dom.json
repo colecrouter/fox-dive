@@ -1,0 +1,20 @@
+[
+  {
+    "key": "figmaEmbedEmbedFrame1",
+    "selector": "iframe:is([src^=\"https://embed.figma.com/design/\"], [src^=\"//embed.figma.com/design/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"design/\"],[src*=\"design/?\"],[src*=\"design/#\"])",
+    "specificity": "identifying",
+    "reason": "Figma Embed iframe declared from embed.figma.com."
+  },
+  {
+    "key": "figmaEmbedEmbedFrame2",
+    "selector": "iframe:is([src^=\"https://embed.figma.com/board/\"], [src^=\"//embed.figma.com/board/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"board/\"],[src*=\"board/?\"],[src*=\"board/#\"])",
+    "specificity": "identifying",
+    "reason": "Figma Embed iframe declared from embed.figma.com."
+  },
+  {
+    "key": "figmaEmbedEmbedFrame3",
+    "selector": "iframe:is([src^=\"https://embed.figma.com/proto/\"], [src^=\"//embed.figma.com/proto/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"proto/\"],[src*=\"proto/?\"],[src*=\"proto/#\"])",
+    "specificity": "identifying",
+    "reason": "Figma Embed iframe declared from embed.figma.com."
+  }
+]

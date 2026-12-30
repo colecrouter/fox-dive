@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<iframe src=\"https://cdn.jwplayer.com/players/abcd1234-efgh5678.html\"></iframe>",
+    "<script src=\"https://cdn.jwplayer.com/players/abcd1234-efgh5678.js\"></script>"
+  ],
+  "negative": [
+    "<img src=\"https://cdn.jwplayer.com/thumbs/abcd1234.jpg\">",
+    "<script src=\"https://cdn.jwplayer.com/v2/sites/example/media/example/playback.json\"></script>",
+    "<a href=\"https://cdn.jwplayer.com/players/abcd1234-efgh5678.html\">Open</a><img src=\"https://cdn.jwplayer.com/players/abcd1234-efgh5678.html\" alt=\"\">",
+    "<script src=\"https://example.test/cdn.jwplayer.com/players/abcd1234-efgh5678.js\"></script>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://cdn.jwplayer.com/players/abcd1234-efgh5678.html\"></iframe>"
+  ]
+}

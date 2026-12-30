@@ -1,0 +1,12 @@
+{
+  "name": "JW Player",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Hosted video player embedded in a web page.",
+  "website": "https://jwplayer.com/",
+  "status": "supported"
+}

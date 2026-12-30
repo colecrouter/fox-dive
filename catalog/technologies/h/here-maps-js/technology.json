@@ -1,0 +1,13 @@
+{
+  "name": "HERE Maps API for JavaScript",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "HERE JavaScript SDK for interactive maps.",
+  "website": "https://docs.here.com/maps-api-for-js/docs/quick-start",
+  "status": "supported",
+  "icon": "icon.svg"
+}

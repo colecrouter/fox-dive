@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://www.cookieyes.com/documentation/install-cookie-banner-on-next-js-12-and-below-versions/",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn-cookieyes.com/client_data/000000000000000000000000/script.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://www.cookieyes.com/documentation/install-cookie-banner-on-next-js-12-and-below-versions/",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn-cookieyes.com/client_data/000000000000000000000000/script.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

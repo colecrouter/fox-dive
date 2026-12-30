@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<iframe src=\"https://player.mux.com/Abcd0123456789\"></iframe>"
+  ],
+  "negative": [
+    "<iframe src=\"https://player.mux.com/watch/Abcd0123456789\"></iframe>",
+    "<iframe src=\"https://player.mux.com/api/oembed?url=example\"></iframe>",
+    "<img src=\"https://image.mux.com/Abcd0123456789/thumbnail.jpg\">",
+    "<a href=\"https://player.mux.com/Abcd0123456789\">Open</a><img src=\"https://player.mux.com/Abcd0123456789\" alt=\"\">",
+    "<iframe srcdoc=\"placeholder\" src=\"https://player.mux.com/Abcd0123456789\"></iframe>",
+    "<iframe src=\"https://player.mux.com/\"></iframe>"
+  ]
+}

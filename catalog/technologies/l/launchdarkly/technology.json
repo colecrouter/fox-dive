@@ -1,0 +1,12 @@
+{
+  "name": "LaunchDarkly",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "feature-flags"
+  ],
+  "description": "Browser SDK for feature flag delivery.",
+  "website": "https://launchdarkly.com",
+  "status": "supported"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "richShowcaseGoogleReviewMarkup",
+    "specificity": "distinctive",
+    "selector": ".wp-gr.wpac .wp-google-rating,.wp-gr.wpac .wp-google-name",
+    "reason": "A Rich Showcase for Google Reviews rating or reviewer element is present."
+  }
+]

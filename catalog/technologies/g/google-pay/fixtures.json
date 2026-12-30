@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://pay.google.com/gp/p/js/pay.js\"></script>",
+    "<div id=\"wallet\"></div><script async src=\"https://pay.google.com/gp/p/js/pay.js?locale=en\"></script>"
+  ],
+  "negative": [
+    "<img src=\"/payment-marks/google-pay.svg\" alt=\"Google Pay\">",
+    "<script src=\"https://pay.google.com/gp/p/js/pay.js.example\"></script>",
+    "<script src=\"https://pay.google.com.example.org/gp/p/js/pay.js\"></script>",
+    "<script src=\"https://apis.google.com/js/platform.js\"></script>"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+	"name": "UserWay",
+	"layers": ["integration"],
+	"functions": ["accessibility"],
+	"description": "Website accessibility widget.",
+	"website": "https://userway.org/",
+	"status": "supported"
+}

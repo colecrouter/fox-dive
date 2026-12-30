@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "Synthetic browser API before mount",
+    "expected": true,
+    "html": "<script>window.Highcharts={product:\"Highcharts\",SVGRenderer(){},chart(){}}</script>",
+    "ready": "#root"
+  },
+  {
+    "pattern": "Incomplete wrapper namespace",
+    "expected": false,
+    "html": "<script>window.Highcharts={product:\"Highcharts\",chart(){}}</script>",
+    "ready": "#root"
+  }
+]

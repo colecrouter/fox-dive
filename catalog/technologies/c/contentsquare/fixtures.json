@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://t.contentsquare.net/uxa/0123456789abc.js\"></script>",
+    "<script async src=\"//t.contentsquare.net/uxa/0123456789abc.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://t.contentsquare.net/uxa/0123456789abc.js.map\"></script>",
+    "<script async src=\"https://cdn.heapanalytics.com/js/heap-123456.js\"></script>",
+    "<script async src=\"https://t.contentsquare.net.example.invalid/uxa/0123456789abc.js\"></script>",
+    "<a href=\"https://t.contentsquare.net/uxa/0123456789abc.js\">SDK example</a>"
+  ]
+}

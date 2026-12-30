@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Search browser script timing",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.cloud.coveo.com/searchui/v2.2900/js/CoveoJsSearch.Lazy.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Non-search script timing",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://static.cloud.coveo.com/searchui/v2.10126/2/js/cultures/ru.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

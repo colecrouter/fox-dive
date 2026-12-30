@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script src=\"https://static.userback.io/widget/v1.js\"></script>",
+    "<script async src=\"//static.userback.io/widget/v1.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://static.userback.io/widget/v1.js\">Open form</a>",
+    "<script src=\"https://static.userback.io/other/v1.js\"></script>",
+    "<script src=\"https://example.test/widget/v1.js\"></script>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>"
+  ]
+}

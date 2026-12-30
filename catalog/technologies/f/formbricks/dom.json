@@ -1,0 +1,8 @@
+[
+  {
+    "key": "formbricksFrame",
+    "selector": "iframe[src^=\"https://app.formbricks.com/s/\"]:not([src$=\"/s/\"], [src*=\"/s/?\"], [src*=\"/s/#\"], [src*=\"/s//\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a survey on the Formbricks hosted service."
+  }
+]

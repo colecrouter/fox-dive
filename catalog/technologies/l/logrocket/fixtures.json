@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.logr-in.com/LogRocket.min.js\"></script>",
+    "<script async src=\"//cdn.logr-in.com/LogRocket.min.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.logr-in.com/logger-1.min.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/LogRocket.min.js\"></script>",
+    "<script async src=\"https://cdn.logr-in.com.example.invalid/LogRocket.min.js\"></script>",
+    "<a href=\"https://cdn.logr-in.com/LogRocket.min.js\">SDK example</a>"
+  ]
+}

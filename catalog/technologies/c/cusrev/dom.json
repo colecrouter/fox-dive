@@ -1,0 +1,8 @@
+[
+  {
+    "key": "cusrevWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": ".cr-reviews-grid .cr-review-card",
+    "reason": "The CusRev review card inside the plugin’s grid is present."
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+    "<script src=\"https://unpkg.com/chart.js@4.5.1/dist/chart.umd.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js\"></script>",
+    "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.bundle.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/react-chartjs-2@5.3.1/dist/index.js\"></script>",
+    "<script src=\"https://unpkg.com/@kurkle/color@0.3.4/dist/color.min.js\"></script>",
+    "<script src=\"https://example.test/dist/chart.umd.min.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/chart.js@4.5.1/helpers/helpers.js\"></script>",
+    "<script src=\"https://code.highcharts.com/highcharts.js\"></script>",
+    "<canvas id=\"chartjs\" class=\"chartjs-render-monitor\" data-chartjs></canvas>",
+    "<div _echarts_instance_=\"ec_4\"><div><canvas data-zr-dom-id=\"zr_0\"></canvas></div></div>",
+    "<svg><path d=\"M0 0h10v10Z\"/></svg>"
+  ]
+}

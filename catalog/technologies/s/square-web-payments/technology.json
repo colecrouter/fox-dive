@@ -1,0 +1,12 @@
+{
+  "name": "Square Web Payments",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Square Web Payments SDK for browser payment forms.",
+  "website": "https://developer.squareup.com/docs/web-payments/overview",
+  "status": "supported"
+}

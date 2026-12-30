@@ -1,0 +1,11 @@
+[
+  {
+    "key": "instafeedBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The Mintt Studio Instafeed storefront script is present.",
+    "hosts": ["cdn.nfcube.com"],
+    "tag": "script",
+    "prefix": "/instafeed-",
+    "initiator": "script"
+  }
+]

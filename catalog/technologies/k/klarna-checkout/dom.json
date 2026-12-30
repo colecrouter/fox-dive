@@ -1,0 +1,8 @@
+[
+  {
+    "key": "klarnaCheckoutFrame",
+    "specificity": "identifying",
+    "reason": "The legacy Klarna Checkout iframe name and source are present.",
+    "selector": "iframe[name=\"klarna-checkout-iframe\"]:not([srcdoc]):is([src=\"https://checkout.klarna.com\"], [src=\"https://checkout.klarna.com/\"])"
+  }
+]

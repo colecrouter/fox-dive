@@ -1,0 +1,12 @@
+{
+  "name": "LiveChat",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable customer support chat widget.",
+  "website": "https://www.livechat.com",
+  "status": "supported"
+}

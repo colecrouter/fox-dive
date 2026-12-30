@@ -1,0 +1,13 @@
+[
+  {
+    "key": "chatwootWidgetLoader",
+    "hosts": [
+      "app.chatwoot.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Chatwoot loader script observed.",
+    "path": "/packs/js/sdk.js"
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "key": "highchartsMount",
+    "specificity": "distinctive",
+    "reason": "A Highcharts render target contains its generated container and chart SVG.",
+    "selector": "[data-highcharts-chart]:not([data-highcharts-chart=\"\"]) > .highcharts-container[id^=\"highcharts-\"] > svg.highcharts-root"
+  }
+]

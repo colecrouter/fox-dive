@@ -1,0 +1,12 @@
+{
+  "name": "Shop Pay",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Shopify accelerated checkout wallet.",
+  "website": "https://shop.app/pay",
+  "status": "supported"
+}

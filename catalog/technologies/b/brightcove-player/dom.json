@@ -1,0 +1,8 @@
+[
+  {
+    "key": "brightcovePlayerPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://players.brightcove.net/\"],[src^=\"//players.brightcove.net/\"]):is([src$=\"/index.html\"],[src*=\"/index.html?\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "identifying",
+    "reason": "Brightcove Player iframe declared from players.brightcove.net."
+  }
+]

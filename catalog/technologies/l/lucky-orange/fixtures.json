@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://tools.luckyorange.com/core/lo.js?site-id=fixture\"></script>",
+    "<script async src=\"//tools.luckyorange.com/core/lo.js?site-id=fixture\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://tools.luckyorange.com/other/lo.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/core/lo.js\"></script>",
+    "<script async src=\"https://tools.luckyorange.com.example.invalid/core/lo.js?site-id=fixture\"></script>",
+    "<a href=\"https://tools.luckyorange.com/core/lo.js?site-id=fixture\">SDK example</a>"
+  ]
+}

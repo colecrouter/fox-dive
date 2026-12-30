@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<iframe src='https://www.google.com/shopping/customerreviews/badge?usegapi=1&amp;merchant_id=1&amp;position=INLINE'></iframe>",
+    "<iframe src='//www.google.com/shopping/customerreviews/badge?usegapi=1&amp;merchant_id=2&amp;position=BOTTOM_RIGHT'></iframe>"
+  ],
+  "negative": [
+    "<script src='https://apis.google.com/js/platform.js?onload=renderOptIn'></script>",
+    "<a href='https://www.google.com/shopping/customerreviews/badge?merchant_id=1'>Ratings</a>",
+    "<iframe src='https://www.google.com/ratings/badge?merchant_id=1'></iframe>",
+    "<div itemprop='aggregateRating' itemscope itemtype='https://schema.org/AggregateRating'></div>",
+    "<iframe srcdoc=\"placeholder\" src='https://www.google.com/shopping/customerreviews/badge?usegapi=1&amp;merchant_id=1&amp;position=INLINE'></iframe>"
+  ]
+}

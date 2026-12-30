@@ -1,0 +1,8 @@
+{
+  "name": "Ninja Forms",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "WordPress plugin for publishing forms.",
+  "website": "https://ninjaforms.com/",
+  "status": "supported"
+}

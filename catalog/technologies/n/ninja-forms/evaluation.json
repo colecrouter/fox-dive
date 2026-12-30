@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Resource timing after the declaration is removed",
+    "expected": true,
+    "source": "Synthetic Resource Timing observation using the catalog markup example",
+    "html": "<div class=\"nf-form-cont\" id=\"nf-form-4-cont\"></div>",
+    "requests": [
+      {
+        "name": "https://example.org/wp-content/plugins/ninja-forms/assets/js/min/front-end.js?ver=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "The same URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing observation using the catalog markup example",
+    "html": "<div class=\"nf-form-cont\" id=\"nf-form-4-cont\"></div>",
+    "requests": [
+      {
+        "name": "https://example.org/wp-content/plugins/ninja-forms/assets/js/min/front-end.js?ver=1",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://elfsightcdn.com/platform.js\"></script>",
+    "<script src=\"https://static.elfsight.com/platform/platform.js\"></script>",
+    "<script src=\"https://apps.elfsight.com/p/platform.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://elfsight.com/\">Elfsight</a>",
+    "<script src=\"https://custom-scripts.elfsightcdn.com/analytics.js\"></script>",
+    "<script src=\"https://example.test/elfsightcdn.com/platform.js\"></script>",
+    "<script src=\"https://example.test/static.elfsight.com/platform/platform.js\"></script>",
+    "<script src=\"https://example.test/apps.elfsight.com/p/platform.js\"></script>"
+  ]
+}

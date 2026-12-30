@@ -1,0 +1,13 @@
+[
+  {
+    "key": "reamazeWidgetLoader",
+    "hosts": [
+      "cdn.reamaze.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "supporting",
+    "reason": "Re:amaze loader script observed.",
+    "path": "/assets/reamaze.js"
+  }
+]

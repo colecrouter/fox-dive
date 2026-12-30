@@ -1,0 +1,8 @@
+[
+  {
+    "key": "treasureDataScript",
+    "specificity": "distinctive",
+    "selector": "script:is([src^=\"https://cdn.treasuredata.com/sdk/\"],[src^=\"//cdn.treasuredata.com/sdk/\"])[src$=\"/td.min.js\"]:not([src*=\"?\"],[src*=\"#\"],[src*=\"..\"],[src*=\"%\"],[src*=\"\\\\\"])",
+    "reason": "Treasure Data browser script declared with the vendor loader URL."
+  }
+]

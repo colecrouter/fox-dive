@@ -1,7 +1,7 @@
 {
   "dom": {
     "status": "investigated",
-    "reason": "A Chromium buy button fixture verifies the declaration in context and a preload-only control. SDK-generated payment UI was not acquired."
+    "reason": "Stripe-owned frame source families cover Elements and Embedded Checkout in original DOM fixtures. Live SDK rendering and further frame URL variants remain untested."
   },
   "resources": {
     "status": "investigated",

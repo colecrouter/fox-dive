@@ -1,0 +1,12 @@
+{
+  "name": "Gorgias Chat",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable customer support chat widget.",
+  "website": "https://www.gorgias.com",
+  "status": "supported"
+}

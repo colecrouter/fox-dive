@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.optimizely.com/js/123456789.js\"></script>",
+    "<script src=\"//cdn.optimizely.com/js/987654321.js?cache=1\"></script>"
+  ],
+  "negative": [
+    "<script type=\"module\">import { createInstance } from \"@optimizely/optimizely-sdk\";</script>",
+    "<script src=\"https://unpkg.com/@optimizely/optimizely-sdk@6\"></script>",
+    "<script src=\"https://cdn.optimizely.com/datafiles/example.json\"></script>",
+    "<script src=\"https://cdn.optimizely.com/js/editor.js\"></script>",
+    "<script src=\"https://cdn.optimizely.com.example.org/js/123456789.js\"></script>"
+  ]
+}

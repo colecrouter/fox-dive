@@ -1,0 +1,13 @@
+[
+  {
+    "key": "sezzleExpressCheckout",
+    "specificity": "identifying",
+    "reason": "The Sezzle Express Checkout SDK script is declared or observed.",
+    "hosts": [
+      "checkout-sdk.sezzle.com"
+    ],
+    "tag": "script",
+    "path": "/express_checkout.min.js",
+    "initiator": "script"
+  }
+]

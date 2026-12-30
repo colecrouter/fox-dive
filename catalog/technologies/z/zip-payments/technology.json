@@ -1,0 +1,12 @@
+{
+  "name": "Zip",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Zip U.S. checkout integration for installment payments.",
+  "website": "https://zip.co/us",
+  "status": "supported"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Chatwoot",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable Chatwoot website inbox widget.",
+  "website": "https://www.chatwoot.com",
+  "status": "supported"
+}

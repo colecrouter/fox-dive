@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Scalapay checkout button with retained SDK timing",
+    "expected": true,
+    "source": "Synthetic timing and documented checkout button",
+    "html": "<scalapay-button hidden></scalapay-button>",
+    "requests": [
+      {
+        "name": "https://www.paypal.com/web-sdk/v6/core",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Scalapay button with non-script timing for the SDK URL",
+    "expected": false,
+    "source": "Synthetic timing with a wrong initiator",
+    "html": "<scalapay-button hidden></scalapay-button>",
+    "requests": [
+      {
+        "name": "https://www.paypal.com/web-sdk/v6/core",
+        "initiatorType": "img"
+      }
+    ]
+  }
+]

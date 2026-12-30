@@ -1,0 +1,11 @@
+{
+  "name": "Weglot",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "website": "https://www.weglot.com/",
+  "status": "supported"
+}

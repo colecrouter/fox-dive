@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Vendor loader request after script removal",
+    "expected": true,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Fetch of the loader URL",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Lookalike script request",
+    "expected": false,
+    "html": "",
+    "source": "Original synthetic Resource Timing case",
+    "requests": [
+      {
+        "name": "https://assets.adobedtm.com/extensions/fixture/VisitorAPI.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

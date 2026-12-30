@@ -1,0 +1,11 @@
+[
+	{
+		"key": "cookieControlStableLoader",
+		"specificity": "distinctive",
+		"reason": "CIVIC Cookie Control stable loader declaration or script timing entry.",
+		"hosts": ["cc.cdn.civiccomputing.com"],
+		"tag": "script",
+		"path": "/9/cookieControl-9.x.min.js",
+		"initiator": "script"
+	}
+]

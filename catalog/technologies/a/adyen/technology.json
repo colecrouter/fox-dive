@@ -1,0 +1,12 @@
+{
+  "name": "Adyen",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Adyen Web SDK for payment components and Drop-in.",
+  "website": "https://www.adyen.com",
+  "status": "supported"
+}

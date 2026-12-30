@@ -1,0 +1,8 @@
+{
+  "name": "Formbricks",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Hosted feedback and survey embeds.",
+  "website": "https://formbricks.com/",
+  "status": "supported"
+}

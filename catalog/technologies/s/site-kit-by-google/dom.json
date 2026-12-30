@@ -1,0 +1,8 @@
+[
+  {
+    "key": "googleSiteKitGenerator",
+    "selector": "meta[name=\"generator\" i][content^=\"Site Kit by Google \"]:not([content=\"Site Kit by Google \"])",
+    "reason": "The document declares Site Kit by Google in its generator metadata.",
+    "specificity": "distinctive"
+  }
+]

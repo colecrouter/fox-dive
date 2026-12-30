@@ -1,0 +1,16 @@
+[
+  {
+    "key": "algoliaInlineLite",
+    "probe": {
+      "inlineAll": [
+        "algoliaAgents",
+        "-dsn.algolia.net",
+        "x-algolia-agent",
+        "x-algolia-application-id",
+        "/queries"
+      ]
+    },
+    "reason": "One inline script contains Algolia client configuration and search transport markers.",
+    "specificity": "distinctive"
+  }
+]

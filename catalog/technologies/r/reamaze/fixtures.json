@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.reamaze.com/assets/reamaze.js\"></script><script>_support['ui']['widget'] = true;</script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.reamaze.com/assets/reamaze.js\"></script><div data-reamaze-embed=\"faq\"></div>",
+    "<script>_support['ui']['widget'] = true;</script>",
+    "<a href=\"https://example.reamaze.com/\">Support</a>"
+  ]
+}

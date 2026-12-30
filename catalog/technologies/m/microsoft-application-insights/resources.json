@@ -1,0 +1,46 @@
+[
+  {
+    "key": "appInsightsV3",
+    "hosts": [
+      "js.monitor.azure.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/scripts/b/ai.3.gbl.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Microsoft Application Insights browser script was declared or observed."
+  },
+  {
+    "key": "appInsightsV2",
+    "hosts": [
+      "js.monitor.azure.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/scripts/b/ai.2.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Microsoft Application Insights browser script was declared or observed."
+  },
+  {
+    "key": "appInsightsVersionedGlobal",
+    "hosts": [
+      "js.monitor.azure.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/scripts/b/ai.{version}.gbl.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Microsoft Application Insights browser script was declared or observed."
+  },
+  {
+    "key": "appInsightsVersioned",
+    "hosts": [
+      "js.monitor.azure.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/scripts/b/ai.{version}.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Microsoft Application Insights browser script was declared or observed."
+  }
+]

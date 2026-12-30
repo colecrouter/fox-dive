@@ -1,0 +1,8 @@
+{
+  "combinations": [
+    {
+      "allOf": ["gravityFormMarkup", "gravityFrontEndScript"],
+      "specificity": "distinctive"
+    }
+  ]
+}

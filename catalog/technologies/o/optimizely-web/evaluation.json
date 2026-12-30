@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Web snippet inserted by a loader",
+    "expected": true,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.optimizely.com/js/123456789.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Web project URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.optimizely.com/js/123456789.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

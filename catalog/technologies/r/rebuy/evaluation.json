@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "script timing without a surviving declaration",
+    "source": "https://help.rebuyengine.com/en/articles/6120675-how-to-load-rebuy-js-only-on-specific-pages",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.rebuyengine.com/onsite/js/rebuy.js?shop=fixture.myshopify.com",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "other storefront asset in timing",
+    "source": "https://help.rebuyengine.com/en/articles/6120675-how-to-load-rebuy-js-only-on-specific-pages",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.shopify.com/extensions/example/theme/assets/storefront.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

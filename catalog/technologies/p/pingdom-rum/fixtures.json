@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://rum-static.pingdom.net/prum.min.js\"></script>",
+    "<script src=\"https://rum-static.pingdom.net/pa-0123456789abcdef01234567.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://www.pingdom.com/pa-0123456789abcdef01234567.js\"></script>"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Afterpay",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Afterpay browser integration for checkout.",
+  "website": "https://www.afterpay.com",
+  "status": "supported"
+}

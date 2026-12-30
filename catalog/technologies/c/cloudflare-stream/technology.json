@@ -1,0 +1,12 @@
+{
+  "name": "Cloudflare Stream",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Hosted video player embedded in a web page.",
+  "website": "https://www.cloudflare.com/developer-platform/products/cloudflare-stream/",
+  "status": "supported"
+}

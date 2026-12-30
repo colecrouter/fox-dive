@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mpulseLoader",
+    "hosts": [
+      "s.go-mpulse.net",
+      "c.go-mpulse.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "prefix": "/boomerang/",
+    "specificity": "distinctive",
+    "reason": "An mPulse-hosted Boomerang loader was declared or observed."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "positive": [
+    "<iframe src=\"https://www.youtube.com/embed/example1234\"></iframe>",
+    "<iframe src=\"https://www.youtube-nocookie.com/embed/example1234\"></iframe>",
+    "<script src=\"https://www.youtube.com/iframe_api\"></script>"
+  ],
+  "negative": [
+    "<iframe src=\"https://www.youtube.com/watch?v=example1234\"></iframe>",
+    "<img src=\"https://i.ytimg.com/vi/example1234/hqdefault.jpg\">",
+    "<iframe src=\"https://www.youtube.com.lookalike.test/embed/example1234\"></iframe>",
+    "<a href=\"https://www.youtube.com/embed/example1234\">Open</a><img src=\"https://www.youtube.com/embed/example1234\" alt=\"\">",
+    "<a href=\"https://www.youtube-nocookie.com/embed/example1234\">Open</a><img src=\"https://www.youtube-nocookie.com/embed/example1234\" alt=\"\">",
+    "<script src=\"https://example.test/www.youtube.com/iframe_api\"></script>",
+    "<iframe srcdoc=\"placeholder\" src=\"https://www.youtube.com/embed/example1234\"></iframe>",
+    "<iframe src=\"https://www.youtube.com/embed/\"></iframe>",
+    "<iframe src=\"https://www.youtube.com/embed/../watch?v=x\"></iframe>",
+    "<iframe src=\"https://www.youtube.com/embed/%2e%2e/watch?v=x\"></iframe>"
+  ]
+}

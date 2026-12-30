@@ -1,0 +1,8 @@
+[
+  {
+    "key": "pagefindGeneratedScript",
+    "selector": "script:not([src*=\"?\"]):not([src*=\"#\"]):is([src$=\"/pagefind/pagefind-component-ui.js\"], [src$=\"/pagefind/pagefind.js\"], [src$=\"/pagefind/pagefind-ui.js\"])",
+    "reason": "A script declaration references a browser asset in the generated Pagefind directory.",
+    "specificity": "distinctive"
+  }
+]

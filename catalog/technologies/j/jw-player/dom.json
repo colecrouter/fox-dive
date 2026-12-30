@@ -1,0 +1,8 @@
+[
+  {
+    "key": "jwPlayerPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://cdn.jwplayer.com/players/\"], [src^=\"//cdn.jwplayer.com/players/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"players/\"],[src*=\"players/?\"],[src*=\"players/#\"])",
+    "specificity": "identifying",
+    "reason": "JW Player iframe declared from cdn.jwplayer.com."
+  }
+]

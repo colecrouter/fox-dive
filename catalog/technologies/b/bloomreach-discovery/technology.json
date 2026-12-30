@@ -1,0 +1,12 @@
+{
+  "name": "Bloomreach Discovery",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.bloomreach.com/en/products/discovery",
+  "description": "Browser requests to Bloomreach Discovery Autosuggest.",
+  "status": "supported"
+}

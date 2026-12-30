@@ -1,0 +1,12 @@
+{
+  "name": "AddToAny",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "embeds"
+  ],
+  "description": "Third-party widget embedded in a web page.",
+  "website": "https://www.addtoany.com/",
+  "status": "supported"
+}

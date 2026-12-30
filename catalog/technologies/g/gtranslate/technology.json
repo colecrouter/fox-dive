@@ -1,0 +1,11 @@
+{
+  "name": "GTranslate",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "internationalization"
+  ],
+  "website": "https://gtranslate.io/",
+  "status": "supported"
+}

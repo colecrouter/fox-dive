@@ -1,0 +1,8 @@
+[
+  {
+    "key": "cloudflareStreamPlayerFrame1",
+    "selector": "iframe:is([src^=\"https://iframe.videodelivery.net/\"], [src^=\"//iframe.videodelivery.net/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i],[src$=\"iframe.videodelivery.net/\"],[src*=\"iframe.videodelivery.net/?\"],[src*=\"iframe.videodelivery.net/#\"])",
+    "specificity": "identifying",
+    "reason": "Cloudflare Stream iframe declared from iframe.videodelivery.net."
+  }
+]

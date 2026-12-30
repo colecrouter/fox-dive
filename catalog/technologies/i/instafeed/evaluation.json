@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "script timing without a surviving declaration",
+    "source": "https://urlscan.io/result/01a23ba2-c3e8-719e-a249-c0b84f7cdcc9",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.nfcube.com/instafeed-0123456789abcdef0123456789abcdef.js?shop=fixture.myshopify.com",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "other storefront asset in timing",
+    "source": "https://urlscan.io/result/01a23ba2-c3e8-719e-a249-c0b84f7cdcc9",
+    "expected": false,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://instafeed.nfcube.com/feed/v5",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "JivoChat",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "live-chat"
+  ],
+  "description": "Embeddable support chat widget.",
+  "website": "https://www.jivochat.com",
+  "status": "supported"
+}

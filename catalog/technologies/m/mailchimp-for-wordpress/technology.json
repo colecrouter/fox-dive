@@ -1,0 +1,7 @@
+{
+  "name": "Mailchimp for WordPress",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://mc4wp.com",
+  "status": "supported"
+}

@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<div class='yotpo yotpo-main-widget' data-product-id='101'></div>",
+    "<div class='yotpo bottomLine' data-appkey='fixture' data-product-id='101'></div>"
+  ],
+  "negative": [
+    "<div class='yotpo-widget-instance' data-yotpo-instance-id='101' data-yotpo-product-id='123' data-yotpo-variant-id='456'></div>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>"
+  ]
+}

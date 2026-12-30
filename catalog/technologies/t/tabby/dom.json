@@ -1,0 +1,8 @@
+[
+  {
+    "key": "tabbyPayfortCheckout",
+    "specificity": "identifying",
+    "reason": "An Amazon Payment Services POST form declares Tabby as its payment option.",
+    "selector": "form[method=\"post\" i]:is([action=\"https://checkout.payfort.com/FortAPI/paymentPage\"], [action=\"https://sbcheckout.payfort.com/FortAPI/paymentPage\"]):has(input[type=\"hidden\" i][name=\"payment_option\"][value=\"TABBY\"]:not([form]):not(:disabled))"
+  }
+]

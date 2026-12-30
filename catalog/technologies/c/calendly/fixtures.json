@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://assets.calendly.com/assets/external/widget.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://calendly.com/example/intro\">Book</a>",
+    "<link rel=\"stylesheet\" href=\"https://assets.calendly.com/assets/external/widget.css\">",
+    "<script src=\"https://example.test/assets.calendly.com/assets/external/widget.js\"></script>"
+  ]
+}

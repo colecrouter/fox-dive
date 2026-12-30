@@ -1,0 +1,8 @@
+{
+	"name": "Monsido PageAssist",
+	"layers": ["integration"],
+	"functions": ["accessibility"],
+	"description": "Website accessibility widget.",
+	"website": "https://docs.acquia.com/web-governance/pageassist-setup",
+	"status": "supported"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Microsoft Application Insights",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://azure.microsoft.com/en-us/products/monitor",
+  "description": "Application Insights browser telemetry SDK."
+}

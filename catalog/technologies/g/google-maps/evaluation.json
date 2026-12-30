@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Loader observed without its script element",
+    "expected": true,
+    "html": "",
+    "source": "Synthetic Resource Timing for the documented publisher loader",
+    "requests": [
+      {
+        "name": "https://maps.googleapis.com/maps/api/js?key=example",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL observed as an image request",
+    "expected": false,
+    "html": "",
+    "source": "Synthetic Resource Timing initiator control",
+    "requests": [
+      {
+        "name": "https://maps.googleapis.com/maps/api/js?key=example",
+        "initiatorType": "img"
+      }
+    ]
+  }
+]

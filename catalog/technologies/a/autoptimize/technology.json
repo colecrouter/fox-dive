@@ -1,0 +1,11 @@
+{
+  "name": "Autoptimize",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "performance"
+  ],
+  "website": "https://wordpress.org/plugins/autoptimize/",
+  "status": "supported"
+}

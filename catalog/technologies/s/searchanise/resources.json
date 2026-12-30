@@ -1,0 +1,24 @@
+[
+  {
+    "key": "searchaniseWidget",
+    "hosts": [
+      "www.searchanise.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/widgets/v1.0/init.js",
+    "reason": "The Searchanise search widget initializer was referenced or observed.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "searchaniseShopifyWidget",
+    "hosts": [
+      "searchanise-ef84.kxcdn.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/widgets/shopify/init.js",
+    "reason": "The Searchanise widget initializer for Shopify was referenced or observed.",
+    "specificity": "distinctive"
+  }
+]

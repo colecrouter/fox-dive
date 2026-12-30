@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script async src=\"https://cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.2/dist/sp.js\"></script>",
+    "<script async src=\"https://unpkg.com/@snowplow/javascript-tracker@4.10.2/dist/sp.lite.js\"></script>",
+    "<script async src=\"//cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.2/dist/sp.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://cdn.jsdelivr.net/npm/@snowplow/browser-plugin-site-tracking@4.10.2/dist/index.umd.min.js\"></script>",
+    "<script async src=\"https://cdn.example.invalid/dist/sp.js\"></script>",
+    "<script async src=\"https://cdn.jsdelivr.net.example.invalid/npm/@snowplow/javascript-tracker@4.10.2/dist/sp.js\"></script>",
+    "<a href=\"https://cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.2/dist/sp.js\">SDK example</a>"
+  ]
+}

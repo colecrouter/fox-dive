@@ -1,0 +1,15 @@
+{
+	"positive": [
+		"<script defer src=\"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js\"></script>",
+		"<script defer src=\"https://cdn.cookielaw.org/scripttemplates/otSDKStub.js?v=2\"></script>"
+	],
+	"negative": [
+		"<div id=\"cookie-banner\" role=\"dialog\" aria-label=\"Cookie preferences\"><button>Accept</button></div>",
+		"<script>window.__tcfapi = () => {}; window.__gpp = () => {}; window.__uspapi = () => {}; gtag(\"consent\", \"default\", {ad_storage: \"denied\"});</script>",
+		"<script src=\"https://consent.cookiebot.com/uc.js\"></script>",
+		"<script src=\"https://cdn.cookielaw.org.example.org/scripttemplates/otSDKStub.js\"></script>",
+		"<script src=\"https://cdn.cookielaw.org/other.js\"></script>",
+		"<script src=\"https://cookie-cdn.cookiepro.com/scripttemplates/otSDKStub.js\"></script>",
+		"<script data-domain-script=\"example\" src=\"/consent.js\"></script>"
+	]
+}

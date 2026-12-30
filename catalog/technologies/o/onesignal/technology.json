@@ -1,0 +1,7 @@
+{
+  "name": "OneSignal Web Push",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://onesignal.com",
+  "status": "supported"
+}

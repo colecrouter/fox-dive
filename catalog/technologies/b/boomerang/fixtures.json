@@ -1,0 +1,16 @@
+{
+  "positive": [
+    {
+      "boomrAddVar": true,
+      "boomrSubscribe": true
+    }
+  ],
+  "negative": [
+    {
+      "boomrSubscribe": true
+    },
+    {
+      "boomrAddVar": true
+    }
+  ]
+}

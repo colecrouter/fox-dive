@@ -1,0 +1,20 @@
+[
+	{
+		"key": "usercentricsWebCmpLoader",
+		"specificity": "distinctive",
+		"reason": "Usercentrics Web CMP loader script declaration or script timing entry.",
+		"hosts": ["web.cmp.usercentrics.eu"],
+		"tag": "script",
+		"path": "/ui/loader.js",
+		"initiator": "script"
+	},
+	{
+		"key": "usercentricsBrowserUiLoader",
+		"specificity": "distinctive",
+		"reason": "Usercentrics Browser UI loader script declaration or script timing entry.",
+		"hosts": ["app.usercentrics.eu"],
+		"tag": "script",
+		"path": "/browser-ui/latest/loader.js",
+		"initiator": "script"
+	}
+]

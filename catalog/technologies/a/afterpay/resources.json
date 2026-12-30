@@ -1,0 +1,14 @@
+[
+  {
+    "key": "afterpayCheckout",
+    "specificity": "identifying",
+    "reason": "The Afterpay checkout SDK script is declared or observed.",
+    "hosts": [
+      "portal.afterpay.com",
+      "portal.sandbox.afterpay.com"
+    ],
+    "tag": "script",
+    "path": "/afterpay.js",
+    "initiator": "script"
+  }
+]

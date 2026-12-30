@@ -1,0 +1,12 @@
+{
+  "positive": [
+    "<script async src=\"https://embed.tawk.to/0123456789abcdef01234567/default\"></script>",
+    "<script>window.Tawk_API = {}; window.Tawk_LoadStart = new Date(); const widget = document.createElement('script'); widget.src = 'https://embed.tawk.to/0123456789abcdef01234567/default';</script>"
+  ],
+  "negative": [
+    "<a href=\"https://tawk.to/chat/0123456789abcdef01234567/default\">Chat</a>",
+    "<a href=\"https://example.tawk.help/\">Help center</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>",
+    "<script>window.Tawk_API = {}; window.Tawk_LoadStart = new Date(); const url = 'https://tawk.to/chat/0123456789abcdef01234567/default';</script>"
+  ]
+}

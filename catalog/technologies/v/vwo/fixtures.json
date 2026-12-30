@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://dev.visualwebsiteoptimizer.com/lib/918273.js\"></script>",
+    "<script src=\"https://dev.visualwebsiteoptimizer.com/j.php?a=918273\"></script>",
+    "<script type=\"module\">window._vwo_code = {}; const script = document.createElement(\"script\"); script.src = \"https://dev.visualwebsiteoptimizer.com/j.php?a=918273\";</script>"
+  ],
+  "negative": [
+    "<script type=\"module\">import { VWOProvider } from \"vwo-fme-react-sdk\";</script>",
+    "<script type=\"module\">window._vwo_code = {};</script>",
+    "<script type=\"module\">const url = \"https://dev.visualwebsiteoptimizer.com/j.php?a=918273\";</script>",
+    "<script src=\"https://dev.visualwebsiteoptimizer.com/lib/helper.js\"></script>",
+    "<script src=\"https://visualwebsiteoptimizer.com.example.org/j.php?a=918273\"></script>"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Mouseflow",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Website behavior analytics and session recording.",
+  "website": "https://mouseflow.com",
+  "status": "supported"
+}

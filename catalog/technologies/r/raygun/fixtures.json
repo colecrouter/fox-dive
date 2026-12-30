@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.raygun.io/raygun4js/raygun.min.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.raygun.io/raygun4js/raygun.min.js.map\"></script>"
+  ]
+}

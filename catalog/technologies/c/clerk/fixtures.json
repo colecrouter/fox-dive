@@ -1,0 +1,22 @@
+{
+  "positive": [
+    "<script defer type=\"text/javascript\" src=\"https://clerk.example.org/npm/@clerk/clerk-js@6/dist/clerk.browser.js\" data-clerk-publishable-key=\"pk_test_fixture\"></script>",
+    "<script defer src=\"https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js\"></script>",
+    "<div class=\"cl-rootBox cl-signIn-root\"><section class=\"cl-signIn-start\"><form><input name=\"identifier\"><button>Continue</button></form></section></div>"
+  ],
+  "negative": [
+    "<a href=\"/sign-in\">Sign in</a>",
+    "<a href=\"https://sample.accounts.dev/sign-in\">Sign in with Clerk</a>",
+    "<a href=\"https://accounts.google.com/o/oauth2/v2/auth?client_id=demo&amp;redirect_uri=https://app.example.org/callback&amp;response_type=code&amp;state=demo\">Continue with Google</a>",
+    "<button><img src=\"/images/clerk-logo.svg\" alt=\"Clerk\">Sign in</button>",
+    "<a href=\"https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js\">Download Clerk SDK</a>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6.50.6/dist/494_clerk.browser_8fdc78_6.50.6.js\"></script>",
+    "<script src=\"https://clerk.example.org/npm/@clerk/clerk-js@6/dist/clerk.browser.js\"></script>",
+    "<script src=\"/js/login.js\" data-clerk-publishable-key=\"pk_test_fixture\"></script>",
+    "<script src=\"/redirect?url=https://clerk.example.org/npm/@clerk/clerk-js@6/dist/clerk.browser.js\" data-clerk-publishable-key=\"pk_test_fixture\"></script>",
+    "<div class=\"cl-signIn-root\"><div class=\"cl-signIn-start\">Sign in</div></div>",
+    "<div class=\"cl-rootBox cl-signIn-root\"></div><div class=\"cl-signIn-start\"></div>",
+    "<script src=\"https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js\"></script>",
+    "<script defer type=\"application/json\" src=\"https://clerk.example.org/npm/@clerk/clerk-js@6/dist/clerk.browser.js\" data-clerk-publishable-key=\"pk_test_fixture\"></script>"
+  ]
+}

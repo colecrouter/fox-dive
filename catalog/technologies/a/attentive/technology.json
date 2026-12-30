@@ -1,0 +1,7 @@
+{
+  "name": "Attentive",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://attentive.com",
+  "status": "supported"
+}

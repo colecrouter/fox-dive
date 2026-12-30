@@ -1,0 +1,18 @@
+{
+  "dom": {
+    "status": "investigated",
+    "reason": "Synthetic challenge markup, preconnect hints and inert data scripts are controls for script declarations and script preloads."
+  },
+  "resources": {
+    "status": "investigated",
+    "reason": "Publisher documentation identifies the default and pinned loader paths on the exact SDK host."
+  },
+  "timing": {
+    "status": "investigated",
+    "reason": "Synthetic script timing and fetch controls exercise initiator filtering with no network traffic."
+  },
+  "javascript": {
+    "status": "unavailable",
+    "reason": "No vendor code or protected site was accessed. Coverage is limited to documented browser URLs."
+  }
+}

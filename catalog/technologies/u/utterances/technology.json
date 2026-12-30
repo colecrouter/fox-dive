@@ -1,0 +1,12 @@
+{
+  "name": "utterances",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "comments"
+  ],
+  "website": "https://utteranc.es/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

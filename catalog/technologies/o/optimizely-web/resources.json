@@ -1,0 +1,13 @@
+[
+  {
+    "key": "optimizelyWebProject",
+    "hosts": [
+      "cdn.optimizely.com"
+    ],
+    "tag": "script",
+    "path": "/js/{digits}.js",
+    "initiator": "script",
+    "reason": "A script URL references an Optimizely web project snippet.",
+    "specificity": "identifying"
+  }
+]

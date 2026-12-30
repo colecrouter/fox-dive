@@ -1,0 +1,12 @@
+[
+  {
+    "key": "weglotLoader",
+    "specificity": "distinctive",
+    "reason": "The document declares the Weglot browser loader.",
+    "hosts": [
+      "cdn.weglot.com"
+    ],
+    "tag": "script",
+    "path": "/weglot.min.js"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "Tabby",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "payments"
+  ],
+  "description": "Tabby installment checkout through Amazon Payment Services.",
+  "website": "https://tabby.ai",
+  "status": "supported"
+}

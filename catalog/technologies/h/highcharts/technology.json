@@ -1,0 +1,15 @@
+{
+  "name": "Highcharts",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "ui"
+  ],
+  "description": "JavaScript library for interactive charts.",
+  "website": "https://www.highcharts.com/",
+  "package": "highcharts",
+  "library": true,
+  "status": "supported",
+  "icon": "icon.svg"
+}

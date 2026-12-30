@@ -1,0 +1,8 @@
+[
+  {
+    "key": "shopPayWalletButton",
+    "specificity": "distinctive",
+    "reason": "Shopify’s Shop Pay checkout element is present.",
+    "selector": "shop-pay-wallet-button"
+  }
+]

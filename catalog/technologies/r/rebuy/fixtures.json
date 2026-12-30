@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.rebuyengine.com/onsite/js/rebuy.js?shop=fixture.myshopify.com\"></script>",
+    "<script src=\"https://cdn.rebuyengine.com/onsite/js/rebuy.js?shop=another-example.myshopify.com\"></script>"
+  ],
+  "negative": [
+    "<script type='application/json'>{\"rebuy\":{\"enabled\":false}}</script>",
+    "<script src=\"https://cdn.shopify.com/extensions/example/theme/assets/storefront.js\"></script>",
+    "<script src='https://cdn.rebuyengine.com/onsite/js/not-rebuy.js'></script>"
+  ]
+}

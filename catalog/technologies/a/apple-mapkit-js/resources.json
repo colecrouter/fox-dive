@@ -1,0 +1,57 @@
+[
+  {
+    "key": "mapkitCore",
+    "hosts": [
+      "cdn.apple-mapkit.com"
+    ],
+    "tag": "script",
+    "path": "/mk/{version}/mapkit.core.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Apple MapKit JS core bundle."
+  },
+  {
+    "key": "mapkitCoreLatest",
+    "hosts": [
+      "cdn.apple-mapkit.com"
+    ],
+    "tag": "script",
+    "path": "/mk/x/mapkit.core.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Apple MapKit JS latest core bundle."
+  },
+  {
+    "key": "mapkitCoreWildcard",
+    "hosts": [
+      "cdn.apple-mapkit.com"
+    ],
+    "tag": "script",
+    "path": "/mk/6.0.x/mapkit.core.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Apple MapKit JS 6.0 core bundle."
+  },
+  {
+    "key": "mapkitFull",
+    "hosts": [
+      "cdn.apple-mapkit.com"
+    ],
+    "tag": "script",
+    "path": "/mk/{version}/mapkit.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Apple MapKit JS full bundle."
+  },
+  {
+    "key": "mapkitFullWildcard",
+    "hosts": [
+      "cdn.apple-mapkit.com"
+    ],
+    "tag": "script",
+    "path": "/mk/5.x.x/mapkit.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Apple MapKit JS 5.x full bundle."
+  }
+]

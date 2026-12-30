@@ -1,0 +1,12 @@
+{
+  "name": "New Relic Browser",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://newrelic.com/platform/browser-monitoring",
+  "description": "New Relic browser monitoring agent."
+}

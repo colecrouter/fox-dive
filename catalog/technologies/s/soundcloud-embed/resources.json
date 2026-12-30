@@ -1,0 +1,12 @@
+[
+  {
+    "key": "soundcloudEmbedEmbedScript1",
+    "specificity": "identifying",
+    "reason": "SoundCloud Embed embed script declared from w.soundcloud.com.",
+    "hosts": [
+      "w.soundcloud.com"
+    ],
+    "tag": "script",
+    "path": "/player/api.js"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "key": "pingdomPrum",
+    "hosts": [
+      "rum-static.pingdom.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/prum.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted Pingdom RUM browser script was declared or observed."
+  },
+  {
+    "key": "pingdomPaLoader",
+    "hosts": [
+      "rum-static.pingdom.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "prefix": "/pa-",
+    "specificity": "distinctive",
+    "reason": "A hosted Pingdom RUM browser script was declared or observed."
+  }
+]

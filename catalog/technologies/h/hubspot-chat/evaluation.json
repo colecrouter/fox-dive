@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request without markup",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.usemessages.com/conversations-embed.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

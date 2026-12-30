@@ -1,0 +1,11 @@
+[
+  {
+    "hosts": ["static.userback.io"],
+    "tag": "script",
+    "path": "/widget/v1.js",
+    "initiator": "script",
+    "reason": "A script references the Userback feedback widget or the widget remains in resource timing.",
+    "key": "userbackWidget",
+    "specificity": "identifying"
+  }
+]

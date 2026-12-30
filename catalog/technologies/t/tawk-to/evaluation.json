@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request without markup",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://embed.tawk.to/0123456789abcdef01234567/default",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

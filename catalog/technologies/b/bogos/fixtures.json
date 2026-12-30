@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://static.bogos.io/bogos-app-ext/20261013-1791860925/core.min.js\"></script>",
+    "<script defer src=\"https://static.bogos.io/bogos-app-ext/20261013-1791860925/core.min.js?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<script type='application/json'>{\"bogos\":{\"enabled\":false}}</script>",
+    "<script src=\"https://cdn.shopify.com/extensions/example/theme/assets/storefront.js\"></script>",
+    "<script src='https://static.bogos.io/docs/example.js'></script>"
+  ]
+}

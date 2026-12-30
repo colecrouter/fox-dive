@@ -1,0 +1,8 @@
+{
+  "name": "Web3Forms",
+  "layers": ["integration"],
+  "functions": ["forms"],
+  "description": "Hosted submission service for HTML forms.",
+  "website": "https://web3forms.com/",
+  "status": "supported"
+}

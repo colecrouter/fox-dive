@@ -1,0 +1,8 @@
+[
+  {
+    "key": "freshchatCdnDeclaration",
+    "selector": "script[chat=\"true\"]:is([src^=\"https://fw-cdn.com/\"],[src^=\"//fw-cdn.com/\"])",
+    "specificity": "distinctive",
+    "reason": "Freshworks CDN script declares the Freshchat widget."
+  }
+]

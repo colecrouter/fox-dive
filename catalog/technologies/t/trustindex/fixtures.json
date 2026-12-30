@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.trustindex.io/loader.js\"></script>",
+    "<script defer src=\"https://cdn.trustindex.io/loader.js?fixture=1\"></script>"
+  ],
+  "negative": [
+    "<a href='https://www.trustindex.io/reviews/example.com'>Reviews</a>",
+    "<div itemprop=\"aggregateRating\" itemscope itemtype=\"https://schema.org/AggregateRating\"></div>"
+  ]
+}

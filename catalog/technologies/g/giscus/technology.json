@@ -1,0 +1,12 @@
+{
+  "name": "giscus",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "comments"
+  ],
+  "website": "https://giscus.app/",
+  "status": "supported",
+  "icon": "icon.png"
+}

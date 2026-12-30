@@ -1,0 +1,13 @@
+[
+  {
+    "key": "freshchatWidgetLoader",
+    "hosts": [
+      "wchat.freshchat.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Freshchat loader script observed.",
+    "path": "/js/widget.js"
+  }
+]

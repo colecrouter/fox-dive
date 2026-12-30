@@ -1,0 +1,7 @@
+{
+  "name": "Instafeed",
+  "layers": ["integration"],
+  "functions": ["e-commerce"],
+  "website": "https://apps.shopify.com/instafeed",
+  "status": "supported"
+}

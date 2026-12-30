@@ -1,0 +1,22 @@
+[
+  {
+    "key": "algoliaClient",
+    "package": "algoliasearch",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "dist/lite/builds/browser.umd.js",
+      "dist/browser.min.js",
+      "dist/lite/builds/browser.min.js",
+      "dist/algoliasearch-lite.umd.js",
+      "dist/algoliasearch.umd.js"
+    ],
+    "reason": "An Algolia JavaScript search client package was referenced or observed on an npm CDN.",
+    "specificity": "distinctive"
+  }
+]

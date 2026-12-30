@@ -1,0 +1,7 @@
+{
+  "name": "Feefo",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://feefo.com",
+  "status": "supported"
+}

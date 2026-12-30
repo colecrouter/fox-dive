@@ -1,0 +1,8 @@
+{
+	"name": "Termly",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "Termly website consent management integration.",
+	"website": "https://termly.io/",
+	"status": "supported"
+}

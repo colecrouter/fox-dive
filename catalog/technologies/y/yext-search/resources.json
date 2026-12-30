@@ -1,0 +1,24 @@
+[
+  {
+    "key": "yextSearchSdk",
+    "hosts": [
+      "assets.sitescdn.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/answers/v1.{digits}/answers.min.js",
+    "reason": "The versioned Yext Search UI SDK was referenced or observed.",
+    "specificity": "distinctive"
+  },
+  {
+    "key": "yextSearchSdkUnversioned",
+    "hosts": [
+      "assets.sitescdn.net"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/answers/answers.min.js",
+    "reason": "The Yext Search UI SDK was referenced or observed.",
+    "specificity": "distinctive"
+  }
+]

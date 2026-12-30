@@ -1,0 +1,8 @@
+[
+  {
+    "key": "hextomFreeShippingBarWidgetDeclaration",
+    "specificity": "distinctive",
+    "selector": "#fsb_placeholder #fsb_bar",
+    "reason": "The Hextom shipping bar is rendered inside its placement container."
+  }
+]

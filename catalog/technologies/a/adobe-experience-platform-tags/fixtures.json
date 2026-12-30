@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script async src=\"https://assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef.min.js\"></script>",
+    "<script async src=\"https://assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef-development.min.js\"></script>",
+    "<script async src=\"//assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef.min.js\"></script>"
+  ],
+  "negative": [
+    "<script async src=\"https://assets.adobedtm.com/extensions/fixture/VisitorAPI.js\"></script>",
+    "<script async src=\"https://assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef.min.js.map\"></script>",
+    "<script async src=\"https://assets.adobedtm.com.example.invalid/launch-EN0123456789abcdef0123456789abcdef.min.js\"></script>",
+    "<a href=\"https://assets.adobedtm.com/launch-EN0123456789abcdef0123456789abcdef.min.js\">SDK example</a>"
+  ]
+}

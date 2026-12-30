@@ -1,0 +1,13 @@
+{
+  "name": "ArcGIS Maps SDK for JavaScript",
+  "layers": [
+    "client"
+  ],
+  "functions": [
+    "maps"
+  ],
+  "description": "Esri JavaScript SDK for interactive web maps and scenes.",
+  "website": "https://developers.arcgis.com/javascript/latest/",
+  "status": "supported",
+  "icon": "icon.svg"
+}

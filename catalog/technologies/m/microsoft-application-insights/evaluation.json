@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "Observed browser loader",
+    "expected": true,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.monitor.azure.com/scripts/b/ai.3.gbl.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Adjacent product or unrelated resource",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.monitor.azure.com/scripts/b/ext/ai.dbg.3.gbl.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Loader URL fetched as data",
+    "expected": false,
+    "source": "Synthetic resource timing based on the entry notes",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://js.monitor.azure.com/scripts/b/ai.3.gbl.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

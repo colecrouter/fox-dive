@@ -1,0 +1,18 @@
+[
+  {
+    "key": "elasticRumPackage",
+    "package": "@elastic/apm-rum",
+    "distributions": [
+      "unpkg",
+      "jsdelivr"
+    ],
+    "assets": [
+      "script"
+    ],
+    "specificity": "distinctive",
+    "reason": "The Elastic APM RUM browser package was declared or observed.",
+    "files": [
+      "dist/bundles/elastic-apm-rum.umd.min.js"
+    ]
+  }
+]

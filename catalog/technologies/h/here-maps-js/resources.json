@@ -1,0 +1,24 @@
+[
+  {
+    "key": "hereCore",
+    "hosts": [
+      "js.api.here.com"
+    ],
+    "tag": "script",
+    "path": "/v3/3.2/mapsjs-core.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests a HERE Maps API for JavaScript core module."
+  },
+  {
+    "key": "hereCoreLegacy",
+    "hosts": [
+      "js.api.here.com"
+    ],
+    "tag": "script",
+    "path": "/v3/3.1/mapsjs-core.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests a HERE Maps API for JavaScript core module."
+  }
+]

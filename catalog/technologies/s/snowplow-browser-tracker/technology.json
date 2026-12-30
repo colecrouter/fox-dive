@@ -1,0 +1,12 @@
+{
+  "name": "Snowplow Browser Tracker",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "analytics"
+  ],
+  "description": "Browser event collection through the Snowplow JavaScript tracker.",
+  "website": "https://snowplow.io",
+  "status": "supported"
+}

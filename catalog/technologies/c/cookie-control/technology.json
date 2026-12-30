@@ -1,0 +1,8 @@
+{
+	"name": "Cookie Control",
+	"layers": ["integration"],
+	"functions": ["consent-management"],
+	"description": "CIVIC Cookie Control website consent integration.",
+	"website": "https://cookiecontrol.com/",
+	"status": "supported"
+}

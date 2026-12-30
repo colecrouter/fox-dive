@@ -1,0 +1,8 @@
+[
+	{
+		"key": "didomiSdkLoader",
+		"specificity": "distinctive",
+		"reason": "Didomi SDK script declaration.",
+		"selector": "script[src^=\"https://sdk.privacy-center.org/\"][src$=\"/loader.js\"]:not([src*=\"?\"],[src*=\"#\"]),script#spcloader[src^=\"https://sdk.privacy-center.org/\"][src*=\"/loader.js?target_type=notice&target=\"]:not([src*=\"#\"])"
+	}
+]

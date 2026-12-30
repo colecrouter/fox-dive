@@ -1,0 +1,11 @@
+[
+	{
+		"key": "googleFundingChoicesPublisherMessaging",
+		"specificity": "distinctive",
+		"reason": "Google publisher messaging loader declaration or script timing entry.",
+		"hosts": ["fundingchoicesmessages.google.com"],
+		"tag": "script",
+		"path": "/i/pub-{digits}",
+		"initiator": "script"
+	}
+]

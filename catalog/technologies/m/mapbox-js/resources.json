@@ -1,0 +1,24 @@
+[
+  {
+    "key": "mapboxLegacy",
+    "hosts": [
+      "api.mapbox.com"
+    ],
+    "tag": "script",
+    "path": "/mapbox.js/v{version}/mapbox.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Mapbox.js Leaflet-based distribution."
+  },
+  {
+    "key": "mapboxStandalone",
+    "hosts": [
+      "api.mapbox.com"
+    ],
+    "tag": "script",
+    "path": "/mapbox.js/v{version}/mapbox.standalone.js",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "A script declares or requests the Mapbox.js standalone distribution."
+  }
+]

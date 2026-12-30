@@ -1,0 +1,8 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.speedcurve.com/js/lux.js?id=12345\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://static.example.org/js/lux.js\"></script>"
+  ]
+}

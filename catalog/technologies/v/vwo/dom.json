@@ -1,0 +1,13 @@
+[
+  {
+    "key": "vwoInlineBootstrap",
+    "probe": {
+      "inlineAll": [
+        "window._vwo_code",
+        "//dev.visualwebsiteoptimizer.com/j.php?"
+      ]
+    },
+    "reason": "An inline VWO code declaration includes the vendor SmartCode URL.",
+    "specificity": "distinctive"
+  }
+]

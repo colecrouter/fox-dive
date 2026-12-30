@@ -1,0 +1,12 @@
+{
+  "name": "DataDome Bot Protect",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "bot-protection"
+  ],
+  "description": "Browser tag for DataDome Bot Protect.",
+  "website": "https://datadome.co/",
+  "status": "supported"
+}

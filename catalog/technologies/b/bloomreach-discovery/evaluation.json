@@ -1,0 +1,50 @@
+[
+  {
+    "pattern": "Production Autosuggest fetch",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://suggest.dxpapi.com/api/v2/suggest/?q=demo",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Staging Autosuggest XHR",
+    "expected": true,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://staging-suggest.dxpapi.com/api/v2/suggest/?q=demo",
+        "initiatorType": "xmlhttprequest"
+      }
+    ]
+  },
+  {
+    "pattern": "Host lookalike",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://suggest.example.org/api/v2/suggest/?q=demo",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Bloomreach tracking script",
+    "expected": false,
+    "source": "Synthetic resource timing",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.brcdn.com/v1/br-trk-123.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

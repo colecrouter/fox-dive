@@ -1,0 +1,38 @@
+[
+	{
+		"pattern": "widget loader observed after element removal",
+		"source": "https://help.userway.org/en/articles/11390025-angular-js-installation-guide",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.userway.org/widget.js?fixture=1",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "widget URL fetched as data",
+		"source": "https://help.userway.org/en/articles/11390025-angular-js-installation-guide",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.userway.org/widget.js",
+				"initiatorType": "fetch"
+			}
+		]
+	},
+	{
+		"pattern": "neighbor script observed",
+		"source": "https://help.userway.org/en/articles/11390025-angular-js-installation-guide",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.userway.org/widget.css",
+				"initiatorType": "script"
+			}
+		]
+	}
+]

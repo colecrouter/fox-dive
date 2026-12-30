@@ -1,0 +1,12 @@
+{
+  "name": "SpeedCurve RUM",
+  "status": "supported",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "monitoring"
+  ],
+  "website": "https://www.speedcurve.com/",
+  "description": "SpeedCurve browser monitoring script."
+}

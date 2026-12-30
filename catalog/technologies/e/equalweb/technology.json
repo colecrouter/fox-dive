@@ -1,0 +1,8 @@
+{
+	"name": "EqualWeb",
+	"layers": ["integration"],
+	"functions": ["accessibility"],
+	"description": "Website accessibility widget.",
+	"website": "https://www.equalweb.com/platform/accessibility_widget/install.html",
+	"status": "supported"
+}

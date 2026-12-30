@@ -1,0 +1,13 @@
+[
+  {
+    "key": "userflowWidgetLoader",
+    "hosts": [
+      "js.userflow.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "specificity": "distinctive",
+    "reason": "Userflow loader script observed.",
+    "path": "/es2020/userflow.js"
+  }
+]

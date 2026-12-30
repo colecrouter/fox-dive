@@ -1,0 +1,38 @@
+[
+  {
+    "pattern": "SDK script after its tag was removed",
+    "expected": true,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/launchdarkly-js-client-sdk@3.9.0/dist/ldclient.min.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Legacy bundle URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing control based on the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://unpkg.com/launchdarkly-js-client-sdk@3.9.0/dist/ldclient.min.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  },
+  {
+    "pattern": "Current browser SDK observed in script timing",
+    "expected": true,
+    "source": "Synthetic Resource Timing from the documented browser distribution",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://cdn.jsdelivr.net/npm/@launchdarkly/js-client-sdk@4.0.0",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

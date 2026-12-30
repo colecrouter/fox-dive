@@ -1,0 +1,12 @@
+{
+  "name": "AddSearch",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "search"
+  ],
+  "website": "https://www.addsearch.com/",
+  "description": "AddSearch search-as-you-type browser widget.",
+  "status": "supported"
+}

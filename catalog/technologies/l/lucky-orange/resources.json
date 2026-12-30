@@ -1,0 +1,13 @@
+[
+  {
+    "key": "luckyOrangeScript",
+    "specificity": "distinctive",
+    "reason": "Lucky Orange browser script at its vendor distribution endpoint.",
+    "hosts": [
+      "tools.luckyorange.com"
+    ],
+    "tag": "script",
+    "path": "/core/lo.js",
+    "initiator": "script"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "key": "highchartsNpm",
+    "specificity": "distinctive",
+    "reason": "Highcharts core distribution script from an npm CDN.",
+    "package": "highcharts",
+    "distributions": [
+      "jsdelivr",
+      "unpkg"
+    ],
+    "assets": [
+      "script"
+    ],
+    "files": [
+      "highcharts.js",
+      "highcharts.src.js",
+      "es5/highcharts.js",
+      "es-modules/masters/highcharts.src.js"
+    ]
+  },
+  {
+    "key": "highchartsOfficial",
+    "specificity": "distinctive",
+    "reason": "Highcharts core script from the Highsoft CDN.",
+    "hosts": [
+      "code.highcharts.com"
+    ],
+    "tag": "script",
+    "path": "/highcharts.js",
+    "initiator": "script"
+  },
+  {
+    "key": "highchartsVersioned",
+    "specificity": "distinctive",
+    "reason": "Highcharts core script from the Highsoft CDN.",
+    "hosts": [
+      "code.highcharts.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/highcharts.js",
+    "initiator": "script"
+  },
+  {
+    "key": "highchartsSource",
+    "specificity": "distinctive",
+    "reason": "Highcharts core script from the Highsoft CDN.",
+    "hosts": [
+      "code.highcharts.com"
+    ],
+    "tag": "script",
+    "path": "/highcharts.src.js",
+    "initiator": "script"
+  },
+  {
+    "key": "highchartsVersionedSource",
+    "specificity": "distinctive",
+    "reason": "Highcharts core script from the Highsoft CDN.",
+    "hosts": [
+      "code.highcharts.com"
+    ],
+    "tag": "script",
+    "path": "/{version}/highcharts.src.js",
+    "initiator": "script"
+  },
+  {
+    "key": "highchartsEs5",
+    "specificity": "distinctive",
+    "reason": "Highcharts core script from the Highsoft CDN.",
+    "hosts": [
+      "code.highcharts.com"
+    ],
+    "tag": "script",
+    "path": "/es5/highcharts.js",
+    "initiator": "script"
+  }
+]

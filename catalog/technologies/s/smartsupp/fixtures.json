@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://www.smartsuppchat.com/loader.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://widget-page.smartsupp.com/widget/example\">Chat</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

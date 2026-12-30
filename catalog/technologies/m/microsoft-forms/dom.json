@@ -1,0 +1,20 @@
+[
+  {
+    "key": "microsoftFormsCloudFrame",
+    "selector": "iframe[src^=\"https://forms.cloud.microsoft/pages/responsepage.aspx?id=\" i]:not([src$=\"?id=\" i], [src*=\"?id=&\" i], [src*=\"?id=#\" i]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a Microsoft Forms response page on forms.cloud.microsoft."
+  },
+  {
+    "key": "microsoftFormsOfficeFrame",
+    "selector": "iframe[src^=\"https://forms.office.com/pages/responsepage.aspx?id=\" i]:not([src$=\"?id=\" i], [src*=\"?id=&\" i], [src*=\"?id=#\" i]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a Microsoft Forms response page on forms.office.com."
+  },
+  {
+    "key": "microsoftFormsLegacyFrame",
+    "selector": "iframe[src^=\"https://forms.microsoft.com/pages/responsepage.aspx?id=\" i]:not([src$=\"?id=\" i], [src*=\"?id=&\" i], [src*=\"?id=#\" i]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "An iframe declares a Microsoft Forms response page on forms.microsoft.com."
+  }
+]

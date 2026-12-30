@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://www.searchanise.com/widgets/v1.0/init.js\"></script>",
+    "<script src=\"https://searchanise-ef84.kxcdn.com/widgets/shopify/init.js?a=demo&r=1\"></script>"
+  ],
+  "negative": [
+    "<form role=\"search\"><input type=\"search\" role=\"combobox\" aria-controls=\"suggestions\" list=\"suggestions\"><datalist id=\"suggestions\"><option value=\"Documentation\"></datalist></form>",
+    "<script src=\"https://shop-example.kxcdn.com/widgets/shopify/init.js?a=demo&r=1\"></script>",
+    "<script src=\"https://www.searchanise.com/tracking/init.js\"></script>"
+  ]
+}

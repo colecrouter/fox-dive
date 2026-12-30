@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script async src=\"https://code.tidio.co/examplepublicwidgetkey1234567890.js\"></script>"
+  ],
+  "negative": [
+    "<a href=\"https://www.tidio.com/contact/\">Contact</a>",
+    "<script async src=\"https://widget.intercom.io/widget/example123\"></script>"
+  ]
+}

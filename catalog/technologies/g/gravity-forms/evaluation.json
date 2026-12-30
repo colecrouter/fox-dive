@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Resource timing after the declaration is removed",
+    "expected": true,
+    "source": "Synthetic Resource Timing observation using the catalog markup example",
+    "html": "<div class=\"gform_wrapper\" id=\"gform_wrapper_4\"><form id=\"gform_4\" method=\"post\"></form></div>",
+    "requests": [
+      {
+        "name": "https://example.org/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=1",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "The same URL fetched as data",
+    "expected": false,
+    "source": "Synthetic Resource Timing observation using the catalog markup example",
+    "html": "<div class=\"gform_wrapper\" id=\"gform_wrapper_4\"><form id=\"gform_4\" method=\"post\"></form></div>",
+    "requests": [
+      {
+        "name": "https://example.org/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=1",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

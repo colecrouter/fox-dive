@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<script src=\"//cdn.shopify.com/s/files/1/0001/0002/t/1/assets/booster-page-speed-optimizer.js?v=1\"></script>",
+    "<script src=\"https://cdn.shopify.com/s/files/1/0003/0004/t/2/assets/booster-page-speed-optimizer.js\"></script>"
+  ],
+  "negative": [
+    "<script src=\"https://cdn.shopify.com/s/files/1/0001/0002/t/1/assets/instant.page.js\"></script>",
+    "<link rel=\"prefetch\" href=\"/products/example\">",
+    "<script src=\"https://cdn.shopify.com/extensions/example/other-app/assets/flying-pages.js?ref=/assets/booster-page-speed-optimizer.js\"></script>",
+    "<script src=\"https://cdn.shopify.com/extensions/example/other-app/assets/flying-pages.js#/assets/booster-page-speed-optimizer.js\"></script>",
+    "<script src=\"https://cdn.shopify.com/s/files/1/0003/0004/t/2/assets/booster-page-speed-optimizer.js.bak\"></script>"
+  ]
+}

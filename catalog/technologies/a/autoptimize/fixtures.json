@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/cache/autoptimize/css/autoptimize_0123456789abcdef0123456789abcdef.css\">"
+  ],
+  "negative": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/cache/minify/autoptimize_0123456789abcdef0123456789abcdef.css\">",
+    "<link rel=\"stylesheet\" href=\"/wp-content/cache/autoptimize/css/theme.css\">",
+    "<link rel=\"stylesheet\" href=\"/wp-content/cache/other/site.css?source=/wp-content/cache/autoptimize/css/autoptimize_example.css\">"
+  ]
+}

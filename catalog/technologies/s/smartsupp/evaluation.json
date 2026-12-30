@@ -1,0 +1,14 @@
+[
+  {
+    "pattern": "loader request without markup",
+    "source": "Synthetic Resource Timing",
+    "expected": true,
+    "html": "",
+    "requests": [
+      {
+        "name": "https://www.smartsuppchat.com/loader.js",
+        "initiatorType": "script"
+      }
+    ]
+  }
+]

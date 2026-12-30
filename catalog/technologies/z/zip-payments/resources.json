@@ -1,0 +1,14 @@
+[
+  {
+    "key": "zipSdk",
+    "specificity": "supporting",
+    "reason": "The Zip U.S. JavaScript SDK script is declared or observed.",
+    "hosts": [
+      "cdn.us.zip.co",
+      "cdn.sand.us.zip.co"
+    ],
+    "tag": "script",
+    "path": "/v1/zip.js",
+    "initiator": "script"
+  }
+]

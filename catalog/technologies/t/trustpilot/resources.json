@@ -1,0 +1,11 @@
+[
+  {
+    "key": "trustpilotBrowserLoader",
+    "specificity": "identifying",
+    "reason": "The TrustBox bootstrap is present.",
+    "hosts": ["widget.trustpilot.com"],
+    "tag": "script",
+    "path": "/bootstrap/v5/tp.widget.bootstrap.min.js",
+    "initiator": "script"
+  }
+]

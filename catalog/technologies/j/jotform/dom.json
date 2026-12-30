@@ -1,0 +1,14 @@
+[
+  {
+    "key": "jotformFrame",
+    "selector": "iframe[id^=\"JotFormIFrame-\"]:is([src^=\"https://form.jotform.com/\"], [src^=\"//form.jotform.com/\"]):not([src$=\"jotform.com/\"]):not([srcdoc],[src*=\"/.\"],[src*=\"%2e\" i])",
+    "specificity": "distinctive",
+    "reason": "A Jotform iframe ID accompanies a URL on the Jotform form host."
+  },
+  {
+    "key": "jotformScript",
+    "selector": "script[src^=\"https://form.jotform.com/jsform/\"]:not([src$=\"/jsform/\"], [src*=\"/jsform/?\"], [src*=\"/jsform/#\"], [src*=\"/jsform//\"])",
+    "specificity": "distinctive",
+    "reason": "A script declares a Jotform form embed on the Jotform form host."
+  }
+]

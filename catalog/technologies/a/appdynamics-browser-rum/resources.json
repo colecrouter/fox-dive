@@ -1,0 +1,24 @@
+[
+  {
+    "key": "adrumLatest",
+    "hosts": [
+      "cdn.appdynamics.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/adrum/adrum-latest.js",
+    "specificity": "distinctive",
+    "reason": "A hosted AppDynamics Browser RUM browser script was declared or observed."
+  },
+  {
+    "key": "adrumVersioned",
+    "hosts": [
+      "cdn.appdynamics.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "prefix": "/adrum/adrum-{version}.",
+    "specificity": "distinctive",
+    "reason": "A hosted AppDynamics Browser RUM browser script was declared or observed."
+  }
+]

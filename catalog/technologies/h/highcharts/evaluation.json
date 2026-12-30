@@ -1,0 +1,26 @@
+[
+  {
+    "pattern": "Highcharts script timing after the declaration is removed",
+    "expected": true,
+    "source": "Synthetic timing record for the published distribution path",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://code.highcharts.com/12.4.0/highcharts.js",
+        "initiatorType": "script"
+      }
+    ]
+  },
+  {
+    "pattern": "Highcharts distribution URL fetched as data",
+    "expected": false,
+    "source": "Synthetic non-script request control",
+    "html": "",
+    "requests": [
+      {
+        "name": "https://code.highcharts.com/12.4.0/highcharts.js",
+        "initiatorType": "fetch"
+      }
+    ]
+  }
+]

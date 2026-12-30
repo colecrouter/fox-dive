@@ -1,0 +1,9 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.gtranslate.net/widgets/latest/float.js\" async></script>"
+  ],
+  "negative": [
+    "<script src=\"https://translate.google.com/translate_a/element.js?cb=init\" async></script>",
+    "<div class=\"gtranslate_wrapper\"></div>"
+  ]
+}

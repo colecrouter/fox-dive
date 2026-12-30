@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-list-horizontal/style.css?ver=1\">",
+    "<link rel=\"stylesheet\" id=\"wpml-legacy-horizontal-list-0-css\" href=\"https://example.test/site/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-list-horizontal/style.css\">"
+  ],
+  "negative": [
+    "<link rel=\"stylesheet\" href=\"/wp-content/plugins/polylang/style.css\">",
+    "<a href=\"/fr/\" hreflang=\"fr\" class=\"wpml-ls-link\">Fran\u00e7ais</a>"
+  ]
+}

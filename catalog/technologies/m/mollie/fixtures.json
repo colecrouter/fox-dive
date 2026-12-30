@@ -1,0 +1,11 @@
+{
+  "positive": [
+    "<script src=\"https://js.mollie.com/v1/mollie.js\"></script>",
+    "<script src=\"https://js.mollie.com/v2/mollie.js\"></script>"
+  ],
+  "negative": [
+    "<img src=\"https://www.mollie.com/external/icons/payment-methods/ideal.svg\" alt=\"iDEAL\">",
+    "<a href=\"https://www.mollie.com/checkout/example\">Continue to payment</a>",
+    "<script src=\"https://js.mollie.com/v2/mollie.js.map\"></script>"
+  ]
+}

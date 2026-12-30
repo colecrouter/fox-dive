@@ -1,0 +1,10 @@
+{
+  "positive": [
+    "<script src=\"https://tag.getdrip.com/1000000.js\"></script>",
+    "<script src=\"//tag.getdrip.com/2000000.js\"></script>"
+  ],
+  "negative": [
+    "<form action=\"/newsletter\"><input name=\"email\"></form>",
+    "<a href=\"https://www.getdrip.com/forms/example\">Subscribe</a>"
+  ]
+}

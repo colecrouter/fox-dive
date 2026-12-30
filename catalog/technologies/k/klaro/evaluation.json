@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://klaro.org/docs/getting-started",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.kiprotect.com/klaro/v0.7/klaro.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://klaro.org/docs/getting-started",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://cdn.kiprotect.com/klaro/v0.7/klaro.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

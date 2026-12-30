@@ -1,0 +1,26 @@
+[
+	{
+		"pattern": "script timing after declaration removal",
+		"source": "https://usercentrics.com/docs/migrate-to-the-latest-version",
+		"expected": true,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://web.cmp.usercentrics.eu/ui/loader.js",
+				"initiatorType": "script"
+			}
+		]
+	},
+	{
+		"pattern": "same URL observed as a fetch",
+		"source": "https://usercentrics.com/docs/migrate-to-the-latest-version",
+		"expected": false,
+		"html": "",
+		"requests": [
+			{
+				"name": "https://web.cmp.usercentrics.eu/ui/loader.js",
+				"initiatorType": "fetch"
+			}
+		]
+	}
+]

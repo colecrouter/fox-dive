@@ -1,0 +1,7 @@
+{
+  "name": "HighLevel Forms",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://gohighlevel.com",
+  "status": "supported"
+}

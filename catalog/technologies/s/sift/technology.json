@@ -1,0 +1,12 @@
+{
+  "name": "Sift",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "bot-protection"
+  ],
+  "description": "Browser SDK for Sift fraud detection.",
+  "website": "https://sift.com/",
+  "status": "supported"
+}

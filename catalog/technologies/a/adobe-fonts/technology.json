@@ -1,0 +1,11 @@
+{
+  "name": "Adobe Fonts",
+  "layers": [
+    "integration"
+  ],
+  "functions": [
+    "fonts"
+  ],
+  "website": "https://fonts.adobe.com/",
+  "status": "supported"
+}

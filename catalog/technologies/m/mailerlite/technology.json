@@ -1,0 +1,7 @@
+{
+  "name": "MailerLite",
+  "layers": ["integration"],
+  "functions": ["marketing"],
+  "website": "https://mailerlite.com",
+  "status": "supported"
+}

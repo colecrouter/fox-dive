@@ -1,0 +1,13 @@
+{
+  "positive": [
+    "<form method=\"POST\" action=\"https://api.web3forms.com/submit\"><input name=\"email\"></form>",
+    "<form method=\"post\" action=\"https://api.web3forms.com/submit/SyntheticKey\"></form>"
+  ],
+  "negative": [
+    "<a href=\"https://api.web3forms.com/submit\">Open form</a>",
+    "<form action=\"https://api.web3forms.com/submit\"></form>",
+    "<form method=\"post\" action=\"https://api.web3forms.com/submit/success\"></form>",
+    "<form method=\"post\" action=\"https://api.web3forms.com.example.test/submit\"></form>",
+    "<form method=\"post\" action=\"/contact\"><input name=\"email\"></form>"
+  ]
+}

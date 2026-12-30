@@ -1,0 +1,7 @@
+{
+  "name": "Customer Reviews for WooCommerce",
+  "layers": ["integration"],
+  "functions": ["reviews"],
+  "website": "https://cusrev.com",
+  "status": "supported"
+}

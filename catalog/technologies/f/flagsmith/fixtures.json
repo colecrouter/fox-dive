@@ -1,0 +1,14 @@
+{
+  "positive": [
+    "<script src=\"https://cdn.jsdelivr.net/npm/@flagsmith/flagsmith@12.6.0/index.js\"></script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/flagsmith@9/index.js\"></script>",
+    "<script type=\"module\">import flags from \"@flagsmith/flagsmith\";</script>",
+    "<script type=\"module\">import flags from 'flagsmith';</script>"
+  ],
+  "negative": [
+    "<script type=\"module\">const flags = { checkout: { enabled: true, variation: \"control\" } };</script>",
+    "<script type=\"module\">import flags from \"@flagsmith/nodejs\";</script>",
+    "<script type=\"module\">import flags from \"@flagsmith/react-native\";</script>",
+    "<script src=\"https://cdn.jsdelivr.net/npm/@flagsmith/react-native@12.6.0/index.js\"></script>"
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "key": "newRelicSpaLoader",
+    "hosts": [
+      "js-agent.newrelic.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/nr-loader-spa-{version}.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted New Relic Browser browser script was declared or observed."
+  },
+  {
+    "key": "newRelicFullLoader",
+    "hosts": [
+      "js-agent.newrelic.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/nr-loader-full-{version}.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted New Relic Browser browser script was declared or observed."
+  },
+  {
+    "key": "newRelicRumLoader",
+    "hosts": [
+      "js-agent.newrelic.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/nr-loader-rum-{version}.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted New Relic Browser browser script was declared or observed."
+  },
+  {
+    "key": "newRelicLegacyAgent",
+    "hosts": [
+      "js-agent.newrelic.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/nr-{digits}.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted New Relic Browser browser script was declared or observed."
+  },
+  {
+    "key": "newRelicVersionedAgent",
+    "hosts": [
+      "js-agent.newrelic.com"
+    ],
+    "tag": "script",
+    "initiator": "script",
+    "path": "/nr-{version}.min.js",
+    "specificity": "distinctive",
+    "reason": "A hosted New Relic Browser browser script was declared or observed."
+  }
+]
