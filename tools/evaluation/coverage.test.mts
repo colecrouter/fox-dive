@@ -5,7 +5,7 @@ import { observed, technology } from "@fox-dive/engine/decision";
 import { checkCoverage, coverageReport, developmentBundles } from "./coverage.mts";
 import { matrix } from "./research.mts";
 import type { Row } from "./report.mts";
-import type { Entry } from "../../packages/technologies/types.mts";
+import type { Entry } from "@fox-dive/technologies";
 import { coverageSummary } from "../catalog/coverage-summary.mts";
 import { readBacklog, backlogMarkdown } from "../catalog/backlog.mts";
 import { loadCatalog } from "../catalog/source.mts";

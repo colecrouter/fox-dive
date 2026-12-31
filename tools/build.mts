@@ -25,7 +25,7 @@ const development = "dist/development";
 
 const version = (cmd: string, args: string[]) => execFileSync(cmd, args, { encoding: "utf8" });
 const stageKey = async () => {
-	const { technologies } = await import("../packages/technologies/dist/production.mjs");
+	const { technologies } = await import("@fox-dive/technologies/production");
 	return scannerStageKey(".", {
 		inputs,
 		// Production selection is the only catalogue fact outside the JavaScript entries.
@@ -36,7 +36,7 @@ const stageKey = async () => {
 		rust: [version("rustc", ["-vV"]), version("cargo", ["-V"])],
 		environment: Object.entries(process.env)
 			.filter(([name]) => /^(CARGO|RUST)/.test(name))
-			.sort(),
+			.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
 	});
 };
 

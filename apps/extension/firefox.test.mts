@@ -14,7 +14,7 @@ function event<T = void>() {
 	};
 }
 
-function fixture() {
+function fixture(createAlarm = async () => {}) {
 	const records: Record<string, number | "pending"> = {};
 	const grants = new Set<string>();
 	const blocked = new Set<string>();
@@ -24,7 +24,7 @@ function fixture() {
 		onStartup = event();
 	const api = {
 		runtime: { onConnect, onStartup },
-		alarms: { onAlarm, create() {}, clear() {} },
+		alarms: { onAlarm, create: createAlarm, clear() {} },
 		permissions: {
 			onAdded,
 			getAll: async () => ({ origins: [...grants] }),
@@ -77,6 +77,22 @@ test("Firefox scopes requests to the scheme and hostname", () => {
 	assert.equal(sitePattern("https://example.org:8443/path?a=b"), origin);
 	assert.throws(() => sitePattern("https://*.example.org/"));
 	assert.throws(() => sitePattern("file:///local"));
+});
+
+test("Firefox does not offer temporary access until the cleanup alarm is armed", async () => {
+	let attempts = 0;
+	const f = fixture(async () => {
+		if (++attempts === 1) throw Error("Alarm unavailable");
+	});
+	f.start();
+	const first = f.connect();
+	await settle();
+	assert.deepEqual(first.replies, [{ error: "Alarm unavailable" }]);
+	assert.deepEqual(f.records, {});
+	const retry = f.connect();
+	await settle();
+	assert.deepEqual(retry.replies, ["prompt"]);
+	assert.equal(f.records[key], "pending");
 });
 
 test("pre-existing access stays untouched, including on disconnect", async () => {

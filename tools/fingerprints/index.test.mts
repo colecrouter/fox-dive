@@ -369,6 +369,42 @@ test("exact references accept isolated class contexts and attribute only the out
 	assert.throws(() => exactKey(outer, () => [exactKey(child, hashes)]), /outer function/);
 });
 
+test("reference nodes and lines match functions parsed on their own", () => {
+	const header = `/**
+ * @package example
+ * @version 1.0.0
+ * @source https://example.org/file.js
+ * @license MIT
+ */`;
+	const sum = (x: string) =>
+		x +
+		".one + " +
+		Array(8)
+			.fill(x + ".two")
+			.join(" + ");
+	// A nested function that also has a fingerprint must never replace the outer one.
+	const body = "const inner = function(y){return " + sum("y") + "}; return inner(x) * " + sum("x");
+	const forms = [
+		"function named(x){" + body + "}",
+		"(function(x){" + body + "});",
+		"const arrow = (x) => {" + body + "};",
+		"({method(x){" + body + "}});",
+		"(class extends Object {constructor(x){super();" + body + "}});",
+		"(class {#key; static {({method(x){this.#key=x;" + body + "}});}});",
+	];
+	for (const newline of ["\n", "\r\n", "\r", "\u2028"]) {
+		const refs = references(header + forms.map((code) => newline + newline + code).join(""), true);
+		assert.deepEqual(
+			refs.map((ref) => ref.line),
+			forms.map((_, i) => 8 + i * 2),
+		);
+		for (const ref of refs)
+			assert.equal(exactKey(ref.code, hashes, ref.node), exactKey(ref.code, hashes));
+	}
+	const [ref] = references(header + forms[0], true);
+	assert.throws(() => exactKey(ref.code, () => [], ref.node), /outer function/);
+});
+
 test("exact sources retain observed vote order and reject duplicate keys or stale versions", async () => {
 	const d = definitions.find((d) => d.id === "mitt")!;
 	const inspect = exactInspector(d, loadResearch(), hashes);

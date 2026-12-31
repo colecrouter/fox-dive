@@ -292,7 +292,8 @@ test("injected configuration, files and console drive a complete evaluation", as
 	await Effect.runPromise(
 		Effect.gen(function* () {
 			const fs = yield* FileSystem.FileSystem;
-			const output = yield* Console.Console;
+			const output: Console.Console = Object.create(yield* Console.Console);
+			output.log = (...args) => lines.push(args.join(" "));
 			const metadata = yield* fs.stat(import.meta.filename);
 			const memory = FileSystem.makeNoop({
 				readDirectory: (file) =>
@@ -313,10 +314,7 @@ test("injected configuration, files and console drive a complete evaluation", as
 			});
 			yield* run.pipe(
 				Effect.provideService(FileSystem.FileSystem, memory),
-				Effect.provideService(Console.Console, {
-					...output,
-					log: (...args) => lines.push(args.join(" ")),
-				}),
+				Effect.provideService(Console.Console, output),
 				Effect.provide(ConfigProvider.layer(ConfigProvider.fromUnknown({ FOX_CATALOG: root }))),
 			);
 		}).pipe(Effect.provide(NodeServices.layer)),

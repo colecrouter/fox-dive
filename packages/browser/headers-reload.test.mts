@@ -1,5 +1,5 @@
-import type { Check } from "../technologies/types.mts";
-import type { Finding } from "../engine/types.mts";
+import type { Check } from "@fox-dive/technologies";
+import type { Finding } from "@fox-dive/engine";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";

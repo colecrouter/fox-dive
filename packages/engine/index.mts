@@ -1,5 +1,6 @@
 import type { Qualification } from "./decision.mts";
 import { compare, technology } from "./decision.mts";
+export type { Evidence, Finding } from "./types.mts";
 export type { Qualification } from "./decision.mts";
 import type { Evidence, Finding } from "./types.mts";
 import { technologies, version } from "@fox-dive/technologies";
@@ -10,7 +11,7 @@ export { addPackageObservations } from "./packages.mts";
 
 /** Combine script votes and page signals. Parse errors are attached to the original script entries so file indexes remain stable. A page-only call may omit the scanner. */
 export function inspect(
-	scan: Awaited<ReturnType<typeof import("../parser/index.mts").engine>> | undefined | null,
+	scan: Awaited<ReturnType<typeof import("@fox-dive/parser").engine>> | undefined | null,
 	scripts: { code?: string; error?: string }[],
 	page: Record<string, unknown> = {},
 	qualifications?: Qualification[],

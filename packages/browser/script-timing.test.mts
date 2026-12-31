@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "vitest";
 import { JSDOM } from "jsdom";
 import { discover } from "@fox-dive/browser/discover";
-import type { Check, Entry } from "../technologies/types.mts";
+import type { Check, Entry } from "@fox-dive/technologies";
 import { validator } from "../../tools/catalog/entry.mts";
 import { compile } from "../../tools/catalog/compile.mts";
 import { score } from "../../tools/evaluation/score.mts";

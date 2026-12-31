@@ -21,7 +21,7 @@ const args = [
 	"--remap-path-prefix=" + process.cwd() + "=fox-dive",
 ];
 export const development = "dist/development";
-const { technologies } = await import("../packages/technologies/dist/production.mjs");
+const { technologies } = await import("@fox-dive/technologies/production");
 
 function hasStructure(d: { observability: { javascript: readonly string[] } }) {
 	return d.observability.javascript.includes("structural");

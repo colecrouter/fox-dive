@@ -7,7 +7,7 @@ import test from "node:test";
 import { brandSvg } from "../tools/catalog/brand-svg.mts";
 import { checkBundledModules } from "../tools/notices.mts";
 import { productVersion } from "../tools/version.mts";
-import { technologies } from "../packages/technologies/dist/production.mjs";
+import { technologies } from "@fox-dive/technologies/production";
 import { ZipEntry } from "node:zlib";
 
 const version = productVersion(".");

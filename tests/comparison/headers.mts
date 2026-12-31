@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { presenceFields, responseFields } from "@fox-dive/browser/headers";
-import { technologies } from "../../packages/technologies/dist/production.mjs";
+import { technologies } from "@fox-dive/technologies/production";
 import fixtures from "../infrastructure/blind.json" with { type: "json" };
 import baseline from "../infrastructure/results.json" with { type: "json" };
 import { measure, profile } from "./measure.mts";

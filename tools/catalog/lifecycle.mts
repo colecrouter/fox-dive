@@ -1,4 +1,4 @@
-import type { Entry } from "../../packages/technologies/types.mts";
+import type { Entry } from "@fox-dive/technologies";
 // Compile the full graph first. Keep scoring and grouping dependencies strict
 // in production, but omit optional links to unavailable integrations.
 export function supportedEntries(entries: Entry[]) {

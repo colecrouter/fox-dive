@@ -92,7 +92,7 @@ test("only named combinations qualify, strongest wins regardless of order", () =
 	]) {
 		const { rules } = compile([{ ...example, combinations }]);
 		const check = (keys: string) =>
-			matches(Object.fromEntries([...keys].map((k) => [k, true])), rules);
+			matches(Object.fromEntries(Array.from(keys, (k) => [k, true])), rules);
 		assert.deepEqual(check("ad"), []);
 		assert.deepEqual(check("bc"), [["Example", "possible"]]);
 		assert.deepEqual(check("ab"), [["Example", "probable"]]);

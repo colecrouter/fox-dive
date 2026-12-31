@@ -27,7 +27,9 @@ vp run catalog:build
 vp exec node tools/build.mts --reuse-scanner
 ```
 
-`vp run build`, CI and release builds still regenerate the parser and both fingerprint packs. `--reuse-scanner` skips those three stages when nothing that produces them has changed. Extension, CLI and playground bundles, notices and provenance are always rebuilt. Setting `CI` disables the flag. Omit it for an independent fresh rebuild.
+`vp run verify:local` applies the same reuse to full verification.
+
+`vp run build`, `vp run verify`, CI and release builds still regenerate the parser and both fingerprint packs. `--reuse-scanner` skips those three stages when nothing that produces them has changed. Extension, CLI and playground bundles, notices and provenance are always rebuilt. Setting `CI` disables the flag. Omit it for an independent fresh rebuild.
 
 The [receipt](../tools/reuse.mts), `dist/scanner-stage.json`, covers:
 

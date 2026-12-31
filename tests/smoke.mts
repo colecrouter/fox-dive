@@ -1,4 +1,4 @@
-import type { Finding } from "../packages/engine/types.mts";
+import type { Finding } from "@fox-dive/engine";
 import { discover } from "@fox-dive/browser/discover";
 import { plan, rules, technologies, layers, functions } from "@fox-dive/technologies/generated";
 import { toolbar } from "./toolbar.mts";

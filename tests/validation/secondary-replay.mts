@@ -68,7 +68,7 @@ function body(alias: string) {
 
 // Use a fresh process per mode so engine imports see the same aliases as tools/build.mts.
 if (mode === "production") {
-	const url = new URL("../../packages/technologies/dist/production.mjs", import.meta.url).href;
+	const url = import.meta.resolve("@fox-dive/technologies/production");
 	registerHooks({
 		resolve(specifier, context, next) {
 			if (/^@fox-dive\/technologies(?:\/generated)?$/.test(specifier))

@@ -51,6 +51,14 @@ export async function markupEvidence(
 	inputs: (string | Fixture)[],
 	origin = "https://fixture.invalid/",
 ) {
+	// Every navigation needs a fresh copy of the plan. Send it as JSON text, because
+	// Playwright's argument serializer walks each of its values in both processes.
+	const setup =
+		"globalThis.collectEvidence=" +
+		discover.toString() +
+		";globalThis.fixturePlan=JSON.parse(" +
+		JSON.stringify(JSON.stringify(plan)) +
+		");void 0";
 	const page = await browser.newPage({ serviceWorkers: "block", javaScriptEnabled: false });
 	try {
 		let body = "<!doctype html>";
@@ -80,10 +88,7 @@ export async function markupEvidence(
 				await page.goto("about:blank");
 			body = html;
 			await page.goto(url);
-			await page.evaluate("globalThis.collectEvidence=" + discover.toString() + ";void 0");
-			await page.evaluate((value) => {
-				Object.assign(globalThis, { fixturePlan: value });
-			}, plan);
+			await page.evaluate(setup);
 		};
 		const fixtures = inputs.map((input) => (typeof input === "string" ? { html: input } : input));
 		const results: MarkupEvidence[] = [];

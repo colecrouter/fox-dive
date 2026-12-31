@@ -73,6 +73,6 @@ Run `vp run catalog inspect ID` or inspect the draft path. Check what changed wi
 
 ## Who verifies what?
 
-Run focused checks while editing. `vp run verify:fast` checks formatting, lint, types and source tests without packaging. `vp run verify:build` builds and checks native code, scanner integration, archives and packaged browsers. After building, `vp run verify:catalog` writes the strict replay to `dist/development-coverage.json` and `vp run verify:references` reproduces pinned observations. These last two commands install optional dependencies.
+Run focused checks while editing. `vp run verify:fast` checks formatting, lint, types and source tests without packaging. `vp run verify:local` runs everything in `vp run verify` but [reuses the scanner](docs/detector-builds.md) when its inputs have not changed. `vp run verify:build` builds and checks native code, scanner integration, archives and packaged browsers. After building, `vp run verify:catalog` writes the strict replay to `dist/development-coverage.json` and `vp run verify:references` reproduces pinned observations. These last two commands install optional dependencies.
 
 Review the combined changes for attribution and regressions. Solo contributors or coordinators run `vp run verify` and the [catalog replay](docs/evaluation.md#catalog-wide-development-check) once per integrated detector or collector batch. [Independent trials](docs/research/contribution-trial.md#batch-handoffs) additionally require frozen evidence and separate reviewers and evaluators.

@@ -73,7 +73,7 @@ const packageDigest = digest(
 				const path = join(file.parentPath, file.name);
 				return [path, digest(readFileSync(path))];
 			})
-			.sort(),
+			.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
 	),
 );
 const scratch = mkdtempSync(join(tmpdir(), "fox-attribution-extension-"));

@@ -1,4 +1,4 @@
-import type { Entry, Check } from "../../packages/technologies/types.mts";
+import type { Entry, Check } from "@fox-dive/technologies";
 import { Ajv } from "ajv";
 import assert from "node:assert/strict";
 

@@ -1,4 +1,4 @@
-import type { Plan, Runtime } from "../technologies/types.mts";
+import type { Plan, Runtime } from "@fox-dive/technologies";
 /** Inspect reviewed paths in the page world without invoking getters. Return only boolean flags across the isolation boundary. */
 export function runtime(checks: NonNullable<Plan["runtime"]> = []) {
 	const result: Record<string, boolean> = {};

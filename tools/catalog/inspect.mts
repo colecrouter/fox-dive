@@ -42,7 +42,7 @@ export async function inspectEntry(arg: string, file?: string, json = false) {
 				window.close();
 			}
 		} else page = input;
-		const hits: import("../../packages/engine/types.mts").Evidence[] = [];
+		const hits: import("@fox-dive/engine").Evidence[] = [];
 		mergePage(hits, page, rules);
 		const match = hits.find((h) => h.name === d.name);
 		if (expected !== undefined) {

@@ -1,5 +1,5 @@
 import { type Decision, technology } from "@fox-dive/engine/decision";
-import type { Finding } from "../packages/engine/types.mts";
+import type { Finding } from "@fox-dive/engine";
 import type { inspect } from "@fox-dive/engine";
 
 export type Scanner = NonNullable<Parameters<typeof inspect>[0]>;

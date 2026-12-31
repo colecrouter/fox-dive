@@ -240,8 +240,8 @@ test("ProseMirror CommonJS keeps transaction methods in one instance descriptor 
 	const methods = ["filterTransaction", "applyTransaction", "applyInner", "reconfigure"].map(
 		(key) => `{key:"${key}",value:function(){}}`,
 	);
-	assert.deepEqual(run([`a(b,[${methods}],[])`]).shapes, ["ProseMirror"]);
-	assert.deepEqual(run([`a(b,[${methods.slice(1)}],[${methods[0]}])`]).shapes, []);
+	assert.deepEqual(run([`a(b,[${methods.join(",")}],[])`]).shapes, ["ProseMirror"]);
+	assert.deepEqual(run([`a(b,[${methods.slice(1).join(",")}],[${methods[0]}])`]).shapes, []);
 });
 
 test("Bootstrap registry diagnostic survives bundling but quoted source stays inert", () => {

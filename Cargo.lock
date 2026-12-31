@@ -9,6 +9,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
 
 [[package]]
+name = "archrules"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "937109664d65cc1a7ed49ae1b9c2ae8baf9a5b65547891434cd4d4e17fe199cf"
+dependencies = [
+ "archrules-core",
+ "proc-macro2",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "archrules-core"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4db73140918eb41f9b01f606a27397f64431348d0b905028b17c663bde52ee6a"
+
+[[package]]
 name = "autocfg"
 version = "1.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -125,6 +142,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 name = "fingerprint"
 version = "0.1.0"
 dependencies = [
+ "archrules",
  "oxc_allocator",
  "oxc_ast",
  "oxc_ast_visit",

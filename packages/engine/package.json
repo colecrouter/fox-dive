@@ -12,5 +12,8 @@
 	},
 	"dependencies": {
 		"@fox-dive/technologies": "0.1.0"
+	},
+	"devDependencies": {
+		"@fox-dive/parser": "0.1.0"
 	}
 }

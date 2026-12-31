@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { discover } from "@fox-dive/browser/discover";
 import { runtime } from "@fox-dive/browser/runtime";
-import { plan, version } from "../../packages/technologies/dist/production.mjs";
+import { plan, version } from "@fox-dive/technologies/production";
 import { timing } from "./summary.mts";
 
 // Installed once by addScriptTag before each measurement series.

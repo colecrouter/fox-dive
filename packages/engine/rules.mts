@@ -1,7 +1,7 @@
 import type { Evidence } from "./types.mts";
 import type { Decision } from "./decision.mts";
 import { observed, rank, review, strong, technology } from "./decision.mts";
-import type { Rule } from "../technologies/types.mts";
+import type { Rule } from "@fox-dive/technologies";
 import { rules } from "@fox-dive/technologies/generated";
 export { rules };
 

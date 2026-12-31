@@ -5,7 +5,8 @@
 	"type": "module",
 	"exports": {
 		".": "./index.mts",
-		"./generated": "./dist/catalog.mjs"
+		"./generated": "./dist/catalog.mjs",
+		"./production": "./dist/production.mjs"
 	},
 	"dependencies": {}
 }

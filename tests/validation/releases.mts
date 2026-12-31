@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { inspect } from "@fox-dive/engine";
 import { engine } from "@fox-dive/parser";
-import { technologies, version } from "../../packages/technologies/dist/production.mjs";
+import { technologies, version } from "@fox-dive/technologies/production";
 import { digest } from "../../tools/evaluation/deployments/cohort.mts";
 import { mappedSegments } from "./mappings.mts";
 import charts from "./fresh/charts.json" with { type: "json" };
@@ -66,7 +66,7 @@ for (const { name, url, sha256, cases } of releases) {
 				Object.keys(observed)
 					.filter((id) => id !== "lodash")
 					.sort(),
-				supported.toSorted(),
+				[...supported].sort(),
 			);
 			const files: { code: string; error?: string }[] = [
 				{ code: member(path, js).toString("utf8") },
