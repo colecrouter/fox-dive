@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import type { Check, Entry, Plan } from "../../packages/technologies/types.mts";
+import type { Check, Entry, Plan } from "@fox-dive/technologies";
 import { presenceFields, responseFields } from "@fox-dive/browser/headers";
 
 export const specificities = ["supporting", "distinctive", "identifying"];
@@ -240,6 +240,9 @@ function claim(signatures: Map<string, string>, id: string, parts: unknown[], me
 	signatures.set(signature, id);
 }
 
+// The development and production plans repeat most selectors. Parse each once.
+const parsedSelectors = new Set<string>();
+
 function indexCheck(
 	plan: Plan,
 	signatures: Map<string, string>,
@@ -307,10 +310,13 @@ function indexCheck(
 		assert(typeof selector === "string" && selector.length <= 256);
 		// Parse once on an empty document. A syntax error should fail the build
 		// before a broken selector can interrupt collection on every page.
-		try {
-			document.querySelector(selector);
-		} catch (cause) {
-			throw new Error(`${id} invalid selector for ${key}: ${selector}`, { cause });
+		if (!parsedSelectors.has(selector)) {
+			try {
+				document.querySelector(selector);
+			} catch (cause) {
+				throw new Error(`${id} invalid selector for ${key}: ${selector}`, { cause });
+			}
+			parsedSelectors.add(selector);
 		}
 		plan.selectors[key] = selector;
 	}

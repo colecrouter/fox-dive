@@ -4,7 +4,7 @@ import { readFileSync as read } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { definitions, names } from "../fingerprints/source.mts";
 import { loadCatalog } from "./source.mts";
-import { technologies, version } from "../../packages/technologies/dist/production.mjs";
+import { technologies, version } from "@fox-dive/technologies/production";
 const { entries } = loadCatalog();
 
 test("application bundles and CLI use the production catalog", () => {

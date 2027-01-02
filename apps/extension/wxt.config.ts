@@ -1,7 +1,7 @@
 import { defineConfig } from "wxt";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { resolve } from "node:path";
-import { technologies } from "../../packages/technologies/dist/production.mjs";
+import { technologies } from "@fox-dive/technologies/production";
 import { checkBundledModules } from "../../tools/notices.mts";
 import { packageIcons } from "../../tools/catalog/icons.mts";
 

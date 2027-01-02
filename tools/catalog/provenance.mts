@@ -2,7 +2,7 @@ import { readFileSync as read, writeFileSync as save } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { productVersion } from "../version.mts";
 import { createHash } from "node:crypto";
-import { version } from "../../packages/technologies/dist/production.mjs";
+import { version } from "@fox-dive/technologies/production";
 const { sources } = JSON.parse(read("dist/assets/provenance.json", "utf8"));
 const assets = Object.fromEntries(
 	[

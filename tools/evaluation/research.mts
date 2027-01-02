@@ -71,7 +71,7 @@ export function contributingChannels(row: Row, byKey: Record<string, string[]>) 
  * expose a target outcome instead of per-function keys, so use matched there.
  */
 export function matrix(
-	entry: import("../../packages/technologies/types.mts").Entry,
+	entry: import("@fox-dive/technologies").Entry,
 	rows: Row[],
 	notes: Notes = {},
 ) {

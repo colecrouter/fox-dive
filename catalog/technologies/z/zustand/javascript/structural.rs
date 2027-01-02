@@ -257,7 +257,7 @@ fn nullish_test(check: &Check<'_, '_>, test: &E, replace: SymbolId, nullish: boo
 				(Some(a), Some(b)) if (null(a) && undefined_value(check, b))
 					|| (undefined_value(check, a) && null(b)))
 		}
-		e => compared_operand(check, e, replace, loose).is_some_and(|operand| null(operand)),
+		e => compared_operand(check, e, replace, loose).is_some_and(null),
 	}
 }
 
@@ -377,7 +377,7 @@ fn inline_symbol_check(check: &Check<'_, '_>, test: &E, next: SymbolId) -> bool 
 fn swc_helper_member<'a>(check: &Check<'_, 'a>, callee: &'a E<'a>) -> bool {
 	let callee = match callee {
 		E::SequenceExpression(e) => match e.expressions.as_slice() {
-			[first, last] if matches!(first, E::NumericLiteral(n) if n.value == 0.0) => last,
+			[E::NumericLiteral(n), last] if n.value == 0.0 => last,
 			_ => return false,
 		},
 		e => e,

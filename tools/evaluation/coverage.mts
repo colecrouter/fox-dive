@@ -1,4 +1,4 @@
-import type { Entry } from "../../packages/technologies/types.mts";
+import type { Entry } from "@fox-dive/technologies";
 import type { Row, Input } from "./report.mts";
 import { channelsFor } from "../catalog/taxonomy.mts";
 import { channels, observedKeys } from "./research.mts";

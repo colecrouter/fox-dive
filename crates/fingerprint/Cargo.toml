@@ -20,3 +20,6 @@ oxc_semantic = { version = "=0.163.0", default-features = false, optional = true
 [features]
 store-candidates = []
 native = ["dep:oxc_semantic"]
+
+[dev-dependencies]
+archrules = "=0.10.1"

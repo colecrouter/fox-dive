@@ -80,7 +80,7 @@ async function prepare(args: string[]) {
 		const { hashes } = await import("./hashes.mts");
 		const { references, exactKey } = await import("./author.mts");
 		const keys = references(readFileSync(path, "utf8"), true).map((ref) =>
-			exactKey(ref.code, hashes),
+			exactKey(ref.code, hashes, ref.node),
 		);
 		assert.equal(new Set(keys).size, keys.length, "Duplicate reference in " + path);
 		return keys;

@@ -1,5 +1,5 @@
 import { assert, test } from "vitest";
-import type { Plan } from "../technologies/types.mts";
+import type { Plan } from "@fox-dive/technologies";
 import { discover } from "./discover.mts";
 import { runtime } from "./runtime.mts";
 const empty = { selectors: {}, hosts: {}, paths: [] };

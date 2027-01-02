@@ -121,7 +121,7 @@ test("release labels require mapped code and keep unsupported distributions sepa
 		const mapped = Object.entries(file.segments)
 			.filter(([name, count]) => name !== "lodash" && count > 0)
 			.map(([name]) => name);
-		assert.deepEqual(file.supported.toSorted(), mapped.toSorted());
+		assert.deepEqual([...file.supported].sort(), mapped.toSorted());
 	}
 	assert.equal(files.flatMap((f) => f.supported).length, 18);
 });

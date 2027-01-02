@@ -150,7 +150,7 @@ const historical = aliases.map((alias) => {
 
 // Use the same pack aliases as the production extension build.
 if (mode === "production") {
-	const url = new URL("../../../packages/technologies/dist/production.mjs", import.meta.url).href;
+	const url = import.meta.resolve("@fox-dive/technologies/production");
 	registerHooks({
 		resolve(specifier, context, next) {
 			if (/^@fox-dive\/technologies(?:\/generated)?$/.test(specifier)) {

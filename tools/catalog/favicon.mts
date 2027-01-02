@@ -1,6 +1,6 @@
 // Development only. Inspect declared links without executing scripts or fetching linked assets.
 import { JSDOM } from "jsdom";
-import { technologies } from "../../packages/technologies/dist/production.mjs";
+import { technologies } from "@fox-dive/technologies/production";
 
 for (const id of process.argv.slice(2)) {
 	try {

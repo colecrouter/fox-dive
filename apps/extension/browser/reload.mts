@@ -1,6 +1,6 @@
 import { sitePattern } from "./firefox/permission-cleanup.mts";
 import type { Browser, WxtBrowser } from "wxt/browser";
-import type { Plan } from "../../../packages/technologies/types.mts";
+import type { Plan } from "@fox-dive/technologies";
 import { responseSignals } from "@fox-dive/browser/headers";
 
 declare const chrome: WxtBrowser;

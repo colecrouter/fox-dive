@@ -7,7 +7,7 @@ import { discover } from "@fox-dive/browser/discover";
 
 import { acquisitionPlan } from "../../tools/catalog/plan.mts";
 import { loadCatalog, entryDir } from "../../tools/catalog/source.mts";
-import type { Plan, Check } from "../technologies/types.mts";
+import type { Plan, Check } from "@fox-dive/technologies";
 
 const empty = { selectors: {}, hosts: {}, paths: [] };
 function collect(input: Partial<Plan>, html: string) {

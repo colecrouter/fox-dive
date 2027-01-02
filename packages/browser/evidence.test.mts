@@ -1,4 +1,4 @@
-import type { Plan, Check, Entry } from "../technologies/types.mts";
+import type { Plan, Check, Entry } from "@fox-dive/technologies";
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";

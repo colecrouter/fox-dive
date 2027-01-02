@@ -1,6 +1,6 @@
 import { displayName } from "../display-name.mts";
 import { explain } from "@fox-dive/engine/observations";
-import type { Finding } from "../../../packages/engine/types.mts";
+import type { Finding } from "@fox-dive/engine";
 import { technologies } from "@fox-dive/technologies";
 
 const entries = Object.values(technologies);

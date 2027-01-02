@@ -1,6 +1,6 @@
 import { strong } from "@fox-dive/engine/decision";
 import type { Input } from "./report.mts";
-export type Hit = import("../../packages/engine/types.mts").Evidence;
+export type Hit = import("@fox-dive/engine").Evidence;
 import { responseSignals, selectedHeaders } from "@fox-dive/browser/headers";
 import assert from "node:assert/strict";
 import { JSDOM, VirtualConsole } from "jsdom";

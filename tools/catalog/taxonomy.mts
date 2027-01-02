@@ -4,7 +4,7 @@ export const functions = schema.properties.functions.items.enum;
 
 // A check can be collected in multiple ways. The paths describe possibilities,
 // not proof that every source was observed during this scan.
-export function channelsFor(c: import("../../packages/technologies/types.mts").Check) {
+export function channelsFor(c: import("@fox-dive/technologies").Check) {
 	const channels = [];
 	if (c.selector || c.probe) channels.push("dom");
 	if (c.customPropertyPrefix || c.cssPatterns) channels.push("css");

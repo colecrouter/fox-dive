@@ -58,7 +58,7 @@ export function exactInspector(
 		const keys = new Set<string>();
 		for (const ref of refs) {
 			const pkg = ref.origin.package;
-			const key = exactKey(ref.code, hashes);
+			const key = exactKey(ref.code, hashes, ref.node);
 			const runtime = d.runtimes?.includes(pkg);
 			const record = runtime
 				? "runtime:" + pkg

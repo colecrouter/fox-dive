@@ -4,8 +4,8 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { discover } from "@fox-dive/browser/discover";
 import { mergePage } from "@fox-dive/engine/rules";
-import type { Evidence } from "../../packages/engine/types.mts";
-import { plan, rules } from "../../packages/technologies/dist/production.mjs";
+import type { Evidence } from "@fox-dive/engine";
+import { plan, rules } from "@fox-dive/technologies/production";
 
 // These cases test attribution of an attempted URL. They are not positive
 // examples of a working installation. The two failed CDN controls in the

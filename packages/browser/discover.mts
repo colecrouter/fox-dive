@@ -1,4 +1,4 @@
-import type { Plan } from "../technologies/types.mts";
+import type { Plan } from "@fox-dive/technologies";
 
 export type Script = { label: string; url?: string; code?: string; error?: string };
 

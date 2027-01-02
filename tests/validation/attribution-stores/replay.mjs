@@ -180,7 +180,7 @@ for (const token of [
 assert.match(resize, /Mde\.default\)/);
 
 if (mode === "production") {
-	const url = new URL("../../../packages/technologies/dist/production.mjs", import.meta.url).href;
+	const url = import.meta.resolve("@fox-dive/technologies/production");
 	registerHooks({
 		resolve(specifier, context, next) {
 			if (/^@fox-dive\/technologies(?:\/generated)?$/.test(specifier))
@@ -190,7 +190,7 @@ if (mode === "production") {
 	});
 }
 const { inspect } = await import("@fox-dive/engine");
-const { explain } = await import("../../../packages/engine/observations.mts");
+const { explain } = await import("@fox-dive/engine/observations");
 const { engine } = await import("@fox-dive/parser");
 const { version } = await import("@fox-dive/technologies");
 const dist = scannerDirectory

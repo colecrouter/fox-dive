@@ -16,7 +16,7 @@ import { completeScan } from "./full-result.mts";
 const mode = process.argv[2];
 assert(mode === "production" || mode === "development");
 if (mode === "production") {
-	const url = new URL("../../packages/technologies/dist/production.mjs", import.meta.url).href;
+	const url = import.meta.resolve("@fox-dive/technologies/production");
 	registerHooks({
 		resolve(specifier, context, next) {
 			return /^@fox-dive\/technologies(?:\/generated)?$/.test(specifier)

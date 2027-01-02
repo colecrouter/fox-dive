@@ -145,7 +145,7 @@ test("scaffold installed and isolated page rules, including passive requests", (
 				const { page } = discover(plan, window.document, window.location, {
 					getEntriesByType: (type) => (type === "resource" ? requests : []),
 				});
-				const hits: import("../../packages/engine/types.mts").Evidence[] = [];
+				const hits: import("@fox-dive/engine").Evidence[] = [];
 				mergePage(hits, page, rules);
 				return hits.some((hit) => hit.name === "Sample");
 			} finally {
@@ -273,10 +273,7 @@ test("reference scaffold reads a pinned dependency and protects existing entries
 });
 
 test("production drops inactive probes and optional edges, rejects missing dependencies", () => {
-	const entry = (
-		id: string,
-		status: string,
-	): import("../../packages/technologies/types.mts").Entry => ({
+	const entry = (id: string, status: string): import("@fox-dive/technologies").Entry => ({
 		id,
 		name: id,
 		status,

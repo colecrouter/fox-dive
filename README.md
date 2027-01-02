@@ -41,9 +41,10 @@ Include the Fox Dive version and steps someone else can repeat. Leave private in
 
 ## Build
 
-Use Node 26.8 or newer, npm, Rust stable with Cargo and rustfmt, and the [Vite+ CLI](https://viteplus.dev/guide/). If you use nvm, run `nvm install` in the repository root. From there, run:
+Use Node 26.8 or newer, npm, Rust stable with Cargo, rustfmt and Clippy, and the [Vite+ CLI](https://viteplus.dev/guide/). If you use nvm, run `nvm install` in the repository root. From there, run:
 
 ```sh
+rustup component add rustfmt clippy
 rustup target add wasm32-unknown-unknown
 vp install --frozen-lockfile
 vp run build

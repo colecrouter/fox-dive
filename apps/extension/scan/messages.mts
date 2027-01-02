@@ -1,5 +1,5 @@
 import type { Script } from "@fox-dive/browser/discover";
-import type { Finding } from "../../../packages/engine/types.mts";
+import type { Finding } from "@fox-dive/engine";
 
 /** Script source and URLs stay in the worker once the popup submits a scan. */
 export type ScanRequest = { scripts: Script[]; page: Record<string, boolean> };

@@ -1,6 +1,6 @@
 import { compare, rank, technology } from "./decision.mts";
 import type { Finding } from "./types.mts";
-import type { Technology } from "../technologies/types.mts";
+import type { Technology } from "@fox-dive/technologies";
 import { technologies } from "@fox-dive/technologies";
 
 // Group only explicitly related findings after scoring. A component is never

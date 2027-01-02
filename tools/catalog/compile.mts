@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import type { Entry, Rule, Technology } from "../../packages/technologies/types.mts";
+import type { Entry, Rule, Technology } from "@fox-dive/technologies";
 import { acquisitionPlan, specificities } from "./plan.mts";
 import { layers, functions, channelsFor } from "./taxonomy.mts";
 

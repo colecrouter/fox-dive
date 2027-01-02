@@ -4,7 +4,7 @@ import { readFileSync as read } from "node:fs";
 import { strong } from "@fox-dive/engine/decision";
 import { engine } from "@fox-dive/parser";
 import * as Effect from "effect/Effect";
-import * as catalog from "../../packages/technologies/dist/production.mjs";
+import * as catalog from "@fox-dive/technologies/production";
 import { chromiumLayer, renderBatch } from "../../tools/evaluation/browser.mts";
 import { observe } from "../../tools/evaluation/observe.mts";
 import type { Recipe } from "../../tools/evaluation/render.mts";

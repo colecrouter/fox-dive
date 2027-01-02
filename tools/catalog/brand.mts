@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { technologies } from "../../packages/technologies/dist/production.mjs";
+import { technologies } from "@fox-dive/technologies/production";
 import { brandSvg, fontAwesome, simpleIcons } from "./brand-svg.mts";
 
 const [root, id, slug, color] = process.argv.slice(2);

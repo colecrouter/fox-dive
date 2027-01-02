@@ -4,7 +4,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { explain } from "@fox-dive/engine/observations";
-import { technologies, version } from "../../packages/technologies/dist/production.mjs";
+import { technologies, version } from "@fox-dive/technologies/production";
 import { digest } from "../../tools/evaluation/deployments/cohort.mts";
 import { profile, readScan, type Scan } from "../comparison/measure.mts";
 import { replay } from "../comparison/server.mts";
@@ -160,7 +160,7 @@ function extensionDigest() {
 					const path = join(f.parentPath, f.name);
 					return [path, digest(readFileSync(path))];
 				})
-				.sort(),
+				.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
 		),
 	);
 }

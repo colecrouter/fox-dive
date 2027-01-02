@@ -64,7 +64,7 @@ export function installCleanup(api: WxtBrowser) {
 			}
 		}
 		// A disconnected native prompt needs only onAdded and onStartup.
-		if (retry || active.size) api.alarms.create(alarm, { periodInMinutes: 1 });
+		if (retry || active.size) await api.alarms.create(alarm, { periodInMinutes: 1 });
 		else await api.alarms.clear(alarm);
 	}
 
@@ -127,7 +127,7 @@ export function installCleanup(api: WxtBrowser) {
 						return;
 					}
 					if (closed) return;
-					api.alarms.create(alarm, { periodInMinutes: 1 });
+					await api.alarms.create(alarm, { periodInMinutes: 1 });
 					await api.storage.local.set({ [key]: "pending" });
 					active.set(origin, port);
 					if (!closed) reply("prompt");

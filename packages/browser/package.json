@@ -8,5 +8,8 @@
 		"./discover": "./discover.mts",
 		"./runtime": "./runtime.mts"
 	},
-	"dependencies": {}
+	"dependencies": {},
+	"devDependencies": {
+		"@fox-dive/technologies": "0.1.0"
+	}
 }

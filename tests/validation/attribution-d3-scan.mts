@@ -9,7 +9,7 @@ import type { Qualification } from "@fox-dive/engine";
 const [directory, mode, dist] = process.argv.slice(2);
 assert(directory && (mode === "production" || mode === "development"));
 if (mode === "production") {
-	const url = new URL("../../packages/technologies/dist/production.mjs", import.meta.url).href;
+	const url = import.meta.resolve("@fox-dive/technologies/production");
 	registerHooks({
 		resolve(specifier, context, next) {
 			if (/^@fox-dive\/technologies(?:\/generated)?$/.test(specifier))

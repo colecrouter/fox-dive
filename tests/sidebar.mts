@@ -116,13 +116,38 @@ try {
 			if (request.args && !request.world) window.discoveries++;
 			return execute(request);
 		};
+		// Hold the panel's 450 ms quiet period so the test can inspect and release it.
+		// Other timers stay real. A changed delay leaves settle() without a timer.
+		window.settling = new Map();
+		const start = window.setTimeout.bind(window), stop = window.clearTimeout.bind(window);
+		let held = 0;
+		window.setTimeout = (run, ms, ...args) => {
+			if (ms !== 450) return start(run, ms, ...args);
+			window.settling.set(--held, run);
+			return held;
+		};
+		window.clearTimeout = (id) => window.settling.delete(id) || stop(id);
+		// Registered after the panel's listener, so it records updates already handled.
+		chrome.tabs.onUpdated.addListener((_id, change) => {
+			if (change.url) window.lastUpdate = new URL(change.url).pathname + new URL(change.url).hash;
+		});
 	})()`);
+	const idle = "window.settling.size === 0";
+	async function settle() {
+		await until("window.settling.size === 1");
+		await evaluate(`(() => {
+			const [[id, run]] = window.settling;
+			window.settling.delete(id);
+			run();
+		})()`);
+	}
 	await toggle();
 	await page.getByRole("button").click();
 	await page.evaluate(() => {
 		location.hash = "section";
 	});
-	await page.waitForTimeout(700);
+	await until('window.lastUpdate?.endsWith("#section")');
+	assert.ok(await evaluate(idle));
 	assert.equal(await evaluate("window.discoveries"), 0);
 	assert.ok(await evaluate(finished));
 	await page.evaluate(() => {
@@ -130,14 +155,19 @@ try {
 		history.replaceState({}, "", "/second");
 		history.pushState({}, "", "/last");
 	});
+	await until('window.lastUpdate === "/last"');
+	assert.equal(await evaluate("window.discoveries"), 0);
+	await settle();
 	await until("window.discoveries === 1 && " + finished);
 	assert.match(await evaluate<string>("document.body.innerText"), /Bootstrap/);
 	await page.reload();
+	await settle();
 	await until("window.discoveries === 2 && " + finished);
 	assert.doesNotMatch(await evaluate<string>("document.body.innerText"), /Bootstrap/);
 	await page.evaluate(() => {
 		location.hash = "/products";
 	});
+	await settle();
 	await until("window.discoveries === 3 && " + finished);
 	await page.evaluate(() => {
 		history.pushState({}, "", "/cancel");
@@ -145,7 +175,7 @@ try {
 	await until('document.querySelector("#scan-tab").disabled');
 	await toggle();
 	await until(cleared);
-	await page.waitForTimeout(650);
+	assert.ok(await evaluate(idle));
 	assert.equal(await evaluate("window.discoveries"), 3);
 	assert.match(await scan(), /SvelteKit/);
 
@@ -169,11 +199,13 @@ try {
 			document.body.innerHTML = '<script src="https://127.0.0.1:' + port + '/slow.js"></script>';
 			history.pushState({}, "", "/slow");
 		}, endpoint.port);
+		await settle();
 		await until(
 			'!!document.querySelector("#results summary") && document.querySelector("#scan-tab").disabled',
 		);
 		assert.ok(sockets.size);
 		await page.goto(base + "after");
+		await settle();
 		await until(finished);
 		assert.match(await evaluate<string>("document.body.innerText"), /SvelteKit/);
 		assert.equal(await evaluate('document.querySelectorAll("#files li").length'), 0);
@@ -230,12 +262,13 @@ try {
 	await until(paused);
 	assert.equal(await enabled(), true);
 	assert.equal(await evaluate('!!document.querySelector(".profile .correction")'), false);
-	await page.waitForTimeout(650);
+	assert.ok(await evaluate(idle));
 	assert.equal(await evaluate("window.discoveries"), previous);
 	const reopen = await toolbar(context, page, subdomain);
 	const subPopup = await reopen();
 	assert.match(await subPopup.report(), /SvelteKit/);
 	await subPopup.evaluate('document.querySelector("#open-panel").click()', true);
+	await settle();
 	await until(finished);
 	assert.equal(await enabled(), true);
 	assert.match(await evaluate<string>("document.body.innerText"), /docs\.demo\.example/);

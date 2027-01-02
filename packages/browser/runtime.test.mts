@@ -87,7 +87,7 @@ test("development diff finds additions, mutations and removals without serializi
 	assert(diff.changes);
 	assert(!JSON.stringify(diff).includes("sensitive"));
 	assert.deepEqual(
-		diff.changes.map((c) => [c.path.join("."), c.kind]).sort(),
+		diff.changes.map((c) => [c.path.join("."), c.kind]).sort(([a], [b]) => a.localeCompare(b)),
 		[
 			["added", "added"],
 			["added.cycle", "added"],
@@ -95,7 +95,7 @@ test("development diff finds additions, mutations and removals without serializi
 			["added.token", "added"],
 			["obj.n", "changed"],
 			["obj.old", "removed"],
-		].sort(),
+		],
 	);
 	const changed = snapshot({ before, watch, values: true }).changes?.find((c) => c.path[1] === "n");
 	assert(changed && "value" in changed);

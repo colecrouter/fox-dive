@@ -10,7 +10,7 @@ import {
 	selectedHeaders,
 } from "@fox-dive/browser/headers";
 import { mergePage } from "@fox-dive/engine/rules";
-import * as production from "../../packages/technologies/dist/production.mjs";
+import * as production from "@fox-dive/technologies/production";
 import { score, summary } from "../../tools/evaluation/score.mts";
 
 // Injected by addScriptTag before the page callbacks run.

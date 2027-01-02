@@ -12,14 +12,17 @@ function store(...results: unknown[]) {
 	const calls: string[] = [];
 	const request: typeof fetch = async (url, init) => {
 		assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer test");
-		const action = String(url).split(":").pop()!;
+		assert(typeof url === "string");
+		const action = url.split(":").pop()!;
 		calls.push(action);
 		if (action.startsWith("upload")) {
 			assert.equal(init?.method, "POST");
 			assert.deepEqual(init.body, new Uint8Array(zip));
 		}
-		if (action === "publish")
-			assert.deepEqual(JSON.parse(String(init?.body)), { publishType: "DEFAULT_PUBLISH" });
+		if (action === "publish") {
+			assert(typeof init?.body === "string");
+			assert.deepEqual(JSON.parse(init.body), { publishType: "DEFAULT_PUBLISH" });
+		}
 		assert.ok(results.length, "Unexpected call: " + action);
 		const result = results.shift();
 		return result instanceof Response ? result : Response.json(result);

@@ -1,11 +1,32 @@
 import assert from "node:assert/strict";
-import { parse, type Comment, type Expression } from "acorn";
+import {
+	parse,
+	type AnonymousFunctionDeclaration,
+	type ArrowFunctionExpression,
+	type Comment,
+	type Expression,
+	type FunctionDeclaration,
+	type FunctionExpression,
+	type Node,
+} from "acorn";
 import { transform } from "esbuild";
 import { minify } from "@swc/core";
 import { extractTree } from "./training/extract.mts";
 
 type Origin = { package: string; version: string; source: string; license: string };
-export type Reference = { origin: Origin; name: string; line: number; code: string };
+type Outer =
+	| AnonymousFunctionDeclaration
+	| FunctionDeclaration
+	| FunctionExpression
+	| ArrowFunctionExpression;
+export type Reference = {
+	origin: Origin;
+	name: string;
+	line: number;
+	code: string;
+	/** The outer function in the parsed file, without its object or class wrapper. */
+	node: Outer;
+};
 
 // Keep a single method in its object literal so super retains a valid home object.
 function method(value: Expression) {
@@ -52,7 +73,6 @@ export function references(text: string, exact = false): Reference[] {
 	const tree = parse(text, {
 		ecmaVersion: "latest",
 		sourceType: "module",
-		locations: true,
 		onComment: comments,
 	});
 	const result: Reference[] = [];
@@ -60,6 +80,10 @@ export function references(text: string, exact = false): Reference[] {
 		previous = 0,
 		unused = false;
 	let cursor = 0;
+	// Count lines between statements. Acorn's locations option allocates one per node.
+	const breaks = /\r\n?|[\n\u2028\u2029]/g;
+	let line = 1,
+		counted = 0;
 	for (const statement of tree.body) {
 		// Consume comments once, including any JSDoc inside the preceding body.
 		while (cursor < comments.length && comments[cursor].end <= statement.start) {
@@ -95,7 +119,8 @@ export function references(text: string, exact = false): Reference[] {
 			);
 			unused = true;
 		}
-		const line = statement.loc!.start.line;
+		line += text.slice(counted, statement.start).match(breaks)?.length ?? 0;
+		counted = statement.start;
 		assert(origin, "Missing attribution before line " + line);
 		let fn: Expression | typeof statement = statement;
 		let name: string | undefined;
@@ -115,18 +140,20 @@ export function references(text: string, exact = false): Reference[] {
 					? wrapped(fn)
 					: undefined;
 		assert(exact || fn.type !== "ClassExpression", "Class context requires exact variants");
-		assert(
-			member ||
-				fn.type === "FunctionDeclaration" ||
-				fn.type === "FunctionExpression" ||
-				fn.type === "ArrowFunctionExpression",
-			"Only function references are allowed at line " + line,
-		);
+		const node =
+			member?.fn ??
+			(fn.type === "FunctionDeclaration" ||
+			fn.type === "FunctionExpression" ||
+			fn.type === "ArrowFunctionExpression"
+				? fn
+				: undefined);
+		assert(node, "Only function references are allowed at line " + line);
 		result.push({
 			origin,
 			name: member?.name ?? name ?? ("id" in fn ? fn.id?.name : undefined) ?? "<anonymous>",
 			line,
 			code: text.slice(fn.start, fn.end),
+			node,
 		});
 		unused = false;
 		previous = statement.end;
@@ -141,16 +168,21 @@ export function references(text: string, exact = false): Reference[] {
 
 // Extract the authored outer function only. Parsing the wrapper preserves
 // private fields. Checking against WASM prevents extractor-only approvals.
-export function exactKey(code: string, hashes: (js: string) => string[]) {
-	const source = "(" + code + ");";
-	const tree = parse(source, { ecmaVersion: "latest", sourceType: "module" });
-	const statement = tree.body[0];
+function outer(source: string): Node {
+	const statement = parse(source, { ecmaVersion: "latest", sourceType: "module" }).body[0];
 	assert(statement.type === "ExpressionStatement");
 	const value = statement.expression;
-	const fn = wrapped(value)?.fn ?? method(value)?.fn ?? value;
+	return wrapped(value)?.fn ?? method(value)?.fn ?? value;
+}
+
+/** Pass the node from references() to avoid parsing the same function twice.
+ * WASM still parses the isolated source, so file context cannot affect approval. */
+export function exactKey(code: string, hashes: (js: string) => string[], node?: Node) {
+	const source = "(" + code + ");";
+	const fn = node ?? outer(source);
 	let key: string | undefined;
-	extractTree(tree, (node, k) => {
-		if (node === fn) key = k;
+	extractTree(fn, (candidate, k) => {
+		if (candidate === fn) key = k;
 	});
 	assert(key && hashes(source).includes(key), "No runtime fingerprint for outer function");
 	return key;

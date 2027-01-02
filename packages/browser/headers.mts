@@ -66,7 +66,7 @@ function fastlyChain(headers: Header[]) {
 }
 
 export function responseSignals(
-	plan: Pick<import("../technologies/types.mts").Plan, "responseHeaders">,
+	plan: Pick<import("@fox-dive/technologies").Plan, "responseHeaders">,
 	headers: Header[],
 ) {
 	const signals: Record<string, boolean> = {};

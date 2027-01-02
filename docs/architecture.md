@@ -74,6 +74,25 @@ The CLI serializes the same decisions and observations used by the engine. Read 
 | tests/ | Integration, browser and analyzer behavior |
 | [Research archive](research/archive.md) | Prior experiments and their findings. Active evaluation inputs live under tools/evaluation and regression cases under tests. |
 
+## Dependency boundaries
+
+Run `vp run test:architecture` to check both ArchRules suites without building the scanner. CI runs them through the existing fast and native test jobs.
+
+The [Vitest rules](../tools/architecture.test.mts) check runtime import cycles across the workspace, including Svelte scripts and the JavaScript playground. They also check for cycles between shared packages, including type imports and dependencies declared in package manifests.
+
+- Apps stay independent. Shared packages cannot depend on apps, tools or tests. Each app and package must declare the packages it imports in its own `package.json`.
+- Import shared code through the entry points in each package’s `exports`. The engine and technologies packages export their shared types at the root. Use `@fox-dive/technologies/production` for the supported catalog.
+- Runtime imports in apps and shared packages require regular dependencies. Type-only imports can use development dependencies. Tests and WXT configuration can use development tools.
+- Browser code cannot pull in Node modules, Effect, tooling or test adapters. The scan worker stays independent of browser management and the UI. Browser permission and lifecycle code stays independent of presentation.
+- Scoring takes its inputs from callers. The engine cannot reach host globals such as `fetch`, `document` or `localStorage`. It can use parser types without loading the parser, fingerprint lookup or browser collectors.
+- The extension serializes `discover` and `runtime` for injection. Keep helpers inside each function and imports type-only.
+
+The [Rust tests](../crates/fingerprint/tests/architecture.rs) check for cycles between top-level parser modules, keep `oxc_semantic` in `native` and block filesystem, network and process imports in the WASM parser. They inspect the crate source. The generated detector registry and individual catalog detectors remain covered by native behavior tests.
+
+Run `vp run lint` for type-aware Oxlint and Svelte checks. Oxlint reports unhandled promises, promises used where a synchronous result is expected, and attempts to await non-thenables. Node’s test runner handles promises from `node:test` registrations.
+
+The native CI job, `vp run verify:build` and `vp run verify` run `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` before the Rust tests.
+
 ## Current limits
 
 The cart route probe remains a specialized collector operation. Historical parser compatibility flags for Solid and Svelte still have dedicated interpretation. Solid signals have reviewable seeds. Their original selection process remains outside the full trainer. CSS checks count distinct custom property names or match selector and declaration patterns in readable stylesheets. Cross-origin restrictions and pruning can hide those patterns. [Selected document response fields](network-evidence.md) are opt-in. Storage, request bodies and ongoing monitoring have no acquisition channel. Adding tags alone never enables those sources.
