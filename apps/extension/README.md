@@ -2,7 +2,7 @@
 
 A Manifest V3 extension for on-demand, local JavaScript and page technology detection.
 
-For the [desktop Firefox preview](../../docs/firefox.md), load `dist/extension-firefox/manifest.json` as a temporary add-on. Firefox may ask for site access on **Deep dive**. Fox Dive releases access it requested after inspecting the page. If Firefox also clears activeTab, reopen the popup to scan again.
+Install Fox Dive on desktop Firefox 153 or newer from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fox-dive/). For development, see [Load a local build](../../docs/firefox.md#load-a-local-build). Firefox may ask for site access on **Deep dive**. Fox Dive releases access it requested after inspecting the page. If Firefox also clears activeTab, reopen the popup to scan again.
 
 For the [Chromium side panel](../../docs/sidebar.md), choose **Side panel** beside the result count in the popup, then **Scan tab** for a snapshot or **Auto-rescan** to scan immediately and follow navigation. After an origin change, click Fox Dive in the toolbar to resume. This choice lasts only for the current panel session. Firefox keeps the popup only.
 
