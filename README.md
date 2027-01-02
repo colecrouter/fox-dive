@@ -13,7 +13,7 @@ Fox Dive is a browser extension that identifies the frameworks, libraries, and s
 | Browser | Where to get it |
 | --- | --- |
 | Chrome and compatible Chromium browsers | [Chrome Web Store](https://chromewebstore.google.com/detail/aooeabbiijnheebpekhfbnmelhdggddl) |
-| Firefox | [Unsigned desktop preview](docs/firefox.md) for temporary installation |
+| Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fox-dive/) (desktop Firefox 153 or newer) |
 
 ### Install manually on Chromium
 
@@ -26,7 +26,7 @@ Open a website and choose **Fox Dive** from your browser’s Extensions menu. Ke
 
 - **Inspect a match.** Expand a technology to see why Fox Dive identified it. Confidence labels describe the strength of the identification. A library can be present in a bundle without running.
 - **Check a feature that loads on demand.** Open the feature, choose **Rescan**, and check **Scan details** for skipped scripts.
-- **Look for server clues.** Save your work before choosing **Deep dive**. It reloads the page to inspect selected response headers. Older builds call this **Reload & scan**.
+- **Look for server clues.** Save your work before choosing **Deep dive**. It reloads the page to inspect selected response headers. Firefox may ask for site access before reloading.
 - **Keep results visible while browsing.** If your build has a **Side panel** button, open it and choose **Scan tab** for a snapshot or **Auto-rescan** to follow same-origin navigation. If Chrome withdraws site access, click Fox Dive in the toolbar to resume. See the [side panel guide](docs/sidebar.md).
 
 Analysis runs on your device, and Fox Dive keeps no scan history. A scan may request HTTPS scripts again from their original hosts, including query strings. See the [privacy policy](PRIVACY.md) and [extension guide](apps/extension/README.md) for permissions and coverage limits.
@@ -49,7 +49,7 @@ vp install --frozen-lockfile
 vp run build
 ```
 
-The build produces the unpacked Chromium extension in `dist/extension/` and its ZIP at `dist/fox-dive.zip`. It also builds the Firefox preview, local CLI, and HTML playground under `dist/`.
+The build produces the unpacked Chromium extension in `dist/extension/` and its ZIP at `dist/fox-dive.zip`. It also produces the unpacked Firefox extension in `dist/extension-firefox/` and an unsigned ZIP at `dist/fox-dive-firefox.zip`. See the [Firefox development guide](docs/firefox.md#load-a-local-build). The local CLI and HTML playground are also under `dist/`.
 
 Run `vp run dev` for hot updates and load `dist/extension-dev/` in Chromium. See the [extension development guide](apps/extension/README.md#development) and the [workspace tasks](vite.config.ts).
 
