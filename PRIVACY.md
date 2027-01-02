@@ -1,6 +1,6 @@
 # Fox Dive extension privacy policy
 
-Effective December 26, 2026. This policy covers the Chromium extension and desktop Firefox preview by Cole Crouter.
+Effective December 26, 2026. This policy covers the Chromium extension and desktop Firefox extension by Cole Crouter.
 
 Opening the Fox Dive toolbar popup starts a scan of the current tab. In Chromium, choose Scan tab to start a separate scan in the side panel. You can also start by enabling Auto-rescan, which is off by default. Fox Dive uses the information below only to identify website technologies and explain results to you. Analysis runs on your device. Fox Dive has no accounts, analytics or ads. It does not send scans to the developer or sell user data.
 
@@ -16,7 +16,7 @@ Fox Dive may request scripts from the HTTPS addresses declared or loaded by the 
 
 Deep dive is optional. Fox Dive declares the webRequest permission at installation. Only choosing Deep dive starts listening for the current tab’s document response and reloads that tab. Save your work first. Your browser makes the page's usual requests, which can include cookies and form resubmission prompts. HTTP pages can use unencrypted connections. Fox Dive checks selected server, framework and cache response headers for the main document and turns them into detection signals. It does not save raw headers, inspect request bodies or keep listening after the scan.
 
-In the Firefox preview, ordinary scans require no site grant. Deep dive checks for existing access. If needed, it asks for permission for the current scheme and hostname across all paths and ports. Declining skips the reload. Firefox grants this access to the extension across tabs, even though the scan targets only the selected tab. Reload scans are unavailable in private Firefox windows.
+In Firefox, ordinary scans require no site grant. Deep dive checks for existing access. If needed, it asks for permission for the current scheme and hostname across all paths and ports. Declining skips the reload. Firefox grants this access to the extension across tabs, even though the scan targets only the selected tab. Reload scans are unavailable in private Firefox windows.
 
 Opening an Official site link visits the publisher in a new tab. The publisher's own privacy practices apply. Fox Dive does not attach the scan report.
 

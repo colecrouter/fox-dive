@@ -1,14 +1,12 @@
-# Firefox desktop assessment
+# Firefox
 
-## Phase 9.4 — Desktop compatibility
+Install Fox Dive from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/fox-dive/) on desktop Firefox 153 or newer.
 
-Run `vp run build`, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `dist/extension-firefox/manifest.json`. The build also writes an unsigned `dist/fox-dive-firefox.zip`. The release jobs still publish only Chromium.
+## Load a local build
 
-### Before store distribution
+Run `vp run build`, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on** and choose `dist/extension-firefox/manifest.json`. The build also writes an unsigned `dist/fox-dive-firefox.zip`.
 
-Review Mozilla’s consent requirements, test the minimum supported Firefox version and ESR, and verify signing, installation, and updates. [Recovery after an abandoned site permission prompt](https://github.com/colecrouter/fox-dive/issues/1) is tracked separately.
-
-### Site access in the preview
+## Site access
 
 Ordinary scans use activeTab. **Deep dive** checks for existing access first. If needed, **Allow & reload** calls [permissions.request](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/permissions/request) directly in the click handler. Waiting for a tab lookup inside that handler lost Firefox's user activation in the desktop trial. Refusal stops before navigation. A grant covers the current scheme and hostname across ports, paths and tabs. Reloads are disabled in private windows.
 
@@ -18,7 +16,7 @@ In disposable Firefox 162.0.2 profiles the loopback page below showed five techn
 
 To reproduce the pre-granted case, copy `dist/extension-firefox/` outside the workspace and add `"host_permissions": ["http://127.0.0.1/*"]` to the copy’s manifest. Load it in a separate profile. Confirm **Deep dive** proceeds without a prompt and inspect `await browser.permissions.getAll()` and `await browser.storage.local.get(null)` in the extension debugger afterwards.
 
-The preview passed addons-linter with zero errors and one warning. The flagged `innerHTML` assignment is Svelte’s generated template creation helper. The popup uses compiled markup and text interpolation, with no raw HTML directive for scanned values.
+The build tested in these trials passed addons-linter with zero errors and one warning. The flagged `innerHTML` assignment is Svelte’s generated template creation helper. The popup uses compiled markup and text interpolation, with no raw HTML directive for scanned values.
 
 ### Initial compatibility trials
 
@@ -28,7 +26,7 @@ Tested December 25, 2026 on Linux in disposable Firefox profiles with the 0.2.0 
 
 - **Firefox 162.0.2** recognized Bootstrap, Svelte, SvelteKit, Popper and Redux Toolkit with the full index. The original install-time webRequest build still reloaded the page and timed out. With no site access, the revised build reports the limitation before navigating. There was one document GET in total.
 - **With a loopback grant**, Firefox sometimes reported tab completion before the first webRequest callback. The previous code discarded that update. The [reload listener](../apps/extension/reload.mts) now rechecks tab readiness after validating the matching response when completion arrived early. The revised build made exactly one additional document GET and reported Express. The ordinary scan omitted Express.
-- **Firefox 135.0.1** exposed a stylesheet collection without a usable iterator. Indexed access restored the four page and bundle results. Popper needed the runtime probe. When the document ID is unavailable, the popup skips the probe and reports limited coverage. It also handles missing per-frame results without exposing a JavaScript exception. [Document targeting](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/InjectionTarget) starts at Firefox 153 in MDN browser compatibility data 8.1.14. Test the actual minimum version before declaring one.
+- **Firefox 135.0.1** exposed a stylesheet collection without a usable iterator. Indexed access restored the four page and bundle results. Popper needed the runtime probe. When the document ID is unavailable, the popup skips the probe and reports limited coverage. It also handles missing per-frame results without exposing a JavaScript exception. [Document targeting](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/InjectionTarget) starts at Firefox 153 in MDN browser compatibility data 8.1.14.
 
 ### Original permission experiment
 
@@ -40,13 +38,11 @@ In a separate scratch manifest, declare that exact loopback pattern under `optio
 
 Two loopback TLS servers on different ports shared a hostname. A disposable profile trusted the test CA. The page set a secure cookie and inserted inert script elements so only Fox Dive requested those files. The script server returned identical Redux Toolkit code with an allowed CORS response, without a CORS grant, and behind a redirect. The worker analyzed only the allowed script, reported two skips and never requested the redirect destination. The server received the synthetic query string without the fragment. It received neither the cookie nor a referrer. All three requests included an Origin header containing the profile's `moz-extension://` identifier. Even unreadable responses can expose request metadata to the host.
 
-### Remaining release work
+### Follow-up coverage
 
-1. Confirm the provisional Gecko ID and review the `browsingActivity` declaration against [Mozilla’s built-in consent rules](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/), including script URLs, query strings and Origin headers. Provide reproducible source for review.
-2. Test the provisional Firefox 153 minimum, ESR, private windows, signed installation and updates. The restart trial reloaded the extension in a running browser. A full browser crash with a signed install remains untested. Android is outside this desktop trial.
-3. Before publishing, retest with the loopback fixture below in fresh profiles. Check the document GET count, Express, refusal, pre-existing access and interruption. Inspect permissions and extension storage after each run.
+The trials below did not verify Firefox 153 or ESR, signed installation and updates, or recovery after a full browser crash. [Issue #1](https://github.com/colecrouter/fox-dive/issues/1) tracks recovery after an abandoned site permission prompt.
 
-## Historical Phase 8.4 trial
+## Historical 0.1.0 trial
 
 ### What worked
 
@@ -61,9 +57,9 @@ Tested on Linux in disposable Firefox profiles with Fox Dive 0.1.0 at `e5c8926`.
 
 The toolbar tests used scratch copies with a local script to report popup text and focus the reload button. Both retained the original scan code and optional `webRequest` permission. The loopback grant was the only manifest difference between them. No permission prompt was observed in that test profile. Temporary installation does not establish the signed installation or consent experience.
 
-### Reproduce the comparison
+## Test a local build
 
-1. At `e5c8926`, run `vp run build` and copy `dist/extension-compact/` outside the checkout. Keep the original release artifacts intact.
+1. Build Fox Dive using the instructions above.
 2. Start this local fixture with Node. The deliberately synthetic page exercises multiple paths through the scanner. Its names are regression expectations, not evidence of real package usage.
 
    ```sh
@@ -77,5 +73,5 @@ The toolbar tests used scratch copies with a local script to report popup text a
    JS
    ```
 
-3. In a fresh Firefox profile, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the copy's `manifest.json`. Visit `http://127.0.0.1:8765/`, open Fox Dive from the toolbar and record the results. Choose **Deep dive** and watch for the second GET to `/`. Ignore favicon requests.
-4. Repeat in a fresh profile with the loopback host permission from the Phase 9.4 instructions added to the copy. Check for Express only after the reload. Stop the server and remove the temporary copies.
+3. In a fresh Firefox profile, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `dist/extension-firefox/manifest.json`. Visit `http://127.0.0.1:8765/`, open Fox Dive from the toolbar and record the results. Choose **Deep dive**, approve the site permission prompt and check for one additional GET to `/` and an Express finding. Ignore favicon requests.
+4. Repeat in a fresh profile and decline the prompt. Confirm that the page does not reload and the original report stays visible. Use the pre-granted case above to verify that existing access is retained. Stop the server and remove any temporary copies when finished.
