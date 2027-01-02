@@ -33,5 +33,98 @@
     "source": "Synthetic document location",
     "documentUrl": "https://github.com/reader/project",
     "html": ""
+  },
+  {
+    "pattern": "daisyui.com/docs/colors/ response",
+    "expected": true,
+    "source": "Redacted response profile for https://daisyui.com/docs/colors/",
+    "documentUrl": "https://daisyui.com/docs/colors/",
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz480080-YYZ",
+      "x-cache": "HIT",
+      "x-cache-hits": "0",
+      "x-github-request-id": "present",
+      "x-proxy-cache": "MISS",
+      "server": "cloudflare"
+    }
+  },
+  {
+    "pattern": "jekyllrb.com/ response",
+    "expected": true,
+    "source": "Redacted response profile for https://jekyllrb.com/",
+    "documentUrl": "https://jekyllrb.com/",
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz480080-YYZ",
+      "x-cache": "HIT",
+      "x-cache-hits": "0",
+      "x-github-request-id": "present",
+      "x-proxy-cache": "MISS",
+      "server": "github.com"
+    }
+  },
+  {
+    "pattern": "choosealicense.com/ response",
+    "expected": true,
+    "source": "Redacted response profile for https://choosealicense.com/",
+    "documentUrl": "https://choosealicense.com/",
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz480080-YYZ",
+      "x-cache": "HIT",
+      "x-cache-hits": "0",
+      "x-github-request-id": "present",
+      "x-proxy-cache": "MISS",
+      "server": "github.com"
+    }
+  },
+  {
+    "pattern": "api.github.com/ response",
+    "expected": false,
+    "source": "Redacted response profile for https://api.github.com/",
+    "documentUrl": "https://api.github.com/",
+    "html": "",
+    "responseHeaders": {
+      "x-github-request-id": "present",
+      "server": "github.com"
+    }
+  },
+  {
+    "pattern": "github.com/ response",
+    "expected": false,
+    "source": "Redacted response profile for https://github.com/",
+    "documentUrl": "https://github.com/",
+    "html": "",
+    "responseHeaders": {
+      "x-github-request-id": "present",
+      "server": "github.com"
+    }
+  },
+  {
+    "pattern": "raw.githubusercontent.com/saadeghi/daisyui/master/.github/workflows/deploy-docs.yml response",
+    "expected": false,
+    "source": "Redacted response profile for https://raw.githubusercontent.com/saadeghi/daisyui/master/.github/workflows/deploy-docs.yml",
+    "documentUrl": "https://raw.githubusercontent.com/saadeghi/daisyui/master/.github/workflows/deploy-docs.yml",
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz480080-YYZ",
+      "x-cache": "HIT",
+      "x-cache-hits": "0",
+      "x-github-request-id": "present"
+    }
+  },
+  {
+    "pattern": "fastly.example/ response",
+    "expected": false,
+    "source": "Synthetic shared cache control",
+    "documentUrl": "https://fastly.example/",
+    "html": "",
+    "responseHeaders": {
+      "x-served-by": "cache-yyz-cytz480080-YYZ",
+      "x-cache": "HIT",
+      "x-cache-hits": "0",
+      "x-proxy-cache": "HIT"
+    }
   }
 ]

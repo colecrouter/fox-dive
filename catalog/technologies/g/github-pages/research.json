@@ -2,5 +2,9 @@
   "resources": {
     "status": "investigated",
     "reason": "Checked default account and project URLs. Custom domains need independent evidence."
+  },
+  "responseHeaders": {
+    "status": "investigated",
+    "reason": "Compared three custom-domain Pages responses with GitHub.com, the API, and the raw-file host. Request and edge markers alone are shared."
   }
 }

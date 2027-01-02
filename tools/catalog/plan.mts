@@ -477,7 +477,8 @@ function indexHeader(
 	if ("cacheChain" in responseHeader) {
 		const { cacheChain } = responseHeader;
 		assert(
-			cacheChain === "fastly" && Object.keys(responseHeader).length === 1,
+			(cacheChain === "fastly" || cacheChain === "github-pages") &&
+				Object.keys(responseHeader).length === 1,
 			id + " invalid cache chain",
 		);
 		claim(signatures, id, ["cacheChain", cacheChain], "duplicate cache chain");

@@ -3,6 +3,7 @@ type Header = { name: string; value?: string };
 export const presenceFields = [
 	"x-akamai-request-id",
 	"x-amz-cf-id",
+	"x-github-request-id",
 	"x-aspnet-version",
 	"x-envoy-upstream-service-time",
 	"x-nf-request-id",
@@ -21,6 +22,7 @@ export const responseFields = [
 	"x-cache",
 	"x-served-by",
 	"x-cache-hits",
+	"x-proxy-cache",
 ];
 
 // Presence checks never return an identifier or expose it to a catalogue predicate.
@@ -69,8 +71,20 @@ export function responseSignals(
 ) {
 	const signals: Record<string, boolean> = {};
 	for (const check of plan.responseHeaders ?? []) {
-		if ("cacheChain" in check && check.cacheChain === "fastly") {
-			if (fastlyChain(headers)) signals[check.key] = true;
+		if ("cacheChain" in check) {
+			if (check.cacheChain === "fastly" && fastlyChain(headers)) signals[check.key] = true;
+			if (check.cacheChain === "github-pages" && fastlyChain(headers)) {
+				const ids = headers.filter(
+					(header) => header.name?.toLowerCase() === "x-github-request-id",
+				);
+				const proxyCache = single(headers, "x-proxy-cache");
+				if (
+					ids.length === 1 &&
+					marker("x-github-request-id", ids[0].value) &&
+					(proxyCache === "hit" || proxyCache === "miss")
+				)
+					signals[check.key] = true;
+			}
 			continue;
 		}
 		if ("present" in check) {
