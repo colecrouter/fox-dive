@@ -2,6 +2,9 @@
   "positive": [
     {
       "githubPagesHost": true
+    },
+    {
+      "githubPagesCacheChain": true
     }
   ],
   "negative": []

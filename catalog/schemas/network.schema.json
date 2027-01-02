@@ -78,13 +78,14 @@
 							"x-aspnet-version",
 							"x-envoy-upstream-service-time",
 							"x-nf-request-id",
+							"x-github-request-id",
 							"x-railway-request-id",
 							"x-vercel-id"
 						]
 					},
 					"cacheChain": {
 						"description": "Use fastly to check the combined cache response fields. A generic cache hit alone is insufficient.",
-						"const": "fastly"
+						"enum": ["fastly", "github-pages"]
 					},
 					"name": {
 						"description": "Lowercase response field to compare with equals. Choose a field on the allowlist.",

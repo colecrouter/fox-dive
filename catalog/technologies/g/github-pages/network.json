@@ -1,0 +1,9 @@
+[
+  {
+    "key": "githubPagesCacheChain",
+    "reason": "The document response has a GitHub request marker, a proxy cache status and a Fastly cache chain.",
+    "responseHeader": {
+      "cacheChain": "github-pages"
+    }
+  }
+]
