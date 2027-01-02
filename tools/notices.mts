@@ -3,7 +3,14 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-type Crate = { name: string; version: string; manifest_path: string; license: string };
+type Crate = {
+	id: string;
+	name: string;
+	version: string;
+	manifest_path: string;
+	license: string;
+};
+type CrateNode = { id: string; deps: { pkg: string; dep_kinds: { kind: string | null }[] }[] };
 type Reference = { name: string; version: string; license: string; resolved: string };
 const text = (file: string) => readFileSync(file, "utf8").trim();
 const json = (file: string) => JSON.parse(text(file));
@@ -55,14 +62,14 @@ function parserNotices(target: string) {
 	const version = execFileSync("rustc", ["--version"], { encoding: "utf8" }).trim();
 	notices.add("Rust standard library • " + version, text("licenses/rust-MIT.txt"));
 	// Use the same target and features as the parser. Include build dependencies
-	// conservatively, even when their code is removed by the linker.
-	const { packages }: { packages: Crate[] } = JSON.parse(
+	// conservatively, even when their code is removed by the linker. Cargo may need
+	// to fetch test dependencies here, because compiling the parser skips them.
+	const { packages, resolve }: { packages: Crate[]; resolve: { nodes: CrateNode[] } } = JSON.parse(
 		execFileSync(
 			"cargo",
 			[
 				"metadata",
 				"--format-version=1",
-				"--offline",
 				"--locked",
 				"--features",
 				"native",
@@ -72,8 +79,13 @@ function parserNotices(target: string) {
 			{ encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
 		),
 	);
+	// The Set grows while it is iterated. Test dependencies are never shipped.
+	const shipped = new Set(packages.filter((p) => p.name === "fingerprint").map((p) => p.id));
+	for (const id of shipped)
+		for (const dep of resolve.nodes.find((node) => node.id === id)!.deps)
+			if (dep.dep_kinds.some(({ kind }) => kind !== "dev")) shipped.add(dep.pkg);
 	for (const crate of packages) {
-		if (crate.name === "fingerprint") continue;
+		if (crate.name === "fingerprint" || !shipped.has(crate.id)) continue;
 		const dir = dirname(crate.manifest_path);
 		const name = crate.name + "@" + crate.version;
 		const files = readdirSync(dir);

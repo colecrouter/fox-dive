@@ -184,6 +184,8 @@ test("release outputs retain the project license and distinguish references from
 	assert.match(license, /Copyright \(c\) 2026 Cole Crouter/);
 	assert.ok(readFileSync("dist/playground/index.html", "utf8").includes(license));
 	const cli = readFileSync("dist/cli/THIRD_PARTY_NOTICES.txt", "utf8");
+	assert.match(cli, /^oxc_parser@/m);
+	assert.doesNotMatch(cli, /^archrules/m, "Test dependencies are not shipped");
 	const { sources } = JSON.parse(readFileSync("dist/assets/provenance.json", "utf8"));
 	for (const { name, version, license, resolved } of sources)
 		assert.ok(cli.includes(name + "@" + version + " | " + license + " | " + resolved));
